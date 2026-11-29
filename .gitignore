@@ -1,0 +1,36 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Logs
+*.log
+
+# Temp
+_temp/*
+!_temp/README.md
+
+# Build outputs
+builds/*
+!builds/README.md
+
+# Cocos generated
+game/library/
+game/temp/
+game/local/
+game/build/
+game/profiles/
+game/logs/
+
+# Node
+node_modules/
+
+# Local tool caches
+.cache/
