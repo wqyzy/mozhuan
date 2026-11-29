@@ -25,7 +25,11 @@ tags: [directory, standard]
 | docs/design | GDD、玩法、关卡、经济、UI/UX | 未授权素材、临时截图 |
 | docs/engineering | 架构、规范、构建、性能 | 游戏运行时代码 |
 | docs/validation | 测试计划、验收、试玩证据索引 | 无说明的截图堆 |
-| docs/research | 调研、来源、竞品、技术笔记 | 未标注来源的结论 |
+| docs/research/competitor | 开源项目、竞品、工具链评估 | 无来源的项目宣传 |
+| docs/research/tech-stack | Cocos/Phaser/Godot/官方小游戏技术选型、AI 学习方法 | 混用版本的 API 结论 |
+| docs/research/platform | 抖音平台能力、运行时、审核、合规 | 未核实平台规则 |
+| docs/research/market | 用户、市场、趋势、选题调研 | 无样本的市场结论 |
+| docs/research/competition | 比赛规则、评分、提交物研究 | 未经官方确认的规则 |
 | docs/operations | 提交、发布、比赛运营 | 代码和原始素材 |
 | docs/templates | 可复用文档模板 | 一次性任务文档 |
 | game | Cocos Creator 工程与引擎内资源 | 外部授权原件、比赛材料 |
@@ -36,6 +40,14 @@ tags: [directory, standard]
 | tools | 第三方工具、本地工具说明 | 项目业务代码 |
 | _temp | 临时抓取、转换、调试文件 | 正式交付物 |
 | _archive | 用户确认后的归档内容 | 未确认迁移的文件 |
+
+## 调研子目录规范
+
+- 每份调研必须能回答一个具体问题，并标明研究范围、来源层级、抓取时间、版本和结论强度。
+- 开源项目和竞品评估进入 docs/research/competitor；引擎与技术路线进入 docs/research/tech-stack；抖音平台与合规进入 docs/research/platform；用户和市场进入 docs/research/market；比赛规则和评分进入 docs/research/competition。
+- 外部完整报告复制到对应子目录，原始文件保留原路径，不移动、不删除。
+- 复制归档必须在 docs/research/source-manifest.md 登记原始路径、归档路径、日期和 SHA-256。
+- 总结文档与完整报告分开保存：总结用于决策，完整报告、引用和审查记录用于追溯。
 
 ## 文件归属判断
 

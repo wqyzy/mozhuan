@@ -32,6 +32,13 @@
 
 ## research
 
+- README.md：调研分类与索引
+- source-manifest.md：外部研究产物归档清单
+- competitor/：开源项目与竞品评估
+- tech-stack/：引擎、技术路线与 AI 学习方法
+- platform/：抖音平台能力与合规
+- market/：用户、市场与趋势
+- competition/：比赛规则与评分研究
 - sources.md：来源层级与初始官方入口
 
 ## operations

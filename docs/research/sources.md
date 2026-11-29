@@ -29,6 +29,14 @@ tags: [research, sources]
 | Phaser 3 文档 | https://docs.phaser.io/phaser/concepts | Web 原型 |
 | Godot 4 文档 | https://docs.godotengine.org/en/stable/ | 2D 对照学习 |
 
+## 已归档研究产物
+
+- source-manifest.md：外部报告、引用和审查记录的原始路径、归档路径与 SHA-256。
+- competitor/2026-11-29-three-opensource-projects-summary.md：三个开源项目的游戏设计开发价值总结。
+- competitor/2026-11-29-three-opensource-projects-full-report.md：完整审计报告。
+- tech-stack/2026-11-29-ai-learning-stack.md：Cocos/Phaser/Godot/官方小游戏栈的 AI 学习方法。
+- platform/2026-11-29-douyin-minigame-technical-gaps.md：抖音平台门槛与三项目适配差距。
+
 ## 引用格式
 
 - 标题：

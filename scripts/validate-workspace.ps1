@@ -6,7 +6,8 @@ $errors = [System.Collections.Generic.List[string]]::new()
 
 $requiredDirs = @(
   '.workbuddy','docs','docs/project','docs/design','docs/engineering','docs/validation',
-  'docs/research','docs/operations','docs/templates','game','assets-source','builds',
+  'docs/research','docs/research/competitor','docs/research/tech-stack','docs/research/platform',
+  'docs/research/market','docs/research/competition','docs/operations','docs/templates','game','assets-source','builds',
   'scripts','tests','tools','_temp','_archive'
 )
 $requiredFiles = @(
@@ -17,7 +18,15 @@ $requiredFiles = @(
   'docs/design/game-design-document.md','docs/engineering/architecture.md',
   'docs/engineering/coding-standards.md','docs/engineering/build-release.md',
   'docs/engineering/performance-budget.md','docs/validation/test-plan.md',
-  'docs/validation/acceptance-checklist.md','docs/research/sources.md',
+  'docs/validation/acceptance-checklist.md','docs/research/README.md','docs/research/source-manifest.md',
+  'docs/research/sources.md','docs/research/competitor/README.md',
+  'docs/research/competitor/2026-11-29-three-opensource-projects-summary.md',
+  'docs/research/competitor/2026-11-29-three-opensource-projects-full-report.md',
+  'docs/research/competitor/2026-11-29-three-opensource-projects-citations.json',
+  'docs/research/competitor/2026-11-29-three-opensource-projects-review.md',
+  'docs/research/tech-stack/README.md','docs/research/tech-stack/2026-11-29-ai-learning-stack.md',
+  'docs/research/platform/README.md','docs/research/platform/2026-11-29-douyin-minigame-technical-gaps.md',
+  'docs/research/market/README.md','docs/research/competition/README.md',
   'docs/operations/submission-checklist.md','game/README.md','assets-source/asset-register.md',
   'assets-source/licenses.md','builds/README.md','scripts/validate-workspace.ps1'
 )

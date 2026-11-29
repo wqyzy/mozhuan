@@ -31,7 +31,7 @@
 | docs/design | GDD、玩法、关卡、经济、UI/UX |
 | docs/engineering | 架构、代码规范、构建发布、性能预算 |
 | docs/validation | 测试计划、验收清单、试玩报告 |
-| docs/research | 官方资料、竞品、技术调研与来源 |
+| docs/research | 竞品、技术栈、平台、市场、比赛调研与来源 |
 | docs/operations | 提交清单、发布记录、比赛运营 |
 | docs/templates | 新文档模板 |
 | game | Cocos Creator 游戏工程 |

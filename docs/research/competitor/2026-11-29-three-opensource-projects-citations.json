@@ -1,0 +1,1603 @@
+{
+  "schema_version": "2.1",
+  "total_citations": 193,
+  "citations": [
+    {
+      "index": 1,
+      "id": "skill_spec_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md",
+      "title": "last30days v4.8.1 SKILL.md runtime specification",
+      "quality": "primary",
+      "aliases": [
+        "last30_skill"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "latest_release_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/releases/tag/v4.8.1",
+      "title": "last30days v4.8.1 release",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 3,
+      "id": "validate_workflow_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/.github/workflows/validate.yml",
+      "title": "last30days Validate GitHub Actions workflow",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 4,
+      "id": "opengame_root_package",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/package.json",
+      "title": "OpenGame root package.json",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 5,
+      "id": "opengame_tree",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/git/trees/main?recursive=1",
+      "title": "OpenGame main branch recursive tree snapshot",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 6,
+      "id": "nexu_readme",
+      "url": "https://github.com/nexu-io/opengame/blob/main/README.md",
+      "title": "nexu-io/opengame README and acknowledgements",
+      "quality": "primary",
+      "aliases": [
+        "nexu_opengame_readme",
+        "nexu_readme_2026",
+        "opengame_readme_2026"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "opengame_setup_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/docs/opengame-setup.md",
+      "title": "Run OpenGame from source",
+      "quality": "primary",
+      "aliases": [
+        "nexu_opengame_setup"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "readme_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/README.md",
+      "title": "mvanhorn/last30days-skill README",
+      "quality": "primary",
+      "aliases": [
+        "last30days_readme",
+        "last30days_readme_2026"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "json_export_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/docs/reference/json-export.md",
+      "title": "last30days Agent JSON export contract v1.4",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 10,
+      "id": "opengame_custom_prompt",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/agent-test/prompts/custom.md",
+      "title": "OpenGame 2D Game Development code-first prompt",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 11,
+      "id": "opengame_paper",
+      "url": "https://arxiv.org/html/2604.18394",
+      "title": "OpenGame: Open Agentic Coding for Games",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 12,
+      "id": "configuration_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/CONFIGURATION.md",
+      "title": "last30days CONFIGURATION.md",
+      "quality": "primary",
+      "aliases": [
+        "last30days_configuration"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "douyin_code_search_2026",
+      "url": "https://api.github.com/search/code?q=douyin+repo%3Amvanhorn%2Flast30days-skill&per_page=100",
+      "title": "Authenticated GitHub Code Search: douyin in last30days-skill",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 14,
+      "id": "game_artifact_code_search_2026",
+      "url": "https://api.github.com/search/code?q=douyin+OR+game.json+OR+minigame+OR+cocos+OR+godot+repo%3Amvanhorn%2Flast30days-skill&per_page=100",
+      "title": "Authenticated GitHub Code Search: Douyin and game artifact terms",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 15,
+      "id": "game_engine_code_search_2026",
+      "url": "https://api.github.com/search/code?q=UnityEngine+OR+LayaAir+OR+egret.DisplayObject+OR+tt.createCanvas+OR+wx.createCanvas+repo%3Amvanhorn%2Flast30days-skill&per_page=100",
+      "title": "Authenticated GitHub Code Search: game engine and minigame APIs",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 16,
+      "id": "opengame_quickstart",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/agent-test/QUICKSTART.md",
+      "title": "Agent Test — Quick Start Guide",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 17,
+      "id": "opengame_template_package",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/agent-test/templates/core/package.json",
+      "title": "OpenGame Phaser game starter template package.json",
+      "quality": "primary",
+      "aliases": [
+        "leigest_package"
+      ]
+    },
+    {
+      "index": 18,
+      "id": "opengame_tree_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/git/trees/main?recursive=1",
+      "title": "GitHub API — recursive main tree at 1e7508f5cab56c7b770ad554edd1d5eb909bb023",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 19,
+      "id": "opengame_template_publication_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/scripts/game-template-publication.ts",
+      "title": "scripts/game-template-publication.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 20,
+      "id": "opengame_hosted_templates_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/shared/hosted-game-templates.ts",
+      "title": "shared/hosted-game-templates.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 21,
+      "id": "repo_tree_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/git/trees/1178b7b522b343d83de1ebf5b18754ca22d6bda5?recursive=1",
+      "title": "GitHub API: last30days-skill complete recursive tree at fixed tree SHA 1178b7b5",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 22,
+      "id": "opengame_readme",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/README.md",
+      "title": "leigest519/OpenGame README",
+      "quality": "primary",
+      "aliases": [
+        "leigest_opengame_readme",
+        "leigest_readme_2026",
+        "opengame_academic_readme"
+      ]
+    },
+    {
+      "index": 23,
+      "id": "nexu_template_json",
+      "url": "https://github.com/nexu-io/opengame/blob/main/templates/games/queen-run-3d/game.json",
+      "title": "nexu-io/opengame 游戏模板元数据",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 24,
+      "id": "opengame_publish_platforms_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/src/super-agent/gamePublish/platforms.ts",
+      "title": "Game publishing platform definitions",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 25,
+      "id": "opengame_game_package_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/src/super-agent/gamePublish/gamePackage.ts",
+      "title": "gamePackage.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 26,
+      "id": "opengame_publish_store_test_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/src/super-agent/gamePublish/gamePublishStore.test.ts",
+      "title": "gamePublishStore.test.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 27,
+      "id": "nexu_platform_export",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/docs/product/platform-export.md",
+      "title": "Platform export through an Agent",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 28,
+      "id": "nexu_shared_export",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/shared/platform-export.ts",
+      "title": "nexu-io/opengame 平台视频导出指令构造器",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 29,
+      "id": "opengame_repo_meta",
+      "url": "https://api.github.com/repos/leigest519/OpenGame",
+      "title": "leigest519/OpenGame repository metadata",
+      "quality": "primary",
+      "aliases": [
+        "github_leigest_repo_2026"
+      ]
+    },
+    {
+      "index": 30,
+      "id": "nexu_repo_meta",
+      "url": "https://api.github.com/repos/nexu-io/opengame",
+      "title": "nexu-io/opengame repository metadata",
+      "quality": "primary",
+      "aliases": [
+        "github_nexu_repo_2026",
+        "nexu_repo_api",
+        "opengame_repo_api_2026"
+      ]
+    },
+    {
+      "index": 31,
+      "id": "nexu_package",
+      "url": "https://github.com/nexu-io/opengame/blob/main/package.json",
+      "title": "nexu-io/opengame root package.json",
+      "quality": "primary",
+      "aliases": [
+        "opengame_package_2026"
+      ]
+    },
+    {
+      "index": 32,
+      "id": "opengame_game_contract_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/shared/game-contract.ts",
+      "title": "shared/game-contract.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 33,
+      "id": "last30days_mit_license",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/LICENSE",
+      "title": "mvanhorn/last30days-skill LICENSE",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 34,
+      "id": "opengame_academic_apache_license",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/LICENSE",
+      "title": "leigest519/OpenGame LICENSE",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 35,
+      "id": "nexu_apache_license",
+      "url": "https://github.com/nexu-io/opengame/blob/main/LICENSE",
+      "title": "nexu-io/opengame LICENSE",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 36,
+      "id": "pyproject_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/pyproject.toml",
+      "title": "last30days pyproject.toml",
+      "quality": "primary",
+      "aliases": [
+        "last30days_pyproject"
+      ]
+    },
+    {
+      "index": 37,
+      "id": "last30days_bird_search_mit",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/scripts/lib/vendor/bird-search/LICENSE",
+      "title": "last30days vendored bird-search LICENSE",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 38,
+      "id": "opengame_academic_package_lock",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/package-lock.json",
+      "title": "leigest519/OpenGame package-lock.json",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 39,
+      "id": "imgly_background_removal_agpl",
+      "url": "https://github.com/imgly/background-removal-js/blob/main/LICENSE.md",
+      "title": "IMG.LY background-removal-js LICENSE.md",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 40,
+      "id": "nexu_package_lock",
+      "url": "https://github.com/nexu-io/opengame/blob/main/package-lock.json",
+      "title": "nexu-io/opengame package-lock.json",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 41,
+      "id": "gsap_standard_license",
+      "url": "https://gsap.com/community/standard-license/",
+      "title": "GSAP Standard No Charge License（现行正文）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 42,
+      "id": "opengame_academic_ripgrep_copying",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/packages/core/vendor/ripgrep/COPYING",
+      "title": "OpenGame vendored ripgrep COPYING",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 43,
+      "id": "nexu_higgsfield_mit",
+      "url": "https://github.com/nexu-io/opengame/blob/main/skills/openmotion-game/LICENSE-HIGGSFIELD",
+      "title": "OpenGame Higgsfield MIT License",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 44,
+      "id": "nexu_studio_apache",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/LICENSE",
+      "title": "OpenGame Studio Apache License",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 45,
+      "id": "nexu_three_mit",
+      "url": "https://github.com/nexu-io/opengame/blob/main/templates/game-kits/vendor/LICENSE-three.txt",
+      "title": "OpenGame vendored Three.js MIT License",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 46,
+      "id": "nexu_kaykit_cc0",
+      "url": "https://github.com/nexu-io/opengame/blob/main/templates/game-kits/characters/LICENSE-KayKit.txt",
+      "title": "OpenGame KayKit CC0 License",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 47,
+      "id": "nexu_dicebear_attribution",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/skill-cover-attribution.md",
+      "title": "OpenGame Skill cover attribution",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 48,
+      "id": "nexu_template_library_notice",
+      "url": "https://github.com/nexu-io/opengame/blob/main/template-library/NOTICE.md",
+      "title": "OpenGame template-library NOTICE",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 49,
+      "id": "nexu_higgsfield_provenance",
+      "url": "https://github.com/nexu-io/opengame/blob/main/skills/openmotion-game/PROVENANCE.md",
+      "title": "OpenGame inherited handbook provenance",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 50,
+      "id": "nexu_assets_doc",
+      "url": "https://github.com/nexu-io/opengame/blob/main/docs/assets.md",
+      "title": "nexu-io/opengame Workspace assets",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 51,
+      "id": "opengame_model_gateway_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/docs/model-gateway.md",
+      "title": "Model Gateway documentation",
+      "quality": "primary",
+      "aliases": [
+        "nexu_model_gateway_doc"
+      ]
+    },
+    {
+      "index": 52,
+      "id": "opengame_academic_tos_privacy",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/docs/users/support/tos-privacy.md",
+      "title": "OpenGame Terms of Service and Privacy Notice",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 53,
+      "id": "china_civil_code_procuratorate_pdf",
+      "url": "http://www.fuzhou.jcy.gov.cn/fzxc/202006/P020200608623894623644.pdf",
+      "title": "福州市人民检察院：《中华人民共和国民法典》全文",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 54,
+      "id": "china_ai_generated_labeling",
+      "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "title": "人工智能生成合成内容标识办法",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 55,
+      "id": "china_copyright_law",
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm",
+      "title": "中华人民共和国著作权法",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 56,
+      "id": "douyin_infringement_guide",
+      "url": "https://developer.open-douyin.com/forum/synthesize/post/64450bddd9d5f41ae2ef96de",
+      "title": "抖音开放平台：小游戏高频审核拒绝场景第三期—侵权小知识",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 57,
+      "id": "ci_jobs_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/actions/runs/46176109300/jobs",
+      "title": "GitHub API: Validate run 46176109300 jobs",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 58,
+      "id": "recent_commits_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/commits?sha=2107c767942af0e3b15c387f6ef3509179c5e91d&per_page=15",
+      "title": "GitHub API: last30days-skill commits at fixed SHA 2107c767",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 59,
+      "id": "security_workflow_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/.github/workflows/security.yml",
+      "title": "last30days Security GitHub Actions workflow",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 60,
+      "id": "security_run_meta_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/actions/runs/46176109298",
+      "title": "GitHub API: Security workflow run 46176109298 metadata",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 61,
+      "id": "opengame_ci",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/.github/workflows/ci.yml",
+      "title": "OpenGame Qwen Code CI workflow",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 62,
+      "id": "opengame_ci_jobs",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/actions/runs/33783054933/jobs?per_page=100",
+      "title": "OpenGame Qwen Code CI run 33783054933 job matrix",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 63,
+      "id": "opengame_ci_runs",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/actions/runs",
+      "title": "OpenGame GitHub Actions run history",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 64,
+      "id": "opengame_releases",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/releases",
+      "title": "OpenGame GitHub Releases API snapshot",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 65,
+      "id": "opengame_release_workflow",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/.github/workflows/release.yml",
+      "title": "OpenGame Release workflow",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 66,
+      "id": "opengame_nvmrc",
+      "url": "https://raw.githubusercontent.com/leigest519/OpenGame/main/.nvmrc",
+      "title": "OpenGame .nvmrc",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 67,
+      "id": "opengame_issue41",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/issues/41",
+      "title": "Issue #41: nothing happened when following the getting start guide",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 68,
+      "id": "opengame_issue19",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/issues/19",
+      "title": "Issue #19: GameCoder-27B model location and hardware requirements",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 69,
+      "id": "opengame_debug_runner",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/agent-test/debug-skill/src/runner.ts",
+      "title": "OpenGame Debug Skill runner",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 70,
+      "id": "opengame_demo_pointer",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/assets/downloads/demo_platformer_marvel.zip",
+      "title": "OpenGame Marvel demo archive Git LFS pointer",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 71,
+      "id": "opengame_storage_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/docs/repository-storage.md",
+      "title": "Repository size and optional media",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 72,
+      "id": "opengame_lfs_pointer_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/templates/games/comet-guard/assets/interceptor.webp",
+      "title": "Sample Git LFS pointer — interceptor.webp",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 73,
+      "id": "opengame_releases_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/releases?per_page=10",
+      "title": "GitHub API — OpenGame releases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 74,
+      "id": "opengame_commits_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/commits?since=2026-11-22T00:00:00Z&per_page=100",
+      "title": "GitHub API — commits since 2026-11-22",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 75,
+      "id": "opengame_ci_run_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/actions/runs/46159450252",
+      "title": "GitHub API — OpenGame checks run 46159450252",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 76,
+      "id": "opengame_ci_jobs_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/actions/runs/46159450252/jobs",
+      "title": "GitHub API — OpenGame checks run jobs",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 77,
+      "id": "opengame_agents_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/AGENTS.md",
+      "title": "OpenGame repository AGENTS.md",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 78,
+      "id": "opengame_server_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/server.ts",
+      "title": "server.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 79,
+      "id": "opengame_agent_runtimes_2026",
+      "url": "https://raw.githubusercontent.com/nexu-io/opengame/1e7508f5cab56c7b770ad554edd1d5eb909bb023/gateway/agent-runtimes.ts",
+      "title": "gateway/agent-runtimes.ts at snapshot 1e7508f5cab56c7b770ad554edd1d5eb909bb023",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 80,
+      "id": "opengame_wechat_backend_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/gateway/wechat-minigame.ts",
+      "title": "gateway/wechat-minigame.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 81,
+      "id": "opengame_game_projects_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/game-projects.ts",
+      "title": "game-projects.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 82,
+      "id": "github_last30days_contributors_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/contributors?per_page=1",
+      "title": "last30days-skill contributors pagination",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 83,
+      "id": "github_last30days_commits_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/commits?since=2026-10-30T00:00:00Z&per_page=1",
+      "title": "last30days-skill commits since 2026-10-30",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 84,
+      "id": "github_last30days_issue_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Amvanhorn%2Flast30days-skill%20is%3Aissue%20state%3Aopen&per_page=1",
+      "title": "mvanhorn/last30days-skill issue open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 85,
+      "id": "github_last30days_issue_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Amvanhorn%2Flast30days-skill%20is%3Aissue%20state%3Aclosed&per_page=1",
+      "title": "mvanhorn/last30days-skill issue closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 86,
+      "id": "github_last30days_pr_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Amvanhorn%2Flast30days-skill%20is%3Apr%20state%3Aopen&per_page=1",
+      "title": "mvanhorn/last30days-skill pr open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 87,
+      "id": "github_last30days_pr_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Amvanhorn%2Flast30days-skill%20is%3Apr%20state%3Aclosed&per_page=1",
+      "title": "mvanhorn/last30days-skill pr closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 88,
+      "id": "github_last30days_releases_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/releases?per_page=100",
+      "title": "mvanhorn/last30days-skill releases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 89,
+      "id": "github_leigest_contributors_2026",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/contributors?per_page=1",
+      "title": "OpenGame contributors pagination",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 90,
+      "id": "github_leigest_commits_count_2026",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/commits?since=2026-10-30T00:00:00Z&per_page=100",
+      "title": "leigest519/OpenGame commits since 2026-10-30",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 91,
+      "id": "github_leigest_issue_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Aleigest519%2FOpenGame%20is%3Aissue%20state%3Aopen&per_page=1",
+      "title": "leigest519/OpenGame issue open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 92,
+      "id": "github_leigest_issue_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Aleigest519%2FOpenGame%20is%3Aissue%20state%3Aclosed&per_page=1",
+      "title": "leigest519/OpenGame issue closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 93,
+      "id": "github_leigest_pr_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Aleigest519%2FOpenGame%20is%3Apr%20state%3Aopen&per_page=1",
+      "title": "leigest519/OpenGame pr open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 94,
+      "id": "github_leigest_pr_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Aleigest519%2FOpenGame%20is%3Apr%20state%3Aclosed&per_page=1",
+      "title": "leigest519/OpenGame pr closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 95,
+      "id": "github_leigest_commits_2026",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/commits?per_page=5",
+      "title": "leigest519/OpenGame recent commits and releases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 96,
+      "id": "github_leigest_releases_2026",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/releases?per_page=100",
+      "title": "leigest519/OpenGame releases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 97,
+      "id": "github_nexu_contributors_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/contributors?per_page=1",
+      "title": "nexu-io/opengame contributors pagination",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 98,
+      "id": "github_nexu_commits_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/commits?since=2026-10-30T00:00:00Z&per_page=1",
+      "title": "nexu-io/opengame commits since 2026-10-30",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 99,
+      "id": "github_nexu_issue_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Anexu-io%2Fopengame%20is%3Aissue%20state%3Aopen&per_page=1",
+      "title": "nexu-io/opengame issue open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 100,
+      "id": "github_nexu_issue_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Anexu-io%2Fopengame%20is%3Aissue%20state%3Aclosed&per_page=1",
+      "title": "nexu-io/opengame issue closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 101,
+      "id": "github_nexu_pr_open_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Anexu-io%2Fopengame%20is%3Apr%20state%3Aopen&per_page=1",
+      "title": "nexu-io/opengame pr open count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 102,
+      "id": "github_nexu_pr_closed_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Anexu-io%2Fopengame%20is%3Apr%20state%3Aclosed&per_page=1",
+      "title": "nexu-io/opengame pr closed count",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 103,
+      "id": "github_nexu_releases_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame/releases?per_page=100",
+      "title": "nexu-io/opengame releases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 104,
+      "id": "eval_baseline_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/tests/eval/baseline.json",
+      "title": "last30days offline eval baseline",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 105,
+      "id": "eval_reference_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/docs/reference/eval.md",
+      "title": "last30days research-quality eval harness reference",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 106,
+      "id": "search_quality_eval_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/blob/main/docs/search-quality-eval.md",
+      "title": "last30days Search Quality Eval documentation",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 107,
+      "id": "issue_887_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/887",
+      "title": "Issue #887: entity-miss demotion inert on generic topics",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 108,
+      "id": "issue_1645_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1645",
+      "title": "Issue #1645: modifier-headed topics render empty brief",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 109,
+      "id": "pr_888_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/888",
+      "title": "PR #888: fix entity-miss demotion on generic topics",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 110,
+      "id": "pr_1647_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/1647",
+      "title": "PR #1647: ignore leading trend modifiers in entity grounding",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 111,
+      "id": "issue_1155_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1155",
+      "title": "Issue #1155: Serper relative dates drop fresh results",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 112,
+      "id": "issue_899_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/899",
+      "title": "Issue #899: Reddit 429/403 reported as no-results/success",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 113,
+      "id": "issue_1311_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1311",
+      "title": "Issue #1311: TikTok timeout discards collected results",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 114,
+      "id": "pr_1156_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/1156",
+      "title": "PR #1156: parse Serper relative dates",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 115,
+      "id": "pr_900_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/900",
+      "title": "PR #900: report Reddit transport failures correctly",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 116,
+      "id": "pr_1318_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/1318",
+      "title": "PR #1318: preserve TikTok videos at stream deadline",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 117,
+      "id": "issue_923_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/923",
+      "title": "Issue #923: compact save drops collected item dump",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 118,
+      "id": "pr_924_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/924",
+      "title": "PR #924: save full artifact on compact save runs",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 119,
+      "id": "issue_817_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/817",
+      "title": "Issue #817: UnicodeEncodeError on Arabic-script topics",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 120,
+      "id": "pr_822_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/pull/822",
+      "title": "PR #822: request-layer encoding and None safeguards",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 121,
+      "id": "opengame_issue5",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/issues/5",
+      "title": "Issue #5: Release GameCoder-27B and OpenGame-Bench on Hugging Face",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 122,
+      "id": "opengame_top_earning_search_2026",
+      "url": "https://api.github.com/search/code?q=%22TOP%E8%B5%9A%E9%92%B1%22+repo%3Anexu-io%2Fopengame+path%3Atemplates%2Fgames&per_page=100",
+      "title": "GitHub code search — TOP赚钱 template tags",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 123,
+      "id": "opengame_game_catalog_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/studio/src/motion/game/gameCatalog.ts",
+      "title": "gameCatalog.ts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 124,
+      "id": "opengame_sample_game_json_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/main/templates/games/3d-mahjong/game.json",
+      "title": "3D Physics Mahjong game.json",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 125,
+      "id": "juejin_last30days_2026",
+      "url": "https://juejin.cn/post/7650664564502167578",
+      "title": "同一个问题，Claude 直接答 vs 使用 last30days skill",
+      "quality": "tertiary",
+      "aliases": [
+        "juejin_last30days_comparison"
+      ]
+    },
+    {
+      "index": 126,
+      "id": "cnblogs_last30days_2026",
+      "url": "https://www.cnblogs.com/itech/p/23739610",
+      "title": "last30days-skill 拆解：69k stars 的 agent 搜索引擎",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 127,
+      "id": "dev_last30days_hermes_2026",
+      "url": "https://dev.to/0xkoji/install-last30days-skill-research-the-last-30-days-of-the-internet-installing-last30days-on-hermes-51j6",
+      "title": "Install last30days on Hermes Agent",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 128,
+      "id": "repo_meta_2026",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill",
+      "title": "GitHub API: mvanhorn/last30days-skill repository metadata",
+      "quality": "primary",
+      "aliases": [
+        "github_last30days_repo_2026"
+      ]
+    },
+    {
+      "index": 129,
+      "id": "sohu_opengame_2026",
+      "url": "https://m.sohu.com/a/1015344343_121123923/",
+      "title": "仅用文本提示AI就能开发网页游戏，这个开源有点厉害",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 130,
+      "id": "arxiv_opengame_2026",
+      "url": "https://arxiv.org/abs/2604.18394",
+      "title": "OpenGame: Open Agentic Coding for Games",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 131,
+      "id": "github_leigest_issue_41",
+      "url": "https://github.com/leigest519/OpenGame/issues/41",
+      "title": "nothing happened when following the getting start guide",
+      "quality": "primary",
+      "aliases": [
+        "leigest_opengame_issue_41"
+      ]
+    },
+    {
+      "index": 132,
+      "id": "alphasignal_opengame_2026",
+      "url": "https://alphasignal.ai/repo/opengame-lets-coding-agents-build-and-test-browser-games-locally",
+      "title": "OpenGame Lets Coding Agents Build and Test Browser Games Locally",
+      "quality": "secondary",
+      "aliases": [
+        "alphasignal_nexu_2026"
+      ]
+    },
+    {
+      "index": 133,
+      "id": "cnblogs_nexu_2026",
+      "url": "https://www.cnblogs.com/wflynn/p/23798091",
+      "title": "GitHub 日榜趋势速报 | 2026-11-27",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 134,
+      "id": "github_nexu_issue_counts_2026",
+      "url": "https://api.github.com/search/issues?q=repo%3Anexu-io%2Fopengame+is%3Aissue+state%3Aopen&per_page=1",
+      "title": "nexu-io/opengame issue and PR counts",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 135,
+      "id": "douyin_dev_guide",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/dev-guide/bytedance-mini-game",
+      "title": "开发指南_小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": [
+        "douyin_dev_guide_readable"
+      ]
+    },
+    {
+      "index": 136,
+      "id": "douyin_subpackages",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction",
+      "title": "抖音小游戏代码包与分包限制",
+      "quality": "primary",
+      "aliases": [
+        "douyin_package"
+      ]
+    },
+    {
+      "index": 137,
+      "id": "douyin_self_review",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/standards",
+      "title": "小游戏自审标准_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 138,
+      "id": "last30_tree",
+      "url": "https://api.github.com/repos/mvanhorn/last30days-skill/git/trees/HEAD?recursive=1",
+      "title": "mvanhorn/last30days-skill 递归文件树 API",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 139,
+      "id": "leigest_index",
+      "url": "https://github.com/leigest519/OpenGame/blob/main/agent-test/templates/core/index.html",
+      "title": "leigest519/OpenGame core 模板 HTML 入口",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 140,
+      "id": "leigest_tree",
+      "url": "https://api.github.com/repos/leigest519/OpenGame/git/trees/HEAD?recursive=1",
+      "title": "leigest519/OpenGame 递归文件树 API",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 141,
+      "id": "nexu_platforms",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/studio/src/super-agent/gamePublish/platforms.ts",
+      "title": "nexu-io/opengame 发布平台定义",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 142,
+      "id": "opengame_template_index",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/index.html",
+      "title": "OpenGame core template index.html",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 143,
+      "id": "opengame_template_main",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/main.ts",
+      "title": "OpenGame core template Phaser entry",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 144,
+      "id": "opengame_template_title",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/scenes/TitleScreen.ts",
+      "title": "OpenGame core template TitleScreen",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 145,
+      "id": "opengame_template_ui",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/scenes/UIScene.ts",
+      "title": "OpenGame core template UIScene",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 146,
+      "id": "douyin_touch_start",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/foundation/system/click-event/tt-on-touch-start",
+      "title": "抖音小游戏 tt.onTouchStart",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 147,
+      "id": "opengame_template_game_config",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/gameConfig.json",
+      "title": "OpenGame core template game configuration",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 148,
+      "id": "douyin_screen",
+      "url": "https://developer.open-douyin.com/m/docs/resource/zh-CN/mini-game/develop/guide/game-engine/rd-to-SCgame/open-capacity/capability-adaptation/sc_webgl_screen",
+      "title": "抖音小游戏屏幕适配",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 149,
+      "id": "opengame_template_preloader",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/scenes/Preloader.ts",
+      "title": "OpenGame core template asset preloader",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 150,
+      "id": "opengame_template_css",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/src/styles/tailwind.css",
+      "title": "OpenGame core template stylesheet and asset URLs",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 151,
+      "id": "douyin_on_show",
+      "url": "https://developer.open-douyin.com/m/docs/resource/zh-CN/mini-game/develop/api/system/lifecycle/tt-on-show",
+      "title": "抖音小游戏 tt.onShow",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 152,
+      "id": "douyin_on_hide",
+      "url": "https://developer.open-douyin.com/m/docs/resource/zh-CN/mini-game/develop/api/system/lifecycle/tt-on-hide",
+      "title": "抖音小游戏 tt.onHide",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 153,
+      "id": "douyin_audio",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/audio",
+      "title": "抖音小游戏音频",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 154,
+      "id": "douyin_network",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/network",
+      "title": "抖音小游戏网络请求",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 155,
+      "id": "douyin_devtools",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/dev-tools/mini-app-developer-instrument",
+      "title": "抖音小游戏开发者工具概览",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 156,
+      "id": "douyin_engine",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/game-engine/cocos-laya-egret",
+      "title": "Cocos/Laya/Egret引擎适配_小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 157,
+      "id": "douyin_performance_standard",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/performance-optimization-both/performance-optimization/game-performance-standard",
+      "title": "小游戏性能评测标准_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 158,
+      "id": "douyin_develop",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/develop/",
+      "title": "开发小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 159,
+      "id": "douyin_high_performance",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/performance-optimization-both/performance-optimization/high-performance-mode",
+      "title": "高性能模式_小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 160,
+      "id": "douyin_join",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/join-into-developer-platform",
+      "title": "入驻开发者平台_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 161,
+      "id": "douyin_icp",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/icp/icp-filings",
+      "title": "ICP核准指引_抖音开放平台",
+      "quality": "primary",
+      "aliases": [
+        "douyin_icp_filing"
+      ]
+    },
+    {
+      "index": 162,
+      "id": "nexu_publish_store",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/studio/src/super-agent/gamePublish/gamePublishStore.ts",
+      "title": "nexu-io/opengame 发布状态机",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 163,
+      "id": "nexu_devtools",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/studio/src/super-agent/gamePublish/devTools.ts",
+      "title": "nexu-io/opengame 发布开发工具配置",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 164,
+      "id": "douyin_cli",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/developer-instrument/development-assistance/ide-order-instrument",
+      "title": "IDE 命令行工具_小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 165,
+      "id": "npm_tt_minigame_cli",
+      "url": "https://registry.npmjs.org/tt-minigame-ide-cli",
+      "title": "npm registry: tt-minigame-ide-cli",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 166,
+      "id": "nexu_wechat",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/gateway/wechat-minigame.ts",
+      "title": "nexu-io/opengame 微信小游戏发布后端",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 167,
+      "id": "nexu_game_projects",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/game-projects.ts",
+      "title": "nexu-io/opengame MCP 游戏工具分发",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 168,
+      "id": "nexu_wechat_tests",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/tests/wechat-minigame.test.ts",
+      "title": "nexu-io/opengame 微信小游戏发布测试",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 169,
+      "id": "nexu_wechat_guide",
+      "url": "https://github.com/nexu-io/opengame/blob/1e7508f5cab56c7b770ad554edd1d5eb909bb023/skills/openmotion-game/references/wechat-minigame-port.md",
+      "title": "nexu-io/opengame 微信小游戏移植与发布指引",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 170,
+      "id": "cac_pipl",
+      "url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+      "title": "中华人民共和国个人信息保护法_中央网络安全和信息化委员会办公室",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 171,
+      "id": "douyin_ai_label",
+      "url": "https://developer.open-douyin.com/forum/bulletin/post/68707f46fcd7910fb215137c",
+      "title": "小程序人工智能生成内容提供内容标识要求_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 172,
+      "id": "douyin_payment",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/agreement-and-norms/virtual-payment/protocol-2/android-agreement",
+      "title": "小游戏安卓端合作协议_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 173,
+      "id": "douyin_ad_revenue_2026",
+      "url": "https://developer.open-douyin.com/m/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/",
+      "title": "小游戏广告收入结算规则",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 174,
+      "id": "douyin_pay_revenue_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/revenue/sharingclause/pay",
+      "title": "小游戏内购收入结算规则",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 175,
+      "id": "douyin_publisher_buying_2020",
+      "url": "https://developer.open-douyin.com/forum/synthesize/post/5fae59b17081a5023df1eb4c",
+      "title": "【运营】游戏发行人计划-买量介绍&下单流程",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 176,
+      "id": "douyin_item_sale_policy_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-item-sale-policy",
+      "title": "小游戏道具售卖行为管理规范",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 177,
+      "id": "opendesign_go_pricing_2026",
+      "url": "https://go.open-design.ai/zh/",
+      "title": "OpenDesign Go 官方中文定价与权益说明",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 178,
+      "id": "github_nexu_pr_131",
+      "url": "https://github.com/nexu-io/opengame/pull/131",
+      "title": "feat(studio): add OpenDesign referral rewards entry",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 179,
+      "id": "douyin_newbie_tutorial",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/dev-guide/newbie-tutorial",
+      "title": "新手教程_小游戏_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 180,
+      "id": "cocos_first_2d_game_source",
+      "url": "https://raw.githubusercontent.com/cocos/cocos-docs/master/versions/3.8/zh/getting-started/first-game-2d/index.md",
+      "title": "快速上手：制作第一个 2D 游戏（Cocos 官方文档源文件）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 181,
+      "id": "cocos_first_2d_game",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/getting-started/first-game-2d/index.html",
+      "title": "快速上手：制作第一个 2D 游戏 | Cocos Creator",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 182,
+      "id": "cocos_publish_douyin",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-bytedance-mini-game.html",
+      "title": "发布到抖音小游戏 | Cocos Creator",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 183,
+      "id": "douyin_version_review",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/examineguide/",
+      "title": "版本提审指引_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 184,
+      "id": "last30days_issue_1566",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1566",
+      "title": "Auto reasoning provider is triggered by generic API key names",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 185,
+      "id": "hifox_last30days_review",
+      "url": "https://hifox.com/blog/last30days-skill-agent-research-workflow/",
+      "title": "拆解 last30days：Agent 社区信号调研",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 186,
+      "id": "woshipm_last30days_review",
+      "url": "https://www.woshipm.com/ai/6364203.html",
+      "title": "last30days-skill测评：一个专治“信息焦虑”的开源研究神器",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 187,
+      "id": "last30days_issue_1434",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1434",
+      "title": "Windows: Printing Press CLIs install off PATH",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 188,
+      "id": "issue_1351_2026",
+      "url": "https://github.com/mvanhorn/last30days-skill/issues/1351",
+      "title": "Issue #1351: ChatGPT Work installation blocked by safety scan",
+      "quality": "primary",
+      "aliases": [
+        "last30days_issue_1351"
+      ]
+    },
+    {
+      "index": 189,
+      "id": "github_leigest_issue_29",
+      "url": "https://github.com/leigest519/OpenGame/issues/29",
+      "title": "OpenAI authentication doesn't work",
+      "quality": "primary",
+      "aliases": [
+        "leigest_opengame_issue_29"
+      ]
+    },
+    {
+      "index": 190,
+      "id": "leigest_opengame_issue_20",
+      "url": "https://github.com/leigest519/OpenGame/issues/20",
+      "title": "Stream error while using different providers",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 191,
+      "id": "github_leigest_issue_19",
+      "url": "https://github.com/leigest519/OpenGame/issues/19",
+      "title": "GameCoder-27B model location and device requirements",
+      "quality": "primary",
+      "aliases": [
+        "leigest_opengame_issue_19"
+      ]
+    },
+    {
+      "index": 192,
+      "id": "github_leigest_issue_5",
+      "url": "https://github.com/leigest519/OpenGame/issues/5",
+      "title": "Release GameCoder-27B and OpenGame-Bench on Hugging Face",
+      "quality": "primary",
+      "aliases": [
+        "leigest_opengame_issue_5"
+      ]
+    },
+    {
+      "index": 193,
+      "id": "opendesign_go_pricing",
+      "url": "https://open-design.ai/zh/pricing/",
+      "title": "价格方案 — OpenDesign Go",
+      "quality": "primary",
+      "aliases": []
+    }
+  ]
+}
