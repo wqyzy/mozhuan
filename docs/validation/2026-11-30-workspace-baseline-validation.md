@@ -33,7 +33,8 @@ tags: [validation, git, baseline, rollback]
 | 工作区 validator | 通过：35 个必需目录、72 个必需文件、12 个授权根目录 |
 | gitignore | deep-research-reports/**/repos/ 已忽略 |
 | 嵌入仓库告警 | git add dry-run 无 embedded git repository 告警 |
-| 干净克隆 | 通过：clone 后 validator 同样为 35/71/12 |
+| 干净克隆 | 通过：首轮 clone 后 validator 为 35/71/12 |
+| 最终复验 | 通过：更新到 e4f019b 后 validator 为 35/72/12 |
 | revert 演练 | 通过：revert ea4c652 后 validator 通过 |
 | 恢复提交 | 通过：reapply 后 validator 通过，工作树干净 |
 
