@@ -50,6 +50,7 @@
 - acceptance-checklist.md：验收清单
 - playtest-report.md：试玩报告模板
 - 2026-11-29-documentation-governance-validation.md：前期资料治理验收记录
+- 2026-11-30-workspace-baseline-validation.md：干净基线与回滚演练验收
 
 ## research
 

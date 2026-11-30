@@ -38,7 +38,7 @@ $requiredFiles = @(
   'docs/engineering/architecture.md',
   'docs/engineering/coding-standards.md','docs/engineering/build-release.md',
   'docs/engineering/performance-budget.md','docs/validation/test-plan.md',
-  'docs/validation/acceptance-checklist.md','docs/research/README.md','docs/research/source-manifest.md',
+  'docs/validation/acceptance-checklist.md','docs/validation/2026-11-30-workspace-baseline-validation.md','docs/research/README.md','docs/research/source-manifest.md',
   'docs/research/sources.md','docs/research/2026-11-30-addictive-minigame-design-summary.md',
   'deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/report.html',
   'deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/stitched.md',
