@@ -34,3 +34,6 @@ node_modules/
 
 # Local tool caches
 .cache/
+
+# Deep research cloned repositories (keep reports and evidence, exclude embedded git repos)
+deep-research-reports/**/repos/

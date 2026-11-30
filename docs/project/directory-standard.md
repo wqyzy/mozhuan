@@ -3,7 +3,7 @@ title: 目录与文件归属规范
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 source: 项目内部
 tags: [directory, standard]
 ---
@@ -15,14 +15,19 @@ tags: [directory, standard]
 只允许以下全局文件和功能目录：
 
 - 文件：AGENTS.md、README.md、CLAUDE.md、GEMINI.md、.gitignore
-- 目录：.workbuddy/、docs/、game/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
+- 目录：.workbuddy/、.trae/、docs/、deep-research-reports/、game/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
 
 ## 目录职责
 
 | 目录 | 存放内容 | 禁止存放 |
 |---|---|---|
-| docs/project | 比赛、流程、技术栈、路线、决策、风险 | 原始大文件、构建产物 |
+| docs/project | 比赛、流程、技术栈、路线、决策、风险、项目评审 | 原始大文件、构建产物 |
+| docs/project/reviews | 项目级评审计划、独立审查与裁决 | 临时截图、未归档草稿 |
 | docs/design | GDD、玩法、关卡、经济、UI/UX | 未授权素材、临时截图 |
+| docs/design/game-design | 核心玩法与体验的版本包 | 具体剧情文本 |
+| docs/design/stories | 独立故事 ID 与剧情版本包 | 核心玩法规则 |
+| docs/design/analysis | 针对具体版本的审查、试玩和比较 | 未注明版本的分析 |
+| docs/design/templates | 版本、Episode、审查和变更模板 | 正式版本内容 |
 | docs/engineering | 架构、规范、构建、性能 | 游戏运行时代码 |
 | docs/validation | 测试计划、验收、试玩证据索引 | 无说明的截图堆 |
 | docs/research/competitor | 开源项目、竞品、工具链评估 | 无来源的项目宣传 |
@@ -30,8 +35,10 @@ tags: [directory, standard]
 | docs/research/platform | 抖音平台能力、运行时、审核、合规 | 未核实平台规则 |
 | docs/research/market | 用户、市场、趋势、选题调研 | 无样本的市场结论 |
 | docs/research/competition | 比赛规则、评分、提交物研究 | 未经官方确认的规则 |
+| deep-research-reports | 深度研究过程、evidence、review、终稿与引用 | 临时下载、缓存、无关脚本 |
 | docs/operations | 提交、发布、比赛运营 | 代码和原始素材 |
 | docs/templates | 可复用文档模板 | 一次性任务文档 |
+| .trae/specs | 多阶段交付规范、任务和验收清单 | 与当前交付无关的临时草稿 |
 | game | Cocos Creator 工程与引擎内资源 | 外部授权原件、比赛材料 |
 | assets-source | 外部原始素材、授权证明、资产台账 | 引擎可直接导入的散落文件 |
 | builds | 导出包、提交版本、校验和 | 临时编译缓存 |
@@ -62,6 +69,7 @@ tags: [directory, standard]
 ## 命名规范
 
 - 日期型文档：YYYY-MM-DD-主题.md
+- 来源后缀：历史日期型文档保留 `-by-trae`、`-QD-`、`-WB-` 等后缀用于追溯；新文档不再用工具名代替作者，统一在 frontmatter 的 source 和文首说明中记录真实来源与作者归属。
 - 长期文档：稳定英文短名，如 tech-stack.md
 - 素材：类型_主题_来源_日期，如 sfx_jump_self_20261129.wav
 - 构建：v版本号_日期_平台，如 v0.1.0_20261129_bytedance-minigame

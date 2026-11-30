@@ -1,21 +1,41 @@
 # 文档索引
 
+> 2026-11-29：完成作者归属、证据等级和官方规则治理；历史文件名保留，执行以 frontmatter 与 source-manifest 为准。
+
 所有正式文档遵循 docs/project/document-management.md。
+
+> 启动讨论先读：docs/research/2026-11-29-research-and-design-synthesis-by-trae.md（前期调研与设计汇总）；事实与来源以 docs/research/source-manifest.md 为准。
 
 ## project
 
-- competition-brief.md：比赛官方信息与待核实项
+- competition-brief.md：比赛官方信息与待核实项（官方链接已核验）
 - directory-standard.md：目录与文件归属规范
-- document-management.md：文档分类、命名、状态与审查要求
+- document-management.md：文档分类、命名、状态、作者归属与证据等级
 - workflow.md：AI 默认工作循环
 - tech-stack.md：技术栈与版本锁定
 - roadmap.md：阶段路线与退出条件
 - decision-log.md：关键决策记录
+- 2026-11-30-pre-development-discussion-minutes.md：开发前综合讨论纪要（完整演变）
+- 2026-11-30-q1-technical-framework-minutes.md：问题 1，技术框架与并行协作
+- 2026-11-30-q2-development-readiness-minutes.md：问题 2，整体开发构成准备度
+- 2026-11-30-q3-mvp-definition-minutes.md：问题 3，最小 MVP 定义
+- 2026-11-30-q4-cross-session-governance-minutes.md：问题 4，成功项目调研与跨会话治理
 - risk-register.md：风险与应对
+- STATUS.md：项目唯一现在时与会话交接
+- reviews/：项目级评审计划、独立审查与裁决
 
 ## design
 
-- game-design-document.md：游戏设计主文档
+- game-design-document.md：游戏设计稳定主入口
+- INDEX.md：游戏设计与剧情总索引
+- version-management.md：游戏设计与剧情版本管理规范
+- game-design/：核心玩法与体验版本线
+- stories/：独立故事版本线
+- analysis/：版本审查、试玩与比较
+- templates/：版本、Episode、审查和变更模板
+- 2026-11-29-traffic-and-virality-design-by-trae.md：高流量小游戏设计策略与传播基线（项目内部 AI 综合，证据等级 C）
+- 2026-11-29-traffic-and-human-motivation-analysis-QD-hungerG.md：小游戏流量与人性动机分析（QD 素材标签；项目内部 AI 综合，证据等级 C）
+- 2026-11-29-traffic-psychology-leverage-analysis-by-wb-hy4-flash.md：功利视角流量心理杠杆分析（WB 素材标签；项目内部 AI 综合，证据等级 C/D）
 
 ## engineering
 
@@ -29,16 +49,23 @@
 - test-plan.md：测试计划
 - acceptance-checklist.md：验收清单
 - playtest-report.md：试玩报告模板
+- 2026-11-29-documentation-governance-validation.md：前期资料治理验收记录
 
 ## research
 
 - README.md：调研分类与索引
-- source-manifest.md：外部研究产物归档清单
+- 2026-11-29-research-and-design-synthesis-by-trae.md：前期调研与设计汇总（项目内部 AI 综合；启动讨论稿）
+- 2026-11-29-ai-game-dev-ecosystem-research-by-wb-hy4-flash.md：AI 游戏开发生态综合调研（WB 素材标签；项目内部 AI 综合，证据等级 B/C/D）
+- 2026-11-29-trae-ai-game-development-research-summary-QD-hungerG.md：TRAE 抖音小游戏 AI 全流程开发调研总结（QD 素材标签；项目内部 AI 综合，证据等级 B/C）
+- source-manifest.md：项目资料与来源清单（官方来源、外部归档、AI 衍生文档与证据等级）
 - competitor/：开源项目与竞品评估
 - tech-stack/：引擎、技术路线与 AI 学习方法
 - platform/：抖音平台能力与合规
 - market/：用户、市场与趋势
-- competition/：比赛规则与评分研究
+- competition/2026-11-29-official-rules-verification.md：官方规则核验与 9 方向提取
+- competition/2026-11-29-trae-official-9-directions.jpeg：官方 9 方向原图
+- 2026-11-30-cross-session-governance-research.md：跨会话 AI 开发治理调研结果
+- 2026-11-30-addictive-minigame-design-summary.md：抖音类小游戏留存与重复可玩性调研摘要
 - sources.md：来源层级与初始官方入口
 
 ## operations

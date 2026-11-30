@@ -3,7 +3,7 @@ title: 技术栈与版本锁定
 status: draft
 owner: AI
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 source: 项目内部
 tags: [tech-stack, version]
 ---
@@ -17,9 +17,9 @@ tags: [tech-stack, version]
 | 游戏引擎 | Cocos Creator | 3.8.x，确切版本 TBD | 待安装 |
 | 脚本语言 | TypeScript | 跟随 Cocos Creator | 待确认 |
 | 目标平台 | 抖音小游戏 | bytedance-minigame | 待验证 |
-| 版本控制 | Git | 本机版本 TBD | 待初始化 |
+| 版本控制 | Git | 本机版本 TBD | 已初始化，main 分支；工作树有未提交改动 |
 | 物理 | Cocos 2D 内置物理 | 跟随引擎 | 待确认 |
-| UI | Cocos UI | 跟随引擎 | 待确认 |
+| UI | Cocos UI | 跟随引擎 | 允许编辑器配置场景、UI 和动画 |
 
 ## 辅助栈
 
@@ -28,6 +28,13 @@ tags: [tech-stack, version]
 | 抖音官方 JavaScript/Canvas | 理解平台运行时和最小原型 | 不作为复杂工程主栈 |
 | Phaser 3 | Web/H5 玩法原型 | 不能直接视为抖音包 |
 | Godot 4 | PC/Web 2D 对照 | 非抖音主路径 |
+
+## 创作方式
+
+- 玩法逻辑：TypeScript 代码实现，保持与渲染层解耦。
+- 场景、UI、动画：允许使用 Cocos Creator 编辑器配置。
+- 编辑器自动化：MCP 可作为辅助手段，但不作为项目唯一依赖。
+- 多会话协作：同一场景、预制体或动画文件同一时间只允许一个写入者；逻辑代码按模块并行。
 
 ## 版本记录规则
 
