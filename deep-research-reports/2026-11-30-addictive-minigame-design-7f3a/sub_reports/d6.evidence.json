@@ -1,0 +1,1026 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d6",
+  "headline": "《魔砖》的合规边界：现行规则明确禁止付费随机抽取、涉赌素材与误导广告，免费局内随机玩法规则未逐项明确、需平台预审、不等于许可；未成年人时段、实名、适龄、模式联动与隐私义务独立于成年玩家的健康留存设计，且仍有草案状态与若干平台条款待确认。",
+  "key_findings": [
+    {
+      "finding": "未成年人保护形成“法规—部门指南—平台规范”三层：2021年通知锁定周五、周六、周日及法定节假日20—21时1小时与全员实名，2024年施行的《未成年人网络保护条例》追加防沉迷制度、适龄提示、未成年人模式与电子身份认证，2024年11月《移动互联网未成年人模式建设指南》进一步要求终端—应用—分发平台三方联动、应用侧不得提供诱导沉迷的产品和服务。",
+      "claim_ids": [
+        "d6.c1",
+        "d6.c2",
+        "d6.c3",
+        "d6.c19",
+        "d6.c20",
+        "d6.c21",
+        "d6.c22"
+      ]
+    },
+    {
+      "finding": "平台红线集中在激励广告与分享：抖音禁止把激励视频作为关卡解锁前置条件、启动后前30秒禁插屏且各类广告间隔60秒，并禁止在“砸金蛋/开宝箱/奖励翻倍”点击过程中弹出广告；微信经小游戏特别规范确认小程序运营规范适用于小游戏，禁止强制、暗示、利益诱导、无深度互动获利与概率性收益分享，利诱分享过多触发频率限制。",
+      "claim_ids": [
+        "d6.c5",
+        "d6.c6",
+        "d6.c7",
+        "d6.c10",
+        "d6.c11",
+        "d6.c26",
+        "d6.c29",
+        "d6.c30"
+      ]
+    },
+    {
+      "finding": "随机玩法红线以“投入法定货币或虚拟货币获取随机产品和服务”为共同核心：微信明确列举老虎机、扎金花、梭哈、百家乐、21点、赌马等涉赌玩法或素材并禁用户间定向转移道具，抖音禁止赌博功能及扎金花、梭哈、百家乐、21点、赌马等宣扬赌博的方式、两平台均禁收取与游戏输赢相关佣金，微信另禁现金红包提现设附加条件；抖音另要求抽奖环节公示抽取概率与奖品金额、请勿设计现金奖励运营活动；法律层所引两高解释条文（法释〔2005〕3号，tertiary来源、官方文本待复核）载明不以营利为目的的少量财物输赢娱乐活动不以赌博论处，赌资按投注点数或虚拟物品购买所需资金认定，具体适用仍待官方文本核验。",
+      "claim_ids": [
+        "d6.c8",
+        "d6.c9",
+        "d6.c12",
+        "d6.c13",
+        "d6.c27",
+        "d6.c31",
+        "d6.c32",
+        "d6.c33"
+      ]
+    },
+    {
+      "finding": "隐私义务随数据流扩展：仅保存不含身份信息的本地分数可走微信“未处理个人信息”承诺路径，读取昵称、头像、好友关系即进入标准API的隐私披露与授权范围，非标准API处理个人信息同样需要声明，用户拒绝时不得阻断主流程；抖音侧同步要求未经授权不得获取昵称头像与设备权限。",
+      "claim_ids": [
+        "d6.c14",
+        "d6.c15",
+        "d6.c16",
+        "d6.c17",
+        "d6.c28"
+      ]
+    },
+    {
+      "finding": "已核实规则需分层表述：2026年9月《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》截至取证日仅为征求意见稿（意见反馈截止2026年10月17日、施行日期留空）；平台侧已核实的是抖音适龄提示申报入口与分段规则、微信小游戏特别规范的适龄提示与未成年人防沉迷系统要求；其余待确认事项未由本文件 claims 派生，以 writing_context 登记为准。",
+      "claim_ids": [
+        "d6.c34",
+        "d6.c25",
+        "d6.c30"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d6.c1",
+      "text": "国家新闻出版署2021年通知（国新出发〔2021〕14号）规定，所有网络游戏企业仅可在周五、周六、周日和法定节假日每日20时至21时向未成年人提供1小时网络游戏服务，其他时间不得以任何形式提供服务。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_time_limit",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "nppa_2021_notice",
+          "snippet": "所有网络游戏企业仅可在周五、周六、周日和法定节假日每日20时至21时向未成年人提供1小时网络游戏服务，其他时间均不得以任何形式向未成年人提供网络游戏服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c2",
+      "text": "同一通知要求所有网络游戏接入国家新闻出版署网络游戏防沉迷实名验证系统，所有用户使用真实有效身份信息注册登录，以任何形式（含游客体验模式）向未实名用户提供服务均在禁止之列。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "realname_requirement",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "nppa_2021_notice",
+          "snippet": "所有网络游戏必须接入国家新闻出版署网络游戏防沉迷实名验证系统，所有网络游戏用户必须使用真实有效身份信息进行游戏账号注册并登录网络游戏，网络游戏企业不得以任何形式（含游客体验模式）向未实名注册和登录的用户提供游戏服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c3",
+      "text": "自2024年1月1日起施行的《未成年人网络保护条例》（国务院令第766号）要求网络产品和服务提供者建立健全防沉迷制度、不得向未成年人提供诱导其沉迷的产品和服务、及时修改可能造成沉迷的内容功能和规则并每年公布防沉迷情况；网络游戏服务提供者还应落实适龄提示要求，按年龄阶段对游戏产品分类并在下载、注册、登录界面显著提示。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "age_rating_and_health",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "《未成年人网络保护条例》已经2023年9月20日国务院第15次常务会议通过，现予公布，自2024年1月1日起施行。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "网络产品和服务提供者应当建立健全防沉迷制度，不得向未成年人提供诱导其沉迷的产品和服务，及时修改可能造成未成年人沉迷的内容、功能和规则，并每年向社会公布防沉迷工作情况，接受社会监督。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "网络游戏服务提供者应当落实适龄提示要求，根据不同年龄阶段未成年人身心发展特点和认知能力，通过评估游戏产品的类型、内容与功能等要素，对游戏产品进行分类，明确游戏产品适合的未成年人用户年龄阶段，并在用户下载、注册、登录界面等位置予以显著提示。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c4",
+      "text": "《未成年人网络保护条例》要求网络游戏、网络直播、网络音视频、网络社交等网络服务提供者为不同年龄阶段未成年人设置未成年人模式，在使用时段、时长、功能和内容等方面按国家规定和标准提供服务，并以醒目便捷方式为监护人提供时间管理、权限管理、消费管理等功能。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_mode_guardian_controls",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "网络游戏、网络直播、网络音视频、网络社交等网络服务提供者应当针对不同年龄阶段未成年人使用其服务的特点，坚持融合、友好、实用、有效的原则，设置未成年人模式，在使用时段、时长、功能和内容等方面按照国家有关规定和标准提供相应的服务，并以醒目便捷的方式为监护人履行监护职责提供时间管理、权限管理、消费管理等功能。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c5",
+      "text": "抖音小游戏行为规范禁止把观看激励视频广告作为关卡解锁的前置条件，也禁止不看广告就无法正常体验游戏，以及同一奖励累计观看多个广告才能获取。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "rewarded_ad_boundary",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "禁止将观看激励视频广告作为关卡解锁的前置条件，出现不看广告不能正常体验游戏的情况；广告观看完毕收益符实，禁止出现观看多次激励视频广告才能获取一次奖励的情况。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c6",
+      "text": "抖音小游戏行为规范对激励视频的触发和呈现设有明确限制：按钮须有视频广告标识，禁止未经允许直接触发、隐藏不看按钮、利用连续点击造成误触，并禁止关闭按钮延迟超过3秒出现。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "rewarded_ad_boundary",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "触发广告的按钮上需增加明显的视频广告标识或相关文字提示；禁止未经用户允许直接触发广告；禁止出现隐藏不看广告按钮，导致用户误触广告；禁止设计需要连续点击的游戏按钮，利用惯性点击导致用户误触广告；禁止关闭广告按钮延迟超 3S 出现。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c7",
+      "text": "抖音小游戏行为规范规定小游戏启动后的前30秒不能展示插屏广告，两次插屏广告之间以及插屏与激励视频之间均需间隔60秒。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ad_frequency",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "小游戏启动后的前30s，不能展示插屏广告。两次插屏广告之间需要间隔60s；插屏广告与激励视频广告之间需要间隔60s。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c8",
+      "text": "抖音小游戏行为规范禁止提供或宣扬赌博功能，列举扎金花、梭哈、百家乐、21点、赌马等方式，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取产品和服务。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "random_gacha_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "不得提供赌博或者宣扬赌博的功能，不得出现扎金花、梭哈、百家乐、21 点、赌马等宣扬赌博的方式；不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c9",
+      "text": "抖音小游戏行为规范禁止收取或以虚拟货币等方式变相收取与游戏输赢相关的佣金；微信小游戏特别规范也禁止用户间可直接或间接定向转移道具、禁止币商信息，并禁止同类抽头。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "random_gacha_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "不得收取或以“虚拟货币”等方式变相收取与游戏输赢相关的佣金。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "不得提供用户间可直接或间接定向转移道具的功能；不得出现任何币商相关信息等。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "不得收取或以“虚拟货币”等方式变相收取与游戏输赢相关的佣金。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c10",
+      "text": "抖音小游戏行为规范禁止以奖励或其他方式强制或诱导用户把游戏分享至好友、群或其他渠道；一经发现将根据违规程度进行限制相关接口能力至下架处理。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "share_inducement",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "小游戏中不得存在滥用分享能力的行为，包括但不限于：以奖励或其他方式，强制或诱导用户将游戏分享至好友、群、或其他渠道",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "一经发现将根据违规程度进行限制相关接口能力至下架处理",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c11",
+      "text": "微信小程序运营规范（小游戏特别规范明确小游戏须同时遵守）禁止强制分享、暗示分享、利益诱导分享至朋友圈，禁止无深度互动诱导分享（分享后无需互动或无需深度互动即可获得利益）和以概率事件或不确定获利结果诱导分享；“利益”含现金奖励、实物奖品与虚拟奖品（红包、优惠券、代金券、积分、话费等），利诱分享次数过多将触发频率限制。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "share_inducement",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "小程序中不得存在滥用分享违规行为，不得强制用户分享、暗示用户分享，不得利益诱导分享至朋友圈，利益分享活动不得出现活动规则不明确、误导用户、无深度互动等类违规行为，其中“利益”包括但不限于：现金奖励、实物奖品、虚拟奖品（红包、优惠券、代金券、积分、话费、流量、信息等）",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "无深度互动诱导分享：以分享后无需互动或无需深度互动即可获得利益的方式诱导分享至群或好友，“深度互动“是指被分享者理解被分享内容并主动参与活动或业务流程，从而执行的进入页面、点击等一系列相关操作。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "分享收益存在概率性：在小程序分享活动流程中以概率事件或者不确定的获利结果诱导用户进行分享。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "如小程序分享存在利诱行为，且一段时间内分享次数过多，将触发频率限制。触发频率限制后，一段时间内新增分享页面将被限制访问。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "一经发现将根据违规程度，对小程序限制活动页面、限制分享能力或朋友圈二维码识别能力直至下架封号处理。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c12",
+      "text": "微信小游戏特别规范（3.2.5 游戏功能）禁止提供赌博或宣扬赌博的功能，列举老虎机、扎金花、梭哈、百家乐、21点、赌马等涉赌玩法或素材，禁止用户间可直接或间接定向转移道具，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取小游戏产品和服务。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "random_gacha_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "不得提供赌博或宣扬赌博的功能，包括但不限于不得出现老虎机、扎金花、梭哈、百家乐、21点、赌马等涉赌玩法或素材；不得提供用户间可直接或间接定向转移道具的功能；不得出现任何币商相关信息等。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c13",
+      "text": "抖音小游戏行为规范规定游戏中出现抽奖环节时需在抽奖界面对奖品抽取概率进行公示、明确奖品具体金额，且奖励环节不可引导至线下。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "random_reward_disclosure",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "如游戏中出现抽奖环节，为避免用户对抽奖公平性质疑，需在抽奖界面对奖品抽取概率进行公示；游戏中出现的抽奖环节，需在抽奖界面明确奖品具体金额；游戏中的奖励环节不可引导至线下。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c14",
+      "text": "微信小游戏隐私合规指南把昵称、头像、手机号和微信朋友关系列为用户个人信息；开发者若未处理任何用户个人信息，可在后台确认承诺未处理，否则须配置隐私政策并完成授权交互与授权结果上报。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "privacy_scope",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "用户个人信息是指：以电子或者其他方式记录的与已识别或者可识别的自然人有关的各种信息，不包括匿名化处理后的信息，例如用户昵称、头像、手机号、微信朋友关系等。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "如果自查没有处理任何用户个人信息，只需前往「MP 设置-服务内容声明-用户隐私保护指引-确认承诺未处理用户任何信息」，无需关注后续流程。如果有处理用户个人信息，则需前往「MP 设置-服务内容声明-用户隐私保护指引-更新」配置隐私政策，并按流程完成步骤三和步骤四。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c15",
+      "text": "微信小游戏隐私合规指南要求在处理用户个人信息前的恰当时机展示隐私政策并询问用户意见；通过非标准API（非wx API方式，如自定义表单）处理个人信息需开发者自行适配、同样在《用户隐私保护指引》中声明披露；用户拒绝隐私政策时建议做好兼容、避免阻断游戏进程。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "privacy_authorization",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "在游戏内的恰当时机（此时机须在处理用户个人信息之前）展示隐私政策，询问用户意见。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "泛指游戏内所有通过非 wx API 的方式处理用户个人信息的行为。如游戏内通过自定义表单处理用户个人信息，需要开发者自行适配，并在处理用户信息之前的任意时机通过调用请求用户同意隐私政策。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "通过非标准 API 的方式处理用户个人信息的行为也需要进行声明，即通过“增加其他自定义信息类型”进行披露。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "若用户拒绝隐私政策，建议做好用户兼容，避免阻断游戏进程。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c16",
+      "text": "《未成年人网络保护条例》禁止个人信息处理者强制要求未成年人或其监护人同意非必要的个人信息处理行为，也不得因其不同意处理非必要个人信息或撤回同意而拒绝提供基本功能服务。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "data_minimization",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "个人信息处理者应当严格遵守国家网信部门和有关部门关于网络产品和服务必要个人信息范围的规定，不得强制要求未成年人或者其监护人同意非必要的个人信息处理行为，不得因为未成年人或者其监护人不同意处理未成年人非必要个人信息或者撤回同意，拒绝未成年人使用其基本功能服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c17",
+      "text": "仅保存不关联身份信息的本地最高分，与读取昵称头像、好友关系或上传分享战绩属于不同的数据处理范围：前者可落在微信“未处理任何用户个人信息”的承诺路径，后者进入标准API的隐私披露、授权与上报义务范围。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "local_highscore_privacy",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "用户个人信息是指：以电子或者其他方式记录的与已识别或者可识别的自然人有关的各种信息，不包括匿名化处理后的信息，例如用户昵称、头像、手机号、微信朋友关系等。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "如果自查没有处理任何用户个人信息，只需前往「MP 设置-服务内容声明-用户隐私保护指引-确认承诺未处理用户任何信息」，无需关注后续流程。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_privacy_2026",
+          "snippet": "微信朋友关系 wx.getFriendCloudStorage 、wx.getGroupCloudStorage 、wx.getGroupInfo 、wx.getPotentialFriendList 、wx.getUserCloudStorageKeys、GameServerManager.getFriendsStateData",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "不得强制要求未成年人或者其监护人同意非必要的个人信息处理行为，不得因为未成年人或者其监护人不同意处理未成年人非必要个人信息或者撤回同意，拒绝未成年人使用其基本功能服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c18",
+      "text": "微信小游戏特别规范要求在游戏开始前于画面显著位置全文登载《健康游戏忠告》，并禁止广告遮挡“开始/继续游戏”等功能按钮、禁止以“狂点宝箱”等方式误导点击广告。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "healthy_experience",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "在游戏开始前，必须在画面的显著位置全文登载《健康游戏忠告》。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "请采用符合用户体验的方式展示广告，广告不可遮挡“开始/继续游戏“等功能按钮；不可欺骗、误导用户点击广告，包括但不限于用户点击“开始/继续游戏”“狂点宝箱”等功能按钮时却打开广告、“开始/继续游戏”等功能按钮或广告位置等发生漂移，导致用户误点广告。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c19",
+      "text": "《未成年人网络保护条例》第四十六条要求网络游戏服务提供者通过统一的未成年人网络游戏电子身份认证系统等必要手段验证未成年人用户真实身份信息，并规定网络产品和服务提供者不得为未成年人提供游戏账号租售服务。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "realname_requirement",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "state_council_2023_regulation",
+          "snippet": "网络游戏服务提供者应当通过统一的未成年人网络游戏电子身份认证系统等必要手段验证未成年人用户真实身份信息。网络产品和服务提供者不得为未成年人提供游戏账号租售服务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c20",
+      "text": "2024年11月15日发布的《移动互联网未成年人模式建设指南》面向移动智能终端、移动互联网应用程序和应用程序分发平台，提出未成年人模式在使用时段、时长、内容和功能等方面的总体方案，适用于未成年人模式的研发、建设、运营和管理，并依据《网络安全法》《个人信息保护法》《未成年人保护法》《未成年人网络保护条例》等法律法规制定。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_mode_guide",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "本指南主要面向移动智能终端、移动互联网应用程序（以下简称“应用程序”）、移动互联网应用程序分发平台（以下简称“应用程序分发平台”），提出未成年人模式建设的总体方案，具体包括使用时段、时长、内容和功能等方面，适用于未成年人模式的研发、建设、运营和管理。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "按照《中华人民共和国网络安全法》《中华人民共和国个人信息保护法》《中华人民共和国未成年人保护法》《未成年人网络保护条例》等法律、行政法规，以及有关规定，制定本指南。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c21",
+      "text": "指南要求未成年人模式下移动智能终端、应用程序和应用程序分发平台通过必要接口和数据共享实现三方联动，提供时间管理、内容管理、权限管理等功能；未成年人模式具有自动切换功能，终端一键启动或退出后，应用程序与分发平台自动同步切换。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_mode_linkage",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "移动智能终端、应用程序、应用程序分发平台之间通过必要接口和数据共享，实现三方联动，提供未成年人模式时间管理、内容管理、权限管理等功能。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "未成年人模式具有自动切换功能。在移动智能终端一键启动/退出未成年人模式后，应用程序、应用程序分发平台自动同步切换。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c22",
+      "text": "指南对应用程序提供者设定功能限制：不得向未成年人提供诱导其沉迷的产品和服务，及时修改可能造成未成年人沉迷的内容、功能和规则；网络游戏应当按照国家有关规定和标准健全完善防沉迷措施，避免未成年人接触可能影响其身心健康的游戏内容或者游戏功能。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "minor_mode_app_duties",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "不得向未成年人提供诱导其沉迷的产品和服务，及时修改可能造成未成年人沉迷的内容、功能和规则。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "网络游戏应当按照国家有关规定和标准，健全完善防沉迷措施，避免未成年人接触可能影响其身心健康的游戏内容或者游戏功能。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c23",
+      "text": "指南的使用时长管理由移动智能终端侧执行：面向不满16周岁用户的未成年人模式默认推荐使用总时长不超过1小时，16周岁以上不满18周岁不超过2小时；连续使用超过30分钟应发出休息提醒；每日22时至次日6时默认不向未成年人提供服务；必要基本功能、通信服务、备案网课与家长自定义豁免的应用程序不受上述限制。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_mode_duration",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "移动智能终端应当为不同年龄段的未成年人用户提供差异化的使用时长管理服务。当超过每日推荐使用时限，除特定必要应用程序和家长自定义豁免的应用程序外，其他应用程序默认暂停使用。（1）在面向不满16周岁用户的未成年人模式中，默认推荐使用总时长不超过1小时，同时提供家长豁免操作；（2）在面向16周岁以上不满18周岁用户的未成年人模式中，默认推荐使用总时长不超过2小时，同时提供家长豁免操作；（3）在未成年人模式下，当未成年人用户连续使用移动智能终端时长超过30分钟，移动智能终端应当发出休息提醒；（4）在未成年人模式下，移动智能终端每日22时至次日6时期间默认不向未成年人提供服务，同时提供家长豁免操作",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "以下功能和业务不受上述使用时长和时间段限制：保障移动智能终端硬件和操作系统正常运行的必要基本功能，如系统内核应用、蓝牙、GPS等；保障未成年人人身财产安全和必要通联需求的产品和服务，如短信、通话、语音、联系人等基本通信产品和服务；为未成年人提供教育服务的应用软件：在有关主管部门备案的，为未成年人提供网课等教育服务的产品和服务；家长自定义设置可被豁免的应用程序。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c24",
+      "text": "指南要求应用程序提供者为未成年人打造专属内容池并按年龄阶段推荐适龄内容（如8周岁以上不满12周岁推荐含具有正向引导意义的娱乐性内容），应用程序分发平台应科学评估应用程序适龄范围并在显著位置标注推荐年龄。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_mode_age_content",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "在未成年人模式下，应用程序提供者应当为未成年人打造专属内容池，方便未成年人获取丰富、健康、有益的信息内容。根据不同年龄阶段未成年人身心发展特点和认知能力，推荐适龄优质内容：不满3周岁：推荐儿歌、启蒙教育等亲子陪伴类内容，建议以音频为主；3周岁以上不满8周岁：推荐启蒙教育、兴趣素养、通识教育等内容；8周岁以上不满12周岁：推荐通识教育、知识科普、生活技能、具有正向引导意义的娱乐性内容和适合本年龄段认知能力的新闻资讯等",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "govcn_minor_mode_guide_2024",
+          "snippet": "科学评估应用程序适龄范围，并在显著位置标注应用程序推荐年龄。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c25",
+      "text": "抖音小游戏适龄提示由开发者在后台【设置】-「基础设置」-「小游戏适龄提示」入口提交适龄年龄分段和适龄说明，平台提示避免游戏被下架或主体被监管行政处罚；分段规则中恐怖类或含情侣/恋爱/婚恋系统的游戏必须默认16+，休闲游戏优先参考8+（需同时满足无陌生人自由社交、画面简约卡通、无复杂剧情人物关系等6条），不同时满足16+与8+判定标准的为12+。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_age_rating_filing",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "douyin_right_age",
+          "snippet": "字节小游戏已统一上线相应能力，请开发者及时登陆后台，依照游戏实际具体情况，提交游戏相应适龄年龄分段和适龄说明，避免游戏被下架或主体被监管进行行政处罚。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_right_age",
+          "snippet": "开发者平台：【设置】-「基础设置」-「小游戏适龄提示」",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_right_age",
+          "snippet": "恐怖类游戏、或游戏中有情侣/恋爱/婚恋系统的（不得向未成年人开放），必须默认选择 16+",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_right_age",
+          "snippet": "同时满足下述 6 条，即最终分段：8+（休闲游戏优先参考项）",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_right_age",
+          "snippet": "如同时不满足 16+和 8+的判定标准，即最终分段：12+",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c26",
+      "text": "抖音小游戏行为规范禁止设计未经用户允许的恶意触发广告点击行为，明确列举按钮移位、广告忽然遮挡、用户在点击过程中（砸金蛋/开宝箱/奖励翻倍）突然出现广告等误导点击广告的情形。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "rewarded_ad_boundary",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "不可设计未经用户允许，恶意触发广告点击的行为：包含按钮移位、广告忽然遮挡、设计用户在点击过程中（砸金蛋/开宝箱/奖励翻倍）突然出现广告等误导点击广告等行为",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c27",
+      "text": "抖音小游戏行为规范请勿在游戏中设计现金奖励相关的运营活动，要求实物奖品金额符合规范且用户可实际获取，建议控制在200元以内，话费等奖励建议控制在50元以内；此类违规一经发现将下架该小游戏。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "random_reward_disclosure",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "请勿在游戏中设计现金奖励相关的运营活动；实物奖品金额应符合规范，并且用户可实际获取奖品，建议控制 200 元以内，话费等奖励建议控制 50 元以内",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "一经发现则下架该小游戏，后续再有类似行为的，将对小游戏永久封禁处理。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c28",
+      "text": "抖音小游戏用户隐私和数据规范要求开发者取得终端用户明确授权同意后合理收集、存储、使用、共享、披露个人数据；不可在游戏内恶意采集第三方用户个人信息（包括手机号、身份证号、生日、住址等），未经用户授权不得私自获取用户昵称、头像，未经授权不得获取地理位置、相册、摄像头等设备权限。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_privacy_rules",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "开发者应遵守法律法规的规定、字节跳动旗下产品/平台的关于“用户个人信息保护”条款及《隐私政策》的内容及相关规范和规则，应取得终端用户的明确授权同意，合理收集、存储、使用、共享、披露其他用户个人数据或信息。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "不可在游戏内恶意采集第三方用户个人信息，收集用户密码或者用户个人信息（包括但不限于，手机号、身份证号、生日、住址等）；未经用户授权，不得私自获取用户的昵称、头像等个人信息；未经用户授权，不得私自获取包括但不限于用户的地理位置、相册、摄像头等设备权限",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c29",
+      "text": "抖音小游戏行为规范限制消息通知与关注能力：不得滥用订阅消息骚扰用户或进行广告营销，不得滥用客服消息；不得强制或诱导关注抖音账号，诱导关注后无需更多深度操作即可获得现金、实物或虚拟奖品（金币、优惠券、积分等）属违规。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "messaging_follow_limits",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "小游戏不得滥用订阅消息，包括但不限于利用订阅消息骚扰用户或广告营销",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_behavior_2025",
+          "snippet": "诱导关注后无需更多深度操作即可获得奖励，包括但不限于现金，实物奖品，虚拟奖品（金币、优惠券、活动代金卡、积分、话费、流量、信息等）",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c30",
+      "text": "微信小游戏特别规范适用于选择小程序游戏类目的游戏，小游戏开发者除遵守小程序运营规范外还应遵守特别规范；其3.6未成年人保护条款要求开发者结合游戏情况在游戏界面增加适龄提示、实施未成年人防沉迷系统等，3.2.6另要求在游戏开始前设置专门页面标明游戏著作权人、出版服务单位、批准文号、出版物号等经批准的信息。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "wechat_minigame_scope",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "小游戏指选择小程序游戏类目并提供游戏服务的小程序。如果你是小游戏开发者，除需全部遵守以上小程序的运营规范外，你还应同时遵守以下小游戏特别规范内容",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "你应该采取各项措施切实保护未成年人合法权益，包括但不限于结合游戏情况，在游戏界面增加适龄提示、实施未成年人防沉迷系统等。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "在游戏开始前、《健康游戏忠告》后，设置专门页面，标明游戏著作权人、出版服务单位、批准文号、出版物号等经国家新闻出版广电总局批准的信息，并严格按照已批准的内容出版运营。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c31",
+      "text": "微信小游戏特别规范禁止游戏内现金红包奖励或类似现金奖励提现玩法设置任何附加条件，包括要求用户分享或查看视频广告、限额提现、限期到账以及使用非小游戏场景（关注公众号、下载App）提现；违规则封禁被搜索、分享、跳转能力3—30天直至永久下架。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "random_gacha_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "游戏内带有现金红包奖励或类似现金奖励提现玩法的，打开红包或提现环节不得设置任何附加条件，包括但不限于要求用户分享或查看视频广告、限额提现（如“红包余额满10元即可提现”）、限期到账、以及使用非小游戏场景提现（包括但不限于关注公众号、下载APP提现等）。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "一经发现，将根据违规程度对该小游戏封禁被搜索、分享、跳转能力3-30天直至永久下架处理。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c32",
+      "text": "最高人民法院、最高人民检察院、公安部《关于办理网络赌博犯罪案件适用法律若干问题的意见》（公通字〔2010〕40号）将建立赌博网站并接受投注、建立赌博网站提供给他人组织赌博、为赌博网站担任代理并接受投注、参与赌博网站利润分成认定为刑法第三百零三条第二款“开设赌场”行为；赌资数额按网络上投注或赢取的点数乘以每一点实际代表的金额认定，将资金兑换为虚拟货币、游戏道具等虚拟物品用作筹码投注的，按购买该虚拟物品所需资金数额或实际支付资金数额认定。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "gambling_legal_elements",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "gambling_opinion_2010",
+          "snippet": "利用互联网、移动通讯终端等传输赌博视频、数据，组织赌博活动，具有下列情形之一的，属于刑法第三百零三条第二款规定的“开设赌场”行为：（一）建立赌博网站并接受投注的；（二）建立赌博网站并提供给他人组织赌博的；（三）为赌博网站担任代理并接受投注的；（四）参与赌博网站利润分成的。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gambling_opinion_2010",
+          "snippet": "赌资数额可以按照在网络上投注或者赢取的点数乘以每一点实际代表的金额认定。对于将资金直接或间接兑换为虚拟货币、游戏道具等虚拟物品，并用其作为筹码投注的，赌资数额按照购买该虚拟物品所需资金数额或者实际支付资金数额认定。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c33",
+      "text": "所引两高《关于办理赌博刑事案件具体应用法律若干问题的解释》（法释〔2005〕3号）条文显示：以营利为目的在计算机网络上建立赌博网站或者为赌博网站担任代理接受投注，属于刑法第三百零三条规定的“开设赌场”；不以营利为目的、进行带有少量财物输赢的娱乐活动等情形不以赌博论处；本次该解释文本取自非官方转载页（tertiary，官方文本待复核），条文对免费局内随机玩法是否适用未经官方文本核验。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "gambling_legal_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "gambling_interpretation_2005",
+          "snippet": "第二条 以营利为目的，在计算机网络上建立赌博网站，或者为赌博网站担任代理，接受投注的，属于刑法第三百零三条规定的“开设赌场”。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gambling_interpretation_2005",
+          "snippet": "第九条 不以营利为目的，进行带有少量财物输赢的娱乐活动，以及提供棋牌室等娱乐场所只收取正常的场所和服务费用的经营行为等，不以赌博论处。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gambling_opinion_2010",
+          "snippet": "为依法惩治网络赌博犯罪活动，根据《中华人民共和国刑法》、《中华人民共和国刑事诉讼法》和《最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释》等有关规定，结合司法实践，现就办理网络赌博犯罪案件适用法律的若干问题，提出如下意见",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c34",
+      "text": "国家互联网信息办公室2026年9月18日就《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》公开征求意见，反馈截止2026年10月17日；草案共25条且施行日期留空，其中规定网络服务提供者不得向未成年人提供诱导沉迷等危害身心健康的网络服务、向未满16周岁未成年人提供网络游戏服务应当通过未成年人模式提供、不得设置诱导未成年人沉迷或过度消费的算法模型、提供未成年人模式者应向省级网信部门备案。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "minor_draft_status",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "cac_draft_2026",
+          "snippet": "国家互联网信息办公室组织起草了《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》，现向社会公开征求意见。意见反馈截止日期为2026年10月17日。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cac_draft_2026",
+          "snippet": "（三）诱导未成年人沉迷等危害或者可能严重影响未成年人身心健康的网络服务；",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cac_draft_2026",
+          "snippet": "网络服务提供者向未满十六周岁的未成年人提供下列网络服务的，应当通过未成年人模式提供：（一）网络音视频服务、网络直播发布服务以外的其他网络直播服务、网络游戏服务；",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cac_draft_2026",
+          "snippet": "不得设置诱导未成年人用户情感依赖、沉迷以及过度消费等的算法模型。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cac_draft_2026",
+          "snippet": "本规定自2026年 月 日起施行。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d6.c35",
+      "text": "微信小游戏特别规范3.2.7（信息安全）要求小游戏具备内容安全管控机制，确保小游戏提供内容及用户产生内容符合相关法律法规的要求；小程序运营规范2.5.18（内容安全）要求调用内容安全检测接口校验文本/图片是否含有敏感内容，并将平台内用户发布内容未设违法违规内容过滤机制的UGC平台类小程序列为违规情形，小游戏开发者除特别规范外还须同时遵守该运营规范。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ugc_content_security",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "小游戏需具备内容安全管控机制，确保小游戏提供内容及用户产生内容符合相关法律法规的要求。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "小程序涉及未设置过滤违法、违规等不当信息内容的机制。必须调用内容安全检测接口校验文本/图片是否含有敏感内容，提升信息安全防护能力，降低被恶意利用导致传播恶意内容的风险。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "UGC 平台类小程序，小程序为平台工具类，违规信息均为平台内用户发布，平台未对用户发布内容设置违法违规内容过滤机制。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wechat_rules_2026",
+          "snippet": "小游戏指选择小程序游戏类目并提供游戏服务的小程序。如果你是小游戏开发者，除需全部遵守以上小程序的运营规范外，你还应同时遵守以下小游戏特别规范内容",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nppa_2021_notice",
+      "url": "https://www.nppa.gov.cn//xxfb/tzgs/202108/t20210830_666285.html",
+      "title": "关于进一步严格管理 切实防止未成年人沉迷网络游戏的通知（国新出发〔2021〕14号）",
+      "quality": "primary",
+      "published_at": "2021-08-30"
+    },
+    {
+      "id": "state_council_2023_regulation",
+      "url": "https://www.gov.cn/zhengce/content/202310/content_6911288.htm",
+      "title": "未成年人网络保护条例（国务院令第766号）_中国政府网",
+      "quality": "primary",
+      "published_at": "2023-10-24"
+    },
+    {
+      "id": "douyin_behavior_2025",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+      "title": "小游戏行为规范_抖音开放平台",
+      "quality": "primary",
+      "published_at": "2025-10-23"
+    },
+    {
+      "id": "douyin_right_age",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/right-age",
+      "title": "小游戏适龄提示分段表_抖音开放平台",
+      "quality": "primary"
+    },
+    {
+      "id": "wechat_rules_2026",
+      "url": "https://developers.weixin.qq.com/minigame/product/",
+      "title": "微信小程序平台运营规范（含小游戏特别规范）",
+      "quality": "primary",
+      "published_at": "2026-11-03"
+    },
+    {
+      "id": "wechat_privacy_2026",
+      "url": "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+      "title": "小游戏隐私合规开发指南",
+      "quality": "primary",
+      "published_at": "2026-11-06"
+    },
+    {
+      "id": "govcn_minor_mode_guide_2024",
+      "url": "https://www.gov.cn/lianbo/bumen/202411/content_6987450.htm",
+      "title": "移动互联网未成年人模式建设指南（来源：国家网信办网站）_中国政府网",
+      "quality": "primary",
+      "published_at": "2024-11-15"
+    },
+    {
+      "id": "cac_draft_2026",
+      "url": "https://www.cac.gov.cn/2026-09/18/c_1791482017777471.htm",
+      "title": "国家互联网信息办公室关于《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》公开征求意见的通知",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gambling_opinion_2010",
+      "url": "https://gat.guizhou.gov.cn/zwgk/jcxxgk/lzyj/zcwj/hyzcfg/201711/t20171111_76607003.html",
+      "title": "最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见（公通字〔2010〕40号）",
+      "quality": "primary",
+      "published_at": "2010-08-31"
+    },
+    {
+      "id": "gambling_interpretation_2005",
+      "url": "https://www.waizi.org.cn/doc/24480.html",
+      "title": "最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释（法释〔2005〕3号）",
+      "quality": "tertiary",
+      "published_at": "2005-05-13"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d6.w1",
+      "kind": "scope_boundary",
+      "text": "2021年通知是本次取得的防沉迷具体时段与实名规则原文（文号国新出发〔2021〕14号，自2021年9月1日起施行，所称网络游戏企业含提供网络游戏服务的平台）；2019年通知中的旧时段和游客体验条款已被2021年通知替代，未作为现行规则引用。",
+      "source_ids": [
+        "nppa_2021_notice"
+      ],
+      "applies_to": [
+        "kq1"
+      ],
+      "use": "正文不得把2019年的1.5小时/3小时或游客模式写成当前规则。"
+    },
+    {
+      "id": "d6.w2",
+      "kind": "unresolved_gap",
+      "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+      "source_ids": [
+        "douyin_behavior_2025",
+        "wechat_rules_2026"
+      ],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+    },
+    {
+      "id": "d6.w3",
+      "kind": "unresolved_gap",
+      "text": "本次未取得可核的2023—2026年抖音或微信小游戏因局内随机玩法被处罚、驳回或下架的官方案例全文；旧文化市场执法报道只能解释历史监管关注点，不能替代当前平台审核结论。",
+      "source_ids": [],
+      "applies_to": [
+        "kq6"
+      ],
+      "use": "不引用未核媒体案例作为审核尺度；如需案例，应向平台索取书面答复或处罚决定。"
+    },
+    {
+      "id": "d6.w4",
+      "kind": "source_profile",
+      "text": "平台规范均为动态文档；微信页面显示最后编辑于2026-11-03，隐私指南检索时间显示2026-11-06，抖音行为规范页面显示2025-10-23。本次补研于2026-11-30对抖音行为规范、抖音适龄提示分段表、微信运营规范（含小游戏特别规范）与微信隐私指南完成了整页正文抓取与逐条核对。",
+      "source_ids": [
+        "douyin_behavior_2025",
+        "wechat_rules_2026",
+        "wechat_privacy_2026",
+        "douyin_right_age"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq3",
+        "kq4",
+        "kq5"
+      ],
+      "use": "报告需标注规则版本与取证日，上线前重新核对平台后台和最新规范。"
+    },
+    {
+      "id": "d6.w5",
+      "kind": "availability_gap",
+      "text": "通用网页搜索因接口余额不足不可用，已改用集成搜索与集成抓取；微信实名认证社区页出现登录墙，抖音部分广告规范页面与最高人民法院公报页存在超时或抓取失败，未反复重试，相关缺口由国家新闻出版署原文和平台主规范补足。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq6"
+      ],
+      "use": "微信实名认证的社区FAQ只作为线索，不作为已抓取正文证据；配置相应平台登录或使用公开Markdown入口后可深化核验。"
+    },
+    {
+      "id": "d6.w6",
+      "kind": "scope_boundary",
+      "text": "公开规则未发现对成年人单局时长、每日挑战次数、连续签到或夜间提醒设定统一法定数值；本次也未取得平台对这些参数的具体审核答复。",
+      "source_ids": [
+        "state_council_2023_regulation",
+        "douyin_behavior_2025",
+        "wechat_rules_2026"
+      ],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "单局结束点、连续签到保护、夜间提醒和疲劳提示应标为健康设计建议或待验证参数，不得写成法律强制。"
+    },
+    {
+      "id": "d6.w7",
+      "kind": "source_profile",
+      "text": "《未成年人网络保护条例》引文已从地方政府转载页升级为中国政府网国务院令第766号官方页面（https://www.gov.cn/zhengce/content/202310/content_6911288.htm），并于2026-11-30逐条核对：第四十二、四十三、四十六、四十七条与第三十二条引文与官方正文一致，“自2024年1月1日起施行”以国务院令公布段为准。",
+      "source_ids": [
+        "state_council_2023_regulation"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq4",
+        "kq5"
+      ],
+      "use": "条例引用一律标注国务院令第766号与gov.cn官方页；不再使用转载页作为引文出处。"
+    },
+    {
+      "id": "d6.w8",
+      "kind": "scope_boundary",
+      "text": "《移动互联网未成年人模式建设指南》是部门指导性文件而非法规，条款分“应当”与“鼓励”两档；其时长默认值（1小时/2小时、30分钟休息提醒、22时至次日6时）由移动智能终端侧执行，应用侧核心义务是三方联动同步切换、分龄内容池、功能限制与防绕过配合。",
+      "source_ids": [
+        "govcn_minor_mode_guide_2024"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq4"
+      ],
+      "use": "正文不得把指南写成法规，也不得把终端侧时长数值直接写成小游戏自身的法定限制；小游戏侧写为“随未成年人模式切换而受限”。"
+    },
+    {
+      "id": "d6.w9",
+      "kind": "unresolved_gap",
+      "text": "《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》官方页面显示意见反馈截止2026年10月17日、草案施行日期留空，本次检索未见其正式出台的官方文本；《网络游戏管理办法（草案征求意见稿）》（2023-12-22征求意见）截至取证日也仅见二级来源称未施行，官方现态未能直接核验。",
+      "source_ids": [
+        "cac_draft_2026"
+      ],
+      "applies_to": [
+        "kq1"
+      ],
+      "use": "终稿提及任一草案必须同时标注“征求意见稿＋发布日期＋截至取证日未见施行”；草案条款不得写入现行义务清单，上线前需复查官方法规库。"
+    },
+    {
+      "id": "d6.w10",
+      "kind": "availability_gap",
+      "text": "赌博相关法律层本次取得两高一部2010年意见的政府网站全文，但《最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释》（法释〔2005〕3号）文本取自非官方转载页，刑法第三百零三条与治安管理处罚法第七十条原文未在本次取得；《个人信息保护法》及配套规范的告知同意、最小必要基线亦未取得官方正文。",
+      "source_ids": [
+        "gambling_interpretation_2005",
+        "gambling_opinion_2010"
+      ],
+      "applies_to": [
+        "kq3",
+        "kq5"
+      ],
+      "use": "法律结论标注不确定性并建议以国家法律法规数据库原文复核；隐私部分不要引用未取得的《个人信息保护法》条款作为依据，只使用平台指南与已核条例原文。"
+    },
+    {
+      "id": "d6.w11",
+      "kind": "availability_gap",
+      "text": "本次核实的抖音两份规范（小游戏行为规范、适龄提示分段表）不含实名认证与防沉迷的开发者侧条款；微信特别规范3.6要求“实施未成年人防沉迷系统”但未见实名认证接口文档，微信实名认证社区页有登录墙。",
+      "source_ids": [
+        "douyin_behavior_2025",
+        "douyin_right_age",
+        "wechat_rules_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq2"
+      ],
+      "use": "平台对比中抖音实名/防沉迷责任分配与微信实名实现方式标为待确认，不得推断由平台SDK全权承担；适龄提示申报责任已在抖音文档确认。"
+    }
+  ]
+}

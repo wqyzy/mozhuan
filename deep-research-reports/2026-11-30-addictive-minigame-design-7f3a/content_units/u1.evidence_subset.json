@@ -1,0 +1,1311 @@
+{
+ "content_unit_id": "u1",
+ "claims": [
+  {
+   "id": "d2.c4",
+   "text": "Foxora 官方商店页把单局描述为约一分钟、竖屏单手、下一局一次点击开始，并强调完全离线、无账号和可选广告。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "short_session",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "foxora_appstore_2025",
+     "snippet": "Short sessions — one climb is about a minute, and the next one starts with a tap. PRIVATE AND OFFLINE - Foxora is single-player and works completely offline. No account, no sign-up.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c23",
+   "text": "公开材料可核的时长口径均为「人均/单局自述」混合且不可比：DataEye称微信小游戏用户在线时长约一小时、虎嗅称IAA与混变大盘人均游戏时长60min（大盘人均口径），向僵尸开炮第三方说明称「两三分钟就能完成一轮小关卡」，抓大鹅玩家自述「一玩能玩两三个小时」；均未见单局时长分布数据。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "session_length",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "微信小游戏用户在线时长约一小时",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "huxiu_wechat_iaa_2024",
+     "snippet": "微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "两三分钟就能完成一轮小关卡",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "zhongxinjingwei_tojoyun_2024",
+     "snippet": "有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d3.c35",
+   "text": "《极限打撤》玩家长评（2026-04）给出轻负担边界：广告很少且仅可选福利广告、单手操作、随时可停、通勤午休可玩，并把“单手或双手”本身视为策略层。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "one_hand_play",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "最加分的是广告很少，只有可选福利广告，玩起来很纯粹。单手操作、随时可停，通勤、午休都能玩，解压效果拉满，强烈推荐！"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "第二个就是画面推荐，极简现代…… 将打弹珠策略化了，弹珠搭配策略，角色搭配策略，三选一增益策略，撤离实际策略，单手或双手策略（这个着实有意思），还有模式选择也算策略吧。"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d1.c14",
+   "text": "Tech星球（2025-04）拆解《疯狂玩螺丝》的难度与传播设计：第一关以轻松操作引导上手，第二关难度陡然提升，「像极了当年火爆刷屏的小游戏《羊了个羊》」；其在朋友圈广告评论区「控评」，让好友统一回复「别笑，你试你也过不了第二关」营造群体性挑战氛围。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "difficulty_spike",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "游戏第一关往往以轻松愉悦的操作，引导玩家快速上手……然而，当玩家自信满满地进入第二关时，难度陡然提升。这种「第一关入门轻松，第二关难度陡增」的设计，像极了当年火爆刷屏的小游戏《羊了个羊》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "《疯狂玩螺丝》在朋友圈中的广告评论区刻意「控评」，让好友统一回复「别笑，你是你也过不了第二关」，营造出「群体性挑战」的氛围",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d2.c1",
+   "text": "Tap Tower Game 将 100 个固定关卡分布在 10 个世界，后续关卡提高速度、缩窄基底；同时提供 Relaxed、Normal、Expert 三档难度、独立进度和按剩余宽度评星，关卡可重玩刷成绩。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "fixed_level_progression",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "tap_tower_appstore_2025",
+     "snippet": "100 LEVELS. 10 WORLDS. Complete each level to unlock the next, with faster movement, narrower foundations... Each difficulty has its own saved progress and personal best... Replay levels to improve your result.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c1",
+   "text": "Block Breaker Deluxe（2004，Gameloft Romania）采用地图式推进：7 个地点、每个地点 10 关、关底一场 Boss，地点按通关顺序解锁，每关含一个用于积累地点声望的 gift，另有一个可购买解锁的随机生成无尽地点。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_structure",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "wikipedia_bbd",
+     "quote_type": "direct",
+     "snippet": "The player will progress through a map which shows different locations that contain a set of levels. Each set has 10 levels with a boss battle at the end. Initially, only one location is available at the start and more can be unlocked by finishing the level sets sequentially. Every location has its own character that acts as an in-game tutor who give tips and tricks during gameplay. Optionally, the player can purchase an unlockable location that offers an endless, randomly-generated levels. Each level contain a special \"gift\" power-up, which can be used to gain reputation at the specific location. There are seven different locations, with one of them are a special randomly-generated level."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "In the final level, you need to defeat an end boss or complete a tricky challenge."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2006",
+     "quote_type": "direct",
+     "snippet": "There are seven maps to work your way through, each a lot trickier than at first appears. With an end of level boss (yes, you heard) awaiting you at the final hurdle, the challenge is a tough one indeed."
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c28",
+   "text": "Pocket Gamer 两篇独立评测（2006 Java 版、2008 N-Gage 版）与 Wikipedia／MobyGames 交叉复核了 BBD 的结构：7 张地图／地点、每地点系列关卡以 Boss 收尾、角色化场所主人与声望解锁、大量道具（变长挡板、激光、多球、强化球）与金钱奖励，与项目内 C 级线索的结构描述一致。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "classic_verification",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "wikipedia_bbd",
+     "quote_type": "direct",
+     "snippet": "Block Breaker Deluxe is a video game developed by Gameloft Romania for mobile phones… The game is a Breakout clone with an urban nightclub or casino themed setting… Gameloft claims it is the best selling arcade wall breaking game on mobile platforms, with over 8 million copies sold."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "Block Breaker Deluxe is a Breakout variant with lots of bells and whistles… You need to travel to different bars, clubs and restaurants to earn cash and build a reputation. Upon completing a single location, a new one is opened up on the city map."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2006",
+     "quote_type": "direct",
+     "snippet": "Your challenge is to visit - wait for it - illegal Breakout emporiums and hustle with the best in the business. By getting into the good books of people like the cutesy Angelina Croft, who owns one of these dens of iniquity and is one of the many characters populating this seedy underworld, you can gain points and access to further levels."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2008",
+     "quote_type": "direct",
+     "snippet": "the game sees you travelling round glitzy venues in a fictional town, Palm Ocean, competing in Block Breaker contests. And yep, that involves breaking bricks by batting balls at them, in a Breakout stylee. Each location features a series of levels, culminating in a boss to battle."
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c6",
+   "text": "国内小游戏把激励视频广告嵌入核心循环的具体节点：看30-60秒广告获取复活机会、关键道具或跳过关卡特权；《疯狂玩螺丝》第二关以后大量玩家失败后看广告获取「解锁盒子」，单个用户单日可能贡献5-10次广告点击；插屏广告在关卡切换、暂停界面弹出，玩家每局可能触发3-5次。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "rewarded_video",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "最典型的是激励视频广告，即玩家通过观看30-60秒广告获取复活机会、关键道具或跳过关卡的特权",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "在《疯狂玩螺丝》中，第二关以后，因复杂的螺丝拆卸顺序设计，大量玩家失败后选择观看广告获取「解锁盒子」，单个用户单日可能贡献5-10次广告点击",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "其次是插屏广告，在关卡切换、暂停界面等非核心玩法时段弹出……一款中等难度的小游戏，玩家每局游戏可能触发3-5次插屏广告",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d2.c2",
+   "text": "Tap Tower Game 在失误后提供每局一次、观看激励广告获得额外机会的选择，保留当前塔；重新开始始终免费，广告不是继续游戏的必要条件。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "rewarded_retry",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "tap_tower_appstore_2025",
+     "snippet": "Watch a rewarded ad after a miss for one extra chance per run, keeping your tower. Starting over is always free.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d3.c7",
+   "text": "TapTap《物理弹球》评价（2025-12-27 至 2026-10-21 逐条可核）显示其复活依赖看广告：复活广告常达 40 余秒、弹窗引导跳转其他应用后返回需重新登录并丢失复活机会（2026-10-21 评价）；暂停广告体验并存两种说法——另一条 2026-10-21 评价称「暂停后也有广告」，而 2025-12-27 评价称「只有暂停时才强制跳个广告，这个广告也是可以跳过的」；另有 2026-10-05 打开黑屏进不去、2026-10-06 卡球与 44 万本地最高分、2026-02-04 断网不能玩的报告。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "revive_ads",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "复活广告基本都是四十多秒，又喜欢弹窗让你去别的应用减时长，实则去完别的应用回来后需要重新登录，且丢失复活机会 不是不让放广告，但是你这广告太恶心人了，暂停后也有广告（评价日期 2026/10/21）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "很典的游戏，没有什么繁复的东西，有次看广告复活机会，解锁球皮肤后面要看广告解锁，不过只用看一次，也可以攒够看了广告再换出来，广告也是可看可不看，只有暂停时才强制跳个广告，这个广告也是可以跳过的，没什么可玩性，但是作为消磨时间的游戏还是值得游玩的（评价日期 2025/12/27）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "挺好玩的，但是不知道为啥，最近一打开就容易黑屏，卡在那块进不去。进去就可能碰运气。😓（评价日期 2026/10/5）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "这个球不动了……玩了好多局第一次卡那 总的来说这单机游戏我挺喜欢玩的，就是有时候会卡，最高记录44w分这样（评价日期 2026/10/6）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "我以前没事的时候一天打一把，唯一缺点就是没有网络就玩不了这个游戏，断网不能玩（评价日期 2026/2/4）"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c15",
+   "text": "向僵尸开炮以无尽模式承担长期目标层：百度百科确认无尽模式「挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限」，并有春节红包副本、端午龙舟 Boss 等赛季限时玩法；下载站与攻略站进一步描述其无关卡上限、可冲击个人最高纪录并解锁限定称号与稀有道具，还会定期下调老关卡通关门槛；「两三分钟就能完成一轮小关卡」仅见下载站营销文案，未获官方或实测核验（见 w9）。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "endless_mode",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "无尽模式挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "赛季活动包括春节红包副本、端午龙舟Boss等限时玩法",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "无尽模式没有关卡上限，僵尸强度随波次持续提升，可冲击个人最高纪录，解锁限定称号与稀有道具",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "关卡难度梯度设计合理，前期开荒难度低，中期精英关卡适度提升挑战，还会定期下调老关卡通关门槛",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "cbrcw_zombie_2026",
+     "snippet": "无尽模式中挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d2.c3",
+   "text": "Tap Tower Game 的无尽模式与战役目标分离，难度随攀爬提升，并为各难度保存独立的个人最高分；进度和纪录存储在本机，无需账号。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_local_record",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "tap_tower_appstore_2025",
+     "snippet": "Switch to Endless mode and build beyond the campaign targets. The pace increases as you climb. Chase a new personal best at your favourite difficulty... Progress and records saved on your device... No account or sign-in required.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c11",
+   "text": "PinOut（Mediocre AB，iOS 2016-10-25 首发、v1.1.1 于 2024-04-22 更新）代表另一种无尽形态——计时下行旅程：官方描述为「在与时间赛跑的连续旅程中」把经典弹球改造为街机体验，免费无广告、一次性内购解锁从检查点继续；2017 年 r/iosgaming 评测记录旅程中拾取白珠延长时间、小游戏与升到新层级也给时间、球落到底部只会退回上一屏而非失败、时间耗尽才结束（可付费从检查点继续）；但 App Store 2016-12 与 2022-07 评价指出关卡实为静态而非随机生成、后期基本回到第 1 屏循环，「无尽」更接近「渐进」。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_descent",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "Pinball reinvented by the award-winning developers of Smash Hit and Does not Commute! Race against time in a continuous journey through this mysterious canyon of pulsating lights and throbbing retro wave beats. The classic pinball mechanic remodeled into a breathtaking arcade experience."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "PinOut is playable at no cost and free from ads. An optional premium upgrade is available through a one-time in-app purchase that will enable the ability to continue from checkpoints."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "numeric",
+     "snippet": "PinOut App Store 版本历史：1.1.1（2024-04-22）、1.0.3（2024-04-02）、1.0.2（2016-11-08）、1.0.1（2016-10-28）、1.0.0（2016-10-25）；评分 7,127 条。"
+    },
+    {
+     "source_id": "mediocre_pinout",
+     "quote_type": "direct",
+     "snippet": "Race against time in a continuous journey through this mysterious canyon of pulsating lights and throbbing retro wave beats. The classic pinball mechanic remodeled into a breathtaking arcade experience."
+    },
+    {
+     "source_id": "reddit_pinout_2017",
+     "quote_type": "direct",
+     "snippet": "Endless pinball \"runner\" on a clock is the only way I can describe this game... As you progress through the levels you have to pick up white orbs to increase your time. There are also mini-games you can play along your journey to earn more time. Progressing to a new level gives you a small boost of time as well. You can pick up different power ups ranging from slowing down time, freezing time, and warping a few screens forward... You don't have to worry if the ball reaches the bottom of the current screen as it'll just go to the previous section... If you do run out of time however, you have the option to purchase the premium version and start at the latest checkpoint rather than starting from the beginning."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "First of all, I need to get this out of the way-- nowhere in the description does it say \"endless.\" The more appropriate descriptor would be \"progressive,\" especially since the levels are static (as opposed to randomly generated). You may even notice in overtime that you basically start back at 1, just with no way of putting time back into your pool.（App Store 评价，2016-12）"
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "In short, this is a very well-designed pinball game with 7 levels. The goal = to complete all levels before time runs out. There are no ads, and you can play this game totally for free.（App Store 评价，2022-07）"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c12",
+   "text": "Hextris 无尽模式用随机生成器组合单块、圆形、半圆、交叉、螺旋和双块图案；生成间隔随难度下降，难度上限为 35，最小生成间隔为 600 个内部时间单位。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_generation",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "hextris_wavegen_2022",
+     "snippet": "wavegen.js:1-15 blockDestroyed 降低 nextGen 且 difficulty 上限 35；17-35 nextGen 初始 2700、大于 600 时逐步减少；38-65 随机切换 double/crosswise/spiral/circle/halfCircle 等生成函数。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c28",
+   "text": "抓大鹅把「每日挑战+次数限制+每日限定」做成回访钩子并有玩家侧反应：新周刊记载打通第二关后系统送一只限定鹅但「显示当日再无游戏机会」，「玩家的胜利快感戛然而止……总会惦记着第二天再来」，每天能抓到的大鹅为设计不同的「每日限定」，有玩家称「本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定」；App Store 玩家自述「每天能挑战3次」。",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "daily_challenge",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "《抓大鹅》比《羊了个羊》更胜一筹的，还在于限制游戏次数的收集玩法。当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会。玩家的胜利快感戛然而止，不免怅然若失，总会惦记着第二天再来。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "更拿捏人的是，玩家每天能抓到的大鹅，甚至都是设计不同的“每日限定”……有玩家感慨：“本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定。”",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d2.c6",
+   "text": "Foxora 的每日挑战每天生成一座对所有玩家一致的塔，平台、弹簧和陷阱相同，并允许玩家与自己的纪录幽灵比较。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_seed_fairness",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "foxora_appstore_2025",
+     "snippet": "One seeded tower a day, identical for every player, with its own ghost and its own best. The same platforms, the same springs, the same traps: the only variable is you.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d3.c18",
+   "text": "Williams Pinball（ZEN Studios）官方功能含“Daily challenges and competitions”、全球排行榜与频繁新桌；2021 玩家长评描述每日挑战赚奖励、XP 升级逐步解锁桌台、5 分钟挑战与无限命。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_challenge",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appstore_williams_pinball",
+     "quote_type": "direct",
+     "snippet": "FEATURES: - Multiplayer matchups powered by Skillz provide endless competitive play and the chance to win real money and cash prizes in select countries - Daily challenges and competitions - Pro Physics delivers the most realistic mobile pinball experience available - New tables added frequently - Global leaderboards - Single-player challenges - Table customizations"
+    },
+    {
+     "source_id": "appstore_williams_pinball",
+     "quote_type": "direct",
+     "snippet": "You earn experience points as you play that move you up levels. After a week I am on Level 17. It gets harder to advance levels as you work your way up. When you advance a level you get bonuses that can slowly authorize other tables. Doing daily challenges also earns bonuses. After getting enough bonus table parts and tickets you can start doing 5-minute challenges on other tables. So I have gotten to play most of the tables, which are mostly good with unlimited lives."
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d4.c9",
+   "text": "Daily Games 的每日键以本地 08:00 为换日边界，08:00 前返回前一日日期；每日关卡通过 gameSeed 与 Mulberry32 生成，README 明确要求每日内容不得调用 Math.random。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_seed",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "daily_games_key_2026",
+     "snippet": "dailyKey.ts:3-18 DAILY_RENEWAL_HOUR=8；local.getHours()<8 时 setDate(getDate()-1)，再返回本地 YYYY-MM-DD。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "daily_games_seed_2026",
+     "snippet": "seededRandom.ts:9-27 createSeededRandom 接受字符串或数字，字符串逐字符哈希，零状态替换为 0x1a2b3c4d，再执行 Mulberry32；31-52 提供 int/pick/shuffle/bool。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "daily_games_catalog_2026",
+     "snippet": "README.md:171-173 getDailyKey 在本地 08:00 前返回昨日；每关使用 createSeededRandom(gameSeed(...))；Daily content must not call Math.random()。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c4",
+   "text": "多家来源一致描述向僵尸开炮（海南盛昌）的局内机制：自动射击搭配手动选技能，击杀升级后技能随机获取并自由组合成流派；百度百科词条确认「局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派，如枪械流、冰控流、温压弹流、电磁流」，游戏提供主线闯关、无尽挑战、BOSS战等单人模式与双人组队「薪火行动」并搭配军团社交系统；下载站与攻略站进一步描述为升级时弹出三个随机技能任选其一，局外有武器强化、装备洗练、宝石镶嵌等养成。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "roguelike_skills",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派，如枪械流、冰控流、温压弹流、电磁流",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "游戏提供主线闯关、无尽挑战、BOSS战等单人模式，以及双人组队挑战模式（如“薪火行动”），并搭配军团社交系统",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "对局内采用自动射击搭配手动选技能的模式，击杀僵尸获得升级机会，每次升级会弹出三个随机技能任选其一……局外养成板块包含武器强化、装备洗练、宝石镶嵌、幻形搭档、防线加固多个系统",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "cbrcw_zombie_2026",
+     "snippet": "包含完整的主线剧情、无尽模式与BOSS挑战玩法……游戏融合了养成与Roguelike玩法……局内技能完全随机",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "game66_zombie_2025",
+     "snippet": "《向僵尸开炮》核心技能与流派推荐：1、枪械弹射流（TO流派）——组合搭配：枪械、温压弹与无人机（或装甲车）……2、冰控流组合：枪械、干冰弹、冰雹发生器与旋风加农……3、麻痹流（适用于后期）",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c18",
+   "text": "国内案例的随机性主要出现在局内与奖励层而非关卡结构层：向僵尸开炮每局升级随机获取技能、「每局刷新的技能组合不会重复」（词条与下载站一致），抓大鹅有盲盒玩偶随机抽取；两案例的关卡结构均为设计好的固定推进（抓大鹅 8 个场景限定鹅收集、向僵尸开炮主线闯关解锁枪械与技能），公开材料未披露局间关卡随机化的掉落频率数值。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "randomness_forms",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "主线闯关模式中，玩家通过推进关卡解锁新枪械与技能，并逐步揭示世界观脉络",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "肉鸽随机技能体系是核心特色，每局刷新的技能组合不会重复",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "抓大鹅有8个不同的场景，每个场景中都有特色鹅。鹅友每完成一个特定的关卡，就能收集到1只限定鹅",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "本期返场是「鹅时回忆」系列盲盒，可随机抽到超可爱的玩偶哦",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d2.c18",
+   "text": "FablessBridge 的 Deckbuilder 产品介绍帖披露：每局种子可分享重玩、每日挑战给所有人相同地图与修饰符、战后选牌、休息点升级、商店单品、三种职业、通关解锁永久收藏，且无体力或生命限制；这些属于开发者宣传口径，非独立实测。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "seed_meta_progression",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "x_deckbuilder_2026",
+     "snippet": "You can choose new cards after battles, upgrade them at rest sites, and buy perks and single-use drinks in the shop. Three founder classes start with different decks and mechanics. Demo Day spins, earned by clearing acts, award cards for your permanent collection or foil, holo and prismatic card finishes. Every run has a seed you can share and replay, and the daily challenge gives everyone the same map and modifiers. It is free on the App Store, with no energy timers or limited lives.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d3.c22",
+   "text": "《极限打撤》官方描述把每日层做成“每日转盘抽奖”，局内配三选一增益随机搭配、几十种弹珠与多角色流派、角色和弹珠长线养成；TapTap 玩家长评将其归纳为“打砖块+搜打撤+双角色双控单控+肉鸽+养成+转盘”与“9 职业+13 弹珠+20 关卡增益+无体力”。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_wheel_draft",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_app",
+     "quote_type": "direct",
+     "snippet": "核心玩法：- 弹珠打砖块，自动弹幕，碰撞特效满屏炸裂- 三选一增益，特殊能力随机搭配- 打完就走还是再拼一把？撤离时机自己把握，这就是「打撤」的魅力- 几十种弹珠+多位角色，不同技能不同打法，自由搭配你的专属流派- 角色和弹珠长线养成，越玩越强- 每日转盘抽奖，惊喜不断"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "💡游戏创意：打砖块+搜打撤+双角色双控单控+肉鸽+养成+转盘 🪄耐玩度：9职业+13弹珠+20关卡增益+无体力+打击感+动感音乐音效"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d2.c7",
+   "text": "Foxora 在纪录层保存高度、分数、金币、水果、踩踏、弹簧和结束原因，提供最近十局趋势、坚持度热力图及 46 项分级成就。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "achievements_stats",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "foxora_appstore_2025",
+     "snippet": "Every climb is logged with its height, score, coins, fruit, stomps, springs and what ended it... a form line over the last ten climbs, a consistency heatmap... 46 tiered achievements.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c1",
+   "text": "微信小游戏官方提供好友排行榜能力：通过 wx.setUserCloudStorage() 上传分数，在开放数据域用 wx.getFriendCloudStorage 获取同玩好友分数并自绘排行榜；按规范上报后还可在微信搜索、社交组件及「被超越」服务通知场景展现同玩好友排行。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "ranklist",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "weixin_ranklist_doc_2026",
+     "snippet": "以分数为排行榜数据为例，可以通过 wx.setUserCloudStorage() 上传当前用户的分数，然后在开放数据域中，通过 wx.getFriendCloudStorage 获取当前用户也玩该游戏的好友的用户的分数，然后根据数据，自行绘制排行榜界面",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "weixin_ranklist_doc_2026",
+     "snippet": "如果用户已通过 wx.requestSubscribeSystemMessage 订阅「排行互动提醒」，则当用户被排行超越时，会自动触发用户会通过 服务通知收到互动提醒",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c23",
+   "text": "《物理弹球》玩家长评记录本地最高分 44 万分、看广告解锁球皮肤与“一天打一把”的轻节奏，显示无后端产品仍以本地纪录与广告解锁作为复玩锚点。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "总的来说这单机游戏我挺喜欢玩的，就是有时候会卡，最高记录44w分这样"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "我以前没事的时候一天打一把"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d4.c1",
+   "text": "2048 开源实现把本地最高分与当前局存档分开：每次 actuate 时只在新分数高于旧纪录后写 bestScore；游戏结束时删除 gameState，重开时也先清空当前局，胜利后可选择继续玩。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore_state",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "gabrielecirulli_2048_manager_2024",
+     "snippet": "game_manager.js:17-21 restart 调用 clearGameState 后 setup；23-27 keepPlaying 允许超过 2048；79-89 当 getBestScore() < score 时 setBestScore，over 时 clearGameState，否则 setGameState。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "gabrielecirulli_2048_storage_2024",
+     "snippet": "local_storage_manager.js:21-27 使用 bestScore/gameState 两个键并检测 localStorage 支持；42-63 提供最高分与 JSON 局存档的读写、删除。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c16",
+   "text": "抓大鹅的内容更新节奏为月度限时主题：每月限定主题推出多只限定鹅（已出新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等），并配套品牌限定活动、公益项目、联名活动与「鹅时回忆」系列盲盒返场，官方称玩法仍在不断扩充。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "content_updates",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "已出的限定主题有：新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等。除此之外，还有一些品牌限定活动、公益项目、联名活动！……游戏玩法还在不断扩充中~~~",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "2.玩偶返场活动进行中，本期返场是「鹅时回忆」系列盲盒，可随机抽到超可爱的玩偶哦",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c31",
+   "text": "向僵尸开炮的内容更新节奏可达月度级大版本：百度百科收录的版本记录显示 2026 年 3—6 月至少四次重要更新——v1.64（2026-03-16）新增主线关卡、深渊挑战和元素试炼层数与炫彩套装等，v1.10（2026-04-25）新增赛季技能「多维弹球」、主线关卡和角色时装，v1.56.1（2026-06-01）新增冰筑龙体属性词条选择，1.0(10)（2026-06-16）进行功能优化与赛季调整；下载站页面亦标注 2026-04 的 v1.10 官服版本。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "content_updates",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.64于2026年3月16日更新，新增了主线关卡、深渊挑战和元素试炼的层数，新增炫彩套装、炫彩防线蓝图及衣服、头盔、护臂宝石词条",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.10于2026年4月25日更新，新增赛季技能“多维弹球”、主线关卡和角色时装等",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.56.1于2026年6月1日更新，新增冰筑龙体属性词条选择……版本1.0 (10)于2026年6月16日更新，进行了功能优化、赛季调整和问题修复等",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "cbrcw_zombie_2026",
+     "snippet": "下载站页面标题标注「向僵尸开炮官服安卓版v1.10」，页面发布时间为 2026-04",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d2.c8",
+   "text": "NYT Games 商店页说明应用每天提供新谜题；Connections 为 16 个词条分成四类，订阅者可访问超过 10,000 道过去谜题，形成每日更新与历史内容库并行的供给。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_content_archive",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "nyt_games_appstore_2025",
+     "snippet": "Free to download, the app offers new puzzles daily for every skill level... CONNECTIONS - Group words that share a common thread. - Organize 16 terms into four categories... Subscribers can solve over 10,000 past puzzles.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c33",
+   "text": "国内榜单数据显示超休闲赛道的结构性换血与爆款衰减是常态而非例外：游戏客栈 2026 年 9 月榜单小结称「畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入……超休闲解压赛道仍在高速换血」；2026 年 4 月榜单显示畅玩榜 TOP30 新进《我的美食店》《每天过一关》《快乐拼拼豆》三款，《捞个菜》单月上升 69 位、《守了个桥》上升 24 位，而畅销榜头部「买量曝光与收入排名高度正相关」。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "market_churn",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "本月三榜呈现出截然不同的节奏：畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入，仅深圳石晟一家便有《这关可真行》《有种来闯关》两款同时入榜，超休闲解压赛道仍在高速换血。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "本期有3款新游戏进入微小畅玩榜TOP30，分别是《我的美食店》《每天过一关》《快乐拼拼豆》。排名上升最快的游戏有第11名的《捞个菜》，上升69位；TOP9的《守了个桥》，上升24位；《挑战三百关》这款游戏上升16位。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "4月，微信小游戏买量成为中重度小游戏的核心增长引擎：RPG、卡牌等中重度产品通过大规模投放快速获取用户，买量曝光与收入排名高度正相关，中小团队突围难度进一步加大。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d1.w3",
+   "kind": "unresolved_gap",
+   "text": "kq3 要求的掉落频率、难度卡点数值、失败成本、单局时长分布与内容更新节奏（版本间隔/更新量）在国内公开材料中均无可核数据；多篇开发者复盘（CSDN 等）被安全验证拦截无法读取原文，其「单局1-3分钟」等口径未被采信。",
+   "source_ids": [],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "报告在单局时长与难度曲线上只给区间性、带口径的描述，不给出精确基准；相关数值列为待验证项。"
+  },
+  {
+   "id": "d2.w6",
+   "kind": "availability_gap",
+   "text": "商店页和产品帖未披露内部单局时长分布、失败重试率、广告复活接受率、随机掉落期望值、内容消耗速度或稳定更新频率；Foxora 与 Tap Tower 商店页还显示评论不足，无法据此估计真实玩家留存。",
+   "source_ids": [
+    "foxora_appstore_2025",
+    "tap_tower_appstore_2025",
+    "x_deckbuilder_2026",
+    "x_overflow_2026"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq4",
+    "kq5"
+   ],
+   "use": "参数只能作为案例结构参考，不作为《魔砖》的实测基准或收益承诺。"
+  },
+  {
+   "id": "d3.w1",
+   "kind": "availability_gap",
+   "text": "所有近亲产品的公开材料均未披露单局时长分布、关卡时长中位数、局内掉落概率、复活转化率与留存／复访指标；商店页与帮助中心只给机制描述，社区帖只给个人分数自述。",
+   "source_ids": [
+    "play_bricksnballs",
+    "reddit_bnb_2019",
+    "appstore_ballz"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2"
+   ],
+   "use": "引用这些产品时只能给结构与玩家自述，不得给出参数区间或把玩家分数当基准；涉及《魔砖》参数建议时标注为待试玩默认值。"
+  },
+  {
+   "id": "d3.w10",
+   "kind": "source_profile",
+   "text": "BBD 的每关时间限制、gift 密码／Emporium 补买与完整道具清单仍主要依赖 MobyGames 单一 tertiary 历史描述；该页本轮返回 403，未取得可读的独立第二来源。Pocket Gamer 可读内容只交叉支持地点末端 Boss、金钱与部分道具。",
+   "source_ids": [
+    "mobygames_bbd",
+    "pocketgamer_bbd_2006",
+    "pocketgamer_bbd_2008"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq4"
+   ],
+   "use": "引用这些细节时写成“MobyGames 历史描述称”，不得宣称已多源验证或据此判断近亲共性。"
+  },
+  {
+   "id": "d3.w2",
+   "kind": "source_profile",
+   "text": "TapTap 与 Google Play 评价为自选择样本，褒贬构成随版本与时间波动，且部分评价来自广告或竞品因素；本维度引用时保留评价日期与设备，不做比例推断。",
+   "source_ids": [
+    "taptap_wulidongqiu",
+    "play_bbr_rpg",
+    "play_bricksnballs",
+    "play_blocksvsballs"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "把评价当作失效样本与边界条件，不当作品类满意度统计。"
+  },
+  {
+   "id": "d3.w6",
+   "kind": "availability_gap",
+   "text": "Bricks n Balls Endless 模式的升级池、概率与结束条件无公开数值，且玩家描述来自 2019 年版本；当前版本（iOS v3.38.1，2026-11-22）机制可能已变化。",
+   "source_ids": [
+    "reddit_bnb_2019",
+    "helpshift_bnb_modes"
+   ],
+   "applies_to": [
+    "kq2"
+   ],
+   "use": "引用 Endless 细节时标注版本时点，需要当前参数时以试玩或官方帮助中心为准。"
+  },
+  {
+   "id": "d4.w10",
+   "kind": "unresolved_gap",
+   "text": "未找到 Hextris、dsh-minigames、cocos-ball-sort 在固定提交上的长时间运行性能基准、内存泄漏追踪、节点回收压测或可复现性能回归；Hextris 只有 2014 年用户报告偶发慢，performance/memory leak/lag issue 检索为 0。静态难度上限和测试定义不能替代性能结论。",
+   "source_ids": [
+    "hextris_issue_28_2014",
+    "dsh_pool_tests_2026",
+    "cocos_ball_sort_pool_2025"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "《魔砖》无尽模式需自建 30/60 分钟 soak、帧时间分位、内存与节点数监控；开源样本只提供生成与池化范式。"
+  },
+  {
+   "id": "d4.w4",
+   "kind": "unresolved_gap",
+   "text": "未找到同时具备日期种子、固定时区、服务端时间、签名成绩与跨设备账号同步的完整开源每日挑战实现；GravitySwitch 与 Daily Games 都只证明本地一致或本地 08:00 一致。",
+   "source_ids": [
+    "gravityswitch_random_2026",
+    "daily_games_key_2026",
+    "cocos_storage_doc_2026"
+   ],
+   "applies_to": [
+    "kq2"
+   ],
+   "use": "若《魔砖》需要全球同题或防刷榜，应把服务端时间、时区、种子发布与成绩校验列为额外工程，不直接套用本地实现。"
+  },
+  {
+   "id": "d2.w9",
+   "kind": "unresolved_gap",
+   "text": "现有可核材料覆盖全球同种子每日题、每日新题与历史档案，但未覆盖“个人随机每日题”的具体规则，也未取得单人玩家对断签、落后、比较压力或每日难度波动的可核反馈。",
+   "source_ids": [
+    "foxora_appstore_2025",
+    "nyt_games_appstore_2025"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "只比较已核同题机制；个人随机题与失败体验留待后续试玩或补充取证。"
+  },
+  {
+   "id": "d2.w10",
+   "kind": "unresolved_gap",
+   "text": "Deckbuilder 的种子、每日同图、战后选牌和永久收藏已由原帖核验，但公开材料仍未给出随机奖励期望值、流派组合差异的效果量或内容消耗速度。",
+   "source_ids": [
+    "x_deckbuilder_2026",
+    "x_vjeux_2026"
+   ],
+   "applies_to": [
+    "kq4"
+   ],
+   "use": "把元游戏层写成候选结构与风险假设，不给出数值目标或收益承诺。"
+  },
+  {
+   "id": "d6.w2",
+   "kind": "unresolved_gap",
+   "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+  },
+  {
+   "id": "d5.w4",
+   "kind": "unresolved_gap",
+   "text": "「内容更新节奏」没有找到可复现的公开实证（具体频率、关卡池深度、道具组合多样性与时长/疲劳/回归意愿的因果关系均无数据）；无尽模式证据仅到 PCG 设计框架与闲置游戏调查层面。「本地最高分/单机纪录」几乎没有专门实验证据，只在 Quantum Moves（以 high-score 定义表现）与徽章实验中间接涉及。",
+   "source_ids": [
+    "chi_pcg_2014",
+    "ijhcs_idle_games_2018",
+    "arxiv_quantum_moves_2017"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq3"
+   ],
+   "use": "报告中把内容更新频率与本地纪录相关结论标记为设计假设/待验证，不表述为实证结论。"
+  },
+  {
+   "id": "d1.w10",
+   "kind": "unresolved_gap",
+   "text": "kq1/kq5 补研后仍缺：①成就系统、进度解锁与本地最高分的产品级采用证据（现有仅微信好友排行榜平台能力文档 c1 与弱来源描述，未取得 2023—2026 国内可核产品案例）；②未成年玩家针对广告复活、难度卡点、次数限制或广告密度的直接反馈——复核前收录的一条 13 岁未成年人充值投诉经查无法核验其小程序端口、且投诉正文含未成年人真实姓名，已按审查硬伤与隐私规则删除，c30 现仅保留抖音小程序《织梦森林》误触兑换类投诉；③咸鱼之王周年庆「丰富的签到活动」仅见 Sensor Tower 报道摘要，原文未能抓取核验。",
+   "source_ids": [
+    "heimao_37shouyou_2026"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "这四项机制只写为设计候选或已补到的个案，不写成跨案例复现或行业惯例；未成年不适结论限于「抖音小程序误触兑换投诉可见」，不得外推为「未成年人对广告复活普遍不适」。"
+  },
+  {
+   "id": "d4.w3",
+   "kind": "availability_gap",
+   "text": "所审计候选没有公开、可复现的真实玩家留存、次留、7 留或复玩数据；star、提交频率、README 的 addictive/viral 描述均不能作为商业效果证据。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "《魔砖》机制选择只能获得工程可实现性证据，留存提升幅度必须由本项目埋点与 A/B 测试另行验证。"
+  },
+  {
+   "id": "d1.w11",
+   "kind": "unresolved_gap",
+   "text": "未找到 2023—2026 年国内单个小游戏「停更/下架/改版失败」的可核时间线（机制—版本—公开结果）；GameLook「头部小游戏 MAU 腰斩、千万级 MAU 产品从 31 款降至 10 款」与游戏新知「2025 年下架 2222 款产品」仅见转载页面且原文抓取失败，未写入 claims；月度/节点更新后的老用户复访或回流数据无公开来源。",
+   "source_ids": [
+    "youxikezhan_2026_09_netease"
+   ],
+   "applies_to": [
+    "kq3",
+    "kq5"
+   ],
+   "use": "失效条件只以结构性换血证据（c33）与个案批评表述，不给单一产品衰亡曲线；《魔砖》不做「爆款衰减幅度」的量化引用。"
+  },
+  {
+   "id": "d2.w11",
+   "kind": "availability_gap",
+   "text": "本轮未取得 2023—2026 年海外超休闲/每日解谜的停运、下架、开发者复盘或具体差评正文，且未发现把流失明确归因于每日任务、签到、排行榜、纪录幽灵、无尽模式或广告复活的材料。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3"
+   ],
+   "use": "保留幸存者偏差缺口；不得声称这些机制已在海外失败案例中被证伪。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "foxora_appstore_2025",
+   "url": "https://apps.apple.com/us/app/foxora-endless-jump-climb/id6794814509",
+   "title": "Foxora: Endless Jump Climb — App Store",
+   "quality": "primary"
+  },
+  {
+   "id": "dataeye_2024_report_sohu",
+   "url": "https://m.sohu.com/a/889425063_121838586/",
+   "title": "2024年小游戏数据观察报告-DataEye研究院",
+   "quality": "secondary",
+   "published_at": "2024-12"
+  },
+  {
+   "id": "huxiu_wechat_iaa_2024",
+   "url": "https://m.163.com/dy/article/J0U2O33K051188EA.html?spss=dy_author",
+   "title": "微信算是碰上硬茬了（虎嗅商业消费组，2024-04-29）",
+   "quality": "secondary",
+   "published_at": "2024-04-29"
+  },
+  {
+   "id": "hnwuxiang_zombie_2026",
+   "url": "https://www.hnwuxiang.com/hnsy04/192340.html",
+   "title": "向僵尸开炮下载_向僵尸开炮安卓版下载 - 五祥安卓网",
+   "quality": "tertiary",
+   "published_at": "2026"
+  },
+  {
+   "id": "zhongxinjingwei_tojoyun_2024",
+   "url": "https://tojoyun.com/news/zixun/6743e33f0529be44f37dbc10",
+   "title": "《羊了个羊》《砖了个砖》们，一年揽入200亿（中新经纬）",
+   "quality": "secondary",
+   "published_at": "2024-11-25"
+  },
+  {
+   "id": "taptap_jxdq_review",
+   "url": "https://www.taptap.cn/app/838251/review",
+   "title": "极限打撤：弹珠打砖块 — TapTap 评价",
+   "quality": "secondary"
+  },
+  {
+   "id": "techplanet_sina_2025",
+   "url": "https://k.sina.cn/article_2177386743_81c848f700101b6pe.html?from=news",
+   "title": "疯狂的小游戏：2周开发，成本10万，月入4亿叫板《原神》（Tech星球）",
+   "quality": "secondary",
+   "published_at": "2025-04-22"
+  },
+  {
+   "id": "tap_tower_appstore_2025",
+   "url": "https://apps.apple.com/us/app/tap-tower-game/id6761689738",
+   "title": "Tap Tower Game — App Store",
+   "quality": "primary"
+  },
+  {
+   "id": "wikipedia_bbd",
+   "url": "https://en.wikipedia.org/wiki/Block_Breaker_Deluxe",
+   "title": "Block Breaker Deluxe — Wikipedia",
+   "quality": "tertiary"
+  },
+  {
+   "id": "mobygames_bbd",
+   "url": "https://www.mobygames.com/game/25211/block-breaker-deluxe/",
+   "title": "Block Breaker Deluxe (2004) — MobyGames",
+   "quality": "tertiary"
+  },
+  {
+   "id": "pocketgamer_bbd_2006",
+   "url": "https://www.pocketgamer.com/block-breaker-deluxe/review/",
+   "title": "Block Breaker Deluxe Review (Java, by John Thomson) — Pocket Gamer",
+   "quality": "secondary",
+   "published_at": "2006-02"
+  },
+  {
+   "id": "pocketgamer_bbd_2008",
+   "url": "https://www.pocketgamer.com/block-breaker-deluxe/review-3243/",
+   "title": "Block Breaker Deluxe Review (N-Gage, by Stuart Dredge) — Pocket Gamer",
+   "quality": "secondary",
+   "published_at": "2008-02"
+  },
+  {
+   "id": "taptap_wulidongqiu",
+   "url": "https://www.taptap.cn/app/73380/review",
+   "title": "物理弹球 — TapTap 评价",
+   "quality": "secondary"
+  },
+  {
+   "id": "baike_zombie_2026",
+   "url": "https://baike.baidu.com/item/%E5%90%91%E5%83%B5%E5%B0%B8%E5%BC%80%E7%82%AE/68240253",
+   "title": "向僵尸开炮 - 百度百科（词条收录玩法、模式、版本更新与荣誉记录）",
+   "quality": "tertiary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "cbrcw_zombie_2026",
+   "url": "https://m.cbrcw.com/azgame/5112.html",
+   "title": "向僵尸开炮手游下载最新版-向僵尸开炮官服安卓版v1.10 - 创速软件站",
+   "quality": "tertiary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "appstore_pinout",
+   "url": "https://apps.apple.com/us/app/pinout/id1108417718",
+   "title": "PinOut! — App Store（含版本历史与评价）",
+   "quality": "primary",
+   "published_at": "2024-04"
+  },
+  {
+   "id": "mediocre_pinout",
+   "url": "https://www.mediocre.se/pinout/",
+   "title": "PinOut — Mediocre 官方站",
+   "quality": "primary"
+  },
+  {
+   "id": "reddit_pinout_2017",
+   "url": "https://www.reddit.com/r/iosgaming/comments/5zb7a2/pinout_review/",
+   "title": "PinOut! review — r/iosgaming",
+   "quality": "secondary",
+   "published_at": "2017-03"
+  },
+  {
+   "id": "hextris_wavegen_2022",
+   "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/wavegen.js#L1-L80",
+   "title": "Hextris — wavegen.js @3f4847d",
+   "quality": "primary",
+   "published_at": "2022-02-08"
+  },
+  {
+   "id": "xinzhoukan_zhuadae_2024",
+   "url": "https://finance.sina.cn/tech/2024-05-23/detail-inawemws8023253.d.html?vt=4",
+   "title": "前年拒绝《羊了个羊》的人，栽到这只鹅身上（新周刊，新浪财经科技频道转载）",
+   "quality": "secondary",
+   "published_at": "2024-05-23"
+  },
+  {
+   "id": "appstore_zhuadae_2026",
+   "url": "https://apps.apple.com/cn/app/id6475341440",
+   "title": "抓大鹅 App - App Store（官方介绍与用户评价）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "appstore_williams_pinball",
+   "url": "https://apps.apple.com/us/app/williams-pinball/id1406370101",
+   "title": "Williams™ Pinball — App Store（含评价）",
+   "quality": "primary"
+  },
+  {
+   "id": "daily_games_key_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/dailyKey.ts#L3-L29",
+   "title": "Daily Games — dailyKey.ts @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "daily_games_seed_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/seededRandom.ts#L9-L55",
+   "title": "Daily Games — seededRandom.ts @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "daily_games_catalog_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L157-L183",
+   "title": "Daily Games — catalog and daily seed rules @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "game66_zombie_2025",
+   "url": "https://www.66game.cn/article/18619.html",
+   "title": "《向僵尸开炮》核心技能解析与流派选择指南-66安卓网",
+   "quality": "tertiary",
+   "published_at": "2025-07"
+  },
+  {
+   "id": "x_deckbuilder_2026",
+   "url": "https://x.com/FablessBridge/status/2127130689636303083",
+   "title": "Deckbuilder: Startup Roguelike introduction",
+   "quality": "primary",
+   "published_at": "2026-11-29"
+  },
+  {
+   "id": "taptap_jxdq_app",
+   "url": "https://www.taptap.cn/app/838251",
+   "title": "极限打撤：弹珠打砖块 — TapTap 官方页",
+   "quality": "primary"
+  },
+  {
+   "id": "weixin_ranklist_doc_2026",
+   "url": "https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ranklist.html",
+   "title": "排行榜 - 微信小游戏官方文档",
+   "quality": "primary",
+   "published_at": "2026"
+  },
+  {
+   "id": "gabrielecirulli_2048_manager_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L17-L89",
+   "title": "gabrielecirulli/2048 — game_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "gabrielecirulli_2048_storage_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/local_storage_manager.js#L21-L63",
+   "title": "gabrielecirulli/2048 — local_storage_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "nyt_games_appstore_2025",
+   "url": "https://apps.apple.com/us/app/nyt-games-wordle-crossword/id307569751",
+   "title": "NYT Games: Wordle & Crossword — App Store",
+   "quality": "primary"
+  },
+  {
+   "id": "youxikezhan_2026_09_netease",
+   "url": "https://m.163.com/dy/article/L980NOS305466ZM9.html",
+   "title": "9月小游戏百强榜：微信畅销榜零新游，抖音热玩榜10款新品（游戏客栈月度榜单，网易号「游娱fan」转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-10-14"
+  },
+  {
+   "id": "youxikezhan_2026_04_xueqiu",
+   "url": "https://xueqiu.com/8980528183/389273779",
+   "title": "2026年4月小游戏百强榜（游戏客栈月度榜单，经雪球用户转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-05"
+  },
+  {
+   "id": "x_overflow_2026",
+   "url": "https://x.com/FablessBridge/status/2126874257401827703",
+   "title": "Overflow: Roguelite Network Builder introduction",
+   "quality": "primary",
+   "published_at": "2026-11-29"
+  },
+  {
+   "id": "play_bricksnballs",
+   "url": "https://play.google.com/store/apps/details?id=com.peoplefun.bricksnballs",
+   "title": "Bricks n Balls — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "reddit_bnb_2019",
+   "url": "https://www.reddit.com/r/AndroidGaming/comments/e02q2a/bricks_n_balls_couple_questions_level_status_tips/",
+   "title": "Bricks N Balls - Couple questions (level status / tips for game mode) — r/AndroidGaming",
+   "quality": "secondary",
+   "published_at": "2019-11"
+  },
+  {
+   "id": "appstore_ballz",
+   "url": "https://apps.apple.com/us/app/ballz/id1139609950",
+   "title": "Ballz — App Store（含版本历史）",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "play_bbr_rpg",
+   "url": "https://play.google.com/store/apps/details?id=com.WhimBearStudios.BricksBreakerRPG",
+   "title": "Bricks Breaker RPG — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "play_blocksvsballs",
+   "url": "https://play.google.com/store/apps/details?id=com.acoin.ballz.bricks.breaker",
+   "title": "Bricks VS Balls - Brick Game — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2023-10"
+  },
+  {
+   "id": "helpshift_bnb_modes",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/250-what-are-the-different-modes-in-bricks-n-balls/",
+   "title": "What are the different modes in Bricks N Balls? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "hextris_issue_28_2014",
+   "url": "https://github.com/Hextris/hextris/issues/28",
+   "title": "Hextris — issue #28 Game is really, really slow sometimes",
+   "quality": "primary",
+   "published_at": "2014-07-05"
+  },
+  {
+   "id": "dsh_pool_tests_2026",
+   "url": "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/tests/pool-logic.spec.ts#L103-L329",
+   "title": "dsh-minigames — pool-logic.spec.ts @7daa409",
+   "quality": "primary",
+   "published_at": "2026-11-28"
+  },
+  {
+   "id": "cocos_ball_sort_pool_2025",
+   "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/pool-manager.ts#L12-L55",
+   "title": "cocos-ball-sort — pool-manager.ts @e912e2c",
+   "quality": "primary",
+   "published_at": "2025-01-28"
+  },
+  {
+   "id": "gravityswitch_random_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/utils/random.ts#L23-L31",
+   "title": "GravitySwitch — random.ts @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "cocos_storage_doc_2026",
+   "url": "https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/data-storage.html",
+   "title": "Cocos Creator 3.8 — 存储和读取用户数据",
+   "quality": "primary"
+  },
+  {
+   "id": "x_vjeux_2026",
+   "url": "https://x.com/Vjeux/status/2126048346829959660",
+   "title": "Vjeux on AI turning a pixel puzzle into a casino-like game",
+   "quality": "primary",
+   "published_at": "2026-11-26"
+  },
+  {
+   "id": "douyin_behavior_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+   "title": "小游戏行为规范_抖音开放平台",
+   "quality": "primary",
+   "published_at": "2025-10-23"
+  },
+  {
+   "id": "wechat_rules_2026",
+   "url": "https://developers.weixin.qq.com/minigame/product/",
+   "title": "微信小程序平台运营规范（含小游戏特别规范）",
+   "quality": "primary",
+   "published_at": "2026-11-03"
+  },
+  {
+   "id": "chi_pcg_2014",
+   "url": "https://doi.org/10.1145/2556288.2557341",
+   "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "ijhcs_idle_games_2018",
+   "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+   "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "arxiv_quantum_moves_2017",
+   "url": "https://arxiv.org/abs/1707.03704",
+   "title": "Leaderboard Effects on Player Performance in a Citizen Science Game (arXiv / Proceedings of ACSW 2017)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "heimao_37shouyou_2026",
+   "url": "http://hainan.tousu.sina.cn/company/view/?couid=5105260413",
+   "title": "37手游 - 315黑猫投诉商家页（新浪旗下消费者服务平台，投诉为用户自发提交、未经司法或监管裁定）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  }
+ ]
+}

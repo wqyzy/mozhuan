@@ -1,0 +1,450 @@
+{
+ "content_unit_id": "u5",
+ "claims": [
+  {
+   "id": "d6.c5",
+   "text": "抖音小游戏行为规范禁止把观看激励视频广告作为关卡解锁的前置条件，也禁止不看广告就无法正常体验游戏，以及同一奖励累计观看多个广告才能获取。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "rewarded_ad_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "禁止将观看激励视频广告作为关卡解锁的前置条件，出现不看广告不能正常体验游戏的情况；广告观看完毕收益符实，禁止出现观看多次激励视频广告才能获取一次奖励的情况。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c6",
+   "text": "抖音小游戏行为规范对激励视频的触发和呈现设有明确限制：按钮须有视频广告标识，禁止未经允许直接触发、隐藏不看按钮、利用连续点击造成误触，并禁止关闭按钮延迟超过3秒出现。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "rewarded_ad_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "触发广告的按钮上需增加明显的视频广告标识或相关文字提示；禁止未经用户允许直接触发广告；禁止出现隐藏不看广告按钮，导致用户误触广告；禁止设计需要连续点击的游戏按钮，利用惯性点击导致用户误触广告；禁止关闭广告按钮延迟超 3S 出现。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c7",
+   "text": "抖音小游戏行为规范规定小游戏启动后的前30秒不能展示插屏广告，两次插屏广告之间以及插屏与激励视频之间均需间隔60秒。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "ad_frequency",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏启动后的前30s，不能展示插屏广告。两次插屏广告之间需要间隔60s；插屏广告与激励视频广告之间需要间隔60s。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c26",
+   "text": "抖音小游戏行为规范禁止设计未经用户允许的恶意触发广告点击行为，明确列举按钮移位、广告忽然遮挡、用户在点击过程中（砸金蛋/开宝箱/奖励翻倍）突然出现广告等误导点击广告的情形。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "rewarded_ad_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不可设计未经用户允许，恶意触发广告点击的行为：包含按钮移位、广告忽然遮挡、设计用户在点击过程中（砸金蛋/开宝箱/奖励翻倍）突然出现广告等误导点击广告等行为",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d3.c21",
+   "text": "同一开发者 2025-08-04 公告回应“Daily quest watch 3x ads means ads are forced!”一星评价：移除商店刷新广告、商店与钓鱼商店刷新计时改为 4 小时、挖矿免费入场改为 1 小时计时并加入 15 级起掉落的 keys，且明言不公开掉落概率；2026-04 玩家又抱怨更新后广告变为至少 60 秒、多次跳过、不可静音的 Play Games 广告。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_pacing",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "reddit_bbr_ads_2025",
+     "quote_type": "direct",
+     "snippet": "\"Daily quest watch 3x ads means ads are forced!\" This was a 1 star review I received."
+    },
+    {
+     "source_id": "reddit_bbr_ads_2025",
+     "quote_type": "direct",
+     "snippet": "Ad placement changes: shop refresh ads will be removed for balance. The timer to refresh the shop will be reduced to 4 hours and the 5 free gems will stay. The fishing shop ad will also be removed and the timer reduced to 4 hours. The Mines: the ad will be removed but the timer will remain for a free entry every 1 hour. Keys will be added into the game which can be found from player level 15, I won’t tell you the drop chance or mechanic for this but I have a plan that should be very fair from early levels all the way through endless."
+    },
+    {
+     "source_id": "reddit_bbr_ads_2026",
+     "quote_type": "direct",
+     "snippet": "Ever since yesterday’s update launched, all of my ads have been Google Play Games ads. Each one is at least 60 seconds, requires multiple skips, kicks you to the Play Store, and can’t be muted."
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c30",
+   "text": "黑猫投诉平台（37手游商家页）可见抖音小程序机制不适的一手投诉：2026-11-20 一条投诉称通过抖音小程序游玩《织梦森林》时「游戏界面缺乏二次确认弹窗（存在诱导误触的bug缺陷）」，导致误将攒了两期的 3000 特等船票误兑换成钻石；投诉为用户自发提交、未经司法或监管裁定。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "player_complaints",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "heimao_37shouyou_2026",
+     "snippet": "本人于2026年11月15日通过抖音小程序游玩《织梦森林》，因游戏界面缺乏二次确认弹窗（存在诱导误触的bug缺陷），导致我手滑将攒了两期的3000特等船票误兑换成了钻石",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d6.c10",
+   "text": "抖音小游戏行为规范禁止以奖励或其他方式强制或诱导用户把游戏分享至好友、群或其他渠道；一经发现将根据违规程度进行限制相关接口能力至下架处理。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_inducement",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏中不得存在滥用分享能力的行为，包括但不限于：以奖励或其他方式，强制或诱导用户将游戏分享至好友、群、或其他渠道",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "一经发现将根据违规程度进行限制相关接口能力至下架处理",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c11",
+   "text": "微信小程序运营规范（小游戏特别规范明确小游戏须同时遵守）禁止强制分享、暗示分享、利益诱导分享至朋友圈，禁止无深度互动诱导分享（分享后无需互动或无需深度互动即可获得利益）和以概率事件或不确定获利结果诱导分享；“利益”含现金奖励、实物奖品与虚拟奖品（红包、优惠券、代金券、积分、话费等），利诱分享次数过多将触发频率限制。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_inducement",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "小程序中不得存在滥用分享违规行为，不得强制用户分享、暗示用户分享，不得利益诱导分享至朋友圈，利益分享活动不得出现活动规则不明确、误导用户、无深度互动等类违规行为，其中“利益”包括但不限于：现金奖励、实物奖品、虚拟奖品（红包、优惠券、代金券、积分、话费、流量、信息等）",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "无深度互动诱导分享：以分享后无需互动或无需深度互动即可获得利益的方式诱导分享至群或好友，“深度互动“是指被分享者理解被分享内容并主动参与活动或业务流程，从而执行的进入页面、点击等一系列相关操作。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "分享收益存在概率性：在小程序分享活动流程中以概率事件或者不确定的获利结果诱导用户进行分享。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "如小程序分享存在利诱行为，且一段时间内分享次数过多，将触发频率限制。触发频率限制后，一段时间内新增分享页面将被限制访问。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "一经发现将根据违规程度，对小程序限制活动页面、限制分享能力或朋友圈二维码识别能力直至下架封号处理。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c29",
+   "text": "抖音小游戏行为规范限制消息通知与关注能力：不得滥用订阅消息骚扰用户或进行广告营销，不得滥用客服消息；不得强制或诱导关注抖音账号，诱导关注后无需更多深度操作即可获得现金、实物或虚拟奖品（金币、优惠券、积分等）属违规。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "messaging_follow_limits",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏不得滥用订阅消息，包括但不限于利用订阅消息骚扰用户或广告营销",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "诱导关注后无需更多深度操作即可获得奖励，包括但不限于现金，实物奖品，虚拟奖品（金币、优惠券、活动代金卡、积分、话费、流量、信息等）",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c20",
+   "text": "Cocos 球球排序失败页在调用 Utils.activeShare() 后立即发放 5 倍金币，没有等待分享成功回调；每日分享次数也在点击时先扣减，属于“触发即奖励”，不是“成功分享后奖励”。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "share_reward_integrity",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "cocos_ball_sort_fail_2025",
+     "snippet": "page-fail.ts:66-75 onMoreReceive 调 Utils.activeShare() 后 user.setGold(this._prizeGold * 5 + user.getGold())；77-90 onShare 先 dailyTask.shareCount-- 并 setDailyTask，再调 onMoreReceive。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d6.c8",
+   "text": "抖音小游戏行为规范禁止提供或宣扬赌博功能，列举扎金花、梭哈、百家乐、21点、赌马等方式，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取产品和服务。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不得提供赌博或者宣扬赌博的功能，不得出现扎金花、梭哈、百家乐、21 点、赌马等宣扬赌博的方式；不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c9",
+   "text": "抖音小游戏行为规范禁止收取或以虚拟货币等方式变相收取与游戏输赢相关的佣金；微信小游戏特别规范也禁止用户间可直接或间接定向转移道具、禁止币商信息，并禁止同类抽头。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不得收取或以“虚拟货币”等方式变相收取与游戏输赢相关的佣金。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "不得提供用户间可直接或间接定向转移道具的功能；不得出现任何币商相关信息等。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "不得收取或以“虚拟货币”等方式变相收取与游戏输赢相关的佣金。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c12",
+   "text": "微信小游戏特别规范（3.2.5 游戏功能）禁止提供赌博或宣扬赌博的功能，列举老虎机、扎金花、梭哈、百家乐、21点、赌马等涉赌玩法或素材，禁止用户间可直接或间接定向转移道具，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取小游戏产品和服务。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "不得提供赌博或宣扬赌博的功能，包括但不限于不得出现老虎机、扎金花、梭哈、百家乐、21点、赌马等涉赌玩法或素材；不得提供用户间可直接或间接定向转移道具的功能；不得出现任何币商相关信息等。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c13",
+   "text": "抖音小游戏行为规范规定游戏中出现抽奖环节时需在抽奖界面对奖品抽取概率进行公示、明确奖品具体金额，且奖励环节不可引导至线下。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "random_reward_disclosure",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "如游戏中出现抽奖环节，为避免用户对抽奖公平性质疑，需在抽奖界面对奖品抽取概率进行公示；游戏中出现的抽奖环节，需在抽奖界面明确奖品具体金额；游戏中的奖励环节不可引导至线下。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c27",
+   "text": "抖音小游戏行为规范请勿在游戏中设计现金奖励相关的运营活动，要求实物奖品金额符合规范且用户可实际获取，建议控制在200元以内，话费等奖励建议控制在50元以内；此类违规一经发现将下架该小游戏。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_reward_disclosure",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "请勿在游戏中设计现金奖励相关的运营活动；实物奖品金额应符合规范，并且用户可实际获取奖品，建议控制 200 元以内，话费等奖励建议控制 50 元以内",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "一经发现则下架该小游戏，后续再有类似行为的，将对小游戏永久封禁处理。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c18",
+   "text": "微信小游戏特别规范要求在游戏开始前于画面显著位置全文登载《健康游戏忠告》，并禁止广告遮挡“开始/继续游戏”等功能按钮、禁止以“狂点宝箱”等方式误导点击广告。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "healthy_experience",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "在游戏开始前，必须在画面的显著位置全文登载《健康游戏忠告》。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "请采用符合用户体验的方式展示广告，广告不可遮挡“开始/继续游戏“等功能按钮；不可欺骗、误导用户点击广告，包括但不限于用户点击“开始/继续游戏”“狂点宝箱”等功能按钮时却打开广告、“开始/继续游戏”等功能按钮或广告位置等发生漂移，导致用户误点广告。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d4.c24",
+   "text": "抖音官方激励视频接入要求使用 adUnitId 创建全局单例，广告为客户端原生渲染并覆盖 Canvas，展示时暂停 JS；onClose 的 res.isEnded 用于判断是否完整观看，广告存在拉取失败情形，展示按钮前应判断拉取状态。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "platform_ads",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "douyin_rewarded_ad_doc_2025",
+     "snippet": "官方正文：tt.createRewardedVideoAd 返回全局单例；Video 广告覆盖整个小游戏 Canvas，观看时暂停所有 JS 逻辑；每个用户每天可观看次数有限；onClose 回调 res.isEnded 表示是否完整观看；文档“广告拉取成功与失败”一节说明 load/onLoad/onError 机制，并建议展示广告按钮前先判断广告是否拉取成功。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq4"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d6.w4",
+   "kind": "source_profile",
+   "text": "平台规范均为动态文档；微信页面显示最后编辑于2026-11-03，隐私指南检索时间显示2026-11-06，抖音行为规范页面显示2025-10-23。本次补研于2026-11-30对抖音行为规范、抖音适龄提示分段表、微信运营规范（含小游戏特别规范）与微信隐私指南完成了整页正文抓取与逐条核对。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026",
+    "wechat_privacy_2026",
+    "douyin_right_age"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5"
+   ],
+   "use": "报告需标注规则版本与取证日，上线前重新核对平台后台和最新规范。"
+  },
+  {
+   "id": "d6.w2",
+   "kind": "unresolved_gap",
+   "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+  },
+  {
+   "id": "d6.w3",
+   "kind": "unresolved_gap",
+   "text": "本次未取得可核的2023—2026年抖音或微信小游戏因局内随机玩法被处罚、驳回或下架的官方案例全文；旧文化市场执法报道只能解释历史监管关注点，不能替代当前平台审核结论。",
+   "source_ids": [],
+   "applies_to": [
+    "kq6"
+   ],
+   "use": "不引用未核媒体案例作为审核尺度；如需案例，应向平台索取书面答复或处罚决定。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "douyin_behavior_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+   "title": "小游戏行为规范_抖音开放平台",
+   "quality": "primary",
+   "published_at": "2025-10-23"
+  },
+  {
+   "id": "reddit_bbr_ads_2025",
+   "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1mh840u/announcement_changes_to_adverts/",
+   "title": "ANNOUNCEMENT: Changes to adverts — r/BricksBreakerRPG（开发者本人）",
+   "quality": "secondary",
+   "published_at": "2025-08"
+  },
+  {
+   "id": "reddit_bbr_ads_2026",
+   "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1srlmn6/new_intrusive_ads/",
+   "title": "New Intrusive Ads? — r/BricksBreakerRPG",
+   "quality": "secondary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "heimao_37shouyou_2026",
+   "url": "http://hainan.tousu.sina.cn/company/view/?couid=5105260413",
+   "title": "37手游 - 315黑猫投诉商家页（新浪旗下消费者服务平台，投诉为用户自发提交、未经司法或监管裁定）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "wechat_rules_2026",
+   "url": "https://developers.weixin.qq.com/minigame/product/",
+   "title": "微信小程序平台运营规范（含小游戏特别规范）",
+   "quality": "primary",
+   "published_at": "2026-11-03"
+  },
+  {
+   "id": "cocos_ball_sort_fail_2025",
+   "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/game/page/page-fail.ts#L58-L97",
+   "title": "cocos-ball-sort — page-fail.ts @e912e2c",
+   "quality": "primary",
+   "published_at": "2025-01-28"
+  },
+  {
+   "id": "douyin_rewarded_ad_doc_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/ad/incentive-ads",
+   "title": "抖音小游戏开放平台 — 激励视频广告",
+   "quality": "primary",
+   "published_at": "2025-04-24"
+  },
+  {
+   "id": "wechat_privacy_2026",
+   "url": "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+   "title": "小游戏隐私合规开发指南",
+   "quality": "primary",
+   "published_at": "2026-11-06"
+  },
+  {
+   "id": "douyin_right_age",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/right-age",
+   "title": "小游戏适龄提示分段表_抖音开放平台",
+   "quality": "primary"
+  }
+ ]
+}

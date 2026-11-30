@@ -1,0 +1,480 @@
+{
+ "meta": {
+  "task": "补研计划",
+  "generated_from": "当前维度 d5 evidence.json + review.md + perspectives/*.md 二分判断",
+  "target_report": "国内外社交平台与 GitHub 开源项目中让人持续投入的抖音类小游戏设计思路调研（用于修正《魔砖》MVP 留存与重复可玩性）",
+  "date": "2026-11-30",
+  "principle": "所有待办均按 d5 已有 evidence 判定：4 项 review 硬伤与 4 项双透镜指出的核心覆盖缺口进入 supplement_items，其余作为写作边界、已覆盖记录或规模控制排除进入 deferred_items"
+ },
+ "dimension_id": "d5",
+ "dimension_name": "重复可玩与健康留存的实证机制取证",
+ "supplement_items": [
+  {
+   "id": "d5-s1",
+   "type": "claim_fix",
+   "gap": "支撑维度 headline 与 key_findings#1 的来源 jba_urge_2020 的 DOI URL 实测返回 404，核心回归数字（N=60、唤醒解释 44.2%/46.5%、心流增量 21.8%/20.2%）因出版商 WAF 未能独立复核",
+   "question": "以正确 DOI 10.1556/2006.2020.00070（或 OpenAlex 记录的 akjournals OA 直链）取回原文，逐项核对 d5.c1/d5.c2 的样本量与回归数字，并修复 sources 中该条的 url 与 published_at",
+   "rationale": "review 硬伤 1：该来源是 headline 与 key_finding#1 的唯一出处，URL 失效使来源链不可验证；数字未独立复核前不能进入终稿",
+   "suggested_sources": [
+    "academic"
+   ],
+   "candidate_leads": [
+    "https://doi.org/10.1556/2006.2020.00070",
+    "OpenAlex 标题逐字匹配记录（Journal of Behavioral Addictions, 2020；akjournals OA 直链 2006/9/3/article-p606.pdf）"
+   ],
+   "source_refs": [
+    "review:hard_issue:1"
+   ],
+   "review_refs": [
+    "d5.c1",
+    "d5.c2",
+    "source:jba_urge_2020"
+   ],
+   "impact_if_skipped": "headline 与 key_finding#1 的技能-挑战平衡、心流与继续冲动核心数字失去可验证来源，维度第一结论无法进入终稿",
+   "status": "resolved",
+   "resolution_note": "已修复：Crossref 与 OpenAlex 确认有效 DOI 为 10.1556/2006.2020.00070（JBA 9(3):606-616，2020-10-12 印刷版），sources.jba_urge_2020.url 已改为该 DOI、published_at 细化为 2020-10；旧 DOI 10.1556/jba-9-606 在 PMC 记录中仍被引用但 doi.org 已 404。经 NCBI eutils 取回 PMC 全文（PMC8943660）逐项复核：N=60（72 招募、12 人因难度操纵失败剔除）、唤醒 44.2%/46.5%、心流增量 21.8%/20.2%、R²=0.660/0.667、过易局继续冲动最低均与原文一致；d5.c1/d5.c2 数字无需修改，并为 d5.c1 补充分析样本的 direct snippet。无新增 claim。"
+  },
+  {
+   "id": "d5-s2",
+   "type": "claim_fix",
+   "gap": "d5.c4 与 sources.published_at 标注享受感元分析为 2023 年，但 HAL 记录显示正式刊发年为 2024（2023-05-30 在线）",
+   "question": "经 HAL 或 Crossref 记录确认 hal_enjoyment_meta_2023 的正式出版年，并把 d5.c4 表述与 sources.published_at 统一为「2024」或「2023 年在线发表、2024 年正式刊发」",
+   "rationale": "review 硬伤 2：claim 包含出版记录不支持的年份，属事实性错误，无法由 writing_context 降级，必须修正后才可进入终稿",
+   "suggested_sources": [
+    "academic"
+   ],
+   "candidate_leads": [
+    "https://hal.science/hal-04110722"
+   ],
+   "source_refs": [
+    "review:hard_issue:2"
+   ],
+   "review_refs": [
+    "d5.c4",
+    "source:hal_enjoyment_meta_2023"
+   ],
+   "impact_if_skipped": "元分析引用年份错误进入终稿，削弱 key_finding#1 中「享受感元分析」论断的可信度与可复核性",
+   "status": "resolved",
+   "resolution_note": "已修复：HAL API（hal-04110722，publicationDate_s=2024）与 Crossref（DOI 10.1080/10447318.2023.2210880，published-online 2023-05-28、published-print 2024-08-17，IJHCI 40(16):4227-4238）一致确认正式刊发年为 2024；sources.hal_enjoyment_meta_2023.published_at 已改为 2024，d5.c4 表述改为「2023 年 5 月在线发表、2024 年正式刊发」。原有 snippet（仅音乐显著）来自出版商摘要，未变。"
+  },
+  {
+   "id": "d5-s3",
+   "type": "claim_fix",
+   "gap": "d5.c16 含 snippet 未支撑的表述「进度只在离开游戏时发生」；三条 snippet 均无此意，且该调查为自报数据",
+   "question": "取回 ijhcs_idle_games_2018 全文或可核替代版本，核对「进度只在离开游戏时发生」是否有直接依据：有则补一条 direct snippet，无则删除该从句并保留 N=1972 自报调查限定",
+   "rationale": "review 硬伤 3 与 l2「感知≠行为」边界同时指向该 claim：表述超出 snippet 属过度推断，至多是玩家报告的模式而非行为事实",
+   "suggested_sources": [
+    "academic"
+   ],
+   "candidate_leads": [
+    "https://doi.org/10.1016/j.ijhcs.2018.09.006"
+   ],
+   "source_refs": [
+    "review:hard_issue:3",
+    "perspective:boundary:measurement:writing_boundary:5"
+   ],
+   "review_refs": [
+    "d5.c16",
+    "source:ijhcs_idle_games_2018"
+   ],
+   "impact_if_skipped": "kq4 的闲置游戏证据保留无依据表述，终稿会把玩家自报模式写成机制事实",
+   "status": "resolved",
+   "resolution_note": "已修复：经 White Rose 机构仓储取回 ijhcs_idle_games_2018 全文 PDF（eprints.whiterose.ac.uk/id/eprint/135461）并解析核对——论文摘要原文即载有「progress can only be achieved when the game is switched off (so-called \"progress while gone\")」，故「进度只在离开游戏时发生」有直接依据；已为该 claim 补入 direct snippet，并把 claim 措辞精确为「Neko Atsume 被作者描述为 progress while gone 的极端典型」，保留 N=1972 自报调查限定；原有三条 snippet（N=1972、频率与纵向时长、Returning Bonus/Withering）均在全文核实。"
+  },
+  {
+   "id": "d5-s4",
+   "type": "claim_fix",
+   "gap": "d5.c26 称「需求满足起中介作用」，但 snippet 只覆盖 2×2 实验设计与主效应，无任何中介检验结果",
+   "question": "核对 mp_need_satisfaction_2012 全文或可核版本是否报告需求满足的中介检验：有则补 snippet，无则把该表述改为「研究设计以需求满足为中介预测变量」或删除该因果从句",
+   "rationale": "review 硬伤 4：中介因果表述无 snippet 支撑，且出版商 403 使中介结果未能复核；不修则该因果链不可引用",
+   "suggested_sources": [
+    "academic"
+   ],
+   "candidate_leads": [
+    "https://doi.org/10.1080/15213269.2012.673850"
+   ],
+   "source_refs": [
+    "review:hard_issue:4"
+   ],
+   "review_refs": [
+    "d5.c26",
+    "source:mp_need_satisfaction_2012"
+   ],
+   "impact_if_skipped": "kq6 的「自主/能力支持→需求满足→动机」因果链保留未经检验的中介断言，健康留存处方的基础不牢",
+   "status": "resolved",
+   "resolution_note": "已修复：出版商摘要（经 OpenAlex 记录核对）明确载有「Need satisfaction of autonomy and need satisfaction of competence were both found to be mediators for the relationships between the game features and the motivation and engagement outcomes」，中介检验确有报告；已为 d5.c26 补入该 direct snippet，「需求满足起中介作用」的因果表述获得 snippet 支撑。出版商全文仍不可访问（T&F 403），摘要级验证限制保留在 d5.w2。"
+  },
+  {
+   "id": "d5-s5",
+   "type": "coverage",
+   "gap": "全维度没有以跨日回访行为（D1/D7 口径）为结局的游戏机制研究；kq6 的「明确结束点/休息提示/自主选择→复访」与各机制主张的「行为级 vs 短时冲动」分级均无证据",
+   "question": "检索以次日/7 日返回行为为结局的休闲、超休闲或小游戏机制研究（同行评议或可复现遥测），重点覆盖操纵局末结束点、休息提示、自主继续选择并测量复访、后悔、玩后张力或恢复感的实验与纵向研究；若确无，明确记录为不可得缺口",
+   "rationale": "l1 与 l2 同时指出该缺口；d5.w1 只声明「所检研究」未测 D1/D7，未回答此类研究是否存在；这决定终稿能否给出行为级留存证据分级，是《魔砖》留存改动证据强度的依据",
+   "suggested_sources": [
+    "academic",
+    "data",
+    "developer"
+   ],
+   "candidate_leads": [
+    "https://eastondev.com/blog/en/posts/media/20260518-small-game-product-experiment/（行业 D1/D7 指标定义参照，C 级；基准数值归 d1 口径）",
+    "OpenAlex / Europe PMC / Crossref / PubMed E-utilities 公开 API 检索入口（d5.w3 记录的替代路径）"
+   ],
+   "source_refs": [
+    "perspective:stance:skeptic:needs_research:1",
+    "perspective:boundary:measurement:needs_research:1"
+   ],
+   "review_refs": [
+    "d5.w1",
+    "d5.c32",
+    "d5.c33"
+   ],
+   "impact_if_skipped": "所有机制主张只能停留在短时冲动级证据，《魔砖》留存改动失去「行为级证据 vs 短时证据」分级依据；kq6 前半问只能作为未知保留",
+   "status": "partial",
+   "resolution_note": "部分解决：经 OpenAlex/Europe PMC/Crossref/OSF 多轮检索，未找到以 D1/D7 复访为结局的休闲/超休闲游戏机制研究（同行评议或可复现遥测均无），该核心缺口已写入 d5.w8（unresolved_gap）。补得的最接近跨日证据 3 条新 claim：d5.c34（JMR 2024，游戏化 App 日度个体级使用，18,952 用户，游戏奖励在价值奖励之上提升 engagement、心流状态削弱该效应；非游戏应用）、d5.c36（IJSG 2024，1,389 名学生 6 周无限排行榜干预，排行榜享受感受位置与数学焦虑调节）、d5.c39（ECR 2024，Empires and Puzzles 两年民族志，机制经「先占」推动和谐型→强迫型热情、恢复机制可逆）；PowerWash Simulator 密集纵向数据集（222 天、11,080 玩家）作为测量范式写入 d5.w10。操纵局末结束点/休息提示的复访实验仍未找到。"
+  },
+  {
+   "id": "d5-s6",
+   "type": "coverage",
+   "gap": "随机奖励证据全部来自单次会话（30 分钟或单局实验），缺少重复会话/多日窗口的习惯化、疲劳与停止意愿证据，也没有休闲/超休闲小游戏的直接实验",
+   "question": "检索可变比率/随机奖励在重复会话、多日窗口下的习惯化、饱和、疲劳与停止意愿实验（特别收集相反证据），以及移动休闲/超休闲游戏中随机奖励的随机实验或现场实验（报告跨日复访、疲劳、感知操控或停止意愿）；若不存在，记录为不可得缺口",
+   "rationale": "l1 与 l2 同时指出；kq2 后半问（后续疲劳与停止意愿）目前无证据，单局结果有被外推为多日结论的风险",
+   "suggested_sources": [
+    "academic",
+    "developer"
+   ],
+   "candidate_leads": [
+    "https://journals.plos.org/digitalhealth/article/file?id=10.1371/journal.pdig.0000330&type=printable（密集纵向测量范式，可作多会话疲劳测量的方法参照）"
+   ],
+   "source_refs": [
+    "perspective:stance:skeptic:needs_research:4",
+    "perspective:boundary:measurement:needs_research:2"
+   ],
+   "review_refs": [
+    "d5.c5",
+    "d5.c7",
+    "d5.c8",
+    "d5.c13",
+    "d5.w1"
+   ],
+   "impact_if_skipped": "「局内随机奖励可持续提升复玩」会以单局证据冒充多日结论；《魔砖》局内老虎机的去留只能给出短时机制判断",
+   "status": "partial",
+   "resolution_note": "部分解决：未找到可变比率/随机奖励在重复会话、多日窗口下的习惯化/饱和/疲劳/停止意愿实验，亦未找到移动休闲/超休闲随机奖励的随机或现场实验，缺口写入 d5.w9（unresolved_gap）。补得 2 条新 claim：d5.c38（Scientific Reports 2022，N=153，20 分钟开箱暴露对后续 BART 风险行为零效应，BF=4.05–10.64，不受问题赌博症状调节；rs=0.35 相关与过度消费脆弱性）与 d5.c43（interpretive，Perspectives on Behavior Science 2026 把游戏设计归结为强化/惩罚偶联、成就/排行榜/开箱为元系统，与 HN 社区叙事并置为框架而非实证）。"
+  },
+  {
+   "id": "d5-s7",
+   "type": "coverage",
+   "gap": "kq5 后半问无证据：分享战绩在什么条件下引发焦虑、强迫或排斥，哪些玩家群体和脆弱性需要特别保护，均无覆盖",
+   "question": "检索排行榜焦虑、被迫分享、社交排斥与未成年人脆弱性相关的实验或纵向研究，识别分享与社交比较增强愉悦与联系的条件及其反面条件",
+   "rationale": "review 改进项 11 与 l2 补研需求 6 同时指出；现有证据只有社交比较方向性实验（d5.c23/c24）与开箱相关调查（d5.c11/c12）",
+   "suggested_sources": [
+    "academic",
+    "community"
+   ],
+   "candidate_leads": [],
+   "source_refs": [
+    "review:improvement:11",
+    "perspective:boundary:measurement:needs_research:6"
+   ],
+   "review_refs": [
+    "d5.c23",
+    "d5.c24"
+   ],
+   "impact_if_skipped": "kq5 只能回答前半问；健康留存的心理学情境条件缺失，d6 的合规判断只能得到一般性风险提示",
+   "status": "resolved",
+   "resolution_note": "已解决：新增 3 条 claim 覆盖 kq5 后半问——d5.c35（Sustainability 2021，n=34，排行榜位置与心率变异性无显著关系，「排行榜提升感知压力」证据不足，全文已核）、d5.c36（IJSG 2024，n=1389 小学生 6 周干预，数学焦虑玩家更不喜欢无限排行榜、位置与特质共同调节，摘要级）、d5.c37（IJMHA 2018，271 名女性玩家定性，骚扰与缺乏支持导致独自游戏/匿名/回避交流并报告焦虑孤独，摘要级）；另 d5.c38 提供脆弱性条件（问题赌博症状→开箱过度消费，全文已核）。"
+  },
+  {
+   "id": "d5-s8",
+   "type": "coverage",
+   "gap": "动态难度调整（DDA）的玩家体验证据缺失：PsyArXiv 预印本只读到摘要、结果未提取（d5.w5 挂起），外部 DDA 文献多为算法工程而非玩家体验实验",
+   "question": "取回 PsyArXiv 预印本（doi:10.31234/osf.io/x9cwt）全文，提取实验设计、结局指标与效应；补充检索玩家体验向的 DDA 对照实验，确认其是否改善体验且不损害自主感",
+   "rationale": "l1 维度内补研需求表与 l2 补研需求 4 同时指出；d5.w5 已挂起该缺口；难度匹配结论目前只能用心流与近失误证据间接支撑",
+   "suggested_sources": [
+    "academic",
+    "developer"
+   ],
+   "candidate_leads": [
+    "https://doi.org/10.31234/osf.io/x9cwt"
+   ],
+   "source_refs": [
+    "perspective:boundary:measurement:needs_research:4",
+    "perspective:stance:skeptic:supplement_table:dda"
+   ],
+   "review_refs": [
+    "d5.w5",
+    "d5.c1",
+    "d5.c3"
+   ],
+   "impact_if_skipped": "《魔砖》若考虑动态难度这一可落地选项，只能作为待验证方案，无法评估其体验效应与自主感风险",
+   "status": "partial",
+   "resolution_note": "部分解决：PsyArXiv 预印本 x9cwt 已于 2021-10-09 被作者撤回（期刊投稿要求），全文不可下载；经 OSF API 取得摘要并提取设计（3 条件）、结局（表现/享受感/心流）与效应（DDA 组表现显著更好、享受感与心流无差异，N=221），写入 d5.c40，撤回与摘要级限制写入 d5.w11。补充检索得 2 项 DDA 对照实验：d5.c41（CHI 2019，DDA 致过度自信）、d5.c42（JMIR 2021，N=50，五种 DDA 方法在 IMI 与心流上无差异）。d5.w5 已更新为收窄后的缺口：无休闲/超休闲小游戏 DDA 实验、无以复访为结局的 DDA 研究、DDA 对自主感无直接测量——故 DDA 作为《魔砖》可选方案仍只能给短时机制判断。"
+  }
+ ],
+ "deferred_items": [
+  {
+   "id": "d5-d1",
+   "reason": "writing_context_only",
+   "item": "d5.c14 factual claim 内的解释性尾句「说明注意力被抓取不等于行为改变」需移入 interpretive claim 或软化措辞",
+   "source_refs": [
+    "review:improvement:1"
+   ],
+   "writing_context_use": "将该尾句改写为 interpretive claim 或段尾解释，不作为 factual claim 组成部分；徽章/排行榜零结果本身不变"
+  },
+  {
+   "id": "d5-d2",
+   "reason": "writing_context_only",
+   "item": "d5.c3「挑战享受感比标准难度与专注度量更能预测体验类型」与原文口径不一致",
+   "source_refs": [
+    "review:improvement:2"
+   ],
+   "writing_context_use": "对齐原文措辞（challenge/concentration-based enjoyment measures outweigh the standard concentration and difficulty measures，因其更可能确保 pleasant and positive experience），不写成预测力比较"
+  },
+  {
+   "id": "d5-d3",
+   "reason": "writing_context_only",
+   "item": "d5.c9「由类胜视听驱动」超出 snippet（原文仅 consistently viewed as an exciting event）",
+   "source_refs": [
+    "review:improvement:3"
+   ],
+   "writing_context_use": "收窄为 snippet 支持的表述，作为伪装成胜利的损失与高估获胜关系的限定条件"
+  },
+  {
+   "id": "d5-d4",
+   "reason": "already_covered",
+   "item": "d5.c22 的「超过 15 万玩家、约 4500 名新玩家」已在 arXiv 摘要核实但数字未进 snippet",
+   "source_refs": [
+    "review:improvement:4"
+   ],
+   "writing_context_use": "写回时补引含数字的 arXiv 摘要 snippet 便于复核者定位；引用时同屏标注三种排行榜为顺序上线而非随机分配"
+  },
+  {
+   "id": "d5-d5",
+   "reason": "writing_context_only",
+   "item": "d5.c17「经积分解锁的有形奖励」未在 snippet 中出现（BJET 摘要语境为 redeem intangible rewards for utilitarian resources/benefits）",
+   "source_refs": [
+    "review:improvement:5"
+   ],
+   "writing_context_use": "对齐原文对 tangible rewards 的定义后再引用该 RCT 结果"
+  },
+  {
+   "id": "d5-d6",
+   "reason": "writing_context_only",
+   "item": "d5.c32「签到目标与返回机制」不在本条 evidence（cpb_2009、mp_2012）覆盖范围内",
+   "source_refs": [
+    "review:improvement:6"
+   ],
+   "writing_context_use": "收窄为「与需求满足相关」，或补引 d5.c15/c16 时注明其来源边界"
+  },
+  {
+   "id": "d5-d7",
+   "reason": "writing_context_only",
+   "item": "d5.c24「排行榜与分数展示通过比较方向影响持续意愿」超出第二条 snippet（仅说明这些特性 are commonly used）",
+   "source_refs": [
+    "review:improvement:7"
+   ],
+   "writing_context_use": "收窄到第一条 snippet 支持的范围（上行认同与下行对比是最强比较元素），排行榜与分数展示仅作设计语境"
+  },
+  {
+   "id": "d5-d8",
+   "reason": "writing_context_only",
+   "item": "d5.c20 第二条 evidence（ijhcs_idle_games_2018）对「无尽内容本身不保证重复游戏行为」的支撑关系较弱",
+   "source_refs": [
+    "review:improvement:9"
+   ],
+   "writing_context_use": "在 evidence 中说明其用途为反例（低内容深度仍可高频参与），或终稿改引更直接来源"
+  },
+  {
+   "id": "d5-d9",
+   "reason": "writing_context_only",
+   "item": "kq4 覆盖不足：内容更新节奏、关卡池深度、道具组合多样性与时长/疲劳/回归意愿无实证（d5.w4 已如实声明）",
+   "source_refs": [
+    "review:improvement:10"
+   ],
+   "writing_context_use": "终稿保留 d5.w4 缺口声明；相关参数建议只给行业区间或待验证默认值"
+  },
+  {
+   "id": "d5-d10",
+   "reason": "writing_context_only",
+   "item": "hn_calm_gamified_2025 列入 sources 但无任何 claim 引用（仅 d5.w6 提及）",
+   "source_refs": [
+    "review:improvement:12"
+   ],
+   "writing_context_use": "在 sources 中标注 context-only，或在 kq6 边界 claim 中显式引用，避免孤儿来源"
+  },
+  {
+   "id": "d5-d11",
+   "reason": "low_value",
+   "item": "topic_tag 碎片化：near_miss_*、loot_box_*、social_comparison_*、digital_wellbeing_* 近义标签会削弱后续冲突聚类",
+   "source_refs": [
+    "review:improvement:13"
+   ],
+   "writing_context_use": "同一机制统一主标签；不影响 claim 内容与结论，属元数据整理"
+  },
+  {
+   "id": "d5-d12",
+   "reason": "writing_context_only",
+   "item": "d5.c15 与 key_findings#3 的签到效应应保持「相对」口径",
+   "source_refs": [
+    "review:improvement:14"
+   ],
+   "writing_context_use": "改为「相对断裂签到提升后续参与」，保留 increase relative to when broken streaks are highlighted 的原口径"
+  },
+  {
+   "id": "d5-d13",
+   "reason": "low_value",
+   "item": "arxiv_quantum_moves_2017 标 quality=primary，实为作者预印本（ACSW 2017 会议论文）",
+   "source_refs": [
+    "review:improvement:15"
+   ],
+   "writing_context_use": "来源标题已标注 arXiv / Proceedings of ACSW 2017，使用强度不受影响，无需改动"
+  },
+  {
+   "id": "d5-d14",
+   "reason": "writing_context_only",
+   "item": "短时「继续冲动」不是留存因果：d5.c1–c5、c7–c10 的核心结果均为实验后继续欲望、唤醒、享受感、单局时长或再玩意愿",
+   "source_refs": [
+    "perspective:stance:skeptic:writing_boundary:1"
+   ],
+   "writing_context_use": "仅限 writing_context/段尾限定：相应 claim 说明「短时参与机制」，不得升级为长期留存结论；d5.w1 已声明无 D1/D7 测量"
+  },
+  {
+   "id": "d5-d15",
+   "reason": "writing_context_only",
+   "item": "零结果与相反结果必须保留结局域情境，不能写成普遍无效：c14 为教育 RCT、c22 为公民科学游戏且顺序上线、c17 为学习 RCT、c26 为体感游戏自查表结局",
+   "source_refs": [
+    "perspective:stance:skeptic:writing_boundary:2",
+    "perspective:boundary:measurement:writing_boundary:2"
+   ],
+   "writing_context_use": "写作时并列「支持、零结果、条件化结果」；跨域引用标注原研究结局域与样本类型，不用单一研究覆盖整个机制槽位"
+  },
+  {
+   "id": "d5-d16",
+   "reason": "writing_context_only",
+   "item": "商业参与指标、模型估计与健康结果不可互换：d5.c19 的 71% 为玩家级数据加结构模型的预期收入增量，且「难度个性化」与「体力耗尽/等待恢复的 friction」两概念被并置",
+   "source_refs": [
+    "perspective:stance:skeptic:writing_boundary:3",
+    "perspective:boundary:measurement:writing_boundary:7",
+    "review:improvement:8",
+    "perspective:stance:skeptic:needs_research:3"
+   ],
+   "writing_context_use": "保留「模型估计」「相关」「观察性」限定；71% 不得外推为留存提升或《魔砖》收益预期；个性化难度与体力摩擦分开表述；如需深核模型识别可走 doi:10.1016/j.ijindorg.2024.103128 全文"
+  },
+  {
+   "id": "d5-d17",
+   "reason": "writing_context_only",
+   "item": "摘要级验证限制：多家出版商页面 403/WAF，具体数字（N=102/88、N=1972、71%、ρ=0.347 等）未能全文复核，GitHub 无公开复现仓库",
+   "source_refs": [
+    "perspective:stance:skeptic:writing_boundary:5"
+   ],
+   "writing_context_use": "来源表注保留 d5.w2/d5.w3；不把摘要级信息扩展成未核实的效应量或参数区间"
+  },
+  {
+   "id": "d5-d18",
+   "reason": "writing_context_only",
+   "item": "「再玩意愿」是意愿型指标，不是回访行为：d5.c7 结局为 likelihood to play again，属实验后意愿型测量且证据快照未记录测量方式与窗口",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:1"
+   ],
+   "writing_context_use": "引用 d5.c7 时同屏标注「意愿型结局、单次实验窗口」，不得作为 lead、block thesis 或 L0"
+  },
+  {
+   "id": "d5-d19",
+   "reason": "writing_context_only",
+   "item": "Quantum Moves 零结果的留存口径未落盘：d5.c22 未记录该文对 retention 的操作定义、测量窗口与比较口径",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:3"
+   ],
+   "writing_context_use": "取回全文前，不据此推断「排行榜对任何留存窗口均无效」；作为段尾限定保留"
+  },
+  {
+   "id": "d5-d20",
+   "reason": "writing_context_only",
+   "item": "风险类证据是横断相关与筛查量表，不是因果或临床诊断：d5.c11、c12、c27、c28、c29",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:4"
+   ],
+   "writing_context_use": "保留「相关」强度与筛查工具性质；d6 引用健康风险时同样保留，不升级为导致或成瘾"
+  },
+  {
+   "id": "d5-d21",
+   "reason": "writing_context_only",
+   "item": "感知类证据测的是「玩家怎么说」不是「玩家怎么做」：d5.c6 为评论内容分析、d5.c16 为自选样本调查",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:5"
+   ],
+   "writing_context_use": "仅用于提出边界情境，不作为机制主张的支撑证据；c6 的流行度混淆提示为审阅员判断，非原研究结论"
+  },
+  {
+   "id": "d5-d22",
+   "reason": "writing_context_only",
+   "item": "单局内重复测量可能改变被测构念（测量反应性警示）：d5.c1/c2/c5 每局后重复测量 urge/flow/唤醒，外部线索提示高频评分或加速享乐适应",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:6"
+   ],
+   "writing_context_use": "标注为未验证的方法论警示，不作为结论；如引用需回溯原始论文（二级来源 https://view.inews.qq.com/a/20261020A0CWR700/ ）"
+  },
+  {
+   "id": "d5-d23",
+   "reason": "writing_context_only",
+   "item": "年份与测量窗口标注需下沉到每条机制 claim：d5.w7 已记录年份分布，但窗口-样本-结局类型三元组尚未落到 claim 级",
+   "source_refs": [
+    "perspective:boundary:measurement:writing_boundary:8"
+   ],
+   "writing_context_use": "全维度统一标注口径：每条机制 claim 同屏附「测量窗口-样本类型-结局类型（状态/意愿/行为/时长/健康）」三元组，避免 urge、意图、享受、时长与健康风险被混写为「留存」"
+  },
+  {
+   "id": "d5-d24",
+   "reason": "writing_context_only",
+   "item": "外在奖励在游戏中的过度理由效应：奖励引入、持续与撤除对自由选择下复玩、内在享受和停止意愿的影响缺少游戏域证据（d5.c17/c18 为教育/游戏化域）",
+   "source_refs": [
+    "perspective:stance:skeptic:needs_research:2"
+   ],
+   "writing_context_use": "按条件化解释奖励效应并标注教育/游戏化域限定，不把「奖励削弱内在动机」或「奖励可启动内在动机」写成普适规律"
+  },
+  {
+   "id": "d5-d25",
+   "reason": "writing_context_only",
+   "item": "享受感元分析「仅音乐显著」的稳健性未核：纳入研究数、效应量、异质性、发表偏差检验与各设计要素区间估计缺失",
+   "source_refs": [
+    "perspective:stance:skeptic:needs_research:5"
+   ],
+   "writing_context_use": "保留「该元分析未发现稳健主效应」口径，不扩大为「游戏设计要素普遍不影响享受感」；如需深核可取 HAL 全文 https://hal.science/hal-04110722"
+  },
+  {
+   "id": "d5-d26",
+   "reason": "low_value",
+   "item": "连续签到（streaks）游戏研究的结局指标、测量窗口与效应量未落盘（jcr_streaks_2022 全文被出版商拦截，Studies 5-7 游戏域回访行为未知）",
+   "source_refs": [
+    "perspective:boundary:measurement:needs_research:3"
+   ],
+   "writing_context_use": "规模控制排除但保留记录：候选线索 doi:10.1093/jcr/ucac029；每日签到建议暂以 d5.c15 的条件化结论支撑"
+  },
+  {
+   "id": "d5-d27",
+   "reason": "low_value",
+   "item": "成功率与继续概率的行为曲线（倒 U 假设）未覆盖，能否迁移到技巧型物理玩法未知",
+   "source_refs": [
+    "perspective:boundary:measurement:needs_research:5"
+   ],
+   "writing_context_use": "规模控制排除但保留记录：候选线索 doi:10.1007/s11031-021-09904-3（Motivation and Emotion 2021，Exp1 N=101）；难度参数建议暂给行业区间"
+  },
+  {
+   "id": "d5-d28",
+   "reason": "low_value",
+   "item": "本地最高分/个人最佳（personal best）几乎没有专门实验证据，仅在 Quantum Moves 与徽章实验中间接涉及",
+   "source_refs": [
+    "perspective:boundary:measurement:needs_research:7"
+   ],
+   "writing_context_use": "规模控制排除但保留记录：需新检索；《魔砖》本地最高分机制的强化或削弱建议暂缺直接证据，只能间接引用 d5.c22/c14"
+  },
+  {
+   "id": "d5-d29",
+   "reason": "writing_context_only",
+   "item": "DDA 工程论文（arXiv 2105.08484、2005.07677）仅作证据类型区分提示，不指向本维度 KQ 覆盖缺口",
+   "source_refs": [
+    "perspective:boundary:measurement:exploratory:dda_engineering"
+   ],
+   "writing_context_use": "提示 DDA 算法工程证据与玩家体验证据是两类证据、避免混用；不作为 d5 证据，无需补研复核"
+  }
+ ]
+}

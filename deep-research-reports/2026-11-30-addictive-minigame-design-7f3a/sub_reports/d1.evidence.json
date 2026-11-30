@@ -1,0 +1,1296 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d1",
+  "headline": "国内抖音/微信小游戏中反复出现「第一关轻松+第二关难度陡增+激励视频复活+每日任务/限时主题+好友排行与分享复活」等设计手法，但分属不同产品与不同证据层、无单一案例同时具备；平台大盘留存口径可核（人均时长约60分钟、14日留存超50%、好友互动次留+20%），抓大鹅与向僵尸开炮的头部在榜可由游戏客栈月度榜单独立复核；广告复活密度与强制分享则存在玩家自述弃玩、分享刷屏社交事故与抖音小程序误触投诉等明确反证，品类级留存基准与掉落频率/失败成本等数值仍缺失。",
+  "key_findings": [
+    {
+      "finding": "国内公开材料中反复出现五类重复可玩设计手法，但分属不同产品与不同证据层、没有任何单一案例被证明同时具备全部五类：固定高难关卡（抓大鹅官方产品页「第二关开始真正的挑战」、疯狂玩螺丝第二关陡增经 Tech星球 报道）、激励视频绑定复活/道具解锁（Tech星球 报道）、每日任务与限时主题（抖音侧边栏奖励设为每日任务属平台官方建议，抓大鹅每月限定鹅与每日限定属产品采用）、好友排行与分享复活的社交压力循环（抓大鹅；「省份排名/受苦社交」仅为 AI 聚合页观点）、无尽模式+个人最高纪录+限定称号的长期目标层（向僵尸开炮，其「无关卡上限」等细节仅见下载站文案）；采用部分手法的头部产品能在榜数月——抓大鹅 2026 年 4 月列微信畅玩榜前五、抖音热门榜第 1，9 月仍列微信畅玩榜第 4、抖音热门榜第 3，向僵尸开炮 2026 年 9 月列微信畅销榜第 1；以上为共现关系，不证明组合本身导致在榜，也不能推导《魔砖》应整套移植。",
+      "claim_ids": [
+        "d1.c24",
+        "d1.c3",
+        "d1.c14",
+        "d1.c16",
+        "d1.c11",
+        "d1.c26",
+        "d1.c27",
+        "d1.c25"
+      ]
+    },
+    {
+      "finding": "平台官方与行业报告给出可核的大盘留存锚点但全是大盘口径：微信 IAA/混变小游戏人均时长 60min、活跃七日留存 60%、14日留存超50%；抖音称好友互动带来次日留存提升20%、侧边栏复访平均提升次留12%+；未见按休闲/消除/打砖块品类拆分且带样本与测算方法的基准，跨产品直接比较会失真。",
+      "claim_ids": [
+        "d1.c19",
+        "d1.c20",
+        "d1.c21",
+        "d1.c22",
+        "d1.c2"
+      ]
+    },
+    {
+      "finding": "激励视频复活与强制分享存在明确反证：抓大鹅玩家自述复活改为看广告后「玩一关就得看七八次广告」、与好友很久不再打开游戏（单一玩家自述归因，非留存因果证据）；新周刊记录分享刷屏造成误发工作群、被考研公众号回「别玩了，赶紧学习」等社交事故，系统以「拜托分享给更多群」拒绝发放道具；黑猫投诉另见抖音小程序《织梦森林》「缺乏二次确认弹窗」诱导误触兑换的一手投诉——高广告/分享密度存在明确玩家侧反证，不能假设密度越高留存越好；改版前后同口径留存数据未公开，因果强度止于玩家自述。",
+      "claim_ids": [
+        "d1.c8",
+        "d1.c9",
+        "d1.c13",
+        "d1.c29",
+        "d1.c30"
+      ]
+    },
+    {
+      "finding": "「停不下来」与流失的节点可被具体定位：抓大鹅用每日次数限制+每日限定制造回访（打通第二关后「当日再无游戏机会」、玩家自述每天挑战 3 次、「本来弃游了，没几天就被限定元气鹅骗回来」），中新经纬采访中玩家「一玩能玩两三个小时」「抓不到大鹅的话就会一直想玩」；同时该机制被第三方解读为「受苦社交」循环并提示极难关卡与次数限制会加重挫败感。",
+      "claim_ids": [
+        "d1.c28",
+        "d1.c10",
+        "d1.c11",
+        "d1.c14",
+        "d1.c12"
+      ]
+    },
+    {
+      "finding": "长期目标层由无尽模式、每日限定/签到与收集构成，但各项证据层不同：向僵尸开炮无尽模式「挑战波次递增的僵尸潮」由百科词条确认，其「无关卡上限、个人最高纪录、限定称号」仅见下载站文案（c15，口径见 w9）；抓大鹅每月限定鹅与每日限定为官方产品页与新周刊报道可核（c16/c28）；签到形态以向僵尸开炮联动签到「诡签薄」为例（c32）；随机性集中在局内技能三选一与盲盒而非关卡结构（c4/c18）；向僵尸开炮词条收录的更新记录显示 2026 年 3—6 月至少四次更新（c31）；同时榜单显示超休闲畅玩榜「高速换血」（2026 年 9 月畅销榜 TOP30 零新游而畅玩榜新游密集涌入），爆款衰减是赛道常态（c33）；公开材料仍缺失掉落频率、失败成本、单局时长分布与品类留存基准（c23）。",
+      "claim_ids": [
+        "d1.c15",
+        "d1.c4",
+        "d1.c18",
+        "d1.c16",
+        "d1.c28",
+        "d1.c32",
+        "d1.c31",
+        "d1.c33",
+        "d1.c23"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d1.c1",
+      "text": "微信小游戏官方提供好友排行榜能力：通过 wx.setUserCloudStorage() 上传分数，在开放数据域用 wx.getFriendCloudStorage 获取同玩好友分数并自绘排行榜；按规范上报后还可在微信搜索、社交组件及「被超越」服务通知场景展现同玩好友排行。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ranklist",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "weixin_ranklist_doc_2026",
+          "snippet": "以分数为排行榜数据为例，可以通过 wx.setUserCloudStorage() 上传当前用户的分数，然后在开放数据域中，通过 wx.getFriendCloudStorage 获取当前用户也玩该游戏的好友的用户的分数，然后根据数据，自行绘制排行榜界面",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "weixin_ranklist_doc_2026",
+          "snippet": "如果用户已通过 wx.requestSubscribeSystemMessage 订阅「排行互动提醒」，则当用户被排行超越时，会自动触发用户会通过 服务通知收到互动提醒",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c2",
+      "text": "抖音官方把首页侧边栏复访设计为平台级回访入口：引导用户养成「打开抖音→打开首页侧边栏→快速访问小游戏」心智，官方称该能力平均提升次日留存率12%+、7日留存率8%+，并建议把复访奖励设置成「每日任务」。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "sidebar_revisit",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "douyin_sidebar_retention_2026",
+          "snippet": "平台推荐开发者均接入抖音首页侧边栏复访功能，引导用户从首页侧边栏进入游戏，养成打开抖音 -> 打开首页侧边栏 -> 快速访问小游戏的心智，通过侧边栏留存的提升，带动小游戏大盘整体留存提升，平均提升次日留存率 12%+、7 日留存率 8%+",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_sidebar_retention_2026",
+          "snippet": "第四步：奖励下发，用户成功领取奖励，建议设置成「每日任务」",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c3",
+      "text": "抓大鹅（青岛蓝飞）官方产品页展示的机制形态：限时消除全部物品通关、8个场景各有限定鹅收集、「进入游戏先通过第一关，第二关开始真正的挑战」、每月限时主题玩法与品牌联名、好友同屏/分屏对战与鹅村排名战；App Store 评分4.7（4.5万个评分）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "zhuadae_mechanics",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "在限定时间消除场景中的全部物品就能通关……进入游戏先通过第一关，第二关开始真正的挑战！在规定的时间内，利用有限的道具完成关卡，成为抓鹅达人！",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "除了普通关卡外，抓大鹅每个月还有限时玩法哦！每月的限定主题会推出多只限定鹅……游戏本身还有好友同屏对战、分屏对战，以及鹅村排名战！",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "4.7 满分 5 分，4.5万 个评分",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d1.c4",
+      "text": "多家来源一致描述向僵尸开炮（海南盛昌）的局内机制：自动射击搭配手动选技能，击杀升级后技能随机获取并自由组合成流派；百度百科词条确认「局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派，如枪械流、冰控流、温压弹流、电磁流」，游戏提供主线闯关、无尽挑战、BOSS战等单人模式与双人组队「薪火行动」并搭配军团社交系统；下载站与攻略站进一步描述为升级时弹出三个随机技能任选其一，局外有武器强化、装备洗练、宝石镶嵌等养成。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "roguelike_skills",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派，如枪械流、冰控流、温压弹流、电磁流",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "游戏提供主线闯关、无尽挑战、BOSS战等单人模式，以及双人组队挑战模式（如“薪火行动”），并搭配军团社交系统",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "对局内采用自动射击搭配手动选技能的模式，击杀僵尸获得升级机会，每次升级会弹出三个随机技能任选其一……局外养成板块包含武器强化、装备洗练、宝石镶嵌、幻形搭档、防线加固多个系统",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cbrcw_zombie_2026",
+          "snippet": "包含完整的主线剧情、无尽模式与BOSS挑战玩法……游戏融合了养成与Roguelike玩法……局内技能完全随机",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "game66_zombie_2025",
+          "snippet": "《向僵尸开炮》核心技能与流派推荐：1、枪械弹射流（TO流派）——组合搭配：枪械、温压弹与无人机（或装甲车）……2、冰控流组合：枪械、干冰弹、冰雹发生器与旋风加农……3、麻痹流（适用于后期）",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c5",
+      "text": "长线运营型国内案例的机制形态：《咸鱼之王》为轻度放置挂机卡牌（点击辅助攻击、挂机产出资源、抽卡爬塔），手游那点事描述其「从点进小程序起，玩家只需要依照教程不停点击屏幕，就能完成打怪、升级、放置角色、抽取宝箱等操作」，QuestMobile 数据显示 2023 年 6 月 MAU 突破 1.2 亿、DataEye 统计其 2023 年微信小游戏买量素材数达 189 万；《肥鹅健身房》以「合成+模拟经营」双循环互相驱动，2021 年由纯模拟经营重做后重回榜单（机制描述来自 AI 摘要页，见 w6）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "longtail_ops",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "youxina_xianyu_2023",
+          "snippet": "从点进小程序起，玩家只需要依照教程不停点击屏幕，就能完成打怪、升级、放置角色、抽取宝箱等操作",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxina_xianyu_2023",
+          "snippet": "但就是这么一款以买量出圈的小游戏，在QUEST MOBILE统计数据中，今年6月的MAU已经突破了1.2亿",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxina_xianyu_2023",
+          "snippet": "根据DataEye统计的2023年微信小游戏买量所示，《咸鱼之王》今年所投放的素材数已达189万",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "lightgame_xianyu_2026",
+          "snippet": "轻度放置挂机卡牌RPG……挂机产出资源做养成、抽卡、爬塔统一咸国。表层极轻、上手零门槛，但养成与数值深度达中度，靠卡池/品质/羁绊拉长追求线",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "lightgame_feie_2026",
+          "snippet": "核心是「合成+模拟经营」双循环：玩家在棋盘上二合元素、完成订单赚星星，星星用于装饰升级健身房……经营进度又反哺合成任务，两套系统互相驱动",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxituoluo_xianyu_2023",
+          "snippet": "《咸鱼之王》App的前身是一款在微信小程序中广受欢迎的小游戏，其玩法以轻度的放置卡牌为主，并加入了点击屏幕参与攻击的元素",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c6",
+      "text": "国内小游戏把激励视频广告嵌入核心循环的具体节点：看30-60秒广告获取复活机会、关键道具或跳过关卡特权；《疯狂玩螺丝》第二关以后大量玩家失败后看广告获取「解锁盒子」，单个用户单日可能贡献5-10次广告点击；插屏广告在关卡切换、暂停界面弹出，玩家每局可能触发3-5次。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "rewarded_video",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "最典型的是激励视频广告，即玩家通过观看30-60秒广告获取复活机会、关键道具或跳过关卡的特权",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "在《疯狂玩螺丝》中，第二关以后，因复杂的螺丝拆卸顺序设计，大量玩家失败后选择观看广告获取「解锁盒子」，单个用户单日可能贡献5-10次广告点击",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "其次是插屏广告，在关卡切换、暂停界面等非核心玩法时段弹出……一款中等难度的小游戏，玩家每局游戏可能触发3-5次插屏广告",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c7",
+      "text": "国内产品用平台「社交分享奖励」接口把分享接进核心循环：玩家分享游戏到朋友圈可获得额外生命值、加速道具等，形成「分享→拉新→再分享」循环；Tech星球报道某烧脑小游戏62%新用户来自社交分享，获客成本约为传统买量游戏的八分之一。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "share_loop",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "微信、抖音等流量巨头开放了「社交分享奖励」接口，玩家分享游戏到朋友圈可获得额外生命值、加速道具等，形成「分享→拉新→再分享」的循环",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "一位烧脑小游戏的开发者告诉Tech星球，他们小游戏的62%新用户来自社交分享，而获客成本仅为传统买量游戏的八分之一",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c8",
+      "text": "抓大鹅玩家一手反馈（App Store 评价）自述因广告过多而减少/停止打开游戏：复活机制从「分享给微信好友」改为看广告后，「玩一关就得看七八次广告」，该玩家自述与好友「都很久没打开过这个游戏了」「都不怎么玩了，因为广告太多」，并请求把看广告复活换回分享。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ad_revival_fatigue",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "刚开始一切都挺好，复活只用分享给微信好友就行了，由于我不断死不断分享，然后身边的好多朋友也开始玩……但是后来复活就需要看广告了，本来这游戏就不怎么容易通关，都是复活好多次才通关，现在呢，玩一关就得看七八次广告，导致我都很久没打开过这个游戏了，我的朋友们也是，都不怎么玩了，因为广告太多。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c9",
+      "text": "另一位抓大鹅玩家列出具体的流失原因链：App更新比小程序晚、看广告时被反复跳转、30秒广告播不完、无法颠锅、广告加载失败后「前面白玩」，结论是「好几次下来真的没有动力再打开玩了」；其同时表示「每天都能抓到」并曾因小程序卡顿专门下载App打卡。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ad_revival_fatigue",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "看广告的时候即使手机就放在桌上没动，广告还是一直跳转一直跳转……30秒的广告永远播不完……时不时地无法颠锅……有时广告播到一半加载不出来了……只能关掉重来，前面白玩……好几次下来真的没有动力再打开玩了",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c10",
+      "text": "中新经纬采访显示抓大鹅的「再试一局」节点带有强烈情绪驱动：玩家郝然称「有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩」，并描述通勤场景中反复点击、摇晃手机「颠锅」重排的行为。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "retry_loop",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "zhongxinjingwei_tojoyun_2024",
+          "snippet": "郝然是在玩名为《抓大鹅》的小程序游戏……摇晃手机是为「颠锅」重新排列，暂停则是失败后需要观看广告才能重启。「有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩。」",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c11",
+      "text": "第三方 AI 追踪页（游戏研究所pro）把抓大鹅的留存机制解读为「用高难度关卡制造挫败感，并通过分享复活、省份排名和每日次数限制形成『受苦社交』循环」，同时提示「极难关卡和次数限制也可能加重玩家挫败感」；该解读属该聚合页观点而非独立验证事实，其中高难关卡、分享复活与每日次数限制成分另有 App Store 玩家一手评价（「每天能挑战3次」）与新周刊报道（打通第二关后「当日再无游戏机会」）佐证，而精确榜单名次与在榜天数应以游戏客栈月度榜单为准——同一追踪页的快照已出现漂移（在榜天数记录 425 天变为 405 天、畅玩榜位由近 90 天最高 #3 移至 2026-11-09 的 #6）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "zhuadae_mechanics",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "xianjianwendao_zhuadae_2026",
+          "snippet": "用高难度关卡制造挫败感，并通过分享复活、省份排名和每日次数限制形成“受苦社交”循环",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xianjianwendao_zhuadae_2026",
+          "snippet": "未上买量总榜，缺少投放量级与渠道侧重信息；极难关卡和次数限制也可能加重玩家挫败感",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xianjianwendao_zhuadae_2026",
+          "snippet": "畅玩榜全程 405 天有记录（2025-10-01 起）……近 90 天走势 畅玩榜#3 → #6……跨平台榜单·10-30 期：微信小游戏 人气#6 · 畅玩#6",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c12",
+      "text": "B站检索元数据（线索级）显示国内玩家围绕小游戏留存节点产出三类高相关内容：高难关卡攻略向（「羊了个羊：第二关通关攻略？玩了一个通宵，我终于过关了！」）、广告密度吐槽向（「火遍微信的消除小游戏，不但公开抄袭还全是广告！」，播放约4.9万）、体力/次数限制破解向（「抖音小游戏贪吃的苹果蛇修改体力教程」）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "bilibili_clues",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "bilibili_guide_yang_2025",
+          "snippet": "羊了个羊：第二关通关攻略？玩了一个通宵，我终于过关了！（播放930，2025-11）",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "bilibili_ads_weixin_2024",
+          "snippet": "火遍微信的消除小游戏，不但公开抄袭还全是广告！（播放49478，2024-09）",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "bilibili_apple_snake_stamina_2023",
+          "snippet": "抖音小游戏贪吃的苹果蛇修改体力教程（播放7130，2023-11）",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d1.c13",
+      "text": "法治日报调查（2023-05）记录广告密度已成为体验负担与商业模式问题：玩家抱怨「一分钟弹出了3个广告」，「开局、使用道具、升级啥的，都会弹出广告」；道具、复活、通关提示均需看广告，换主题、清炸弹、重排和提示都要看几十秒广告；无版号小游戏不能道具收费、广告是唯一或主要盈利模式，因此广告更多。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ad_density",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "fazhiribao_zjol_2023",
+          "snippet": "「玩游戏，一分钟弹出了3个广告，真不知道是在玩游戏还是看广告。」北京玩家小刘近日接受《法治日报》记者采访时抱怨道",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "fazhiribao_zjol_2023",
+          "snippet": "不管是使用道具、复活，还是获取通关提示都需要观看广告……在该游戏中换主题、「清炸弹」、重排和提示都需要观看几十秒的广告",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "fazhiribao_zjol_2023",
+          "snippet": "无版号小游戏，不能通过游戏内「道具收费」的方式获利，广告收费是其唯一或主要盈利模式，所以就导致无版号小游戏相对于有「道具收费」的游戏，广告更多",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c14",
+      "text": "Tech星球（2025-04）拆解《疯狂玩螺丝》的难度与传播设计：第一关以轻松操作引导上手，第二关难度陡然提升，「像极了当年火爆刷屏的小游戏《羊了个羊》」；其在朋友圈广告评论区「控评」，让好友统一回复「别笑，你试你也过不了第二关」营造群体性挑战氛围。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "difficulty_spike",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "游戏第一关往往以轻松愉悦的操作，引导玩家快速上手……然而，当玩家自信满满地进入第二关时，难度陡然提升。这种「第一关入门轻松，第二关难度陡增」的设计，像极了当年火爆刷屏的小游戏《羊了个羊》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "《疯狂玩螺丝》在朋友圈中的广告评论区刻意「控评」，让好友统一回复「别笑，你是你也过不了第二关」，营造出「群体性挑战」的氛围",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c15",
+      "text": "向僵尸开炮以无尽模式承担长期目标层：百度百科确认无尽模式「挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限」，并有春节红包副本、端午龙舟 Boss 等赛季限时玩法；下载站与攻略站进一步描述其无关卡上限、可冲击个人最高纪录并解锁限定称号与稀有道具，还会定期下调老关卡通关门槛；「两三分钟就能完成一轮小关卡」仅见下载站营销文案，未获官方或实测核验（见 w9）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "endless_mode",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "无尽模式挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "赛季活动包括春节红包副本、端午龙舟Boss等限时玩法",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "无尽模式没有关卡上限，僵尸强度随波次持续提升，可冲击个人最高纪录，解锁限定称号与稀有道具",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "关卡难度梯度设计合理，前期开荒难度低，中期精英关卡适度提升挑战，还会定期下调老关卡通关门槛",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cbrcw_zombie_2026",
+          "snippet": "无尽模式中挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c16",
+      "text": "抓大鹅的内容更新节奏为月度限时主题：每月限定主题推出多只限定鹅（已出新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等），并配套品牌限定活动、公益项目、联名活动与「鹅时回忆」系列盲盒返场，官方称玩法仍在不断扩充。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "content_updates",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "已出的限定主题有：新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等。除此之外，还有一些品牌限定活动、公益项目、联名活动！……游戏玩法还在不断扩充中~~~",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "2.玩偶返场活动进行中，本期返场是「鹅时回忆」系列盲盒，可随机抽到超可爱的玩偶哦",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c17",
+      "text": "节点活动与玩法重做是两种可核的长线手段，且口径需分清端口：《咸鱼之王》的周年庆冲榜发生在 APP 移植端——手游那点事记载「就在10月周年庆活动热度的推动下，《咸鱼之王》APP营收创造新高，一举突破至iOS畅销榜第3名」，并引 Sensor Tower 数据称该月收入环比增长 129%、发行商豪腾嘉科排名升至第 18 名；游戏陀螺补充其 App 端 2022 年 4 月上线后 iOS 畅销榜长期在百名上下游离、2023 年 10 月 22 日才登顶 TOP3。《肥鹅健身房》2021 年由纯模拟经营重做为「合成+经营」融合玩法（lightgame AI 摘要，三手，见 w6）；其 2024 年出海日本的具体数据未获原文核验（见 w12）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "longtail_ops",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "youxina_xianyu_2023",
+          "snippet": "就在10月周年庆活动热度的推动下，《咸鱼之王》APP营收创造新高，一举突破至iOS畅销榜第3名。在SensorTower公布的10月中国手游发行商收入榜可见，游戏该月的收入环比增长达129%，几乎将豪腾嘉科的移动端收入翻了一番，将厂商排名拉动到了18名。作为小游戏移植APP，可以说这种成绩堪称奇迹。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxituoluo_xianyu_2023",
+          "snippet": "昨日，《咸鱼之王》……登上了国内iOS畅销榜TOP3（目前排名第5）……而此次《咸鱼之王》的突然冲榜，主要由于游戏近日迎来了2周年庆",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxituoluo_xianyu_2023",
+          "snippet": "《咸鱼之王》App端上线于2022年4月份左右，根据第三方网站数据显示，游戏上线初期的成绩并不是很理想，前两个月在的iOS畅销榜排名徘徊在100余位。直到去年11月，游戏才逐渐将排名稳固在前40名。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "lightgame_feie_2026",
+          "snippet": "它2020年以纯模拟经营上线、2021年果断重做成「合成+经营」融合玩法实现重生",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c18",
+      "text": "国内案例的随机性主要出现在局内与奖励层而非关卡结构层：向僵尸开炮每局升级随机获取技能、「每局刷新的技能组合不会重复」（词条与下载站一致），抓大鹅有盲盒玩偶随机抽取；两案例的关卡结构均为设计好的固定推进（抓大鹅 8 个场景限定鹅收集、向僵尸开炮主线闯关解锁枪械与技能），公开材料未披露局间关卡随机化的掉落频率数值。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "randomness_forms",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "局内技能完全随机获取，玩家可自由搭配组合，形成不同的战斗流派",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "主线闯关模式中，玩家通过推进关卡解锁新枪械与技能，并逐步揭示世界观脉络",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "肉鸽随机技能体系是核心特色，每局刷新的技能组合不会重复",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "抓大鹅有8个不同的场景，每个场景中都有特色鹅。鹅友每完成一个特定的关卡，就能收集到1只限定鹅",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "本期返场是「鹅时回忆」系列盲盒，可随机抽到超可爱的玩偶哦",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c19",
+      "text": "微信公开课-IAA小游戏专场（2024-04-24，虎嗅报道，数据源QuestMobile/TRUTH）：微信IAA小游戏和混变类小游戏大盘人均游戏时长达60min、活跃七日留存达60%；2024Q1微信小游戏DAU同比上涨20%、IAA小游戏MAU达5亿、开发者规模超40万人；预计2024年平台IAA小游戏商业总体量超100亿元。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "retention_benchmark",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "huxiu_wechat_iaa_2024",
+          "snippet": "目前微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min，活跃七日留存更是达到 60%",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_wechat_iaa_2024",
+          "snippet": "2024Q1 微信小游戏 DAU 同比上涨 20%，IAA 小游戏 MAU（月活跃用户数）达 5 亿，开发者规模超 40 万人",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_wechat_iaa_2024",
+          "snippet": "预计 2024 年平台 IAA 小游戏商业总体量超过 100 亿元",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c20",
+      "text": "DataEye《2024年小游戏数据观察报告》：2024年国内小游戏市场规模预计500亿元、2025年预计610亿元（增速22%）；小游戏用户超10亿，微信小游戏用户达10亿、月活5亿、用户在线时长约一小时、14日留存超50%、过半通过私域场景启动；微信IAA在投游戏数从1月5100余款增至11月7119款。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "retention_benchmark",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "dataeye_2024_report_sohu",
+          "snippet": "微信小游戏用户在线时长约一小时，14日留存超50%，过半通过私域场景启动",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dataeye_2024_report_sohu",
+          "snippet": "小游戏用户超10亿，微信小游戏用户达10亿，月活5亿；抖小用户约5亿",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dataeye_2024_report_sohu",
+          "snippet": "在投游戏数从1月的5100余款增长到11月的7119款",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c21",
+      "text": "2025抖音小游戏生态大会（DataEye报道）：平台观察到好友互动可带来次日留存提升20%（分享卡片、玩家群、群铭牌等互动路径）；侧边栏日启动超1000万、直玩DAU达500万；小额破冰用户占付费用户约1/3。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "social_retention",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "dataeye_douyin_eco_2025",
+          "snippet": "通过分享卡片、玩家群、群铭牌等机制形成的互动路径，平台观察到好友互动可带来次日留存提升20%，社交行为已经直接参与到留存结构之中",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dataeye_douyin_eco_2025",
+          "snippet": "目前抖音小游戏侧边栏日启动超过1000万，直玩DAU达到500万。付费层面，小额破冰用户占付费用户约1/3",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dataeye_douyin_eco_sohu_2025",
+          "snippet": "平台观察到好友互动可带来次日留存提升20%……目前抖音小游戏侧边栏日启动超过1000万，直玩DAU达到500万",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d1.c22",
+      "text": "国内可核的留存数据均为平台大盘口径（IAA/混变整体人均时长与活跃7留、14日留存超50%）或平台观察值（好友互动次留+20%、侧边栏次留+12%），公开材料未见按休闲/消除/打砖块品类拆分、且同时给出样本量、指标定义与测算方法的次留/7留基准，跨产品直接比较会失真。",
+      "kind": "interpretive",
+      "polarity": "refute",
+      "topic_tag": "metric_comparability",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "huxiu_wechat_iaa_2024",
+          "snippet": "微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min，活跃七日留存更是达到 60%……数据来源：QuestMobile / TRUTH 中国移动互联网数据库",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dataeye_2024_report_sohu",
+          "snippet": "微信小游戏用户在线时长约一小时，14日留存超50%",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_sidebar_retention_2026",
+          "snippet": "平均提升次日留存率 12%+、7 日留存率 8%+",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c23",
+      "text": "公开材料可核的时长口径均为「人均/单局自述」混合且不可比：DataEye称微信小游戏用户在线时长约一小时、虎嗅称IAA与混变大盘人均游戏时长60min（大盘人均口径），向僵尸开炮第三方说明称「两三分钟就能完成一轮小关卡」，抓大鹅玩家自述「一玩能玩两三个小时」；均未见单局时长分布数据。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "session_length",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "dataeye_2024_report_sohu",
+          "snippet": "微信小游戏用户在线时长约一小时",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_wechat_iaa_2024",
+          "snippet": "微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "两三分钟就能完成一轮小关卡",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "zhongxinjingwei_tojoyun_2024",
+          "snippet": "有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c24",
+      "text": "2023—2026 年国内公开材料中反复出现的设计手法（逐项标注产品与证据层；没有任何单一案例被证明同时具备以下各项，也不构成《魔砖》应整套移植的依据）：①「第一关轻松+第二关难度陡增」的固定高难关卡——产品采用：抓大鹅官方产品页称「第二关开始真正的挑战」、疯狂玩螺丝第二关陡增经 Tech星球 报道；②失败复活/道具解锁绑定激励视频——产品采用：Tech星球 报道观看 30-60 秒广告可获取复活机会、关键道具或跳过关卡特权；③每日任务与限时主题回访钩子——平台官方建议：抖音建议把侧边栏复访奖励设为「每日任务」；产品采用：抓大鹅每月限定鹅与每日限定（官方产品页、新周刊报道）；④好友排行与分享复活构成的社交压力循环——产品采用：抓大鹅分享复活（App Store 玩家评价）与分享被拒时提示「拜托分享给更多群」（新周刊报道），「省份排名+受苦社交」仅为 AI 聚合页观点（c11）；⑤无尽模式+个人最高纪录+限定称号的长期目标层——产品采用（弱来源）：向僵尸开炮「无关卡上限、个人最高纪录、限定称号」仅见下载站文案（w9），百科词条仅确认无尽模式「挑战波次递增的僵尸潮」（c15）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "cross_case_patterns",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "进入游戏先通过第一关，第二关开始真正的挑战！",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "第一关入门轻松，第二关难度陡增",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "techplanet_sina_2025",
+          "snippet": "玩家通过观看30-60秒广告获取复活机会、关键道具或跳过关卡的特权",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_sidebar_retention_2026",
+          "snippet": "奖励下发，用户成功领取奖励，建议设置成「每日任务」",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xianjianwendao_zhuadae_2026",
+          "snippet": "通过分享复活、省份排名和每日次数限制形成「受苦社交」循环",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "无尽模式没有关卡上限，僵尸强度随波次持续提升，可冲击个人最高纪录，解锁限定称号与稀有道具",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "除了普通关卡外，抓大鹅每个月还有限时玩法哦！每月的限定主题会推出多只限定鹅……游戏本身还有好友同屏对战、分屏对战，以及鹅村排名战！",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "没办法，分享总是要分享的，如果每次都分享给同一个人，或是虚晃一枪在分享时点击取消，系统也会提示“拜托分享给更多群”而拒绝发放道具。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c25",
+      "text": "抓大鹅在微信与抖音双平台榜单均能进入前列且跨月在榜：游戏客栈月度榜单显示其 2026 年 4 月位列微信小游戏畅玩榜前五（仅次于榜首《羊了个羊：星球》）与抖音小游戏热门榜第 1，2026 年 9 月位列微信畅玩榜第 4 与抖音热门榜第 3；App Store 玩家评价证实其复活机制经历过从「分享给微信好友」到看广告的切换。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "zhuadae_mechanics",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "2026年4月微信小游戏畅玩榜，依据引力引擎平台数据，《羊了个羊：星球》再次登上榜首，《抓大鹅》《一箭又一箭》《打个螺丝》《箭头会拐弯》这四款游戏紧跟其后。环比上月，五款游戏排名维持原样，未有起伏。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "4月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《抓大鹅》《佛系消消消》《羊了个羊：星球》《时尚百货城》《全民象棋》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "2026年9月微信小游戏畅玩榜，依据引力引擎平台数据，前五名依次为《羊了个羊：星球》《赵云与阿斗》《一箭又一箭》《抓大鹅》《解压打毛线》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "9月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《羊了个羊：星球》《疯狂水世界》《抓大鹅》《赵云与阿斗》《梦幻消除战》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "刚开始一切都挺好，复活只用分享给微信好友就行了……但是后来复活就需要看广告了",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c26",
+      "text": "游戏客栈月度榜单（依据引力引擎平台数据，Insightrackr 买量口径）显示抓大鹅 2026 年 4 月位列微信小游戏畅玩榜前五（仅次于榜首《羊了个羊：星球》）与抖音小游戏热门榜第 1，2026 年 9 月位列微信畅玩榜第 4 与抖音热门榜第 3；同一追踪页的「畅玩榜第 3、在榜 425 天、2025 年 2 月单日下载超 5 万次」等快照数值随时间漂移，不能作为稳定事实，月度榜单是更可复核的在榜证据。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "chart_performance",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "2026年4月微信小游戏畅玩榜，依据引力引擎平台数据，《羊了个羊：星球》再次登上榜首，《抓大鹅》《一箭又一箭》《打个螺丝》《箭头会拐弯》这四款游戏紧跟其后。环比上月，五款游戏排名维持原样，未有起伏。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "4月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《抓大鹅》《佛系消消消》《羊了个羊：星球》《时尚百货城》《全民象棋》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "2026年9月微信小游戏畅玩榜，依据引力引擎平台数据，前五名依次为《羊了个羊：星球》《赵云与阿斗》《一箭又一箭》《抓大鹅》《解压打毛线》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "9月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《羊了个羊：星球》《疯狂水世界》《抓大鹅》《赵云与阿斗》《梦幻消除战》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "数据来源：移动营销策略分析平台Insightrackr，引力引擎；曝光预估值并非实际曝光数，数据仅供参考",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c27",
+      "text": "向僵尸开炮是无尽/肉鸽玩法在国内的长线头部案例：游戏客栈月度榜单（依据引力引擎平台数据、Insightrackr 买量口径）显示其 2026 年 4 月列微信小游戏畅销榜第 4、并以 254 亿预估曝光值居该期微信买量百强榜榜首，2026 年 9 月列微信畅销榜第 1、抖音畅销榜第 5；其 DAU、评分与 MAU 等运营精确数字无独立可复核来源，未作为事实收录（见 w13）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "chart_performance",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "2026年4月微信小游戏畅销榜，依据引力引擎平台数据，前五名依次为《无尽冬日》《掌上谈兵》《三国：冰河时代》《向僵尸开炮》《我的花园世界》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "本期买量榜上，《向僵尸开炮》以254亿预估曝光值登上榜首",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "2026年9月微信小游戏畅销榜，依据引力引擎平台数据，前六名依次为《向僵尸开炮》《三国：冰河时代》《无尽冬日》《疯狂水世界》《浪漫餐厅》《向往的生活》",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "2026年9月抖音小游戏畅销榜，依据引力引擎平台数据，前六名游戏为《疯狂水世界》《灵画师》《造化仙府》《时尚百货城》《向僵尸开炮》《三国：冰河时代》",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c28",
+      "text": "抓大鹅把「每日挑战+次数限制+每日限定」做成回访钩子并有玩家侧反应：新周刊记载打通第二关后系统送一只限定鹅但「显示当日再无游戏机会」，「玩家的胜利快感戛然而止……总会惦记着第二天再来」，每天能抓到的大鹅为设计不同的「每日限定」，有玩家称「本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定」；App Store 玩家自述「每天能挑战3次」。",
+      "kind": "factual",
+      "polarity": "support",
+      "topic_tag": "daily_challenge",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "《抓大鹅》比《羊了个羊》更胜一筹的，还在于限制游戏次数的收集玩法。当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会。玩家的胜利快感戛然而止，不免怅然若失，总会惦记着第二天再来。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "更拿捏人的是，玩家每天能抓到的大鹅，甚至都是设计不同的“每日限定”……有玩家感慨：“本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定。”",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "appstore_zhuadae_2026",
+          "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c29",
+      "text": "分享裂变在国内产品中已造成可观察的刷屏负担与社交事故，构成「不宜直接移植」的反证：新周刊记录抓大鹅玩家「有人不慎误发到工作群，第二天早上才发现」，有人把链接发给考研公众号、收到「别玩了，赶紧学习」回复；当玩家重复分享给同一人或分享时点击取消，「系统也会提示『拜托分享给更多群』而拒绝发放道具」，网友总结的攻略是「多分享，多看广告，多拿道具」。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "share_loop",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "不得不分享的玩家们，闹出了不少社交笑话。有人不慎误发到工作群，第二天早上才发现。有的人把《抓大鹅》发给考研公众号，对方运营人员回复“别玩了，赶紧学习”。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "没办法，分享总是要分享的，如果每次都分享给同一个人，或是虚晃一枪在分享时点击取消，系统也会提示“拜托分享给更多群”而拒绝发放道具。套路不一定能得人心，但就是能让人付出行动力。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "xinzhoukan_zhuadae_2024",
+          "snippet": "网友们拿出钻研学问的劲头，总结出终极攻略“多分享，多看广告，多拿道具”，最后将一切“押注于下一把，说不定就抓到了”。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c30",
+      "text": "黑猫投诉平台（37手游商家页）可见抖音小程序机制不适的一手投诉：2026-11-20 一条投诉称通过抖音小程序游玩《织梦森林》时「游戏界面缺乏二次确认弹窗（存在诱导误触的bug缺陷）」，导致误将攒了两期的 3000 特等船票误兑换成钻石；投诉为用户自发提交、未经司法或监管裁定。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "player_complaints",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "heimao_37shouyou_2026",
+          "snippet": "本人于2026年11月15日通过抖音小程序游玩《织梦森林》，因游戏界面缺乏二次确认弹窗（存在诱导误触的bug缺陷），导致我手滑将攒了两期的3000特等船票误兑换成了钻石",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c31",
+      "text": "向僵尸开炮的内容更新节奏可达月度级大版本：百度百科收录的版本记录显示 2026 年 3—6 月至少四次重要更新——v1.64（2026-03-16）新增主线关卡、深渊挑战和元素试炼层数与炫彩套装等，v1.10（2026-04-25）新增赛季技能「多维弹球」、主线关卡和角色时装，v1.56.1（2026-06-01）新增冰筑龙体属性词条选择，1.0(10)（2026-06-16）进行功能优化与赛季调整；下载站页面亦标注 2026-04 的 v1.10 官服版本。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "content_updates",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "版本1.64于2026年3月16日更新，新增了主线关卡、深渊挑战和元素试炼的层数，新增炫彩套装、炫彩防线蓝图及衣服、头盔、护臂宝石词条",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "版本1.10于2026年4月25日更新，新增赛季技能“多维弹球”、主线关卡和角色时装等",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "版本1.56.1于2026年6月1日更新，新增冰筑龙体属性词条选择……版本1.0 (10)于2026年6月16日更新，进行了功能优化、赛季调整和问题修复等",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cbrcw_zombie_2026",
+          "snippet": "下载站页面标题标注「向僵尸开炮官服安卓版v1.10」，页面发布时间为 2026-04",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d1.c32",
+      "text": "国内产品把签到接进核心循环的两种可观察形态：向僵尸开炮 2025 年「神秘降临」联动设置签到活动「诡签薄」、任务活动「生存指南」、抽奖活动「柜中奇珍」与兑换玩法「诡橱黑市」，签到与任务、抽奖、兑换并列进入活动循环；下载站文案另描述其日常侧「每日签到、关卡巡逻、兑换码、排行榜进度都能领取钻石、抽卡钥匙、体力宝箱，七日活动能稳定拿到高阶装备核心」，即签到与日常关卡、排行榜进度绑定。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "daily_checkin",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "baike_zombie_2026",
+          "snippet": "2025年，游戏与“神秘降临”展开联动活动。活动包含签到活动“诡签薄”、任务活动“生存指南”、抽奖活动“柜中奇珍”和“诡域迷途”以及兑换玩法“诡橱黑市”。玩家可通过活动兑换五代电皮核、火锅墙四代冰皮等道具",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hnwuxiang_zombie_2026",
+          "snippet": "零氪玩家福利渠道充足，每日签到、关卡巡逻、兑换码、排行榜进度都能领取钻石、抽卡钥匙、体力宝箱，七日活动能稳定拿到高阶装备核心",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c33",
+      "text": "国内榜单数据显示超休闲赛道的结构性换血与爆款衰减是常态而非例外：游戏客栈 2026 年 9 月榜单小结称「畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入……超休闲解压赛道仍在高速换血」；2026 年 4 月榜单显示畅玩榜 TOP30 新进《我的美食店》《每天过一关》《快乐拼拼豆》三款，《捞个菜》单月上升 69 位、《守了个桥》上升 24 位，而畅销榜头部「买量曝光与收入排名高度正相关」。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "market_churn",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "youxikezhan_2026_09_netease",
+          "snippet": "本月三榜呈现出截然不同的节奏：畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入，仅深圳石晟一家便有《这关可真行》《有种来闯关》两款同时入榜，超休闲解压赛道仍在高速换血。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "本期有3款新游戏进入微小畅玩榜TOP30，分别是《我的美食店》《每天过一关》《快乐拼拼豆》。排名上升最快的游戏有第11名的《捞个菜》，上升69位；TOP9的《守了个桥》，上升24位；《挑战三百关》这款游戏上升16位。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "youxikezhan_2026_04_xueqiu",
+          "snippet": "4月，微信小游戏买量成为中重度小游戏的核心增长引擎：RPG、卡牌等中重度产品通过大规模投放快速获取用户，买量曝光与收入排名高度正相关，中小团队突围难度进一步加大。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "weixin_ranklist_doc_2026",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ranklist.html",
+      "title": "排行榜 - 微信小游戏官方文档",
+      "quality": "primary",
+      "published_at": "2026"
+    },
+    {
+      "id": "douyin_sidebar_retention_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/-retention/sidebar",
+      "title": "「必接」侧边栏复访能力 - 抖音开放平台",
+      "quality": "primary",
+      "published_at": "2026"
+    },
+    {
+      "id": "appstore_zhuadae_2026",
+      "url": "https://apps.apple.com/cn/app/id6475341440",
+      "title": "抓大鹅 App - App Store（官方介绍与用户评价）",
+      "quality": "primary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "huxiu_wechat_iaa_2024",
+      "url": "https://m.163.com/dy/article/J0U2O33K051188EA.html?spss=dy_author",
+      "title": "微信算是碰上硬茬了（虎嗅商业消费组，2024-04-29）",
+      "quality": "secondary",
+      "published_at": "2024-04-29"
+    },
+    {
+      "id": "dataeye_2024_report_sohu",
+      "url": "https://m.sohu.com/a/889425063_121838586/",
+      "title": "2024年小游戏数据观察报告-DataEye研究院",
+      "quality": "secondary",
+      "published_at": "2024-12"
+    },
+    {
+      "id": "dataeye_douyin_eco_2025",
+      "url": "https://new.qq.com/rain/a/20251222A06JBR00",
+      "title": "流水、DAU、内容场景带流水和作者数增长！抖音小游戏最新数据藏着哪些机会？（DataEye）",
+      "quality": "secondary",
+      "published_at": "2025-12-22"
+    },
+    {
+      "id": "dataeye_douyin_eco_sohu_2025",
+      "url": "https://m.sohu.com/a/967512600_100136645/",
+      "title": "新的增长驱动在发力！抖音小游戏的2025年：流水规模翻倍，10款新游月流水超1000万",
+      "quality": "secondary",
+      "published_at": "2025-12-20"
+    },
+    {
+      "id": "zhongxinjingwei_tojoyun_2024",
+      "url": "https://tojoyun.com/news/zixun/6743e33f0529be44f37dbc10",
+      "title": "《羊了个羊》《砖了个砖》们，一年揽入200亿（中新经纬）",
+      "quality": "secondary",
+      "published_at": "2024-11-25"
+    },
+    {
+      "id": "fazhiribao_zjol_2023",
+      "url": "https://china.zjol.com.cn/gnxw/202305/t20230519_25757010.shtml?mode=m2pc",
+      "title": "小游戏里广告泛滥暗藏各种陷阱（法治日报）",
+      "quality": "secondary",
+      "published_at": "2023-05-19"
+    },
+    {
+      "id": "techplanet_sina_2025",
+      "url": "https://k.sina.cn/article_2177386743_81c848f700101b6pe.html?from=news",
+      "title": "疯狂的小游戏：2周开发，成本10万，月入4亿叫板《原神》（Tech星球）",
+      "quality": "secondary",
+      "published_at": "2025-04-22"
+    },
+    {
+      "id": "xianjianwendao_zhuadae_2026",
+      "url": "https://ai.xianjianwendao.com/kb/tracking/games/850ab329bf00a915",
+      "title": "抓大鹅 · 热点追踪 · 游戏研究所pro（AI 聚合快照页，数值随时间漂移）",
+      "quality": "tertiary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "lightgame_xianyu_2026",
+      "url": "https://www.lightgame.cc/game/wechat-da1aa3dedb.html",
+      "title": "《咸鱼之王》深度拆解 - LIGHT GAME",
+      "quality": "tertiary",
+      "published_at": "2026-06-10"
+    },
+    {
+      "id": "lightgame_feie_2026",
+      "url": "https://www.lightgame.cc/game/wechat-9bbc80cbcf.html",
+      "title": "《肥鹅健身房》深度拆解 - LIGHT GAME",
+      "quality": "tertiary",
+      "published_at": "2026-06-10"
+    },
+    {
+      "id": "hnwuxiang_zombie_2026",
+      "url": "https://www.hnwuxiang.com/hnsy04/192340.html",
+      "title": "向僵尸开炮下载_向僵尸开炮安卓版下载 - 五祥安卓网",
+      "quality": "tertiary",
+      "published_at": "2026"
+    },
+    {
+      "id": "youxituoluo_xianyu_2023",
+      "url": "https://www.youxituoluo.com/531360.html",
+      "title": "挤进苹果畅销榜TOP3，「咸鱼」终「翻身」_游戏陀螺",
+      "quality": "secondary",
+      "published_at": "2023-10-24"
+    },
+    {
+      "id": "cbrcw_zombie_2026",
+      "url": "https://m.cbrcw.com/azgame/5112.html",
+      "title": "向僵尸开炮手游下载最新版-向僵尸开炮官服安卓版v1.10 - 创速软件站",
+      "quality": "tertiary",
+      "published_at": "2026-04"
+    },
+    {
+      "id": "game66_zombie_2025",
+      "url": "https://www.66game.cn/article/18619.html",
+      "title": "《向僵尸开炮》核心技能解析与流派选择指南-66安卓网",
+      "quality": "tertiary",
+      "published_at": "2025-07"
+    },
+    {
+      "id": "game7724_zombie_2025",
+      "url": "https://m.7724.com/xjskp/news/208481.html",
+      "title": "向僵尸开炮什么流派比较好 流派技能推荐-7724游戏",
+      "quality": "tertiary",
+      "published_at": "2025-12-22"
+    },
+    {
+      "id": "bilibili_guide_yang_2025",
+      "url": "https://www.bilibili.com/video/BV1dCyLzPExQ",
+      "title": "羊了个羊：第二关通关攻略？玩了一个通宵，我终于过关了！",
+      "quality": "tertiary",
+      "published_at": "2025-11"
+    },
+    {
+      "id": "bilibili_ads_weixin_2024",
+      "url": "https://www.bilibili.com/video/BV1Q54reZEis",
+      "title": "火遍微信的消除小游戏，不但公开抄袭还全是广告！",
+      "quality": "tertiary",
+      "published_at": "2024-09"
+    },
+    {
+      "id": "bilibili_apple_snake_stamina_2023",
+      "url": "https://www.bilibili.com/video/BV1aj41177YU",
+      "title": "抖音小游戏贪吃的苹果蛇修改体力教程",
+      "quality": "tertiary",
+      "published_at": "2023-11"
+    },
+    {
+      "id": "youxikezhan_2026_04_xueqiu",
+      "url": "https://xueqiu.com/8980528183/389273779",
+      "title": "2026年4月小游戏百强榜（游戏客栈月度榜单，经雪球用户转载；数据来源：引力引擎/Insightrackr）",
+      "quality": "secondary",
+      "published_at": "2026-05"
+    },
+    {
+      "id": "youxikezhan_2026_09_netease",
+      "url": "https://m.163.com/dy/article/L980NOS305466ZM9.html",
+      "title": "9月小游戏百强榜：微信畅销榜零新游，抖音热玩榜10款新品（游戏客栈月度榜单，网易号「游娱fan」转载；数据来源：引力引擎/Insightrackr）",
+      "quality": "secondary",
+      "published_at": "2026-10-14"
+    },
+    {
+      "id": "baike_zombie_2026",
+      "url": "https://baike.baidu.com/item/%E5%90%91%E5%83%B5%E5%B0%B8%E5%BC%80%E7%82%AE/68240253",
+      "title": "向僵尸开炮 - 百度百科（词条收录玩法、模式、版本更新与荣誉记录）",
+      "quality": "tertiary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "youxina_xianyu_2023",
+      "url": "https://view.inews.qq.com/a/20231128A0BMWL00",
+      "title": "2023，游戏圈的买量之“王”诞生！（手游那点事，腾讯新闻）",
+      "quality": "secondary",
+      "published_at": "2023-11-28"
+    },
+    {
+      "id": "xinzhoukan_zhuadae_2024",
+      "url": "https://finance.sina.cn/tech/2024-05-23/detail-inawemws8023253.d.html?vt=4",
+      "title": "前年拒绝《羊了个羊》的人，栽到这只鹅身上（新周刊，新浪财经科技频道转载）",
+      "quality": "secondary",
+      "published_at": "2024-05-23"
+    },
+    {
+      "id": "heimao_37shouyou_2026",
+      "url": "http://hainan.tousu.sina.cn/company/view/?couid=5105260413",
+      "title": "37手游 - 315黑猫投诉商家页（新浪旗下消费者服务平台，投诉为用户自发提交、未经司法或监管裁定）",
+      "quality": "primary",
+      "published_at": "2026-11"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d1.w1",
+      "kind": "availability_gap",
+      "text": "小红书无脚本检索入口，且公开网页抓取（搜索页/笔记页）被人机验证或登录墙拦截，本维度未能取得任何小红书笔记正文；抓大鹅官方在小红书设有账号（App Store 官方介绍提及），但内容无法取证。",
+      "source_ids": [
+        "appstore_zhuadae_2026"
+      ],
+      "applies_to": [
+        "kq2"
+      ],
+      "use": "kq2 的社交平台反馈以 App Store 一手评价、B站检索元数据（线索级）与新闻报道中的玩家引述兜底；不得表述为「小红书玩家反馈显示」。"
+    },
+    {
+      "id": "d1.w2",
+      "kind": "source_profile",
+      "text": "B站视频正文抓取被反爬拦截（bilibili.com 直接 fetch 超时），本文件仅采用 bilibili_search.py 返回的标题、播放量与发布时间等检索元数据，属线索级证据；未取得视频简介、评论与弹幕原文。",
+      "source_ids": [
+        "bilibili_guide_yang_2025",
+        "bilibili_ads_weixin_2024",
+        "bilibili_apple_snake_stamina_2023"
+      ],
+      "applies_to": [
+        "kq2"
+      ],
+      "use": "引用 B站条目时标注为线索级，不用其支撑因果或量化结论；配置 BILIBILI_COOKIE 或换用可登录环境后可加深。"
+    },
+    {
+      "id": "d1.w3",
+      "kind": "unresolved_gap",
+      "text": "kq3 要求的掉落频率、难度卡点数值、失败成本、单局时长分布与内容更新节奏（版本间隔/更新量）在国内公开材料中均无可核数据；多篇开发者复盘（CSDN 等）被安全验证拦截无法读取原文，其「单局1-3分钟」等口径未被采信。",
+      "source_ids": [],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "报告在单局时长与难度曲线上只给区间性、带口径的描述，不给出精确基准；相关数值列为待验证项。"
+    },
+    {
+      "id": "d1.w4",
+      "kind": "unresolved_gap",
+      "text": "国内公开留存数据均为大盘或平台观察值口径（IAA/混变整体人均时长与活跃7留、14日留存、好友互动次留+20%、侧边栏次留+12%），未见按休闲/消除/打砖块品类拆分且同时披露样本量、指标定义与测算方法的次留/7留基准。",
+      "source_ids": [
+        "huxiu_wechat_iaa_2024",
+        "dataeye_2024_report_sohu",
+        "douyin_sidebar_retention_2026"
+      ],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "《魔砖》设定留存目标时不得直接套用大盘数字；需在自有数据埋卦下建立口径，并标注与大盘的不可比性。"
+    },
+    {
+      "id": "d1.w5",
+      "kind": "scope_boundary",
+      "text": "按维度分工：《砖了个砖》（打砖块三消近亲）的深度机制移交 d3，本文件仅使用中新经纬报道中关于小程序游戏通用特性的引述；未成年人不适、防沉迷与随机性合规红线归 d6；随机奖励的心理机制实证归 d5。",
+      "source_ids": [
+        "zhongxinjingwei_tojoyun_2024"
+      ],
+      "applies_to": [
+        "kq5",
+        "kq3"
+      ],
+      "use": "涉及打砖块适配、合规红线与心理实证时引用对应维度证据，不在本文件重复展开。"
+    },
+    {
+      "id": "d1.w6",
+      "kind": "source_profile",
+      "text": "lightgame.cc 拆解页为 AI 编辑系统生成的摘要（页面自述「摘要与分析由 AI 编辑系统产出，引用前请核对来源原文」），其引用源为游戏陀螺、腾讯新闻等；本文件仅采用其机制描述，未采用其投放素材量等未经原文核对的数字。",
+      "source_ids": [
+        "lightgame_xianyu_2026",
+        "lightgame_feie_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq3"
+      ],
+      "use": "引用咸鱼之王/肥鹅健身房机制时标注为三手 AI 摘要；关键数字需回溯游戏陀螺或腾讯新闻原文后再用。"
+    },
+    {
+      "id": "d1.w7",
+      "kind": "availability_gap",
+      "text": "《羊了个羊》（2022年，早于2023—2026案例窗口）的官方通关率不到0.1%、单日7800万挑战人数与服务器崩溃等报道页面抓取失败，未作为证据收录；窗口内由抓大鹅、疯狂玩螺丝等案例覆盖同类「第二关陡增+分享/广告复活」机制。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1"
+      ],
+      "use": "羊了个羊仅作历史背景提及，不用其数据支撑当前结论；如需其量化数据应另行抓取报道原文。"
+    },
+    {
+      "id": "d1.w8",
+      "kind": "source_profile",
+      "text": "ai.xianjianwendao.com（游戏研究所pro）为无方法论披露的 AI 聚合快照页，数值随时间漂移：同一页面在初轮取证时记录「畅玩榜第 3、在榜 425 天」，本次复核时已变为「畅玩榜#6、全程 405 天有记录（2025-10-01 起）」，单日下载量等数值同样随时点变化；其质量已按 A1 重标为 tertiary。",
+      "source_ids": [
+        "xianjianwendao_zhuadae_2026"
+      ],
+      "applies_to": [
+        "kq2",
+        "kq4"
+      ],
+      "use": "只引用该页的解读观点并标注归属（见 c11），不引用其榜单名次、在榜天数与下载量作为事实；在榜与名次事实一律以游戏客栈月度榜单（引力引擎口径）为准。"
+    },
+    {
+      "id": "d1.w9",
+      "kind": "availability_gap",
+      "text": "向僵尸开炮的「两三分钟完成一轮小关卡」「升级时三选一弹窗」等仅见下载站营销文案（hnwuxiang_zombie_2026、cbrcw_zombie_2026、m.2113.net），百度百科词条只确认「局内技能完全随机获取」而未记载三选一 UI 与单局时长；官方抖音小游戏页、TapTap 产品页、GameLook 与消费日报相关报道原文抓取失败（超时/反爬），未能取得独立核验。",
+      "source_ids": [
+        "baike_zombie_2026",
+        "hnwuxiang_zombie_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq3"
+      ],
+      "use": "引用向僵尸开炮单局时长时标注为下载站营销口径、不作基准；「三选一」表述注明来自下载站描述、词条仅确认技能随机；相关数值列为待验证项。"
+    },
+    {
+      "id": "d1.w10",
+      "kind": "unresolved_gap",
+      "text": "kq1/kq5 补研后仍缺：①成就系统、进度解锁与本地最高分的产品级采用证据（现有仅微信好友排行榜平台能力文档 c1 与弱来源描述，未取得 2023—2026 国内可核产品案例）；②未成年玩家针对广告复活、难度卡点、次数限制或广告密度的直接反馈——复核前收录的一条 13 岁未成年人充值投诉经查无法核验其小程序端口、且投诉正文含未成年人真实姓名，已按审查硬伤与隐私规则删除，c30 现仅保留抖音小程序《织梦森林》误触兑换类投诉；③咸鱼之王周年庆「丰富的签到活动」仅见 Sensor Tower 报道摘要，原文未能抓取核验。",
+      "source_ids": [
+        "heimao_37shouyou_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq5"
+      ],
+      "use": "这四项机制只写为设计候选或已补到的个案，不写成跨案例复现或行业惯例；未成年不适结论限于「抖音小程序误触兑换投诉可见」，不得外推为「未成年人对广告复活普遍不适」。"
+    },
+    {
+      "id": "d1.w11",
+      "kind": "unresolved_gap",
+      "text": "未找到 2023—2026 年国内单个小游戏「停更/下架/改版失败」的可核时间线（机制—版本—公开结果）；GameLook「头部小游戏 MAU 腰斩、千万级 MAU 产品从 31 款降至 10 款」与游戏新知「2025 年下架 2222 款产品」仅见转载页面且原文抓取失败，未写入 claims；月度/节点更新后的老用户复访或回流数据无公开来源。",
+      "source_ids": [
+        "youxikezhan_2026_09_netease"
+      ],
+      "applies_to": [
+        "kq3",
+        "kq5"
+      ],
+      "use": "失效条件只以结构性换血证据（c33）与个案批评表述，不给单一产品衰亡曲线；《魔砖》不做「爆款衰减幅度」的量化引用。"
+    },
+    {
+      "id": "d1.w12",
+      "kind": "availability_gap",
+      "text": "《肥鹅健身房》2024-02-27 登陆日本、当日登顶日本 iOS 下载总榜、累计下载 63 万次、iOS 端平均单日营收 3.5 万美金、3 月 25 日日本 iOS 游戏畅销榜 Top87 等数据，仅见于白鲸出海文章的多个转载站（创业邦、搜狐、amz520 等），本次对创业邦/搜狐/amz520 原文的抓取均失败，未取得可核原文，故未写入 claims。",
+      "source_ids": [],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "肥鹅健身房出海日本只作机制重做（c17）与长线手段的背景提及，不引用上述日本市场数值；如需该数据应配置可访问环境后重抓白鲸出海原文。"
+    },
+    {
+      "id": "d1.w13",
+      "kind": "availability_gap",
+      "text": "向僵尸开炮的运营精确数字（开发团队披露曾达百万 DAU、截至 2026-06 主流商店超 65 万个评分且均分 4.5、2026 年上半年微信小游戏 MAU 5344 万、2024 年 APP 版本曾进 iOS 畅销榜前十与微信小游戏版本曾居畅销榜前三）唯一来源为百度百科词条；本次复核该词条 URL 返回 403 且无存档，A4 检索到的 5344 万仍回到同一词条及其引用链，未取得独立原始披露，已按审查硬伤从 c27 删除。",
+      "source_ids": [
+        "baike_zombie_2026"
+      ],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "终稿不得引用上述百科数字作为事实；向僵尸开炮的头部/长线地位只以游戏客栈月度榜单（c27）与初轮取证收录的词条玩法、模式、版本描述（c4/c15/c18/c31/c32，本次 403 未能复核）支撑；如需 MAU 量级须另行抓取 GameLook 或 QuestMobile 原文。"
+    }
+  ]
+}

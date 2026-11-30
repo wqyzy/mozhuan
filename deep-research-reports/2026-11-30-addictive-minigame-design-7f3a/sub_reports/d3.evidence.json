@@ -1,0 +1,1470 @@
+{
+ "mode": "supplement",
+ "dimension_id": "d3",
+ "headline": "打砖块／弹球近亲的复玩主干是「固定关卡池＋地点末端 Boss＋无尽模式」三层结构；无尽模式有五种可复现形态（含 PinOut 计时下行）；每日层以每日任务、每日转盘与同表每日挑战存在；移动端失效点集中在瞄准精度与挡板输入映射（位移被过度放大、难与手指同水平）；经典 BBD 结构可被外部来源复核，但在已检索商店范围未取得原版当前可购记录、BB3 Free+ 商店页已失效",
+ "key_findings": [
+  {
+   "finding": "近亲产品的单局与长线结构高度收敛：地图式或关卡池推进、Boss 固定在地点／关卡段末端而非局内随机，单局以「关卡」或「轮次」为单位；在本维度取样的官方描述中，每关时间限制仅见于 Block Breaker Deluxe（d3.c41）；这一表述只反映已读来源的提及情况，不能据此判断时间限制是否为近亲共性——《魔砖》的线性剧情＋简单 Boss 需要对照这一主干重新定位 Boss 节奏与关卡切分。",
+   "claim_ids": [
+    "d3.c1",
+    "d3.c2",
+    "d3.c3",
+    "d3.c4",
+    "d3.c5",
+    "d3.c6",
+    "d3.c41"
+   ]
+  },
+  {
+   "finding": "无尽模式有五种可复现形态：可购买的程序化地点（BBD 2004）、生成器＋无尽模式（BB3）、玩家描述的成长选择型无尽（Bricks n Balls Endless，2019 年版本）与官方宣称的 roguelike 生存型无尽（Bricks Breaker RPG）、检查点解锁后的分数／下行竞速（Smash Hit Endless、Ballz），以及计时下行的静态旅程（PinOut——球落底退回上一屏、时间耗尽才结束，但玩到后期循环）；关卡池深度从 100 关到数万关，并出现 UGC 共创与千关后关卡复用。",
+   "claim_ids": [
+    "d3.c1",
+    "d3.c11",
+    "d3.c12",
+    "d3.c13",
+    "d3.c14",
+    "d3.c15",
+    "d3.c16",
+    "d3.c17",
+    "d3.c39"
+   ]
+  },
+  {
+   "finding": "每日层在近亲产品中可核的形态包括「每日任务／每日转盘／同表每日挑战」；Williams Pinball 官方列每日挑战与全球排行榜，固定授权桌台和玩家长评支持同桌每日挑战，而 Ballz、Bricks n Balls 的公开材料未显示每日同题机制，亦不足以判断其布局随机性或同题公平性。",
+   "claim_ids": [
+    "d3.c18",
+    "d3.c20",
+    "d3.c22",
+    "d3.c27"
+   ]
+  },
+  {
+   "finding": "移动端失效点集中在瞄准精度与输入映射：挡板位移被过度放大（半厘米手指移动即使挡板从一端滑到另一端）、难以与手指保持同一水平位置、固定速度移动与死区缺失，球体 hitbox 与瞄准线不准、尾关布局造成视觉闪烁；产品以滑块瞄准、付费反弹预览、危险预警 overlay 补偿，付费瞄准辅助带来公平性质疑。",
+   "claim_ids": [
+    "d3.c31",
+    "d3.c32",
+    "d3.c33",
+    "d3.c35",
+    "d3.c40"
+   ]
+  },
+  {
+   "finding": "反方证据集中于复活广告与元叙事门槛：40 余秒复活广告且离开即丢失复活机会、pub 支线需 9999 stars、每日看 3 次广告任务遭一星评价、数百关后玩家自述基本必须用 rubies 才能过关，另有 2021-06 视频作者以「越玩压力越大」概括其打砖块体验。经典 BBD 的 7×10＋Boss、gift、可购无尽地点结构可复核，但在上述已检索商店范围未取得当前可购记录，BB3 Free+ 商店页亦已 404，相关结构只能按历史材料使用。",
+   "claim_ids": [
+    "d3.c7",
+    "d3.c8",
+    "d3.c10",
+    "d3.c21",
+    "d3.c29",
+    "d3.c34"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "d3.c1",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_structure",
+   "answers_key_question": "kq1",
+   "text": "Block Breaker Deluxe（2004，Gameloft Romania）采用地图式推进：7 个地点、每个地点 10 关、关底一场 Boss，地点按通关顺序解锁，每关含一个用于积累地点声望的 gift，另有一个可购买解锁的随机生成无尽地点。",
+   "evidence": [
+    {
+     "source_id": "wikipedia_bbd",
+     "quote_type": "direct",
+     "snippet": "The player will progress through a map which shows different locations that contain a set of levels. Each set has 10 levels with a boss battle at the end. Initially, only one location is available at the start and more can be unlocked by finishing the level sets sequentially. Every location has its own character that acts as an in-game tutor who give tips and tricks during gameplay. Optionally, the player can purchase an unlockable location that offers an endless, randomly-generated levels. Each level contain a special \"gift\" power-up, which can be used to gain reputation at the specific location. There are seven different locations, with one of them are a special randomly-generated level."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "In the final level, you need to defeat an end boss or complete a tricky challenge."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2006",
+     "quote_type": "direct",
+     "snippet": "There are seven maps to work your way through, each a lot trickier than at first appears. With an end of level boss (yes, you heard) awaiting you at the final hurdle, the challenge is a tough one indeed."
+    }
+   ]
+  },
+  {
+   "id": "d3.c2",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "round_rules",
+   "answers_key_question": "kq1",
+   "text": "MobyGames 收录的 BBD 历史描述（本轮访问返回 403、不可复验）称：每关设有时间限制，不掉命或达成现金目标可获额外现金，缺失的 gift 可在 Blockbreaker Emporium 补买；关卡掉落物包含变大挡板、多球、gigaball、ultraball、激光、护盾、悠悠球、速度球与磁铁。",
+   "evidence": [
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "Each level has a time limit and extra challenges are offered. You receive additional cash if you manage not to lose lives or collect a set amount of cash."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "A single brick in each level holds a gift for the owner. You need to sway each of the club owners by collecting gifts that their particular tastes. When you collect all gifts in a single location, you get one word of a passcode from the club owner, as to gain entrance to the highly exclusive Block Breaker tournament. Missing gifts can be bought in the Blockbreaker Emporium."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "There are many different types of bricks and when certain are broken, power-ups fall down and provide abilities such as a larger pad, multiball, gigaball, ultraball, a laser, a shield, a yo-yo ball, a speedball or a magnet."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2008",
+     "quote_type": "direct",
+     "snippet": "Each location features a series of levels, culminating in a boss to battle. You earn money along the way, and can grab a large variety of power-ups to help you, covering everything from lengthening your bat and giving you a laser to obliterate bricks, through to spawning multiple balls and making them more powerful."
+    }
+   ]
+  },
+  {
+   "id": "d3.c3",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_structure",
+   "answers_key_question": "kq1",
+   "text": "Block Breaker 3 Unlimited（Gameloft，Metacritic 记录 iOS 首发 2011-07-07）为 100 个横向卷动关卡、7 个地点末端各一场 Boss，带商店升级与 8 种模式（含 Endless 与 Block Master）及关卡生成器。",
+   "evidence": [
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Innovative new scrolling level design adds depth to all 100 of the game’s stages; Climatic boss battles at the end of each of the 7 locations; Spend in-game cash to upgrade your pad at the shop and buy new bonuses and powers; Experience 8 different game modes including Endless mode and Block Master; Enjoy never-ending fun thanks to the level generator!"
+    },
+    {
+     "source_id": "toucharcade_bb3",
+     "quote_type": "direct",
+     "snippet": "Grab power-ups, trigger switches and blast through gateways to reach new areas as you push your way towards the top! • Innovative new scrolling level design adds depth to all 100 of the game’s stages! • Unlock crazy items: Permanent ball multipliers, upgrades & add-ons, including the ability to handle multiple balls... and pads! • Climatic boss battles at the end of each of the 7 locations! • Experience 8 different game modes, including Endless mode and Block Master! • Enjoy never-ending fun thanks to the level generator!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c4",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_pool",
+   "answers_key_question": "kq1",
+   "text": "Many Bricks Breaker 是固定 108 关的砖块破坏游戏：Steam 页（app 1604020）以“108 levels”为全部官方描述，iOS 版（FujiCubeSoft，2011-08-19 首发）至 2026-10-01 仍更新至 v1.5.8；B站实主记录 Steam 版定价 15 元。",
+   "evidence": [
+    {
+     "source_id": "steam_manybricks",
+     "quote_type": "direct",
+     "snippet": "About This Game Many Bricks Breaker is a Brick Breaker game. You need to break many bricks. 108 levels."
+    },
+    {
+     "source_id": "appstore_manybricks_ios",
+     "quote_type": "numeric",
+     "snippet": "Many Bricks Breaker | FujiCubeSoft | v1.5.8 | updated 2026-10-01 | released 2011-08-19 | 391 ratings avg 4.2"
+    },
+    {
+     "source_id": "bilibili_mbb_2021",
+     "quote_type": "direct",
+     "snippet": "Steam版定价15元，共108关。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c5",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "mode_structure",
+   "answers_key_question": "kq1",
+   "text": "Bricks n Balls（PeopleFun，iOS v3.38.1 于 2026-11-22 更新）以三星评分关卡为核心，卡关时提供“地震”道具补救；官方帮助中心列 Endless／Gravity／Classic／100 Ball 四种模式，锦标赛 30 级开放并按队伍成绩发奖励，屏幕顶部另有 Vault of Victory 进度条。",
+   "evidence": [
+    {
+     "source_id": "appstore_bricksnballs",
+     "quote_type": "direct",
+     "snippet": "The goal here is to find the perfect angle to clear these boards with a three-star score. The major trick is to use the series of exciting power-ups to tilt the odds in your favor. Even in case you’re stuck, don’t worry! The earthquake has got your back, just shake these blocks & break them all!"
+    },
+    {
+     "source_id": "helpshift_bnb_modes",
+     "quote_type": "direct",
+     "snippet": "Bricks N Balls modes 1. Endless 2. Gravity 3. Classic 4. 100 Ball"
+    },
+    {
+     "source_id": "helpshift_bnb_tournaments",
+     "quote_type": "direct",
+     "snippet": "When there’s a tournament, you’re automatically placed into a group to compete with other players from different groups. The top players earn rewards, and the better your team does, the more rewards you receive. Tournaments open at level 30."
+    },
+    {
+     "source_id": "helpshift_bnb_vault",
+     "quote_type": "direct",
+     "snippet": "The Vault of Victory is a bar you fill that is found near the top of the screen. Once you’ve filled the bar, you win rewards."
+    }
+   ]
+  },
+  {
+   "id": "d3.c6",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "checkpoint_structure",
+   "answers_key_question": "kq1",
+   "text": "Smash Hit（Mediocre，2014-03-06 首发、v1.5.8 于 2026-04-07 更新）把长线切成检查点：App Store 说明其无广告、一次性内购解锁 iCloud 同步、统计、替代模式与“从检查点继续”；社区 wiki 记录 11 个检查点加 Checkpoint Infinity（无尽模式），Premium 是失败后续玩的前提。",
+   "evidence": [
+    {
+     "source_id": "appstore_smashhit",
+     "quote_type": "direct",
+     "snippet": "Smash Hit is playable at no cost and free from ads. An optional premium upgrade is available through a one-time in-app purchase that will enable iCloud synchronization across multiple devices, detailed statistics, alternative game modes and the ability to continue from checkpoints."
+    },
+    {
+     "source_id": "fandom_smashhit_checkpoints",
+     "quote_type": "direct",
+     "snippet": "Checkpoints are sections in the game that allow you to continue after you run out of balls in Smash Hit (if the player has purchased Premium). Checkpoints are used in Classic Mode, Mayhem Mode, and Training Mode."
+    },
+    {
+     "source_id": "fandom_smashhit_checkpoints",
+     "quote_type": "direct",
+     "snippet": "Checkpoint Infinity (aka Endless Mode)."
+    }
+   ]
+  },
+  {
+   "id": "d3.c7",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "revive_ads",
+   "answers_key_question": "kq1",
+   "text": "TapTap《物理弹球》评价（2025-12-27 至 2026-10-21 逐条可核）显示其复活依赖看广告：复活广告常达 40 余秒、弹窗引导跳转其他应用后返回需重新登录并丢失复活机会（2026-10-21 评价）；暂停广告体验并存两种说法——另一条 2026-10-21 评价称「暂停后也有广告」，而 2025-12-27 评价称「只有暂停时才强制跳个广告，这个广告也是可以跳过的」；另有 2026-10-05 打开黑屏进不去、2026-10-06 卡球与 44 万本地最高分、2026-02-04 断网不能玩的报告。",
+   "evidence": [
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "复活广告基本都是四十多秒，又喜欢弹窗让你去别的应用减时长，实则去完别的应用回来后需要重新登录，且丢失复活机会 不是不让放广告，但是你这广告太恶心人了，暂停后也有广告（评价日期 2026/10/21）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "很典的游戏，没有什么繁复的东西，有次看广告复活机会，解锁球皮肤后面要看广告解锁，不过只用看一次，也可以攒够看了广告再换出来，广告也是可看可不看，只有暂停时才强制跳个广告，这个广告也是可以跳过的，没什么可玩性，但是作为消磨时间的游戏还是值得游玩的（评价日期 2025/12/27）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "挺好玩的，但是不知道为啥，最近一打开就容易黑屏，卡在那块进不去。进去就可能碰运气。😓（评价日期 2026/10/5）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "这个球不动了……玩了好多局第一次卡那 总的来说这单机游戏我挺喜欢玩的，就是有时候会卡，最高记录44w分这样（评价日期 2026/10/6）"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "我以前没事的时候一天打一把，唯一缺点就是没有网络就玩不了这个游戏，断网不能玩（评价日期 2026/2/4）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c8",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "meta_gating",
+   "answers_key_question": "kq1",
+   "text": "Bricks VS Balls（Acoin Games）Play 页玩家评价（2020-03）指其广告数量“ridiculous”，且内置 pub 支线在建完台球室后需 9999 stars 才能继续，玩家因此准备弃游；其 iOS 版 Blocks VS Balls（v2.9.2，2021-10-28 后停更）改用周／月／年 VIP 订阅（$7.99／$19.99／$99.99）解锁全部道具。",
+   "evidence": [
+    {
+     "source_id": "play_blocksvsballs",
+     "quote_type": "direct",
+     "snippet": "I love this game. It’s a lot of fun and the added build a pub side story makes it so much more entertaining. However, the number of ads you have to watch during gameplay is ridiculous. Also, I finished building the billiards room and the story stopped progressing. To continue, you need 9999 stars to move forward with the pub story. I’m very disappointed and will be looking for new game to fill my time."
+    },
+    {
+     "source_id": "appstore_blocksvsballs",
+     "quote_type": "direct",
+     "snippet": "Subscription Options: Weekly, Monthly, and Yearly VIPs. Players can subscribe premium VIP experiences to unlock all the premium features and props for $7.99/week, $19.99/month, $99.99/year."
+    }
+   ]
+  },
+  {
+   "id": "d3.c9",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "session_fit",
+   "answers_key_question": "kq1",
+   "text": "Bricks Breaker RPG（Whimbear Studios，Play 页 2026-10-24 更新）玩家长评（2026-11）称其适合“在 idle 游戏之间随手玩”，挖矿与钓鱼等旁支活动打散核心循环；同页另一条评价批评球体 hitbox 过宽、角落判定不精确与瞄准线不准。",
+   "evidence": [
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "Great game. Really nice to pick up and play in between my idle games. some levels and activities do require some attention. but most of the time I can play this while watching something. I like how it has different activities to break up the core gameplay."
+    },
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "Ball hit boxes are either too wide, or the box corners just aren’t precise enough. Many times I’ll try to squeeze a ball trail in between some boxes just for them to hit a corner awkwardly. The aiming line is also inaccurate"
+    }
+   ]
+  },
+  {
+   "id": "d3.c10",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "currency_gating",
+   "answers_key_question": "kq1",
+   "text": "Bricks n Balls 老玩家（2019-11 发帖）自述位于 543 关，并称如前一年讨论所述「基本必须用 rubies 才能过关」；同作者 2019-12 跟帖称无论如何到某个阶段都需要用 rubies，不到 1000 rubies 就不开局。该玩家还把 Endless 高分差异归因于升级与枪杆升级的时机和顺序（其个人最高 500 万以上、平均 200–400 万），这只是单人经验而非已确认机制；2020-11 讨论显示原 Cheetah Mobile 版从商店消失、Tee Studios 镜像版无账号转移、玩家回到第 1 关。",
+   "evidence": [
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "For those of you still playing, what level are you at? I'm currently on 543, and as others had noticed in previous threads from a year ago, it would seem you pretty much HAVE to use rubies to get thru it.（楼主 2019-11-22 发帖正文）"
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "No matter what, you need to use rubies at some point in these levels, so I won't even start a level anymore unless I have at least a 1000 rubies, LOL（同一作者 2019-12-11 跟帖）"
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "I'm just curious if anyone has tips / tricks to get scores higher than 5 million in the Endless mode? That's my highest, my average being 2-4 million. There's so many variables here between what upgrades to choose when you level up, as well as what guns you level up, and when, and in what order, etc"
+    },
+    {
+     "source_id": "reddit_bnb_2020",
+     "quote_type": "direct",
+     "snippet": "There are so many \"versions\" of the game on there but the closest is one by Tee Studios. I can't find the original by Cheetah Mobile at all. The version by Tee Studios is exactly the same, down to the avatars, the rubies and the piggy bank, but it's been tweaked in various places. And most importantly, there's no account transfer and I'm back to level 1.（2020-11-16 发帖正文）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c11",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_descent",
+   "answers_key_question": "kq2",
+   "text": "PinOut（Mediocre AB，iOS 2016-10-25 首发、v1.1.1 于 2024-04-22 更新）代表另一种无尽形态——计时下行旅程：官方描述为「在与时间赛跑的连续旅程中」把经典弹球改造为街机体验，免费无广告、一次性内购解锁从检查点继续；2017 年 r/iosgaming 评测记录旅程中拾取白珠延长时间、小游戏与升到新层级也给时间、球落到底部只会退回上一屏而非失败、时间耗尽才结束（可付费从检查点继续）；但 App Store 2016-12 与 2022-07 评价指出关卡实为静态而非随机生成、后期基本回到第 1 屏循环，「无尽」更接近「渐进」。",
+   "evidence": [
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "Pinball reinvented by the award-winning developers of Smash Hit and Does not Commute! Race against time in a continuous journey through this mysterious canyon of pulsating lights and throbbing retro wave beats. The classic pinball mechanic remodeled into a breathtaking arcade experience."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "PinOut is playable at no cost and free from ads. An optional premium upgrade is available through a one-time in-app purchase that will enable the ability to continue from checkpoints."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "numeric",
+     "snippet": "PinOut App Store 版本历史：1.1.1（2024-04-22）、1.0.3（2024-04-02）、1.0.2（2016-11-08）、1.0.1（2016-10-28）、1.0.0（2016-10-25）；评分 7,127 条。"
+    },
+    {
+     "source_id": "mediocre_pinout",
+     "quote_type": "direct",
+     "snippet": "Race against time in a continuous journey through this mysterious canyon of pulsating lights and throbbing retro wave beats. The classic pinball mechanic remodeled into a breathtaking arcade experience."
+    },
+    {
+     "source_id": "reddit_pinout_2017",
+     "quote_type": "direct",
+     "snippet": "Endless pinball \"runner\" on a clock is the only way I can describe this game... As you progress through the levels you have to pick up white orbs to increase your time. There are also mini-games you can play along your journey to earn more time. Progressing to a new level gives you a small boost of time as well. You can pick up different power ups ranging from slowing down time, freezing time, and warping a few screens forward... You don't have to worry if the ball reaches the bottom of the current screen as it'll just go to the previous section... If you do run out of time however, you have the option to purchase the premium version and start at the latest checkpoint rather than starting from the beginning."
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "First of all, I need to get this out of the way-- nowhere in the description does it say \"endless.\" The more appropriate descriptor would be \"progressive,\" especially since the levels are static (as opposed to randomly generated). You may even notice in overtime that you basically start back at 1, just with no way of putting time back into your pool.（App Store 评价，2016-12）"
+    },
+    {
+     "source_id": "appstore_pinout",
+     "quote_type": "direct",
+     "snippet": "In short, this is a very well-designed pinball game with 7 levels. The goal = to complete all levels before time runs out. There are no ads, and you can play this game totally for free.（App Store 评价，2022-07）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c12",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_generator",
+   "answers_key_question": "kq2",
+   "text": "BB3 把无尽与生成器并列进 8 模式：官方描述同时宣传 Endless 模式、Block Master 与“level generator 带来无尽乐趣”，无尽与固定 100 关并行而非替代。",
+   "evidence": [
+    {
+     "source_id": "toucharcade_bb3",
+     "quote_type": "direct",
+     "snippet": "• Experience 8 different game modes, including Endless mode and Block Master! • Enjoy never-ending fun thanks to the level generator!"
+    },
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Experience 8 different game modes including Endless mode and Block Master; Enjoy never-ending fun thanks to the level generator!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c13",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "endless_growth",
+   "answers_key_question": "kq2",
+   "text": "2019 年版本的一名 Bricks n Balls 玩家描述新 Endless 模式底部带大炮与激光，并认为得分取决于升级与枪杆升级的时机和顺序；其个人平均 200–400 万分、最高 500 万以上。该判断属于单一玩家经验，当前版本是否仍如此未核。",
+   "evidence": [
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "I’ve had no issue playing the game modes that earn rubies, the fastest being 100 ball. Well, that was the fastest, until they released the new Endless mode with the cannons n laser at the bottom!"
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "I’m just curious if anyone has tips / tricks to get scores higher than 5 million in the Endless mode? That’s my highest, my average being 2-4 million."
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "There’s so many variables here between what upgrades to choose when you level up, as well as what guns you level up, and when, and in what order, etc"
+    },
+    {
+     "source_id": "helpshift_bnb_modes",
+     "quote_type": "direct",
+     "snippet": "Bricks N Balls modes 1. Endless 2. Gravity 3. Classic 4. 100 Ball"
+    }
+   ]
+  },
+  {
+   "id": "d3.c14",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_score_race",
+   "answers_key_question": "kq2",
+   "text": "Smash Hit 的无尽是检查点全清后的分数竞速：社区 wiki 称 Checkpoint Infinity 即 Endless Mode，2026 年仍有玩家发布“全检查点解锁后进无尽刷距离纪录”的实况视频。",
+   "evidence": [
+    {
+     "source_id": "fandom_smashhit_checkpoints",
+     "quote_type": "direct",
+     "snippet": "Checkpoint Infinity (aka Endless Mode)."
+    },
+    {
+     "source_id": "youtube_smashhit_endless",
+     "quote_type": "direct",
+     "snippet": "Smash Hit – ALL CHECKPOINTS UNLOCKED! New Distance Record in Endless Mode (2026 Gameplay) … It’s my first time recording Smash Hit gameplay in a while, this time using a modern smartphone!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c15",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_descent",
+   "answers_key_question": "kq2",
+   "text": "Ballz（Ketchapp，2017-02-18 首发、v3.0.16 于 2026-10-19 更新）的无尽是砖块下行竞速：每轮投球后砖块整体下行、砖块等级递增，v3.0.0（2025-09-14）新增“方块接近底部时的危险提示 overlay”；IAP 含去广告、额外命与 rings。",
+   "evidence": [
+    {
+     "source_id": "appstore_ballz",
+     "quote_type": "direct",
+     "snippet": "Try to break as many bricks as possible before they move down to the bottom. Collect all the items to get additional balls and make an endless ball chain! The level of bricks will be increased after each round you throw the balls."
+    },
+    {
+     "source_id": "appstore_ballz",
+     "quote_type": "direct",
+     "snippet": "3.0.0 09/14/2025 - New danger overlay when the block is close to reaching the bottom"
+    },
+    {
+     "source_id": "play_ballz",
+     "quote_type": "direct",
+     "snippet": "Updated on Oct 23, 2026 … Challenge your friends & beat their high score! Endless gameplay for endless fun Play with no Wi-Fi!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c16",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "endless_roguelike",
+   "answers_key_question": "kq2",
+   "text": "Bricks Breaker RPG 官方页把无尽定义为 roguelike／roguelite 生存挑战并挂全球排行榜，与数百关、Boss、挖矿坑、钓鱼共同构成“ RPG 化”长线。",
+   "evidence": [
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "Infinite Endless Mode: Push your brick-breaking limits in a roguelike/roguelite survival challenge. Climb the global leaderboard and prove your mastery!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c17",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "extraction_loop",
+   "answers_key_question": "kq2",
+   "text": "TapTap《极限打撤：弹珠打砖块》（取证时处于测试期）把每关设计成“打／撤”决策：继续深入拿更多奖励或见好就收，撤晚一切归零；玩家长评（2026-05）确认近期更新的无尽模式“不错好玩”。",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_app",
+     "quote_type": "direct",
+     "snippet": "打！撤！一款让你欲罢不能的弹珠打砖块游戏。发射弹幕，击碎方块，收割奖励——但别贪！每一关都是一次抉择：继续深入拿更多奖励，还是见好就收安全撤离？撤晚了，一切归零。"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "新更新的无尽不错 好玩，有意思，推荐。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c18",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_challenge",
+   "answers_key_question": "kq3",
+   "text": "Williams Pinball（ZEN Studios）官方功能含“Daily challenges and competitions”、全球排行榜与频繁新桌；2021 玩家长评描述每日挑战赚奖励、XP 升级逐步解锁桌台、5 分钟挑战与无限命。",
+   "evidence": [
+    {
+     "source_id": "appstore_williams_pinball",
+     "quote_type": "direct",
+     "snippet": "FEATURES: - Multiplayer matchups powered by Skillz provide endless competitive play and the chance to win real money and cash prizes in select countries - Daily challenges and competitions - Pro Physics delivers the most realistic mobile pinball experience available - New tables added frequently - Global leaderboards - Single-player challenges - Table customizations"
+    },
+    {
+     "source_id": "appstore_williams_pinball",
+     "quote_type": "direct",
+     "snippet": "You earn experience points as you play that move you up levels. After a week I am on Level 17. It gets harder to advance levels as you work your way up. When you advance a level you get bonuses that can slowly authorize other tables. Doing daily challenges also earns bonuses. After getting enough bonus table parts and tickets you can start doing 5-minute challenges on other tables. So I have gotten to play most of the tables, which are mostly good with unlimited lives."
+    }
+   ]
+  },
+  {
+   "id": "d3.c20",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_quest_loot",
+   "answers_key_question": "kq3",
+   "text": "Bricks Breaker RPG 官方页列每日任务与奖励、standard→ancient 的 orb 稀有度阶梯、永久球倍率与内购“包含随机物品”标注，把每日层与随机掉落成长绑定。",
+   "evidence": [
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "Daily Quests & Rewards: Complete missions daily to earn valuable gems, gold, powerful items, and special balls to boost your progress."
+    },
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "Legendary Loot System: Discover thousands of standard, magical, rare, epic, legendary, and ancient \"orbs\" (loot items) that dramatically alter your brick-breaking strategy and power."
+    },
+    {
+     "source_id": "play_bbr_rpg",
+     "quote_type": "direct",
+     "snippet": "In-Game Purchases (Includes Random Items)"
+    }
+   ]
+  },
+  {
+   "id": "d3.c21",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_pacing",
+   "answers_key_question": "kq3",
+   "text": "同一开发者 2025-08-04 公告回应“Daily quest watch 3x ads means ads are forced!”一星评价：移除商店刷新广告、商店与钓鱼商店刷新计时改为 4 小时、挖矿免费入场改为 1 小时计时并加入 15 级起掉落的 keys，且明言不公开掉落概率；2026-04 玩家又抱怨更新后广告变为至少 60 秒、多次跳过、不可静音的 Play Games 广告。",
+   "evidence": [
+    {
+     "source_id": "reddit_bbr_ads_2025",
+     "quote_type": "direct",
+     "snippet": "\"Daily quest watch 3x ads means ads are forced!\" This was a 1 star review I received."
+    },
+    {
+     "source_id": "reddit_bbr_ads_2025",
+     "quote_type": "direct",
+     "snippet": "Ad placement changes: shop refresh ads will be removed for balance. The timer to refresh the shop will be reduced to 4 hours and the 5 free gems will stay. The fishing shop ad will also be removed and the timer reduced to 4 hours. The Mines: the ad will be removed but the timer will remain for a free entry every 1 hour. Keys will be added into the game which can be found from player level 15, I won’t tell you the drop chance or mechanic for this but I have a plan that should be very fair from early levels all the way through endless."
+    },
+    {
+     "source_id": "reddit_bbr_ads_2026",
+     "quote_type": "direct",
+     "snippet": "Ever since yesterday’s update launched, all of my ads have been Google Play Games ads. Each one is at least 60 seconds, requires multiple skips, kicks you to the Play Store, and can’t be muted."
+    }
+   ]
+  },
+  {
+   "id": "d3.c22",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_wheel_draft",
+   "answers_key_question": "kq3",
+   "text": "《极限打撤》官方描述把每日层做成“每日转盘抽奖”，局内配三选一增益随机搭配、几十种弹珠与多角色流派、角色和弹珠长线养成；TapTap 玩家长评将其归纳为“打砖块+搜打撤+双角色双控单控+肉鸽+养成+转盘”与“9 职业+13 弹珠+20 关卡增益+无体力”。",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_app",
+     "quote_type": "direct",
+     "snippet": "核心玩法：- 弹珠打砖块，自动弹幕，碰撞特效满屏炸裂- 三选一增益，特殊能力随机搭配- 打完就走还是再拼一把？撤离时机自己把握，这就是「打撤」的魅力- 几十种弹珠+多位角色，不同技能不同打法，自由搭配你的专属流派- 角色和弹珠长线养成，越玩越强- 每日转盘抽奖，惊喜不断"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "💡游戏创意：打砖块+搜打撤+双角色双控单控+肉鸽+养成+转盘 🪄耐玩度：9职业+13弹珠+20关卡增益+无体力+打击感+动感音乐音效"
+    }
+   ]
+  },
+  {
+   "id": "d3.c23",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore",
+   "answers_key_question": "kq3",
+   "text": "《物理弹球》玩家长评记录本地最高分 44 万分、看广告解锁球皮肤与“一天打一把”的轻节奏，显示无后端产品仍以本地纪录与广告解锁作为复玩锚点。",
+   "evidence": [
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "总的来说这单机游戏我挺喜欢玩的，就是有时候会卡，最高记录44w分这样"
+    },
+    {
+     "source_id": "taptap_wulidongqiu",
+     "quote_type": "direct",
+     "snippet": "我以前没事的时候一天打一把"
+    }
+   ]
+  },
+  {
+   "id": "d3.c24",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "achievements_unlock",
+   "answers_key_question": "kq3",
+   "text": "Blocks VS Balls／Bricks VS Balls 官方页列成就（archive difficult achievements）、解锁球种、背景与彩虹关卡、normal levels 与 classic endless 两种入口、单手滑动发射与离线可玩。",
+   "evidence": [
+    {
+     "source_id": "play_blocksvsballs",
+     "quote_type": "direct",
+     "snippet": "Game Features: 1. Free to play: many bonus gems and power-ups 2. Easy ball control: swipe and launch balls with one hand … 4. Offline playable: pure old-school game when offline How to Play: 1. Choose normal levels or classic endless 2. Select super balls to power up 3. Find the best angel to clear all blocks 4. Try to hit higher scores and gain more stars In this funny time killer game, you can unlock various balls, paint different backgrounds, challenge rainbow levels, archive difficult achievements"
+    },
+    {
+     "source_id": "appstore_blocksvsballs",
+     "quote_type": "direct",
+     "snippet": "How to play - The ball flies to wherever you touched. - Clear the stages by removing bricks on the board. - Break the bricks and never let them hit the bottom. - Find the best positions and angles to hit every brick."
+    }
+   ]
+  },
+  {
+   "id": "d3.c25",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "social_highscore",
+   "answers_key_question": "kq3",
+   "text": "Ballz 双商店页均以好友高分挑战为卖点（App Store “Challenge your friends with the best highscore”、Play “beat their high score”），并宣称无尽玩法；这些官方卖点说明其对社交高分比较的强调，不能证明实际高分比较依赖平台好友榜而非本地纪录。",
+   "evidence": [
+    {
+     "source_id": "appstore_ballz",
+     "quote_type": "direct",
+     "snippet": "Game Features: ◉ Free to play ◉ Endless gameplay ◉ Simple ball control ◉ Challenge your friends with the best highscore"
+    },
+    {
+     "source_id": "play_ballz",
+     "quote_type": "direct",
+     "snippet": "Game features: Free to play Simple ball control Challenge your friends & beat their high score! Endless gameplay for endless fun Play with no Wi-Fi!"
+    }
+   ]
+  },
+  {
+   "id": "d3.c26",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "achievement_leaderboard",
+   "answers_key_question": "kq3",
+   "text": "Bricks Breaker Quest（MOBIRIX，v2.1.23 于 2026-10-28 更新）官方描述支持 “Achievement & leaderboard”、“Tons of stages”、多球种、离线与“never let them hit the bottom”的失败条件，是长线运营的关卡池型近亲。",
+   "evidence": [
+    {
+     "source_id": "appstore_bbr_quest",
+     "quote_type": "direct",
+     "snippet": "Feature - Free to play - Tons of stages - Various types of balls - Easy to play, Simplest game system, Designed for one handheld gameplay. - Off-line (without internet connection) gameplay supported - Multi-play supported - Tablet device supported - Achievement & leaderboard supported"
+    },
+    {
+     "source_id": "appstore_bbr_quest",
+     "quote_type": "direct",
+     "snippet": "Break the bricks and never let them hit the bottom."
+    }
+   ]
+  },
+  {
+   "id": "d3.c27",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "daily_fairness",
+   "answers_key_question": "kq3",
+   "text": "Williams Pinball 官方功能列每日挑战与全球排行榜，固定授权桌台和玩家长评支持同桌每日挑战；Ballz 官方描述每轮投球后砖块等级提升，Bricks n Balls 官方列 Endless／Gravity／Classic／100 Ball 四种模式。这些公开材料未显示 Ballz、Bricks n Balls 提供每日同题机制，但既不能证明其布局随机或程序化，也不能据此断言每日同题不存在。",
+   "evidence": [
+    {
+     "source_id": "appstore_williams_pinball",
+     "quote_type": "paraphrase",
+     "snippet": "Williams Pinball 官方功能列表把 Daily challenges and competitions 与 Global leaderboards、Single-player challenges 并列，桌台为固定授权桌（Fish Tales、Medieval Madness 等），玩家评价描述在同一桌内做每日挑战与 5 分钟挑战。"
+    },
+    {
+     "source_id": "appstore_ballz",
+     "quote_type": "paraphrase",
+     "snippet": "Ballz 官方描述为“The level of bricks will be increased after each round you throw the balls”；该描述未说明布局如何生成，也未显示每日同题或日期种子机制。"
+    },
+    {
+     "source_id": "helpshift_bnb_modes",
+     "quote_type": "paraphrase",
+     "snippet": "Bricks n Balls 官方模式列表为 Endless／Gravity／Classic／100 Ball，另有 30 级开放的锦标赛说明；这些材料未提及每日挑战或同题关卡机制。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c28",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "classic_verification",
+   "answers_key_question": "kq4",
+   "text": "Pocket Gamer 两篇独立评测（2006 Java 版、2008 N-Gage 版）与 Wikipedia／MobyGames 交叉复核了 BBD 的结构：7 张地图／地点、每地点系列关卡以 Boss 收尾、角色化场所主人与声望解锁、大量道具（变长挡板、激光、多球、强化球）与金钱奖励，与项目内 C 级线索的结构描述一致。",
+   "evidence": [
+    {
+     "source_id": "wikipedia_bbd",
+     "quote_type": "direct",
+     "snippet": "Block Breaker Deluxe is a video game developed by Gameloft Romania for mobile phones… The game is a Breakout clone with an urban nightclub or casino themed setting… Gameloft claims it is the best selling arcade wall breaking game on mobile platforms, with over 8 million copies sold."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "Block Breaker Deluxe is a Breakout variant with lots of bells and whistles… You need to travel to different bars, clubs and restaurants to earn cash and build a reputation. Upon completing a single location, a new one is opened up on the city map."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2006",
+     "quote_type": "direct",
+     "snippet": "Your challenge is to visit - wait for it - illegal Breakout emporiums and hustle with the best in the business. By getting into the good books of people like the cutesy Angelina Croft, who owns one of these dens of iniquity and is one of the many characters populating this seedy underworld, you can gain points and access to further levels."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2008",
+     "quote_type": "direct",
+     "snippet": "the game sees you travelling round glitzy venues in a fictional town, Palm Ocean, competing in Block Breaker contests. And yep, that involves breaking bricks by batting balls at them, in a Breakout stylee. Each location features a series of levels, culminating in a boss to battle."
+    }
+   ]
+  },
+  {
+   "id": "d3.c29",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "classic_availability",
+   "answers_key_question": "kq4",
+   "text": "取证日（2026-11-30）iTunes 检索（entity=software，US 店）「block breaker deluxe」与「block breaker 3」均无 Gameloft 发行记录（limit=25 时 resultCount 分别为 23 与 19，不指定 limit 时 47 与 41，limit=200 时 178 与 160）；现代曾可得的 Gameloft 近亲 Block Breaker 3 Free+（com.gameloft.android.ANMP.GloftBUHM）的 Google Play 详情页与 APKCombo 页面当日均返回 404、APKCombo 站内检索该包名无结果，其版本号、最后更新日期与安装量已无公开可核来源——在上述 US iTunes 检索与 Google Play／APKCombo 检索范围内未取得当前可购记录；该结论不外推至全球其他区服或商店。",
+   "evidence": [
+    {
+     "source_id": "itunes_search_bbd",
+     "quote_type": "numeric",
+     "snippet": "iTunes Search API 2026-11-30 查询（entity=software，store=US 默认）：term=block breaker deluxe 的 resultCount 在 limit=25 时为 23、不指定 limit 时为 47、limit=200 时为 178；返回结果中无 Gameloft 发行应用，前几位为 Brick Breaker Star（Springcomes）、Brick Breaker: Space Outlaw（SUPERBOX）、Classic BrickBreaker（Solomon Sapiro）、Bricks Breaker: Deluxe Crusher（PLAYTOUCH）。"
+    },
+    {
+     "source_id": "itunes_search_bb3",
+     "quote_type": "numeric",
+     "snippet": "iTunes Search API 2026-11-30 查询（entity=software，store=US 默认）：term=block breaker 3 的 resultCount 在 limit=25 时为 19、不指定 limit 时为 41、limit=200 时为 160；返回结果中无 Gameloft 发行应用（前几位为 Royal Breaker - Ball Blast 3D、Super Balls - 3D Brick Breaker、3D Block Breaker 等）。"
+    },
+    {
+     "source_id": "play_bb3_404",
+     "quote_type": "numeric",
+     "snippet": "Google Play 详情页 https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftBUHM 于 2026-11-30 返回 HTTP 404（hl=en_US&gl=US）。"
+    },
+    {
+     "source_id": "apkcombo_bb3",
+     "quote_type": "direct",
+     "snippet": "APKCombo 的 Block Breaker 3 Free+ 页面（/block-breaker-3-free/com.gameloft.android.ANMP.GloftBUHM/）于 2026-11-30 返回 404；同站检索「GloftBUHM」显示 No results for \"GloftBUHM\"；检索「block breaker 3」返回 505 条结果，其中未出现该 Gameloft 应用。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c30",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "bb3_features",
+   "answers_key_question": "kq4",
+   "text": "Metacritic 收录的 BB3 Unlimited 商店描述可核 100 关、7 地点末端 Boss、商店升级、8 种模式（含 Endless 与 Block Master）及 level generator，并记录 iOS 首发 2011-07-07；该正文未包含每日老虎机，不能据此确认 BB3 的每日老虎机机制。",
+   "evidence": [
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Innovative new scrolling level design adds depth to all 100 of the game’s stages; Climatic boss battles at the end of each of the 7 locations; Spend in-game cash to upgrade your pad at the shop and buy new bonuses and powers; Experience 8 different game modes including Endless mode and Block Master; Enjoy never-ending fun thanks to the level generator!"
+    },
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Platforms: iOS (iPhone/iPad) Initial Release Date: Jul 7, 2011 Publisher: Gameloft"
+    }
+   ]
+  },
+  {
+   "id": "d3.c31",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "paddle_mapping",
+   "answers_key_question": "kq5",
+   "text": "移动端挡板输入映射的失效有具体样本：开源 .NET MAUI 复刻 DrawnUi.Breakout 的 Reddit 讨论中，玩家反馈挡板位移被过度放大——半厘米的手指移动即使挡板从屏幕一端滑到另一端，并要求挡板与手指保持同一水平位置；开发者回应 Mode 1 无法保持同水平位置（需持续移动或抬手才停），设置中另有按 HUD 方向键移动的 Mode 2；同帖另有玩家报告挡板失去响应并偶尔反向移动。",
+   "evidence": [
+    {
+     "source_id": "reddit_drawnui_2025",
+     "quote_type": "direct",
+     "snippet": "I tried on my Android phone. Are you able to keep the bar on the same horizontal position as the finger? Currently, it magnifies the movement so 1/2 centimeter of movement can move the bar from left edge to right edge.（Thought_Crash，2025-08-22）"
+    },
+    {
+     "source_id": "reddit_drawnui_2025",
+     "quote_type": "direct",
+     "snippet": "Mode 1: No, you cannot keep same horizontal position as the finger. Either constantly move or release the finger for the movement to stop. In tennis you would constantly move left-right, ready to jump to where the ball would be, same goes gor football goalkeeper behaviour. Should release the finger after the action. Mode2: Press keys to move. Should we make this one default?（作者 Tauboom 回复，2025-08-22）"
+    },
+    {
+     "source_id": "reddit_drawnui_2025",
+     "quote_type": "direct",
+     "snippet": "Thanks for sharing! Installed it on my iPhone and it works okay, the paddle loses its responsiveness and sometimes moves in opposite direction. Besides those bugs, it's great!（xMetalDetectorx，2025-08-22）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c32",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "aiming_aids",
+   "answers_key_question": "kq5",
+   "text": "Bricks n Balls 用两种精度补偿应对瞄准负担：左下角 “Direct Control” 滑块瞄准（官方称部分玩家觉得更精确）与付费 Golden Aim（关卡预览页购买，预览球首次命中硬面后的反弹轨迹）——后者构成付费瞄准辅助。",
+   "evidence": [
+    {
+     "source_id": "helpshift_bnb_directcontrol",
+     "quote_type": "direct",
+     "snippet": "Direct Control, found at the bottom left of the screen (icon shown below), allows you to aim the ball using a slider instead of your finger. Some players find that it’s easier to aim more precisely using this."
+    },
+    {
+     "source_id": "helpshift_bnb_goldenaim",
+     "quote_type": "direct",
+     "snippet": "Golden Aim is a powerup that allows you to aim your ball in such a way that you can see where the ball will bounce after it hits its first hard surface. Golden Aim can be purchased on the level preview screen before the next level begins."
+    }
+   ]
+  },
+  {
+   "id": "d3.c33",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "layout_readability",
+   "answers_key_question": "kq5",
+   "text": "固定关卡池尾关存在可读性风险：Many Bricks Breaker 最后一关被实主描述为需不停盯屏、砖块布局导致“过一会就像闪烁一次”的视觉错觉。",
+   "evidence": [
+    {
+     "source_id": "bilibili_mbb_2021",
+     "quote_type": "direct",
+     "snippet": "最后一关前期因为需要不停地盯着屏幕，以及本关砖块布局产生的视觉效果，会让你感觉过一会砖块就会闪烁一次。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c34",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "expectation_gap",
+   "answers_key_question": "kq5",
+   "text": "B站一条 2021-06 视频以“本来是休闲解压游戏，玩过之后压力更大了”概括其打砖块体验；这是单个视频作者的体验表述，播放量与点赞数当前不可复核。",
+   "evidence": [
+    {
+     "source_id": "bilibili_pressure_2021",
+     "quote_type": "direct",
+     "snippet": "打砖块，越玩压力越大！ 本来是休闲解压游戏，玩过之后压力更大了。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c35",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "one_hand_play",
+   "answers_key_question": "kq5",
+   "text": "《极限打撤》玩家长评（2026-04）给出轻负担边界：广告很少且仅可选福利广告、单手操作、随时可停、通勤午休可玩，并把“单手或双手”本身视为策略层。",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "最加分的是广告很少，只有可选福利广告，玩起来很纯粹。单手操作、随时可停，通勤、午休都能玩，解压效果拉满，强烈推荐！"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "第二个就是画面推荐，极简现代…… 将打弹珠策略化了，弹珠搭配策略，角色搭配策略，三选一增益策略，撤离实际策略，单手或双手策略（这个着实有意思），还有模式选择也算策略吧。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c36",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "wechat_rank",
+   "answers_key_question": null,
+   "text": "抓取日（2026-11-30）微信小游戏官方畅玩榜（页面自述「按近7天受欢迎程度排序」）前 100 位由消除、益智、棋牌与塔防占据：前五为羊了个羊：星球、沙画消消、抓大鹅、一找一个准、打个螺丝，躺平发育第 7 位、砖了个砖第 26 位（官方分类休闲／消除），前 100 位中未见纯打砖块或弹球玩法。",
+   "evidence": [
+    {
+     "source_id": "wechat_rank_2026",
+     "quote_type": "direct",
+     "snippet": "小游戏畅玩榜：按近7天受欢迎程度排序。当前榜单前五名：羊了个羊：星球、沙画消消、抓大鹅、一找一个准、打个螺丝。"
+    },
+    {
+     "source_id": "wechat_rank_2026",
+     "quote_type": "paraphrase",
+     "snippet": "2026-11-30 抓取的畅玩榜前 100 位条目依次为：1 羊了个羊：星球、2 沙画消消、3 抓大鹅、4 一找一个准、5 打个螺丝、6 挪了下车、7 躺平发育、8 比比脑瓜子、9 一箭又一箭、10 捞个菜、11 猪了个猪、12 消个水果、13 守了个桥、14 救救鸽哥、15 密室出逃、16 掼蛋、17 消个水果游戏、18 让你过一关、19 俄罗斯方块拼图、20 天天象棋、21 猛鬼宿舍、22 点点消不停、23 套住那只羊、24 抓金猪游戏、25 鱼吃鱼、26 砖了个砖、27 贪吃蛇大作战……100 水果对对消；条目官方分类以休闲/消除、休闲/益智、棋牌/牌类、休闲/塔防为主，砖了个砖分类为休闲/消除，前 100 位中无打砖块或弹球玩法条目。"
+    }
+   ]
+  },
+  {
+   "id": "d3.c37",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "douyin_aggregators",
+   "answers_key_question": null,
+   "text": "抖音侧公开聚合页显示打砖块／弹球品类产品密集但同质：2024-07 更新的 34 款合集含抽卡打砖块、放置打砖块无限重生、终极打砖块等；2026-09 营销文章描述《砖块破碎机》随机掉落扩大挡板／分裂小球／激光与带血量砖块、《疯狂打砖块》移动与爆炸砖块＋每局随机挑战任务、《破砖机》实时对战与段位——均为聚合／营销口径，只能作产品存在性线索。",
+   "evidence": [
+    {
+     "source_id": "youxiguancha_list",
+     "quote_type": "paraphrase",
+     "snippet": "游戏观察“抖音弹球打砖块游戏大全”专题（34 款，2024-07-01 更新）列出天天撞球、终极打砖块、我爱弹球、弹球冲击、打砖块经典版、球球是不可能接住的、抽卡打砖块、天天消砖块2024、我弹球特牛、暴躁弹球、放置打砖块无限重生、弹弹弹、敲砖我最强、巴适的弹球、旋转弹射球等。"
+    },
+    {
+     "source_id": "leyuan_list",
+     "quote_type": "direct",
+     "snippet": "关卡内会随机掉落各类增益道具，比如扩大挡板、分裂小球、发射激光等，帮你更快清屏。随着关卡推进，砖块布局会更复杂，还有带血量的特殊砖块"
+    },
+    {
+     "source_id": "leyuan_list",
+     "quote_type": "direct",
+     "snippet": "除了普通砖块，还有会移动的砖块、能爆炸的砖块、需要多次击打才能击碎的厚重砖块。你可以使用金币解锁特殊小球皮肤和挡板特效，每局都有随机挑战任务完成后能获得丰厚奖励"
+    }
+   ]
+  },
+  {
+   "id": "d3.c39",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_pool_depth",
+   "answers_key_question": "kq2",
+   "text": "Bricks Ball Crusher（v1.2.48，2026-04-29 更新，15.1 万评分 4.6）官方描述宣称 “tens of thousands of well-designed levels”、200+ 技能砖块与技能球、“lifesaving mode” 等挑战模式，并支持玩家设计自己的关卡参与全球共创——是近亲中关卡池深度与 UGC 的极端样本；另一近亲 Bricks n Balls 则有玩家（2019-12）报告自 1001 关起直接复用 501 关起的关卡。",
+   "evidence": [
+    {
+     "source_id": "appstore_bricksballcrusher",
+     "quote_type": "direct",
+     "snippet": "The game contains tens of thousands of well-designed levels and over 200 skill blocks and skill balls for you to explore, as well as different challenge modes, such as \"lifesaving mode\"."
+    },
+    {
+     "source_id": "appstore_bricksballcrusher",
+     "quote_type": "direct",
+     "snippet": "In the process of playing Bricks Ball Crusher, you can unlock various mysterious skill balls with levels upgrading, discover more hidden playing methods, and even participate in the design of your own unique level to enjoy creation with other global players."
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "Cheetah Mobile is getting lazy with the game development though. Starting with level 1001, they are just reusing the levels from 501.（tip555，2019-12-30）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c40",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "paddle_mapping",
+   "answers_key_question": "kq5",
+   "text": "DrawnUi.Breakout 的挡板控制在 GitHub Discussion #9（2025-08-21 起）被系统讨论：贡献者指出挡板对触摸与摇杆位移不敏感——无论推多少都以固定速度移动、手指回到起始位置挡板仍不停止，并提出「允许低于最大速度的慢速移动」与「死区」两条改法；维护者确认停止移动需抬手或松开摇杆；贡献者 2025-08-25 报告慢速移动改动让游戏「更容易且响应好得多」，而死区「让输入感觉更不灵敏」，维护者则认为死区「像创可贴」。",
+   "evidence": [
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "When playing, I noticed that the control of the paddle is not sensitive to touch or axis controls. If I move the controller stick (or gesture) to the left all the way, it moves at a fixed speed in that direction. If I move the controller stick (or gesture) a tiny amount in a direction, it will continue at that direction at a fixed speed. If I move my finger back to where the gesture started, the paddle does not stop moving.（westbrookmd，2025-08-21）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "To stop the movement we actually release the finger or stop pressing paddle stick. I am not 100% sure that we should stop the movement if we move the finger to where it first touched down though, but i may be totally wrong.（维护者 taublast，2025-08-22）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "Quick update on this: I implemented the \"Allow for slower speeds than the fixed (maximum) speed.\" for controllers and it was a simple change. From my limited testing with a controller, it made the game easier and much more responsive. I tried out dead zones and it made input feel less responsive, but it may have been the values I was using.（westbrookmd，2025-08-25）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "Cool! Dead zones seem like a bandaid to me, not a path i would personally take, but as usual i might be totally wrong.（维护者 taublast，2025-08-25）"
+    }
+   ]
+  },
+  {
+   "id": "d3.c41",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "round_rules",
+   "answers_key_question": "kq1",
+   "text": "MobyGames 收录的 BBD 历史描述（本轮 403、不可复验）称「Each level has a time limit」，而 Metacritic 收录的 BB3 描述、Bricks n Balls 的 App Store 与官方帮助中心描述、Smash Hit 的 App Store 描述以及 Many Bricks Breaker 的 Steam／App Store 描述均未提及每关时间限制；这只反映已读来源的覆盖差异，不能证明时间限制是否为近亲共性。",
+   "evidence": [
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "paraphrase",
+     "snippet": "MobyGames 的 BBD 历史描述摘引（本轮访问 403、不可复验）称：Each level has a time limit and extra challenges are offered."
+    },
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "paraphrase",
+     "snippet": "Metacritic 收录的 BB3 官方描述列举 100 关横向卷动、7 地点末端 Boss、商店升级、8 种模式与 level generator，未提及每关时间限制。"
+    },
+    {
+     "source_id": "appstore_bricksnballs",
+     "quote_type": "paraphrase",
+     "snippet": "Bricks n Balls 的 App Store 描述以找到完美角度、三星清板与地震道具为核心，未提及每关时间限制。"
+    },
+    {
+     "source_id": "appstore_smashhit",
+     "quote_type": "paraphrase",
+     "snippet": "Smash Hit 的 App Store 描述围绕免费无广告、Premium 解锁检查点继续与多模式，未提及每关时间限制。"
+    },
+    {
+     "source_id": "steam_manybricks",
+     "quote_type": "paraphrase",
+     "snippet": "Many Bricks Breaker 的 Steam 官方描述仅称 Many Bricks Breaker is a Brick Breaker game. You need to break many bricks. 108 levels.，未提及每关时间限制。"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wikipedia_bbd",
+   "url": "https://en.wikipedia.org/wiki/Block_Breaker_Deluxe",
+   "title": "Block Breaker Deluxe — Wikipedia",
+   "quality": "tertiary"
+  },
+  {
+   "id": "mobygames_bbd",
+   "url": "https://www.mobygames.com/game/25211/block-breaker-deluxe/",
+   "title": "Block Breaker Deluxe (2004) — MobyGames",
+   "quality": "tertiary"
+  },
+  {
+   "id": "metacritic_bb3",
+   "url": "https://www.metacritic.com/game/block-breaker-3-unlimited/details/",
+   "title": "Block Breaker 3 Unlimited details — Metacritic",
+   "quality": "secondary",
+   "published_at": "2011-07"
+  },
+  {
+   "id": "toucharcade_bb3",
+   "url": "https://toucharcade.com/games/block-breaker-3-free",
+   "title": "Block Breaker 3 Free+ — TouchArcade",
+   "quality": "secondary",
+   "published_at": "2012-04"
+  },
+  {
+   "id": "apkcombo_bb3",
+   "url": "https://apkcombo.com/block-breaker-3-free/com.gameloft.android.ANMP.GloftBUHM/",
+   "title": "Block Breaker 3 Free+ — APKCombo（2026-11-30 返回 404）",
+   "quality": "tertiary",
+   "published_at": "2017-06"
+  },
+  {
+   "id": "appstore_ballz",
+   "url": "https://apps.apple.com/us/app/ballz/id1139609950",
+   "title": "Ballz — App Store（含版本历史）",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "play_ballz",
+   "url": "https://play.google.com/store/apps/details?id=com.ketchapp.ballz",
+   "title": "Ballz — Google Play",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "appstore_bricksnballs",
+   "url": "https://apps.apple.com/us/app/bricks-n-balls-block-breaker/id1331794412",
+   "title": "Bricks n Balls - Block Breaker — App Store",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "play_bricksnballs",
+   "url": "https://play.google.com/store/apps/details?id=com.peoplefun.bricksnballs",
+   "title": "Bricks n Balls — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "helpshift_bnb_modes",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/250-what-are-the-different-modes-in-bricks-n-balls/",
+   "title": "What are the different modes in Bricks N Balls? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "helpshift_bnb_tournaments",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/542-how-do-tournaments-work/",
+   "title": "How do Tournaments work? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "helpshift_bnb_vault",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/544-what-is-the-vault-of-victory/",
+   "title": "What is the Vault of Victory? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "helpshift_bnb_directcontrol",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/545-what-does-direct-control-do/",
+   "title": "What does Direct Control do? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "helpshift_bnb_goldenaim",
+   "url": "https://peoplefun.helpshift.com/hc/en/18-bricks-n-balls/faq/930-what-is-golden-aim/",
+   "title": "What is Golden Aim? — PeopleFun Help Center",
+   "quality": "primary"
+  },
+  {
+   "id": "reddit_bnb_2019",
+   "url": "https://www.reddit.com/r/AndroidGaming/comments/e02q2a/bricks_n_balls_couple_questions_level_status_tips/",
+   "title": "Bricks N Balls - Couple questions (level status / tips for game mode) — r/AndroidGaming",
+   "quality": "secondary",
+   "published_at": "2019-11"
+  },
+  {
+   "id": "reddit_bnb_2020",
+   "url": "https://www.reddit.com/r/AndroidGaming/comments/jv3p7b/what_happened_to_bricks_n_balls/",
+   "title": "What happened to Bricks n Balls? — r/AndroidGaming",
+   "quality": "secondary",
+   "published_at": "2020-11"
+  },
+  {
+   "id": "appstore_smashhit",
+   "url": "https://apps.apple.com/us/app/smash-hit/id603527166",
+   "title": "Smash Hit — App Store（含版本历史）",
+   "quality": "primary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "fandom_smashhit_checkpoints",
+   "url": "https://smashhit.fandom.com/wiki/Checkpoints",
+   "title": "Checkpoints — Smash Hit Wiki",
+   "quality": "tertiary"
+  },
+  {
+   "id": "youtube_smashhit_endless",
+   "url": "https://www.youtube.com/watch?v=GLbQfTUQh4U",
+   "title": "Smash Hit – ALL CHECKPOINTS UNLOCKED! New Distance Record in Endless Mode (2026 Gameplay)",
+   "quality": "secondary",
+   "published_at": "2026"
+  },
+  {
+   "id": "mediocre_pinout",
+   "url": "https://www.mediocre.se/pinout/",
+   "title": "PinOut — Mediocre 官方站",
+   "quality": "primary"
+  },
+  {
+   "id": "reddit_pinout_2017",
+   "url": "https://www.reddit.com/r/iosgaming/comments/5zb7a2/pinout_review/",
+   "title": "PinOut! review — r/iosgaming",
+   "quality": "secondary",
+   "published_at": "2017-03"
+  },
+  {
+   "id": "appstore_pinout",
+   "url": "https://apps.apple.com/us/app/pinout/id1108417718",
+   "title": "PinOut! — App Store（含版本历史与评价）",
+   "quality": "primary",
+   "published_at": "2024-04"
+  },
+  {
+   "id": "play_bbr_rpg",
+   "url": "https://play.google.com/store/apps/details?id=com.WhimBearStudios.BricksBreakerRPG",
+   "title": "Bricks Breaker RPG — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "reddit_bbr_ads_2025",
+   "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1mh840u/announcement_changes_to_adverts/",
+   "title": "ANNOUNCEMENT: Changes to adverts — r/BricksBreakerRPG（开发者本人）",
+   "quality": "secondary",
+   "published_at": "2025-08"
+  },
+  {
+   "id": "reddit_bbr_ads_2026",
+   "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1srlmn6/new_intrusive_ads/",
+   "title": "New Intrusive Ads? — r/BricksBreakerRPG",
+   "quality": "secondary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "reddit_drawnui_2025",
+   "url": "https://www.reddit.com/r/dotnet/comments/1mw8eux/published_net_9_crossplatform_game_maui_open/",
+   "title": "Published .NET 9 Cross-Platform Game (MAUI, open source) — r/dotnet（DrawnUi.Breakout 控制讨论）",
+   "quality": "secondary",
+   "published_at": "2025-08"
+  },
+  {
+   "id": "steam_manybricks",
+   "url": "https://store.steampowered.com/app/1604020/Many_Bricks_Breaker/",
+   "title": "Many Bricks Breaker — Steam",
+   "quality": "primary"
+  },
+  {
+   "id": "appstore_manybricks_ios",
+   "url": "https://apps.apple.com/us/app/many-bricks-breaker/id456923306",
+   "title": "Many Bricks Breaker — App Store",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "bilibili_mbb_2021",
+   "url": "https://www.bilibili.com/video/BV1gL4y1H7cu",
+   "title": "解压弹球打砖块小游戏 Many Bricks Breaker 108关通关实录 — B站",
+   "quality": "secondary",
+   "published_at": "2021-12"
+  },
+  {
+   "id": "bilibili_pressure_2021",
+   "url": "https://www.bilibili.com/video/BV1hB4y1M7va",
+   "title": "打砖块，越玩压力越大！ — B站",
+   "quality": "secondary",
+   "published_at": "2021-06"
+  },
+  {
+   "id": "taptap_jxdq_app",
+   "url": "https://www.taptap.cn/app/838251",
+   "title": "极限打撤：弹珠打砖块 — TapTap 官方页",
+   "quality": "primary"
+  },
+  {
+   "id": "taptap_jxdq_review",
+   "url": "https://www.taptap.cn/app/838251/review",
+   "title": "极限打撤：弹珠打砖块 — TapTap 评价",
+   "quality": "secondary"
+  },
+  {
+   "id": "taptap_wulidongqiu",
+   "url": "https://www.taptap.cn/app/73380/review",
+   "title": "物理弹球 — TapTap 评价",
+   "quality": "secondary"
+  },
+  {
+   "id": "appstore_williams_pinball",
+   "url": "https://apps.apple.com/us/app/williams-pinball/id1406370101",
+   "title": "Williams™ Pinball — App Store（含评价）",
+   "quality": "primary"
+  },
+  {
+   "id": "appstore_bbr_quest",
+   "url": "https://apps.apple.com/us/app/bricks-breaker-quest/id1288430163",
+   "title": "Bricks Breaker Quest — App Store",
+   "quality": "primary",
+   "published_at": "2026-10"
+  },
+  {
+   "id": "play_blocksvsballs",
+   "url": "https://play.google.com/store/apps/details?id=com.acoin.ballz.bricks.breaker",
+   "title": "Bricks VS Balls - Brick Game — Google Play（含评价）",
+   "quality": "primary",
+   "published_at": "2023-10"
+  },
+  {
+   "id": "appstore_blocksvsballs",
+   "url": "https://apps.apple.com/us/app/blocks-vs-balls/id1465697334",
+   "title": "Blocks VS Balls — App Store",
+   "quality": "primary",
+   "published_at": "2021-10"
+  },
+  {
+   "id": "appstore_bricksballcrusher",
+   "url": "https://apps.apple.com/us/app/bricks-ball-crusher/id1473232934",
+   "title": "Bricks Ball Crusher — App Store",
+   "quality": "primary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "itunes_search_bbd",
+   "url": "https://itunes.apple.com/search?entity=software&term=block%20breaker%20deluxe",
+   "title": "iTunes Search API: block breaker deluxe（2026-11-30 查询）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "wechat_rank_2026",
+   "url": "https://xiaoyouxi.qq.com/rankdetail/4.html",
+   "title": "小游戏畅玩榜 — 微信小游戏官方榜单",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "youxiguancha_list",
+   "url": "https://www.youxiguancha.com/zt/dytqdzkyx/",
+   "title": "抖音弹球打砖块游戏大全 — 游戏观察",
+   "quality": "tertiary",
+   "published_at": "2024-07"
+  },
+  {
+   "id": "leyuan_list",
+   "url": "https://www.233leyuan.com/a/17461029841",
+   "title": "2026抖音热门打砖块小游戏推荐 — 233乐园",
+   "quality": "tertiary",
+   "published_at": "2026-09"
+  },
+  {
+   "id": "pocketgamer_bbd_2006",
+   "url": "https://www.pocketgamer.com/block-breaker-deluxe/review/",
+   "title": "Block Breaker Deluxe Review (Java, by John Thomson) — Pocket Gamer",
+   "quality": "secondary",
+   "published_at": "2006-02"
+  },
+  {
+   "id": "pocketgamer_bbd_2008",
+   "url": "https://www.pocketgamer.com/block-breaker-deluxe/review-3243/",
+   "title": "Block Breaker Deluxe Review (N-Gage, by Stuart Dredge) — Pocket Gamer",
+   "quality": "secondary",
+   "published_at": "2008-02"
+  },
+  {
+   "id": "github_drawnui_discussion_2025",
+   "url": "https://github.com/taublast/DrawnUi.Breakout/discussions/9",
+   "title": "Axis-sensitive/Touch-sensitive Input Support · Discussion #9 · taublast/DrawnUi.Breakout",
+   "quality": "primary",
+   "published_at": "2025-08"
+  },
+  {
+   "id": "itunes_search_bb3",
+   "url": "https://itunes.apple.com/search?entity=software&term=block%20breaker%203",
+   "title": "iTunes Search API: block breaker 3（2026-11-30 查询）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "play_bb3_404",
+   "url": "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftBUHM",
+   "title": "Block Breaker 3 Free+ — Google Play（2026-11-30 返回 404）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d3.w1",
+   "kind": "availability_gap",
+   "text": "所有近亲产品的公开材料均未披露单局时长分布、关卡时长中位数、局内掉落概率、复活转化率与留存／复访指标；商店页与帮助中心只给机制描述，社区帖只给个人分数自述。",
+   "source_ids": [
+    "play_bricksnballs",
+    "reddit_bnb_2019",
+    "appstore_ballz"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2"
+   ],
+   "use": "引用这些产品时只能给结构与玩家自述，不得给出参数区间或把玩家分数当基准；涉及《魔砖》参数建议时标注为待试玩默认值。"
+  },
+  {
+   "id": "d3.w2",
+   "kind": "source_profile",
+   "text": "TapTap 与 Google Play 评价为自选择样本，褒贬构成随版本与时间波动，且部分评价来自广告或竞品因素；本维度引用时保留评价日期与设备，不做比例推断。",
+   "source_ids": [
+    "taptap_wulidongqiu",
+    "play_bbr_rpg",
+    "play_bricksnballs",
+    "play_blocksvsballs"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "把评价当作失效样本与边界条件，不当作品类满意度统计。"
+  },
+  {
+   "id": "d3.w3",
+   "kind": "scope_boundary",
+   "text": "抖音／微信小游戏没有公开可检索的商店详情页与榜单历史版本，打砖块品类在两端均无一手产品页；本维度以 TapTap、Google Play、App Store 与海外产品替代取证，微信畅玩榜仅证明抓取时点头部构成，不能外推抖音生态分布。",
+   "source_ids": [
+    "wechat_rank_2026",
+    "youxiguancha_list",
+    "leyuan_list"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq3"
+   ],
+   "use": "凡涉及“国内小游戏平台上的打砖块案例”须标注证据来自 TapTap／聚合页而非抖音或微信官方页面；平台特异性结论留待 d1／d6。"
+  },
+  {
+   "id": "d3.w4",
+   "kind": "unresolved_gap",
+   "text": "项目内“《超级豪华打砖块》= Block Breaker Deluxe、预装于摩托罗拉 L6”的对应关系仍无官方来源；本维度只复核了 BBD 本身的机制结构（7 地点×10 关＋Boss、gift、可购无尽地点），未证实中文预装归属。",
+   "source_ids": [
+    "wikipedia_bbd",
+    "mobygames_bbd"
+   ],
+   "applies_to": [
+    "kq4"
+   ],
+   "use": "写作时把 BBD 机制当作可核事实、把 L6 预装归属当作未证实线索，两者分开陈述。"
+  },
+  {
+   "id": "d3.w5",
+   "kind": "methodology",
+   "text": "“每日同题公平性”判断基于产品功能描述与玩家长评的机制比对，无实验或后台数据；Williams Pinball 的 Skillz 真钱对战涉及竞逐与合规问题，超出本维度范围。",
+   "source_ids": [
+    "appstore_williams_pinball"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "不要把同表每日挑战的公平性结论外推到随机布局产品；真钱对战相关合规交 d6。"
+  },
+  {
+   "id": "d3.w6",
+   "kind": "availability_gap",
+   "text": "Bricks n Balls Endless 模式的升级池、概率与结束条件无公开数值，且玩家描述来自 2019 年版本；当前版本（iOS v3.38.1，2026-11-22）机制可能已变化。",
+   "source_ids": [
+    "reddit_bnb_2019",
+    "helpshift_bnb_modes"
+   ],
+   "applies_to": [
+    "kq2"
+   ],
+   "use": "引用 Endless 细节时标注版本时点，需要当前参数时以试玩或官方帮助中心为准。"
+  },
+  {
+   "id": "d3.w7",
+   "kind": "availability_gap",
+   "text": "Block Breaker 3 Free+（com.gameloft.android.ANMP.GloftBUHM）的版本号、最后更新日期与安装量在本轮已无可核来源：APKCombo 应用页与 Google Play 详情页 2026-11-30 均返回 404，APKCombo 站内检索该包名无结果，Wayback 亦无该页快照。BB3 每日老虎机的来源链同样断裂：APKCombo 当前 404、TouchArcade 当前 503，Metacritic 可读正文没有 daily slot machine，因此该机制在本轮标记为 unverified。",
+   "source_ids": [
+    "apkcombo_bb3",
+    "play_bb3_404",
+    "toucharcade_bb3",
+    "metacritic_bb3"
+   ],
+   "applies_to": [
+    "kq4"
+   ],
+   "use": "引用 BB3 Free+ 时不复述版本号与安装量；不得把每日老虎机当作已核机制，BB3 其余可核结构以 Metacritic 当前正文为准。"
+  },
+  {
+   "id": "d3.w8",
+   "kind": "source_profile",
+   "text": "Reddit 本轮直连与 reddit_search.py 均返回 403（IP 封锁），DrawnUi.Breakout、Bricks n Balls 与 PinOut 三帖的正文与评论改经公开 Reddit 档案 API（PullPush、Arctic Shift）于 2026-11-30 复核，原文链接不变；TapTap《物理弹球》评价页与微信小游戏畅玩榜页面本轮可直接抓取，并逐条核对到评价日期与榜单名次。",
+   "source_ids": [
+    "reddit_drawnui_2025",
+    "reddit_bnb_2019",
+    "reddit_bnb_2020",
+    "reddit_pinout_2017",
+    "taptap_wulidongqiu",
+    "wechat_rank_2026"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq5"
+   ],
+   "use": "Reddit 引文按档案快照引用并注明复核路径；TapTap 与微信榜单引文按本轮抓取正文引用，不得把档案快照时间当作评价或榜单当日时间。"
+  },
+  {
+   "id": "d3.w9",
+   "kind": "unresolved_gap",
+   "text": "本轮局部修正删除了 B 站压力视频的 341 万播放／11.2 万赞数字，并删除 Bricks n Balls Play 页所谓 2026-01、10 美元误扣费评价：前者无 numeric snippet 且页面当前返回 412，后者在当前 Play 正文中找不到对应评价、日期或交易文本。两者均未补入新来源。",
+   "source_ids": [
+    "bilibili_pressure_2021",
+    "play_bricksnballs"
+   ],
+   "applies_to": [
+    "kq5"
+   ],
+   "use": "压力视频只作为单个作者的历史体验表述；不得引用其播放／点赞数字，也不得把误扣费与锁定卡死当作已核产品风险。"
+  },
+  {
+   "id": "d3.w10",
+   "kind": "source_profile",
+   "text": "BBD 的每关时间限制、gift 密码／Emporium 补买与完整道具清单仍主要依赖 MobyGames 单一 tertiary 历史描述；该页本轮返回 403，未取得可读的独立第二来源。Pocket Gamer 可读内容只交叉支持地点末端 Boss、金钱与部分道具。",
+   "source_ids": [
+    "mobygames_bbd",
+    "pocketgamer_bbd_2006",
+    "pocketgamer_bbd_2008"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq4"
+   ],
+   "use": "引用这些细节时写成“MobyGames 历史描述称”，不得宣称已多源验证或据此判断近亲共性。"
+  }
+ ]
+}

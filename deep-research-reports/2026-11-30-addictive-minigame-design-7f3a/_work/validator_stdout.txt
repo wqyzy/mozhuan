@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "stats": {
+    "dimension_id": "d1",
+    "supplement_items": 6,
+    "deferred_items": 10,
+    "status_distribution": {
+      "no_data": 0,
+      "out_of_scope": 0,
+      "partial": 0,
+      "pending": 6,
+      "resolved": 0
+    }
+  }
+}

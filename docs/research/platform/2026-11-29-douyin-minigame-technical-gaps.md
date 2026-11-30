@@ -4,9 +4,11 @@ status: accepted
 owner: AI
 created: 2026-11-29
 updated: 2026-11-29
-source: 前序深度研究报告
+source: 项目内部 AI 综合（前序深度研究报告与官方平台文档）
 tags: [research, platform, douyin, minigame]
 ---
+
+> 作者说明：本文由 AI 助手基于前序深度研究报告与官方平台文档综合整理，属于项目内部衍生，证据等级 C；原始报告见 source-manifest.md。
 
 # 抖音小游戏技术门槛与三项目适配差距
 

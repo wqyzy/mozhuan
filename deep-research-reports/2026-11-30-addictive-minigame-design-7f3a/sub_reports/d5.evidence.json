@@ -1,0 +1,1370 @@
+{
+ "mode": "supplement",
+ "dimension_id": "d5",
+ "headline": "单局难度匹配与随机奖励驱动的是短时「继续冲动」而非长期留存：分钟级实验稳定提升唤醒与继续意愿，但 20 分钟开箱暴露不增加后续风险行为、且没有任何研究以 D1/D7 复访为结局；徽章、排行榜与动态难度（DDA）的对照实验多为零结果或仅提升表现；健康留存的实证支持在自主与能力需求支持而非时长最大化，社交比较与热情类型受玩家特质和恢复机制调节",
+ "key_findings": [
+  {
+   "finding": "单局难度是调参变量而非留存开关：与玩家水平匹配的关卡产生最强继续冲动（唤醒单独解释 44.2%/46.5% 方差、心流再增 21.8%/20.2%，N=60），但享受感元分析显示游戏难度对 enjoyment 无稳健主效应、仅音乐显著",
+   "claim_ids": [
+    "d5.c1",
+    "d5.c2",
+    "d5.c3",
+    "d5.c4"
+   ]
+  },
+  {
+   "finding": "随机奖励证据只覆盖分钟级单局：可变比率安排在享受感/表现/时长/再玩意愿上优于固定比率（N=210），近失误提升唤醒与继续冲动（N=60、30 分钟），20 分钟开箱暴露不提升后续风险行为（N=153，BF=4.05–10.64 支持零效应）；同一结构与青少年问题赌博相关（ρ=0.347）——没有任何证据把随机奖励与次留/7 留直接连因",
+   "claim_ids": [
+    "d5.c7",
+    "d5.c8",
+    "d5.c5",
+    "d5.c11",
+    "d5.c13",
+    "d5.c38"
+   ]
+  },
+  {
+   "finding": "成就、排行榜与本地纪录的因果证据普遍为零结果或条件化：徽章/排行榜 RCT 对成绩与动机无显著影响（N=102/88），Quantum Moves 三种排行榜实现在留存与表现上无显著差异，排行榜位置的生理压力实验为零结果（n=34），排行榜享受感受排名位置与玩家特质（数学焦虑）共同调节（n=1389、6 周）",
+   "claim_ids": [
+    "d5.c14",
+    "d5.c22",
+    "d5.c35",
+    "d5.c36"
+   ]
+  },
+  {
+   "finding": "社交比较与脆弱性证据需区分实验、观察与作者解释：随机实验显示下行比较通过能力与关联感提升享受感，上行比较未产生相反效应；真实游戏数据收集报告上行认同与下行对比是与继续意愿关联最强的比较元素；271 名女性玩家定性材料显示骚扰与独自游戏、匿名及回避交流共现；153 人实验中既有开箱参与与自报赌博严重度相关（rs=0.35），作者据此认为问题赌博症状可能增加过度消费脆弱性",
+   "claim_ids": [
+    "d5.c23",
+    "d5.c24",
+    "d5.c37",
+    "d5.c38"
+   ]
+  },
+  {
+   "finding": "健康留存有可操作的实证方向：低基本需求满足预测强迫型投入（更高时长、玩后张力、低享受）而高需求满足不预测游戏时长，自主/能力支持功能经需求满足中介提升动机（中介检验已核）；移动游戏机制（farming/loot boxing/raiding）经「先占」推动和谐型→强迫型热情转化、恢复机制可逆转；日度使用数据中游戏奖励在价值奖励之上进一步提升 engagement，但心流状态削弱其对价值行为的影响",
+   "claim_ids": [
+    "d5.c26",
+    "d5.c27",
+    "d5.c25",
+    "d5.c29",
+    "d5.c32",
+    "d5.c39",
+    "d5.c34"
+   ]
+  },
+  {
+   "finding": "证据边界必须显式保留：所检研究无一以 D1/D7 复访为结局测量休闲/超休闲游戏机制；DDA 研究未显示稳定的体验改善——一项撤回预印本（N=221，仅摘要可核）报告表现提升但享受感与心流无显著差异，一项体感实验（N=50）报告调整更准但动机与心流无显著差异，一项 CHI 实验报告过度自信；个性化难度的 71% 收入提升来自观察性玩家数据加结构模型而非 DDA 实验；内容更新频率、无尽模式参数与本地纪录无公开可复现证据，只能作为待验证设计假设",
+   "claim_ids": [
+    "d5.c40",
+    "d5.c41",
+    "d5.c42",
+    "d5.c19",
+    "d5.c20"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "d5.c1",
+   "text": "在 60 名 Candy Crush Saga 玩家的被试内实验中，与自身水平匹配的关卡产生最高的技能-挑战平衡与心流；过易关卡心流最低且最无聊，过难关卡最挫败但心流与常规关卡相当",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "skill_challenge_balance",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Players felt the highest degree of skill-challenge balance when playing games around their level standing. Easy games produced the least flow, while both regular and hard games produced comparable flow despite hard games being far more challenging and frustrating.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "We had 60 Candy-Crush players play games near their level standing (maximal skill-challenge balance), or games that were too easy or too hard. Perceived skill, challenge, flow, and urge to continue gameplay were measured after each game.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Out of the 72 participants recruited, 12 had to be removed due to a failure of the difficulty manipulation. Specifically, we eliminated those who won a game that was supposed to be too hard, or those who lost an easy game. For the remaining 60 participants, their performance in the extreme games conformed to the difficulty manipulation",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c2",
+   "text": "同一实验中，唤醒单独解释继续游戏冲动方差的 44.2%（常规局）/46.5%（困难局），心流在其上再解释 21.8%/20.2%（R²=0.660/0.667）；常规与困难局后的继续意愿高于过易局",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "urge_to_continue",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "At Step 1, arousal accounted for 44.2% of unique urge variance, F(1, 58) = 45.86, P < 0.001. Flow then accounted for an additional 21.8% of unique urge variance over and above arousal, R2 = 0.660, F-change (1, 57) = 36.69, P < 0.001. Similarly for the hard games, at Step 1 arousal accounted for 46.5% unique urge variance... At Step 2 flow accounted for an additional 20.2% unique urge variance over and above arousal, R2 = 0.667",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "players reported higher urge-to-play following the regular and hard games, where flow was experienced, and relatively less urge-to-play following the easy games where flow was curtailed",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c3",
+   "text": "42 名 18-39 岁玩家在 Halo 3 FPS 中依次进行 4 个客观递增难度回合：超过四分之三（76%）的无聊/放松状态出现在两个最易回合，而近 80% 的焦虑/心流状态出现在最难回合；挑战享受感比标准难度与专注度量更能预测体验类型",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "difficulty_enjoyment",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "42 players aged between 18 and 39 played 4 rounds of the Halo3 game... the games Tank, Sniper, and Difficult were increasingly challenging (objective difficulty assessment)",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "more than three-quarters (76%) of the boredom and relaxation states are experienced while playing the two easiest games (Introduction and Tank), whereas almost 80% of anxiety and flow experiences are reported while playing the two hardest games",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "the findings suggest that challenge or concentration-based enjoyment measures outweigh the standard concentration and difficulty measures as they are more likely to ensure a pleasant and positive experience",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c4",
+   "text": "2023 年 5 月在线发表、2024 年正式刊发的系统综述加元分析显示：仅「游戏含音乐」对享受感有显著效应，游戏难度、控制模式等研究更充分的要素均未显示显著效应",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "enjoyment_meta_analysis",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "hal_enjoyment_meta_2023",
+     "snippet": "The meta-analysis showed that only the presence of music in the game had a significant effect on enjoyment. Other factors, including more studied factors such as game difficulty and control mode, did not show significant effects.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c5",
+   "text": "60 名 Candy Crush 玩家 30 分钟实测中，近失误（差一两步升级）比普通失败更唤醒（心率升高）、被主观评为所有结果中最挫败，并触发最强的继续游戏冲动",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "near_miss_puzzle",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Near-misses were more arousing than losses as indexed by increased heart rate and greater subjective arousal. Near-misses were also subjectively rated as the most frustrating of all outcomes. Most importantly, of any type of outcome, near-misses triggered the most substantial urge to continue play.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Sixty avid Candy Crush players were recruited to play the game for 30 min while having their Heart Rate, Skin Conductance Level, subjective arousal, frustration and urge to play recorded for three types of outcomes: wins... losses... and near-misses",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c6",
+   "text": "对 25,200 条手机游戏评论（140 款游戏、14 个类型）的内容分析显示，玩家自评「上瘾」的手机游戏中关联最强的关键词是「challenging」（n=5636），「free from advertisement」也在九个强关联关键词之内",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "perceived_addictiveness",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "ijmah_perceived_addictiveness_2018",
+     "snippet": "The data comprised 25,200 game reviews of 140 smartphone games across 14 game genres... Results indicated nine keywords (or their synonyms) to be strongly associated with smartphone games classed as \"addictive\" (i.e., \"challenging,\" \"entertainment,\" \"friends and family,\" \"gameplay,\" \"creative,\" \"graphics/animation,\" \"fun,\" \"free from advertisement,\" and \"time killer\"). The most common keyword associated with a smartphone game being \"addictive\" was \"challenging\" (n = 5636).",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c7",
+   "text": "210 人在线记忆严肃游戏实验中，玩家中心式可变比率奖励安排在享受感、表现、游戏时长与再玩意愿上显著高于预设比率及反向偏好比率；总体上可变比率平均优于固定比率",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "variable_ratio_rewards",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "ijgs_vrr_rewards_2014",
+     "snippet": "The game was put online and tested with 210 participants. Enjoyment, performance, duration of gameplay, and likelihood to play again were significantly higher in the player-centered sub-mode than the other sub-modes. On average, the variable-ratio schedule was better in the outcome measures than the fixed-ratio schedule.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijgs_vrr_rewards_2014",
+     "snippet": "fixed ratio schedule, in which rewards were given after a fixed number of correct responses, and variable ratio schedule, in which rewards were given after an unpredictable number of correct responses",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c8",
+   "text": "Overwatch 开箱实验（实验一招募 57 人、实验二 46 人）显示，含更稀有物品的开箱被评为更有价值、更唤醒、更有奖赏感且更激发再开箱欲望；稀有奖励后的强化后停顿更长、皮肤电反应更大，开奖前预期唤醒上升",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "loot_box_arousal",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "loot boxes containing rarer items are more valuable, arousing, rewarding and urge-inducing to players, similar to the way slots gamblers treat rare large wins in slots play. Importantly, we show in Experiment 2 that the duration of Post Reinforcement Pauses, an index of reward reactivity, are longer for boxes with rarer items. Boxes containing rarer rewards also trigger larger Skin Conductance Responses and larger force responses—indices of positive arousal. Findings of Experiment 2 also revealed that there was an increase in anticipatory arousal prior to the reveal of loot box rewards.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "We recruited a total of 57 participants... A total of 46 avid Overwatch players from two participant pools were recruited to participate in the experiment.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c9",
+   "text": "51 项实验（1991-2015）系统综述：近失误驱动继续游戏，但对情绪状态与投注行为的影响不一致；近失误效应来自近失误现象本身而非机器视听反馈；伪装成胜利的损失导致玩家高估实际获胜且由类胜视听驱动",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "near_miss_review",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "jgs_nearmiss_review_2017",
+     "snippet": "A total of 51 (from an initial pool of 802) experimental peer-reviewed studies using human participants were found between 1991 and 2015. The systematic review revealed that near misses motivate continued play, but have varying effects on the emotional state or betting behaviour of the player.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_nearmiss_review_2017",
+     "snippet": "the effectiveness of near misses is related to the phenomenology of a near miss itself rather than as a response to auditory or visual feedback provided by a slot machine. In contrast to near misses, the presence of LDWs was found to relate to an overestimation of how much a player is actually winning and was consistently viewed as an exciting event.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c10",
+   "text": "简化老虎机任务实验：近失误比完全失误更不愉悦但提升继续游戏欲望，该效应仅在玩家自主安排赌注的试次出现；近失误招募了与真实金钱获胜相同的纹状体与岛叶奖赏回路",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "near_miss_control",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "neuron_nearmiss_2009",
+     "snippet": "Compared to \"full-misses,\" near-misses were experienced as less pleasant, but increased desire to play. This effect was restricted to trials where the subject had personal control over arranging their gamble. Near-miss outcomes recruited striatal and insula circuitry that also responded to monetary wins",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c11",
+   "text": "1155 名 16-18 岁青少年调查：开箱支出与问题赌博显著相关（Spearman ρ=0.347，η²=0.120），效应量大于此前成人样本；购买动机与常见赌博动机重叠",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "loot_box_gambling_link",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "rsos_adolescents_lootbox_2019",
+     "snippet": "A large-scale survey of 16- to 18-year-olds (n = 1155) found evidence for such a link (η2 = 0.120). The link between loot box spending and problem gambling among these older adolescents was of moderate to large magnitude. It was stronger than relationships previously observed in adults.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "rsos_adolescents_lootbox_2019",
+     "snippet": "Results indicated a significant positive correlation between loot box spending and problem gambling, supporting H1, p < 0.001, Spearman’s ρ = 0.347, equivalent to η2 = 0.120.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c12",
+   "text": "预注册调查（1495 名开箱购买者 vs 1223 名非随机内容购买者）在 23 个假设中确认 15 个：风险性开箱参与与问题赌博、问题游戏、冲动性、赌博认知、心流体验及「分心与强迫」型购买动机相关",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "loot_box_engagement",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "rsos_lootbox_part1_2023",
+     "snippet": "We conducted a pre-registered survey of 1495 loot box purchasing gamers (LB cohort) and 1223 gamers who purchase other, non-randomized game content (nLB cohort). Our survey confirms 15 of our 23 pre-registered hypotheses against our primary outcome (risky loot box engagement), establishing associations with problem gambling, problem gaming, impulsivity, gambling cognitions, experiences of game-related “flow” and specific “distraction and compulsion” motivations for purchase.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c13",
+   "text": "社区叙事把可变比率奖励描述为「通过多巴胺预期实现的操控」，但所检实证只覆盖分钟级单局内的唤醒与冲动提升，没有任何证据把可变比率安排与长期留存（次留/7留）直接连因",
+   "kind": "interpretive",
+   "polarity": "refute",
+   "topic_tag": "vrr_longterm_boundary",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "hn_intermittent_reward_2024",
+     "snippet": "Random Intermittent Reward (known as Variable Ratio Reinforcement Schedule...) is a powerful concept from psychology. It states that the increase in motivation (through dopamine) from the anticipation of a reward is stronger when the reward is not guaranteed. You can see this effect in action with gambling, social media, mobile games (especially loot boxes)... If you’re noticing themes of manipulation or addiction, that’s not accidental.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "Across two sets of experiments, we show that loot boxes containing rarer items are more valuable, arousing, rewarding and urge-inducing to players",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c14",
+   "text": "两门在线本科物理课的随机实验（N=102；N=88）中，徽章、排行榜及其组合对测验成绩与动机均无显著影响；徽章页面被查看均值超过 40 次但未改变成绩，说明注意力被抓取不等于行为改变",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "badges_leaderboards_null",
+   "answers_key_question": "kq3",
+   "evidence": [
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "No significant differences in the quiz outcomes were found for any of the between-subject effects: badges (Wilk’s Lambda = 0.984, F(3, 96) = 0.535, p = .660), leaderboards (Wilk’s Lambda = 0.982, F(3, 96) = 0.597, p = .618), or the interaction of badges and leaderboards",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "In Experiment 1 (N = 102), badges and leaderboards were implemented in only one part of the course grading system (i.e., quizzes). In Experiment 2 (N = 88), all course grading system was gamified (i.e., quizzes and assignments).",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "both groups looked at the badge page more than necessary, as mean numbers for both groups were above 40",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c15",
+   "text": "七项研究（现场加实验室；覆盖运动、语言学习与游戏）表明：被日志凸显的完整连续签到相对断裂签到提升后续参与，且该效应独立于实际历史行为；断裂归因于自身时效应放大、可修复时削弱——连续签到是双刃剑",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "streaks_double_edged",
+   "answers_key_question": "kq3",
+   "evidence": [
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "In seven studies, we find that intact streaks highlighted via behavioral logs increase consumers’ subsequent engagement in that behavior, relative to when broken streaks are highlighted. Importantly, this effect is independent of actual past behavior, and depends solely on how that behavior is represented within the log.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "the effect of intact (vs. broken) logged streaks is amplified when consumers attribute a break in the streak to themselves rather than to external factors, and attenuated when consumers can “repair” a broken streak",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "all of these studies showed effects on real consumer choices, both in the field (Study 1) and controlled lab paradigms (Studies 2-7), as well as for a variety of consumer-relevant, consequential domains, including exercise (Studies 1 and 2), language learning (Studies 3 and 4), and games (Studies 5, 6, and 7)",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c16",
+   "text": "Neko Atsume 被作者描述为「进度只能在游戏关闭时取得」（progress while gone）的闲置游戏极端典型；对其玩家的大样本调查（N=1972）显示参与集中于访问频率与纵向时长而非单局深度，更像习惯而非单次会话；相关设计模式包括等待-返回循环、返回时的随机奖励、连续每日会话的回归奖励，以及惩罚不回归的「凋零」机制",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "idle_return_mechanics",
+   "answers_key_question": "kq3",
+   "evidence": [
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "we conducted a large survey (N=1972) to understand what players were doing when they play Neko Atsume",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "for Neko Atsume the actual gameplay is minimal and engagement lies mainly in the frequency and longitudinal duration of play. As such, playing games like this might be better viewed as a habit much like chewing one’s nails or checking Twitter rather than being realised through a single session of play",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "This encourages players to leave the game and return regularly. The cycle of waiting and returning is popular in free-to-play titles... a `Returning Bonus` is a reward for consecutive play sessions (such as once every day)... However, `Withering` is a pattern where players are penalised for not returning",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "The game Neko Atsume, a mobile game about collecting cats, is an extreme example of this genre where progress can only be achieved when the game is switched off (so-called \"progress while gone\").",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c17",
+   "text": "游戏化失效综述把「浅层游戏化」与「过度理由效应」（过度且随意地使用外在奖励从而损害内在动机）列为游戏化失败的四大因子之一；BJET 2023 随机对照实验（有形奖励组 28 人 vs 无形奖励组 29 人）发现经积分解锁的有形奖励在内在动机、行为/认知参与与学习表现上显著更优",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "overjustification_gamification",
+   "answers_key_question": "kq3",
+   "evidence": [
+    {
+     "source_id": "gc_gamification_not_working_2024",
+     "snippet": "Our findings revealed four (4) factors why gamification could be failing. Shallow gamification which is the simplistic and surficial application of game elements on a learning system or activity without transforming the core experience is one determinant. Overjustification effect, the excessive and arbitral use of rewards (extrinsic motivators), which hampers intrinsic motivation is",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "bjet_rewards_rct_2023",
+     "snippet": "Each student was randomly assigned either to the tangible rewards group (EG = 28) or the intangible rewards group (CG = 29). The students in EG significantly outperformed those in CG in terms of intrinsic motivation, behavioural engagement, cognitive engagement and learning performance",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c18",
+   "text": "奖励并非简单的好坏二分：叙述性综述提出外在奖励可作为「入口点」启动内在奖赏的正反馈循环，而过度使用外在奖励则可能削弱内在动机，两种表面矛盾的结果可以在同一奖励-学习框架下统一",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "rewards_beyond_dichotomy",
+   "answers_key_question": "kq3",
+   "evidence": [
+    {
+     "source_id": "li_rewards_beyond_2024",
+     "snippet": "extrinsic rewards can serve as an “entry point” for engagement, thus helping students start up the positive feedback loop of intrinsically rewarding learning processes",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "gc_gamification_not_working_2024",
+     "snippet": "Overjustification effect, the excessive and arbitral use of rewards (extrinsic motivators), which hampers intrinsic motivation",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c19",
+   "text": "一款手游解谜的玩家级数据加结构模型显示：按可观察特征个性化难度（摩擦）可使预期收入提升 71%，并整体提升玩家参与；失败耗尽体力、须等待或付费恢复的机制构成重试门槛（friction）",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "personalized_difficulty",
+   "answers_key_question": "kq4",
+   "evidence": [
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "while average difficulty across players is successfully set by the game developer to maximize revenue, personalization can further increase revenue by 71%. Personalized difficulty leads to an overall increase in player engagement and, consequently, revenue generation in the form of in-app purchases.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "Players running out of lives cannot continue to play unless they acquire more lives or wait until their lives are replenished after a waiting time set by the firm",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c20",
+   "text": "PCG 设计分析指出，把「近乎无限的内容自动生成」当作可重玩性动机既过于宽泛也不完整；程序化内容在游戏中承担多样设计角色，无尽内容本身不保证重复游戏行为",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "pcg_replayability",
+   "answers_key_question": "kq4",
+   "evidence": [
+    {
+     "source_id": "chi_pcg_2014",
+     "snippet": "One of the most common reasons cited by PCG system creators and game designers is improving replayability by providing a means for automatically creating near-infinite amounts of content... However, this notion of replayability is both overly broad and incomplete as a motivation.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "the actual gameplay is minimal and engagement lies mainly in the frequency and longitudinal duration of play",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c21",
+   "text": "三年游戏心态研究显示，多数数字游戏行为发生在「休闲放松」与「投入性娱乐」之间，玩家的体验、情感与理解高度多元，不能用单一的强迫叙事概括玩家动机",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "gamer_mentalities",
+   "answers_key_question": "kq4",
+   "evidence": [
+    {
+     "source_id": "gc_nine_ways_play_2010",
+     "snippet": "the majority of digital gaming takes place between “casual relaxing” and “committed entertaining,” where the multiplicity of experiences, feelings, and understandings that people have about their playing and digital games is wide ranging",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c22",
+   "text": "Quantum Moves 公民科学游戏的自然实验：无排行榜、全时 Top 5、个性化相对位置三种实现顺序上线（期间超过 15 万玩家涌入，比较约 4500 名新玩家），留存与表现均无显著差异（作者称功效异常高）；Top 5 数值上留存比例最高但不显著，作者据此质疑排行榜作为通用表现增强器",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "leaderboard_null",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "The data collected in three different leaderboard conditions (no leaderboard, Top 5 leaderboard, and relative leaderboard) from the citizen science game Quantum Moves, have not revealed any strong preferences for a particular leaderboard implementation in terms of retention and performance, although the study was performed with an unusually high power for leaderboard studies.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "We do see that the Top 5 leaderboard systematically retains the highest fraction of players, but we have not been able to find a statistic significance of this.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "Our study thus questions the use of leaderboards as general performance enhancers in gamification contexts",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c23",
+   "text": "随机分组实验（赛后无反馈 / 上四分位排行榜 / 下四分位排行榜）显示：下行社会比较通过提升能力与关联感来增加享受感；上行比较未产生相反效应；两类比较都不影响玩家的自主感",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "social_comparison_direction",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "crr_leaderboard_quartile_2018",
+     "snippet": "Participants played a video game and were randomly assigned to receive no postgame feedback or were shown a leaderboard that placed them in the top or bottom quartile of players. Results indicate downward social comparisons increase enjoyment by increasing competence and relatedness perceptions. However, upward comparisons did not have an opposite effect, nor did either type of social comparison influence players’ autonomy perceptions.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c24",
+   "text": "在线社交游戏的真实世界数据收集表明：上行认同与下行对比是对游戏继续意愿影响最强的两类社会比较元素，排行榜与分数展示通过比较方向影响持续意愿",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "social_comparison_continuance",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "im_social_continuance_2021",
+     "snippet": "We conducted real-world data collection to measure the impact of social comparisons in player perceived enjoyment, online social gaming self-efficacy and game continuance. The results indicate that upward identification and downward contrast are the most influential comparison elements in game continuance.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "im_social_continuance_2021",
+     "snippet": "Social comparison features, such as leaderboards, individual scores, achievement badges and level maps, are commonly used in online games to enforce the social interaction of players.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c25",
+   "text": "自我决定理论动机模型提出：电子游戏的吸引力与幸福效应基于满足胜任、自主、关系三种基本心理需求，该模型被用于整合需求满足、短时幸福、 disordered 参与模式与沉浸等证据",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "sdt_motivational_model",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "rgp_motivational_model_2010",
+     "snippet": "our approach suggests that both the appeal and well-being effects of video games are based in their potential to satisfy basic psychological needs for competence, autonomy, and relatedness",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c26",
+   "text": "2×2 实验（自主支持功能开/关 × 能力支持功能开/关）显示：被操纵的功能产生对应的需求满足，自主支持与能力支持功能对享受感、未来游戏动机、游戏投入、自我效能、推荐意愿与评分等多数动机/参与结果有主效应，需求满足起中介作用",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "need_supportive_features",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "mp_need_satisfaction_2012",
+     "snippet": "The current study employed an in-house developed exergame and manipulated the game features in a 2 (autonomy-supportive game features: on vs. off) × 2 (competence-supportive game features: on vs. off) experiment to predict need satisfaction, game enjoyment, motivation for future play, effort for gameplay, self-efficacy for exercise using the game, likelihood of game recommendation, and game rating.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "mp_need_satisfaction_2012",
+     "snippet": "The manipulated game features led to the corresponding need satisfaction. Manipulated autonomy-supportive and competence-supportive game features had main effects on most motivation and engagement outcomes.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "mp_need_satisfaction_2012",
+     "snippet": "Need satisfaction of autonomy and need satisfaction of competence were both found to be mediators for the relationships between the game features and the motivation and engagement outcomes.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c27",
+   "text": "低基本需求满足与强迫型游戏热情（「不得不玩」）、更高游戏时长、玩后更高张力与更低享受感相关；高需求满足则不预测游戏时长——投入时长本身不是健康指标",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "harmonious_vs_obsessive",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "cpb_harmonious_obsessive_2009",
+     "snippet": "results showed that low levels of basic need satisfaction were associated with more obsessive passion, higher amounts of play, greater tension following play, and low game enjoyment, whereas high levels of need satisfaction did not predict hours of play",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c28",
+   "text": "游戏内需求挫败是与需求满足不同的独立构念，对问题游戏、逃避动机、现实生活压力与退出意图等负面结果的独特预测强于需求满足对满意、专注、主观活力等正面结果的预测",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "need_frustration",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "bit_need_frustration_2021",
+     "snippet": "Path analyses showed that in-game need frustration is a distinct construct, predicting negative outcomes uniquely and more strongly than in-game need satisfaction, whereas in-game need satisfaction was more strongly associated with positive outcomes.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c29",
+   "text": "与 EA 和任天堂合作的行为遥测加问卷调查：游戏时长与情感幸福之间仅弱正相关；玩中的需求满足与动机独立于游戏时长与幸福相关（二者无交互）",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "playtime_wellbeing",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "rsos_play_wellbeing_2021",
+     "snippet": "we collaborated with two games companies, Electronic Arts and Nintendo of America, to obtain players’ actual play behaviour... Contrary to many fears that excessive play time will lead to addiction and poor mental health, we found a small positive relation between game play and affective well-being. Need satisfaction and motivations during play did not interact with play time but were instead independently related to well-being.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c30",
+   "text": "数字健康工具审查（42 款应用、1128 条用户评论、38 人三周实地研究）显示：数字健康应用在特定情境中被认可有用，但不促进新习惯形成，且被用户认为限制不足",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "digital_wellbeing_apps",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "chi_digital_wellbeing_2019",
+     "snippet": "(i) we reviewed the features of 42 digital wellbeing apps, (ii) we performed a thematic analysis on 1,128 user reviews of such apps, and (iii) we conducted a 3-week-long in-the-wild study of Socialize... We discovered that digital wellbeing apps are appreciated and useful for some specific situations. However, they do not promote the formation of new habits and they are perceived as not restrictive enough",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c31",
+   "text": "对 110 篇 CHI/CHI PLAY 论文的回顾显示：SDT 的需求满足与内在动机被广泛用于分析玩家体验与指导设计，但核心概念与迷你理论很少被显式运用、多数论文停留于描述性使用——「基于 SDT 的设计主张」常缺乏理论深度",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "sdt_hci_usage",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "chi_sdt_hci_2020",
+     "snippet": "We reviewed 110 CHI and CHI PLAY papers that cited SDT... Despite the popularity of SDT-based measures, however, prominent core concepts and mini-theories are rarely considered explicitly, and few papers engage with SDT beyond descriptive accounts.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "rgp_motivational_model_2010",
+     "snippet": "both the appeal and well-being effects of video games are based in their potential to satisfy basic psychological needs for competence, autonomy, and relatedness",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c32",
+   "text": "「健康留存」的实证方向是关注需求满足与热情类型：高基本需求满足与「想做」的和谐型热情相关，低需求满足与「不得不做」的强迫型热情相关；自主/能力支持的游戏功能对多数动机与参与结局有主效应",
+   "kind": "interpretive",
+   "polarity": "support",
+   "topic_tag": "healthy_retention_direction",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "cpb_harmonious_obsessive_2009",
+     "snippet": "high levels of basic psychological need satisfaction would foster harmonious passion for video play, supporting the subjective sense that play is something one wants to do... low levels of need satisfaction would promote obsessive passion for games and contribute to the feeling that game play is something one feels compelled to or has to do",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "mp_need_satisfaction_2012",
+     "snippet": "Manipulated autonomy-supportive and competence-supportive game features had main effects on most motivation and engagement outcomes.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c33",
+   "text": "数字幸福被理论化为连接与断开之间的动态平衡体验状态，取决于个人-设备-情境特定因素组合，干预有效性取决于其对这些路径的扰动——这为「健康留存」提供了概念框架但非可直接套用的设计参数",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "digital_wellbeing_model",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "ct_digital_wellbeing_2020",
+     "snippet": "This model considers digital wellbeing an experiential state of optimal balance between connectivity and disconnectivity that is contingent upon a constellation of person-, device- and context-specific factors.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "chi_digital_wellbeing_2019",
+     "snippet": "digital wellbeing apps are appreciated and useful for some specific situations. However, they do not promote the formation of new habits and they are perceived as not restrictive enough",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c34",
+   "text": "游戏化市场调研 App 的日度个体级使用数据（18,952 用户）显示：游戏奖励在价值奖励之上显著提升 engagement 并带来业务价值提升，用户越接近两类奖励时提升越大；但当用户进入游戏心流状态时，游戏 engagement 对价值行为 engagement 的效应减弱",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "game_rewards_daily_engagement",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "jmr_gamification_engagement_2024",
+     "snippet": "we study unique data from a gamified market research app comprising daily individual-level app usage observations of 18,952 users. The findings show that game rewards increase engagement significantly over and above value rewards, leading to a lift in business value, especially when users are in closer proximity to both types of rewards. However, the analysis also shows a dark side of gamification: When users enter a state of flow in the game, game engagement has a weaker effect on value-added engagement.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c35",
+   "text": "34 人对照实验（协调类手机游戏 + 操纵的网页排行榜 + 心率带）显示：排行榜位置与心率变异性（HRV）无显著关系，HRV 与任务表现也无显著关联——实验未提供「排行榜位置提升感知压力并损害任务表现」的充分证据",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "leaderboard_stress",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "sust_leaderboard_stress_2021",
+     "snippet": "A total of n = 34 test subjects participated in the experiment. They were split into two equally sized groups so as to measure the effect of the manipulated leaderboard positions. Results show no significant relationship between the measured HRV and leaderboard positions. Neither did we find a significant link between the measured HRV and subjects' task performance. We may thus argue that our experiment did not yield sufficient evidence to support the assumption that leaderboard positions increase perceived stress and that such may negatively influence task performance.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c36",
+   "text": "1,389 名爱尔兰小学生的 6 周数学游戏干预（游戏内含无限排行榜）显示：排行榜享受感受玩家排名位置与数学焦虑水平共同影响，数学焦虑玩家即使控制排名位置后仍更不喜欢排行榜；喜欢与他人对战的意愿也是显著预测因子，排行榜享受感与整体游戏享受感之间仅弱相关",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "leaderboard_traits",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "ijsg_leaderboard_traits_2024",
+     "snippet": "该研究调查小学生在含无限排行榜的数学游戏干预中的体验：1,389 名爱尔兰学生参加为期 6 周的「Seven Spells」项目；排行榜享受感受到玩家排行榜位置与数学焦虑水平影响，数学焦虑玩家在控制排名位置后仍比非焦虑玩家更不喜欢排行榜；喜欢对战的意愿亦是显著预测因子，排行榜享受感与整体游戏享受感之间为小相关（原摘述要级验证）",
+     "quote_type": "paraphrase"
+    }
+   ]
+  },
+  {
+   "id": "d5.c37",
+   "text": "271 名女性玩家论坛帖子的主题分析显示：缺乏社会支持与骚扰频繁导致女性玩家独自游戏、匿名游玩与频繁更换群体，并报告焦虑与孤独；常见应对策略是隐藏身份与回避与其他玩家的语音交流——社交功能对特定群体可能构成排斥与压力",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "social_exclusion_harassment",
+   "answers_key_question": "kq5",
+   "evidence": [
+    {
+     "source_id": "ijmah_female_gamers_harassment_2018",
+     "snippet": "Data were collected from an online discussion forum, and comprised posts drawn from 271 female gamers. Thematic analysis of the discussions suggested that a lack of social support and harassment frequently led to female gamers playing alone, playing anonymously, and moving groups regularly. The female gamers reported experiencing anxiety and loneliness due to this lack of social support",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c38",
+   "text": "153 人实验（20 分钟游戏，随机/固定/无奖励三种开箱条件，随后完成气球冒险风险任务 BART）显示：开箱暴露对后续风险行为无显著效应，贝叶斯检验提供中等到强证据支持零效应（BF=4.05–10.64），且不受问题赌博症状调节；既有开箱参与与自报赌博严重度相关（rs=0.35），作者认为问题赌博症状使玩家更容易过度消费开箱",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "loot_box_gateway_null",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "scirep_lootbox_null_2022",
+     "snippet": "153 participants (M age = 25) completed twenty minutes of gameplay—including exposure to one of the three reward conditions—before completing a gamified, online version of the Balloon Analogue Risk Task (BART). Self-reports of gambling and loot box engagement were collected via the Problem Gambling Severity Index, and Risky Loot-Box Index. Bayesian t-tests comparing BART scores across reward conditions provided moderate to strong evidence for a null effect of condition on risk-taking (BF = 4.05–10.64). Null effects were not moderated by players' problem gambling symptomatology. A Spearman correlation between past loot box engagement and self-reported gambling severity (rs = 0.35) aligned with existing literature.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c39",
+   "text": "对 Empires and Puzzles 手游社区的两年参与式观察（累计 10,927 帖）加 7 场开发者访谈的民族志研究显示：farming、loot boxing 与 raiding 等机制经「先占」路径推动和谐型热情向强迫型热情转化，而「缓解」类恢复机制可促成强迫型回退和谐型；这些关系来自特定手游社区的定性民族志",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "harmonious_vs_obsessive",
+   "answers_key_question": "kq6",
+   "evidence": [
+    {
+     "source_id": "ecr_passion_netnography_2024",
+     "snippet": "Our netnographic study involved a 2-year participatory observation of an online mobile game community named Empires and Puzzles, culminating in 10,927 posts and nine relevant forum topics. Seven interviews with game developers were also conducted. Our findings reveal that specific mobile game mechanics, namely farming, loot boxing, and raiding, influence the transition from harmonious passion (HP) to obsessive passion (OP) through a pathway characterized by pre-occupying, whilst the recovery mechanism that facilitates the transition from OP back to HP include alleviating.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c40",
+   "text": "221 人对照实验（DDA 版 vs 固定难度对照版 vs 无论表现递增版）显示：DDA 组表现显著更好，但享受感与心流体验无显著差异——表现提升不转化为体验改善；该预印本 2021 年 10 月因期刊投稿被作者从 PsyArXiv 撤回，目前仅摘要可核",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "dda_player_experience",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "psyarxiv_dda_2d_2020",
+     "snippet": "221 participants played either the DDA version of the game, a control version (difficulty remained constant), or an incremental version (difficulty increased regardless of performance). Results show that the DDA group performed significantly better. However, there were no significant differences in terms of enjoyment or experience of flow.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c41",
+   "text": "CHI 2019 实验（逻辑、运动、感知三类难度游戏 + 游戏内押注系统测量自信；随机难度 vs DDA 两种条件）显示：DDA 系统可导致玩家高估成功概率的过度自信，作者推测这可能是 DDA 对游戏体验质量正面影响的一部分",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "dda_player_experience",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "chi_dda_confidence_2019",
+     "snippet": "We explain our method to evaluate player's confidence and implement it into three games related to logical, motor and sensory difficulties. We describe two experimental conditions where difficulty is either randomly chosen or adapted using a DDA algorithm. Results show how DDA systems can lead players to high level of overconfidence.",
+     "quote_type": "direct"
+    }
+   ]
+  },
+  {
+   "id": "d5.c42",
+   "text": "50 人体感游戏实验比较五种 DDA 方法（手动、随机、基于表现、人格-表现、全数据）显示：全数据方法的难度参数调整与玩家偏好匹配度最高，但五种方法在内在动机量表（IMI）与心流量表上均无显著差异——更「准」的难度调整未带来更好的动机或心流",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "dda_player_experience",
+   "answers_key_question": "kq1",
+   "evidence": [
+    {
+     "source_id": "jmir_dda_exergame_2021",
+     "snippet": "N=50 名被试分五组对应五种 DDA 方法（手动、随机、基于表现、人格-表现、全数据），玩 18 分钟 Pong 体感版，每 2 分钟调整球速与挡板大小；结果：全数据方法对球速和挡板大小的调整最准确（DDA 选择与玩家偏好的匹配百分比最高），但五种方法在 Intrinsic Motivation Inventory 与 Flow Experience Measure 上均无显著差异（原摘述要级验证）",
+     "quote_type": "paraphrase"
+    }
+   ]
+  },
+  {
+   "id": "d5.c43",
+   "text": "行为分析学术框架把游戏设计归结为强化与惩罚偶联的安排，并把成就、排行榜与开箱作为跨类型元系统做功能分析、讨论货币化元系统的伦理问题——这与社区把可变比率奖励描述为「多巴胺预期操控」的叙事同向，但前者是概念框架而非实证效应，不能直接当作留存因果证据",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "contingency_framing",
+   "answers_key_question": "kq2",
+   "evidence": [
+    {
+     "source_id": "pbs_contingencies_2026",
+     "snippet": "This article proposes an integrated conceptual framework for analyzing video games through functional analysis, arguing that game design is fundamentally the arrangement of reinforcement and punishment contingencies. Video game genres are functional systems defined by reinforcement schedules, operant punishment, and temporally extended consequences programmed in game environments. To illustrate this behavioral interpretation of video games, we conduct a functional analysis of the contingencies operating in three illustrative commercial genres: platformers (focused on precision and modeling), Metroidvanias (based on conditional discrimination and interconnection of repertoires), and turn-based RPGs (governed by rules and chaining). Furthermore, the game features that continue to shape player behavior were examined, including aesthetic elements and cross-genre metasystems, such as achievements, leaderboards, and loot boxes. The analysis demonstrates that successful game design is also successful contingency design. Finally, we discuss the ethical implications of monetized metasystems (such as loot boxes)",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hn_intermittent_reward_2024",
+     "snippet": "Random Intermittent Reward (known as Variable Ratio Reinforcement Schedule...) is a powerful concept from psychology. It states that the increase in motivation (through dopamine) from the anticipation of a reward is stronger when the reward is not guaranteed. You can see this effect in action with gambling, social media, mobile games (especially loot boxes)... If you're noticing themes of manipulation or addiction, that's not accidental.",
+     "quote_type": "direct"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ijgs_vrr_rewards_2014",
+   "url": "https://doi.org/10.17083/ijsg.v1i4.47",
+   "title": "The Use of Player-centered Positive Reinforcement to Schedule In-game Rewards Increases Enjoyment and Performance in a Serious Game (International Journal of Serious Games)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "jba_urge_2020",
+   "url": "https://doi.org/10.1556/2006.2020.00070",
+   "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games (Journal of Behavioral Addictions)",
+   "quality": "primary",
+   "published_at": "2020-10"
+  },
+  {
+   "id": "jgs_candy_nearmiss_2017",
+   "url": "https://doi.org/10.1007/s10899-016-9633-7",
+   "title": "The Candy Crush Sweet Tooth: How “Near-misses” in Candy Crush Increase Frustration, and the Urge to Continue Gameplay (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "jgs_rare_lootbox_2019",
+   "url": "https://doi.org/10.1007/s10899-019-09913-5",
+   "title": "Rare Loot Box Rewards Trigger Larger Arousal and Reward Responses, and Greater Urge to Open More Loot Boxes (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "jgs_nearmiss_review_2017",
+   "url": "https://doi.org/10.1007/s10899-017-9688-0",
+   "title": "The Effect of Losses Disguised as Wins and Near Misses in Electronic Gaming Machines: A Systematic Review (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "neuron_nearmiss_2009",
+   "url": "https://doi.org/10.1016/j.neuron.2008.12.031",
+   "title": "Gambling Near-Misses Enhance Motivation to Gamble and Recruit Win-Related Brain Circuitry (Neuron)",
+   "quality": "primary",
+   "published_at": "2009"
+  },
+  {
+   "id": "snp_challenge_enjoyment_2018",
+   "url": "https://doi.org/10.1080/20009011.2018.1474668",
+   "title": "Being enjoyably challenged is the key to an enjoyable gaming experience: an experimental approach in a first-person shooter game (Socioaffective Neuroscience & Psychology)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "hal_enjoyment_meta_2023",
+   "url": "https://hal.science/hal-04110722",
+   "title": "Player Enjoyment in Video Games: A Systematic Review and Meta-analysis of the Effects of Game Design Choices",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "ijmah_perceived_addictiveness_2018",
+   "url": "https://doi.org/10.1007/s11469-018-9897-5",
+   "title": "Perceived Addictiveness of Smartphone Games: A Content Analysis of Game Reviews by Players (International Journal of Mental Health and Addiction)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "eit_badges_leaderboards_2022",
+   "url": "https://doi.org/10.1007/s10639-022-10983-z",
+   "title": "Comparing the effectiveness of badges and leaderboards on academic performance and motivation of students in fully versus partially gamified online physics classes (Education and Information Technologies)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "jcr_streaks_2022",
+   "url": "https://doi.org/10.1093/jcr/ucac029",
+   "title": "On or Off Track: How (Broken) Streaks Affect Consumer Decisions (Journal of Consumer Research)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "ijhcs_idle_games_2018",
+   "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+   "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "gc_gamification_not_working_2024",
+   "url": "https://doi.org/10.1177/15554120241228125",
+   "title": "Gamification is not Working: Why? (Games and Culture)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "bjet_rewards_rct_2023",
+   "url": "https://doi.org/10.1111/bjet.13361",
+   "title": "Intangible rewards versus tangible rewards in gamified online learning (British Journal of Educational Technology)",
+   "quality": "primary",
+   "published_at": "2023"
+  },
+  {
+   "id": "li_rewards_beyond_2024",
+   "url": "https://doi.org/10.1016/j.learninstruc.2024.102056",
+   "title": "The role of rewards in motivation—Beyond dichotomies (Learning and Instruction)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "ijio_puzzle_personalization_2024",
+   "url": "https://doi.org/10.1016/j.ijindorg.2024.103128",
+   "title": "Personalized content, engagement, and monetization in a mobile puzzle game (International Journal of Industrial Organization)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "chi_pcg_2014",
+   "url": "https://doi.org/10.1145/2556288.2557341",
+   "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "gc_nine_ways_play_2010",
+   "url": "https://doi.org/10.1177/1555412010391089",
+   "title": "At Least Nine Ways to Play: Approaching Gamer Mentalities (Games and Culture)",
+   "quality": "primary",
+   "published_at": "2010"
+  },
+  {
+   "id": "arxiv_quantum_moves_2017",
+   "url": "https://arxiv.org/abs/1707.03704",
+   "title": "Leaderboard Effects on Player Performance in a Citizen Science Game (arXiv / Proceedings of ACSW 2017)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "crr_leaderboard_quartile_2018",
+   "url": "https://doi.org/10.1080/08824096.2018.1525352",
+   "title": "Social Comparisons and Need Fulfillment: Interpreting Video Game Enjoyment in the Context of Leaderboards (Communication Research Reports)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "im_social_continuance_2021",
+   "url": "https://doi.org/10.1016/j.im.2021.103452",
+   "title": "Online social games: The effect of social comparison elements on continuance behaviour (Information & Management)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "rgp_motivational_model_2010",
+   "url": "https://doi.org/10.1037/a0019440",
+   "title": "A Motivational Model of Video Game Engagement (Review of General Psychology)",
+   "quality": "primary",
+   "published_at": "2010"
+  },
+  {
+   "id": "mp_need_satisfaction_2012",
+   "url": "https://doi.org/10.1080/15213269.2012.673850",
+   "title": "Need Satisfaction Supportive Game Features as Motivational Determinants: An Experimental Study of a Self-Determination Theory Guided Exergame (Media Psychology)",
+   "quality": "primary",
+   "published_at": "2012"
+  },
+  {
+   "id": "cpb_harmonious_obsessive_2009",
+   "url": "https://doi.org/10.1089/cpb.2009.0083",
+   "title": "Having to versus Wanting to Play: Background and Consequences of Harmonious versus Obsessive Engagement in Video Games (CyberPsychology & Behavior)",
+   "quality": "primary",
+   "published_at": "2009"
+  },
+  {
+   "id": "bit_need_frustration_2021",
+   "url": "https://doi.org/10.1080/0144929X.2021.1928753",
+   "title": "Need frustration in online video games (Behaviour and Information Technology)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "rsos_play_wellbeing_2021",
+   "url": "https://doi.org/10.1098/rsos.202049",
+   "title": "Video game play is positively correlated with well-being (Royal Society Open Science)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "chi_digital_wellbeing_2019",
+   "url": "https://doi.org/10.1145/3290605.3300616",
+   "title": "The Race Towards Digital Wellbeing: Issues and Opportunities (CHI 2019)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "chi_sdt_hci_2020",
+   "url": "https://doi.org/10.1145/3313831.3376723",
+   "title": "Self-Determination Theory in HCI Games Research: Current Uses and Open Questions (CHI 2020)",
+   "quality": "primary",
+   "published_at": "2020"
+  },
+  {
+   "id": "ct_digital_wellbeing_2020",
+   "url": "https://doi.org/10.1093/ct/qtaa024",
+   "title": "Digital Wellbeing as a Dynamic Construct (Communication Theory)",
+   "quality": "primary",
+   "published_at": "2020"
+  },
+  {
+   "id": "rsos_adolescents_lootbox_2019",
+   "url": "https://doi.org/10.1098/rsos.190049",
+   "title": "Adolescents and loot boxes: links with problem gambling and motivations for purchase (Royal Society Open Science)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "rsos_lootbox_part1_2023",
+   "url": "https://doi.org/10.1098/rsos.231045",
+   "title": "Exploring the relationships between psychological variables and loot box engagement, part 1: pre-registered hypotheses (Royal Society Open Science)",
+   "quality": "primary",
+   "published_at": "2023"
+  },
+  {
+   "id": "hn_intermittent_reward_2024",
+   "url": "https://news.ycombinator.com/item?id=39771488",
+   "title": "Ask HN: How are you using Intermittent Reward? (or why you ought to try it) — Hacker News 讨论",
+   "quality": "tertiary",
+   "published_at": "2024"
+  },
+  {
+   "id": "hn_calm_gamified_2025",
+   "url": "https://news.ycombinator.com/item?id=46277185",
+   "title": "Ask HN: Is building a calm, non-gamified learning app a mistake? — Hacker News 讨论",
+   "quality": "tertiary",
+   "published_at": "2025"
+  },
+  {
+   "id": "sust_leaderboard_stress_2021",
+   "url": "https://doi.org/10.3390/su13126608",
+   "title": "Leaderboard Positions and Stress—Experimental Investigations into an Element of Gamification (Sustainability)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "ijsg_leaderboard_traits_2024",
+   "url": "https://doi.org/10.17083/ijsg.v11i4.794",
+   "title": "Exploring the Impact of Player Traits on the Leaderboard Experience in a Digital Maths Game (International Journal of Serious Games)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "ijmah_female_gamers_harassment_2018",
+   "url": "https://doi.org/10.1007/s11469-018-9962-0",
+   "title": "Female Gamers' Experience of Online Harassment and Social Support in Online Gaming: A Qualitative Study (International Journal of Mental Health and Addiction)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "scirep_lootbox_null_2022",
+   "url": "https://doi.org/10.1038/s41598-022-21222-3",
+   "title": "No effect of short term exposure to gambling like reward systems on post game risk taking (Scientific Reports)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "jmr_gamification_engagement_2024",
+   "url": "https://doi.org/10.1177/00222437241275927",
+   "title": "Driving Mobile App User Engagement Through Gamification (Journal of Marketing Research)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "ecr_passion_netnography_2024",
+   "url": "https://doi.org/10.1007/s10660-024-09886-7",
+   "title": "A dualistic approach to harmonious and obsessive passion: The impact of game mechanics on mobile gaming engagement (Electronic Commerce Research)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "sdata_powerwash_2023",
+   "url": "https://doi.org/10.1038/s41597-023-02530-3",
+   "title": "An intensive longitudinal dataset of in-game player behaviour and well-being in PowerWash Simulator (Scientific Data)",
+   "quality": "primary",
+   "published_at": "2023"
+  },
+  {
+   "id": "chi_dda_confidence_2019",
+   "url": "https://doi.org/10.1145/3290605.3300693",
+   "title": "Dynamic Difficulty Adjustment Impact on Players' Confidence (CHI 2019)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "jmir_dda_exergame_2021",
+   "url": "https://doi.org/10.2196/25771",
+   "title": "User Experience With Dynamic Difficulty Adjustment Methods for an Affective Exergame: Comparative Laboratory-Based Study (JMIR Serious Games)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "psyarxiv_dda_2d_2020",
+   "url": "https://doi.org/10.31234/osf.io/x9cwt",
+   "title": "Performance-based dynamic difficulty adjustment and player experience in a 2D video game: a controlled experiment (PsyArXiv 预印本，2021 年被作者撤回，仅摘要可核)",
+   "quality": "primary",
+   "published_at": "2020"
+  },
+  {
+   "id": "pbs_contingencies_2026",
+   "url": "https://doi.org/10.1007/s40614-026-00528-x",
+   "title": "Behavior Analysis and Game Design: The Contingencies of Video Game Genres (Perspectives on Behavior Science)",
+   "quality": "primary",
+   "published_at": "2026"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d5.w1",
+   "kind": "methodology",
+   "text": "本维度证据以实验室短窗口实验（单次数分钟至 30 分钟）、学生样本与严肃游戏/解谜/公民科学游戏为主；所检研究无一测量超休闲小游戏的 D1/D7 留存，「提升留存」的结论均为从短时参与指标（继续冲动、享受感、再玩意愿）向长期复访的外推。最接近跨日窗口的证据为：Journal of Marketing Research 2024 对游戏化 App 的日度个体级使用数据（18,952 用户，但为非游戏应用）、IJSG 2024 的 6 周排行榜干预（n=1389，问卷结局）、ECR 2024 的两年社区民族志（定性）；仍无以复访行为为结局的游戏机制实验。",
+   "source_ids": [
+    "jba_urge_2020",
+    "jgs_candy_nearmiss_2017",
+    "ijgs_vrr_rewards_2014",
+    "eit_badges_leaderboards_2022",
+    "jmr_gamification_engagement_2024",
+    "ijsg_leaderboard_traits_2024",
+    "ecr_passion_netnography_2024"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "报告中所有「留存」表述须区分测量窗口；不得把单局继续冲动写成次留/7留证据。"
+  },
+  {
+   "id": "d5.w2",
+   "kind": "availability_gap",
+   "text": "部分出版商页面（Taylor & Francis、Springer Link、ScienceDirect、SAGE、Wiley）拒绝自动访问（HTTP 403）或仅返回重定向；对这些来源只核到出版商摘要级文本（经 OpenAlex/Europe PMC/HAL/机构仓储的原始摘要），未做全文复核。GitHub REST 检索未找到所引研究的公开复现仓库。",
+   "source_ids": [
+    "crr_leaderboard_quartile_2018",
+    "gc_gamification_not_working_2024",
+    "bjet_rewards_rct_2023",
+    "li_rewards_beyond_2024",
+    "chi_pcg_2014",
+    "rgp_motivational_model_2010",
+    "mp_need_satisfaction_2012",
+    "cpb_harmonious_obsessive_2009",
+    "bit_need_frustration_2021",
+    "chi_digital_wellbeing_2019",
+    "chi_sdt_hci_2020",
+    "ct_digital_wellbeing_2020",
+    "ijmah_perceived_addictiveness_2018",
+    "ijsg_leaderboard_traits_2024",
+    "ijmah_female_gamers_harassment_2018",
+    "jmr_gamification_engagement_2024",
+    "ecr_passion_netnography_2024",
+    "chi_dda_confidence_2019",
+    "jmir_dda_exergame_2021"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "引用上述来源时标注「摘要级验证」；如需效应量或细节，应人工打开出版商页面复核。"
+  },
+  {
+   "id": "d5.w3",
+   "kind": "availability_gap",
+   "text": "sn-search-academic 技能脚本因运行环境缺少 httpx 依赖无法启动（未安装任何包、未修改环境）；学术检索改由无 key 公开 API（OpenAlex、Europe PMC、Crossref、PubMed E-utilities）与出版商/机构页面直读完成，PDF 全文由本地标准库解析器抽取。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "说明检索入口的替代路径；配置 httpx 后可用技能脚本复跑同一 query 验证覆盖一致性。"
+  },
+  {
+   "id": "d5.w4",
+   "kind": "unresolved_gap",
+   "text": "「内容更新节奏」没有找到可复现的公开实证（具体频率、关卡池深度、道具组合多样性与时长/疲劳/回归意愿的因果关系均无数据）；无尽模式证据仅到 PCG 设计框架与闲置游戏调查层面。「本地最高分/单机纪录」几乎没有专门实验证据，只在 Quantum Moves（以 high-score 定义表现）与徽章实验中间接涉及。",
+   "source_ids": [
+    "chi_pcg_2014",
+    "ijhcs_idle_games_2018",
+    "arxiv_quantum_moves_2017"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq3"
+   ],
+   "use": "报告中把内容更新频率与本地纪录相关结论标记为设计假设/待验证，不表述为实证结论。"
+  },
+  {
+   "id": "d5.w5",
+   "kind": "unresolved_gap",
+   "text": "DDA 玩家体验证据已补齐三项对照研究：PsyArXiv 预印本（N=221，DDA 组表现显著更好但享受感与心流无显著差异；全文因 2021-10-09 作者撤回已不可下载，仅摘要经 OSF API 可核）、CHI 2019（DDA 经押注系统导致过度自信）、JMIR Serious Games 2021（N=50，五种 DDA 方法在 IMI 与心流量表上无差异）。仍未覆盖：休闲/超休闲小游戏中的 DDA 实验、以复访为结局的 DDA 研究、以及 DDA 对自主感的直接测量。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1"
+   ],
+   "use": "DDA 相关结论标注为证据不足；如需补证，应重新获取该预印本全文。"
+  },
+  {
+   "id": "d5.w6",
+   "kind": "scope_boundary",
+   "text": "本维度只承担一般心理机制与实证因果：具体商业产品机制事实归 d1/d2/d3，开源工程实现归 d4，法律法规与防沉迷合规归 d6；中文社区（小红书/B站/知乎）与海外社区（Reddit/X/YouTube）的玩家声音主要由对应维度负责，本维度仅以 Hacker News 讨论补充边界情境。",
+   "source_ids": [
+    "hn_intermittent_reward_2024",
+    "hn_calm_gamified_2025"
+   ],
+   "applies_to": [
+    "kq2",
+    "kq5",
+    "kq6"
+   ],
+   "use": "跨维度引用时注明机制证据与产品案例证据的分工，避免把社区叙事当因果。"
+  },
+  {
+   "id": "d5.w7",
+   "kind": "methodology",
+   "text": "机制证据的年份分布：基础心理机制多为 2009-2022 年经典研究（心流、近失误、SDT、过度理由），数字健康与开箱风险补至 2023-2024；基础心理机制变化慢，但抖音小游戏的产品与平台环境变化快，迁移到《魔砖》时需在目标平台重新验证。",
+   "source_ids": [
+    "rsos_play_wellbeing_2021",
+    "gc_gamification_not_working_2024",
+    "li_rewards_beyond_2024"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "引用时标注研究年份与样本环境；把老机制证据与当前平台环境分开表述。"
+  },
+  {
+   "id": "d5.w8",
+   "kind": "unresolved_gap",
+   "text": "经 OpenAlex、Europe PMC、Crossref 与 OSF 多轮检索，未找到以次日/7 日返回行为（D1/D7 口径）为结局的休闲、超休闲或小游戏机制研究（同行评议或可复现遥测均无）；现有跨日证据分别来自非游戏应用（JMR 2024 游戏化 App 日度使用）、问卷型多周干预（IJSG 2024）与定性民族志（ECR 2024）。",
+   "source_ids": [
+    "jmr_gamification_engagement_2024",
+    "ijsg_leaderboard_traits_2024",
+    "ecr_passion_netnography_2024"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "所有机制主张不得写成有次留/7 留因果证据；「行为级证据 vs 短时证据」分级中，机制项一律归短时/意愿级，跨日项标为待验证。"
+  },
+  {
+   "id": "d5.w9",
+   "kind": "unresolved_gap",
+   "text": "未找到可变比率/随机奖励在重复会话、多日窗口下的习惯化、饱和、疲劳与停止意愿实验（游戏或 Gambling 域均无）；唯一的会话外行为测试为 Scientific Reports 2022 的 20 分钟开箱暴露→BART 风险任务实验，结果为零效应（BF=4.05–10.64）。移动休闲/超休闲游戏中随机奖励的随机实验或现场实验亦未检索到。",
+   "source_ids": [
+    "scirep_lootbox_null_2022"
+   ],
+   "applies_to": [
+    "kq2",
+    "kq4"
+   ],
+   "use": "「局内随机奖励可持续提升复玩」不得以单局证据冒充多日结论；《魔砖》局内老虎机的去留只给短时机制判断，跨日效果列为待验证。"
+  },
+  {
+   "id": "d5.w10",
+   "kind": "methodology",
+   "text": "PowerWash Simulator 密集纵向数据集（11,080 名玩家、39 国、222 天、15,772,514 条游戏事件、726,316 条问卷条目、CC0 开放）证明「游戏内行为事件 + 纵向福祉自报」的密集测量范式已经存在且可复现；目前尚无机制随机实验使用该类数据测量复访结局。",
+   "source_ids": [
+    "sdata_powerwash_2023"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq6"
+   ],
+   "use": "说明多日窗口测量在方法上可行，为《魔砖》上线后自建遥测提供范式参照；不构成任何机制效应的证据。"
+  },
+  {
+   "id": "d5.w11",
+   "kind": "source_profile",
+   "text": "PsyArXiv 预印本 x9cwt（N=221 DDA 实验）于 2021-10-09 被作者撤回（理由：投稿期刊要求先从 PsyArXiv 撤下），全文下载直链已不可用；本次补研仅经 OSF API 取得其摘要级信息（实验设计、结局指标与效应方向），未做全文复核。若该研究的期刊正式版出现，应替换来源并复核效应量。",
+   "source_ids": [
+    "psyarxiv_dda_2d_2020"
+   ],
+   "applies_to": [
+    "kq1"
+   ],
+   "use": "引用 d5.c40 时标注「撤回预印本、摘要级验证」；不得从中提取效应量或参数区间。"
+  }
+ ]
+}

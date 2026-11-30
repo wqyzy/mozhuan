@@ -1,0 +1,1001 @@
+{
+ "content_unit_id": "u2",
+ "claims": [
+  {
+   "id": "d5.c1",
+   "text": "在 60 名 Candy Crush Saga 玩家的被试内实验中，与自身水平匹配的关卡产生最高的技能-挑战平衡与心流；过易关卡心流最低且最无聊，过难关卡最挫败但心流与常规关卡相当",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "skill_challenge_balance",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Players felt the highest degree of skill-challenge balance when playing games around their level standing. Easy games produced the least flow, while both regular and hard games produced comparable flow despite hard games being far more challenging and frustrating.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "We had 60 Candy-Crush players play games near their level standing (maximal skill-challenge balance), or games that were too easy or too hard. Perceived skill, challenge, flow, and urge to continue gameplay were measured after each game.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Out of the 72 participants recruited, 12 had to be removed due to a failure of the difficulty manipulation. Specifically, we eliminated those who won a game that was supposed to be too hard, or those who lost an easy game. For the remaining 60 participants, their performance in the extreme games conformed to the difficulty manipulation",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c2",
+   "text": "同一实验中，唤醒单独解释继续游戏冲动方差的 44.2%（常规局）/46.5%（困难局），心流在其上再解释 21.8%/20.2%（R²=0.660/0.667）；常规与困难局后的继续意愿高于过易局",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "urge_to_continue",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "At Step 1, arousal accounted for 44.2% of unique urge variance, F(1, 58) = 45.86, P < 0.001. Flow then accounted for an additional 21.8% of unique urge variance over and above arousal, R2 = 0.660, F-change (1, 57) = 36.69, P < 0.001. Similarly for the hard games, at Step 1 arousal accounted for 46.5% unique urge variance... At Step 2 flow accounted for an additional 20.2% unique urge variance over and above arousal, R2 = 0.667",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "players reported higher urge-to-play following the regular and hard games, where flow was experienced, and relatively less urge-to-play following the easy games where flow was curtailed",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c35",
+   "text": "《极限打撤》玩家长评（2026-04）给出轻负担边界：广告很少且仅可选福利广告、单手操作、随时可停、通勤午休可玩，并把“单手或双手”本身视为策略层。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "one_hand_play",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "最加分的是广告很少，只有可选福利广告，玩起来很纯粹。单手操作、随时可停，通勤、午休都能玩，解压效果拉满，强烈推荐！"
+    },
+    {
+     "source_id": "taptap_jxdq_review",
+     "quote_type": "direct",
+     "snippet": "第二个就是画面推荐，极简现代…… 将打弹珠策略化了，弹珠搭配策略，角色搭配策略，三选一增益策略，撤离实际策略，单手或双手策略（这个着实有意思），还有模式选择也算策略吧。"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d5.c3",
+   "text": "42 名 18-39 岁玩家在 Halo 3 FPS 中依次进行 4 个客观递增难度回合：超过四分之三（76%）的无聊/放松状态出现在两个最易回合，而近 80% 的焦虑/心流状态出现在最难回合；挑战享受感比标准难度与专注度量更能预测体验类型",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "difficulty_enjoyment",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "42 players aged between 18 and 39 played 4 rounds of the Halo3 game... the games Tank, Sniper, and Difficult were increasingly challenging (objective difficulty assessment)",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "more than three-quarters (76%) of the boredom and relaxation states are experienced while playing the two easiest games (Introduction and Tank), whereas almost 80% of anxiety and flow experiences are reported while playing the two hardest games",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "snp_challenge_enjoyment_2018",
+     "snippet": "the findings suggest that challenge or concentration-based enjoyment measures outweigh the standard concentration and difficulty measures as they are more likely to ensure a pleasant and positive experience",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c19",
+   "text": "一款手游解谜的玩家级数据加结构模型显示：按可观察特征个性化难度（摩擦）可使预期收入提升 71%，并整体提升玩家参与；失败耗尽体力、须等待或付费恢复的机制构成重试门槛（friction）",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "personalized_difficulty",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "while average difficulty across players is successfully set by the game developer to maximize revenue, personalization can further increase revenue by 71%. Personalized difficulty leads to an overall increase in player engagement and, consequently, revenue generation in the form of in-app purchases.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "Players running out of lives cannot continue to play unless they acquire more lives or wait until their lives are replenished after a waiting time set by the firm",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d3.c33",
+   "text": "固定关卡池尾关存在可读性风险：Many Bricks Breaker 最后一关被实主描述为需不停盯屏、砖块布局导致“过一会就像闪烁一次”的视觉错觉。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "layout_readability",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "bilibili_mbb_2021",
+     "quote_type": "direct",
+     "snippet": "最后一关前期因为需要不停地盯着屏幕，以及本关砖块布局产生的视觉效果，会让你感觉过一会砖块就会闪烁一次。"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d5.c5",
+   "text": "60 名 Candy Crush 玩家 30 分钟实测中，近失误（差一两步升级）比普通失败更唤醒（心率升高）、被主观评为所有结果中最挫败，并触发最强的继续游戏冲动",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "near_miss_puzzle",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Near-misses were more arousing than losses as indexed by increased heart rate and greater subjective arousal. Near-misses were also subjectively rated as the most frustrating of all outcomes. Most importantly, of any type of outcome, near-misses triggered the most substantial urge to continue play.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Sixty avid Candy Crush players were recruited to play the game for 30 min while having their Heart Rate, Skin Conductance Level, subjective arousal, frustration and urge to play recorded for three types of outcomes: wins... losses... and near-misses",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d6.c5",
+   "text": "抖音小游戏行为规范禁止把观看激励视频广告作为关卡解锁的前置条件，也禁止不看广告就无法正常体验游戏，以及同一奖励累计观看多个广告才能获取。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "rewarded_ad_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "禁止将观看激励视频广告作为关卡解锁的前置条件，出现不看广告不能正常体验游戏的情况；广告观看完毕收益符实，禁止出现观看多次激励视频广告才能获取一次奖励的情况。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c7",
+   "text": "抖音小游戏行为规范规定小游戏启动后的前30秒不能展示插屏广告，两次插屏广告之间以及插屏与激励视频之间均需间隔60秒。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "ad_frequency",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏启动后的前30s，不能展示插屏广告。两次插屏广告之间需要间隔60s；插屏广告与激励视频广告之间需要间隔60s。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c20",
+   "text": "PCG 设计分析指出，把「近乎无限的内容自动生成」当作可重玩性动机既过于宽泛也不完整；程序化内容在游戏中承担多样设计角色，无尽内容本身不保证重复游戏行为",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "pcg_replayability",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "chi_pcg_2014",
+     "snippet": "One of the most common reasons cited by PCG system creators and game designers is improving replayability by providing a means for automatically creating near-infinite amounts of content... However, this notion of replayability is both overly broad and incomplete as a motivation.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "the actual gameplay is minimal and engagement lies mainly in the frequency and longitudinal duration of play",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d5.c16",
+   "text": "Neko Atsume 被作者描述为「进度只能在游戏关闭时取得」（progress while gone）的闲置游戏极端典型；对其玩家的大样本调查（N=1972）显示参与集中于访问频率与纵向时长而非单局深度，更像习惯而非单次会话；相关设计模式包括等待-返回循环、返回时的随机奖励、连续每日会话的回归奖励，以及惩罚不回归的「凋零」机制",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "idle_return_mechanics",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "we conducted a large survey (N=1972) to understand what players were doing when they play Neko Atsume",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "for Neko Atsume the actual gameplay is minimal and engagement lies mainly in the frequency and longitudinal duration of play. As such, playing games like this might be better viewed as a habit much like chewing one’s nails or checking Twitter rather than being realised through a single session of play",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "This encourages players to leave the game and return regularly. The cycle of waiting and returning is popular in free-to-play titles... a `Returning Bonus` is a reward for consecutive play sessions (such as once every day)... However, `Withering` is a pattern where players are penalised for not returning",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "The game Neko Atsume, a mobile game about collecting cats, is an extreme example of this genre where progress can only be achieved when the game is switched off (so-called \"progress while gone\").",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d4.c1",
+   "text": "2048 开源实现把本地最高分与当前局存档分开：每次 actuate 时只在新分数高于旧纪录后写 bestScore；游戏结束时删除 gameState，重开时也先清空当前局，胜利后可选择继续玩。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore_state",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "gabrielecirulli_2048_manager_2024",
+     "snippet": "game_manager.js:17-21 restart 调用 clearGameState 后 setup；23-27 keepPlaying 允许超过 2048；79-89 当 getBestScore() < score 时 setBestScore，over 时 clearGameState，否则 setGameState。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "gabrielecirulli_2048_storage_2024",
+     "snippet": "local_storage_manager.js:21-27 使用 bestScore/gameState 两个键并检测 localStorage 支持；42-63 提供最高分与 JSON 局存档的读写、删除。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d6.c17",
+   "text": "仅保存不关联身份信息的本地最高分，与读取昵称头像、好友关系或上传分享战绩属于不同的数据处理范围：前者可落在微信“未处理任何用户个人信息”的承诺路径，后者进入标准API的隐私披露、授权与上报义务范围。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore_privacy",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "wechat_privacy_2026",
+     "snippet": "用户个人信息是指：以电子或者其他方式记录的与已识别或者可识别的自然人有关的各种信息，不包括匿名化处理后的信息，例如用户昵称、头像、手机号、微信朋友关系等。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_privacy_2026",
+     "snippet": "如果自查没有处理任何用户个人信息，只需前往「MP 设置-服务内容声明-用户隐私保护指引-确认承诺未处理用户任何信息」，无需关注后续流程。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_privacy_2026",
+     "snippet": "微信朋友关系 wx.getFriendCloudStorage 、wx.getGroupCloudStorage 、wx.getGroupInfo 、wx.getPotentialFriendList 、wx.getUserCloudStorageKeys、GameServerManager.getFriendsStateData",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "state_council_2023_regulation",
+     "snippet": "不得强制要求未成年人或者其监护人同意非必要的个人信息处理行为，不得因为未成年人或者其监护人不同意处理未成年人非必要个人信息或者撤回同意，拒绝未成年人使用其基本功能服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d5.c15",
+   "text": "七项研究（现场加实验室；覆盖运动、语言学习与游戏）表明：被日志凸显的完整连续签到相对断裂签到提升后续参与，且该效应独立于实际历史行为；断裂归因于自身时效应放大、可修复时削弱——连续签到是双刃剑",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "streaks_double_edged",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "In seven studies, we find that intact streaks highlighted via behavioral logs increase consumers’ subsequent engagement in that behavior, relative to when broken streaks are highlighted. Importantly, this effect is independent of actual past behavior, and depends solely on how that behavior is represented within the log.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "the effect of intact (vs. broken) logged streaks is amplified when consumers attribute a break in the streak to themselves rather than to external factors, and attenuated when consumers can “repair” a broken streak",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "all of these studies showed effects on real consumer choices, both in the field (Study 1) and controlled lab paradigms (Studies 2-7), as well as for a variety of consumer-relevant, consequential domains, including exercise (Studies 1 and 2), language learning (Studies 3 and 4), and games (Studies 5, 6, and 7)",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d5.c34",
+   "text": "游戏化市场调研 App 的日度个体级使用数据（18,952 用户）显示：游戏奖励在价值奖励之上显著提升 engagement 并带来业务价值提升，用户越接近两类奖励时提升越大；但当用户进入游戏心流状态时，游戏 engagement 对价值行为 engagement 的效应减弱",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "game_rewards_daily_engagement",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "jmr_gamification_engagement_2024",
+     "snippet": "we study unique data from a gamified market research app comprising daily individual-level app usage observations of 18,952 users. The findings show that game rewards increase engagement significantly over and above value rewards, leading to a lift in business value, especially when users are in closer proximity to both types of rewards. However, the analysis also shows a dark side of gamification: When users enter a state of flow in the game, game engagement has a weaker effect on value-added engagement.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq6"
+  },
+  {
+   "id": "d6.c10",
+   "text": "抖音小游戏行为规范禁止以奖励或其他方式强制或诱导用户把游戏分享至好友、群或其他渠道；一经发现将根据违规程度进行限制相关接口能力至下架处理。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_inducement",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏中不得存在滥用分享能力的行为，包括但不限于：以奖励或其他方式，强制或诱导用户将游戏分享至好友、群、或其他渠道",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "一经发现将根据违规程度进行限制相关接口能力至下架处理",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c8",
+   "text": "GravitySwitch 代码注释宣称“给定日期每位玩家得到同一题”，但日期种子和日期键都使用设备本地 getFullYear/getMonth/getDate，没有固定时区或 UTC 换算，因此跨时区玩家在同一绝对时间可能拿到不同题目。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "daily_timezone_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "gravityswitch_loader_2026",
+     "snippet": "Seeded by the calendar date so every player gets the same puzzle on a given day.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "gravityswitch_random_2026",
+     "snippet": "random.ts:23-30 dateSeed 使用 `${date.getFullYear()}${date.getMonth()}${date.getDate()}` 后做 32 位哈希，未使用 UTC 或时区参数。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c11",
+   "text": "GravitySwitch 的每日次数、连续天数和本地成就都保存在 AsyncStorage，源码没有服务端时间校验、签名或防篡改；修改设备日期或本地存档即可改变可尝试次数与连续记录。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "daily_anti_tamper",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "gravityswitch_daily_store_2026",
+     "snippet": "playerStore.ts:186-211 仅比较本地 dateKey 与 daily.attemptsToday；204-227 用 daysBetween(lastCompletedDateKey,today) 计算 streak 并写回 AsyncStorage；未见网络请求、签名或服务端校验。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c7",
+   "text": "210 人在线记忆严肃游戏实验中，玩家中心式可变比率奖励安排在享受感、表现、游戏时长与再玩意愿上显著高于预设比率及反向偏好比率；总体上可变比率平均优于固定比率",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "variable_ratio_rewards",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "ijgs_vrr_rewards_2014",
+     "snippet": "The game was put online and tested with 210 participants. Enjoyment, performance, duration of gameplay, and likelihood to play again were significantly higher in the player-centered sub-mode than the other sub-modes. On average, the variable-ratio schedule was better in the outcome measures than the fixed-ratio schedule.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijgs_vrr_rewards_2014",
+     "snippet": "fixed ratio schedule, in which rewards were given after a fixed number of correct responses, and variable ratio schedule, in which rewards were given after an unpredictable number of correct responses",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c13",
+   "text": "社区叙事把可变比率奖励描述为「通过多巴胺预期实现的操控」，但所检实证只覆盖分钟级单局内的唤醒与冲动提升，没有任何证据把可变比率安排与长期留存（次留/7留）直接连因",
+   "kind": "interpretive",
+   "polarity": "refute",
+   "topic_tag": "vrr_longterm_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "hn_intermittent_reward_2024",
+     "snippet": "Random Intermittent Reward (known as Variable Ratio Reinforcement Schedule...) is a powerful concept from psychology. It states that the increase in motivation (through dopamine) from the anticipation of a reward is stronger when the reward is not guaranteed. You can see this effect in action with gambling, social media, mobile games (especially loot boxes)... If you’re noticing themes of manipulation or addiction, that’s not accidental.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "Across two sets of experiments, we show that loot boxes containing rarer items are more valuable, arousing, rewarding and urge-inducing to players",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d3.c30",
+   "text": "Metacritic 收录的 BB3 Unlimited 商店描述可核 100 关、7 地点末端 Boss、商店升级、8 种模式（含 Endless 与 Block Master）及 level generator，并记录 iOS 首发 2011-07-07；该正文未包含每日老虎机，不能据此确认 BB3 的每日老虎机机制。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "bb3_features",
+   "narrative_role": "reference_only",
+   "evidence": [
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Innovative new scrolling level design adds depth to all 100 of the game’s stages; Climatic boss battles at the end of each of the 7 locations; Spend in-game cash to upgrade your pad at the shop and buy new bonuses and powers; Experience 8 different game modes including Endless mode and Block Master; Enjoy never-ending fun thanks to the level generator!"
+    },
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Platforms: iOS (iPhone/iPad) Initial Release Date: Jul 7, 2011 Publisher: Gameloft"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d6.c8",
+   "text": "抖音小游戏行为规范禁止提供或宣扬赌博功能，列举扎金花、梭哈、百家乐、21点、赌马等方式，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取产品和服务。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不得提供赌博或者宣扬赌博的功能，不得出现扎金花、梭哈、百家乐、21 点、赌马等宣扬赌博的方式；不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c13",
+   "text": "抖音小游戏行为规范规定游戏中出现抽奖环节时需在抽奖界面对奖品抽取概率进行公示、明确奖品具体金额，且奖励环节不可引导至线下。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "random_reward_disclosure",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "如游戏中出现抽奖环节，为避免用户对抽奖公平性质疑，需在抽奖界面对奖品抽取概率进行公示；游戏中出现的抽奖环节，需在抽奖界面明确奖品具体金额；游戏中的奖励环节不可引导至线下。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d5.c14",
+   "text": "两门在线本科物理课的随机实验（N=102；N=88）中，徽章、排行榜及其组合对测验成绩与动机均无显著影响；徽章页面被查看均值超过 40 次但未改变成绩，说明注意力被抓取不等于行为改变",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "badges_leaderboards_null",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "No significant differences in the quiz outcomes were found for any of the between-subject effects: badges (Wilk’s Lambda = 0.984, F(3, 96) = 0.535, p = .660), leaderboards (Wilk’s Lambda = 0.982, F(3, 96) = 0.597, p = .618), or the interaction of badges and leaderboards",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "In Experiment 1 (N = 102), badges and leaderboards were implemented in only one part of the course grading system (i.e., quizzes). In Experiment 2 (N = 88), all course grading system was gamified (i.e., quizzes and assignments).",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "both groups looked at the badge page more than necessary, as mean numbers for both groups were above 40",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d5.c22",
+   "text": "Quantum Moves 公民科学游戏的自然实验：无排行榜、全时 Top 5、个性化相对位置三种实现顺序上线（期间超过 15 万玩家涌入，比较约 4500 名新玩家），留存与表现均无显著差异（作者称功效异常高）；Top 5 数值上留存比例最高但不显著，作者据此质疑排行榜作为通用表现增强器",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "leaderboard_null",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "The data collected in three different leaderboard conditions (no leaderboard, Top 5 leaderboard, and relative leaderboard) from the citizen science game Quantum Moves, have not revealed any strong preferences for a particular leaderboard implementation in terms of retention and performance, although the study was performed with an unusually high power for leaderboard studies.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "We do see that the Top 5 leaderboard systematically retains the highest fraction of players, but we have not been able to find a statistic significance of this.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "Our study thus questions the use of leaderboards as general performance enhancers in gamification contexts",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d5.c24",
+   "text": "在线社交游戏的真实世界数据收集表明：上行认同与下行对比是对游戏继续意愿影响最强的两类社会比较元素，排行榜与分数展示通过比较方向影响持续意愿",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "social_comparison_continuance",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "im_social_continuance_2021",
+     "snippet": "We conducted real-world data collection to measure the impact of social comparisons in player perceived enjoyment, online social gaming self-efficacy and game continuance. The results indicate that upward identification and downward contrast are the most influential comparison elements in game continuance.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "im_social_continuance_2021",
+     "snippet": "Social comparison features, such as leaderboards, individual scores, achievement badges and level maps, are commonly used in online games to enforce the social interaction of players.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d6.c11",
+   "text": "微信小程序运营规范（小游戏特别规范明确小游戏须同时遵守）禁止强制分享、暗示分享、利益诱导分享至朋友圈，禁止无深度互动诱导分享（分享后无需互动或无需深度互动即可获得利益）和以概率事件或不确定获利结果诱导分享；“利益”含现金奖励、实物奖品与虚拟奖品（红包、优惠券、代金券、积分、话费等），利诱分享次数过多将触发频率限制。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_inducement",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "小程序中不得存在滥用分享违规行为，不得强制用户分享、暗示用户分享，不得利益诱导分享至朋友圈，利益分享活动不得出现活动规则不明确、误导用户、无深度互动等类违规行为，其中“利益”包括但不限于：现金奖励、实物奖品、虚拟奖品（红包、优惠券、代金券、积分、话费、流量、信息等）",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "无深度互动诱导分享：以分享后无需互动或无需深度互动即可获得利益的方式诱导分享至群或好友，“深度互动“是指被分享者理解被分享内容并主动参与活动或业务流程，从而执行的进入页面、点击等一系列相关操作。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "分享收益存在概率性：在小程序分享活动流程中以概率事件或者不确定的获利结果诱导用户进行分享。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "如小程序分享存在利诱行为，且一段时间内分享次数过多，将触发频率限制。触发频率限制后，一段时间内新增分享页面将被限制访问。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "wechat_rules_2026",
+     "snippet": "一经发现将根据违规程度，对小程序限制活动页面、限制分享能力或朋友圈二维码识别能力直至下架封号处理。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c27",
+   "text": "低基本需求满足与强迫型游戏热情（「不得不玩」）、更高游戏时长、玩后更高张力与更低享受感相关；高需求满足则不预测游戏时长——投入时长本身不是健康指标",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "harmonious_vs_obsessive",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "cpb_harmonious_obsessive_2009",
+     "snippet": "results showed that low levels of basic need satisfaction were associated with more obsessive passion, higher amounts of play, greater tension following play, and low game enjoyment, whereas high levels of need satisfaction did not predict hours of play",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq6"
+  },
+  {
+   "id": "d5.c29",
+   "text": "与 EA 和任天堂合作的行为遥测加问卷调查：游戏时长与情感幸福之间仅弱正相关；玩中的需求满足与动机独立于游戏时长与幸福相关（二者无交互）",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "playtime_wellbeing",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "rsos_play_wellbeing_2021",
+     "snippet": "we collaborated with two games companies, Electronic Arts and Nintendo of America, to obtain players’ actual play behaviour... Contrary to many fears that excessive play time will lead to addiction and poor mental health, we found a small positive relation between game play and affective well-being. Need satisfaction and motivations during play did not interact with play time but were instead independently related to well-being.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq6"
+  },
+  {
+   "id": "d1.c33",
+   "text": "国内榜单数据显示超休闲赛道的结构性换血与爆款衰减是常态而非例外：游戏客栈 2026 年 9 月榜单小结称「畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入……超休闲解压赛道仍在高速换血」；2026 年 4 月榜单显示畅玩榜 TOP30 新进《我的美食店》《每天过一关》《快乐拼拼豆》三款，《捞个菜》单月上升 69 位、《守了个桥》上升 24 位，而畅销榜头部「买量曝光与收入排名高度正相关」。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "market_churn",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "本月三榜呈现出截然不同的节奏：畅销榜TOP30零新游进入，头部产品稳居前列，进入长线收割期；畅玩榜相反，TOP30中新游密集涌入，仅深圳石晟一家便有《这关可真行》《有种来闯关》两款同时入榜，超休闲解压赛道仍在高速换血。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "本期有3款新游戏进入微小畅玩榜TOP30，分别是《我的美食店》《每天过一关》《快乐拼拼豆》。排名上升最快的游戏有第11名的《捞个菜》，上升69位；TOP9的《守了个桥》，上升24位；《挑战三百关》这款游戏上升16位。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "4月，微信小游戏买量成为中重度小游戏的核心增长引擎：RPG、卡牌等中重度产品通过大规模投放快速获取用户，买量曝光与收入排名高度正相关，中小团队突围难度进一步加大。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d5.w1",
+   "kind": "methodology",
+   "text": "本维度证据以实验室短窗口实验（单次数分钟至 30 分钟）、学生样本与严肃游戏/解谜/公民科学游戏为主；所检研究无一测量超休闲小游戏的 D1/D7 留存，「提升留存」的结论均为从短时参与指标（继续冲动、享受感、再玩意愿）向长期复访的外推。最接近跨日窗口的证据为：Journal of Marketing Research 2024 对游戏化 App 的日度个体级使用数据（18,952 用户，但为非游戏应用）、IJSG 2024 的 6 周排行榜干预（n=1389，问卷结局）、ECR 2024 的两年社区民族志（定性）；仍无以复访行为为结局的游戏机制实验。",
+   "source_ids": [
+    "jba_urge_2020",
+    "jgs_candy_nearmiss_2017",
+    "ijgs_vrr_rewards_2014",
+    "eit_badges_leaderboards_2022",
+    "jmr_gamification_engagement_2024",
+    "ijsg_leaderboard_traits_2024",
+    "ecr_passion_netnography_2024"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq2",
+    "kq3",
+    "kq4",
+    "kq5",
+    "kq6"
+   ],
+   "use": "报告中所有「留存」表述须区分测量窗口；不得把单局继续冲动写成次留/7留证据。"
+  },
+  {
+   "id": "d5.w5",
+   "kind": "unresolved_gap",
+   "text": "DDA 玩家体验证据已补齐三项对照研究：PsyArXiv 预印本（N=221，DDA 组表现显著更好但享受感与心流无显著差异；全文因 2021-10-09 作者撤回已不可下载，仅摘要经 OSF API 可核）、CHI 2019（DDA 经押注系统导致过度自信）、JMIR Serious Games 2021（N=50，五种 DDA 方法在 IMI 与心流量表上无差异）。仍未覆盖：休闲/超休闲小游戏中的 DDA 实验、以复访为结局的 DDA 研究、以及 DDA 对自主感的直接测量。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1"
+   ],
+   "use": "DDA 相关结论标注为证据不足；如需补证，应重新获取该预印本全文。"
+  },
+  {
+   "id": "d4.w3",
+   "kind": "availability_gap",
+   "text": "所审计候选没有公开、可复现的真实玩家留存、次留、7 留或复玩数据；star、提交频率、README 的 addictive/viral 描述均不能作为商业效果证据。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "《魔砖》机制选择只能获得工程可实现性证据，留存提升幅度必须由本项目埋点与 A/B 测试另行验证。"
+  },
+  {
+   "id": "d4.w4",
+   "kind": "unresolved_gap",
+   "text": "未找到同时具备日期种子、固定时区、服务端时间、签名成绩与跨设备账号同步的完整开源每日挑战实现；GravitySwitch 与 Daily Games 都只证明本地一致或本地 08:00 一致。",
+   "source_ids": [
+    "gravityswitch_random_2026",
+    "daily_games_key_2026",
+    "cocos_storage_doc_2026"
+   ],
+   "applies_to": [
+    "kq2"
+   ],
+   "use": "若《魔砖》需要全球同题或防刷榜，应把服务端时间、时区、种子发布与成绩校验列为额外工程，不直接套用本地实现。"
+  },
+  {
+   "id": "d6.w2",
+   "kind": "unresolved_gap",
+   "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+  },
+  {
+   "id": "d5.w9",
+   "kind": "unresolved_gap",
+   "text": "未找到可变比率/随机奖励在重复会话、多日窗口下的习惯化、饱和、疲劳与停止意愿实验（游戏或 Gambling 域均无）；唯一的会话外行为测试为 Scientific Reports 2022 的 20 分钟开箱暴露→BART 风险任务实验，结果为零效应（BF=4.05–10.64）。移动休闲/超休闲游戏中随机奖励的随机实验或现场实验亦未检索到。",
+   "source_ids": [
+    "scirep_lootbox_null_2022"
+   ],
+   "applies_to": [
+    "kq2",
+    "kq4"
+   ],
+   "use": "「局内随机奖励可持续提升复玩」不得以单局证据冒充多日结论；《魔砖》局内老虎机的去留只给短时机制判断，跨日效果列为待验证。"
+  },
+  {
+   "id": "d5.w4",
+   "kind": "unresolved_gap",
+   "text": "「内容更新节奏」没有找到可复现的公开实证（具体频率、关卡池深度、道具组合多样性与时长/疲劳/回归意愿的因果关系均无数据）；无尽模式证据仅到 PCG 设计框架与闲置游戏调查层面。「本地最高分/单机纪录」几乎没有专门实验证据，只在 Quantum Moves（以 high-score 定义表现）与徽章实验中间接涉及。",
+   "source_ids": [
+    "chi_pcg_2014",
+    "ijhcs_idle_games_2018",
+    "arxiv_quantum_moves_2017"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq3"
+   ],
+   "use": "报告中把内容更新频率与本地纪录相关结论标记为设计假设/待验证，不表述为实证结论。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "jba_urge_2020",
+   "url": "https://doi.org/10.1556/2006.2020.00070",
+   "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games (Journal of Behavioral Addictions)",
+   "quality": "primary",
+   "published_at": "2020-10"
+  },
+  {
+   "id": "taptap_jxdq_review",
+   "url": "https://www.taptap.cn/app/838251/review",
+   "title": "极限打撤：弹珠打砖块 — TapTap 评价",
+   "quality": "secondary"
+  },
+  {
+   "id": "snp_challenge_enjoyment_2018",
+   "url": "https://doi.org/10.1080/20009011.2018.1474668",
+   "title": "Being enjoyably challenged is the key to an enjoyable gaming experience: an experimental approach in a first-person shooter game (Socioaffective Neuroscience & Psychology)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "ijio_puzzle_personalization_2024",
+   "url": "https://doi.org/10.1016/j.ijindorg.2024.103128",
+   "title": "Personalized content, engagement, and monetization in a mobile puzzle game (International Journal of Industrial Organization)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "bilibili_mbb_2021",
+   "url": "https://www.bilibili.com/video/BV1gL4y1H7cu",
+   "title": "解压弹球打砖块小游戏 Many Bricks Breaker 108关通关实录 — B站",
+   "quality": "secondary",
+   "published_at": "2021-12"
+  },
+  {
+   "id": "jgs_candy_nearmiss_2017",
+   "url": "https://doi.org/10.1007/s10899-016-9633-7",
+   "title": "The Candy Crush Sweet Tooth: How “Near-misses” in Candy Crush Increase Frustration, and the Urge to Continue Gameplay (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "douyin_behavior_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+   "title": "小游戏行为规范_抖音开放平台",
+   "quality": "primary",
+   "published_at": "2025-10-23"
+  },
+  {
+   "id": "chi_pcg_2014",
+   "url": "https://doi.org/10.1145/2556288.2557341",
+   "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "ijhcs_idle_games_2018",
+   "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+   "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "gabrielecirulli_2048_manager_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L17-L89",
+   "title": "gabrielecirulli/2048 — game_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "gabrielecirulli_2048_storage_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/local_storage_manager.js#L21-L63",
+   "title": "gabrielecirulli/2048 — local_storage_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "wechat_privacy_2026",
+   "url": "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+   "title": "小游戏隐私合规开发指南",
+   "quality": "primary",
+   "published_at": "2026-11-06"
+  },
+  {
+   "id": "state_council_2023_regulation",
+   "url": "https://www.gov.cn/zhengce/content/202310/content_6911288.htm",
+   "title": "未成年人网络保护条例（国务院令第766号）_中国政府网",
+   "quality": "primary",
+   "published_at": "2023-10-24"
+  },
+  {
+   "id": "jcr_streaks_2022",
+   "url": "https://doi.org/10.1093/jcr/ucac029",
+   "title": "On or Off Track: How (Broken) Streaks Affect Consumer Decisions (Journal of Consumer Research)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "jmr_gamification_engagement_2024",
+   "url": "https://doi.org/10.1177/00222437241275927",
+   "title": "Driving Mobile App User Engagement Through Gamification (Journal of Marketing Research)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "gravityswitch_loader_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/game/levels/levelLoader.ts#L23-L54",
+   "title": "GravitySwitch — levelLoader.ts @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "gravityswitch_random_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/utils/random.ts#L23-L31",
+   "title": "GravitySwitch — random.ts @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "gravityswitch_daily_store_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/state/playerStore.ts#L186-L247",
+   "title": "GravitySwitch — daily state and persistence @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "ijgs_vrr_rewards_2014",
+   "url": "https://doi.org/10.17083/ijsg.v1i4.47",
+   "title": "The Use of Player-centered Positive Reinforcement to Schedule In-game Rewards Increases Enjoyment and Performance in a Serious Game (International Journal of Serious Games)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "hn_intermittent_reward_2024",
+   "url": "https://news.ycombinator.com/item?id=39771488",
+   "title": "Ask HN: How are you using Intermittent Reward? (or why you ought to try it) — Hacker News 讨论",
+   "quality": "tertiary",
+   "published_at": "2024"
+  },
+  {
+   "id": "jgs_rare_lootbox_2019",
+   "url": "https://doi.org/10.1007/s10899-019-09913-5",
+   "title": "Rare Loot Box Rewards Trigger Larger Arousal and Reward Responses, and Greater Urge to Open More Loot Boxes (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "metacritic_bb3",
+   "url": "https://www.metacritic.com/game/block-breaker-3-unlimited/details/",
+   "title": "Block Breaker 3 Unlimited details — Metacritic",
+   "quality": "secondary",
+   "published_at": "2011-07"
+  },
+  {
+   "id": "eit_badges_leaderboards_2022",
+   "url": "https://doi.org/10.1007/s10639-022-10983-z",
+   "title": "Comparing the effectiveness of badges and leaderboards on academic performance and motivation of students in fully versus partially gamified online physics classes (Education and Information Technologies)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "arxiv_quantum_moves_2017",
+   "url": "https://arxiv.org/abs/1707.03704",
+   "title": "Leaderboard Effects on Player Performance in a Citizen Science Game (arXiv / Proceedings of ACSW 2017)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "im_social_continuance_2021",
+   "url": "https://doi.org/10.1016/j.im.2021.103452",
+   "title": "Online social games: The effect of social comparison elements on continuance behaviour (Information & Management)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "wechat_rules_2026",
+   "url": "https://developers.weixin.qq.com/minigame/product/",
+   "title": "微信小程序平台运营规范（含小游戏特别规范）",
+   "quality": "primary",
+   "published_at": "2026-11-03"
+  },
+  {
+   "id": "cpb_harmonious_obsessive_2009",
+   "url": "https://doi.org/10.1089/cpb.2009.0083",
+   "title": "Having to versus Wanting to Play: Background and Consequences of Harmonious versus Obsessive Engagement in Video Games (CyberPsychology & Behavior)",
+   "quality": "primary",
+   "published_at": "2009"
+  },
+  {
+   "id": "rsos_play_wellbeing_2021",
+   "url": "https://doi.org/10.1098/rsos.202049",
+   "title": "Video game play is positively correlated with well-being (Royal Society Open Science)",
+   "quality": "primary",
+   "published_at": "2021"
+  },
+  {
+   "id": "youxikezhan_2026_09_netease",
+   "url": "https://m.163.com/dy/article/L980NOS305466ZM9.html",
+   "title": "9月小游戏百强榜：微信畅销榜零新游，抖音热玩榜10款新品（游戏客栈月度榜单，网易号「游娱fan」转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-10-14"
+  },
+  {
+   "id": "youxikezhan_2026_04_xueqiu",
+   "url": "https://xueqiu.com/8980528183/389273779",
+   "title": "2026年4月小游戏百强榜（游戏客栈月度榜单，经雪球用户转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-05"
+  },
+  {
+   "id": "ijsg_leaderboard_traits_2024",
+   "url": "https://doi.org/10.17083/ijsg.v11i4.794",
+   "title": "Exploring the Impact of Player Traits on the Leaderboard Experience in a Digital Maths Game (International Journal of Serious Games)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "ecr_passion_netnography_2024",
+   "url": "https://doi.org/10.1007/s10660-024-09886-7",
+   "title": "A dualistic approach to harmonious and obsessive passion: The impact of game mechanics on mobile gaming engagement (Electronic Commerce Research)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "daily_games_key_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/dailyKey.ts#L3-L29",
+   "title": "Daily Games — dailyKey.ts @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "cocos_storage_doc_2026",
+   "url": "https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/data-storage.html",
+   "title": "Cocos Creator 3.8 — 存储和读取用户数据",
+   "quality": "primary"
+  },
+  {
+   "id": "scirep_lootbox_null_2022",
+   "url": "https://doi.org/10.1038/s41598-022-21222-3",
+   "title": "No effect of short term exposure to gambling like reward systems on post game risk taking (Scientific Reports)",
+   "quality": "primary",
+   "published_at": "2022"
+  }
+ ]
+}

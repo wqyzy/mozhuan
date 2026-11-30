@@ -4,9 +4,11 @@ status: accepted
 owner: AI
 created: 2026-11-29
 updated: 2026-11-29
-source: 前序深度研究报告
+source: 项目内部 AI 综合（前序深度研究报告）
 tags: [research, competitor, opengame, last30days]
 ---
+
+> 作者说明：本文是前序深度研究报告的决策用衍生总结，由 AI 助手整理，属于项目内部衍生，证据等级 C；原始报告见 source-manifest.md。
 
 # 三个开源项目对游戏设计开发的价值总结
 

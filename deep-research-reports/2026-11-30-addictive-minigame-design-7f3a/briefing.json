@@ -1,0 +1,815 @@
+{
+  "user_confirmations_needed": {
+    "blocking": [],
+    "high_value": [
+      {
+        "id": "health_boundary_weight",
+        "question": "「健康留存边界」在本次调研中是与玩法机制同权重的独立调研对象，还是仅作为设计约束的参考章节？",
+        "uncertainty_type": "scope",
+        "why_it_matters": "用户把健康留存边界列入重点，但它在报告中占多大权重会显著改变资料搜集范围（是否要系统调研防沉迷法规、适龄规范、广告频次限制与伦理文献）。",
+        "impact_on_plan": "若同权重，需要单独规划合规与伦理取证线；若仅作约束，则压缩为设计红线清单。",
+        "options": [
+          {
+            "id": "equal_weight",
+            "label": "同权重，独立成章",
+            "planning_implication": "规划中增加一条合规/伦理取证线，覆盖防沉迷、适龄、广告规范与随机性涉赌边界。"
+          },
+          {
+            "id": "constraint_only",
+            "label": "仅作设计约束参考",
+            "planning_implication": "只在玩法结论后附加红线清单，不单独展开法规与伦理文献。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "equal_weight",
+          "rationale": "用户原始需求明确把「健康留存边界」列为重点研究维度之一，同权重处理最符合需求字面与项目合规门禁。",
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "competitor_scope",
+        "question": "机制样本的范围：是否包含打砖块/弹球类近亲产品的深度拆解，还是全品类小游戏机制梳理即可？",
+        "uncertainty_type": "scope",
+        "why_it_matters": "《魔砖》是打砖块玩法，近亲品类（Block Breaker 系列、Bricks Breaker、Circle Breakout 等）的机制证据更可直接迁移；但用户需求写的是「抖音类或类似小游戏」，范围口径影响取证重心。",
+        "impact_on_plan": "决定是否需要单列打砖块品类取证线，以及案例库的筛选标准。",
+        "options": [
+          {
+            "id": "all_plus_breakout",
+            "label": "全品类为主，打砖块近亲优先深拆",
+            "planning_implication": "两条线并行：通用留存机制 + 打砖块品类适配，后者优先。"
+          },
+          {
+            "id": "all_categories_only",
+            "label": "仅全品类小游戏机制",
+            "planning_implication": "只做跨品类机制归纳，打砖块适配由后续设计阶段自行推导。"
+          },
+          {
+            "id": "breakout_only",
+            "label": "仅打砖块/弹球类",
+            "planning_implication": "范围收窄，结论迁移性强但跨品类创新（如每日挑战、Wordle 结构）覆盖不足。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "all_plus_breakout",
+          "rationale": "兼顾用户字面（抖音类小游戏）与《魔砖》的打砖块本质，避免结论无法落地。",
+          "confidence": "medium"
+        }
+      }
+    ],
+    "optional": [
+      {
+        "id": "deliverable_specificity",
+        "question": "报告结论的落地粒度：给出设计原则与参数区间即可，还是需要给出《魔砖》MVP 的具体改造数值方案？",
+        "uncertainty_type": "criteria",
+        "why_it_matters": "影响报告的结论形态：原则+区间可复用于不同版本，具体数值方案更接近可直接执行的改造清单，但依赖尚不存在的试玩数据。",
+        "impact_on_plan": "若要求具体数值，需要先补充内部试玩与数据基线，否则数值只能是行业区间引用。",
+        "options": [
+          {
+            "id": "principles_ranges",
+            "label": "设计原则 + 行业参数区间",
+            "planning_implication": "报告以机制规律与区间交付，具体数值留给 GDD 与试玩迭代。"
+          },
+          {
+            "id": "concrete_values",
+            "label": "含《魔砖》具体改造数值方案",
+            "planning_implication": "需要明确标注哪些数值有行业依据、哪些是待试玩验证的默认值。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "principles_ranges",
+          "rationale": "项目当前无试玩数据，行业区间比拍脑袋数值更可辩护；具体数值可在 GDD 阶段落地。"
+        }
+      }
+    ]
+  },
+  "task_interpretation": {
+    "user_goal": "调研国内外社交平台（小红书、X/Twitter、Reddit、B站、YouTube）和 GitHub 开源项目中，能让人持续投入的抖音类或类似小游戏的设计思路，用于修正《魔砖》MVP 的留存与重复可玩性。",
+    "requested_output_inferred": "一份中文深度研究报告（format=report），输出到指定 report_dir，结论服务于《魔砖》MVP 的设计修正决策。",
+    "research_type_inferred": "commercial",
+    "audience_inferred": "《魔砖》项目协作者（AI 代理与零基础用户），用户据报告做最终设计决策；报告需让非专业读者也能理解机制因果。",
+    "time_focus": "full_span",
+    "explicit_constraints": [
+      "重点研究维度：单局时长、失败重试、无尽模式、每日挑战、固定高难关卡、随机性/老虎机、道具流派、进度解锁、成就、本地最高分、社交分享、内容更新、健康留存边界",
+      "平台范围：小红书、X/Twitter、Reddit、B站、YouTube 与 GitHub 开源项目",
+      "用途限定：修正《魔砖》MVP（打砖块 + 线性剧情 + 普通道具 + 局内老虎机 + 简单 Boss）的留存与重复可玩性",
+      "语言：中文；交付形式：report",
+      "平台访问限制：Agent Reach 的 X/小红书/Reddit 扩展未安装，公开网页与搜索兜底，需在 briefing 中标注平台访问限制"
+    ],
+    "implicit_scope_hints": [
+      "《魔砖》是抖音小游戏比赛项目，主栈 Cocos Creator 3.8 + TypeScript，平台合规（防沉迷、广告规范）是硬约束",
+      "项目已有 Block Breaker Deluxe 原型调研与三个开源项目评估（证据等级 C），新报告应避免重复取证并明确引用边界",
+      "「让人持续投入」既含留客机制也含伦理边界，用户同时点名健康留存边界，暗示要求可持续而非最大化沉迷",
+      "GitHub 部分更可能提供工程实现范式（本地最高分、无尽模式）而非商业留存系统，需在结论中区分"
+    ]
+  },
+  "context_entities": [
+    {
+      "name": "魔砖",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "本研究服务的对象：打砖块 + 线性剧情 + 普通道具 + 局内老虎机 + 简单 Boss 的 MVP，所有机制证据最终要落到它的留存修正上。",
+      "confidence": "high"
+    },
+    {
+      "name": "抖音小游戏开放平台",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "目标发布平台，其必接能力、广告组件、数据看板与审核规则约束设计空间（如本地存储、分享、激励视频场景）。",
+      "confidence": "high"
+    },
+    {
+      "name": "小红书",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "用户点名的调研来源平台之一，承载小游戏推荐/攻略类 UGC 与传播现象观察；当前直接访问受限。",
+      "confidence": "high"
+    },
+    {
+      "name": "X/Twitter",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "海外游戏设计师与 indie 开发者讨论留存机制的一手场所；当前直接访问受限。",
+      "confidence": "high"
+    },
+    {
+      "name": "Reddit",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "r/gamedesign、r/IndieGaming 等社区是设计机制与伦理辩论的密集来源；本环境抓取被 403 拦截。",
+      "confidence": "high"
+    },
+    {
+      "name": "哔哩哔哩",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "用户点名的调研来源平台；B站小游戏有侧边栏复访等平台特有留存机制，且视频内容是玩法拆解的载体。",
+      "confidence": "high"
+    },
+    {
+      "name": "YouTube",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "海外玩法分析与设计师访谈视频的主要载体；观众留存曲线方法可类比玩家留存分析。",
+      "confidence": "high"
+    },
+    {
+      "name": "GitHub",
+      "type": "technology",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "开源小游戏与框架的来源，可提供本地最高分、无尽模式、每日随机种子等机制的工程实现范式。",
+      "confidence": "high"
+    },
+    {
+      "name": "Block Breaker Deluxe",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "打砖块品类最接近的经典商业样本（项目已调研）：地图式关卡 + gift 收集 + 商店 + 第 3 代含每日老虎机与无尽地点，机制组合对《魔砖》直接可迁移。",
+      "confidence": "medium"
+    },
+    {
+      "name": "Wordle",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "每日挑战结构的标杆：全球同题、每日一题、可分享色块战绩，是「每日挑战 + 社交分享」机制最清晰的因果样本。",
+      "confidence": "high"
+    },
+    {
+      "name": "羊了个羊",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "「第二关极难 + 社交比拼 + 激励广告」的现象级案例，代表难度卡点路线的收益与争议两面。",
+      "confidence": "high"
+    },
+    {
+      "name": "消灭病毒",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "抖音小游戏长线留存与激励视频密集变现的代表案例，可观察 IAA 与留存的平衡形态。",
+      "confidence": "medium"
+    },
+    {
+      "name": "斯金纳箱与可变比率强化",
+      "type": "concept",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "老虎机、开箱、随机掉落等机制生效的心理学基础，也是伦理争议的来源；《魔砖》局内老虎机的理论锚点。",
+      "confidence": "high"
+    },
+    {
+      "name": "心流（Flow）理论",
+      "type": "concept",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "难度曲线与单局节奏设计的理论框架，用于判断固定高难关卡与难度卡点是否越界。",
+      "confidence": "high"
+    },
+    {
+      "name": "未成年人防沉迷与适龄合规要求",
+      "type": "policy",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "用户点名「健康留存边界」；国内防沉迷实名认证、适龄提示与充值限制是小游戏上架前置条件，直接约束留存机制强度。",
+      "confidence": "medium"
+    },
+    {
+      "name": "激励视频广告",
+      "type": "concept",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "复活、奖励翻倍、道具解锁等留存节点与变现的绑定机制，是抖音小游戏留存设计的核心组件。",
+      "confidence": "high"
+    },
+    {
+      "name": "DataEye",
+      "type": "company",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "小游戏行业数据与研究机构，其买量/留存研报摘要可作为行业趋势线索（需注意测算口径）。",
+      "confidence": "medium"
+    }
+  ],
+  "terminology": [
+    {
+      "term": "留存",
+      "aliases": [
+        "retention",
+        "次留",
+        "7留",
+        "30留",
+        "复访率",
+        "复玩率"
+      ],
+      "note": "各来源口径不一：次日/7日/30日留存、复访率、复玩率、DAU/MAU 常被混用；报告必须统一指标定义并标注口径，否则数字不可比。"
+    },
+    {
+      "term": "抖音类小游戏",
+      "aliases": [
+        "抖小",
+        "douyin-style minigame"
+      ],
+      "note": "可指（a）抖音平台上的小游戏，或（b）抖音式体验（竖屏、碎片化、强反馈、即点即玩）的小游戏；本研究取两者交集，但需区分平台特性和体验特性。"
+    },
+    {
+      "term": "无尽模式",
+      "aliases": [
+        "endless mode",
+        "endless"
+      ],
+      "note": "实现差异大：程序化生成的无尽关卡、固定关卡池循环、分数竞速型 endless，各自的难度曲线与留存机制不同，不能互相套用结论。"
+    },
+    {
+      "term": "每日挑战",
+      "aliases": [
+        "daily challenge",
+        "daily quest",
+        "每日一题"
+      ],
+      "note": "至少三种形态：全球同题（Wordle 式）、每人随机一题、每日限次任务；形态决定社交比较是否成立。"
+    },
+    {
+      "term": "老虎机/随机性机制",
+      "aliases": [
+        "slot machine",
+        "gacha",
+        "开箱",
+        "可变比率奖励"
+      ],
+      "note": "局内随机奖励与真钱赌博的边界在国内合规语境下敏感；需区分「有得有失的局内变数」与「付费抽卡」，并明确《魔砖》现设计的定位。"
+    },
+    {
+      "term": "健康留存边界",
+      "aliases": [
+        "healthy retention",
+        "防沉迷",
+        "适龄提示"
+      ],
+      "note": "可能指合规下限（防沉迷法规）、道德上限（不成瘾设计）或商业可持续性；本报告需在定义节统一，否则结论强度不一致。"
+    }
+  ],
+  "subdomain_partitions": {
+    "partition_basis": "by_topic",
+    "subdomains": [
+      {
+        "name": "单局节奏与失败重试设计",
+        "scope_hint": "单局时长区间与其依据、失败成本、复活/重试机制（含看广告复活）、即时反馈与前 15 秒体验。"
+      },
+      {
+        "name": "每日挑战与长期结构",
+        "scope_hint": "每日挑战形态（同题/异题/限次）、固定高难关卡、赛季与活动节奏、内容更新频率。"
+      },
+      {
+        "name": "无尽模式与进度解锁",
+        "scope_hint": "无尽模式变体与难度爬升曲线、关卡解锁节奏、收藏与长期目标层。"
+      },
+      {
+        "name": "随机性与老虎机机制",
+        "scope_hint": "可变比率强化的心理学基础、局内随机（有得有失）设计、期望值管理、与抽卡/赌博的边界。"
+      },
+      {
+        "name": "道具流派与能力构建",
+        "scope_hint": "道具分类（即时/持续/流派种子）、掉落规则、道具组合造成的 build 差异与重复可玩性。"
+      },
+      {
+        "name": "成就、本地最高分与元游戏层",
+        "scope_hint": "成就系统、本地纪录、无后端前提下的进度持久化、元游戏多少才合适的争议。"
+      },
+      {
+        "name": "社交分享与传播机制",
+        "scope_hint": "分享卡片与战绩截图、排行榜（好友/全国/省份）、话题挑战、裂变奖励的合规形态。"
+      },
+      {
+        "name": "健康留存与合规边界",
+        "scope_hint": "防沉迷与适龄要求、广告频次规范、随机性涉赌红线、伦理争议与可持续留存的设计取舍。"
+      },
+      {
+        "name": "打砖块品类的特殊适配",
+        "scope_hint": "挡板控制的移动端适配、砖块布局与难度、Boss 战高潮设计、弹球物理下的爽感（juice）与随机性叠加。"
+      }
+    ]
+  },
+  "knowledge_topology": {
+    "consensus": [
+      {
+        "fact": "国内小游戏实践普遍把单局时长压在 30 秒–3 分钟，并强调前 15 秒体验决定去留；这是多渠道运营内容反复出现的共识区间。",
+        "source_hint": "抖音小游戏运营/变现类文章（搜狐、头条、80tg 等，2025–2026）；需注意多为运营视角二手内容。"
+      },
+      {
+        "fact": "失败重试与激励视频广告的绑定（复活、奖励翻倍、解锁道具）是国内小游戏同时服务留存与变现的标准节点设计。",
+        "source_hint": "多篇抖音小游戏流量主/变现攻略；抖音开放平台广告组件文档可核。"
+      },
+      {
+        "fact": "每日挑战 + 可分享战绩被 Wordle 验证为强留存结构：全球同题制造社交比较，一次性色块战绩制造分享动机。",
+        "source_hint": "虎嗅《从 Wordle 到〈汉兜〉》、维基百科 Wordle 条目、游戏茶馆等。"
+      },
+      {
+        "fact": "随机奖励的有效性有明确的心理学基础（斯金纳箱/可变比率强化），同时伴随伦理争议，属于「有效但有边界」的机制。",
+        "source_hint": "游戏奖励心理学讨论（gameres）、海外 habit-forming 与 slot machine ethics 文献。"
+      },
+      {
+        "fact": "防沉迷实名认证、适龄提示与广告频次限制是国内小游戏上架的硬性前置，留存机制强度受其约束。",
+        "source_hint": "未成年人保护法及国家新闻出版署通知、抖音开放平台防沉迷实名认证系统渠道绑定指引。"
+      }
+    ],
+    "disputes": [
+      {
+        "issue": "「近乎获胜/差一点通关」式难度卡点（羊了个羊式第二关）是否属于可持续的留存设计。",
+        "positions_exist": [
+          "支持：挑战欲与社交话题驱动，短期爆发力极强，通关晒战绩形成裂变",
+          "反对：难度曲线饱受争议，通关率极低长期伤害留存与口碑，属一次性话题产品"
+        ],
+        "representative_sources": [
+          "头条/网易类小游戏实测文章（2026）",
+          "行业对羊了个羊难度曲线的批评性讨论"
+        ]
+      },
+      {
+        "issue": "老虎机式随机奖励的伦理与合规边界。",
+        "positions_exist": [
+          "可用：可变比率是有效的习惯养成工具，与真钱赌博切割后是正当设计",
+          "反对：机制与赌博同构，对未成年人风险更高，应主动弱化或设上限"
+        ],
+        "representative_sources": [
+          "gameres 游戏奖励心理学（2014，机制侧）",
+          "Springer 社交媒体自主性论文与 habit-formation ethics 讨论（规范侧）",
+          "国内对抽卡/随机机制的监管讨论"
+        ]
+      },
+      {
+        "issue": "超休闲游戏的元游戏（长期目标层）应该做多轻。",
+        "positions_exist": [
+          "轻：加太多元游戏失去超休闲本质，玩家时间敏感",
+          "重：没有中期目标玩家就没有理由回来，需要收集/进度层"
+        ],
+        "representative_sources": [
+          "Antier 超休闲 DAU 留存博客（meta 游戏平衡、每日奖励即时价值）",
+          "国内运营手册的签到/七日任务实践"
+        ]
+      }
+    ],
+    "blanks": [
+      {
+        "blank": "抖音/微信平台上打砖块或休闲品类的公开留存基准（次留/7留中位数）缺乏可引用数据。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "单局时长与留存的定量关系（30s vs 60s vs 120s 对次留的影响）缺少可复现的公开实验数据。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "Reddit/X/小红书的一手设计师讨论尚未直接取证（本环境 403/需登录），当前仅有搜索摘要级信息。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "《魔砖》尚无真实试玩数据（单局时长分布、失败点、放弃原因），机制假设缺少内部验证。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "开源社区缺少「留存机制」专题整理：GitHub 小游戏仓库多为玩法实现，几乎不含留存系统设计与数据。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "打砖块与肉鸽/老虎机融合的现代商业化案例内部数据（掉落期望、留存曲线）不公开。",
+        "blank_nature": "proprietary"
+      }
+    ]
+  },
+  "information_landscape": {
+    "primary_source_categories": [
+      "抖音开放平台小游戏官方文档（开发指南、数据指标、广告组件、防沉迷绑定指引）",
+      "微信小游戏官方数据分析文档（留存指标定义）",
+      "GitHub 开源仓库 README 与源码（小游戏实现、Cocos 小游戏框架）"
+    ],
+    "secondary_source_categories": [
+      "行业媒体与运营方法论文章（搜狐、头条、游戏客栈、大数跨境等）",
+      "设计与心理学案例分析（虎嗅 Wordle 分析、游戏茶馆、海外 hypercasual 博客）",
+      "项目内部已有调研文档（Block Breaker Deluxe 调研、三个开源项目评估，证据等级 C）"
+    ],
+    "data_source_categories": [
+      "平台官方数据看板文档（留存/性能指标定义）",
+      "第三方机构研报摘要（DataEye 小游戏买量/市场数据，注意测算口径）",
+      "商店页与评分（TapTap、抖音精选）作为产品表现侧面"
+    ],
+    "expert_or_industry_sources": [
+      "小游戏 CP 与运营方公开分享（游戏客栈等）",
+      "DataEye 等行业研究机构",
+      "海外 hypercasual 工作室与设计顾问博客",
+      "Reddit r/gamedesign 等设计师社区（当前访问受限）"
+    ],
+    "weak_or_risky_sources": [
+      "代运营/卖服务导向的内容农场与 SEO 站（11467、80tg、mcn7、biqiusoft 等）",
+      "无方法学的「实测留存率」「收益提升 X%」话术",
+      "AI 生成的聚合站点与无出处榜单文"
+    ],
+    "high_value_urls": [
+      {
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/dev-guide/newbie-tutorial",
+        "category": "official",
+        "why": "抖音小游戏官方新手教程：确认项目结构、必接能力与平台 API 边界，是《魔砖》机制可行性的第一核点（本环境已验证可达）。"
+      },
+      {
+        "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/about-data/intro/",
+        "category": "official",
+        "why": "抖音小游戏官方数据看板指标说明：留存等核心指标的官方定义，用于统一报告口径（已验证可达）。"
+      },
+      {
+        "url": "https://developers.weixin.qq.com/minigame/analysis/",
+        "category": "official",
+        "why": "微信小游戏数据分析官方文档：加载留存、留存率等指标定义，可与抖音口径对照（已验证可达）。"
+      },
+      {
+        "url": "https://github.com/leereilly/games",
+        "category": "data",
+        "why": "GitHub 开源游戏清单入口：用于发现打砖块/小游戏的开源实现样本（已验证可达）。"
+      },
+      {
+        "url": "https://github.com/finger-fan/mini-game-framework",
+        "category": "data",
+        "why": "Cocos Creator 小游戏外壳框架（多平台广告：微信/抖音/快手）：与《魔砖》技术栈直接相关的工程参照（已验证可达）。"
+      },
+      {
+        "url": "https://m.sohu.com/a/912032660_122451751/",
+        "category": "news",
+        "why": "抖音小游戏变现与设计要点综述：单局时长、社交裂变、留存策略的运营侧共识样本（已验证可达；证据等级按营销内容处理）。"
+      },
+      {
+        "url": "https://youxichaguan.com/archives/101257",
+        "category": "news",
+        "why": "Wordle 每日一题与分享机制的中文分析：每日挑战结构的机制拆解线索（已验证可达）。"
+      },
+      {
+        "url": "https://www.taptap.cn/app/4703/all-info",
+        "category": "review",
+        "why": "Gravity Brick Breaker 商店页：打砖块类商业化产品的模式描述（无尽模式、高分、自制关卡）与玩家评价侧面（已验证可达）。"
+      },
+      {
+        "url": "https://www.reddit.com/r/gamedesign/",
+        "category": "forum",
+        "why": "海外设计师社区：留存循环、每日挑战、随机性伦理的一手讨论源；本环境抓取返回 403，需按 access_barriers 兜底后再入。"
+      }
+    ],
+    "search_terms": [
+      {
+        "term": "抖音小游戏 留存 设计 每日挑战 单局时长",
+        "language": "zh-Hans",
+        "use_case": "发现国内平台留存机制实践与运营共识区间"
+      },
+      {
+        "term": "打砖块 无尽模式 老虎机 道具 设计",
+        "language": "zh-Hans",
+        "use_case": "打砖块品类近亲机制与《魔砖》可直接迁移的样本"
+      },
+      {
+        "term": "微信小游戏 次留 7留 数据 案例",
+        "language": "zh-Hans",
+        "use_case": "留存基准数字与案例（需辨口径与话术）"
+      },
+      {
+        "term": "小游戏 防沉迷 适龄 合规 广告频次",
+        "language": "zh-Hans",
+        "use_case": "健康留存边界的法规与平台规则取证"
+      },
+      {
+        "term": "hypercasual game retention daily challenge endless mode design",
+        "language": "en",
+        "use_case": "海外超休闲留存设计与每日挑战结构"
+      },
+      {
+        "term": "gamedesign variable reward slot machine ethics",
+        "language": "en",
+        "use_case": "随机性机制的心理学证据与伦理争议"
+      },
+      {
+        "term": "Wordle daily puzzle design analysis retention",
+        "language": "en",
+        "use_case": "每日挑战标杆的一手拆解"
+      },
+      {
+        "term": "reddit gamedesign session length retention why players quit",
+        "language": "en",
+        "use_case": "设计师社区对单局时长与流失原因的讨论（需兜底访问）"
+      },
+      {
+        "term": "breakout brick breaker roguelite powerup build design",
+        "language": "en",
+        "use_case": "打砖块现代化变体（肉鸽/流派化）的设计参考"
+      },
+      {
+        "term": "B站 小游戏 复访 侧边栏 留存",
+        "language": "zh-Hans",
+        "use_case": "B站平台特有的复访机制与留存特性"
+      }
+    ],
+    "time_sensitivity": {
+      "rate": "moderate",
+      "recommended_window": "机制文献取近 5 年（2021–2026）并可上溯经典案例；平台规则与榜单案例以取证时点最新版为准",
+      "reason": "玩法机制规律（单局时长、奖励结构）变化慢，但平台合规要求、广告政策与爆款案例时效性强，混用会得出错误结论。"
+    },
+    "access_barriers": [
+      {
+        "barrier": "login_required",
+        "affected_sources": "X/Twitter、小红书、Reddit 的完整帖子与评论（Agent Reach 对应扩展未安装）",
+        "workaround_hint": "用公开网页搜索摘要兜底并标注为低一手证据；后续研究可安装 Agent Reach 的 X/小红书/Reddit 扩展或使用 sn-search-social-en / sn-search-social-cn 技能补齐一手内容。"
+      },
+      {
+        "barrier": "rate_limited",
+        "affected_sources": "Reddit 全站（含 old.reddit 与 .json 接口），本环境抓取返回 403",
+        "workaround_hint": "搜索引擎缓存片段、Reddit 镜像站或 Agent Reach Reddit 扩展；引用时降级为线索级证据。"
+      },
+      {
+        "barrier": "geo",
+        "affected_sources": "小红书（www.xiaohongshu.com 重定向至 rednote.com，跨境访问不稳定）",
+        "workaround_hint": "国内可访问的转载/聚合页 + 搜索摘要；一手笔记留待扩展安装后补齐。"
+      },
+      {
+        "barrier": "language",
+        "affected_sources": "英文社区（Reddit、X、YouTube）的一手讨论",
+        "workaround_hint": "中英双语检索并用，关键引文保留原文并附中译，避免转述失真。"
+      },
+      {
+        "barrier": "paywall",
+        "affected_sources": "DataEye 完整研报等付费/注册可见的行业数据",
+        "workaround_hint": "使用公开摘要与媒体转述，明确标注证据等级与口径，不把测算值当官方数据。"
+      }
+    ]
+  },
+  "critical_unknowns": [
+    {
+      "unknown": "抖音/微信平台上打砖块或休闲品类的留存基准（次留/7留中位数）缺少公开可引用数据。",
+      "why_it_matters": "没有基准就无法判断《魔砖》改造目标是「追上品类」还是「超出品类」，报告结论会缺少标尺。",
+      "evidence_needed": "平台公开报告、DataEye 摘要中可核的品类留存数字、CP 公开分享中带口径的数据。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "单局时长与留存的定量关系（不同时长对次留/7留的影响）无可复现公开数据。",
+      "why_it_matters": "《魔砖》单局时长是核心改造参数，只有区间共识没有因果强度，方案说服力受限。",
+      "evidence_needed": "带样本与方法的 A/B 实验披露、分析师复盘、平台实验报告。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "每日挑战在打砖块这类技巧型玩法上的适用形态（同题如何保证公平、异题如何保证可比）缺少公开案例。",
+      "why_it_matters": "决定《魔砖》能否直接引入每日挑战，还是需要改造为「每日限定砖块布局/规则变体」。",
+      "evidence_needed": "技巧型/物理类游戏的每日挑战案例、设计师社区讨论。",
+      "can_be_resolved_by_research": true,
+      "importance": "medium"
+    },
+    {
+      "unknown": "局内随机（老虎机）在抖音审核中的具体合规红线缺少官方明确清单。",
+      "why_it_matters": "《魔砖》MVP 已含老虎机机制，边界不清可能导致审核驳回或被动删改。",
+      "evidence_needed": "抖音小游戏审核规范原文、涉赌判定案例、平台运营答复。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "失败重试/复活频率与留存、广告收益的平衡点缺少可复用数据。",
+      "why_it_matters": "直接影响《魔砖》失败重试与激励视频节点的参数设计。",
+      "evidence_needed": "CP 分享中带口径的复活率/观看率数据、行业基准。",
+      "can_be_resolved_by_research": true,
+      "importance": "medium"
+    },
+    {
+      "unknown": "海外设计师社区对无尽模式与每日挑战的一手讨论细节尚未取证。",
+      "why_it_matters": "一手讨论常包含失败教训与边界条件，比二手转述更可靠。",
+      "evidence_needed": "Reddit/X 原帖（需解除访问限制）、YouTube 设计师访谈。",
+      "can_be_resolved_by_research": true,
+      "importance": "medium"
+    }
+  ],
+  "candidate_lenses": [
+    {
+      "lens": "国内平台运营视角（抖音/微信小游戏 CP 与运营方法论）",
+      "useful_for": "平台规则、留存指标口径、广告与留存的平衡实践、签到/任务/分享等本土化机制。",
+      "may_miss": "海外设计理论与伦理讨论、纯玩法创新、失败案例。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "海外独立/hypercasual 设计视角（Reddit、X、工作室博客、YouTube 分析）",
+      "useful_for": "核心循环、30 秒循环心理学、每日挑战结构、玩家流失原因。",
+      "may_miss": "国内平台合规细节与本土社交传播机制；当前访问受限会放大缺口。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "经典品类考古视角（Block Breaker Deluxe、Wordle、消灭病毒、羊了个羊等案例拆解）",
+      "useful_for": "久经考验的机制组合、失败模式、打砖块品类的直接迁移样本。",
+      "may_miss": "最新平台政策与当前用户习惯变化；历史案例的平台环境已变。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "开源工程视角（GitHub 小游戏仓库与 Cocos 框架）",
+      "useful_for": "本地最高分、无尽模式、每日随机种子、多平台广告等机制的工程实现范式。",
+      "may_miss": "商业留存系统（开源项目多不做留存与运营）和真实玩家数据。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "合规与伦理视角（防沉迷、适龄、广告规范、赌博边界）",
+      "useful_for": "设计红线、可持续留存边界、随机性机制的风险分级。",
+      "may_miss": "玩法趣味性与爽感细节的打磨；合规视角容易把机制一刀切掉。",
+      "binding_strength": "suggestive"
+    }
+  ],
+  "coverage_boundary": {
+    "adjacent_fields_not_explored": [
+      "小游戏买量投放与素材策略（流量侧而非设计侧）",
+      "直播互动玩法与主播经济",
+      "UGC 关卡编辑器与社区生态",
+      "游戏化（gamification）在非游戏场景的应用"
+    ],
+    "opposing_perspectives_not_searched": [
+      "数字健康/反沉迷倡导方对留存设计的批评一手文献（如 Time Well Spent 一系）",
+      "家长与教师视角对小游戏沉迷的质性研究"
+    ],
+    "second_order_effects_not_explored": [
+      "高留存设计对未成年玩家时间占用的二阶影响",
+      "广告频次提高与平台限流之间的反馈回路",
+      "为比赛评分而非真实玩家优化留存可能带来的目标扭曲"
+    ],
+    "alternative_paths_not_explored": [
+      "以叙事/剧情驱动替代机制驱动的留存路径",
+      "异步社交（非实时排行榜）替代实时竞争的路径",
+      "完全无随机性的纯技巧留存设计",
+      "跨平台（微信/快手/海外）分发带来的留存结构差异"
+    ],
+    "scan_scope": {
+      "zoom_level": "domain",
+      "scanned_angles": [
+        "国内小游戏留存与运营方法论（抖音/微信）",
+        "海外设计心理学与每日挑战标杆（Wordle）",
+        "打砖块品类机制样本（Block Breaker Deluxe、Bricks Breaker、Circle Breakout 等）",
+        "随机性机制（斯金纳箱）与伦理争议",
+        "平台合规与防沉迷边界",
+        "GitHub 开源实现入口（gh CLI 检索）",
+        "重点 URL 可达性验证"
+      ],
+      "unscanned_angles": [
+        "小红书/B站/YouTube 内容的一手逐条拆解（仅入口级扫描）",
+        "X/Twitter 与 Reddit 的一手讨论（访问受限，仅搜索摘要）",
+        "具体开源仓库的源码级审计",
+        "玩家访谈、问卷与试玩数据",
+        "微信小游戏与快手小游戏平台的差异细节"
+      ]
+    },
+    "lists_known_partial": {
+      "entities": {
+        "more_likely_in": [
+          "TapTap、好游快爆等垂直游戏社区",
+          "微信小游戏与快手小游戏平台",
+          "Voodoo、SayGames 等海外 hypercasual 工作室及其产品",
+          "GameAnalytics、Adjust 等数据平台文档",
+          "更多开源小游戏仓库与引擎模板"
+        ]
+      },
+      "subdomains": {
+        "alternative_partitions_exist": [
+          "按玩家生命周期阶段（新手期/习惯期/流失召回期）",
+          "按平台（抖音/微信/B站/海外）",
+          "按变现模式（IAA/IAP/混合）",
+          "按机制层级（核心循环/元游戏/社交层）"
+        ]
+      },
+      "terminology": {
+        "jargon_pockets_not_covered": [
+          "广告变现术语（eCPM、IAA/IAP、穿山甲、流量主）",
+          "买量投放术语（CPA、CPS、素材测试、ROI）",
+          "平台指标术语（次留/7留/30留、ARPU、LTV）",
+          "玩法设计术语（meta-game、juice、FTUE）"
+        ]
+      },
+      "unknowns": {
+        "research_will_surface_more": true
+      },
+      "disputes": {
+        "more_likely_in": [
+          "留存优先与体验优先的产品价值观分歧",
+          "随机奖励与赌博边界的法律解释分歧",
+          "平台间数据口径差异（第三方测算 vs 官方看板）"
+        ]
+      },
+      "risks": {
+        "more_likely_in": [
+          "平台政策变动导致的合规风险",
+          "营销软文中夸大的留存/收益数据",
+          "爆款案例的幸存者偏差",
+          "把海外机制直接移植到国内合规环境的适用性风险"
+        ]
+      }
+    }
+  },
+  "hypotheses_to_test": [
+    {
+      "claim": "把《魔砖》单局压到约 60–120 秒、失败后提供低成本立即重试，比保留线性长关卡更有利于抖音场景的留存。",
+      "basis": "多渠道运营共识（单局 30 秒–3 分钟、前 15 秒决定去留）+ Wordle/超休闲 30 秒循环的机制证据 + 抖音碎片化场景描述。",
+      "confidence": "medium",
+      "disconfirming_evidence": "打砖块类长关卡产品在抖音/微信榜单仍有高留存与长时长的证据；或内部试玩显示玩家主动要求更长关卡与更少打断。"
+    },
+    {
+      "claim": "局内老虎机改为「有得有失 + 期望中性 + 每日次数上限」后，可在不触发合规风险的前提下提升复玩。",
+      "basis": "Block Breaker Deluxe 3 的每日老虎机先例（项目内部调研）+ 斯金纳箱机制有效性 + 《魔砖》现设计已含 50% 进度触发的一次性抽取。",
+      "confidence": "medium",
+      "disconfirming_evidence": "平台审核将类似随机判定涉赌的案例；或试玩中玩家对随机结果普遍负面、认为干扰节奏。"
+    },
+    {
+      "claim": "「每日挑战 + 本地最高分 + 分享战绩」的组合可在无后端条件下提供大部分留存收益。",
+      "basis": "Wordle 全球同题+分享色块结构；抖音小游戏 tt.setStorageSync 本地进度实践；B站/抖音对复访入口的依赖。",
+      "confidence": "medium",
+      "disconfirming_evidence": "每日挑战在技巧型打砖块上产生挫败而非期待的试玩证据；或分享转化率/复访率数据显示社交层几乎无贡献。"
+    }
+  ],
+  "risk_flags": [
+    {
+      "risk": "时效性",
+      "why_it_matters": "平台规则、广告政策与榜单案例变化快，去年的结论今年可能失效。",
+      "mitigation": "所有规则类结论以取证时点官方文档为准并标注抓取时间；案例数据标注年份。",
+      "severity": "medium"
+    },
+    {
+      "risk": "来源偏见",
+      "why_it_matters": "大量中文内容是代运营/卖服务导向，为推销而罗列设计要点，可能夸大或选择性呈现。",
+      "mitigation": "只采信可交叉验证的说法；营销内容降级为线索并标注来源性质。",
+      "severity": "high"
+    },
+    {
+      "risk": "口径不一致",
+      "why_it_matters": "「留存」在各来源中定义混杂（次留/7留/复玩率/DAU），直接比数字会得出错误结论。",
+      "mitigation": "报告先建指标定义表；每个数字必须带口径、平台与时间。",
+      "severity": "medium"
+    },
+    {
+      "risk": "数据过时",
+      "why_it_matters": "部分经典案例数据来自 2020–2022 微信小游戏爆发期，平台环境与用户习惯已变。",
+      "mitigation": "区分「历史机制规律」与「当前平台数据」，前者可上溯，后者需近年来源。",
+      "severity": "medium"
+    },
+    {
+      "risk": "地区差异",
+      "why_it_matters": "国内（抖音/微信）与海外（Reddit/X/YouTube）在用户习惯、合规、变现模式上差异大，混用会误配。",
+      "mitigation": "结论按区域分节；海外机制迁移到国内时单独评估合规适配。",
+      "severity": "medium"
+    },
+    {
+      "risk": "法规不确定",
+      "why_it_matters": "随机奖励的涉赌边界与防沉迷细则在执行中存在裁量空间，可能影响《魔砖》老虎机机制存废。",
+      "mitigation": "以官方文档与平台审核意见为准；不确定处在报告中显式标注并建议向平台确认。",
+      "severity": "high"
+    },
+    {
+      "risk": "营销话术",
+      "why_it_matters": "「单日收益破千万」「留存提升 40%」等话术缺方法学，若当设计依据会误导参数。",
+      "mitigation": "话术仅作线索，不作为设计依据；需要原始方法与口径才采信。",
+      "severity": "high"
+    },
+    {
+      "risk": "缺一手证据",
+      "why_it_matters": "本轮为桌面取证：无试玩、无访谈、无平台后台数据，机制结论未在《魔砖》上验证。",
+      "mitigation": "结论标注证据等级（A/B/C/D）；关键数值留待试玩与数据基线验证。",
+      "severity": "medium"
+    },
+    {
+      "risk": "幸存者偏差",
+      "why_it_matters": "公开案例几乎全是爆款，失败与下架设计不可见，照着抄可能复制失败前提。",
+      "mitigation": "主动检索失败/下架/批评性材料；对「爆款秘诀」类内容要求反例。",
+      "severity": "medium"
+    },
+    {
+      "risk": "benchmark不可比",
+      "why_it_matters": "不同品类、平台、年份的留存数字不可直接比较，排名式对比会制造虚假精度。",
+      "mitigation": "只做机制层对比与区间归纳，不做跨源数字排名。",
+      "severity": "medium"
+    }
+  ]
+}

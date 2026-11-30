@@ -1,0 +1,2347 @@
+{
+ "units": [
+  {
+   "id": "u1",
+   "type": "matrix",
+   "role": "primary",
+   "title": "重复可玩性机制全景：产品案例、打砖块近亲与开源实现",
+   "reader_task": "按机制簇横向扫读国内产品、海外产品、打砖块近亲与开源工程四层证据，识别跨案例复现的复玩设计与各自证据强度",
+   "word_budget": 1400,
+   "lead": "四层证据显示复玩主干是「固定关卡池＋难度曲线＋无尽模式＋每日层」，但没有任何单一案例被证明同时具备全部手法，共现不等于因果。",
+   "render_contract": {
+    "mode": "markdown_table",
+    "show_heading": true,
+    "schema": [
+     "机制簇",
+     "国内产品形态",
+     "海外产品形态",
+     "打砖块近亲形态",
+     "开源工程实现"
+    ],
+    "instructions": "用一张主矩阵承载四层证据：每格只写该层可核的机制形态、来源性质与时间；证据不足的格子写「未见可核证据」并挂到对应写作上下文，不得用营销文案、AI 聚合页或平台大盘数据填空。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "单局时长与节奏",
+     "purpose": "呈现四层证据中可核的单局时长口径与轻负担边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d2.c4",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c23",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d3.c35",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w3",
+      "d2.w6"
+     ]
+    },
+    {
+     "id": "e2",
+     "label": "难度曲线与关卡池",
+     "purpose": "比较国内外产品与近亲的固定关卡池、地点解锁与难度递增设计",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c14",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c28",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d3.w1",
+      "d3.w10"
+     ]
+    },
+    {
+     "id": "e3",
+     "label": "失败重试与激励视频复活",
+     "purpose": "对比国内广告复活密度、海外可选复活与近亲复活广告疲劳的反证",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c6",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c2",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c7",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w3",
+      "d3.w2"
+     ]
+    },
+    {
+     "id": "e4",
+     "label": "无尽模式",
+     "purpose": "归纳无尽模式的多种可复现形态与开源生成器实现",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c15",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c3",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c11",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d4.c12",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d3.w6",
+      "d4.w10"
+     ]
+    },
+    {
+     "id": "e5",
+     "label": "每日挑战、任务与签到",
+     "purpose": "对比每日限定、全球同题、每日转盘与开源日期种子实现",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c28",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c6",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c18",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d4.c9",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d4.w4",
+      "d2.w9"
+     ]
+    },
+    {
+     "id": "e6",
+     "label": "随机奖励、流派与局内随机",
+     "purpose": "呈现随机性落在局内与奖励层的案例形态及开发者宣传口径",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c4",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c18",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c18",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d3.c22",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w3",
+      "d2.w10",
+      "d6.w2"
+     ]
+    },
+    {
+     "id": "e7",
+     "label": "成就、本地纪录、分享与排行榜",
+     "purpose": "对比纪录层、成就统计与社交排行榜的产品与平台能力证据",
+     "evidence_refs": [
+      {
+       "claim_id": "d2.c7",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c23",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d4.c1",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w4",
+      "d1.w10",
+      "d4.w3"
+     ]
+    },
+    {
+     "id": "e8",
+     "label": "内容更新与长线运营",
+     "purpose": "呈现月度主题、大版本与新题供给的更新节奏证据",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c16",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c31",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c8",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c33",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w11",
+      "d5.w4",
+      "d2.w11"
+     ]
+    }
+   ],
+   "evidence_subset": [
+    "d2.c4",
+    "d1.c23",
+    "d3.c35",
+    "d1.c14",
+    "d2.c1",
+    "d3.c1",
+    "d3.c28",
+    "d1.c6",
+    "d2.c2",
+    "d3.c7",
+    "d1.c15",
+    "d2.c3",
+    "d3.c11",
+    "d4.c12",
+    "d1.c28",
+    "d2.c6",
+    "d3.c18",
+    "d4.c9",
+    "d1.c4",
+    "d1.c18",
+    "d2.c18",
+    "d3.c22",
+    "d2.c7",
+    "d1.c1",
+    "d3.c23",
+    "d4.c1",
+    "d1.c16",
+    "d1.c31",
+    "d2.c8",
+    "d1.c33"
+   ]
+  },
+  {
+   "id": "u2",
+   "type": "matrix",
+   "role": "primary",
+   "title": "《魔砖》适配判断：机制依据、红线与修订动作",
+   "reader_task": "逐项判断每类复玩机制对《魔砖》MVP 的适配档位，并看清支撑依据、平台红线约束与对应修订动作",
+   "word_budget": 1500,
+   "lead": "适配判断只分三档：直接采用、条件采用、暂不采用；每一档都同时受实证证据强度与平台红线约束，不把产品共现当作留存保证。",
+   "render_contract": {
+    "mode": "markdown_table",
+    "show_heading": true,
+    "schema": [
+     "机制簇",
+     "适配判断",
+     "关键依据",
+     "红线与前提",
+     "MVP 修订动作"
+    ],
+    "instructions": "判断列只写三档之一并附一句理由；依据列引用实证与工程证据并标注研究窗口；红线列引用平台规范条文；修订动作写到可在 Cocos 3.8 工程执行的粒度，未经验证的数值一律标为待试玩默认值。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "单局时长与节奏",
+     "purpose": "判断短局化与难度匹配对《魔砖》的适配性",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c2",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c35",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w1"
+     ]
+    },
+    {
+     "id": "e2",
+     "label": "难度曲线与关卡池",
+     "purpose": "判断固定关卡池与难度曲线的采用方式及可读性风险",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c3",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c19",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d3.c33",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w5"
+     ]
+    },
+    {
+     "id": "e3",
+     "label": "失败重试与激励视频复活",
+     "purpose": "判断复活节点的采用条件与广告红线",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c5",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c5",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c7",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e4",
+     "label": "无尽模式与本地最高分",
+     "purpose": "判断无尽模式与本机纪录层的采用方式及隐私边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c20",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c16",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d4.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c17",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d4.w3"
+     ]
+    },
+    {
+     "id": "e5",
+     "label": "每日挑战与签到",
+     "purpose": "判断每日层的采用条件、时区与防篡改边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c15",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c34",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c10",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c11",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d4.w4"
+     ]
+    },
+    {
+     "id": "e6",
+     "label": "随机奖励与局内老虎机",
+     "purpose": "判断局内随机机制的实证价值与合规红线",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c7",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d3.c30",
+       "role": "reference_only"
+      },
+      {
+       "claim_id": "d6.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c13",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w2",
+      "d5.w9"
+     ]
+    },
+    {
+     "id": "e7",
+     "label": "成就、分享与排行榜",
+     "purpose": "判断成就统计与社交比较的采用优先级",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c14",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c22",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c24",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c11",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w4"
+     ]
+    },
+    {
+     "id": "e8",
+     "label": "内容更新与长期目标",
+     "purpose": "判断内容更新节奏的目标设定与健康边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c27",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c29",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c33",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w4"
+     ]
+    }
+   ],
+   "evidence_subset": [
+    "d5.c1",
+    "d5.c2",
+    "d3.c35",
+    "d5.c3",
+    "d5.c19",
+    "d3.c33",
+    "d5.c5",
+    "d6.c5",
+    "d6.c7",
+    "d5.c20",
+    "d5.c16",
+    "d4.c1",
+    "d6.c17",
+    "d5.c15",
+    "d5.c34",
+    "d6.c10",
+    "d4.c8",
+    "d4.c11",
+    "d5.c7",
+    "d5.c13",
+    "d3.c30",
+    "d6.c8",
+    "d6.c13",
+    "d5.c14",
+    "d5.c22",
+    "d5.c24",
+    "d6.c11",
+    "d5.c27",
+    "d5.c29",
+    "d1.c33"
+   ]
+  },
+  {
+   "id": "u3",
+   "type": "narrative",
+   "role": "supporting",
+   "title": "当前单集 MVP 为什么不够留存",
+   "reader_task": "理解现有单集结构在哪些复玩层缺位，以及每条缺位的证据支持与反证",
+   "word_budget": 950,
+   "lead": "短板不在单局手感，而在缺少把玩家带回次日的钩子与长期目标层；局内老虎机还停留在合规灰区。",
+   "render_contract": {
+    "mode": "prose",
+    "show_heading": true,
+    "schema": [],
+    "instructions": "按「缺位层—证据—后果」组织六段，每段以一个机制簇为对象；明确区分实证支持、产品共现与推断，不得把平台大盘留存或海外基准写成《魔砖》的预期值。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "缺位一：没有跨日回访理由",
+     "purpose": "说明单集结构缺少把玩家带回次日的钩子",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c2",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c11",
+       "role": "reference_only"
+      },
+      {
+       "claim_id": "d1.c28",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d1.c21",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e2",
+     "label": "缺位二：失败节点只有重开",
+     "purpose": "说明缺少难度匹配与继续冲动的设计支撑",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c10",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c1",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c2",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c5",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e3",
+     "label": "缺位三：没有长期目标层",
+     "purpose": "说明关卡池深度与无尽层的缺失及其反证",
+     "evidence_refs": [
+      {
+       "claim_id": "d3.c39",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c20",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c15",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d3.c1",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w10"
+     ]
+    },
+    {
+     "id": "e4",
+     "label": "缺位四：局内老虎机处于合规灰区",
+     "purpose": "说明现有局内老虎机的合规不确定性与留存因果缺失",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c38",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w2"
+     ]
+    },
+    {
+     "id": "e5",
+     "label": "口径与品类警示",
+     "purpose": "防止把平台大盘、海外基准或榜单共现当作《魔砖》的预期",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c20",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c22",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c23",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d2.c20",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c24",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d1.c26",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d1.c27",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d3.c36",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d1.w4"
+     ]
+    },
+    {
+     "id": "e6",
+     "label": "反证：广告密度与分享裂变的疲劳边界",
+     "purpose": "呈现分享获客的收益面与玩家因广告、分享负担弃玩的一手反馈",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c7",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d1.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c9",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c29",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c6",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    }
+   ],
+   "evidence_subset": [
+    "d1.c2",
+    "d1.c11",
+    "d1.c28",
+    "d1.c21",
+    "d1.c10",
+    "d5.c1",
+    "d5.c2",
+    "d5.c5",
+    "d3.c39",
+    "d5.c20",
+    "d1.c15",
+    "d3.c1",
+    "d6.c8",
+    "d6.c13",
+    "d5.c13",
+    "d5.c38",
+    "d1.c20",
+    "d1.c22",
+    "d1.c23",
+    "d2.c20",
+    "d1.c24",
+    "d1.c26",
+    "d1.c27",
+    "d3.c36",
+    "d1.c7",
+    "d1.c8",
+    "d1.c9",
+    "d1.c29",
+    "d1.c13",
+    "d5.c6"
+   ]
+  },
+  {
+   "id": "u4",
+   "type": "narrative",
+   "role": "supporting",
+   "title": "健康留存的实证方向与证据冲突",
+   "reader_task": "区分分钟级实证、长期因果缺失与被证伪的设计，把握健康留存的实证方向",
+   "word_budget": 1050,
+   "lead": "分钟级实验稳定提升继续冲动，但没有任何机制研究以 D1/D7 复访为结局；健康留存的实证方向是支持自主与能力需求，而非最大化时长。",
+   "render_contract": {
+    "mode": "prose",
+    "show_heading": true,
+    "schema": [],
+    "instructions": "按「短时有证据／长期无因果／被证伪或零结果／健康方向／风险面／社交双面」六组组织；每条结论标注研究类型、样本与测量窗口，不得把分钟级结论外推为长期留存效果。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "分钟级窗口有实证支持",
+     "purpose": "汇总单局内提升继续冲动的机制证据",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c8",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c1",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c2",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c5",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c7",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w1"
+     ]
+    },
+    {
+     "id": "e2",
+     "label": "长期留存因果缺失",
+     "purpose": "说明可变比率与近失误的证据止于单局内",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c9",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c10",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c13",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c38",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w8",
+      "d5.w9"
+     ]
+    },
+    {
+     "id": "e3",
+     "label": "被证伪或零结果的设计",
+     "purpose": "列出徽章、排行榜、难度享受感与动态难度的零结果证据",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c4",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c14",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c22",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c40",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c42",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w5"
+     ]
+    },
+    {
+     "id": "e4",
+     "label": "健康留存的实证方向",
+     "purpose": "给出需求满足与热情类型的方向性证据",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c25",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c26",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c32",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c28",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c27",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c29",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c21",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w7"
+     ]
+    },
+    {
+     "id": "e5",
+     "label": "随机奖励的风险面",
+     "purpose": "呈现开箱与问题赌博的关联、过度理由效应与海外相反评价",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c11",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c12",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c39",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c17",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c18",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d2.c22",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e6",
+     "label": "社交比较的双面与排斥",
+     "purpose": "说明比较方向的影响与特定群体的压力",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c23",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c36",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d5.c37",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    }
+   ],
+   "evidence_subset": [
+    "d5.c8",
+    "d5.c1",
+    "d5.c2",
+    "d5.c5",
+    "d5.c7",
+    "d5.c9",
+    "d5.c10",
+    "d5.c13",
+    "d5.c38",
+    "d5.c4",
+    "d5.c14",
+    "d5.c22",
+    "d5.c40",
+    "d5.c42",
+    "d5.c25",
+    "d5.c26",
+    "d5.c32",
+    "d5.c28",
+    "d5.c27",
+    "d5.c29",
+    "d5.c21",
+    "d5.c11",
+    "d5.c12",
+    "d5.c39",
+    "d5.c17",
+    "d5.c18",
+    "d2.c22",
+    "d5.c23",
+    "d5.c36",
+    "d5.c37"
+   ]
+  },
+  {
+   "id": "u5",
+   "type": "checklist",
+   "role": "supporting",
+   "title": "平台红线核对：激励视频、分享与随机奖励",
+   "reader_task": "逐项核对计划机制是否触发抖音/微信玩法与变现红线，并确认必须满足的前提",
+   "word_budget": 850,
+   "lead": "红线集中在激励视频前置、分享诱导与随机抽取三类；免费局内随机玩法未获逐项豁免，需平台预审。",
+   "render_contract": {
+    "mode": "checklist",
+    "show_heading": true,
+    "schema": [
+     "红线项",
+     "规范要求",
+     "对《魔砖》的影响",
+     "状态"
+    ],
+    "instructions": "每项只给「合规／需改造／需预审／不可用」之一，并在同一行附规范要点与可观察的玩家侧证据；不确定项必须写需平台预审，不得表述为已获许可。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "激励视频边界",
+     "purpose": "核对复活与道具解锁是否触碰广告前置、频次与误触红线",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c5",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c6",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c7",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c26",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d3.c21",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d1.c30",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w4"
+     ]
+    },
+    {
+     "id": "e2",
+     "label": "分享诱导边界",
+     "purpose": "核对分享奖励、关注诱导与订阅消息的合规性",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c10",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c11",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c29",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c20",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e3",
+     "label": "随机抽取与涉赌边界",
+     "purpose": "核对局内老虎机、抽奖公示与现金奖励的红线",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c9",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c12",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c27",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w2",
+      "d6.w3"
+     ]
+    },
+    {
+     "id": "e4",
+     "label": "广告呈现与健康忠告",
+     "purpose": "核对广告呈现位置与健康游戏忠告要求",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c18",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c24",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    }
+   ],
+   "evidence_subset": [
+    "d6.c5",
+    "d6.c6",
+    "d6.c7",
+    "d6.c26",
+    "d3.c21",
+    "d1.c30",
+    "d6.c10",
+    "d6.c11",
+    "d6.c29",
+    "d4.c20",
+    "d6.c8",
+    "d6.c9",
+    "d6.c12",
+    "d6.c13",
+    "d6.c27",
+    "d6.c18",
+    "d4.c24"
+   ]
+  },
+  {
+   "id": "u6",
+   "type": "checklist",
+   "role": "supporting",
+   "title": "平台红线核对：未成年人保护、隐私与内容安全",
+   "reader_task": "逐项核对未成年人保护、适龄提示、隐私与内容安全义务及其当前状态",
+   "word_budget": 850,
+   "lead": null,
+   "render_contract": {
+    "mode": "checklist",
+    "show_heading": true,
+    "schema": [
+     "义务项",
+     "规范要求",
+     "对《魔砖》的影响",
+     "状态"
+    ],
+    "instructions": "每项只给「已明确／需配置／待确认」之一；区分现行规则、部门指导性文件与征求意见稿，不得把草案当作现行义务，也不把平台缺省当作豁免。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "防沉迷与实名验证",
+     "purpose": "核对未成年人时段限制与实名义务",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c1",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c2",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c19",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c34",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w9",
+      "d6.w11"
+     ]
+    },
+    {
+     "id": "e2",
+     "label": "未成年人模式与适龄提示",
+     "purpose": "核对模式联动、时长默认值与适龄分段义务",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c3",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c4",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c20",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c21",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c22",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c23",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c24",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c25",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w6",
+      "d6.w8"
+     ]
+    },
+    {
+     "id": "e3",
+     "label": "隐私与数据最小化",
+     "purpose": "核对个人信息范围、授权时机与最小必要义务",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c14",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c15",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c16",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c17",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c28",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e4",
+     "label": "内容安全与其他义务",
+     "purpose": "核对著作权信息页、UGC 过滤、红包提现与涉赌法律边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c30",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c31",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c35",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c32",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d6.c33",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w10"
+     ]
+    }
+   ],
+   "evidence_subset": [
+    "d6.c1",
+    "d6.c2",
+    "d6.c19",
+    "d6.c34",
+    "d6.c3",
+    "d6.c4",
+    "d6.c20",
+    "d6.c21",
+    "d6.c22",
+    "d6.c23",
+    "d6.c24",
+    "d6.c25",
+    "d6.c14",
+    "d6.c15",
+    "d6.c16",
+    "d6.c17",
+    "d6.c28",
+    "d6.c30",
+    "d6.c31",
+    "d6.c35",
+    "d6.c32",
+    "d6.c33"
+   ]
+  },
+  {
+   "id": "u7",
+   "type": "checklist",
+   "role": "supporting",
+   "title": "《魔砖》MVP 修订清单与验收",
+   "reader_task": "按优先级执行 MVP 修订，并逐项验收完成度与明确放弃项",
+   "word_budget": 950,
+   "lead": "修订按 P0/P1/P2 排序；P0 全部可在本地存储范围内实现，不依赖后端与登录。",
+   "render_contract": {
+    "mode": "checklist",
+    "show_heading": true,
+    "schema": [
+     "修订项",
+     "优先级",
+     "动作与验收标准",
+     "依据与边界"
+    ],
+    "instructions": "每项写可在 Cocos 3.8 工程中验收的动作；依据列只引用已路由证据并标注是实证、工程还是合规来源；验收标准必须可观察（存档键、界面状态、广告间隔、时区处理），不得写「提升留存」这类不可验收表述。"
+   },
+   "elements": [
+    {
+     "id": "e1",
+     "label": "P0 短局化、难度匹配与挡板输入映射",
+     "purpose": "把单局压到分钟级并让难度递进与挡板跟随可观察",
+     "evidence_refs": [
+      {
+       "claim_id": "d5.c1",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c19",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d2.c4",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d3.c40",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e2",
+     "label": "P0 无尽模式与本地最高分",
+     "purpose": "建立无尽关卡池与本机纪录层并标注信任边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d4.c1",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d4.c25",
+       "role": "primary_support"
+      },
+      {
+       "claim_id": "d4.c17",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": [
+      "d4.w9",
+      "d4.w3"
+     ]
+    },
+    {
+     "id": "e3",
+     "label": "P0 局内老虎机处置",
+     "purpose": "按合规路径改造或移除局内随机抽取",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c13",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d3.c30",
+       "role": "reference_only"
+      }
+     ],
+     "writing_context_refs": [
+      "d6.w2"
+     ]
+    },
+    {
+     "id": "e4",
+     "label": "P1 每日挑战与每日任务",
+     "purpose": "以日期种子实现每日同题并处理时区与防篡改边界",
+     "evidence_refs": [
+      {
+       "claim_id": "d4.c9",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d4.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d5.c15",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c28",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d4.w4",
+      "d4.w9"
+     ]
+    },
+    {
+     "id": "e5",
+     "label": "P1 激励视频复活",
+     "purpose": "把复活改成可选且不构成解锁前置",
+     "evidence_refs": [
+      {
+       "claim_id": "d6.c5",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c7",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d2.c2",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d4.c24",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e6",
+     "label": "P2 成就、统计与纪录幽灵",
+     "purpose": "以本地统计与分级成就承接长期目标",
+     "evidence_refs": [
+      {
+       "claim_id": "d2.c7",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c14",
+       "role": "counter"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e7",
+     "label": "P2 好友排行榜与分享",
+     "purpose": "把社交比较放到后端与隐私授权之后",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c1",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d5.c22",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d6.c10",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c31",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    },
+    {
+     "id": "e8",
+     "label": "P2 内容更新节奏",
+     "purpose": "以月度限定主题维持内容供给",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c16",
+       "role": "supporting_context"
+      },
+      {
+       "claim_id": "d1.c31",
+       "role": "supporting_context"
+      }
+     ],
+     "writing_context_refs": [
+      "d5.w4"
+     ]
+    },
+    {
+     "id": "e9",
+     "label": "明确不做与规避项",
+     "purpose": "记录被证据或红线否决的机制及授权规避",
+     "evidence_refs": [
+      {
+       "claim_id": "d1.c8",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d1.c29",
+       "role": "counter"
+      },
+      {
+       "claim_id": "d4.c26",
+       "role": "primary_support"
+      }
+     ],
+     "writing_context_refs": []
+    }
+   ],
+   "evidence_subset": [
+    "d5.c1",
+    "d5.c19",
+    "d2.c4",
+    "d3.c40",
+    "d4.c1",
+    "d4.c25",
+    "d4.c17",
+    "d6.c8",
+    "d6.c13",
+    "d5.c13",
+    "d3.c30",
+    "d4.c9",
+    "d4.c8",
+    "d5.c15",
+    "d1.c28",
+    "d6.c5",
+    "d6.c7",
+    "d2.c2",
+    "d4.c24",
+    "d2.c7",
+    "d5.c14",
+    "d1.c1",
+    "d5.c22",
+    "d6.c10",
+    "d4.c31",
+    "d1.c16",
+    "d1.c31",
+    "d1.c8",
+    "d1.c29",
+    "d4.c26"
+   ]
+  }
+ ],
+ "routing": {
+  "d2.c4": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c23": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d3.c35": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u2",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c14": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d2.c1": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d3.c1": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d3.c28": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d1.c6": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d2.c2": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d3.c7": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d1.c15": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d2.c3": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d3.c11": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d4.c12": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d1.c28": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d2.c6": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d3.c18": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d4.c9": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c4": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d1.c18": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d2.c18": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d3.c22": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d2.c7": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c1": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d3.c23": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d4.c1": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u2",
+     "role": "primary_support"
+    },
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c16": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c31": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d2.c8": {
+   "primary": "u1",
+   "secondary": []
+  },
+  "d1.c33": {
+   "primary": "u1",
+   "secondary": [
+    {
+     "unit": "u2",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d5.c1": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d5.c2": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d5.c3": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d5.c19": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d3.c33": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d5.c5": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d6.c5": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u5",
+     "role": "counter"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d6.c7": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u5",
+     "role": "counter"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c20": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c16": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d6.c17": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u6",
+     "role": "primary_support"
+    }
+   ]
+  },
+  "d5.c15": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c34": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d6.c10": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u5",
+     "role": "counter"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d4.c8": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d4.c11": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d5.c7": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d5.c13": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "counter"
+    },
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d3.c30": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "reference_only"
+    }
+   ]
+  },
+  "d6.c8": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "counter"
+    },
+    {
+     "unit": "u5",
+     "role": "counter"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d6.c13": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u3",
+     "role": "counter"
+    },
+    {
+     "unit": "u5",
+     "role": "counter"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c14": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c22": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    },
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c24": {
+   "primary": "u2",
+   "secondary": []
+  },
+  "d6.c11": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u5",
+     "role": "counter"
+    }
+   ]
+  },
+  "d5.c27": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d5.c29": {
+   "primary": "u2",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c2": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c11": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c21": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c10": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d3.c39": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d5.c38": {
+   "primary": "u3",
+   "secondary": [
+    {
+     "unit": "u4",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d1.c20": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c22": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d2.c20": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c24": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c26": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c27": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d3.c36": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c7": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c8": {
+   "primary": "u3",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d1.c9": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d1.c29": {
+   "primary": "u3",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "counter"
+    }
+   ]
+  },
+  "d1.c13": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d5.c6": {
+   "primary": "u3",
+   "secondary": []
+  },
+  "d5.c8": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c9": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c10": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c4": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c40": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c42": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c25": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c26": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c32": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c28": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c21": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c11": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c12": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c39": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c17": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c18": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d2.c22": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c23": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c36": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d5.c37": {
+   "primary": "u4",
+   "secondary": []
+  },
+  "d6.c6": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c26": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d3.c21": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d1.c30": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c29": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d4.c20": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c9": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c12": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c27": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d6.c18": {
+   "primary": "u5",
+   "secondary": []
+  },
+  "d4.c24": {
+   "primary": "u5",
+   "secondary": [
+    {
+     "unit": "u7",
+     "role": "supporting_context"
+    }
+   ]
+  },
+  "d6.c1": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c2": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c19": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c34": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c3": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c4": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c20": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c21": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c22": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c23": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c24": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c25": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c14": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c15": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c16": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c28": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c30": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c31": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c35": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c32": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d6.c33": {
+   "primary": "u6",
+   "secondary": []
+  },
+  "d3.c40": {
+   "primary": "u7",
+   "secondary": []
+  },
+  "d4.c25": {
+   "primary": "u7",
+   "secondary": []
+  },
+  "d4.c17": {
+   "primary": "u7",
+   "secondary": []
+  },
+  "d4.c31": {
+   "primary": "u7",
+   "secondary": []
+  },
+  "d4.c26": {
+   "primary": "u7",
+   "secondary": []
+  }
+ },
+ "errors": []
+}

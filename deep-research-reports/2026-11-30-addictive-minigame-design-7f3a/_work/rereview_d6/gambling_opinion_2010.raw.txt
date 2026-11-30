@@ -1,0 +1,1319 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见</title>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta name="renderer" content="webkit">
+		<meta name="viewport" content="width=device-width">
+		<link rel="icon" href="/material/siteFile/2022/images/guohui2021.png" type="image/gif" />
+		<!--网站标签-->
+		<meta name="SiteName" content="贵州省公安厅">
+		<meta name="SiteDomain" content="http://gat.guizhou.gov.cn">
+		<meta name="SiteIDCode" content='5200000018'>
+		<!--栏目标签-->
+		<meta name="ColumnName" content="行业政策法规">
+		<meta name="ColumnType" content="行业政策法规">
+		<meta name="ColumnKeywords" content="行业政策法规">
+		<meta name="ColumnDescription" content="公开行业政策法规信息">
+<!--栏目归档信息-->
+<meta name="ChannelIsArchive" content="0||">
+		<!--内容标签-->
+		<meta name="ArticleTitle" content="最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见">
+		<meta name="PubDate" content="2013-12-02 09:34">
+		<meta name="ContentSource" content="贵州省公安厅">
+		<meta name="Keywords" content="最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见">
+		<meta name="Author" content="朱宏桥朱宏桥">
+		<meta name="Description" content="各省、自治区、直辖市高级人民法院、人民检察院、公安厅、局，新疆维吾尔自治区高级人民法院生产建设兵团分院、新疆生产建设兵团人民检察院、公安局：
+　　为依法惩治网络赌博犯罪活动，根据《中华人民共和国刑法...">
+		<meta name="Image" content="">
+		<meta name="Url" content="http://gat.guizhou.gov.cn/zwgk/jcxxgk/lzyj/zcwj/hyzcfg/201711/t20171111_76607003.html">
+<!--内容归档信息-->
+<meta name="DocIsArchive" content="0|">
+		<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/jquery.min.js"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/jquery.SuperSlide.2.1.3.js"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/TouchSlide.1.1.js"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/sm2.js"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/aes.js"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/index.js?t=20230710"></script>
+<script type="text/javascript" src="//gat.guizhou.gov.cn/material/siteFile/2022/images/mobile_index.js?t=2022110201"></script>
+<!--<script id="wzaScript" src="https://wza.gogbh.cn/wza/wza.min.js" data="7abd14374c53d72dd3602b4bc7628a45"></script>-->
+<script type="text/javascript" src="/material/trsigi/layui/layui.js"></script>
+<link rel="stylesheet" type="text/css" href="/material/trsigi/layui/css/layui.css" />
+<script type="text/javascript" src="/images/guolv_sqlzr.js?t=20240705"></script>
+<script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=1433" async="async" defer="defer"></script>
+<script type="text/javascript">
+    var layer;
+    layui.use('layer', function(){
+        layer = layui.layer;
+    });
+</script>
+<script type="text/javascript">
+     function onClickGz110WebButton() {
+      // var tip = '该功能正在升级中...';
+      //   if (layer && typeof layer.alert === 'function') {
+      //       layer.alert(tip, { icon: 0, title: '提示', btn: ['确定'] });
+      //       return;
+      //   }
+      //   layui.use('layer', function() {
+      //       layer = layui.layer;
+      //       layer.alert(tip, { icon: 0, title: '提示', btn: ['确定'] });
+      //   });
+       var imgs = "";
+        layer.open({
+            type: 2,
+            title: '贵州110',
+            shadeClose: false,
+            hade: 0.8,
+            area: ['375px', '667px'],
+            content: "https://bus.gat.guizhou.gov.cn/web/gz110Online/?channel=gz110Website" //iframe的url //gz110.ioi.plus/gz110.html
+        });
+        $(function(){
+            $("iframe[name='count110_iframe']").attr("src","https://gat.guizhou.gov.cn/syqt/cs/202407/t20240701_84934803.html" );
+            $.ajax({
+                url: '/mgta/doc',
+                data: {
+                    docId: '84934803'
+                },
+                type: 'get',
+                dataType: 'json',
+                success: function (datas) {
+                    var data = datas.data;
+                    var success = datas.success;
+                    if (data && success) {
+                        $("iframe[name='count110_iframe']").attr("data-count",data.totalPv);
+                    } s
+                }
+            });
+        })
+    }
+</script>
+<style>
+*{-webkit-text-size-adjust:none;}
+</style>
+		<link rel="stylesheet" type="text/css" href="/material/siteFile/2022/images/PublicTexts.css" />
+		<script type="text/javascript"src="/material/siteFile/2022/images/content_js.js"></script>
+		<link rel="stylesheet" type="text/css" href="/material/siteFile/2022/images/mobile_PublicTexts.css" name="mobile" media="screen and (max-width:750px)" />
+	</head>
+	<body class="ScrollStyle">
+		<div id="NewsArticleID" style="display:none;">76607003</div>
+		<div id="NewsArticleTitle" style="display:none;">最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见</div>
+		<div id="NewsArticleType" style="display:none;">20</div>
+		<div id="NewsArticleSource" style="display:none;">--</div>
+		<div id="NewsArticleAuthor" style="display:none;">朱宏桥</div>
+		<div id="NewsArticlePubDay" style="display:none;">2013-12-02  09:34:38</div>
+		<div id="NewsEditionNumber" style="display:none;">5923044</div>
+		<div id="NewsEditionName" style="display:none;">行业政策法规</div>
+		<div class="Warp Box auto"> 
+			<!--头部-->
+		   	<div class="Header">
+	<div class="w1200 auto aBox">
+		<div class="logo">
+			<a href="http://gat.guizhou.gov.cn/"><img src="/material/siteFile/2022/images/logo.png" alt="贵州省公安厅" /></a>
+		</div>
+		<div class="SearchBox">
+			<div class="top_nav">
+				<ul>
+					<li class="m1">
+						<a id="personText" style="cursor: pointer;" onClick="javascript:window.open('https://smrz.zwfw.guizhou.gov.cn/sso/login?utype=0&redirect=istrue&client_id=MBFSQUBNF&goto='+window.location.href.replace(/\&/g,'?'),'_top')">
+							<i></i><span>个人中心</span>
+						</a>
+						<script type="text/javascript">
+	                        var ZuJi_SSOKye = $.grep(document.location.href.split('?'), function( a ) {
+	                            return a.indexOf("=") == -1;
+	                        });
+	                        if(ZuJi_SSOKye[1]&&ZuJi_SSOKye[1]!=''){
+	                            setCookie('SSOSign', ZuJi_SSOKye[1]);
+	                            ZuJi_Main({Reset:true});
+	                        }else{
+	                            ZuJi_Main({Reset:false});
+	                        }                        
+	                    </script>
+					</li>
+					<li>|</li>
+                    <li><a href="javascript:;" class="wza" id="assist-open">无障碍浏览</a></li>
+					<li>|</li>
+					<li><a href="javascript:void(0)" onclick="AddFavorite(document.title,window.location)">加入收藏 </a></li>
+				</ul>
+			</div>
+			<div class="search" bf-region-type="2" data-bf-label="网站搜索区">
+				<input type="text" placeholder="请输入检索关键字" name="keyword" id="keyword" onkeydown="entersearch()" />
+				<a onclick="searchval()" class="toSearch"></a>
+			 </div>
+		</div>
+	</div>
+	<!--标语-->
+	<div class="biaoyu">
+		<img src="/material/siteFile/2022/images/index_img03.png" alt="对党忠诚 服务人民 执法公正 纪律严明" />
+		<div class="biaoyu_con">
+			<img src="/material/siteFile/2022/images/index_img03_1.png" alt="对党忠诚 服务人民" />
+			<img src="/material/siteFile/2022/images/index_img03_2.png" alt="执法公正 纪律严明" />
+		</div>
+	</div>
+	<!--导航-->
+    <div class="navBox" bf-region-type="1" data-bf-label="网站主导航">
+        <div class="NavUl" id="NavUl">
+            <ul>
+                <li class="m1"><a href="http://gat.guizhou.gov.cn/">首页</a><em></em></li>
+                <li><a href="http://gat.guizhou.gov.cn/xxfb/">信息发布</a><em></em></li>
+                <li><a href="http://gat.guizhou.gov.cn/zwgk/">政务公开</a><em></em></li>
+                <li><a href="http://gat.guizhou.gov.cn/zwfw/">政务服务</a><em></em></li>
+                <li><a href="http://gat.guizhou.gov.cn/jmhd/">警民互动</a><em></em></li>
+                <li><a href="http://gat.guizhou.gov.cn/ztzl/">专题专栏</a><em></em></li>
+            </ul>
+        </div>
+    </div>
+</div>
+		    <!--内容开始-->
+		    <div class="Main aBox auto" bf-region-type="0" data-bf-label="视窗区">
+		    	<div class="nry">
+			    	<div class="Address Box" bf-region-type="1" data-bf-label="当前位置">
+			            您当前所在的位置: <a href="/">首页</a>&nbsp;>&nbsp;<a href="../../../../../" title="政务公开" class="CurrChnlCls">政务公开</a>&nbsp;&gt;&nbsp;<a href="../../../../" title="基础信息公开" class="CurrChnlCls">基础信息公开</a>&nbsp;&gt;&nbsp;<a href="../../../" title="履职依据" class="CurrChnlCls">履职依据</a>&nbsp;&gt;&nbsp;<a href="../../" title="政策文件" class="CurrChnlCls">政策文件</a>&nbsp;&gt;&nbsp;<a href="../" title="行业政策法规" class="CurrChnlCls">行业政策法规</a>
+			       	</div>
+			        <div class="ContentPageBox Box f_l">
+			            <div class="ArticleTitle">最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见</div>
+			            <div class="ArticleProperties">
+			                <div class="f_l">
+			                    <span id="Art_date">
+			                    	<script type="text/javascript">
+				                        var pubdata='2013-12-02 09:34:38';
+				                        if(pubdata!=''){
+				                            $("#Art_date").html('时间：'+pubdata);
+				                        }
+				                    </script>
+			                    </span>
+			                    <span id="Art_wzly">
+			                    	<script type="text/javascript">
+				                        var wzly='--';
+				                        if(wzly!=''&&wzly!='--'){
+				                            $("#Art_wzly").html('来源：'+wzly);
+				                        }else{
+				                            $("#Art_wzly").html('来源：贵州省公安厅');
+				                        }
+				                    </script>
+			                    </span>
+			                    <span id="Art_author">
+			                    	<script type="text/javascript">
+				                        var zz='朱宏桥';
+				                        if(zz!='' && zz!='NewsAdmin'){
+				                            $("#Art_author").html('作者：'+zz);
+				                        }
+				                    </script>
+			                    </span>
+			                    <span id="fwtjs">
+			                        <script type="text/javascript">
+										$(function () {
+											$.ajax({
+												url: '/mgta/doc',
+												data: {
+													docId: '76607003'
+												},
+												type: 'get',
+												dataType: 'json',
+												success: function (datas) {
+													var data = datas.data;
+													var success = datas.success;
+													if (data && success) {
+														$("#fwtjs").show();
+														$("#fwtjs").text("浏览量：" + data.totalPv + "次");
+													} else {
+														$("#fwtjs").hide();
+													}
+												}
+											});
+										})
+									</script>
+			                    </span>
+			                </div>
+			                <div class="f_r">
+			                    字号：<span class="largeFont">大</span><span class="medFont">中</span><span class="smallFont">小</span>
+			                    <div class="share" id="share"></div>
+			                    <script type="text/javascript" src="/material/trsigi/sharepage/js/share.js"></script>
+			                </div>
+			            </div>
+			            <!--信息公开-->
+				        <div class="Xxgk_Info Box MT20">
+				            <ul>
+				                <li class="T">索&ensp;引&ensp;号：</li>
+				                <li class="C">000014349/2022-3604414</li>
+				                <li class="T">信息分类：</li>
+				                <li class="C">
+				                    
+				                        
+				                    
+				                    
+				                        
+				                    
+				                    
+				                        
+				                    
+				                    
+				                        
+				                    
+				                    
+				                        
+				                    
+				                </li>
+				                <li class="T">发布机构：</li>
+				                <li class="C Publisher">
+				                    <script type="text/javascript">
+				                        var Publisher='';
+				                        if(Publisher==''){
+				                            Publisher='--';
+				                        }
+				                        $(".Publisher").html(Publisher);
+				                    </script>
+				                </li>
+				                <li class="T">生成日期：</li>
+				                <li class="C">2013-12-02</li>
+				                <li class="T">文&emsp;&emsp;号：</li>
+				                <li class="C"></li>
+				                <li class="T">是否有效：</li>
+				                <li class="C isok">
+				                    <script type="text/javascript">
+				                        var isok='';
+				                        if(isok=='0'||isok=='否'){
+				                            $(".isok").html('否');
+				                        }else{
+				                            $(".isok").html('是');
+				                        }
+				                    </script>
+				                </li>
+				                <li class="T">名&emsp;&emsp;称：</li>
+				                <li class="C W">最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见</li>
+				            </ul>
+				            <script type="text/javascript">
+				                $(".Xxgk_Info li.C.W").each(function(){
+				                    $(this).html($(this).html().replace(/\s+/g,""));
+				                })
+				            </script>
+				        </div>
+			            <div class="Article_Con aBox" bf-region-type="5" data-bf-label="正文区">
+			                <div class="video" id="sp" style="text-align: center;"></div>
+			                <font id="Zoom">
+			                    <p><span style="font-family:仿宋;FONT-SIZE: 16pt">各省、自治区、直辖市高级人民法院、人民检察院、公安厅、局，新疆维吾尔自治区高级人民法院生产建设兵团分院、新疆生产建设兵团人民检察院、公安局：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="10"><span style="font-family:仿宋;FONT-SIZE: 16pt">为依法惩治网络赌博犯罪活动，根据《中华人民共和国刑法》、《中华人民共和国刑事诉讼法》和《最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释》等有关规定，结合司法实践，现就办理网络赌博犯罪案件适用法律的若干问题，提出如下意见：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="11"><span style="font-family:仿宋;FONT-SIZE: 16pt">一、关于网上开设赌场犯罪的定罪量刑标准<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="12"><span style="font-family:仿宋;FONT-SIZE: 16pt">利用互联网、移动通讯终端等传输赌博视频、数据，组织赌博活动，具有下列情形之一的，属于刑法第三百零三条第二款规定的<span lang="EN-US">“</span>开设赌场<span lang="EN-US">”</span>行为：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="13"><span style="font-family:仿宋;FONT-SIZE: 16pt">（一）建立赌博网站并接受投注的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="14"><span style="font-family:仿宋;FONT-SIZE: 16pt">（二）建立赌博网站并提供给他人组织赌博的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="15"><span style="font-family:仿宋;FONT-SIZE: 16pt">（三）为赌博网站担任代理并接受投注的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="16"><span style="font-family:仿宋;FONT-SIZE: 16pt">（四）参与赌博网站利润分成的。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="17"><span style="font-family:仿宋;FONT-SIZE: 16pt">实施前款规定的行为，具有下列情形之一的，应当认定为刑法第三百零三条第二款规定的<span lang="EN-US">“</span>情节严重<span lang="EN-US">”</span>：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="18"><span style="font-family:仿宋;FONT-SIZE: 16pt">（一）抽头渔利数额累计达到<span lang="EN-US">3</span>万元以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="21"><span style="font-family:仿宋;FONT-SIZE: 16pt">（二）赌资数额累计达到<span lang="EN-US">30</span>万元以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="24"><span style="font-family:仿宋;FONT-SIZE: 16pt">（三）参赌人数累计达到<span lang="EN-US">120</span>人以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="27"><span style="font-family:仿宋;FONT-SIZE: 16pt">（四）建立赌博网站后通过提供给他人组织赌博，违法所得数额在<span lang="EN-US">3</span>万元以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="30"><span style="font-family:仿宋;FONT-SIZE: 16pt">（五）参与赌博网站利润分成，违法所得数额在<span lang="EN-US">3</span>万元以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="33"><span style="font-family:仿宋;FONT-SIZE: 16pt">（六）为赌博网站招募下级代理，由下级代理接受投注的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="34"><span style="font-family:仿宋;FONT-SIZE: 16pt">（七）招揽未成年人参与网络赌博的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="35"><span style="font-family:仿宋;FONT-SIZE: 16pt">（八）其他情节严重的情形。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="36"><span style="font-family:仿宋;FONT-SIZE: 16pt">二、关于网上开设赌场共同犯罪的认定和处罚<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="37"><span style="font-family:仿宋;FONT-SIZE: 16pt">明知是赌博网站，而为其提供下列服务或者帮助的，属于开设赌场罪的共同犯罪，依照刑法第三百零三条第二款的规定处罚：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="38"><span style="font-family:仿宋;FONT-SIZE: 16pt">（一）为赌博网站提供互联网接入、服务器托管、网络存储空间、通讯传输通道、投放广告、发展会员、软件开发、技术支持等服务，收取服务费数额在<span lang="EN-US">2</span>万元以上的； <span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="41"><span style="font-family:仿宋;FONT-SIZE: 16pt">（二）为赌博网站提供资金支付结算服务，收取服务费数额在<span lang="EN-US">1</span>万元以上或者帮助收取赌资<span lang="EN-US">20</span>万元以上的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="46"><span style="font-family:仿宋;FONT-SIZE: 16pt">（三）为<span lang="EN-US">10</span>个以上赌博网站投放与网址、赔率等信息有关的广告或者为赌博网站投放广告累计<span lang="EN-US">100</span>条以上的。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="51"><span style="font-family:仿宋;FONT-SIZE: 16pt">实施前款规定的行为，数量或者数额达到前款规定标准<span lang="EN-US">5</span>倍以上的，应当认定为刑法第三百零三条第二款规定的<span lang="EN-US">“</span>情节严重<span lang="EN-US">”</span>。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="54"><span style="font-family:仿宋;FONT-SIZE: 16pt">实施本条第一款规定的行为，具有下列情形之一的，应当认定行为人<span lang="EN-US">“</span>明知<span lang="EN-US">”</span>，但是有证据证明确实不知道的除外：<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="55"><span style="font-family:仿宋;FONT-SIZE: 16pt">（一）收到行政主管机关书面等方式的告知后，仍然实施上述行为的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="56"><span style="font-family:仿宋;FONT-SIZE: 16pt">（二）为赌博网站提供互联网接入、服务器托管、网络存储空间、通讯传输通道、投放广告、软件开发、技术支持、资金支付结算等服务，收取服务费明显异常的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="57"><span style="font-family:仿宋;FONT-SIZE: 16pt">（三）在执法人员调查时，通过销毁、修改数据、账本等方式故意规避调查或者向犯罪嫌疑人通风报信的；<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="58"><span style="font-family:仿宋;FONT-SIZE: 16pt">（四）其他有证据证明行为人明知的。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="59"><span style="font-family:仿宋;FONT-SIZE: 16pt">如果有开设赌场的犯罪嫌疑人尚未到案，但是不影响对已到案共同犯罪嫌疑人、被告人的犯罪事实认定的，可以依法对已到案者定罪处罚。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="60"><span style="font-family:仿宋;FONT-SIZE: 16pt">三、关于网络赌博犯罪的参赌人数、赌资数额和网站代理的认定<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="61"><span style="font-family:仿宋;FONT-SIZE: 16pt">赌博网站的会员账号数可以认定为参赌人数，如果查实一个账号多人使用或者多个账号一人使用的，应当按照实际使用的人数计算参赌人数。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="62"><span style="font-family:仿宋;FONT-SIZE: 16pt">赌资数额可以按照在网络上投注或者赢取的点数乘以每一点实际代表的金额认定。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="63"><span style="font-family:仿宋;FONT-SIZE: 16pt">对于将资金直接或间接兑换为虚拟货币、游戏道具等虚拟物品，并用其作为筹码投注的，赌资数额按照购买该虚拟物品所需资金数额或者实际支付资金数额认定。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="64"><span style="font-family:仿宋;FONT-SIZE: 16pt">对于开设赌场犯罪中用于接收、流转赌资的银行账户内的资金，犯罪嫌疑人、被告人不能说明合法来源的，可以认定为赌资。向该银行账户转入、转出资金的银行账户数量可以认定为参赌人数。如果查实一个账户多人使用或多个账户一人使用的，应当按照实际使用的人数计算参赌人数。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="65"><span style="font-family:仿宋;FONT-SIZE: 16pt">有证据证明犯罪嫌疑人在赌博网站上的账号设置有下级账号的，应当认定其为赌博网站的代理。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="66"><span style="font-family:仿宋;FONT-SIZE: 16pt">四、关于网络赌博犯罪案件的管辖<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="67"><span style="font-family:仿宋;FONT-SIZE: 16pt">网络赌博犯罪案件的地域管辖，应当坚持以犯罪地管辖为主、被告人居住地管辖为辅的原则。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="68"><span lang="EN-US" style="font-family:仿宋;FONT-SIZE: 16pt">“</span><span style="font-family:仿宋;FONT-SIZE: 16pt">犯罪地<span lang="EN-US">”</span>包括赌博网站服务器所在地、网络接入地，赌博网站建立者、管理者所在地，以及赌博网站代理人、参赌人实施网络赌博行为地等。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="69"><span style="font-family:仿宋;FONT-SIZE: 16pt">公安机关对侦办跨区域网络赌博犯罪案件的管辖权有争议的，应本着有利于查清犯罪事实、有利于诉讼的原则，认真协商解决。经协商无法达成一致的，报共同的上级公安机关指定管辖。对即将侦查终结的跨省（自治区、直辖市）重大网络赌博案件，必要时可由公安部商最高人民法院和最高人民检察院指定管辖。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="70"><span style="font-family:仿宋;FONT-SIZE: 16pt">为保证及时结案，避免超期羁押，人民检察院对于公安机关提请审查逮捕、移送审查起诉的案件，人民法院对于已进入审判程序的案件，犯罪嫌疑人、被告人及其辩护人提出管辖异议或者办案单位发现没有管辖权的，受案人民检察院、人民法院经审查可以依法报请上级人民检察院、人民法院指定管辖，不再自行移送有管辖权的人民检察院、人民法院。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="71"><span style="font-family:仿宋;FONT-SIZE: 16pt">五、关于电子证据的收集与保全<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="72"><span style="font-family:仿宋;FONT-SIZE: 16pt">侦查机关对于能够证明赌博犯罪案件真实情况的网站页面、上网记录、电子邮件、电子合同、电子交易记录、电子账册等电子数据，应当作为刑事证据予以提取、复制、固定。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="73"><span style="font-family:仿宋;FONT-SIZE: 16pt">侦查人员应当对提取、复制、固定电子数据的过程制作相关文字说明，记录案由、对象、内容以及提取、复制、固定的时间、地点、方法，电子数据的规格、类别、文件格式等，并由提取、复制、固定电子数据的制作人、电子数据的持有人签名或者盖章，附所提取、复制、固定的电子数据一并随案移送。<span lang="EN-US"><o:p></o:p></span></span></p><p sizcache="6" sizset="74"><span style="font-family:仿宋;FONT-SIZE: 16pt">对于电子数据存储在境外的计算机上的，或者侦查机关从赌博网站提取电子数据时犯罪嫌疑人未到案的，或者电子数据的持有人无法签字或者拒绝签字的，应当由能够证明提取、复制、固定过程的见证人签名或者盖章，记明有关情况。必要时，可对提取、复制、固定有关电子数据的过程拍照或者录像。<span lang="EN-US"><o:p></o:p></span></span></p><p><span lang="EN-US" style="font-family:仿宋;FONT-SIZE: 16pt; mso-fareast-font-family: 仿宋">&nbsp;</span><span lang="EN-US" style="font-family:仿宋;FONT-SIZE: 16pt"><o:p></o:p></span></p><p style="TEXT-INDENT: 252pt" sizcache="6" sizset="75"><span style="font-family:仿宋;FONT-SIZE: 16pt">　　　　　　　二〇一〇年八月三十一日<span lang="EN-US"><o:p></o:p></span></span></p><p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"><span lang="EN-US" style="font-family:仿宋;FONT-SIZE: 16pt"><o:p>&nbsp;</o:p></span></p>
+			                </font>
+			            	<!--视频开始-->
+							<script type="text/javascript">
+								$(function(){
+									var YunUrl = '';
+									var spid="";
+									var picurl="";
+									
+										
+									
+									var wzid="76607003";
+									if(spid ==""){
+										spid=$("#Zoom iframe").attr("masid");
+									}
+									if(spid!=""&&spid!=undefined){
+										var jsonString = '%7b%22masId%22:'+spid+',%22isLive%22:%22false%22,%22screen%22:1920*1080,%22player%22:%22HTML5%22,%22docId%22:0%7d';
+										var urls="/mas/openapi/pages.do?method=prePlay&appKey=gov&json="+jsonString;
+										$.ajax({
+								            url: urls,
+								            type: 'get',
+								            success: function (msg) {
+								            	var dataObj = eval("(" + msg + ")");
+												var isVirtualVideo = dataObj.isVirtualVideo;
+												var streamMap = dataObj.streamsMap;
+												var spurl=streamMap.h.httpURL;
+												spurl=spurl.replace("http://117.187.129.118","");
+												_html='<video controls="" autoplay="" name="media" style="width: 600px; height: 400px;"><source src="'+spurl+'" type="video/mp4"></video>';
+								                $("#sp").html(_html);
+								            }
+								        })
+										$("#Zoom iframe").remove();
+									}else{
+										if(YunUrl!=""&&YunUrl.indexOf(".mp4")>-1){
+											_html='<video controls="" autoplay="" name="media" width="100%" height="100%"><source src="'+YunUrl+'" type="video/mp4"></video>';
+											$("#sp").html(_html);
+										}
+									}
+							  	})
+							</script>
+							<!--视频结束-->
+							<div class="auto ewm" style="text-align:center; margin: 10px auto;">
+				                <p style="line-height: 30px; font-size: 14px;">扫一扫在手机打开当前页面</p>
+				                <div id="qrcodeEWM" style="width:180px; margin:0 auto;"></div>
+				                <script type="text/javascript" src="/material/siteFile/2022/images/jquery.qrcode.min.js"></script>
+				                <script type="text/javascript">
+				                    //var $ = jQuery;
+				                    //$(function(){
+				                        $("#qrcodeEWM").qrcode({
+				                            render: "canvas", //也可以替换为table
+				                            width: 180,
+				                            height: 180,
+				                            foreground: "#000",
+				                            background: "#FFF",
+				                            text: document.URL
+				                        });
+				                    //});
+				                </script>
+				            </div>
+			           	</div>
+			           	<!--上一篇、下一篇-->
+				        <div class="PN_Pages aBox">
+				            <div class="prevpage">
+				                <span>上一篇：</span>
+				                <a href="javascript:;" id="no1">无</a>
+				                
+				                    <script type="text/javascript">
+				                        var str = "";
+				                        var str_1 = "./t20171111_76607002.html";
+				                        str==''?str=str_1:'';
+				                        var str_4 = '最高人民法院、最高人民检察院关于办理利用互联网、移动通讯终端、声讯台制作、复制、出版、贩卖、传播淫秽电子信息刑事案件具体应用法律若干问题的解释（二）';
+				                        if(str_4 != "") {
+				                            jQuery("#no1").attr("href",str).attr("target","_blank").attr("title",str_4).html(str_4);
+				                        }
+				                    </script>
+				                
+				            </div>
+				            <div class="nextpage">
+				                <span>下一篇：</span>
+				                <a href="javascript:;" id="no2">无</a>
+				                
+				                    <script type="text/javascript">
+				                        var str = "";
+				                        var str_1 = "./t20171111_76607004.html";
+				                        str==''?str=str_1:'';
+				                        var str_4 = '射击竞技体育运动枪支管理办法';
+				                        if(str_4 != "") {
+				                            jQuery("#no2").attr("href",str).attr("target","_blank").attr("title",str_4).html(str_4);
+				                        }
+				                    </script>
+				                
+				            </div>
+				        </div>
+			        </div>
+		        	<div class="RelatedDoc Box f_r MT20">
+			            <!--政策解读-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--图解-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <div class="DocRelPhotos" id="DocRelPhotos"></div>
+			                <script type="text/javascript">
+			                    var fjlj="";
+			                    var RelPhoto="";
+			                    if(fjlj.length>0){
+			                        fjlj=fjlj.split(","); //字符分割 
+			                        RelPhoto=RelPhoto.split(","); //字符分割 
+			                        for(var i=0; i<fjlj.length; i++){
+			                            $("#DocRelPhotos").append("<a href='"+fjlj[i]+"'><img src='"+ RelPhoto[i] +"' /></a>");
+			                        }
+			                    }
+			                </script>
+			            </div>
+			            <!--相关报道-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--文件原文-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--媒体解读-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--专家解读-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--征集调查-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi" id="zjdcbt">
+			                    <li><a target="_blank" href=""></a></li>
+			                </ul>
+			            </div>
+			            <!--新闻发布会-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			            <!--相关文件-->
+			            <div class="RelCard">
+			                
+			                    
+			                
+			                <ul class="DocRelLi">
+			                    
+			                </ul>
+			            </div>
+			        </div>
+			        <script type="text/javascript">
+			            //设置左右高度
+						function SetOverviewHeight(){
+							if($(window).width()>750){
+								var LH = $(".warp .ContentPageBox").innerHeight();
+								var RH = $(".warp .RelatedDoc").innerHeight();
+								if(LH>RH){
+									$(".RelatedDoc").css("min-height",LH+"px");
+								}else{
+									$(".ContentPageBox").css("min-height",RH+"px");
+								}
+						    }
+						}
+			            // 相关文档 重置
+						function SetRelDocReset(){
+						    $(".RelatedDoc .RelCard").each(function(){
+						        if($(this).find(".Tit").length < 1){
+						            $(this).remove();
+						        }
+						    });
+						    if($(".RelatedDoc .RelCard").length < 1){
+						        $(".RelatedDoc").remove();
+						        $(".ContentPageBox").removeClass("f_l");
+						    }else{
+						        SetOverviewHeight();
+								// 优化视频宽高比例
+								$("#Zoom iframe[masid]").each(function(){
+									var h = ($("#Zoom").width() / ($(this).attr("width") / $(this).attr("height")));
+									$(this).css("height",h)
+								})
+						    }
+						}
+						SetRelDocReset(); // 重置方法
+			       	</script>
+		    		<div class="clear"></div>
+	    		</div>
+		    </div><!--内容结束-->
+		    <!--Footer-->
+		    <div class="Footer" bf-region-type="1" data-bf-label="底部导航">
+	<div class="FsLinks aBox">
+        <div class="w1200 auto aBox">
+            <ul id="YqljUlList">
+                <li class="d" id="Friendship_A">
+                    <font>全国公安网站群</font>
+                    <ul class="layui-menu layui-dropdown-menu">
+                    	
+	<li>
+		<a target="_blank" href="http://www.mps.gov.cn/" title="公安部">
+		公安部
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.beijing.gov.cn/" title="北京市公安局">
+		北京市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://ga.tj.gov.cn/" title="天津市公安局">
+		天津市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.hebei.gov.cn/" title="河北省公安厅">
+		河北省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="https://gat.shanxi.gov.cn/#/home" title="山西省公安厅">
+		山西省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.nmg.gov.cn/" title="内蒙古自治区公安厅">
+		内蒙古自治区公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.ln.gov.cn/" title="辽宁省公安厅">
+		辽宁省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.jl.gov.cn/" title="吉林省公安厅">
+		吉林省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.hlj.gov.cn/" title="黑龙江省公安厅">
+		黑龙江省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="https://gaj.sh.gov.cn/index.html" title="上海市公安局">
+		上海市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.jiangsu.gov.cn/" title="江苏省公安厅">
+		江苏省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.zj.gov.cn/" title="浙江省公安厅">
+		浙江省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.ah.gov.cn/" title="安徽省公安厅">
+		安徽省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.fujian.gov.cn/" title="福建省公安厅">
+		福建省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.jiangxi.gov.cn/" title="江西省公安厅">
+		江西省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.shandong.gov.cn/" title="山东省公安厅">
+		山东省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="https://hnga.henan.gov.cn/" title="河南省公安厅">
+		河南省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.hubei.gov.cn/" title="湖北省公安厅">
+		湖北省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.hunan.gov.cn/" title="湖南省公安厅">
+		湖南省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gdga.gd.gov.cn/" title="广东省公安厅">
+		广东省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.gxzf.gov.cn/" title="广西壮族自治区公安厅">
+		广西壮族自治区公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://ga.hainan.gov.cn/" title="海南省公安厅">
+		海南省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.cq.gov.cn/" title="重庆市公安局">
+		重庆市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.sc.gov.cn/" title="四川省公安厅">
+		四川省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gonganting.yn.gov.cn/" title="云南省公安厅">
+		云南省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.xizang.gov.cn/" title="西藏自治区公安厅">
+		西藏自治区公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.shaanxi.gov.cn/" title="陕西省公安厅">
+		陕西省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.gansu.gov.cn/index.shtml" title="甘肃省公安厅">
+		甘肃省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.qinghai.gov.cn" title="青海省公安厅">
+		青海省公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gat.nx.gov.cn/" title="宁夏回族自治区公安厅">
+		宁夏回族自治区公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="https://gat.xinjiang.gov.cn/" title="新疆维吾尔自治区公安厅">
+		新疆维吾尔自治区公安厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://www.xjbt.gov.cn/gaj/" title="新疆生产建设兵团公安局">
+		新疆生产建设兵团公安局
+		</a>
+	</li>
+
+                    </ul>
+                </li>
+                <li class="d" id="Friendship_B">
+                    <font>贵州省政府机构</font>
+                    <ul class="layui-menu layui-dropdown-menu">
+                    	
+	<li>
+		<a target="_blank" href="http://www.guizhou.gov.cn/" title="贵州省人民政府网">
+		贵州省人民政府网
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://fgw.guizhou.gov.cn/" title="省发展和改革委员会">
+		省发展和改革委员会
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jyt.guizhou.gov.cn/" title="省教育厅">
+		省教育厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://kjt.guizhou.gov.cn/" title="省科学技术厅">
+		省科学技术厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gxt.guizhou.gov.cn/" title="省工业和信息化厅">
+		省工业和信息化厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://mzw.guizhou.gov.cn/" title="省民族宗教事务委员会">
+		省民族宗教事务委员会
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://mzt.guizhou.gov.cn/" title="省民政厅">
+		省民政厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://sft.guizhou.gov.cn/" title="省司法厅">
+		省司法厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://czt.guizhou.gov.cn/" title="省财政厅">
+		省财政厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://rst.guizhou.gov.cn/" title="省人力资源和社会保障厅">
+		省人力资源和社会保障厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://zrzy.guizhou.gov.cn/" title="省自然资源厅">
+		省自然资源厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://sthj.guizhou.gov.cn/" title="省生态环境厅">
+		省生态环境厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://zfcxjst.guizhou.gov.cn/" title="省住房和城乡建设厅">
+		省住房和城乡建设厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jt.guizhou.gov.cn/" title="省交通运输厅">
+		省交通运输厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://mwr.guizhou.gov.cn/" title="省水利厅">
+		省水利厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://nynct.guizhou.gov.cn/" title="省农业农村厅">
+		省农业农村厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://swt.guizhou.gov.cn/" title="省商务厅">
+		省商务厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://whhly.guizhou.gov.cn/" title="省文化和旅游厅">
+		省文化和旅游厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://wjw.guizhou.gov.cn/" title="省卫生健康委员会">
+		省卫生健康委员会
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://tyjrswt.guizhou.gov.cn/" title="省退役军人事务厅">
+		省退役军人事务厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://yjgl.guizhou.gov.cn/" title="省应急管理厅">
+		省应急管理厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://sjt.guizhou.gov.cn/" title="省审计厅">
+		省审计厅
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://wsb.guizhou.gov.cn/" title="省外事办公室">
+		省外事办公室
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gzw.guizhou.gov.cn/" title="省国有资产监督管理委员会">
+		省国有资产监督管理委员会
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://amr.guizhou.gov.cn/" title="省市场监督管理局">
+		省市场监督管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://nyj.guizhou.gov.cn/" title="省能源局">
+		省能源局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gbdsj.guizhou.gov.cn/" title="省广播电视局">
+		省广播电视局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://tyj.guizhou.gov.cn/" title="省体育局">
+		省体育局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://stjj.guizhou.gov.cn/" title="省统计局">
+		省统计局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://ylbzj.guizhou.gov.cn/" title="省医疗保障局">
+		省医疗保障局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://rfb.guizhou.gov.cn/" title="省国动办">
+		省国动办
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jgsw.guizhou.gov.cn/" title="省机关事务管理局">
+		省机关事务管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://dsj.guizhou.gov.cn/" title="省大数据发展管理局">
+		省大数据发展管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jr.guizhou.gov.cn/" title="省地方金融监督管理局">
+		省地方金融监督管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://stymj.guizhou.gov.cn/" title="省生态移民局">
+		省生态移民局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://lyj.guizhou.gov.cn/" title="省林业局">
+		省林业局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://lshwzcb.guizhou.gov.cn/" title="省粮食和物资储备局">
+		省粮食和物资储备局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jyglj.guizhou.gov.cn/" title="省监狱管理局">
+		省监狱管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://jdglj.guizhou.gov.cn/" title="省戒毒管理局">
+		省戒毒管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://atcm.guizhou.gov.cn/home/index.html" title="贵州省中医药管理局">
+		贵州省中医药管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://yjj.guizhou.gov.cn/" title="省药品监督管理局">
+		省药品监督管理局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://drc.guizhou.gov.cn/" title="省人民政府发展研究中心">
+		省人民政府发展研究中心
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gzas.guizhou.gov.cn/" title="贵州科学院">
+		贵州科学院
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://sky.guizhou.gov.cn/" title="省社会科学院">
+		省社会科学院
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://aas.guizhou.gov.cn/" title="贵州省农业科学院">
+		贵州省农业科学院
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://dk.guizhou.gov.cn/" title="省地质矿产勘查开发局">
+		省地质矿产勘查开发局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://wsg.guizhou.gov.cn/" title="省文史研究馆">
+		省文史研究馆
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://invest.guizhou.gov.cn/" title="省投资促进局">
+		省投资促进局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gxs.guizhou.gov.cn/" title="省供销合作社联合社">
+		省供销合作社联合社
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://www.gziid.cn/" title="贵州产业技术发展研究院">
+		贵州产业技术发展研究院
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://ggzy.guizhou.gov.cn/" title="省公共资源交易中心">
+		省公共资源交易中心
+		</a>
+	</li>
+
+                    </ul>
+                </li>
+                <li class="d move" id="Friendship_C">
+                    <font>省内公安网站群</font>
+                    <ul class="layui-menu layui-dropdown-menu">
+                    	
+	<li>
+		<a target="_blank" href="http://gaj.guiyang.gov.cn/" title="贵阳市公安局">
+		贵阳市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.zunyi.gov.cn/" title="遵义市公安局">
+		遵义市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.gzlps.gov.cn/" title="六盘水市公安局">
+		六盘水市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://www.anshun.gov.cn/jczwgk/assgaj1/zfxxgk2/fdzdgknrgaj/jggk_5131205/" title="安顺市公安局">
+		安顺市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://www.bijie.gov.cn/bm/bjsgaj/index.shtml" title="毕节市公安局">
+		毕节市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.trs.gov.cn/" title="铜仁市公安局">
+		铜仁市公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://gaj.qdn.gov.cn/index.html#1" title="黔东南州公安局">
+		黔东南州公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="https://www.qiannan.gov.cn/zwgk/jcxxgk/zfjg/zrmzfgzbm/zgaj_5669122/jbxx/index.html" title="黔南州公安局">
+		黔南州公安局
+		</a>
+	</li>
+
+	<li>
+		<a target="_blank" href="http://www.qxn.gov.cn/zwgk/zfjg/zgaj_5135056/bmxxgkml_5135059/" title="黔西南州公安局">
+		黔西南州公安局
+		</a>
+	</li>
+
+                    </ul>
+                </li>
+            </ul>
+            <script type="text/javascript">
+				layui.use('dropdown', function() {
+					var dropdown = layui.dropdown;
+					$("#YqljUlList>li.d").each(function(index) {
+						var DropArr = [ /*{title:'请选择',id:'0',templet: '<span style="color:#9e8b8b;">{{d.title}}</span>'}*/ ],
+						_this = $(this);
+						_this.find('ul.layui-menu li').each(function() {
+							var arr = {};
+							arr.title = $(this).find('a').text();
+							arr.id = $(this).attr('docid');
+							arr.href = $(this).find('a').attr('href');
+							arr.target = $(this).find('a').attr('target');
+							DropArr.push(arr);
+						})
+						dropdown.render({
+							elem: "#" + _this.attr('id'),
+							className: 'YqljDropDown',
+							data: DropArr,
+							ready: function(elemPanel, elem) { //弹出下拉菜单的回调
+								OutsideChainJump(elemPanel); //外链跳转提示
+							}
+						})
+					})
+				});
+			</script>
+        </div>
+    </div>
+    <div class="w1200 aBox auto">
+        <div class="BottomTextCon Box">
+            <p>
+                <span>主办单位名称：贵州省公安厅</span>
+                <span bf-single-digit="true"><a href="https://beian.miit.gov.cn" target="_blank">黔ICP备17009594号</a></span>
+                <span bf-single-digit="true">网站标识码：5200000018</span>
+            </p>
+            <p>
+            	<span>
+                	<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=52010302000652" target="_blank" bf-single-digit="true">
+                		<img src="/material/siteFile/2022/images/gaba.png" alt="" style="padding-right: 5px;" />贵公网安备 52010302000652号
+                	</a>
+                </span>
+              <span bf-single-digit="true">网站联系电话：0851-85904525（仅受理网站建设维护及政务公开相关事宜）</span>
+            </p>
+            <p>
+                <span>版权所有：贵州省公安厅办公室</span>
+            </p>
+            <p>
+                <span>为确保最佳浏览效果，建议您使用IE9及以上版本、Chrome、Firefox、360等主流浏览器浏览本网站</span>
+            </p>
+        </div>
+        <!--党政机关-->
+        <div class="BottomImgBtns Box">
+            <script id="_jiucuo_" sitecode="5200000018" src="https://zfwzgl.www.gov.cn/exposure/jiucuo.js"></script>
+            <script type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='https://dcs.conac.cn/js/24/000/0000/40458291/CA240000000404582910002.js' ignoreapd='1' type='text/javascript'%3E%3C/script%3E"));</script>
+        </div>
+        <div class="clear"></div>
+        <div class="BottomNavs Box">
+            <ul>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/gywm/">关于我们</a></li>
+                <li>|</li>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/bqbh/">版权保护</a></li>
+                <li>|</li>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/lxwm/">联系我们</a></li>
+                <li>|</li>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/yssm/">隐私声明</a></li>
+                <li>|</li>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/wzdt/">网站地图</a></li>
+                <li>|</li>
+                <li><a href="http://gat.guizhou.gov.cn/syqt/wznb/">网站年报</a></li>
+            </ul>
+        </div>
+    </div>
+	<p class="VersionPart" style="display:none">
+        <span class="m"><a href="?isMobile=false">电脑版</a>&ensp;|&ensp;<a href="?isMobile=true">移动版</a></span>
+        <span class="n Version"><a href="?isMobile=true"><i class="layui-icon layui-icon-cellphone"></i></a></span>
+    </p>
+    <script type="text/javascript">
+        function NowisMobile() {
+            return navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)
+        }
+        //console.log(NowisMobile())
+        /*if(!NowisMobile()){
+            $(".Footer .VersionPart").remove();
+        }else if(!isMobile){
+            $(".Footer p.VersionPart .m").remove();
+            $(".Footer").after($("p.VersionPart"));
+        }*/
+        if(NowisMobile()){
+            $("p.VersionPart").show(); // 在手机端时显示
+            if(!isMobile){ // 在手机端但为电脑版时显示
+                $(".Footer p.VersionPart .m").remove();
+                $(".Footer").after($("p.VersionPart"));
+            }
+        }
+    </script>
+</div>
+<div class="RightBoxs">
+	<a class="zw110_gb" href="javascript:;" onclick="javascript:turnoff('RightBoxs')"></a>
+        <iframe name="count110_iframe" style="display: none;" frameborder="0" data-count=""></iframe>  
+	<div class="yjbj" style="display:none;">
+		<a href="javascript:void(0)" onclick="onClickGz110WebButton()"> 
+	 		<img src="/material/siteFile/2022/images/yjbj.gif" alt="110报警" />
+	 	</a>
+	</div>
+      <style>
+               .Footer{
+                    height: auto;
+                }
+		.zw110_gb {
+			line-height: 20px;
+			text-align: left;
+                        font-weight: bold;
+			cursor: pointer;
+			font-size: 12px;
+			display: block;
+			padding-right: 50px;
+		}
+
+              .RightBoxs{
+                  right: auto!important;
+                  left: 3%!important;
+                  margin-top: 142px;
+              }
+             .zw110_gb img {
+                 width: 22px;
+               }
+               .RightBoxs .yjbj img{
+			width: 150px;
+		}
+		@media screen and (max-width:750px) {
+			.RightBoxs{
+				left: 1%;
+				right: auto!important;
+				display: flex;
+				align-items: center;
+				top: 47%;
+                                margin-top: 50px;
+			}
+			.zw110_gb {
+				height: 92px;
+				line-height: 92px;
+				color: #D11919!important;
+				font-size: 14px;
+				font-weight: bold;
+				padding-right: 0;
+			}
+                       .zw110_gb img {
+                                width: 24px;
+				height: 24px;
+                        }
+			.gif110{
+				width: 80px;
+				height: 80px;
+			}
+			.RightBoxs .yjbj img{
+				width: 100px;
+				height: 92px;
+			}
+		}
+	</style>
+	<script type="text/javascript">
+		function turnoff(obj){
+			if(getCookie("zw110_state") != 'false'){
+				$("."+obj).find(".yjbj").animate({
+				 	 opacity: 0
+			  	}, 1000);
+				$("."+obj).find(".yjbj").hide();
+			  	setCookie_mobile("zw110_state", "false");
+			  	$("."+obj).css("right","0");
+				$(".zw110_gb").html('<img src="/material/siteFile/2022/images/jiantou_red_1.png" />');
+			}else{
+				$("."+obj).find(".yjbj").show();
+				$("."+obj).find(".yjbj").animate({
+				 	 opacity: 1
+			  	}, 1000);
+			  	$("."+obj).css("right","4%");
+			  	$(".zw110_gb").text("收起"); 
+			  	setCookie_mobile("zw110_state", "true");
+			}
+		}
+	</script>
+</div>
+
+<script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=1433" async="async" defer="defer"></script>
+<!--<script src="/material/trsigi/js/barrier-free-entry.js"></script>-->
+<!-- 无障碍新接入方式 -->
+<script type="text/javascript">
+    function addWzaScriptToHeader(id) {
+        var script = document.createElement('script');
+        script.src = 'https://wza.gogbh.cn/wza/wza.min.js';
+        script.id = 'wzaScript';
+        script.setAttribute('data', '7abd14374c53d72dd3602b4bc7628a45'); // 自定义属性
+
+        if (document.querySelector('script[id="wzaScript"]')) {
+            console.log('已经附加过');
+        } else {
+            document.head.appendChild(script);
+            script.onload = function() {
+                var button = document.querySelector(id);
+                if (button) {
+                    $(id).click();
+                }
+            };
+        }
+    }
+    $(function() {
+        $("#assist-open").click(function() {
+            addWzaScriptToHeader('#assist-open');
+        })
+        $("#bh_oldFixed").click(function() {
+            addWzaScriptToHeader('#bh_oldFixed');
+        })
+        var bhAria = JSON.parse(localStorage.getItem('bh-aria'));
+        var bh_useOldFixed = localStorage.getItem('bh_useOldFixed')
+        if (bhAria && bhAria.isShow) {
+            // 执行相应的操作
+            if (bh_useOldFixed == 'true') {
+                addWzaScriptToHeader('#bh_oldFixed');
+            } else {
+                addWzaScriptToHeader('#assist-open');
+            }
+        }
+    })
+</script>
+		    <div id="totop" class="totop"></div>
+		</div>
+	</body>
+</html>

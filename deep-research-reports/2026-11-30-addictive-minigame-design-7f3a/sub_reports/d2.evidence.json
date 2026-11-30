@@ -1,0 +1,497 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d2",
+  "headline": "海外公开材料可复现的是短局、个人纪录、每日同题与元游戏机制并置；它们能提出《魔砖》设计假设，但不能证明留存因果，AppsFlyer 仅提供美国买量超休闲基准。",
+  "key_findings": [
+    {
+      "finding": "Tap Tower 与 Foxora 的商店页把固定关卡、短局、个人最高分、纪录幽灵、每日同题塔和可选广告续关并置为产品机制；这些披露能支持结构借鉴，但不构成复玩闭环或留存效果证据。",
+      "claim_ids": [
+        "d2.c1",
+        "d2.c2",
+        "d2.c3",
+        "d2.c4",
+        "d2.c5",
+        "d2.c6",
+        "d2.c7"
+      ]
+    },
+    {
+      "finding": "每日内容供给可采用“每日新题＋历史档案＋统计/好友榜”或“全球同种子题＋纪录幽灵”，但现有可核材料未覆盖个人随机每日题，也未证明断签压力能提升复访。",
+      "claim_ids": [
+        "d2.c6",
+        "d2.c8",
+        "d2.c9"
+      ]
+    },
+    {
+      "finding": "Deckbuilder 产品帖披露可分享种子、每日同图、战后选牌与永久收藏，Vjeux 则批评赌场化表现、每日任务和货币损害发现感；两者共同说明元游戏层需要权衡，但都不是留存因果实验。",
+      "claim_ids": [
+        "d2.c17",
+        "d2.c18",
+        "d2.c22"
+      ]
+    },
+    {
+      "finding": "AppsFlyer 2026Q3 美国付费媒体超休闲 cohort 的 D1/D7 为 iOS 28.22%/6.51%、Android 22.67%/5.02%，页面称基准覆盖全球 100,000+ 应用；该口径不能直接设为抖音自然流量目标。",
+      "claim_ids": [
+        "d2.c20"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d2.c1",
+      "text": "Tap Tower Game 将 100 个固定关卡分布在 10 个世界，后续关卡提高速度、缩窄基底；同时提供 Relaxed、Normal、Expert 三档难度、独立进度和按剩余宽度评星，关卡可重玩刷成绩。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "fixed_level_progression",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "tap_tower_appstore_2025",
+          "snippet": "100 LEVELS. 10 WORLDS. Complete each level to unlock the next, with faster movement, narrower foundations... Each difficulty has its own saved progress and personal best... Replay levels to improve your result.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c2",
+      "text": "Tap Tower Game 在失误后提供每局一次、观看激励广告获得额外机会的选择，保留当前塔；重新开始始终免费，广告不是继续游戏的必要条件。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "rewarded_retry",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "tap_tower_appstore_2025",
+          "snippet": "Watch a rewarded ad after a miss for one extra chance per run, keeping your tower. Starting over is always free.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c3",
+      "text": "Tap Tower Game 的无尽模式与战役目标分离，难度随攀爬提升，并为各难度保存独立的个人最高分；进度和纪录存储在本机，无需账号。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "endless_local_record",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "tap_tower_appstore_2025",
+          "snippet": "Switch to Endless mode and build beyond the campaign targets. The pace increases as you climb. Chase a new personal best at your favourite difficulty... Progress and records saved on your device... No account or sign-in required.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c4",
+      "text": "Foxora 官方商店页把单局描述为约一分钟、竖屏单手、下一局一次点击开始，并强调完全离线、无账号和可选广告。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "short_session",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "foxora_appstore_2025",
+          "snippet": "Short sessions — one climb is about a minute, and the next one starts with a tap. PRIVATE AND OFFLINE - Foxora is single-player and works completely offline. No account, no sign-up.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c5",
+      "text": "Foxora 不采用陌生人排行榜作为核心目标，而是保存最佳一局的精确轨迹，在同一座种子生成塔上以幽灵重播，实时显示玩家领先或落后此前纪录多少米。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "local_record_ghost",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "foxora_appstore_2025",
+          "snippet": "Foxora stores the exact path of your record run and replays it beside you on the very same tower, second by second... The ghost is replayed on the same seeded tower... Players who race themselves instead of strangers on a leaderboard.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c6",
+      "text": "Foxora 的每日挑战每天生成一座对所有玩家一致的塔，平台、弹簧和陷阱相同，并允许玩家与自己的纪录幽灵比较。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_seed_fairness",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "foxora_appstore_2025",
+          "snippet": "One seeded tower a day, identical for every player, with its own ghost and its own best. The same platforms, the same springs, the same traps: the only variable is you.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c7",
+      "text": "Foxora 在纪录层保存高度、分数、金币、水果、踩踏、弹簧和结束原因，提供最近十局趋势、坚持度热力图及 46 项分级成就。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "achievements_stats",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "foxora_appstore_2025",
+          "snippet": "Every climb is logged with its height, score, coins, fruit, stomps, springs and what ended it... a form line over the last ten climbs, a consistency heatmap... 46 tiered achievements.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c8",
+      "text": "NYT Games 商店页说明应用每天提供新谜题；Connections 为 16 个词条分成四类，订阅者可访问超过 10,000 道过去谜题，形成每日更新与历史内容库并行的供给。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_content_archive",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "nyt_games_appstore_2025",
+          "snippet": "Free to download, the app offers new puzzles daily for every skill level... CONNECTIONS - Group words that share a common thread. - Organize 16 terms into four categories... Subscribers can solve over 10,000 past puzzles.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c9",
+      "text": "NYT Games 为 Connections 等每日解谜提供最长连胜、已解数量、平均用时等统计，并支持好友排行榜、每日分数和分数历史。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "streak_leaderboard",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "nyt_games_appstore_2025",
+          "snippet": "Track your progress with stats for the Crossword, Spelling Bee, Wordle, Connections and Strands. - Plus, monitor your average solve times. LEADERBOARD - Add friends and follow daily scores across Wordle, Connections, Spelling Bee and the Mini.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c17",
+      "text": "Vjeux 在 X 上批评 AI 把一个可重复游玩的像素解谜 demo 扩成完整游戏时加入赌场式闪烁动画、提前揭示秘密、大幅提速、每日任务和游戏内货币，认为这破坏了发现感。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "casino_meta_critique",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "x_vjeux_2026",
+          "snippet": "Sadly it turned it into a casino game with flashy animations everywhere, showing where secrets are killing the discovery, increasing the pace 100x times, daily quests and ingame currency... Not yet good at game design!",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c18",
+      "text": "FablessBridge 的 Deckbuilder 产品介绍帖披露：每局种子可分享重玩、每日挑战给所有人相同地图与修饰符、战后选牌、休息点升级、商店单品、三种职业、通关解锁永久收藏，且无体力或生命限制；这些属于开发者宣传口径，非独立实测。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "seed_meta_progression",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "x_deckbuilder_2026",
+          "snippet": "You can choose new cards after battles, upgrade them at rest sites, and buy perks and single-use drinks in the shop. Three founder classes start with different decks and mechanics. Demo Day spins, earned by clearing acts, award cards for your permanent collection or foil, holo and prismatic card finishes. Every run has a seed you can share and replay, and the daily challenge gives everyone the same map and modifiers. It is free on the App Store, with no energy timers or limited lives.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c19",
+      "text": "Overflow: Roguelite Network Builder 的公开介绍把实时压力、每 Cycle 升级选择、不同布局规则与 Endless、Daily Challenge、Scenarios 三种模式并列，形成技巧循环外的模式层。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "endless_mode_combo",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "x_overflow_2026",
+          "snippet": "There's an upgrade to pick every Cycle... Every Layout pairs its own terrain with its own rules. There are also Endless, a Daily Challenge and Scenarios.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c20",
+      "text": "AppsFlyer 2026Q3 页面称基准基于全球 100,000+ 应用；美国付费媒体超休闲 cohort 的留存为 iOS D1 28.22%、D7 6.51%，Android D1 22.67%、D7 5.02%；D1/D7 分别定义为安装次日返回、一周后仍活跃。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "retention_benchmark",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "appsflyer_benchmarks_2026",
+          "snippet": "Based on AppsFlyer data from 100,000+ apps worldwide. Retention rate for gaming app users acquired via paid media, by genre, platform, and country for Q3 2026. Day 1 measures users who return the day after install; Day 7 those still active one week later. iOS Hypercasual Day 1 US 28.22%; Android Hypercasual Day 1 US 22.67%; iOS Hypercasual Day 7 US 6.51%; Android Hypercasual Day 7 US 5.02%.",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d2.c22",
+      "text": "海外公开材料对随机奖励与元游戏层存在相反评价：Deckbuilder 产品帖把可分享种子、每日同图和通关解锁收藏作为重玩资产，Vjeux 则批评赌场化表现、每日任务和货币损害发现感；两者均未提供留存因果实验。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "random_meta_tradeoff",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "x_deckbuilder_2026",
+          "snippet": "Every run has a seed you can share and replay, and the daily challenge gives everyone the same map and modifiers. Demo Day spins, earned by clearing acts, award cards for your permanent collection.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "x_vjeux_2026",
+          "snippet": "Sadly it turned it into a casino game with flashy animations everywhere, showing where secrets are killing the discovery, increasing the pace 100x times, daily quests and ingame currency...",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "reddit_fusecells_2025",
+      "url": "https://www.reddit.com/r/gamedev/comments/1po8wgu/leaderboards_unexpectedly_became_my_best/",
+      "title": "Leaderboards unexpectedly became my best retention mechanic",
+      "quality": "primary",
+      "published_at": "2025-12-16"
+    },
+    {
+      "id": "reddit_daily_retention_2026",
+      "url": "https://www.reddit.com/r/gamedev/comments/1sqq1fe/how_do_you_actually_get_players_to_come_back_to_a/",
+      "title": "How do you actually get players to come back to a daily web game every day?",
+      "quality": "primary",
+      "published_at": "2026-04-20"
+    },
+    {
+      "id": "reddit_fallguys_2025",
+      "url": "https://www.reddit.com/r/FallGuysGame/comments/1jrn7ef/the_new_daily_challenge_system_makes_the_game_a/",
+      "title": "The new daily challenge system makes the game a chore to play",
+      "quality": "primary",
+      "published_at": "2025-04-04"
+    },
+    {
+      "id": "x_vjeux_2026",
+      "url": "https://x.com/Vjeux/status/2126048346829959660",
+      "title": "Vjeux on AI turning a pixel puzzle into a casino-like game",
+      "quality": "primary",
+      "published_at": "2026-11-26"
+    },
+    {
+      "id": "x_overflow_2026",
+      "url": "https://x.com/FablessBridge/status/2126874257401827703",
+      "title": "Overflow: Roguelite Network Builder introduction",
+      "quality": "primary",
+      "published_at": "2026-11-29"
+    },
+    {
+      "id": "x_deckbuilder_2026",
+      "url": "https://x.com/FablessBridge/status/2127130689636303083",
+      "title": "Deckbuilder: Startup Roguelike introduction",
+      "quality": "primary",
+      "published_at": "2026-11-29"
+    },
+    {
+      "id": "nyt_games_appstore_2025",
+      "url": "https://apps.apple.com/us/app/nyt-games-wordle-crossword/id307569751",
+      "title": "NYT Games: Wordle & Crossword — App Store",
+      "quality": "primary"
+    },
+    {
+      "id": "foxora_appstore_2025",
+      "url": "https://apps.apple.com/us/app/foxora-endless-jump-climb/id6794814509",
+      "title": "Foxora: Endless Jump Climb — App Store",
+      "quality": "primary"
+    },
+    {
+      "id": "tap_tower_appstore_2025",
+      "url": "https://apps.apple.com/us/app/tap-tower-game/id6761689738",
+      "title": "Tap Tower Game — App Store",
+      "quality": "primary"
+    },
+    {
+      "id": "appsflyer_benchmarks_2026",
+      "url": "https://www.appsflyer.com/?p=549948",
+      "title": "Gaming App Benchmarks Q3 2026: CPI, Retention & Spend",
+      "quality": "primary",
+      "published_at": "2026-11-05"
+    },
+    {
+      "id": "adjust_gaming_insights_2026",
+      "url": "https://pdf.dfcfw.com/pdf/H3_AP202605031821950376_1.pdf",
+      "title": "Adjust — 2026 年游戏应用洞察报告",
+      "quality": "primary",
+      "published_at": "2026-05"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d2.w1",
+      "kind": "availability_gap",
+      "text": "2026-11-30 重新读取 FuseCells、每日网页游戏留存讨论与 Fall Guys 每日挑战争议三个 Reddit 线程时均返回 HTTP 403，公开搜索未找到可读镜像。原 d2.c10—d2.c16 与 d2.c21 已从 claims 移除，相关开发者自述和个体评论仅保留为不可复核线索。",
+      "source_ids": [
+        "reddit_fusecells_2025",
+        "reddit_daily_retention_2026",
+        "reddit_fallguys_2025"
+      ],
+      "applies_to": [
+        "kq2",
+        "kq3",
+        "kq5"
+      ],
+      "use": "不得引用这些线程的安装量、活跃玩家定义、评论分布或“留存主因”说法；需要时由用户登录后重新取证。"
+    },
+    {
+      "id": "d2.w2",
+      "kind": "availability_gap",
+      "text": "本轮原生网页搜索接口返回余额不足；Agent Reach 的 Reddit 读取返回 403，Google Play 与 App Store 正文抓取失败；Adjust PDF 已下载但当前运行时无 PDF 文本提取库。未安装依赖或循环重试。",
+      "source_ids": [],
+      "applies_to": [
+        "kq2",
+        "kq3",
+        "kq4",
+        "kq5"
+      ],
+      "use": "说明平台覆盖不完整；不得声称已系统检索 Reddit、应用商店评价或完整读取 Adjust 报告表格。"
+    },
+    {
+      "id": "d2.w3",
+      "kind": "methodology",
+      "text": "AppsFlyer 数据是 2026Q3 通过付费媒体获取的游戏用户 cohort，按品类、平台、国家拆分；页面称覆盖全球 100,000+ 应用，但未给出各单元格样本应用数、置信区间或去重方法。它不是自然量、抖音小游戏用户，也不是单局时长指标。",
+      "source_ids": [
+        "appsflyer_benchmarks_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "仅用作海外买量超休闲的量级参照；不得直接设为《魔砖》D1/D7目标或与国内平台后台口径混比。"
+    },
+    {
+      "id": "d2.w4",
+      "kind": "unresolved_gap",
+      "text": "公开产品页、产品帖和社区材料只能证明机制披露或个体体验，不能识别复活、无尽模式、连续签到、排行榜或随机奖励对留存的独立因果效果。",
+      "source_ids": [],
+      "applies_to": [
+        "kq2",
+        "kq3",
+        "kq4",
+        "kq5"
+      ],
+      "use": "把相关机制判断写成设计假设；《魔砖》仍需 A/B 测试、分阶段 cohort 和复玩漏斗验证。"
+    },
+    {
+      "id": "d2.w5",
+      "kind": "scope_boundary",
+      "text": "本维度只取海外非打砖块案例、海外社交/社区反馈和指标口径；未审计 GitHub 源码，也未深拆弹球/打砖块近亲、心理实验或国内法规。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1"
+      ],
+      "use": "与 d3、d4、d5、d6 证据分开使用，避免跨维度重复举证。"
+    },
+    {
+      "id": "d2.w6",
+      "kind": "availability_gap",
+      "text": "商店页和产品帖未披露内部单局时长分布、失败重试率、广告复活接受率、随机掉落期望值、内容消耗速度或稳定更新频率；Foxora 与 Tap Tower 商店页还显示评论不足，无法据此估计真实玩家留存。",
+      "source_ids": [
+        "foxora_appstore_2025",
+        "tap_tower_appstore_2025",
+        "x_deckbuilder_2026",
+        "x_overflow_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq4",
+        "kq5"
+      ],
+      "use": "参数只能作为案例结构参考，不作为《魔砖》的实测基准或收益承诺。"
+    },
+    {
+      "id": "d2.w7",
+      "kind": "source_profile",
+      "text": "App Store 美国区页面与 FablessBridge 产品介绍帖均为开发者可控材料；本轮检索/抓取时点为 2026-11-30，页面未提供可核版本号，Foxora 的“+12 m or -8 m”原句未能重新抓取。它们支持“开发者披露了该机制”，不支持实际行为、玩家规模或留存效果。",
+      "source_ids": [
+        "nyt_games_appstore_2025",
+        "foxora_appstore_2025",
+        "tap_tower_appstore_2025",
+        "x_deckbuilder_2026",
+        "x_overflow_2026"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq3",
+        "kq4"
+      ],
+      "use": "引用时保留“商店页描述/产品帖披露”限定；需要版本号或精确引文时重新读取原始页面。"
+    },
+    {
+      "id": "d2.w8",
+      "kind": "unresolved_gap",
+      "text": "未取得可核原始正文，说明激励复活中断感、无尽模式疲劳/退出、近乎获胜难度卡点或短单局批评；Google Play 候选评价页正文抓取失败。",
+      "source_ids": [],
+      "applies_to": [
+        "kq2"
+      ],
+      "use": "kq2 只保留机制描述，不把复活、无尽或短局写成已证实的正/负向留存条件。"
+    },
+    {
+      "id": "d2.w9",
+      "kind": "unresolved_gap",
+      "text": "现有可核材料覆盖全球同种子每日题、每日新题与历史档案，但未覆盖“个人随机每日题”的具体规则，也未取得单人玩家对断签、落后、比较压力或每日难度波动的可核反馈。",
+      "source_ids": [
+        "foxora_appstore_2025",
+        "nyt_games_appstore_2025"
+      ],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "只比较已核同题机制；个人随机题与失败体验留待后续试玩或补充取证。"
+    },
+    {
+      "id": "d2.w10",
+      "kind": "unresolved_gap",
+      "text": "Deckbuilder 的种子、每日同图、战后选牌和永久收藏已由原帖核验，但公开材料仍未给出随机奖励期望值、流派组合差异的效果量或内容消耗速度。",
+      "source_ids": [
+        "x_deckbuilder_2026",
+        "x_vjeux_2026"
+      ],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "把元游戏层写成候选结构与风险假设，不给出数值目标或收益承诺。"
+    },
+    {
+      "id": "d2.w11",
+      "kind": "availability_gap",
+      "text": "本轮未取得 2023—2026 年海外超休闲/每日解谜的停运、下架、开发者复盘或具体差评正文，且未发现把流失明确归因于每日任务、签到、排行榜、纪录幽灵、无尽模式或广告复活的材料。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq3"
+      ],
+      "use": "保留幸存者偏差缺口；不得声称这些机制已在海外失败案例中被证伪。"
+    },
+    {
+      "id": "d2.w12",
+      "kind": "availability_gap",
+      "text": "Adjust《2026 年游戏应用洞察报告》原始 PDF 于 2026-11-30 下载成功（2,654,943 字节，文件头 %PDF-1.3），但当前运行时无 PDF 文本提取库，未把报告中的 D1/D7 数字写入 claims；GameAnalytics 2026 对应章节未取得。",
+      "source_ids": [
+        "adjust_gaming_insights_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "AppsFlyer 与 Adjust 暂不做数值横比；解析 PDF 并核对国家、品类、cohort 与窗口后再补第二口径。"
+    }
+  ]
+}

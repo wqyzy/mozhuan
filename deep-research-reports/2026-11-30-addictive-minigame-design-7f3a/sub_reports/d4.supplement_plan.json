@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "当前维度 d4.evidence.json + d4.review.md + d4.perspectives/l1.md 二分判断",
+    "target_report": "国内外社交平台和 GitHub 开源项目中能够让人持续投入的抖音类或类似小游戏的设计思路，用于修正《魔砖》MVP 的留存与重复可玩性",
+    "date": "2026-11-30",
+    "principle": "仅将影响核心 key_question、关键 claim 证据链或可执行源码审计完整性的缺口列为补研；已有证据足以收窄措辞、修正引用或声明边界的待办进入 deferred_items"
+  },
+  "dimension_id": "d4",
+  "dimension_name": "GitHub 开源小游戏的留存相关实现取证",
+  "supplement_items": [
+    {
+      "id": "d4-s1",
+      "type": "coverage",
+      "gap": "kq4 明确要求审查登录能力，但现有 claims 与 sources 未覆盖任何开源登录实现或平台 API 边界。",
+      "question": "在已列 GitHub 候选中，是否存在可核的抖音 tt.login、微信 wx.login、登录态持久化或登录后云端存档／排行榜实现？逐仓库记录固定提交、文件行号、调用方式、依赖服务与平台限制；若未找到，明确检索范围、检索式和未找到结论。",
+      "rationale": "登录是计划规定的 KQ4 四类平台能力之一；静默省略会使终稿在“无后端可落地”与“需额外服务”的工程建议上不完整。",
+      "suggested_sources": [
+        "github",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/README.md#L54-L75",
+        "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L18-L31",
+        "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/README.md#L1-L40",
+        "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/src/client/games/pinball/index.ts#L25-L65"
+      ],
+      "source_refs": [
+        "review:hard_issue:3"
+      ],
+      "review_refs": [
+        "kq4"
+      ],
+      "impact_if_skipped": "终稿只能回答广告、分享和本地存储，无法完整回答 KQ4，也无法判断登录及跨设备能力是否会显著增加《魔砖》MVP 的工程范围。",
+      "status": "resolved",
+      "resolution_note": "已完成八仓库固定提交登录/云端检索并核对抖音、微信官方登录文档；新增 d4.c30、d4.c31。GitHub code search 配额耗尽后改用本地克隆全文检索，阴性结果边界写入 d4.w7。"
+    },
+    {
+      "id": "d4-s2",
+      "type": "coverage",
+      "gap": "许可证审计遗漏最接近《魔砖》品类的 Arkanoid 以及两个 legacy 仓库；Hextris 的 API NOASSERTION 与已读 GPLv3 文本也需对账。",
+      "question": "在固定提交下核验 bocaletto-luca/Arkanoid、leigest519/OpenGame、nexu-io/opengame 的许可证文件与 GitHub license 字段，并解释 Hextris 的 NOASSERTION 与 GPLv3 LICENSE 文本是否一致。逐仓库输出许可证路径、SPDX、固定提交、证据 URL 与缺失项，不作法律结论。",
+      "rationale": "KQ5 要求候选仓库许可证与可运行证据；最接近品类的 Arkanoid 授权状态未知，会直接影响《魔砖》能否把该实现作为复用候选。",
+      "suggested_sources": [
+        "github"
+      ],
+      "candidate_leads": [
+        "https://api.github.com/repos/bocaletto-luca/Arkanoid",
+        "https://api.github.com/repos/leigest519/OpenGame",
+        "https://api.github.com/repos/nexu-io/opengame",
+        "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/LICENSE.md#L1-L22",
+        "https://api.github.com/repos/Hextris/hextris"
+      ],
+      "source_refs": [
+        "perspective:l1:needs_research:1",
+        "perspective:l1:exploratory_leads:2",
+        "perspective:l1:exploratory_leads:3"
+      ],
+      "review_refs": [
+        "d4.c26",
+        "kq5"
+      ],
+      "impact_if_skipped": "终稿无法对最近似品类参考与 legacy 工具给出可核的授权分级，可能把未知授权代码误列为可直接复用方案。",
+      "status": "resolved",
+      "resolution_note": "已核验 Arkanoid、leigest519/OpenGame、nexu-io/opengame 固定提交 LICENSE 与 GitHub SPDX；Hextris NOASSERTION 与 GPLv3 文本对账完成；新增 d4.c32、d4.c33，法律解释边界写入 d4.w11。"
+    },
+    {
+      "id": "d4-s3",
+      "type": "coverage",
+      "gap": "README／注释与源码对照仅完成三个样例，候选集未系统核对，GravitySwitch README 与 Forge rewarded-video 参考两个已登记 source 尚未挂入 claim。",
+      "question": "对候选仓库建立固定提交的 README／注释功能宣称—源码兑现矩阵，至少覆盖 2048、Hextris、GravitySwitch、Daily Games、Arkanoid、cocos-ball-sort、Cocos MiniGame Forge 与 dsh-minigames；逐条标记支持、反驳或未找到，并处理 gravityswitch_readme_2026、cocos_forge_reward_2026 两个孤儿 source 的归属或弃用理由。",
+      "rationale": "KQ5 与 source_audit lens 要求区分 README 宣称和实现；现有证据只能证明抽查存在冲突，不能证明候选集的宣称—实现对应关系已经系统审计。",
+      "suggested_sources": [
+        "github",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/README.md#L54-L75",
+        "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/skills/cocos-minigame-forge/references/rewarded-video.md#L1-L28",
+        "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/README.md#L17-L22"
+      ],
+      "source_refs": [
+        "perspective:l1:needs_research:2",
+        "perspective:l1:writing_boundary:2"
+      ],
+      "review_refs": [
+        "d4.c8",
+        "d4.c10",
+        "d4.c13",
+        "d4.c22",
+        "d4.c24"
+      ],
+      "impact_if_skipped": "终稿只能保留“抽查发现 3 例冲突”，无法给出候选实现的系统可信度，也无法说明两个已登记来源为何未进入证据链。",
+      "status": "resolved",
+      "resolution_note": "完成八仓库 README/注释—源码矩阵，确认 3 例冲突；GravitySwitch README 与 Forge rewarded-video 孤儿 source 已挂入 d4.c34、d4.c35，矩阵写入 d4.w9。"
+    },
+    {
+      "id": "d4-s4",
+      "type": "coverage",
+      "gap": "维护审计只有提交时间，缺少 CI 最近运行、release、近 90 天 issues／PR 与最小构建运行证据，无法区分“有代码”“可构建”“实际可运行”。",
+      "question": "对候选游戏仓库核验 .github/workflows、最近运行结果、release 列表和近 90 天 open issues／PR；随后对 2048 与 daily-games 中至少一个纯 Web 仓库做最小构建或本地起服抽检，并检查 cocos-ball-sort 的 Cocos 3.8.2 构建配置与平台开关文件是否齐全。保存命令、提交哈希、日志与结果，不把 Web 抽检外推为抖音真机验证。",
+      "rationale": "KQ5 明确要求实际可运行证据，source_audit lens 也指出当前只有静态代码信号；不补研会使《魔砖》直接克隆改造时的构建与环境风险不可评估。",
+      "suggested_sources": [
+        "github",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://api.github.com/repos/{owner}/{repo}（逐个候选）",
+        "https://github.com/gabrielecirulli/2048",
+        "https://github.com/angelabenavente/daily-games",
+        "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/package.json#L1-L8"
+      ],
+      "source_refs": [
+        "perspective:l1:needs_research:3",
+        "perspective:l1:needs_research:4",
+        "perspective:l1:exploratory_leads:1"
+      ],
+      "review_refs": [
+        "d4.c15",
+        "d4.c22",
+        "d4.c27",
+        "kq5"
+      ],
+      "impact_if_skipped": "终稿的工程建议只能停留在“代码范式可迁移”，不能说明候选是否至少具备最低构建可行性，也不能识别已知构建失败或维护风险。",
+      "status": "resolved",
+      "resolution_note": "已收集候选 CI 最近运行、release、近 90 天 issue/PR；2048 静态服务 HTTP 200，Daily Games 构建成功但测试 115/116，Cocos 配置静态核对；新增 d4.c36，运行细节写入 d4.w8、维护信号写入 d4.w12。"
+    },
+    {
+      "id": "d4-s5",
+      "type": "coverage",
+      "gap": "无尽模式的生成、难度上限与对象池已有静态证据，但长时间运行、性能退化、内存／节点生命周期和已知限制缺少测试、Issue 或明确未解决项。",
+      "question": "围绕 Hextris、dsh-minigames 及已审计对象池实现，查找固定提交中的长时间运行测试、性能基准、内存／节点回收逻辑和近期性能相关 Issue；归纳无尽模式在长时间运行下的已知限制。若没有可核证据，明确写出未评估项，不把静态难度上限或测试定义当作性能结论。",
+      "rationale": "KQ3 明确询问无尽模式的性能退化与长时间运行问题；现有 writing_context 仅能声明本轮未执行，不能回答该子问题。",
+      "suggested_sources": [
+        "github",
+        "developer"
+      ],
+      "candidate_leads": [
+        "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/wavegen.js#L1-L80",
+        "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/tests/pool-logic.spec.ts#L199-L239",
+        "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/pool-manager.ts#L12-L55"
+      ],
+      "source_refs": [
+        "review:improvement:2"
+      ],
+      "review_refs": [
+        "d4.c12",
+        "d4.c14",
+        "d4.c15",
+        "kq3"
+      ],
+      "impact_if_skipped": "终稿会把“具备无尽生成与对象池代码”误读为“长时间运行稳定”，无法为《魔砖》的无尽模式提供性能风险边界。",
+      "status": "partial",
+      "resolution_note": "已补 Hextris 历史慢速 issue、性能关键词检索、dsh 测试定义与 Cocos 对象池边界，新增 d4.c37；仍未找到可复现长时间运行基准、内存/节点回收压测，缺口写入 d4.w10。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d4-d1",
+      "reason": "already_covered",
+      "item": "d4.c10 的“首个当日结果永久保留”超出源码可证明范围。",
+      "source_refs": [
+        "review:hard_issue:1"
+      ],
+      "writing_context_use": "将 claim 收窄为“当日已有 current 时，后续成绩不会替换当前结果”，删除“永久”；无需新增外部证据。"
+    },
+    {
+      "id": "d4-d2",
+      "reason": "writing_context_only",
+      "item": "d4.c17 的“少见的 Cocos Creator 3.8.2 TypeScript 工程”缺少样本池与检索式。",
+      "source_refs": [
+        "review:hard_issue:2"
+      ],
+      "writing_context_use": "删除比较级，只写“该仓库是 Cocos Creator 3.8.2 TypeScript 工程”；罕见性不影响核心实现判断。"
+    },
+    {
+      "id": "d4-d3",
+      "reason": "already_covered",
+      "item": "d4.c15 的“高速球 20 秒不穿透”与 snippet 的“60×20 步检查不越界”不一致，且行号锚点不全。",
+      "source_refs": [
+        "review:improvement:1"
+      ],
+      "writing_context_use": "改为“测试定义断言高速球在 60×20 步循环中不越界”，继续保留“未执行测试”限定，并修正引用锚点。"
+    },
+    {
+      "id": "d4-d4",
+      "reason": "already_covered",
+      "item": "d4.c26、d4.c27 的 github_metadata_2026 将七个仓库聚合 snippet 挂在单一 dsh-minigames API URL 下。",
+      "source_refs": [
+        "review:improvement:3"
+      ],
+      "writing_context_use": "把该 source 的 snippet 收窄到 dsh-minigames，其余仓库分别引用已有独立 API source；属于引用治理，不触发补研。"
+    },
+    {
+      "id": "d4-d5",
+      "reason": "already_covered",
+      "item": "d4.c1、d4.c18、d4.c29 的 source 行号锚点未覆盖 snippet 引用的全部行。",
+      "source_refs": [
+        "review:improvement:4"
+      ],
+      "writing_context_use": "扩展既有 URL 行号范围或拆分 source，保证引用可直接定位；不改变 claim 强度。"
+    },
+    {
+      "id": "d4-d6",
+      "reason": "writing_context_only",
+      "item": "d4.c7 的“保留原几何与可解性”中，可解性主要来自源码注释而非运行验证。",
+      "source_refs": [
+        "review:improvement:5"
+      ],
+      "writing_context_use": "改为“沿用原关卡几何，源码注释称因此仍可解”，不把设计意图升级为已验证性质。"
+    },
+    {
+      "id": "d4-d7",
+      "reason": "writing_context_only",
+      "item": "静态源码审计不能升级为“可运行”或“平台验证”。",
+      "source_refs": [
+        "perspective:l1:writing_boundary:1"
+      ],
+      "writing_context_use": "保留 d4.w1 方法边界；即使补研完成最低 Web 抽检，也不得外推为 Cocos／抖音真机或广告分享联调通过。"
+    },
+    {
+      "id": "d4-d8",
+      "reason": "writing_context_only",
+      "item": "README—代码冲突目前只是抽样发现，不能推广为“开源 README 普遍不可信”。",
+      "source_refs": [
+        "perspective:l1:writing_boundary:2"
+      ],
+      "writing_context_use": "在系统对照补研完成前写“抽查发现 3 例宣称或注释与源码不一致”，不得作全称判断。"
+    },
+    {
+      "id": "d4-d9",
+      "reason": "out_of_scope",
+      "item": "GPLv3／GPL-3.0 对比赛提交包的传染性及其他许可证法律解释。",
+      "source_refs": [
+        "perspective:l1:writing_boundary:3"
+      ],
+      "writing_context_use": "d4 只记录许可证文件、SPDX 与缺失事实；法律义务和复用合规结论交由法务或 d6 处理。"
+    },
+    {
+      "id": "d4-d10",
+      "reason": "writing_context_only",
+      "item": "开源提交频率、CI、issue 与 star 等工程信号不能反推商业留存。",
+      "source_refs": [
+        "perspective:l1:writing_boundary:4"
+      ],
+      "writing_context_use": "保留 d4.w3；《魔砖》的留存提升幅度必须由本项目埋点与 A/B 测试验证，不进入开源工程事实 claim。"
+    }
+  ]
+}

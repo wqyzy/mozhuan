@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "当前维度 d2 evidence + d2.review.md + d2.perspectives/l1.md + d2.perspectives/l2.md 二分判断",
+    "target_report": "海外社交平台与超休闲／每日挑战案例取证",
+    "date": "2026-11-30",
+    "principle": "所有待办均按当前维度已有 evidence 判定为 supplement_items 或 deferred_items；核心 KQ、关键 claim 与来源链缺口进入补研，跨维度迁移与只能写作限定的事项进入 deferred_items"
+  },
+  "dimension_id": "d2",
+  "dimension_name": "海外社交平台与超休闲／每日挑战案例取证",
+  "supplement_items": [
+    {
+      "id": "d2-s1",
+      "type": "both",
+      "gap": "FuseCells、每日网页游戏留存讨论、Fall Guys 每日挑战争议三条 Reddit 来源在复审中均无法取得正文，现有 snippet、评论完整性与支持／反对分布不可复核，且部分 claim 把个体自述提升为复访原因。",
+      "question": "重新取得三个 Reddit 线程的可访问原始正文或公开镜像，记录抓取时间与完整性，逐条核验 d2.c10—d2.c16、d2.c21 的 snippet 和上下文；核对 FuseCells 的 active 定义、统计窗口、去重口径及是否有独立佐证。若仍不可得，按证据强度降级相关 claim 与 key_findings，不把开发者自述或单条评论写成留存因果。",
+      "rationale": "这三条来源支撑每日挑战、签到／分享失效和任务差事感等核心判断；复审已判定其引文不可核，且 skeptic 与 cross_region 两个 lens 均指出完整性风险。",
+      "suggested_sources": [
+        "forum",
+        "community",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://www.reddit.com/r/gamedev/comments/1po8wgu/leaderboards_unexpectedly_became_my_best/",
+        "https://www.reddit.com/r/gamedev/comments/1sqq1fe/how_do_you_actually_get_players_to_come_back_to_a/",
+        "https://www.reddit.com/r/FallGuysGame/comments/1jrn7ef/the_new_daily_challenge_system_makes_the_game_a/"
+      ],
+      "source_refs": [
+        "review:hard_issue:2",
+        "review:hard_issue:3",
+        "perspective:stance:skeptic:need_3",
+        "perspective:boundary:cross_region:lead_1"
+      ],
+      "review_refs": [
+        "d2.c10",
+        "d2.c11",
+        "d2.c12",
+        "d2.c13",
+        "d2.c14",
+        "d2.c15",
+        "d2.c16",
+        "d2.c21",
+        "key_findings[1]",
+        "key_findings[2]"
+      ],
+      "impact_if_skipped": "每日挑战与任务失效结论只能保留为未独立核验的线索，不能进入正文事实或核心结论；review 的 revise 门无法关闭。",
+      "status": "partial",
+      "resolution_note": "Reddit 三线程均 HTTP 403，公开搜索未找到可读镜像；已移除 d2.c10—d2.c16、d2.c21 并重写 key_findings，剩余缺口写入 d2.w1。"
+    },
+    {
+      "id": "d2-s2",
+      "type": "claim_fix",
+      "gap": "Deckbuilder 的 direct snippet 在已抓取原帖正文中不存在，c18／c22 增加了原帖未披露的永久收藏、体力限制、战后选牌、休息点升级、商店单品和三种职业等机制。",
+      "question": "核验 Deckbuilder 原帖所附视频、开发者商店页或其他可核原始材料是否确实披露 d2.c18 所列机制；只保留能被正文逐项支持的表述，删除或改写无正文支撑的 direct 引文，并同步修正 d2.c22 与 key_findings[3]。若无法补证，明确标为未核验线索而非产品事实。",
+      "rationale": "这是 review 明确列出的硬伤，当前直接引文不可复核，且 key_findings 已把未证机制当作重玩资产。",
+      "suggested_sources": [
+        "social_media",
+        "community",
+        "review"
+      ],
+      "candidate_leads": [
+        "https://x.com/FablessBridge/status/2127130689636303083",
+        "原帖所附视频／开发者商店页（review 修改方向中提及，尚无 URL）"
+      ],
+      "source_refs": [
+        "review:hard_issue:1",
+        "perspective:stance:skeptic:boundary_2"
+      ],
+      "review_refs": [
+        "d2.c18",
+        "d2.c22",
+        "key_findings[3]",
+        "source:x_deckbuilder_2026"
+      ],
+      "impact_if_skipped": "随机奖励与元游戏层案例存在虚构机制风险，相关结论不可交付。",
+      "status": "resolved",
+      "resolution_note": "通过 Agent Reach 读取 X 原帖，逐项确认 Deckbuilder 机制；已收窄 d2.c18/d2.c22 为产品帖披露并补 d2.w7 来源边界。"
+    },
+    {
+      "id": "d2-s3",
+      "type": "claim_fix",
+      "gap": "headline 与多条 key_findings 把机制披露、个体意见或单源数据提升为复玩闭环、有效形态和留存效果；部分 source quality 也未区分原帖存在、开发者宣称与实际行为证据。",
+      "question": "在不新增因果主张的前提下重写 headline、key_findings 与相关 claim：将“形成自足复玩闭环”“有效形态更像”“排行榜促成重玩”等收窄为机制并置、开发者自述或待验证设计假设；校正 Reddit、FablessBridge、App Store 来源的 evidence strength，并为 App Store 来源补记地区、版本、检索／抓取时间与可访问存档，把 Foxora 的“+12 m or -8 m”原句纳入 d2.c5 snippet。",
+      "rationale": "review 四项硬伤都涉及结论强度或引用可复核性；现有 writing_context 已说明因果不可识别，但 evidence 的关键摘要仍未同步降级。",
+      "suggested_sources": [
+        "official",
+        "review",
+        "social_media",
+        "forum"
+      ],
+      "candidate_leads": [
+        "https://apps.apple.com/us/app/nyt-games-wordle-crossword/id307569751",
+        "https://apps.apple.com/us/app/foxora-endless-jump-climb/id6794814509",
+        "https://apps.apple.com/us/app/tap-tower-game/id6761689738",
+        "https://x.com/FablessBridge/status/2126874257401827703",
+        "https://x.com/FablessBridge/status/2127130689636303083"
+      ],
+      "source_refs": [
+        "review:hard_issue:2",
+        "review:hard_issue:4",
+        "review:improvement:1",
+        "review:improvement:3",
+        "review:improvement:4",
+        "perspective:stance:skeptic:boundary_1",
+        "perspective:stance:skeptic:boundary_2"
+      ],
+      "review_refs": [
+        "d2.c1",
+        "d2.c2",
+        "d2.c3",
+        "d2.c4",
+        "d2.c5",
+        "d2.c10",
+        "d2.c11",
+        "d2.c21",
+        "key_findings[0]",
+        "key_findings[1]",
+        "key_findings[4]",
+        "sources.quality"
+      ],
+      "impact_if_skipped": "终稿会把营销披露和个体意见误写为留存结论，且产品版本与取证时点不可追溯。",
+      "status": "partial",
+      "resolution_note": "已重写 headline、key_findings 与相关 claim 的因果强度，新增 d2.w7 区分开发者可控材料；Foxora 精确引文与版本号未能重新抓取，保留为 partial。"
+    },
+    {
+      "id": "d2-s4",
+      "type": "both",
+      "gap": "AppsFlyer 四项留存数字未在复审抓取的正文中定位，原页面被截断；同时缺少 Adjust、GameAnalytics 等第二／第三口径的 cohort、国家、品类与窗口交叉核验。",
+      "question": "完整读取 AppsFlyer 2026Q3 报告表格，核验 iOS／Android 超休闲美国买量 cohort 的 D1／D7 数字、指标定义、样本应用数、统计窗口与置信区间；再读取 Adjust 2026 与 GameAnalytics 2026 报告相关章节，解释口径差异。若完整表格或方法仍不可得，将 d2.c20 与 key_findings[4] 降为待核数字，不用搜索摘要补证。",
+      "rationale": "kq5 是维度核心问题，当前唯一定量基准既不可复核，又容易被误当作《魔砖》目标；perspective 已给出两个现成候选口径。",
+      "suggested_sources": [
+        "data",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://www.appsflyer.com/?p=549948",
+        "https://pdf.dfcfw.com/pdf/H3_AP202605031821950376_1.pdf",
+        "http://gameanalytics.com/cn/use-cases/mobile"
+      ],
+      "source_refs": [
+        "review:hard_issue:5",
+        "perspective:stance:skeptic:need_5",
+        "perspective:boundary:cross_region:lead_4"
+      ],
+      "review_refs": [
+        "d2.c20",
+        "key_findings[4]",
+        "source:appsflyer_benchmarks_2026",
+        "d2.w3"
+      ],
+      "impact_if_skipped": "海外定量基准只能标为待核数字，无法判断量级差异或给出有限的区间参照。",
+      "status": "partial",
+      "resolution_note": "AppsFlyer 原页面已完整读取，d2.c20 补入 100,000+ 应用口径与 D1/D7 定义；Adjust PDF 已下载但无法解析，GameAnalytics 未取得，缺口写入 d2.w3/d2.w12。"
+    },
+    {
+      "id": "d2-s5",
+      "type": "coverage",
+      "gap": "kq2 的反对侧与关键边界缺失：激励复活打断、无尽模式疲劳／退出、近乎获胜难度卡点和短单局批评均无可核海外玩家经验或带方法复盘。",
+      "question": "检索并读取海外玩家、设计师或研究者对 rewarded revive 中断感、无尽模式疲劳与退出、near-win 难度设计和短单局体验的具体原文；优先取得产品／版本、平台、上下文和相反解释，能取得实验或带方法复盘时记录样本与窗口。只把可核条目写回 evidence，不以搜索摘要替代正文。",
+      "rationale": "当前 kq2 只有机制描述和正面叙述，无法为《魔砖》的广告复活、无尽模式与难度参数提供边界条件。",
+      "suggested_sources": [
+        "forum",
+        "review",
+        "academic",
+        "community"
+      ],
+      "candidate_leads": [
+        "https://link.springer.com/content/pdf/10.1007/978-3-642-39371-6_15.pdf",
+        "https://apps.apple.com/gb/app/jigsaw-puzzles-puzzle-games/id1324604053?l=zh",
+        "https://play.google.com/store/apps/details?id=com.rovio.baba",
+        "r/iosgaming、r/AppHookup、r/incremental_games"
+      ],
+      "source_refs": [
+        "review:improvement:2",
+        "perspective:stance:skeptic:need_4"
+      ],
+      "review_refs": [
+        "d2.c2",
+        "d2.c3",
+        "d2.c4",
+        "d2.c19",
+        "kq2"
+      ],
+      "impact_if_skipped": "kq2 只能给出单侧设计清单，复活与无尽模式建议缺少可引用的失效条件。",
+      "status": "partial",
+      "resolution_note": "未取得可核的复活打断、无尽疲劳、near-win 或短单局批评正文；未新增 claim，缺口写入 d2.w8。"
+    },
+    {
+      "id": "d2-s6",
+      "type": "coverage",
+      "gap": "kq3 缺少个人随机每日题、可分享战绩的具体规则，也缺少单人／迷你游戏中断签、比较压力和每日难度波动的失败体验；现有反例主要来自多人派对游戏。",
+      "question": "补取海外每日解谜／迷你游戏中“个人随机题”与“全球同题”的规则差异、战绩分享形式和公平性说明，并收集单人玩家对断签、落后、难度波动和比较压力的可核反馈；记录产品、版本、日期与相反解释，避免把 Fall Guys 的多人任务体验外推到《魔砖》更接近的单人物理玩法。",
+      "rationale": "kq3 要求说明每日挑战的规则、公平性、分享与失败体验差异；当前证据只覆盖全球同题和强派任务，迁移性不足。",
+      "suggested_sources": [
+        "forum",
+        "review",
+        "official",
+        "community"
+      ],
+      "candidate_leads": [
+        "https://apps.apple.com/us/app/nyt-games-wordle-crossword/id307569751",
+        "https://www.reddit.com/r/gamedev/comments/1po8wgu/leaderboards_unexpectedly_became_my_best/",
+        "Reddit 的 Wordle／Connections 相关讨论、游戏媒体报道（perspective 已有检索方向）"
+      ],
+      "source_refs": [
+        "review:improvement:2",
+        "perspective:stance:skeptic:need_6"
+      ],
+      "review_refs": [
+        "d2.c6",
+        "d2.c8",
+        "d2.c9",
+        "d2.c10",
+        "d2.c11",
+        "d2.c15",
+        "d2.c16",
+        "kq3"
+      ],
+      "impact_if_skipped": "每日挑战的失败体验与公平性结论仍建立在与《魔砖》结构差异很大的多人样本上。",
+      "status": "partial",
+      "resolution_note": "保留全球同种子题、每日新题/档案等已核机制；个人随机每日题与单人失败体验未取得，缺口写入 d2.w9。"
+    },
+    {
+      "id": "d2-s7",
+      "type": "coverage",
+      "gap": "kq4 缺少随机奖励期望值、流派组合差异和内容消耗速度的公开案例；现有材料主要是 Vjeux 的美学批评与 Deckbuilder 未核机制。",
+      "question": "寻找 2023—2026 年海外超休闲／roguelite／每日挑战产品的可核公开材料，说明随机奖励或掉落期望、战后选牌／升级组合差异、永久收藏与内容消耗速度，并收集玩家对操纵感、技巧公平和疲劳的具体反馈；优先官方更新说明、开发者商店页、可复现实测与玩家原文，明确宣传与实测强度。",
+      "rationale": "kq4 是维度核心问题，当前证据无法回答期望值与组合差异，且唯一正面案例存在硬伤。",
+      "suggested_sources": [
+        "community",
+        "review",
+        "social_media",
+        "forum"
+      ],
+      "candidate_leads": [
+        "https://x.com/FablessBridge/status/2127130689636303083",
+        "https://x.com/FablessBridge/status/2126874257401827703",
+        "https://x.com/Vjeux/status/2126048346829959660"
+      ],
+      "source_refs": [
+        "review:improvement:2",
+        "perspective:stance:skeptic:need_4",
+        "perspective:stance:skeptic:boundary_5"
+      ],
+      "review_refs": [
+        "d2.c17",
+        "d2.c18",
+        "d2.c22",
+        "kq4"
+      ],
+      "impact_if_skipped": "随机奖励与元游戏层只能作为审美批评或未核设计意图，无法指导《魔砖》的期望值与内容节奏。",
+      "status": "partial",
+      "resolution_note": "Deckbuilder 机制与 Vjeux 批评已核验并收窄；随机奖励期望值、组合效果与内容消耗速度未取得，缺口写入 d2.w10。"
+    },
+    {
+      "id": "d2-s8",
+      "type": "coverage",
+      "gap": "d2 缺少海外失败／下架样本，也缺少被正面推荐机制（纪录幽灵、排行榜、无尽、每日种子）的玩家批评侧经验，幸存者偏差未被对冲。",
+      "question": "检索 2023—2026 年海外超休闲／每日解谜的停运、下架、开发者复盘及具体差评，重点寻找把流失或放弃归因于每日任务、连续签到、排行榜、纪录幽灵、无尽模式或广告复活的案例；同时核对 Tap Tower、Foxora 当前版本机制是否与商店页一致。只收录有产品、日期、来源性质和上下文的材料，未找到时明确记录检索范围与不可得原因。",
+      "rationale": "plan 的 d2 focus 明确要求主动收集失败、下架与批评性案例；skeptic lens 也指出现有 refute 均为成功游戏内改版或美学批评，不能构成机制失效案例。",
+      "suggested_sources": [
+        "forum",
+        "review",
+        "community",
+        "news"
+      ],
+      "candidate_leads": [
+        "r/iosgaming、r/AppHookup、r/incremental_games",
+        "App Store／Google Play 低分评价与版本更新记录",
+        "2023—2026 海外超休闲／每日解谜停运、下架或开发者复盘（perspective 已有检索方向）"
+      ],
+      "source_refs": [
+        "perspective:stance:skeptic:need_1",
+        "perspective:stance:skeptic:need_2"
+      ],
+      "review_refs": [
+        "d2.c1",
+        "d2.c3",
+        "d2.c5",
+        "d2.c6",
+        "d2.c10",
+        "d2.w6",
+        "kq1",
+        "kq2",
+        "kq3"
+      ],
+      "impact_if_skipped": "终稿只能呈现正面设计组合，无法回答机制在什么条件下杀死复访，也不能关闭幸存者偏差缺口。",
+      "status": "no_data",
+      "resolution_note": "未取得可核的海外停运/下架/复盘或机制归因差评正文；检索范围与不可得原因写入 d2.w11。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d2-d1",
+      "reason": "out_of_scope",
+      "item": "在 d1 国内证据中寻找每日同题、个人纪录／幽灵、无尽模式、广告续关、签到与分享的国内对应案例和玩家反馈。",
+      "source_refs": [
+        "perspective:boundary:cross_region:need_1",
+        "perspective:boundary:cross_region:dimension_need_1"
+      ],
+      "writing_context_use": "作为跨维度对齐清单，终稿只说明海外机制是迁移候选，国内有效性由 d1 证据支持。"
+    },
+    {
+      "id": "d2-d2",
+      "reason": "out_of_scope",
+      "item": "由 d3 判断全球同题在打砖块轨迹、输入和随机性条件下是否公平，以及哪些海外案例结构适合《魔砖》。",
+      "source_refs": [
+        "perspective:boundary:cross_region:need_1",
+        "perspective:boundary:cross_region:dimension_need_2"
+      ],
+      "writing_context_use": "作为玩法类型过滤条件，引用 d3 的适配矩阵，不在 d2 重复深拆打砖块近亲。"
+    },
+    {
+      "id": "d2-d3",
+      "reason": "out_of_scope",
+      "item": "由 d6 对齐抖音入口、分享／广告能力和国内平台审核约束，并解释这些条件如何改变海外机制的触发频率与中断感。",
+      "source_refs": [
+        "perspective:boundary:cross_region:dimension_need_3",
+        "perspective:boundary:cross_region:boundary_4"
+      ],
+      "writing_context_use": "作为平台约束接口，终稿不把海外机制写成已核抖音平台事实。"
+    },
+    {
+      "id": "d2-d4",
+      "reason": "out_of_scope",
+      "item": "寻找同品类、同渠道、同国家分组和同测量窗口的国内／海外留存数据，用于区域效果排名或《魔砖》数值目标。",
+      "source_refs": [
+        "perspective:boundary:cross_region:need_3",
+        "perspective:boundary:cross_region:dimension_need_4"
+      ],
+      "writing_context_use": "若 d1／d6 后续无可比数据，保留 availability gap；不混用口径、不制造排名或留存目标。"
+    },
+    {
+      "id": "d2-d5",
+      "reason": "not_actionable",
+      "item": "通过公开材料识别复活、无尽模式、连续签到、排行榜或随机奖励对留存的独立因果效果。",
+      "source_refs": [
+        "review:hard_issue:2",
+        "perspective:stance:skeptic:boundary_3",
+        "d2.w4"
+      ],
+      "writing_context_use": "沿用 d2.w4，把机制判断写为设计假设，留待《魔砖》A/B 测试、分阶段 cohort 与复玩漏斗验证。"
+    },
+    {
+      "id": "d2-d6",
+      "reason": "writing_context_only",
+      "item": "三个 App Store 来源均为开发者自控营销文案，不能直接证明产品实际行为或玩家留存效果。",
+      "source_refs": [
+        "perspective:stance:skeptic:boundary_1",
+        "review:improvement:1"
+      ],
+      "writing_context_use": "引用时保留“商店页描述／开发者宣称”限定，不把机制披露当作复玩闭环或效果证据。"
+    },
+    {
+      "id": "d2-d7",
+      "reason": "writing_context_only",
+      "item": "现有样本集中于美区 App Store、英语 Reddit 与美国买量 cohort，“跨案例复现”只能代表该可见样本。",
+      "source_refs": [
+        "perspective:stance:skeptic:boundary_6",
+        "perspective:boundary:cross_region:boundary_1"
+      ],
+      "writing_context_use": "在样本范围与结论强度处说明市场和渠道限制，不把有限样本外推为全球玩家偏好。"
+    },
+    {
+      "id": "d2-d8",
+      "reason": "out_of_scope",
+      "item": "TapTap 中文无尽／排行榜劝退叙事与 Solo 开发者加广告反而留存更差的中文失败叙事线索。",
+      "source_refs": [
+        "perspective:stance:skeptic:lead_7",
+        "perspective:stance:skeptic:lead_8"
+      ],
+      "writing_context_use": "仅作为 d1 的检索线索移交，不在 d2 作为海外证据使用。"
+    },
+    {
+      "id": "d2-d9",
+      "reason": "writing_context_only",
+      "item": "cross_region lens 判定 kq1—kq5 均为 partial，缺同机制国内对照、物理玩法过滤与可比测量环境。",
+      "source_refs": [
+        "perspective:boundary:cross_region:boundary_5",
+        "perspective:boundary:cross_region:summary"
+      ],
+      "writing_context_use": "作为 gap-callout 与结论强度限定；海外案例用于提出候选和风险假设，不单独支持“国内有效”。"
+    }
+  ]
+}

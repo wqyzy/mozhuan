@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <script>
+    /* Strip a poisoned li_fat_id from the URL before any third-party tag reads it. */
+    (function () {
+      var s = window.location.search;
+      if (!s || s.toLowerCase().indexOf('li_fat_id=') === -1) return;
+      var bad = /(%00|%3C|%3E|%22|%27|%28|%29|%3B|%60|[<>"'();`])/i;
+      var changed = false;
+      var kept = s.slice(1).split('&').filter(function (p) {
+        if (p.toLowerCase().indexOf('li_fat_id=') !== 0) return true;
+        var v = p.slice(p.indexOf('=') + 1), d = v;
+        try { d = decodeURIComponent(v); } catch (e) {}
+        if (bad.test(v) || bad.test(d)) { changed = true; return false; }
+        return true;
+      });
+      if (!changed) return;
+      var url = window.location.pathname + (kept.length ? '?' + kept.join('&') : '') + window.location.hash;
+      try { window.history.replaceState(window.history.state, '', url); } catch (e) {}
+    })();
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, minimum-scale=1, initial-scale=1, viewport-fit=cover">
+    <link rel="pingback" href="https://www.appsflyer.com/xmlrpc.php"/>
+
+    <!-- Body font (Inter, latin subset): discovered late via CSS otherwise -->
+    <link rel="preload" href="https://www.appsflyer.com/wp-content/themes/AF2020/assets/css/fonts/Inter-VariableFont_opsz,wght.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Preconnect only to origins needed on every page load (max ~4); the rest get a cheap DNS prefetch -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://cdn.cookielaw.org">
+    <link rel="dns-prefetch" href="https://go.appsflyer.com">
+    <link rel="dns-prefetch" href="https://fast.wistia.com">
+    <link rel="dns-prefetch" href="https://dev.visualwebsiteoptimizer.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+
+    
+        
+    
+        <script>
+        dataLayer = [{
+            'publish_date': '05/11/2026',
+            'author_name': 'Shani Rosenfelder',
+            'site_language': 'english'
+        }];
+    </script>
+    
+    
+        <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<link rel="alternate" hreflang="en" href="https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/" />
+<link rel="alternate" hreflang="x-default" href="https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/" />
+
+	<!-- This site is optimized with the Yoast SEO Premium plugin v28.8 (Yoast SEO v28.9) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>Gaming App Benchmarks Q3 2026: CPI, Retention &amp; Spend</title>
+	<meta name="description" content="Q3 2026 gaming app benchmarks for CPI, retention, conversion, and UA spend by genre and country. Based on AppsFlyer data from 100,000+ apps worldwide." />
+	<link rel="canonical" href="https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Gaming App Benchmarks Q3 2026: CPI, Retention &amp; Spend" />
+	<meta property="og:description" content="Q3 2026 gaming app benchmarks for CPI, retention, conversion, and UA spend by genre and country. Based on AppsFlyer data from 100,000+ apps worldwide." />
+	<meta property="og:url" content="https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/" />
+	<meta property="og:site_name" content="AppsFlyer" />
+	<meta property="article:published_time" content="2026-11-05T11:38:39+00:00" />
+	<meta property="article:modified_time" content="2026-11-05T11:39:07+00:00" />
+	<meta property="og:image" content="https://www.appsflyer.com/wp-content/uploads/2026/11/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Shani Rosenfelder" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Gaming App Benchmarks Q3 2026: CPI, Retention &amp; Spend" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Shani Rosenfelder" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="6 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#article","isPartOf":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/"},"author":{"@type":"Person","name":"Shani Rosenfelder"},"headline":"Gaming app market benchmarks for Q3 2026","datePublished":"2026-11-05T13:39:07+02:00","dateModified":"2026-11-05T13:39:07+02:00","mainEntityOfPage":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/"},"wordCount":1167,"publisher":{"@id":"https:\/\/www.appsflyer.com\/#organization"},"image":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#primaryimage"},"thumbnailUrl":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2026\/11\/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","keywords":["Benchmarks &amp; Metrics","Gaming","Mobile Attribution"],"articleSection":["Measurement &amp; analytics"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/","url":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/","name":"Gaming App Benchmarks Q3 2026: CPI, Retention & Spend","isPartOf":{"@id":"https:\/\/www.appsflyer.com\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#primaryimage"},"image":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#primaryimage"},"thumbnailUrl":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2026\/11\/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","datePublished":"2026-11-05T13:39:07+02:00","dateModified":"2026-11-05T13:39:07+02:00","description":"Q3 2026 gaming app benchmarks for CPI, retention, conversion, and UA spend by genre and country. Based on AppsFlyer data from 100,000+ apps worldwide.","breadcrumb":{"@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#primaryimage","url":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2026\/11\/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","contentUrl":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2026\/11\/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","width":1200,"height":630,"caption":"Gaming app market benchmarks for Q3 2026 featured image"},{"@type":"BreadcrumbList","@id":"https:\/\/www.appsflyer.com\/blog\/measurement-analytics\/gaming-app-market-benchmarks-q3\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.appsflyer.com\/"},{"@type":"ListItem","position":2,"name":"Gaming app market benchmarks for Q3 2026"}]},{"@type":"WebSite","@id":"https:\/\/www.appsflyer.com\/#website","url":"https:\/\/www.appsflyer.com\/","name":"AppsFlyer","description":"Attribution Data You Can Trust","publisher":{"@id":"https:\/\/www.appsflyer.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.appsflyer.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.appsflyer.com\/#organization","name":"AppsFlyer","alternateName":"Modern Marketing Cloud","url":"https:\/\/www.appsflyer.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.appsflyer.com\/#\/schema\/logo\/image\/","url":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2020\/08\/appsflyer-logo.svg","contentUrl":"https:\/\/www.appsflyer.com\/wp-content\/uploads\/2020\/08\/appsflyer-logo.svg","width":141,"height":40,"caption":"AppsFlyer"},"image":{"@id":"https:\/\/www.appsflyer.com\/#\/schema\/logo\/image\/"},"description":"Unify measurement, deep linking, data collaboration, and AI across mobile, web, CTV, console and beyond. Make smarter decisions, optimize every channel, and prove impact with the platform built for modern marketing."},{"@type":"Person","@id":"https:\/\/www.appsflyer.com\/#\/schema\/person\/c9c89d39bf4fa4bafc6ff7acf6d020b2","name":"Shani Rosenfelder","url":""}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//go.appsflyer.com' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.appsflyer.com/wp-includes/css/dist/block-library/style.min.css?ver=7.1.5' media='all' />
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="appsflyer-custom-related-posts-block-style-inline-css">
+.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container{padding:40px 0}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-grid{display:grid;gap:24px;grid-template-columns:repeat(3,1fr);margin:0 auto;max-width:1400px}@media(min-width:769px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:768px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-grid{gap:16px;grid-template-columns:1fr}}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card{color:inherit;display:flex;flex-direction:column;gap:20px;text-decoration:none;transition:transform .3s ease}@media(max-width:768px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card{align-items:center;flex-direction:row;gap:16px}}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card:hover{text-decoration:none;transform:translateY(-4px)}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card:hover .card-image img{transform:scale(1.05)}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-image{background:#f5f5f5;border-radius:32px;flex-shrink:0;height:242px;overflow:hidden;position:relative;width:100%}@media(max-width:768px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-image{border-radius:12px;height:80px;width:80px}}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-image img{height:100%;-o-object-fit:cover;object-fit:cover;transition:transform .3s ease;width:100%}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-content{padding-left:8px;padding-right:0}@media(max-width:768px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-content{flex:1;padding-left:0}}.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-content .card-title{color:#000;display:-webkit-box;font-family:Pantograph Pro Wide,sans-serif;font-size:24px;font-weight:400;letter-spacing:-.48px;line-height:1.2;margin:0;max-height:88px;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:3;-webkit-box-orient:vertical}@media(max-width:768px){.wp-block-appsflyer-custom-related-posts-block .custom-related-posts-container .custom-related-posts-card .card-content .card-title{font-size:16px;letter-spacing:-.32px;line-height:1.4;max-height:66px;-webkit-line-clamp:3}}.wp-block-appsflyer-custom-related-posts-block.is-empty .custom-related-posts-container{color:#585c63;font-style:italic;padding:40px;text-align:center}
+
+/*# sourceURL=https://www.appsflyer.com/wp-content/plugins/appsflyer-blocks/build/custom-related-posts-block/style-index.css */
+</style>
+<style id="appsflyer-reports-feed-block-style-inline-css">
+.wp-block-appsflyer-reports-feed-block .reports-debug{color:var(--fg-tertiary,#585c63);font-style:italic;padding:var(--spacing-xl,40px);text-align:center}.wp-block-appsflyer-reports-feed-block .reports-debug p{margin-bottom:var(--spacing-4xs,10px)}.wp-block-appsflyer-reports-feed-block .reports-feed-banner{margin:var(--spacing-4xl,60px) 0;width:100%}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .bg-gray-100{background-color:var(--bg-secondary,#f8f8f8)}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .font-semibold{font-weight:600}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .text-lg{font-size:1.125rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .text-2xl{font-size:1.5rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .text-neutral-900{color:var(--fg-primary,#171717)}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .tracking-tight{letter-spacing:-.025em}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .rounded-lg{border-radius:.5rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .gap-8{gap:2rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .px-12{padding-left:3rem;padding-right:3rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .py-18{padding-bottom:4.5rem;padding-top:4.5rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .max-w-4xl{max-width:56rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .min-w-full{min-width:100%}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .border-b-2{border-bottom-width:2px}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .border-neutral-900{border-color:var(--fg-primary,#171717)}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .no-underline{text-decoration:none}@media(max-width:768px){.wp-block-appsflyer-reports-feed-block .reports-feed-banner{margin:var(--spacing-xl,40px) 0}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .px-12{padding-left:1.5rem;padding-right:1.5rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .py-18{padding-bottom:3rem;padding-top:3rem}.wp-block-appsflyer-reports-feed-block .reports-feed-banner .text-2xl{font-size:1.25rem}}.wp-block-appsflyer-reports-feed-block .blog-feed__section,.wp-block-appsflyer-reports-feed-block .blog-feed__section:not(:last-child){margin-bottom:0}.wp-block-appsflyer-reports-feed-block.blog-feed{margin:0;padding:0}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block{margin:72px 0}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .is-layout-flex{display:flex}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .container.purple{background-color:var(--color-purple-300,#d1b0fc);border-radius:var(--border-radius-l,20px);color:var(--color-purple-900,#130928);height:100%;padding:0 var(--spacing-11xl,144px);text-wrap:balance}@media(max-width:768px){.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .container.purple{padding:0 var(--spacing-s,24px)}}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .container.purple h2{color:unset}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_1] .container.purple{background-color:var(--color-purple-900,#130928);color:var(--color-grey-0,#fff)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_3] .container.purple{background-color:var(--color-grey-red-200,#f2ecec)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_4] .container.purple{background-color:transparent}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_1] .container.purple .btn-primary-l,.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_3] .container.purple .btn-primary-l,.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_4] .container.purple .btn-primary-l{background-color:var(--color-purple-500,#a6f)!important}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block[var=variant_1] .container.purple .button{color:#fff!important}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button{align-items:center;border-radius:6px;display:inline-flex;font-weight:500;padding:12px 24px;text-decoration:none;transition:all .2s ease}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-primary-l{background-color:var(--color-purple-500,#a6f);color:#fff}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-primary-l:hover{background-color:var(--color-purple-600,#94f)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-secondary-l{background-color:transparent;border:2px solid var(--color-purple-500,#a6f);color:var(--color-purple-500,#a6f)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-secondary-l:hover{background-color:var(--color-purple-500,#a6f);color:#fff}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-tertiary-l{background-color:transparent;border:2px solid var(--color-purple-900,#130928);color:var(--color-purple-900,#130928)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .button.btn-tertiary-l:hover{background-color:var(--color-purple-900,#130928);color:#fff}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .social-sharing ul{display:flex;gap:16px;justify-content:center;list-style:none;margin:0;padding:0}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .social-sharing ul li{margin:0}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .social-sharing ul a{align-items:center;background-color:var(--color-purple-100,#f3e8ff);border-radius:50%;color:var(--color-purple-600,#94f);display:flex;height:40px;justify-content:center;text-decoration:none;width:40px}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .social-sharing ul a:hover{background-color:var(--color-purple-200,#e9d5ff)}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .item-banner__title{font-size:1.25rem;font-weight:600;margin:0 0 1rem}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block p{line-height:1.6;margin:.5rem 0}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .h6-secondary{font-size:1rem;opacity:.8}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .p-size{font-size:.9rem}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .py-30{padding:30px 0}@media(min-width:768px){.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .px-md-0{padding-left:0;padding-right:0}}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .gap-12{gap:12px}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .pb-1,.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .pt-1{padding-bottom:.25rem;padding-top:.25rem}.wp-block-appsflyer-reports-feed-block .wp-block-appsflyer-blocks-content-layouts-block .pb-3{padding-bottom:.75rem}.wp-block-appsflyer-reports-feed-block .blog-feed__items{display:flex;flex-wrap:wrap;gap:var(--spacing-m,32px) var(--spacing-s,24px);margin-left:0!important;margin-right:0!important}.wp-block-appsflyer-reports-feed-block .blog-feed__items article.feed-item{flex:0 0 calc(33.33333% - var(--spacing-s, 24px)*2/3);margin-bottom:0!important;max-width:calc(33.33333% - var(--spacing-s, 24px)*2/3);padding-left:0!important;padding-right:0!important}@media(max-width:991.98px){.wp-block-appsflyer-reports-feed-block .blog-feed__items article.feed-item{flex:0 0 calc((100% - var(--spacing-s, 24px))/2);max-width:calc((100% - var(--spacing-s, 24px))/2)}}@media(max-width:575.98px){.wp-block-appsflyer-reports-feed-block .blog-feed__items article.feed-item{flex:0 0 100%;max-width:100%}}.wp-block-appsflyer-reports-feed-block .show-more-button-wrapper{display:flex;justify-content:center;margin-top:var(--spacing-m,32px);width:100%}.wp-block-appsflyer-reports-feed-block .show-more-button{align-items:center;background-color:transparent;border:1px solid var(--stroke-01,#46494f);border-radius:var(--spacing-6xs,6px);color:var(--fg-primary,#171717);cursor:pointer;display:inline-flex;font-family:Inter,sans-serif;font-size:18px;font-weight:500;height:var(--spacing-6xl,54px);justify-content:center;letter-spacing:-.72px;line-height:1.6;min-height:var(--spacing-6xl,54px);min-width:var(--spacing-5xl,80px);padding:var(--spacing-2xs,16px) var(--spacing-s,24px);text-decoration:none;transition:all .2s ease}.wp-block-appsflyer-reports-feed-block .show-more-button:hover{background-color:var(--bg-secondary,#f8f8f8);border-color:var(--stroke-01,#46494f)}.wp-block-appsflyer-reports-feed-block .show-more-button:focus{outline:2px solid var(--color-purple-500,#a6f);outline-offset:2px}.wp-block-appsflyer-reports-feed-block .show-more-button:active{background-color:var(--bg-tertiary,#e4e5e7)}.wp-block-appsflyer-reports-feed-block .show-more-button-preview{display:flex;justify-content:center;margin-top:var(--spacing-xs,20px);padding:var(--spacing-4xs,10px) 0;width:100%}.wp-block-appsflyer-reports-feed-block .show-more-button-preview .btn-tertiary-preview{align-items:center;background-color:transparent;border:1px solid var(--stroke-01,#46494f);border-radius:var(--spacing-6xs,6px);color:var(--fg-primary,#171717);cursor:default;display:inline-flex;font-family:Inter,sans-serif;font-size:16px;font-weight:500;justify-content:center;padding:var(--spacing-6xs,12px) var(--spacing-xs,20px)}
+
+/*# sourceURL=https://www.appsflyer.com/wp-content/plugins/appsflyer-blocks/build/reports-feed-block/style-index.css */
+</style>
+<style id="appsflyer-section-video-cards-block-style-inline-css">
+.wp-block-appsflyer-section-video-cards-block .section-video-cards-container{padding:40px 0}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-cards-grid{-moz-column-gap:var(--spacing-s,2.4rem);column-gap:var(--spacing-s,2.4rem);display:grid;grid-template-columns:repeat(3,1fr);margin:0 auto;max-width:1400px;row-gap:var(--spacing-3xl,4.8rem)}@media(min-width:769px){.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-cards-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-cards-grid{display:flex;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:auto;scroll-snap-type:none;scrollbar-width:none;-ms-overflow-style:none;margin:0 -24px;padding:0 24px;will-change:scroll-position}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-cards-grid::-webkit-scrollbar{display:none}}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card{color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:var(--spacing-xs,2rem);text-decoration:none}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card{align-items:stretch;flex-direction:column;flex-shrink:0;gap:16px;scroll-snap-align:none;width:312px}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card.cloned{pointer-events:auto}}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card:hover{text-decoration:none}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card:hover .card-title{text-decoration:underline;text-underline-position:from-font}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail{align-items:center;background:#f5f5f5;border:1px solid var(--color-grey-200,#e7e7e7);border-radius:var(--border-radius-xs,8px);display:flex;flex-shrink:0;height:242px;justify-content:center;overflow:hidden;position:relative;width:100%}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail{border-radius:var(--border-radius-2xs,6px);height:164px;width:312px}}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail img{height:100%;-o-object-fit:cover;object-fit:cover;width:100%}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail.video-fallback{background:linear-gradient(135deg,#f5f5f5,#e0e0e0)}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .play-button,.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .video-icon{left:50%;position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .play-button svg,.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .video-icon svg{height:32px;width:32px}}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .play-button svg,.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .video-icon svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-thumbnail .play-button{pointer-events:none}.wp-block-appsflyer-section-video-cards-block .section-video-cards-container .section-video-card .card-content{padding-left:var(--spacing-4xs,.8rem);padding-right:0;width:100%}.wp-block-appsflyer-section-video-cards-block .video-modal{align-items:center;display:flex;height:100%;justify-content:center;left:0;position:fixed;top:0;width:100%;z-index:999999}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-backdrop{background:rgba(0,0,0,.8);cursor:pointer;height:100%;left:0;position:absolute;top:0;width:100%}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content{background:#000;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,.5);max-height:90%;max-width:90%;overflow:hidden;position:relative;width:800px}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content{max-width:95%;width:95%}}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-modal-close{background:none;border:none;color:#fff;cursor:pointer;font-size:32px;font-weight:700;line-height:1;padding:5px;position:absolute;right:0;top:-40px;transition:opacity .3s ease;z-index:1000}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-modal-close:hover{opacity:.7}@media(max-width:768px){.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-modal-close{font-size:28px;top:-50px}}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-container{height:0;padding-bottom:56.25%;position:relative;width:100%}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-container iframe,.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-container video{background:#000;border:none;display:block;height:100%;left:0;margin:0;padding:0;position:absolute;top:0;width:100%}.wp-block-appsflyer-section-video-cards-block .video-modal .video-modal-content .video-container iframe{border-radius:0;box-sizing:border-box;max-height:100%!important;max-width:100%!important;min-height:100%!important;min-width:100%!important}.wp-block-appsflyer-section-video-cards-block.is-empty .section-video-cards-container{color:#585c63;font-style:italic;padding:40px;text-align:center}
+
+/*# sourceURL=https://www.appsflyer.com/wp-content/plugins/appsflyer-blocks/build/section-video-cards-block/style-index.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--gray-100: #e5e6ec;--wp--preset--color--gray-200: #c6c1d2;--wp--preset--color--gray-300: #706a80;--wp--preset--color--gray-400: #a4a0ab;--wp--preset--color--gray-500: #a4a0ab;--wp--preset--color--gray-600: #f7f7f7;--wp--preset--color--gray-700: #514b5f;--wp--preset--color--gray-800: #e3e1e8;--wp--preset--color--gray-900: #79718b;--wp--preset--color--blue-1: #00c2ff;--wp--preset--color--blue-2: #00b2eb;--wp--preset--color--blue-3: #3a86ff;--wp--preset--color--blue-4: #3a86ff;--wp--preset--color--blue-light-1: #f4fcff;--wp--preset--color--blue-light-2: #f0f8ff;--wp--preset--color--blue-dark-1: #220d4e;--wp--preset--color--blue-dark-2: #000744;--wp--preset--color--purple: #9b6bff;--wp--preset--color--purple-light-1: #f5f1fc;--wp--preset--color--green: #4bdc96;--wp--preset--color--teal: #1effae;--wp--preset--color--turq: #2ec2d3;--wp--preset--color--red: #ff6e6e;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 12px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 24px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--small-normal: 14px;--wp--preset--font-size--normal: 18px;--wp--preset--font-size--mlarge: 20px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-100-color{color: var(--wp--preset--color--gray-100) !important;}.has-gray-200-color{color: var(--wp--preset--color--gray-200) !important;}.has-gray-300-color{color: var(--wp--preset--color--gray-300) !important;}.has-gray-400-color{color: var(--wp--preset--color--gray-400) !important;}.has-gray-500-color{color: var(--wp--preset--color--gray-500) !important;}.has-gray-600-color{color: var(--wp--preset--color--gray-600) !important;}.has-gray-700-color{color: var(--wp--preset--color--gray-700) !important;}.has-gray-800-color{color: var(--wp--preset--color--gray-800) !important;}.has-gray-900-color{color: var(--wp--preset--color--gray-900) !important;}.has-blue-1-color{color: var(--wp--preset--color--blue-1) !important;}.has-blue-2-color{color: var(--wp--preset--color--blue-2) !important;}.has-blue-3-color{color: var(--wp--preset--color--blue-3) !important;}.has-blue-4-color{color: var(--wp--preset--color--blue-4) !important;}.has-blue-light-1-color{color: var(--wp--preset--color--blue-light-1) !important;}.has-blue-light-2-color{color: var(--wp--preset--color--blue-light-2) !important;}.has-blue-dark-1-color{color: var(--wp--preset--color--blue-dark-1) !important;}.has-blue-dark-2-color{color: var(--wp--preset--color--blue-dark-2) !important;}.has-purple-color{color: var(--wp--preset--color--purple) !important;}.has-purple-light-1-color{color: var(--wp--preset--color--purple-light-1) !important;}.has-green-color{color: var(--wp--preset--color--green) !important;}.has-teal-color{color: var(--wp--preset--color--teal) !important;}.has-turq-color{color: var(--wp--preset--color--turq) !important;}.has-red-color{color: var(--wp--preset--color--red) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-100-background-color{background-color: var(--wp--preset--color--gray-100) !important;}.has-gray-200-background-color{background-color: var(--wp--preset--color--gray-200) !important;}.has-gray-300-background-color{background-color: var(--wp--preset--color--gray-300) !important;}.has-gray-400-background-color{background-color: var(--wp--preset--color--gray-400) !important;}.has-gray-500-background-color{background-color: var(--wp--preset--color--gray-500) !important;}.has-gray-600-background-color{background-color: var(--wp--preset--color--gray-600) !important;}.has-gray-700-background-color{background-color: var(--wp--preset--color--gray-700) !important;}.has-gray-800-background-color{background-color: var(--wp--preset--color--gray-800) !important;}.has-gray-900-background-color{background-color: var(--wp--preset--color--gray-900) !important;}.has-blue-1-background-color{background-color: var(--wp--preset--color--blue-1) !important;}.has-blue-2-background-color{background-color: var(--wp--preset--color--blue-2) !important;}.has-blue-3-background-color{background-color: var(--wp--preset--color--blue-3) !important;}.has-blue-4-background-color{background-color: var(--wp--preset--color--blue-4) !important;}.has-blue-light-1-background-color{background-color: var(--wp--preset--color--blue-light-1) !important;}.has-blue-light-2-background-color{background-color: var(--wp--preset--color--blue-light-2) !important;}.has-blue-dark-1-background-color{background-color: var(--wp--preset--color--blue-dark-1) !important;}.has-blue-dark-2-background-color{background-color: var(--wp--preset--color--blue-dark-2) !important;}.has-purple-background-color{background-color: var(--wp--preset--color--purple) !important;}.has-purple-light-1-background-color{background-color: var(--wp--preset--color--purple-light-1) !important;}.has-green-background-color{background-color: var(--wp--preset--color--green) !important;}.has-teal-background-color{background-color: var(--wp--preset--color--teal) !important;}.has-turq-background-color{background-color: var(--wp--preset--color--turq) !important;}.has-red-background-color{background-color: var(--wp--preset--color--red) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-gray-100-border-color{border-color: var(--wp--preset--color--gray-100) !important;}.has-gray-200-border-color{border-color: var(--wp--preset--color--gray-200) !important;}.has-gray-300-border-color{border-color: var(--wp--preset--color--gray-300) !important;}.has-gray-400-border-color{border-color: var(--wp--preset--color--gray-400) !important;}.has-gray-500-border-color{border-color: var(--wp--preset--color--gray-500) !important;}.has-gray-600-border-color{border-color: var(--wp--preset--color--gray-600) !important;}.has-gray-700-border-color{border-color: var(--wp--preset--color--gray-700) !important;}.has-gray-800-border-color{border-color: var(--wp--preset--color--gray-800) !important;}.has-gray-900-border-color{border-color: var(--wp--preset--color--gray-900) !important;}.has-blue-1-border-color{border-color: var(--wp--preset--color--blue-1) !important;}.has-blue-2-border-color{border-color: var(--wp--preset--color--blue-2) !important;}.has-blue-3-border-color{border-color: var(--wp--preset--color--blue-3) !important;}.has-blue-4-border-color{border-color: var(--wp--preset--color--blue-4) !important;}.has-blue-light-1-border-color{border-color: var(--wp--preset--color--blue-light-1) !important;}.has-blue-light-2-border-color{border-color: var(--wp--preset--color--blue-light-2) !important;}.has-blue-dark-1-border-color{border-color: var(--wp--preset--color--blue-dark-1) !important;}.has-blue-dark-2-border-color{border-color: var(--wp--preset--color--blue-dark-2) !important;}.has-purple-border-color{border-color: var(--wp--preset--color--purple) !important;}.has-purple-light-1-border-color{border-color: var(--wp--preset--color--purple-light-1) !important;}.has-green-border-color{border-color: var(--wp--preset--color--green) !important;}.has-teal-border-color{border-color: var(--wp--preset--color--teal) !important;}.has-turq-border-color{border-color: var(--wp--preset--color--turq) !important;}.has-red-border-color{border-color: var(--wp--preset--color--red) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-small-normal-font-size{font-size: var(--wp--preset--font-size--small-normal) !important;}.has-normal-font-size{font-size: var(--wp--preset--font-size--normal) !important;}.has-mlarge-font-size{font-size: var(--wp--preset--font-size--mlarge) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-gallery.is-layout-flex){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}:where(.wp-block-gallery.is-layout-grid){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='dashicons-css' href='https://www.appsflyer.com/wp-includes/css/dashicons.min.css?ver=7.1.5' media='print' onload="this.media='all'" />
+<noscript><link rel='stylesheet' id='dashicons-css' href='https://www.appsflyer.com/wp-includes/css/dashicons.min.css?ver=7.1.5' media='all' />
+</noscript><link rel='stylesheet' id='af-marketo-forms-core-css' href='https://www.appsflyer.com/wp-content/plugins/af-marketo-forms-core/assets/css/frontend.css?ver=1.5.29' media='all' />
+<link rel='stylesheet' id='af-style-css' href='https://www.appsflyer.com/wp-content/themes/AF2020/assets/css/main.min.css?ver=2.200' media='' />
+<link rel='stylesheet' id='slick-css' href='https://www.appsflyer.com/wp-content/themes/AF2020/assets/css/vendors/slick.css?ver=2.200' media='all' />
+<link rel='stylesheet' id='hcb-style-css' href='https://www.appsflyer.com/wp-content/plugins/highlighting-code-block/build/css/hcb--light.css?ver=113090205' media='all' />
+<style id="hcb-style-inline-css">
+:root{--hcb--fz--base: 14px}:root{--hcb--fz--mobile: 13px}:root{--hcb--ff:Menlo, Consolas, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif}
+/*# sourceURL=hcb-style-inline-css */
+</style>
+<link rel='stylesheet' id='af-marketo-form-request_demo-css' href='https://www.appsflyer.com/wp-content/plugins/af-marketo-forms-core/assets/css/forms/request-demo/style.css?ver=1795408465' media='all' />
+<script id="wpml-cookie-js-extra">
+var wpml_cookies = {"wp-wpml_current_language":{"value":"en","expires":"Tue, 01 Dec 2026 07:02:05 GMT","maxAge":86400,"path":"/"}};
+//# sourceURL=wpml-cookie-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wpml-cookie-js" src="https://www.appsflyer.com/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js?ver=520000"></script>
+<script id="jquery-js" src="https://www.appsflyer.com/wp-content/themes/AF2020/assets/js/vendors/jquery.min.js?ver=1.311221"></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.appsflyer.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel='shortlink' href='https://www.appsflyer.com/?p=549948' />
+<meta name="generator" content="WPML ver:5.2.0 stt:59,1,3,28,29,65,45,2;" />
+<!-- Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/"},"headline":"Gaming app market benchmarks for Q3 2026","image":{"@type":"ImageObject","url":"https://www.appsflyer.com/wp-content/uploads/2026/11/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","width":1200,"height":630},"datePublished":"2026-11-05T13:38:39","dateModified":"2026-11-05T13:39:07","author":{"@type":"Person","name":"Nimfa Vivas","url":"https://www.appsflyer.com/blog/author/nimfa-vivas/"},"publisher":{"@type":"Organization","name":"AppsFlyer","logo":{"@type":"ImageObject","url":"https://www.appsflyer.com/wp-content/uploads/2020/08/appsflyer-logo.svg"}},"description":null}</script><!-- / Schema optimized by Schema Pro --><!-- Schema optimized by Schema Pro --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gaming app market benchmarks for Q3 2026","url":"https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/","description":null,"datePublished":"2026-11-05T13:38:39","dateModified":"2026-11-05T13:39:07","inLanguage":null,"image":{"@type":"ImageObject","url":"https://www.appsflyer.com/wp-content/uploads/2026/11/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","width":1200,"height":630},"thumbnailUrl":"https://www.appsflyer.com/wp-content/uploads/2026/11/55681.-Blog_-Summary-of-mobile-marketing-benchmarks-for-gaming_OG.png","author":{"@type":"Person","name":"Nimfa Vivas","url":"https://www.appsflyer.com/blog/author/nimfa-vivas/"},"publisher":{"@type":"Organization","name":"AppsFlyer","logo":{"@type":"ImageObject","url":"https://www.appsflyer.com/wp-content/uploads/2020/08/appsflyer-logo.svg"}},"isPartOf":{"@type":"WebSite","@id":"https://www.appsflyer.com"}}</script><!-- / Schema optimized by Schema Pro --><meta name="author" content="AppsFlyer" />			<style id="wpsp-style-frontend"></style>
+			<link rel="icon" href="https://www.appsflyer.com/wp-content/uploads/2025/11/cropped-54649.-New-Website-favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.appsflyer.com/wp-content/uploads/2025/11/cropped-54649.-New-Website-favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.appsflyer.com/wp-content/uploads/2025/11/cropped-54649.-New-Website-favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.appsflyer.com/wp-content/uploads/2025/11/cropped-54649.-New-Website-favicon-270x270.png" />
+<script>(function(){function p(){var m=document.querySelector('meta[name="viewport"]');if(!m||!m.content||m.content.indexOf("interactive-widget")!==-1)return;var c=m.content.trim().replace(/\s*,\s*$/,"");m.content=c+", interactive-widget=resizes-content";}p();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",p);})();</script>
+
+                                    <!-- OneTrust Cookies Consent Notice start for appsflyer.com. -->
+            <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"  type="text/javascript" charset="UTF-8" data-domain-script="251ecfae-fb3e-4dfb-a871-db1e2a4a1e51" data-document-language="true" async></script>
+                <script type="text/javascript">
+            const validGroup = 'C0004'
+            const isConsentGiven = (group) => OnetrustActiveGroups.includes(group)
+
+            // Tracker storage per OneTrust category, as observed on the live site (the OneTrust Cookie List is
+            // miscategorised). While a category has no consent, nothing its tags stored may stay — opt-out and
+            // implied-consent regions run trackers before any choice, so Reject has to clean up after them. Third-party cookies (IDE, MUID, LinkedIn…) live on
+            // other domains and can't be deleted from here — they just stop being renewed.
+            const trackerStorage = {
+                C0002: {
+                    cookies: [/^_ga(_|$)/, /^_gid$/, /^_gat/, /^ph_.+_posthog$/, /^mp_.+_mixpanel$/, /^_hj/],
+                    storage: [/^ph_.+_posthog$/, /^__ph_opt_in_out_/, /^mp_.+_mixpanel$/, /^__mpq_/]
+                },
+                C0004: {
+                    cookies: [/^_fbp$/, /^_gcl_/, /^_uet/, /^_rdt_uuid$/, /^_mkto_trk$/, /^_mpxl_guid$/, /^_vwo_/,
+                        /^_vis_opt_/, /^_omapp/, /^omSeen-/, /^li_/, /^afUserId$/, /^AF_SYNC$/],
+                    storage: [/^_uet/, /^_gcl_/, /^g2tracking$/, /^li_adsId$/, /^lastExternalReferrer/, /^omVisits/,
+                        /^pa(_enabled)?$/, /^vwoSn$/, /^AF_SESSION$/]
+                }
+            }
+            let previousGroups = null
+
+            // Expire the cookie on the host itself and on every parent domain it may have been set on.
+            const deleteCookie = (name) => {
+                const parts = location.hostname.split('.')
+                const domains = ['']
+                for (let i = 0; i < parts.length - 1; i++) {
+                    domains.push('; domain=.' + parts.slice(i).join('.'))
+                }
+                domains.forEach((domain) => {
+                    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain
+                })
+            }
+
+            const clearTrackerStorage = (groups) => {
+                const matches = (name, patterns) => patterns.some((pattern) => pattern.test(name))
+                const cookieNames = document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter(Boolean)
+                groups.forEach((group) => {
+                    const { cookies, storage } = trackerStorage[group]
+                    cookieNames.filter((name) => matches(name, cookies)).forEach(deleteCookie)
+                    for (const store of [window.localStorage, window.sessionStorage]) {
+                        Object.keys(store).filter((key) => matches(key, storage)).forEach((key) => store.removeItem(key))
+                    }
+                })
+            }
+
+            function OptanonWrapper() {
+                // Clear every non-consented category on each call, not only at the moment of withdrawal: scripts
+                // of the page being left can still write their IDs back before the reload below.
+                const deniedGroups = Object.keys(trackerStorage).filter((group) => !isConsentGiven(group))
+                const withdrawnGroups = previousGroups === null ? []
+                    : deniedGroups.filter((group) => previousGroups.includes(group))
+                previousGroups = OnetrustActiveGroups
+
+                try {
+                    clearTrackerStorage(deniedGroups)
+                } catch (e) {}
+
+                if (withdrawnGroups.length) {
+                    // Tags already running on this page would recreate what was just deleted — reload so
+                    // that only the consented ones start again.
+                    window.location.reload()
+                    return
+                }
+
+                let consentGiven = isConsentGiven(validGroup)
+
+                if (OneTrust.IsAlertBoxClosedAndValid()) {
+                    window._vwo_code.actionOnBasisOfState(consentGiven ? '1' : '2')
+                    consentGiven
+                        ? window.localStorage.setItem('isConsentGivenToVWO', 1)
+                        : window.localStorage.removeItem('isConsentGivenToVWO')
+
+                    // Handle cookie consent
+                    isCookiesAllowed = consentGiven ? 'true' : 'false'
+                    consentGiven ? initUtmHandlers() : initAfcHandlers()
+                } else {
+                    window._vwo_code.setFilterConfigAndApplyFilter({
+                        popupSelector: '#onetrust-banner-sdk',
+                        filterTime: 'best'
+                    })
+                }
+            }
+        </script>
+        <!-- OneTrust Cookies Consent Notice end for appsflyer.com -->
+    
+                <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-NQF37ZD');
+
+        </script>
+        <!-- End Google Tag Manager -->
+            
+    <!-- Guard against a DOM XSS in VWO's editor: its message listener injects event.data as a
+         <script> for any origin containing "vwo.com". That listener only loads in editor/preview
+         mode, triggered by a token in window.name or the _vwo_m/_wingify_m URL param that an
+         attacker can set. We strip those triggers unless the page was opened by a trusted
+         *.vwo.com origin, so the editor code never loads for an attacker. -->
+    <script>
+        (function () {
+            try {
+                var VWO_TOKENS = /_vis_editor|_vis_preview|_vis_heatmap|_wingify_preview|_vwo_cc/;
+                function openedByTrustedVwo() {
+                    try {
+                        if (!document.referrer) { return false; }
+                        var r = new URL(document.referrer);
+                        return r.protocol === 'https:' &&
+                            (r.hostname === 'vwo.com' || r.hostname.endsWith('.vwo.com'));
+                    } catch (e) { return false; }
+                }
+                if (!openedByTrustedVwo()) {
+                    if (window.name && VWO_TOKENS.test(window.name)) {
+                        window.name = '';
+                    }
+                    var search = window.location.search;
+                    if (search && /[?&](?:_vwo_m|_wingify_m)=/.test(search)) {
+                        var cleaned = search
+                            .replace(/([?&])(?:_vwo_m|_wingify_m)=[^&]*/g, '$1')
+                            .replace(/[?&]+$/, '')
+                            .replace(/&&+/g, '&')
+                            .replace(/\?&/, '?');
+                        history.replaceState(null, '', window.location.pathname + cleaned + window.location.hash);
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <script>
+        window._vwo_code=window._vwo_code||(function(){var account_id=751769,version=1.5,settings_tolerance=1000,library_tolerance=5000,use_existing_jquery=!1,is_spa=1,hide_element="",hide_element_style="opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important",f=!1,d=document,filterToleranceTimer,vwoCodeEl=d.querySelector("#vwoCode"),code={use_existing_jquery:function(){return use_existing_jquery},library_tolerance:function(){return library_tolerance},hide_element_style:function(){return"{"+hide_element_style+"}"},finish:function(){if(!f){f=!0;var a=d.getElementById("_vis_opt_path_hides");if(a)a.parentNode.removeChild(a);}},finished:function(){return f},load:function(a){var b=d.createElement("script");b.src=a;b.type="text/javascript";b.innerText;b.onerror=function(){_vwo_code.finish()};d.getElementsByTagName("head")[0].appendChild(b)},getVersion:function(){return version},getMatchedCookies:function(matchPattern){var matchedCookies=[];if(document.cookie){matchedCookies=document.cookie.match(matchPattern)||[]}
+                return matchedCookies},getCombinationCookie:function(){var matchedCookies=code.getMatchedCookies(/(?:^|;)\s?(_vis_opt_exp_\d+_combi=[^;$]*)/gi);matchedCookies=matchedCookies.map(function(cookie){try{var decodedCookie=decodeURIComponent(cookie);if(!/_vis_opt_exp_\d+_combi=(?:\d+,?)+\s*$/.test(decodedCookie)){return""}
+                return decodedCookie}catch(e){return""}});var combinations=[];matchedCookies.forEach(function(each){var cookiePair=each.match(/([\d,]+)/g);cookiePair&&combinations.push(cookiePair.join("-"))});return combinations.join("|")},init:function(){if(d.URL.indexOf("__vwo_disable__")>-1)return;window.settings_timer=setTimeout(function(){_vwo_code.finish();_vwo_code.removeLoaderAndOverlay()},settings_tolerance);var filterConfig=this.filterConfig;if(!filterConfig||filterConfig.filterTime==="balanced"){var a=d.createElement("style"),b=hide_element?hide_element+"{"+hide_element_style+"}":"",h=d.getElementsByTagName("head")[0];a.setAttribute("id","_vis_opt_path_hides");vwoCodeEl&&a.setAttribute("nonce",vwoCodeEl.nonce);a.setAttribute("type","text/css");if(a.styleSheet)a.styleSheet.cssText=b;else a.appendChild(d.createTextNode(b));h.appendChild(a)}
+                if(filterConfig&&filterConfig.filterTime==="early"){this.removeLoaderAndOverlay()}
+                var c=this.getCombinationCookie();this.load("https://dev.visualwebsiteoptimizer.com/j.php?a="+account_id+"&u="+encodeURIComponent(d.URL)+"&f="+
+                    +is_spa+"&vn="+version+(c?"&c="+c:""));return settings_timer},setFilterConfigAndApplyFilter:function(config){_vwo_code.isConsentPending=1;if(!config){return}
+                this.filterConfig=config;if(this.isNonLiveMode()){this.actionOnBasisOfState("1");return}
+                if(config.filterTolerance){_vwo_code.applyFilters(config);filterToleranceTimer=setTimeout(function(){_vwo_code.removeLoaderAndOverlay()},config.filterTolerance)}},actionOnBasisOfState:function(state){if(!state||window._vwo_settings_timer)return;var shouldClearAllIntervals;if(state==="1"){if(!_vwo_code.isConsentPending)hide_element="body";this.showLoader();window._vwo_settings_timer=_vwo_code.init();shouldClearAllIntervals=!0}else if(state==="2"){this.filterConfig=undefined;this.removeLoaderAndOverlay();shouldClearAllIntervals=!0}
+                if(shouldClearAllIntervals)clearTimeout(filterToleranceTimer);},showLoader:function(){var vwoOverlay=d.getElementsByClassName("vwo-overlay")[0];if(!vwoOverlay)return;var vwoContentLoader=d.createElement("div");vwoContentLoader.classList.add("vwo-content-loader");vwoOverlay.parentNode.insertBefore(vwoContentLoader,vwoOverlay.nextSibling)},applyFilters:function(config){var popup=d.querySelector(config.popupSelector);var popupZIndex;if(!popup&&d.getElementById("_vis_opt_overlay")){return}
+                var maxZIndex=2147483647;if(popup){var popupStyle=window.getComputedStyle(popup);popupZIndex=popupStyle.getPropertyValue("z-index");if(!popupZIndex||popupZIndex==="auto"){popupZIndex=maxZIndex}
+                    popup.style.zIndex=popupZIndex}
+                popupZIndex=popupZIndex||maxZIndex;var vwoFilter="position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: 100%; width: 100%; -webkit-filter: blur(5px); filter: blur(5px);  backdrop-filter: saturate(180%) blur(3px); -webkit-backdrop-filter: saturate(180%) blur(3px); z-index:"+(popupZIndex-1)+";",vwoLoaderCss=" .vwo-content-loader{ border: 16px solid #f3f3f3; border-top: 16px solid #3498db; border-radius: 50%; width: 90px; height: 90px; position: fixed; top: 50%; left: 50%; -webkit-transform: translate(-50%, -50%); -ms-transform: translate(-50%, -50%); transform: translate(-50%, -50%); animation: vwo-spin 2s linear infinite; z-index:"+(popupZIndex-1)+"; }"+"@keyframes vwo-spin { 0% { -webkit-transform: translate(-50%, -50%) rotate(0deg); transform: translate(-50%, -50%) rotate(0deg); } 100% { -webkit-transform: translate(-50%, -50%) rotate(360deg); transform: translate(-50%, -50%) rotate(360deg); } }";var overlayStyleTag=d.getElementById("_vis_opt_overlay"),overlayCSS=".vwo-overlay{"+vwoFilter+"}"+vwoLoaderCss;if(overlayStyleTag){if(overlayStyleTag.styleSheet){overlayStyleTag.styleSheet.cssText=overlayCSS}else{var _vwo_textNode=d.createTextNode(overlayCSS);overlayStyleTag.appendChild(_vwo_textNode);overlayStyleTag.removeChild(overlayStyleTag.childNodes[0])}}else{var a=d.createElement("style"),h=d.getElementsByTagName("head")[0],body=d.getElementsByTagName("body")[0];var vwoOverlay=d.createElement("div");vwoOverlay.classList.add("vwo-overlay");body.prepend(vwoOverlay);a.setAttribute("id","_vis_opt_overlay");a.setAttribute("type","text/css");if(a.styleSheet)a.styleSheet.cssText=overlayCSS;else a.appendChild(d.createTextNode(overlayCSS));h.appendChild(a)}
+                return!!popup},removeLoaderAndOverlay:function(){var overlay=d.getElementsByClassName("vwo-overlay");var loader=d.getElementsByClassName("vwo-content-loader");var overlayStyleTag=d.getElementById("_vis_opt_overlay");overlay&&(overlay=overlay[0])&&overlay.parentElement.removeChild(overlay);loader&&(loader=loader[0])&&loader.parentElement.removeChild(loader);overlayStyleTag&&overlayStyleTag.parentElement.removeChild(overlayStyleTag)},isNonLiveMode:function(accountId){var wName=window.name;if(!wName){return}
+                return((wName.indexOf("_vis_editor")>-1||wName.indexOf("_vis_preview_"+accountId)>-1||wName.indexOf("_vis_heatmap_"+accountId)>-1)&&"1")},};return code})();if(document.cookie.includes("OptanonConsent")&&document.cookie.includes("OptanonAlertBoxClosed")&&window.localStorage.getItem("isConsentGivenToVWO")){window._vwo_code.actionOnBasisOfState("1")}
+    </script>
+
+         
+</head>
+
+<body data-rsssl=1 class="wp-singular post-template-default single single-post postid-549948 single-format-standard wp-custom-logo wp-theme-AF2020  wp-schema-pro-2.12.5">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQF37ZD"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav id="main-nav" class="navbar--main navbar navbar-expand-md navbar-light sps sps--abv sps--learn-section">
+    <div class="container-fluid px-0">
+        <div class="main-nav__inner-container" data-target="nav-holder main-nav">
+        <div class="holder-mobile-brand-back">
+            <a class="navbar-brand" href="https://www.appsflyer.com" data-af-track="Logo"></a>
+            <span class="back-btn">
+                <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M5.89745 1.13859C6.1171 1.35827 6.11708 1.71443 5.8974 1.93409L2.89422 4.93691H12.4638C12.7744 4.93691 13.0263 5.18875 13.0263 5.49941C13.0263 5.81007 12.7744 6.06191 12.4638 6.06191H2.88991C3.13149 6.30439 3.40163 6.57541 3.67908 6.85354C4.59283 7.76952 5.57964 8.75628 5.89172 9.0596C6.1145 9.27612 6.11957 9.63224 5.90305 9.85502C5.68653 10.0778 5.33041 10.0829 5.10763 9.86635C4.78759 9.55529 3.79261 8.56028 2.88262 7.64807C2.42652 7.19086 1.9902 6.75288 1.66793 6.42921L1.13735 5.89614C0.918666 5.67629 0.91911 5.32089 1.13839 5.10164L5.10195 1.13854C5.32164 0.918888 5.67779 0.918909 5.89745 1.13859Z" fill="#171717"/>
+                </svg>
+                Back            </span>
+        </div>
+        <div class="mobile-wrapper"  data-target="nav-holder main-nav">
+                            
+                <a  itemprop="url" 
+                    class="btn btn-tertiary login-mobile"
+                    href="https://hq1.appsflyer.com/auth/login"
+                    id=""
+                    data-aft="login"
+                    data-af-track="Login"
+                    data-aft-block="main-nav"
+                    target="_blank">
+                        <i class="icon-login-new">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.18141 6.90843C8.18141 5.89568 8.58373 4.92441 9.29985 4.20828C10.016 3.49216 10.9872 3.08984 12 3.08984C13.0128 3.08984 13.984 3.49216 14.7002 4.20828C15.4163 4.92441 15.8186 5.89568 15.8186 6.90843C15.8186 7.92119 15.4163 8.89246 14.7002 9.60858C13.984 10.3247 13.0128 10.727 12 10.727C10.9872 10.727 10.016 10.3247 9.29985 9.60858C8.58373 8.89246 8.18141 7.92119 8.18141 6.90843ZM5.0001 18.8776C5.02872 17.04 5.77879 15.2873 7.08841 13.9979C8.39804 12.7085 10.1622 11.9858 12 11.9858C13.8378 11.9858 15.602 12.7085 16.9116 13.9979C18.2212 15.2873 18.9713 17.04 18.9999 18.8776C19.0021 19.0013 18.9682 19.123 18.9023 19.2277C18.8365 19.3325 18.7415 19.4157 18.6291 19.4673C16.5494 20.4209 14.2879 20.913 12 20.9099C9.63587 20.9099 7.38969 20.394 5.37093 19.4673C5.25848 19.4157 5.16352 19.3325 5.09766 19.2277C5.03179 19.123 4.99789 19.0013 5.0001 18.8776Z" fill="#171717"/>
+                            </svg>
+                        </i>
+                        <span class="login-text">
+                            Login                        </span>
+                </a>
+                    
+            <button id="navbar-toggler" class="navbar-toggler hamburger" type="button" data-toggle="on"
+                aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div id="nav-holder" class="nav-holder flex-column flex-md-row pt-70 pt-md-0 px-md-0 navbar-collapse">
+                    <ul class="main-nav__holder navbar-nav list-style-none mr-md-auto" 
+            itemscope itemtype="https://schema.org/SiteNavigationElement" 
+            role="menu">
+                    <li itemprop="name" 
+            role="menuitem" 
+            class="menu-item menu-item-type-custom menu-item-object-custom nav-item mega-parent">
+            
+            <a itemprop="url" 
+               title="Products" 
+               class="nav-link nav-link nav-link--en"
+                              href="#">
+                Products            </a>
+
+                    <div class="hover-bridge"></div>
+        <nav class="mega-menu flex-column fixed-top pb-md-0 px-md-20" 
+             data-mega-nav-id="products">
+             <div class="mega-menu__container d-md-block container-fluid">
+                <div class="mega-menu__content d-flex flex-column flex-md-row justify-content-between px-0 align-items-start">             
+                    <h2 class="mega-menu__content-title mega-menu__column-title--mobile d-md-none">
+                        Products                    </h2>
+                    <div class="mega-menu__columns">
+                                    <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/products/measurement/" data-af-track="Products - Measurement Suite">Measurement <span class="mega-menu__column-title-end">Suite<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/mobile-attribution/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Mobile Attribution">
+                Mobile Attribution            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/web-attribution/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Web Attribution">
+                Web Attribution            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/ctv-attribution/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - CTV Attribution">
+                CTV Attribution            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/pc-console-attribution/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - PC &amp; Console Attribution">
+                PC &amp; Console Attribution            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/cross-platform-measurement/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Cross-Platform Measurement">
+                Cross-Platform Measurement            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/roi-measurement/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - ROI Measurement">
+                ROI Measurement            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/marketing-analytics/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Marketing Analytics">
+                Marketing Analytics            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/incrementality/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Incrementality">
+                Incrementality            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/creative-optimization/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Creative Optimization">
+                Creative Optimization            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/audience-segmentation/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Audience Segmentation">
+                Audience Segmentation            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/fraud-protection/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Fraud Protection">
+                Fraud Protection            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/measurement/product-analytics/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Measurement Suite - Product Analytics">
+                Product Analytics            </a>
+        </li>
+                        </ul>
+            </div>
+                        <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/products/deep-linking/" data-af-track="Products - Deep Linking Suite">Deep Linking <span class="mega-menu__column-title-end">Suite<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/web-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Web-to-App">
+                Web-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/qr-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - QR-to-App">
+                QR-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/email-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Email-to-App">
+                Email-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/text-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Text-to-App">
+                Text-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/referral-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Referral-to-App">
+                Referral-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/social-to-app/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Social-to-App">
+                Social-to-App            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/deferred-deep-linking/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Deferred Deep Linking">
+                Deferred Deep Linking            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/deep-linking/link-management/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Deep Linking Suite - Link Management">
+                Link Management            </a>
+        </li>
+                        </ul>
+            </div>
+                        <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/products/data-collaboration/" data-af-track="Products - Data Collaboration Suite">Data Collaboration <span class="mega-menu__column-title-end">Suite<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/data-collaboration/data-management/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Data Collaboration Suite - Data Management">
+                Data Management            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/data-collaboration/audience-activation/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Data Collaboration Suite - Audience Activation">
+                Audience Activation            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/data-collaboration/retail-media-measurement/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Data Collaboration Suite - Retail Media Measurement">
+                Retail Media Measurement            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/data-collaboration/signal-hub/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Data Collaboration Suite - Signal Hub">
+                Signal Hub            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/data-collaboration/data-clean-room/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Data Collaboration Suite - Data Clean Room">
+                Data Clean Room            </a>
+        </li>
+                        </ul>
+            </div>
+                        <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/products/agentic-ai/" data-af-track="Products - Agentic AI Suite">Agentic AI <span class="mega-menu__column-title-end">Suite<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/agentic-ai/ai-agents-hub/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Agentic AI Suite - Agent Hub">
+                Agent Hub            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/agentic-ai/mcp/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Agentic AI Suite - MCP">
+                MCP            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/products/agentic-ai/ai-assistant/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Products - Agentic AI Suite - AI Assistant">
+                AI Assistant            </a>
+        </li>
+                        </ul>
+            </div>
+                                </div>
+                            <div class="mega-menu__col--featured">
+            <h4 class="mega-menu__col--featured-title">
+                Featured            </h4>
+            <ul class="mega-menu__col--featured-list">
+                        <li class="mega-menu__col--featured-item">
+            <a href="https://www.appsflyer.com/interactive-product-tours/" 
+               target="_self" 
+               class="mega-menu__col--featured-link"
+               data-af-track="Products - Featured - Product tours">
+                <img width="1" height="1" src="https://www.appsflyer.com/wp-content/uploads/2025/11/slot-content-6-1.svg" class="attachment-full size-full" alt="" decoding="async" />Product tours            </a>
+        </li>
+                <li class="mega-menu__col--featured-item">
+            <a href="https://www.appsflyer.com/product-news/" 
+               target="_self" 
+               class="mega-menu__col--featured-link"
+               data-af-track="Products - Featured - Product news">
+                <img width="1" height="1" src="https://www.appsflyer.com/wp-content/uploads/2025/11/slot-content-8-1.svg" class="attachment-full size-full" alt="" decoding="async" />Product news            </a>
+        </li>
+                <li class="mega-menu__col--featured-item">
+            <a href="https://www.appsflyer.com/products/enterprise-grade-security" 
+               target="_self" 
+               class="mega-menu__col--featured-link"
+               data-af-track="Products - Featured - Enterprise-Grade Security">
+                <img width="48" height="48" src="https://www.appsflyer.com/wp-content/uploads/2025/12/typetype7.svg" class="attachment-full size-full" alt="icon enterprise grade security" decoding="async" />Enterprise-Grade Security            </a>
+        </li>
+                    </ul>
+        </div>
+                        </div>
+            </div>
+        </nav>
+                </li>
+                <li itemprop="name" 
+            role="menuitem" 
+            class="menu-item menu-item-type-custom menu-item-object-custom nav-item mega-parent">
+            
+            <a itemprop="url" 
+               title="Solutions" 
+               class="nav-link nav-link nav-link--en"
+                              href="#">
+                Solutions            </a>
+
+                    <div class="hover-bridge"></div>
+        <nav class="mega-menu flex-column fixed-top pb-md-0 px-md-20" 
+             data-mega-nav-id="solutions">
+             <div class="mega-menu__container d-md-block container-fluid">
+                <div class="mega-menu__content d-flex flex-column flex-md-row justify-content-between px-0 align-items-start">             
+                    <h2 class="mega-menu__content-title mega-menu__column-title--mobile d-md-none">
+                        Solutions                    </h2>
+                    <div class="mega-menu__columns">
+                                    <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/solutions/industry/" data-af-track="Solutions - By Industry">By <span class="mega-menu__column-title-end">Industry<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/games/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Gaming">
+                Gaming            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/finance/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Finance">
+                Finance            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/ecommerce/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - eCommerce">
+                eCommerce            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/entertainment/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Entertainment">
+                Entertainment            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/food-drink/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Food and drink">
+                Food and drink            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/health-fitness/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Health and fitness">
+                Health and fitness            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/travel-local/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Travel and local">
+                Travel and local            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/subscription-apps/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Industry - Subscription apps">
+                Subscription apps            </a>
+        </li>
+                        </ul>
+            </div>
+                        <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                        <a href="https://www.appsflyer.com/solutions/goal" data-af-track="Solutions - By Goal">By <span class="mega-menu__column-title-end">Goal<svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5197 13.6461C11.2253 14.0055 11.285 14.5299 11.653 14.8174C12.0209 15.1049 12.5579 15.0467 12.8523 14.6873L16.0522 10.7809C16.2386 10.5534 16.3321 10.2781 16.3327 10.0027L16.3327 10.0001L16.3327 9.99735C16.3321 9.72194 16.2386 9.44668 16.0522 9.21916L12.8523 5.31278C12.5579 4.9534 12.0209 4.89513 11.653 5.18264C11.285 5.47015 11.2253 5.99456 11.5197 6.35394L13.8238 9.16672L5.44379 9.16672C5.01424 9.16672 4.66602 9.53981 4.66602 10.0001C4.66602 10.4603 5.01424 10.8334 5.44379 10.8334L13.8237 10.8334L11.5197 13.6461Z" fill="#171717"/></svg></span></a>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/user-acquisition-roas/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Goal - User acquisition and ROAS">
+                User acquisition and ROAS            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/customer-retention-ltv" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Goal - Customer retention and LTV">
+                Customer retention and LTV            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/omnichannel-media-buying" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Goal - Omnichannel media buying">
+                Omnichannel media buying            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/creative-strategy" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Goal - Creative strategy">
+                Creative strategy            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/media-selling-monetization" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - By Goal - Media selling and monetization">
+                Media selling and monetization            </a>
+        </li>
+                        </ul>
+            </div>
+                        <div class="mega-menu__column">
+                <span class="mega-menu__column-title mega-menu__column-title--with-arrow">
+                    
+                                            <span class="no-link-title">
+                            Partnerships                        </span>
+                                    </span>
+                <ul class="mega-menu__column-list list-style-none">
+                            <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/partners/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - Partnerships - Tech and media partners">
+                Tech and media partners            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/agencies/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - Partnerships - Agencies">
+                Agencies            </a>
+        </li>
+                <li class="mega-menu__column-item">
+            <a href="https://www.appsflyer.com/solutions/aws/" 
+               target="_self" 
+               class="mega-menu__column-link"
+               data-af-track="Solutions - Partnerships - AWS">
+                AWS            </a>
+        </li>
+                        </ul>
+            </div>
+                                </div>
+                            <div class="mega-menu__col--featured">
+            <h4 class="mega-menu__col--featured-title">
+                Featured            </h4>
+            <ul class="mega-menu__col--featured-list">
+                        <li class="mega-menu__col--featured-item">
+            <a href="https://www.appsflyer.com/interactive-product-tours/" 
+               target="_self" 
+               class="mega-menu__col--featured-link"
+               data-af-track="Solutions - Featured - Product tours">
+                <img width="1" height="1" src="https://www.appsflyer.com/wp-content/uploads/2025/11/slot-content-6-1.svg" class="attachment-full size-full" alt="" decoding="async" />Product tours            </a>
+        </li>
+                <li class="mega-menu__col--featured-item">
+            <a href="https://www.appsflyer.com/solutions/enterprise/" 
+               target="_self" 
+      

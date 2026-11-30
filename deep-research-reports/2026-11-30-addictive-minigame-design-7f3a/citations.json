@@ -1,0 +1,893 @@
+{
+  "schema_version": "2.1",
+  "total_citations": 110,
+  "citations": [
+    {
+      "index": 1,
+      "id": "appstore_zhuadae_2026",
+      "url": "https://apps.apple.com/cn/app/id6475341440",
+      "title": "抓大鹅 App - App Store（官方介绍与用户评价）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 2,
+      "id": "techplanet_sina_2025",
+      "url": "https://k.sina.cn/article_2177386743_81c848f700101b6pe.html?from=news",
+      "title": "疯狂的小游戏：2周开发，成本10万，月入4亿叫板《原神》（Tech星球）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 3,
+      "id": "douyin_sidebar_retention_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/-retention/sidebar",
+      "title": "「必接」侧边栏复访能力 - 抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 4,
+      "id": "wikipedia_bbd",
+      "url": "https://en.wikipedia.org/wiki/Block_Breaker_Deluxe",
+      "title": "Block Breaker Deluxe — Wikipedia",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 5,
+      "id": "xinzhoukan_zhuadae_2024",
+      "url": "https://finance.sina.cn/tech/2024-05-23/detail-inawemws8023253.d.html?vt=4",
+      "title": "前年拒绝《羊了个羊》的人，栽到这只鹅身上（新周刊，新浪财经科技频道转载）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 6,
+      "id": "jba_urge_2020",
+      "url": "https://doi.org/10.1556/2006.2020.00070",
+      "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games (Journal of Behavioral Addictions)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 7,
+      "id": "jgs_candy_nearmiss_2017",
+      "url": "https://doi.org/10.1007/s10899-016-9633-7",
+      "title": "The Candy Crush Sweet Tooth: How “Near-misses” in Candy Crush Increase Frustration, and the Urge to Continue Gameplay (Journal of Gambling Studies)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 8,
+      "id": "ijgs_vrr_rewards_2014",
+      "url": "https://doi.org/10.17083/ijsg.v1i4.47",
+      "title": "The Use of Player-centered Positive Reinforcement to Schedule In-game Rewards Increases Enjoyment and Performance in a Serious Game (International Journal of Serious Games)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 9,
+      "id": "douyin_behavior_2025",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+      "title": "小游戏行为规范_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 10,
+      "id": "wechat_rules_2026",
+      "url": "https://developers.weixin.qq.com/minigame/product/",
+      "title": "微信小程序平台运营规范（含小游戏特别规范）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 11,
+      "id": "gabrielecirulli_2048_manager_2024",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L17-L89",
+      "title": "gabrielecirulli/2048 — game_manager.js @478b6ec",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 12,
+      "id": "daily_games_key_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/dailyKey.ts#L3-L29",
+      "title": "Daily Games — dailyKey.ts @40ce615",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 13,
+      "id": "hextris_wavegen_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/wavegen.js#L1-L80",
+      "title": "Hextris — wavegen.js @3f4847d",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 14,
+      "id": "wechat_login_doc_2026",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html",
+      "title": "微信开放文档 — 小程序登录凭证校验",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 15,
+      "id": "cpb_harmonious_obsessive_2009",
+      "url": "https://doi.org/10.1089/cpb.2009.0083",
+      "title": "Having to versus Wanting to Play: Background and Consequences of Harmonious versus Obsessive Engagement in Video Games (CyberPsychology & Behavior)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 16,
+      "id": "eit_badges_leaderboards_2022",
+      "url": "https://doi.org/10.1007/s10639-022-10983-z",
+      "title": "Comparing the effectiveness of badges and leaderboards on academic performance and motivation of students in fully versus partially gamified online physics classes (Education and Information Technologies)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 17,
+      "id": "arxiv_quantum_moves_2017",
+      "url": "https://arxiv.org/abs/1707.03704",
+      "title": "Leaderboard Effects on Player Performance in a Citizen Science Game (arXiv / Proceedings of ACSW 2017)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 18,
+      "id": "scirep_lootbox_null_2022",
+      "url": "https://doi.org/10.1038/s41598-022-21222-3",
+      "title": "No effect of short term exposure to gambling like reward systems on post game risk taking (Scientific Reports)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 19,
+      "id": "zhongxinjingwei_tojoyun_2024",
+      "url": "https://tojoyun.com/news/zixun/6743e33f0529be44f37dbc10",
+      "title": "《羊了个羊》《砖了个砖》们，一年揽入200亿（中新经纬）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 20,
+      "id": "hnwuxiang_zombie_2026",
+      "url": "https://www.hnwuxiang.com/hnsy04/192340.html",
+      "title": "向僵尸开炮下载_向僵尸开炮安卓版下载 - 五祥安卓网",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 21,
+      "id": "foxora_appstore_2025",
+      "url": "https://apps.apple.com/us/app/foxora-endless-jump-climb/id6794814509",
+      "title": "Foxora: Endless Jump Climb — App Store",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 22,
+      "id": "taptap_jxdq_review",
+      "url": "https://www.taptap.cn/app/838251/review",
+      "title": "极限打撤：弹珠打砖块 — TapTap 评价",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 23,
+      "id": "daily_games_readme_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L3-L31",
+      "title": "Daily Games — README.md @40ce615",
+      "quality": "primary",
+      "aliases": [
+        "daily_games_catalog_2026",
+        "daily_games_scoring_2026"
+      ]
+    },
+    {
+      "index": 24,
+      "id": "tap_tower_appstore_2025",
+      "url": "https://apps.apple.com/us/app/tap-tower-game/id6761689738",
+      "title": "Tap Tower Game — App Store",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 25,
+      "id": "pocketgamer_bbd_2006",
+      "url": "https://www.pocketgamer.com/block-breaker-deluxe/review/",
+      "title": "Block Breaker Deluxe Review (Java, by John Thomson) — Pocket Gamer",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 26,
+      "id": "pocketgamer_bbd_2008",
+      "url": "https://www.pocketgamer.com/block-breaker-deluxe/review-3243/",
+      "title": "Block Breaker Deluxe Review (N-Gage, by Stuart Dredge) — Pocket Gamer",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 27,
+      "id": "bocaletto_arkanoid_readme_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/README.md#L17-L22",
+      "title": "Arkanoid — README.md @e9b1317",
+      "quality": "primary",
+      "aliases": [
+        "bocaletto_arkanoid_readme_features_2025"
+      ]
+    },
+    {
+      "index": 28,
+      "id": "taptap_wulidongqiu",
+      "url": "https://www.taptap.cn/app/73380/review",
+      "title": "物理弹球 — TapTap 评价",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 29,
+      "id": "baike_zombie_2026",
+      "url": "https://baike.baidu.com/item/%E5%90%91%E5%83%B5%E5%B0%B8%E5%BC%80%E7%82%AE/68240253",
+      "title": "向僵尸开炮 - 百度百科（词条收录玩法、模式、版本更新与荣誉记录）",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 30,
+      "id": "appstore_pinout",
+      "url": "https://apps.apple.com/us/app/pinout/id1108417718",
+      "title": "PinOut! — App Store（含版本历史与评价）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 31,
+      "id": "reddit_pinout_2017",
+      "url": "https://www.reddit.com/r/iosgaming/comments/5zb7a2/pinout_review/",
+      "title": "PinOut! review — r/iosgaming",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 32,
+      "id": "appstore_williams_pinball",
+      "url": "https://apps.apple.com/us/app/williams-pinball/id1406370101",
+      "title": "Williams™ Pinball — App Store（含评价）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 33,
+      "id": "daily_games_seed_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/seededRandom.ts#L9-L55",
+      "title": "Daily Games — seededRandom.ts @40ce615",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 34,
+      "id": "x_deckbuilder_2026",
+      "url": "https://x.com/FablessBridge/status/2127130689636303083",
+      "title": "Deckbuilder: Startup Roguelike introduction",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 35,
+      "id": "taptap_jxdq_app",
+      "url": "https://www.taptap.cn/app/838251",
+      "title": "极限打撤：弹珠打砖块 — TapTap 官方页",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 36,
+      "id": "weixin_ranklist_doc_2026",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ranklist.html",
+      "title": "排行榜 - 微信小游戏官方文档",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 37,
+      "id": "gabrielecirulli_2048_storage_2024",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/local_storage_manager.js#L21-L63",
+      "title": "gabrielecirulli/2048 — local_storage_manager.js @478b6ec",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 38,
+      "id": "youxikezhan_2026_09_netease",
+      "url": "https://m.163.com/dy/article/L980NOS305466ZM9.html",
+      "title": "9月小游戏百强榜：微信畅销榜零新游，抖音热玩榜10款新品（游戏客栈月度榜单，网易号「游娱fan」转载；数据来源：引力引擎/Insightrackr）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 39,
+      "id": "youxikezhan_2026_04_xueqiu",
+      "url": "https://xueqiu.com/8980528183/389273779",
+      "title": "2026年4月小游戏百强榜（游戏客栈月度榜单，经雪球用户转载；数据来源：引力引擎/Insightrackr）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 40,
+      "id": "nyt_games_appstore_2025",
+      "url": "https://apps.apple.com/us/app/nyt-games-wordle-crossword/id307569751",
+      "title": "NYT Games: Wordle & Crossword — App Store",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 41,
+      "id": "snp_challenge_enjoyment_2018",
+      "url": "https://doi.org/10.1080/20009011.2018.1474668",
+      "title": "Being enjoyably challenged is the key to an enjoyable gaming experience: an experimental approach in a first-person shooter game (Socioaffective Neuroscience & Psychology)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 42,
+      "id": "ijio_puzzle_personalization_2024",
+      "url": "https://doi.org/10.1016/j.ijindorg.2024.103128",
+      "title": "Personalized content, engagement, and monetization in a mobile puzzle game (International Journal of Industrial Organization)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 43,
+      "id": "bilibili_mbb_2021",
+      "url": "https://www.bilibili.com/video/BV1gL4y1H7cu",
+      "title": "解压弹球打砖块小游戏 Many Bricks Breaker 108关通关实录 — B站",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 44,
+      "id": "chi_pcg_2014",
+      "url": "https://doi.org/10.1145/2556288.2557341",
+      "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 45,
+      "id": "ijhcs_idle_games_2018",
+      "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+      "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 46,
+      "id": "wechat_privacy_2026",
+      "url": "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+      "title": "小游戏隐私合规开发指南",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 47,
+      "id": "state_council_2023_regulation",
+      "url": "https://www.gov.cn/zhengce/content/202310/content_6911288.htm",
+      "title": "未成年人网络保护条例（国务院令第766号）_中国政府网",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 48,
+      "id": "jcr_streaks_2022",
+      "url": "https://doi.org/10.1093/jcr/ucac029",
+      "title": "On or Off Track: How (Broken) Streaks Affect Consumer Decisions (Journal of Consumer Research)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 49,
+      "id": "jmr_gamification_engagement_2024",
+      "url": "https://doi.org/10.1177/00222437241275927",
+      "title": "Driving Mobile App User Engagement Through Gamification (Journal of Marketing Research)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 50,
+      "id": "gravityswitch_loader_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/game/levels/levelLoader.ts#L23-L54",
+      "title": "GravitySwitch — levelLoader.ts @c8f3915",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 51,
+      "id": "gravityswitch_random_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/utils/random.ts#L23-L31",
+      "title": "GravitySwitch — random.ts @c8f3915",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 52,
+      "id": "gravityswitch_player_store_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/state/playerStore.ts#L105-L167",
+      "title": "GravitySwitch — playerStore.ts @c8f3915",
+      "quality": "primary",
+      "aliases": [
+        "gravityswitch_daily_store_2026"
+      ]
+    },
+    {
+      "index": 53,
+      "id": "hn_intermittent_reward_2024",
+      "url": "https://news.ycombinator.com/item?id=39771488",
+      "title": "Ask HN: How are you using Intermittent Reward? (or why you ought to try it) — Hacker News 讨论",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 54,
+      "id": "jgs_rare_lootbox_2019",
+      "url": "https://doi.org/10.1007/s10899-019-09913-5",
+      "title": "Rare Loot Box Rewards Trigger Larger Arousal and Reward Responses, and Greater Urge to Open More Loot Boxes (Journal of Gambling Studies)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 55,
+      "id": "metacritic_bb3",
+      "url": "https://www.metacritic.com/game/block-breaker-3-unlimited/details/",
+      "title": "Block Breaker 3 Unlimited details — Metacritic",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 56,
+      "id": "im_social_continuance_2021",
+      "url": "https://doi.org/10.1016/j.im.2021.103452",
+      "title": "Online social games: The effect of social comparison elements on continuance behaviour (Information & Management)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 57,
+      "id": "rsos_play_wellbeing_2021",
+      "url": "https://doi.org/10.1098/rsos.202049",
+      "title": "Video game play is positively correlated with well-being (Royal Society Open Science)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 58,
+      "id": "dataeye_douyin_eco_2025",
+      "url": "https://new.qq.com/rain/a/20251222A06JBR00",
+      "title": "流水、DAU、内容场景带流水和作者数增长！抖音小游戏最新数据藏着哪些机会？（DataEye）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 59,
+      "id": "appstore_bricksballcrusher",
+      "url": "https://apps.apple.com/us/app/bricks-ball-crusher/id1473232934",
+      "title": "Bricks Ball Crusher — App Store",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 60,
+      "id": "dataeye_2024_report_sohu",
+      "url": "https://m.sohu.com/a/889425063_121838586/",
+      "title": "2024年小游戏数据观察报告-DataEye研究院",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 61,
+      "id": "huxiu_wechat_iaa_2024",
+      "url": "https://m.163.com/dy/article/J0U2O33K051188EA.html?spss=dy_author",
+      "title": "微信算是碰上硬茬了（虎嗅商业消费组，2024-04-29）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 62,
+      "id": "appsflyer_benchmarks_2026",
+      "url": "https://www.appsflyer.com/?p=549948",
+      "title": "Gaming App Benchmarks Q3 2026: CPI, Retention & Spend",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 63,
+      "id": "xianjianwendao_zhuadae_2026",
+      "url": "https://ai.xianjianwendao.com/kb/tracking/games/850ab329bf00a915",
+      "title": "抓大鹅 · 热点追踪 · 游戏研究所pro（AI 聚合快照页，数值随时间漂移）",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 64,
+      "id": "wechat_rank_2026",
+      "url": "https://xiaoyouxi.qq.com/rankdetail/4.html",
+      "title": "小游戏畅玩榜 — 微信小游戏官方榜单",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 65,
+      "id": "fazhiribao_zjol_2023",
+      "url": "https://china.zjol.com.cn/gnxw/202305/t20230519_25757010.shtml?mode=m2pc",
+      "title": "小游戏里广告泛滥暗藏各种陷阱（法治日报）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 66,
+      "id": "ijmah_perceived_addictiveness_2018",
+      "url": "https://doi.org/10.1007/s11469-018-9897-5",
+      "title": "Perceived Addictiveness of Smartphone Games: A Content Analysis of Game Reviews by Players (International Journal of Mental Health and Addiction)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 67,
+      "id": "jgs_nearmiss_review_2017",
+      "url": "https://doi.org/10.1007/s10899-017-9688-0",
+      "title": "The Effect of Losses Disguised as Wins and Near Misses in Electronic Gaming Machines: A Systematic Review (Journal of Gambling Studies)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 68,
+      "id": "neuron_nearmiss_2009",
+      "url": "https://doi.org/10.1016/j.neuron.2008.12.031",
+      "title": "Gambling Near-Misses Enhance Motivation to Gamble and Recruit Win-Related Brain Circuitry (Neuron)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 69,
+      "id": "hal_enjoyment_meta_2023",
+      "url": "https://hal.science/hal-04110722",
+      "title": "Player Enjoyment in Video Games: A Systematic Review and Meta-analysis of the Effects of Game Design Choices",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 70,
+      "id": "psyarxiv_dda_2d_2020",
+      "url": "https://doi.org/10.31234/osf.io/x9cwt",
+      "title": "Performance-based dynamic difficulty adjustment and player experience in a 2D video game: a controlled experiment (PsyArXiv 预印本，2021 年被作者撤回，仅摘要可核)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 71,
+      "id": "jmir_dda_exergame_2021",
+      "url": "https://doi.org/10.2196/25771",
+      "title": "User Experience With Dynamic Difficulty Adjustment Methods for an Affective Exergame: Comparative Laboratory-Based Study (JMIR Serious Games)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 72,
+      "id": "rgp_motivational_model_2010",
+      "url": "https://doi.org/10.1037/a0019440",
+      "title": "A Motivational Model of Video Game Engagement (Review of General Psychology)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 73,
+      "id": "mp_need_satisfaction_2012",
+      "url": "https://doi.org/10.1080/15213269.2012.673850",
+      "title": "Need Satisfaction Supportive Game Features as Motivational Determinants: An Experimental Study of a Self-Determination Theory Guided Exergame (Media Psychology)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 74,
+      "id": "bit_need_frustration_2021",
+      "url": "https://doi.org/10.1080/0144929X.2021.1928753",
+      "title": "Need frustration in online video games (Behaviour and Information Technology)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 75,
+      "id": "gc_nine_ways_play_2010",
+      "url": "https://doi.org/10.1177/1555412010391089",
+      "title": "At Least Nine Ways to Play: Approaching Gamer Mentalities (Games and Culture)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 76,
+      "id": "rsos_adolescents_lootbox_2019",
+      "url": "https://doi.org/10.1098/rsos.190049",
+      "title": "Adolescents and loot boxes: links with problem gambling and motivations for purchase (Royal Society Open Science)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 77,
+      "id": "rsos_lootbox_part1_2023",
+      "url": "https://doi.org/10.1098/rsos.231045",
+      "title": "Exploring the relationships between psychological variables and loot box engagement, part 1: pre-registered hypotheses (Royal Society Open Science)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 78,
+      "id": "ecr_passion_netnography_2024",
+      "url": "https://doi.org/10.1007/s10660-024-09886-7",
+      "title": "A dualistic approach to harmonious and obsessive passion: The impact of game mechanics on mobile gaming engagement (Electronic Commerce Research)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 79,
+      "id": "gc_gamification_not_working_2024",
+      "url": "https://doi.org/10.1177/15554120241228125",
+      "title": "Gamification is not Working: Why? (Games and Culture)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 80,
+      "id": "li_rewards_beyond_2024",
+      "url": "https://doi.org/10.1016/j.learninstruc.2024.102056",
+      "title": "The role of rewards in motivation—Beyond dichotomies (Learning and Instruction)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 81,
+      "id": "bjet_rewards_rct_2023",
+      "url": "https://doi.org/10.1111/bjet.13361",
+      "title": "Intangible rewards versus tangible rewards in gamified online learning (British Journal of Educational Technology)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 82,
+      "id": "x_vjeux_2026",
+      "url": "https://x.com/Vjeux/status/2126048346829959660",
+      "title": "Vjeux on AI turning a pixel puzzle into a casino-like game",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 83,
+      "id": "crr_leaderboard_quartile_2018",
+      "url": "https://doi.org/10.1080/08824096.2018.1525352",
+      "title": "Social Comparisons and Need Fulfillment: Interpreting Video Game Enjoyment in the Context of Leaderboards (Communication Research Reports)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 84,
+      "id": "ijsg_leaderboard_traits_2024",
+      "url": "https://doi.org/10.17083/ijsg.v11i4.794",
+      "title": "Exploring the Impact of Player Traits on the Leaderboard Experience in a Digital Maths Game (International Journal of Serious Games)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 85,
+      "id": "ijmah_female_gamers_harassment_2018",
+      "url": "https://doi.org/10.1007/s11469-018-9962-0",
+      "title": "Female Gamers' Experience of Online Harassment and Social Support in Online Gaming: A Qualitative Study (International Journal of Mental Health and Addiction)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 86,
+      "id": "reddit_bbr_ads_2025",
+      "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1mh840u/announcement_changes_to_adverts/",
+      "title": "ANNOUNCEMENT: Changes to adverts — r/BricksBreakerRPG（开发者本人）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 87,
+      "id": "reddit_bbr_ads_2026",
+      "url": "https://www.reddit.com/r/BricksBreakerRPG/comments/1srlmn6/new_intrusive_ads/",
+      "title": "New Intrusive Ads? — r/BricksBreakerRPG",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 88,
+      "id": "heimao_37shouyou_2026",
+      "url": "http://hainan.tousu.sina.cn/company/view/?couid=5105260413",
+      "title": "37手游 - 315黑猫投诉商家页（新浪旗下消费者服务平台，投诉为用户自发提交、未经司法或监管裁定）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 89,
+      "id": "cocos_ball_sort_fail_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/game/page/page-fail.ts#L58-L97",
+      "title": "cocos-ball-sort — page-fail.ts @e912e2c",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 90,
+      "id": "douyin_rewarded_ad_doc_2025",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/ad/incentive-ads",
+      "title": "抖音小游戏开放平台 — 激励视频广告",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 91,
+      "id": "nppa_2021_notice",
+      "url": "https://www.nppa.gov.cn//xxfb/tzgs/202108/t20210830_666285.html",
+      "title": "关于进一步严格管理 切实防止未成年人沉迷网络游戏的通知（国新出发〔2021〕14号）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 92,
+      "id": "cac_draft_2026",
+      "url": "https://www.cac.gov.cn/2026-09/18/c_1791482017777471.htm",
+      "title": "国家互联网信息办公室关于《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》公开征求意见的通知",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 93,
+      "id": "govcn_minor_mode_guide_2024",
+      "url": "https://www.gov.cn/lianbo/bumen/202411/content_6987450.htm",
+      "title": "移动互联网未成年人模式建设指南（来源：国家网信办网站）_中国政府网",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 94,
+      "id": "douyin_right_age",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/right-age",
+      "title": "小游戏适龄提示分段表_抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 95,
+      "id": "gambling_opinion_2010",
+      "url": "https://gat.guizhou.gov.cn/zwgk/jcxxgk/lzyj/zcwj/hyzcfg/201711/t20171111_76607003.html",
+      "title": "最高人民法院、最高人民检察院、公安部关于办理网络赌博犯罪案件适用法律若干问题的意见（公通字〔2010〕40号）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 96,
+      "id": "gambling_interpretation_2005",
+      "url": "https://www.waizi.org.cn/doc/24480.html",
+      "title": "最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释（法释〔2005〕3号）",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 97,
+      "id": "github_drawnui_discussion_2025",
+      "url": "https://github.com/taublast/DrawnUi.Breakout/discussions/9",
+      "title": "Axis-sensitive/Touch-sensitive Input Support · Discussion #9 · taublast/DrawnUi.Breakout",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 98,
+      "id": "cocos_storage_doc_2026",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/data-storage.html",
+      "title": "Cocos Creator 3.8 — 存储和读取用户数据",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 99,
+      "id": "cocos_ball_sort_package_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/package.json#L1-L8",
+      "title": "cocos-ball-sort — package.json @e912e2c",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 100,
+      "id": "cocos_ball_sort_util_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/util.ts#L121-L260",
+      "title": "cocos-ball-sort — util.ts @e912e2c",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 101,
+      "id": "cocos_ball_sort_user_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/data/user.ts#L41-L238",
+      "title": "cocos-ball-sort — user.ts @e912e2c",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 102,
+      "id": "douyin_login_doc_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/open-capacity/log-in/tt-login",
+      "title": "抖音小游戏开放平台 — tt.login",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 103,
+      "id": "cbrcw_zombie_2026",
+      "url": "https://m.cbrcw.com/azgame/5112.html",
+      "title": "向僵尸开炮手游下载最新版-向僵尸开炮官服安卓版v1.10 - 创速软件站",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 104,
+      "id": "hextris_license_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/LICENSE.md#L1-L22",
+      "title": "Hextris — LICENSE.md @3f4847d",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 105,
+      "id": "gravityswitch_license_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/LICENSE#L1-L21",
+      "title": "GravitySwitch — LICENSE @c8f3915",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 106,
+      "id": "github_metadata_2026",
+      "url": "https://api.github.com/repos/lhh010/dsh-minigames",
+      "title": "GitHub REST metadata — lhh010/dsh-minigames (retrieved 2026-11-30)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 107,
+      "id": "github_2048_meta_2026",
+      "url": "https://api.github.com/repos/gabrielecirulli/2048",
+      "title": "GitHub REST metadata — gabrielecirulli/2048",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 108,
+      "id": "github_daily_meta_2026",
+      "url": "https://api.github.com/repos/angelabenavente/daily-games",
+      "title": "GitHub REST metadata — Daily Games",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 109,
+      "id": "github_cocos_meta_2026",
+      "url": "https://api.github.com/repos/Local-Travel/cocos-ball-sort",
+      "title": "GitHub REST metadata — cocos-ball-sort",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 110,
+      "id": "github_forge_meta_2026",
+      "url": "https://api.github.com/repos/twodog-tt/cocos-minigame-forge",
+      "title": "GitHub REST metadata — Cocos MiniGame Forge",
+      "quality": "primary",
+      "aliases": []
+    }
+  ]
+}

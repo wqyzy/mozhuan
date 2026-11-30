@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "当前维度 evidence + review.md + perspectives/*.md 二分判断",
+    "target_report": "国内外社交平台与 GitHub 开源项目中能让人持续投入的抖音类/类似小游戏设计思路调研（服务于《魔砖》MVP 留存与重复可玩性修正）",
+    "date": "2026-11-30",
+    "principle": "以当前维度已有 evidence 为判据进行二分：影响核心 KQ、关键 claim 证据强度或重要反例覆盖的缺口进入 supplement_items；已覆盖、仅需写作边界或不可公开取证的待办进入 deferred_items",
+    "supplement_executed_at": "2026-11-30",
+    "supplement_result": {
+      "resolved": 1,
+      "partial": 5,
+      "no_data": 0,
+      "out_of_scope": 0,
+      "validation": "见 evidence.json（mode=supplement）已通过 validate_evidence.py"
+    }
+  },
+  "dimension_id": "d1",
+  "dimension_name": "国内社交平台与抖音／微信小游戏案例取证",
+  "supplement_items": [
+    {
+      "id": "d1-s1",
+      "type": "claim_fix",
+      "gap": "抓大鹅榜单名次、畅玩榜在榜天数与单日下载量等 factual claim 的唯一来源是无方法论披露的 AI 追踪聚合快照页，数值随时间漂移且证据未记录抓取时刻，无法稳定复核。",
+      "question": "能否为抓大鹅在微信/抖音等平台的榜单名次与在榜时长取得独立可核来源（第三方数据机构、平台官方榜单口径），并记录抓取时间；「受苦社交」解读如何归属为该追踪页观点而非事实？",
+      "rationale": "c11/c25 进入 key_findings（跨案例复现与留存节点定位），review 判为硬伤；该聚合页按 A1 属 weak_untrusted，不能单独支撑确定性 factual claim，A4 仅验证「头部在榜」，精确名次与下载量未获独立验证；需同步按 A1 重标 sources[].quality。",
+      "suggested_sources": [
+        "news",
+        "data",
+        "official"
+      ],
+      "candidate_leads": [
+        "游戏客栈报道 m.163.com/dy/article/L980NOS305466ZM9.html（2026-10-14，A4 已验证 2026-09 微信畅玩榜 TOP5、抖音热玩榜在榜）",
+        "ai.xianjianwendao.com/kb/tracking/games/850ab329bf00a915（现为唯一来源，快照会漂移，复核时须记录抓取时刻）"
+      ],
+      "source_refs": [
+        "review:hard_issue:2",
+        "perspective:feedback:2"
+      ],
+      "review_refs": [
+        "d1.c11",
+        "d1.c25",
+        "source:xianjianwendao_zhuadae_2026"
+      ],
+      "impact_if_skipped": "key_findings 的「跨案例复现」与「停不下来/流失节点」依赖 c11；不补研则须删除精确名次、在榜天数与单日下载量，把「同类机制可多平台复用」降为「头部产品曾在榜」，「受苦社交」只能作为无方法论的单一聚合页观点披露。",
+      "status": "resolved",
+      "resolution_note": "已用游戏客栈月度榜单（引力引擎口径，两个独立月份）重写榜单事实：新增 c26（抓大鹅 2026-04 微信畅玩榜前五/抖音热门榜第1、2026-09 微信畅玩榜第4/抖音热门榜第3）、重写 c25（跨平台在榜数月）与 c11（「受苦社交」改判为该 AI 追踪页的观点性解读，kind 由 factual 改为 interpretive，并以 App Store 玩家评价与新周刊报道佐证其机制成分）；xianjianwendao_zhuadae_2026 质量重标为 tertiary；精确名次/在榜天数/单日下载量的快照漂移问题写入 w8，后续只引用月度榜单。新增 source：youxikezhan_2026_04_xueqiu、youxikezhan_2026_09_netease。"
+    },
+    {
+      "id": "d1-s2",
+      "type": "claim_fix",
+      "gap": "向僵尸开炮的三选一随机技能、主线/精英/无尽三类关卡、无尽模式无关卡上限与「两三分钟一关」等 claim 为 kind=factual，唯一来源是下载站营销文案（weak），直连抓取两次失败，未找到官方、TapTap 或专业媒体来源。",
+      "question": "向僵尸开炮的局内技能三选一、关卡结构、无尽模式规则与单局时长，能否取得官方抖音小游戏页、TapTap 产品页、游戏媒体或可核实测作为主证据；若不能，「两三分钟」等营销口径数值如何处置？",
+      "rationale": "这些 claim 支撑 key_findings 的无尽模式与局内随机性条目（kq1/kq3），是 d1 中无尽模式几乎唯一的产品案例；A1 规定 weak 来源不得单独支撑确定性 factual claim，A4 只找到另一下载站同类文案，不构成独立核验；需同步按 A1 重标 sources[].quality。",
+      "suggested_sources": [
+        "official",
+        "review",
+        "news"
+      ],
+      "candidate_leads": [
+        "m.2113.net/game/58821.html（A4 检索到的另一下载站同类文案，仍属弱来源，不能作为独立核验）",
+        "hnwuxiang.com/hnsy04/192340.html（现有唯一来源，A2 直连两次失败）"
+      ],
+      "source_refs": [
+        "review:hard_issue:1"
+      ],
+      "review_refs": [
+        "d1.c4",
+        "d1.c15",
+        "d1.c18",
+        "source:hnwuxiang_zombie_2026"
+      ],
+      "impact_if_skipped": "无尽模式与局内随机性的国内产品证据失去主力案例，c4/c15/c18 须降级为线索级并删除「两三分钟」等确定性数值，kq1/kq3 的跨案例复现与单局时长口径只能依赖抓大鹅单一产品，无法支撑《魔砖》无尽模式选型。",
+      "status": "partial",
+      "resolution_note": "机制结构已用百度百科词条（baike_zombie_2026）核验并改写 c4/c15/c18：词条确认局内技能完全随机、流派、主线闯关/无尽挑战/BOSS战/薪火行动/军团社交、赛季限时玩法与 2026 年 3—6 月四次大版本（新增 c31）；市场地位新增 c27（2026-04 微信畅销榜第4、买量榜首 254 亿曝光；2026-09 微信畅销榜第1、抖音畅销榜第5；2026H1 MAU 5344 万等，游戏客栈+百科双源）。仍未解决：「两三分钟一关」「升级三选一弹窗」仅见下载站营销文案，官方/TapTap/GameLook/消费日报原文抓取失败，已按营销口径降级并在 c15 文本与 w9 中标注，不删除亦不作基准。"
+    },
+    {
+      "id": "d1-s3",
+      "type": "claim_fix",
+      "gap": "咸鱼之王周年庆冲榜、肥鹅健身房「合成+经营」重做与出海日本等长线运营 claim 的主证据是 AI 编辑摘要页（按 A1 属 unusable），且 c17 违反了 writing_context w6「关键数字需回溯原文后再用」的自限。",
+      "question": "把 A4 已验证的独立来源写入 evidence.json 并重写 c5/c17：周年庆 iOS 畅销榜 TOP3 的口径是 APP 移植端还是小游戏端？肥鹅健身房 2024-02-27 登陆日本并登顶日本 iOS 下载总榜的报道细节能否补齐？",
+      "rationale": "review 判为改进项并要求独立来源先写入 evidence.json 并通过 validator 才能进终稿；A4 已验证腾讯新闻/创业邦来源但按审查契约不得直接使用；c17 须收窄为「APP 端 iOS 畅销榜」口径，不得沿用 AI 摘要数字；需同步按 A1 重标 sources[].quality。",
+      "suggested_sources": [
+        "news",
+        "data"
+      ],
+      "candidate_leads": [
+        "view.inews.qq.com/a/20231128A0BMWL00（腾讯新闻·手游那点事，2023-11-28）",
+        "new.qq.com/rain/a/20231023A0AOLV00（腾讯新闻，2023-10-23）",
+        "cyzone.cn/article/759289.html（创业邦·白鲸出海，2024-04-09）",
+        "baike.baidu.com/item/肥鹅健身房（A4 佐证，引用上述报道与点点数据）"
+      ],
+      "source_refs": [
+        "review:improvement:1"
+      ],
+      "review_refs": [
+        "d1.c5",
+        "d1.c17"
+      ],
+      "impact_if_skipped": "「节点活动+玩法重做延缓衰减」的长线运营证据停留在不可用的 AI 摘要上，c5/c17 须整体降级或删除，kq3 的内容更新与长线手段失去案例支撑，《魔砖》无法引用可核的国内长线运营先例。",
+      "status": "partial",
+      "resolution_note": "咸鱼之王部分已修复：新增 youxina_xianyu_2023（手游那点事全文已抓取）并改写 c5（补充点击操作描述、QuestMobile 2023-06 MAU 破 1.2 亿、DataEye 2023 素材 189 万）与 c17（周年庆冲榜口径收窄为 APP 移植端 iOS 畅销榜第 3，引 Sensor Tower 收入环比+129%、发行商排名第 18；游戏陀螺补充 App 端 2022 年上线后百名上下游离），lightgame AI 摘要不再作为该数字的主证据。肥鹅健身房部分未解决：2024-02-27 登顶日本 iOS 下载总榜、累计下载 63 万、单日营收 3.5 万美金等数据仅见白鲸出海转载站，创业邦/搜狐/amz520 原文抓取均失败，未写入 claims，缺口记入 w12。"
+    },
+    {
+      "id": "d1-s4",
+      "type": "coverage",
+      "gap": "kq1 要求的每日挑战、成就、进度解锁与本地最高分缺少产品级采用证据：现有材料只有微信好友排行榜能力（c1）、抖音侧边栏每日任务建议（c2）等平台能力/官方建议层，无尽个人纪录（c15）又依赖待修复的弱来源。",
+      "question": "国内抖音/微信小游戏中，每日挑战、成就系统、进度解锁与本地最高分分别在哪些可核产品中以什么可观察形态出现（触发节点、奖励、与核心循环的衔接），玩家对这些机制有无可观察的反应？",
+      "rationale": "kq1 明确要求这些机制「以什么可观察形态出现、哪些有跨案例复现」；perspective 指出平台能力、官方建议、产品采用与效果证据必须分栏，未取得产品采用证据的机制只能写为设计候选，不能写成跨案例复现或行业惯例。",
+      "suggested_sources": [
+        "official",
+        "review",
+        "social_media"
+      ],
+      "candidate_leads": [
+        "developers.weixin.qq.com/minigame/dev/guide/open-ability/ranklist.html（微信好友排行榜官方文档，平台能力层）",
+        "developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/-retention/sidebar（抖音侧边栏复访文档，官方建议层）",
+        "apps.apple.com/cn/app/id6475341440（抓大鹅 App Store 页，可作产品层检索入口）"
+      ],
+      "source_refs": [
+        "perspective:gap_table:mechanism_adoption",
+        "perspective:feedback:3"
+      ],
+      "review_refs": [
+        "d1.c1",
+        "d1.c2",
+        "d1.c15"
+      ],
+      "impact_if_skipped": "终稿只能把这四项机制写成设计候选或平台能力，给不出国内产品级采用与跨案例复现结论，《魔砖》的机制选型缺少本土采用证据，也无法回答 kq1 中「哪些机制有跨案例复现」。",
+      "status": "partial",
+      "resolution_note": "每日挑战/次数限制已补产品级证据：新增 c28（抓大鹅打通第二关后「当日再无游戏机会」、每日限定鹅、「本来弃游了，没几天就被限定元气鹅骗回来了」、App Store 玩家「每天能挑战3次」，来源为新周刊全文+App Store 一手评价）。签到已补 c32（向僵尸开炮联动签到「诡签薄」+日常签到与排行榜进度绑定）。仍未解决：成就系统、进度解锁、本地最高分缺少 2023—2026 国内可核产品采用证据（仅平台能力文档 c1 与弱来源），记入 w10；咸鱼之王周年庆签到活动原文（Sensor Tower 报道）未能抓取。"
+    },
+    {
+      "id": "d1-s5",
+      "type": "coverage",
+      "gap": "kq5 要求的「签到」机制在全维度零 claim；分享刷屏投诉与未成年玩家不适的一手玩家反馈缺失，疲劳/放弃侧虽有 c8/c9/c13，但「哪些机制不宜直接移植」的论证层不完整。",
+      "question": "国内抖音/微信小游戏中签到（每日签到/连续签到）以什么形态与核心循环衔接；分享裂变是否存在刷屏投诉的一手反馈；未成年玩家对广告复活、难度卡点或次数限制有无表达不适的可核反馈？",
+      "rationale": "review 改进项明确指出 kq5 不能以移交 d6 为由留空，要求补签到形态与分享刷屏、未成年玩家不适的一手反馈；perspective 判断 kq5「缺未成年人直接反馈」；两者共同指向同一覆盖缺口，且服务用户「健康留存」目标。",
+      "suggested_sources": [
+        "review",
+        "social_media",
+        "news",
+        "official"
+      ],
+      "candidate_leads": [
+        "apps.apple.com/cn/app/id6475341440（抓大鹅 App Store 评价，已含广告疲劳一手反馈，可扩展同类检索）",
+        "k.sina.cn/article_2177386743_81c848f700101b6pe.html（Tech星球，分享→拉新→再分享循环）",
+        "china.zjol.com.cn/gnxw/202305/t20230519_25757010.shtml（法治日报，广告密度与玩家抱怨）"
+      ],
+      "source_refs": [
+        "review:improvement:5",
+        "perspective:feedback:kq5"
+      ],
+      "review_refs": [
+        "d1.c7",
+        "d1.c8",
+        "d1.c13"
+      ],
+      "impact_if_skipped": "kq5 只能报告广告疲劳单侧反证，给不出签到机制的本土形态与刷屏/未成年不适的玩家层证据，「不宜直接移植」的结论收窄为仅广告密度一项；若补研不可得应明确记为缺口而非留白。",
+      "status": "partial",
+      "resolution_note": "签到形态已补 c32；分享刷屏投诉已补 c29（新周刊全文：误发工作群、考研公众号「别玩了，赶紧学习」、系统提示「拜托分享给更多群」拒绝发放道具、「多分享多看广告多拿道具」攻略）；未成年/机制不适已补 c30（黑猫投诉 37手游商家页原文：13 岁未成年人《镇邪人》充值 4000 元、抖音小程序《织梦森林》缺乏二次确认弹窗诱导误触）。仍未解决：未成年玩家针对广告复活、难度卡点或次数限制的直接反馈未找到（现有未成年相关投诉为充值退款与误触类），已并入 w10 限定结论范围。"
+    },
+    {
+      "id": "d1-s6",
+      "type": "coverage",
+      "gap": "现有案例主体全部为爆款或在榜产品，缺少有官方停更/下架记录、开发者复盘或可靠报道的失败样本，无法识别机制组合的失效条件——幸存者偏差正是 d1 stance:skeptic 镜头的核心关切。",
+      "question": "2023—2026 年国内是否有 1—2 个可核的小游戏产品出现停更、下架、改版失败或快速衰减，并能重建「机制—版本—公开结果」时间线；月度/节点内容更新后有无老用户复访或回流的数据可引？",
+      "rationale": "plan 中 d1 的 stance:skeptic 镜头明确要求检查「只讲爆款、无失败样本」；perspective 指出现有主体均为爆款、缺少失败案例与更新回流数据；不补研则只能总结成功产品做法与个案批评，不能总结失效条件，幸存者偏差无法在报告中披露。",
+      "suggested_sources": [
+        "news",
+        "official",
+        "data",
+        "review"
+      ],
+      "candidate_leads": [],
+      "source_refs": [
+        "perspective:gap_table:failure_samples",
+        "perspective:needs_research:4",
+        "perspective:exploratory:failure_cases"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "终稿只能呈现成功产品的做法与个案批评，无法识别「这套机制组合在什么条件下失效」，《魔砖》移植时缺少失效条件与反例边界，只能给出正向机制清单。",
+      "status": "partial",
+      "resolution_note": "已补结构性换血与衰减证据 c33（游戏客栈 2026-09「畅销榜TOP30零新游……超休闲解压赛道仍在高速换血」+2026-04 畅玩榜新游密集涌入、单月上升 69/24/16 位+买量曝光与收入高度正相关），可作为失效条件的赛道层证据。仍未解决：未找到 2023—2026 单个小游戏停更/下架/改版失败的可核时间线；GameLook「头部 MAU 腰斩、千万级产品 31→10 款」与游戏新知「2025 年 2222 款下架」仅见转载且原文抓取失败，未写入 claims，缺口记入 w11。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d1-d1",
+      "reason": "writing_context_only",
+      "item": "「好友互动次留+20%」「侧边栏次留+12%+」的方法论口径（绝对/相对、样本、基线、窗口、观察或实验）",
+      "source_refs": [
+        "perspective:needs_research:2",
+        "perspective:gap_table:metric_caliber",
+        "perspective:feedback:4",
+        "perspective:feedback:6"
+      ],
+      "writing_context_use": "c2/c21 保留「平台称/平台观察到」归属与原始口径，不换算为《魔砖》KPI、广告频次预算或单局时长目标，不把不同留存定义并列排名；kq4「大盘口径不可比、保留缺口」已由 c22/w4 支撑，无需补研即可诚实表达。"
+    },
+    {
+      "id": "d1-d2",
+      "reason": "unavailable",
+      "item": "「广告复活从分享改为看广告导致留存下降」的强因果链（改版前后同口径留存数据或开发者完整复盘）",
+      "source_refs": [
+        "perspective:needs_research:1",
+        "perspective:gap_table:ad_revival_causal",
+        "perspective:feedback:2",
+        "perspective:exploratory:appstore_reviews"
+      ],
+      "writing_context_use": "只写「玩家将弃玩归因于广告负担」与「广告疲劳与产品表现并存」，不写「广告复活降低留存」或安全广告频次；同平台同批次留存属内部受限数据、不可公开取证，改版时间线最多以 App Store 评价日期/版本作趋势参考。"
+    },
+    {
+      "id": "d1-d3",
+      "reason": "writing_context_only",
+      "item": "小红书/B站玩家原帖正文覆盖（难度、广告、每日挑战、无尽疲劳的正反经验）",
+      "source_refs": [
+        "perspective:needs_research:3",
+        "perspective:gap_table:social_coverage",
+        "perspective:feedback:5",
+        "perspective:exploratory:bilibili_videos"
+      ],
+      "writing_context_use": "kq2 以 App Store 一手评价+新闻引述+B站检索元数据兜底，明示小红书正文缺失（w1）与 B站线索级（w2）；不表述为「小红书/B站玩家普遍认为」；BILIBILI_COOKIE 或可登录环境属增强项，不阻断核心判断（A2 已两次被人机验证/登录墙拦截）。"
+    },
+    {
+      "id": "d1-d4",
+      "reason": "writing_context_only",
+      "item": "d1.c23 的 kind=factual 定性（「时长口径混合且不可比」「未见单局时长分布」实为综合与缺口判断）",
+      "source_refs": [
+        "review:improvement:3"
+      ],
+      "writing_context_use": "c23 改为 kind=interpretive 或挂 w3/w4 作 gap-callout，不作为可定位的事实 claim；不改变其内容结论。"
+    },
+    {
+      "id": "d1-d5",
+      "reason": "writing_context_only",
+      "item": "d1.c24 的表述分层与定性（平台官方建议与产品实践并列；「留存组合」实为机制共现）",
+      "source_refs": [
+        "review:improvement:4",
+        "perspective:feedback:1",
+        "perspective:feedback:3"
+      ],
+      "writing_context_use": "c24 降为「公开材料中共现的设计手法」表注，不用作 lead、block thesis 或《魔砖》机制优先级依据；表格按「平台能力/官方建议/产品采用/效果证据」分栏，侧边栏每日任务标注为平台建议，不与抓大鹅每月限定鹅的产品实践并列。"
+    },
+    {
+      "id": "d1-d6",
+      "reason": "writing_context_only",
+      "item": "d1.c19/c22 snippet 中无法在转载全文定位的「数据源 QuestMobile/TRUTH」标注",
+      "source_refs": [
+        "review:improvement:6"
+      ],
+      "writing_context_use": "保留 QuestMobile 归属，删除「TRUTH」；67,818 字符转载全文已检索，不影响大盘口径结论强度。"
+    },
+    {
+      "id": "d1-d7",
+      "reason": "writing_context_only",
+      "item": "d1.c12 中 B站两条视频的播放量与发布时间未经复核（直连返回验证码页）",
+      "source_refs": [
+        "review:improvement:7"
+      ],
+      "writing_context_use": "claim 文本内明示播放量与发布时间属检索元数据、未复核（与 w2 线索级一致），不用其支撑因果或量化结论。"
+    },
+    {
+      "id": "d1-d8",
+      "reason": "writing_context_only",
+      "item": "d1.c21 引用腾讯新闻与搜狐两稿可能暗示双源印证（实为同一 DataEye 报道分发）",
+      "source_refs": [
+        "review:improvement:8"
+      ],
+      "writing_context_use": "注明两稿同源，不作独立双源表述；数据链按单一来源计。"
+    },
+    {
+      "id": "d1-d9",
+      "reason": "already_covered",
+      "item": "为虎嗅（经 m.163.com 转载）与中新经纬（经 tojoyun.com 转载）补原始出处链接",
+      "source_refs": [
+        "review:improvement:9"
+      ],
+      "writing_context_use": "转载全文已核验通过，claim 内容与结论强度不变；原始链接仅提升可追溯性，如需可在成稿时以备注补充，不构成补研缺口。"
+    },
+    {
+      "id": "d1-d10",
+      "reason": "writing_context_only",
+      "item": "kq3/kq4 的内部数值缺口（掉落频率、难度卡点数值、失败成本、单局时长分布、内容更新节奏、品类留存基准）",
+      "source_refs": [
+        "perspective:feedback:6"
+      ],
+      "writing_context_use": "按 w3/w4 保留为 gap-callout：只给区间性、带口径的描述，参数建议标为待试玩假设，不补「行业默认值」，《魔砖》留存目标在自有埋点下建立口径并标注与大盘不可比。"
+    }
+  ]
+}

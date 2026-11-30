@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "agent_generation_progress_v1",
+  "workflow": "deep-research",
+  "stage": "complete",
+  "status": "ok",
+  "artifact": "report.html",
+  "pageNo": null,
+  "startPage": null,
+  "endPage": null,
+  "currentLabel": "深度研究完成",
+  "updatedAt": "2026-11-30T09:00:15.276513Z",
+  "startedAt": "2026-11-30T09:00:15.276513Z",
+  "finishedAt": "2026-11-30T09:00:15.276513Z",
+  "history": [
+    {
+      "stage": "mode-selection",
+      "status": "running",
+      "artifact": "request.md",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "深度研究启动中",
+      "updatedAt": "2026-11-30T05:30:17.324041Z"
+    },
+    {
+      "stage": "scout",
+      "status": "running",
+      "artifact": "request.md",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "研究预检中",
+      "updatedAt": "2026-11-30T05:44:15.232711Z"
+    },
+    {
+      "stage": "plan",
+      "status": "running",
+      "artifact": "briefing.json",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "研究计划中",
+      "updatedAt": "2026-11-30T05:52:18.566040Z"
+    },
+    {
+      "stage": "research",
+      "status": "running",
+      "artifact": "plan.json",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "并行取证中",
+      "updatedAt": "2026-11-30T05:55:59.528269Z"
+    },
+    {
+      "stage": "review",
+      "status": "running",
+      "artifact": "plan.json",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "独立审查与视角补漏中",
+      "updatedAt": "2026-11-30T06:24:32.652891Z"
+    },
+    {
+      "stage": "report-planner",
+      "status": "running",
+      "artifact": "plan.json",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "报告编排中",
+      "updatedAt": "2026-11-30T07:50:48.037880Z"
+    },
+    {
+      "stage": "complete",
+      "status": "ok",
+      "artifact": "report.html",
+      "pageNo": null,
+      "startPage": null,
+      "endPage": null,
+      "currentLabel": "深度研究完成",
+      "updatedAt": "2026-11-30T09:00:15.276513Z"
+    }
+  ]
+}

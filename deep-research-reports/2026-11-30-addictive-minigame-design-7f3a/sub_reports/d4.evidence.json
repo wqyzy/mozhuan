@@ -1,0 +1,1535 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d4",
+  "headline": "开源样本可复现本地高分、进度、每日种子与无尽生成，但登录/云同步、完整平台适配和长时间性能证明仍薄弱；Daily Games 虽可构建却存在 1 个测试失败，不能把代码或 README 存在当作留存或平台验证。",
+  "key_findings": [
+    {
+      "finding": "本地高分、进度和成就可以无后端落地，但候选实现的日期、存档与降级策略并不统一；Daily Games 明确无登录和云同步，不能提供跨设备账号能力。",
+      "claim_ids": [
+        "d4.c1",
+        "d4.c3",
+        "d4.c5",
+        "d4.c17",
+        "d4.c30"
+      ]
+    },
+    {
+      "finding": "每日挑战已有固定池/种子、练习模式和当日本地记录，但跨时区同题、服务端时间与防篡改仍需额外工程；平台登录也必须由服务端校验临时 code。",
+      "claim_ids": [
+        "d4.c6",
+        "d4.c8",
+        "d4.c9",
+        "d4.c11",
+        "d4.c31"
+      ]
+    },
+    {
+      "finding": "无尽生成和对象池已有代码样本，但缺少长时间运行、内存与节点回收证据；Hextris 的历史慢速 issue 不能作为当前性能结论。",
+      "claim_ids": [
+        "d4.c12",
+        "d4.c14",
+        "d4.c37"
+      ]
+    },
+    {
+      "finding": "广告、分享与模板能力存在明显断层：GravitySwitch 广告是 stub，Cocos 球球排序分享仅微信，Forge 的 fallback 只是文档且平台 adapter 未实现。",
+      "claim_ids": [
+        "d4.c19",
+        "d4.c21",
+        "d4.c22",
+        "d4.c35",
+        "d4.c38"
+      ]
+    },
+    {
+      "finding": "工程可运行证据需分层：仓库内测试定义（d4.c15）与候选 CI 好坏并存（d4.c36）只反映工程维护，2048 静态资源可服务、Daily Games 生产构建成功但测试 115/116 是 d4.w8 记录的最低运行抽检；这些都不等于抖音真机验证或留存效果。",
+      "claim_ids": [
+        "d4.c15",
+        "d4.c36"
+      ]
+    },
+    {
+      "finding": "许可证与工程边界必须逐仓库核对：Arkanoid 为 GPL-3.0，两个 legacy 工具为 Apache-2.0，Hextris 的 NOASSERTION 与实际 GPLv3 文本不一致。",
+      "claim_ids": [
+        "d4.c26",
+        "d4.c32",
+        "d4.c33"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d4.c1",
+      "text": "2048 开源实现把本地最高分与当前局存档分开：每次 actuate 时只在新分数高于旧纪录后写 bestScore；游戏结束时删除 gameState，重开时也先清空当前局，胜利后可选择继续玩。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "local_highscore_state",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "gabrielecirulli_2048_manager_2024",
+          "snippet": "game_manager.js:17-21 restart 调用 clearGameState 后 setup；23-27 keepPlaying 允许超过 2048；79-89 当 getBestScore() < score 时 setBestScore，over 时 clearGameState，否则 setGameState。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gabrielecirulli_2048_storage_2024",
+          "snippet": "local_storage_manager.js:21-27 使用 bestScore/gameState 两个键并检测 localStorage 支持；42-63 提供最高分与 JSON 局存档的读写、删除。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c2",
+      "text": "Hextris 的开源实现保存分数、六边形、活动方块、波次生成器等中途状态，并把本地高分排序后只保留前 3 名；游戏结束时清空 saveState。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "local_highscore_state",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "hextris_save_state_2022",
+          "snippet": "save-state.js:5-13 state 包含 hex、blocks、score、wavegen、gdx、gdy、comboTime；30 写 highscores；39-55 降序排序并 slice(0,3)；57-59 清空 saveState。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "hextris_main_2022",
+          "snippet": "main.js:116-180 从 localStorage 解析 saveState，并恢复 score、MainHex、blocks、gdx/gdy、comboTime 与 waveone。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c3",
+      "text": "GravitySwitch 用版本化 AsyncStorage 存档保存关卡进度、最高解锁关卡、金币、外观、成就与统计；重玩保留历史最好星数、步数和时间，首次通关才增加 levelsCompleted。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "progress_achievements",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_player_store_2026",
+          "snippet": "playerStore.ts:105-156 existing 已存在时以 Math.max 保留星数，isNewBestMoves/isNewBestTime 才更新纪录；levelsCompleted 仅在 isFirstClear 时加一，并更新 highestUnlockedLevel。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gravityswitch_daily_store_2026",
+          "snippet": "playerStore.ts:234-245 persist 配置 name=\"@gravity_switch/player_v1\"、createJSONStorage(AsyncStorage)、version=SAVE_VERSION，partialize 移除动作函数后持久化。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c4",
+      "text": "GravitySwitch 的 7 个成就是数据驱动定义，进度由统计字段计算，包含首通、50 关、25 关三星、10 秒内通关、30 关、7 次每日挑战和 10 关无死亡，并配置金币奖励。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "progress_achievements",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_achievements_2026",
+          "snippet": "achievements.ts:13-77 定义 first_step、gravity_master、perfect_thinker、speed_runner、explorer、daily_player、no_mistakes；每项含 target、progress(stats)、coinsReward。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c5",
+      "text": "dsh-minigames 的共享关卡存储按 gameId 保存已达到的最高整数关卡，读取时过滤非有限或小于 1 的值，写入时禁止进度回退，并提供单游戏清除函数。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "progress_persistence",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "dsh_progress_2026",
+          "snippet": "level-progress.ts:28-44 readLevel 验证 Number.isFinite(n) && n >= 1 后 floor；saveLevel 在 level <= readLevel 时直接返回，否则写 String(Math.floor(level))；47-49 removeItem 清除。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c6",
+      "text": "Daily Games 把每日内容设计为固定顺序的 5 个短谜题，典型时长 1—7 分钟；每日至少完成 1 个维持连续记录，完成全部为 Full Set，练习模式不限次数且不写统计。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_practice_loop",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "daily_games_readme_2026",
+          "snippet": "README.md:20 每个当地早上 08:00 起为同五游戏同顺序，至少一个保持 streak，全部完成为 Full Set，每游戏最高 1000 分、全日最高 5000；29  Practice 无限运行且不写 stats；31 stats 保存在本设备。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "daily_games_catalog_2026",
+          "snippet": "README.md:161-167 列表给出 Hexle 1—3 分钟、Memory 2—5 分钟、Lights Out 2—6 分钟、Color Flood 2—5 分钟、Sliding Puzzle 2—7 分钟。",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c7",
+      "text": "GravitySwitch 每日挑战从第 6 关起的固定关卡池中用日期种子选关，沿用原关卡几何（源码注释称因此仍可解），标准步数减 1、限时 45 秒，且每天最多 3 次尝试。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_seed",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_loader_2026",
+          "snippet": "levelLoader.ts:23-53 注释原文为 same geometry (so it's still guaranteed solvable)，并说明 tighter par 与 date seeded；pool 过滤 id>=6；返回 id=-1、parMoves=Math.max(1, base.parMoves-1)、timeLimitMs=45_000、isDailyOnly=true。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gravityswitch_daily_store_2026",
+          "snippet": "playerStore.ts:186-202 canAttemptDailyToday/useDailyAttempt 以 dateKey 记录 attemptsDateKey 与 attemptsToday；README 与配置声明 maxAttemptsPerDay=3。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gravityswitch_config_2026",
+          "snippet": "config.ts:39-41 DAILY_CHALLENGE = { maxAttemptsPerDay: 3 }。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c8",
+      "text": "GravitySwitch 代码注释宣称“给定日期每位玩家得到同一题”，但日期种子和日期键都使用设备本地 getFullYear/getMonth/getDate，没有固定时区或 UTC 换算，因此跨时区玩家在同一绝对时间可能拿到不同题目。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "daily_timezone_boundary",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_loader_2026",
+          "snippet": "Seeded by the calendar date so every player gets the same puzzle on a given day.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gravityswitch_random_2026",
+          "snippet": "random.ts:23-30 dateSeed 使用 `${date.getFullYear()}${date.getMonth()}${date.getDate()}` 后做 32 位哈希，未使用 UTC 或时区参数。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c9",
+      "text": "Daily Games 的每日键以本地 08:00 为换日边界，08:00 前返回前一日日期；每日关卡通过 gameSeed 与 Mulberry32 生成，README 明确要求每日内容不得调用 Math.random。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_seed",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "daily_games_key_2026",
+          "snippet": "dailyKey.ts:3-18 DAILY_RENEWAL_HOUR=8；local.getHours()<8 时 setDate(getDate()-1)，再返回本地 YYYY-MM-DD。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "daily_games_seed_2026",
+          "snippet": "seededRandom.ts:9-27 createSeededRandom 接受字符串或数字，字符串逐字符哈希，零状态替换为 0x1a2b3c4d，再执行 Mulberry32；31-52 提供 int/pick/shuffle/bool。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "daily_games_catalog_2026",
+          "snippet": "README.md:171-173 getDailyKey 在本地 08:00 前返回昨日；每关使用 createSeededRandom(gameSeed(...))；Daily content must not call Math.random()。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c10",
+      "text": "Daily Games 的 README 称后续成绩可在更好时替换当日结果，但 saveBestResult 源码在已有 current 时直接返回 saved:false，实际执行的是“当日已有成绩时，后续成绩不会替换当前结果”，文档与实现存在冲突；该结论限于当日本地存储，不能外推到跨日、清空存储或更换设备后的行为。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "daily_result_rules",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "daily_games_catalog_2026",
+          "snippet": "README.md:179 \"First write of an official daily result wins for that game/day; later plays can replace it only when isBetterResult says so.\"",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "daily_games_best_2026",
+          "snippet": "storage.ts:73-79 const current=getBestResult(...); if (current) return { saved:false, improved:false, best:current }; 只有无 current 才调用 recordGameResult。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c11",
+      "text": "GravitySwitch 的每日次数、连续天数和本地成就都保存在 AsyncStorage，源码没有服务端时间校验、签名或防篡改；修改设备日期或本地存档即可改变可尝试次数与连续记录。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "daily_anti_tamper",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_daily_store_2026",
+          "snippet": "playerStore.ts:186-211 仅比较本地 dateKey 与 daily.attemptsToday；204-227 用 daysBetween(lastCompletedDateKey,today) 计算 streak 并写回 AsyncStorage；未见网络请求、签名或服务端校验。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c12",
+      "text": "Hextris 无尽模式用随机生成器组合单块、圆形、半圆、交叉、螺旋和双块图案；生成间隔随难度下降，难度上限为 35，最小生成间隔为 600 个内部时间单位。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "endless_generation",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "hextris_wavegen_2022",
+          "snippet": "wavegen.js:1-15 blockDestroyed 降低 nextGen 且 difficulty 上限 35；17-35 nextGen 初始 2700、大于 600 时逐步减少；38-65 随机切换 double/crosswise/spiral/circle/halfCircle 等生成函数。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c13",
+      "text": "Arkanoid 仓库描述中的“endless arcade fun”并不对应无尽模式：源码固定 totalLevels=10，清完第 10 关即显示通关并结束，关卡配置只覆盖 1—10 关。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "endless_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "bocaletto_arkanoid_readme_2025",
+          "snippet": "README.md:22 \"record tracking for endless arcade fun!\"",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "bocaletto_arkanoid_main_2025",
+          "snippet": "main.js:40-43 let level=1; let score=0; const totalLevels=10; let gameOver=false。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "bocaletto_arkanoid_stage_2025",
+          "snippet": "stage.js:11-182 stageConfig 仅列 level 1 至 level 10；ballSpeedFactor 从 1.0 增至 1.5，goldCapsuleProbability 从第 3 关起为 0.5—0.8。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "bocaletto_arkanoid_end_2025",
+          "snippet": "main.js:392-406 checkBricksCleared 后若 level < totalLevels 则 level++ 并 initBricks，否则 gameOver=true、显示 Congratulations 并 saveScore。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c14",
+      "text": "Cocos 3.8.2 球球排序仓库实现了按 prefab 名称分桶的 NodePool，取节点时优先复用池内对象；但排行榜生成仍直接 instantiate，PoolManager 的调用在源码中被注释，不能把“存在对象池”等同于全游戏已池化。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "object_pool",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "cocos_ball_sort_pool_2025",
+          "snippet": "pool-manager.ts:26-44 有 pool 且 pool.size()>0 时 pool.get()，否则 instantiate；47-54 putNode 放回对应 NodePool。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_ball_sort_rank_2025",
+          "snippet": "page-rank.ts:106-109 PoolManager.instance().getNode(...) 调用被注释，下一行直接 const listItem = instantiate(this.listItemPrefab)。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c15",
+      "text": "dsh-minigames 的台球测试定义覆盖相同关卡与种子产生相同球阵、重开与下一关规则、暂停冻结、高速球在 60×20 步（20 秒模拟）循环中不越界（测试标题 no tunneling）以及 Mulberry32 同种子可复现；这些是仓库内测试定义，本轮未安装依赖执行。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "determinism_tests",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "dsh_pool_tests_2026",
+          "snippet": "pool-logic.spec.ts:220-238 createLevel/restartLevel/nextLevel 保持球阵与分数规则，并断言 Same (level, seed) pair replays the same rack；103-112 测试标题 no tunneling: a fast ball across the table stays inside the rails，循环 60*20 次 step(s, 1/60)（20 秒模拟）后断言球不越出库边；329 断言 mulberry32(3)() === mulberry32(3)()。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c16",
+      "text": "dsh-minigames 的弹球实现用 Date.now 与常量异或生成每次挂载的新 runSeed，并保存在 localStorage 的最高分；它使用 document、window 和 HTMLElement，不是日期种子，也不是可直接导入抖音的 Canvas 工程。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "seed_platform_boundary",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "dsh_pinball_2026",
+          "snippet": "pinball/index.ts:41-52 createElement(\"canvas\")、host.replaceChildren、document；49-52 \"One run seed per mount\" 且 runSeed=(Date.now() ^ 0x91d5b1)>>>0；25-38 BEST_KEY 与 window.localStorage。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c17",
+      "text": "Local-Travel/cocos-ball-sort 是 Cocos Creator 3.8.2 TypeScript 工程，使用 sys.localStorage 保存 JSON 用户数据，读写异常被捕获；用户单例从 user 键恢复等级、金币、皮肤和日常任务。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_storage",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "cocos_ball_sort_package_2025",
+          "snippet": "package.json:4-7 creator.version 与 version 均为 3.8.2。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_ball_sort_util_2025",
+          "snippet": "util.ts:215-237 setLocalStorage/getLocalStorage 使用 sys.localStorage 与 JSON.stringify/JSON.parse，异常时 console.error 并返回 null。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_ball_sort_user_2025",
+          "snippet": "user.ts:41-65 User.instance() 读取 Utils.getLocalStorage(\"user\")，构造时恢复 level/gold/losed/powerPoint/skinKeys/defaultSkin/dailyTask 等。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c18",
+      "text": "Cocos 球球排序的“每日任务”实际是本地自然日登录奖励与分享次数，不是每日同题挑战；isToday 以设备本地 00:00—23:59:59.999 判断，initDailyTask 重置 lastLoginTime 与 shareCount。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_login_vs_challenge",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "cocos_ball_sort_user_2025",
+          "snippet": "user.ts:210-238 initDailyTask 写 lastLoginTime=new Date().getTime() 与 shareCount=Constants.DAILY_SHARE_COUNT；hasLoginToday 调 Utils.isToday；hasDailyShareCount 检查 shareCount>0。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_ball_sort_util_2025",
+          "snippet": "util.ts:248-260 isToday 用 new Date(now.getFullYear(),now.getMonth(),now.getDate()) 和当日 23:59:59.999 构造本地时间范围。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c19",
+      "text": "Cocos 球球排序的主动分享代码只在 WECHAT 分支调用 wx.shareAppMessage；字节分支仅出现在 vibrateShort，未实现 tt.shareAppMessage，因此该分享范式不能直接证明抖音主动分享已接通。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "share_platform_boundary",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_ball_sort_util_2025",
+          "snippet": "util.ts:124-143 WECHAT/tt/swan 分支仅调用 vibrateShort；149-157 activeShare 只有 WECHAT 条件并调用 wx.shareAppMessage；162-194 passiveShare 同样只有 WECHAT。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c20",
+      "text": "Cocos 球球排序失败页在调用 Utils.activeShare() 后立即发放 5 倍金币，没有等待分享成功回调；每日分享次数也在点击时先扣减，属于“触发即奖励”，不是“成功分享后奖励”。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "share_reward_integrity",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_ball_sort_fail_2025",
+          "snippet": "page-fail.ts:66-75 onMoreReceive 调 Utils.activeShare() 后 user.setGold(this._prizeGold * 5 + user.getGold())；77-90 onShare 先 dailyTask.shareCount-- 并 setDailyTask，再调 onMoreReceive。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c21",
+      "text": "GravitySwitch 的广告服务只是接口与 StubAdProvider，激励和插屏调用立即返回 true；插屏节流为完成后至少 3 关且间隔超过 4 分钟，但没有真实广告 SDK、广告位或平台回调。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ads_stub",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_ads_2026",
+          "snippet": "ads.ts:1-5 注释说明 No real ad SDK；13-24 StubAdProvider 的 showRewarded/showInterstitial 直接 return true；26-55 节流常量 3 关与 4*60*1000ms。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c22",
+      "text": "Cocos MiniGame Forge 虽面向 Cocos 3.8+ 微信/抖音，但模板 README 明确称其不是完整 Cocos 工程；当前树只提供接口、WebDevAdapter、次数服务和配置示例，微信/抖音 adapter、场景生成脚本、可玩样例与构建 profile 仍列为待实现里程碑。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "template_completeness",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_forge_readme_2026",
+          "snippet": "README.md:3-5 面向 Cocos Creator 3.8+，但不是 game engine；33-39 First Milestone 仍需 add web-dev/WeChat/Douyin adapters、scene generation、playable example。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_forge_template_2026",
+          "snippet": "template README:3 明确写 It is not a complete Cocos project yet；5-10 待补 platform adapters、scene generation/MCP、small playable sample、build profiles。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_forge_web_2026",
+          "snippet": "WebDevAdapter.ts:6-8 模拟广告直接 completed:true；10-16 share/vibrate 仅 console.info；18-30 存储才使用 globalThis.localStorage。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c23",
+      "text": "Cocos MiniGame Forge 的 GameAttemptsService 把剩余次数只保存在实例内存中，没有日期键、持久化或重置逻辑；重新构造服务会恢复 initialAttempts，因此它本身不能实现跨启动的每日限制。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "attempt_persistence",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_forge_attempts_2026",
+          "snippet": "GameAttemptsService.ts:3-11 private attempts 与 constructor(initialAttempts=5)；17-27 consumeAttempt 减一、watchAdForAttempts 在 completed 时加 amount；全类无 storage/date 调用。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c24",
+      "text": "抖音官方激励视频接入要求使用 adUnitId 创建全局单例，广告为客户端原生渲染并覆盖 Canvas，展示时暂停 JS；onClose 的 res.isEnded 用于判断是否完整观看，广告存在拉取失败情形，展示按钮前应判断拉取状态。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_ads",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "douyin_rewarded_ad_doc_2025",
+          "snippet": "官方正文：tt.createRewardedVideoAd 返回全局单例；Video 广告覆盖整个小游戏 Canvas，观看时暂停所有 JS 逻辑；每个用户每天可观看次数有限；onClose 回调 res.isEnded 表示是否完整观看；文档“广告拉取成功与失败”一节说明 load/onLoad/onError 机制，并建议展示广告按钮前先判断广告是否拉取成功。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c25",
+      "text": "Cocos Creator 3.8 官方说明 sys.localStorage 按 Web Storage API 实现，Web 直接使用 Web Storage、原生平台使用 sqlite；官方同时明确本地加密只能延缓破解，要确保存档不被破解需使用服务器存取。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "storage_trust_boundary",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "cocos_storage_doc_2026",
+          "snippet": "官方正文：localStorage 接口按照 Web Storage API 实现，在 Web 平台直接调用 Web Storage API，在原生平台调用 sqlite；复杂对象通过 JSON 序列化；数据加密不能保证对用户档案的完全掌控，需要确保游戏存档不被破解请使用服务器进行数据存取。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c26",
+      "text": "候选仓库的权利与维护状态差异明显：2048 为 MIT、Hextris 为 GPLv3、GravitySwitch 与 Forge 为 MIT、dsh-minigames 为 BSD-3-Clause；Daily Games 与 cocos-ball-sort 的 GitHub license 字段为 null，不能按“GitHub 公开可见”推定可自由复用。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "license_audit",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "hextris_license_2022",
+          "snippet": "LICENSE.md:1-4 标明 GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gravityswitch_license_2026",
+          "snippet": "LICENSE:1-21 为 MIT License 全文。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "github_metadata_2026",
+          "snippet": "2026-11-30 GitHub REST 元数据：lhh010/dsh-minigames=BSD-3-Clause。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_2048_meta_2026",
+          "snippet": "GitHub REST license.spdx_id = MIT。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_daily_meta_2026",
+          "snippet": "GitHub REST license = null。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_cocos_meta_2026",
+          "snippet": "GitHub REST license = null。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_forge_meta_2026",
+          "snippet": "GitHub REST license.spdx_id = MIT。",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c27",
+      "text": "固定提交显示候选项目维护节奏不一：2048 默认分支提交停在 2024-10-24，Hextris 为 2022-02-08，cocos-ball-sort 为 2025-01-28；GravitySwitch、Daily Games、Forge 与 dsh-minigames 在 2026 年仍有提交，但提交活跃不等于已通过目标平台验证。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "maintenance_audit",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "github_2048_meta_2026",
+          "snippet": "default_branch=master；pushed_at=2024-10-24T13:06:19Z；对应默认分支提交 478b6ec346e3787f589e4af751378d06ded4cbbc。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_hextris_meta_2026",
+          "snippet": "default_branch=gh-pages；pushed_at=2023-05-13T16:26:15Z；对应默认分支提交 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396，提交时间 2022-02-08。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_gravity_meta_2026",
+          "snippet": "default_branch=master；pushed_at=2026-09-18T22:46:06Z；对应提交 c8f3915dac4bfad19889917d20dbb01ea2ec4670。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_daily_meta_2026",
+          "snippet": "default_branch=main；pushed_at=2026-08-25T14:37:29Z；对应提交 40ce615b2884e130a90e8ebf78a4077c362ebd9e。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_cocos_meta_2026",
+          "snippet": "default_branch=master；pushed_at=2025-01-28T08:55:51Z；对应提交 e912e2c252b4f8a6dea67085a0b6266c10958f05。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_forge_meta_2026",
+          "snippet": "default_branch=main；pushed_at=2026-06-29T15:44:12Z；对应提交 dfca566372fc351526b86cc8738087955a73f52d。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "github_metadata_2026",
+          "snippet": "default_branch=main；pushed_at=2026-11-28T07:46:21Z；对应提交 7daa4095ac55a149d7142fd177c2426e2bd7b442，提交时间 2026-11-28。",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c28",
+      "text": "对项目内旧三项目评估的当前源码复核显示：leigest519/OpenGame 核心模板仍是 Phaser 3.90 + Vite 6 浏览器工程；nexu-io/opengame 当前仍把抖音小游戏标为“3 steps · not automated yet”，需要用户在 DevTools 移植、上传并自行提审。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "legacy_assessment_recheck",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "opengame_core_package_2026",
+          "snippet": "core/package.json:6-13 dev/build/preview 使用 vite；15-30 phaser 3.90.0、vite ^6.2.6、typescript ~5.8.3。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "opengame_core_html_2026",
+          "snippet": "index.html:1-21 为 HTML 文档，script src=\"/src/main.ts\"，body 含 div#game-container。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "opengame_publish_2026",
+          "snippet": "platforms.ts:89-119 douyin-minigame 的 effort 为 3 steps in Douyin tools · not automated yet；107 说明 OpenDesign cannot turn the game into a Mini Game project or upload it yet；108 要求用户 port/run/upload。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "opengame_package_2026",
+          "snippet": "gamePackage.ts:1-11 打包目标为 itch/douyin/xiaohongshu/playable，其中 douyin 是单文件 Interactive Space ZIP，不是小游戏上传包。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c29",
+      "text": "Daily Games 的分享实现把单日成绩规范为 0—1000 分，并生成带期号、分数、用时、步数或尝试次数、提示使用情况的分享文本；浏览器分享依赖 navigator.share、clipboard 或 window.open，未接入 tt.shareAppMessage。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "social_share",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "daily_games_share_2026",
+          "snippet": "share.ts:139-168 createSingleGameShareText 组合 header/index、score/MAX_GAME_SCORE、time、moves/attempts、hints 和 CTA；307-310 canNativeShare 检查 navigator.share；391-396 openShareChannel 使用 window.open。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "daily_games_scoring_2026",
+          "snippet": "README.md:187-210 Published scores are always 0–1000；分享走 core/lib/share.ts；所有数据保留在当前浏览器，后端仍在 WIP。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "daily_games_share_channels_2026",
+          "snippet": "share.ts:284-339 ShareChannel 含 copy/native/x/whatsapp/linkedin/telegram；341-367 优先 navigator.clipboard 并用 textarea 兜底；370-396 nativeShareText 调 navigator.share，openShareChannel 调 window.open。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c30",
+      "text": "Daily Games 明确声明不运行用户数据库、登录系统或云同步；其 README 也说明成绩暂存本设备，因此该实现只能提供浏览器本地进度，不能直接提供跨设备账号存档。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "login_cloud_boundary",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "daily_games_legal_2026",
+          "snippet": "“Most of what you do on this site stays in your browser. I do not run a user database, login system or cloud sync for Daily Games.”",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "daily_games_readme_2026",
+          "snippet": "README.md:3 “Play in the browser; for now, scores stay on this device.”；31 stats 保存在本设备。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c31",
+      "text": "抖音 tt.login 返回有效期 3 分钟的临时 code 或设备匿名码，openid/session_key 需由服务端校验换取；微信 wx.login 的 code 也须传到开发者服务器调用 code2Session，且 appSecret 不能放在前端，因此账号登录与可信跨设备存档不是纯本地存储功能。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_login_backend",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "douyin_login_doc_2026",
+          "snippet": "官方正文：code 为临时登录凭证，有效期 3 分钟，开发者可以在服务器端调用登录凭证校验接口换取 openid 和 session_key；anonymousCode 用于标识当前设备，同一台手机 anonymous_openid 相同。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "wechat_login_doc_2026",
+          "snippet": "官方正文：通过 wx.login 获得临时 code 后传到开发者服务器调用 code2Session；接口应在服务器端调用，不可在前端直接调用；请求需 appid、secret、js_code，不支持云调用。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c32",
+      "text": "固定提交核验显示：Arkanoid 的 LICENSE 为 GPLv3 且 GitHub SPDX 为 GPL-3.0；leigest519/OpenGame 与 nexu-io/opengame 均含 LICENSE，GitHub SPDX 均为 Apache-2.0；这些是授权标识事实，不构成复用合规结论。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "license_audit",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "bocaletto_arkanoid_license_2025",
+          "snippet": "LICENSE:1-2 “GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007”。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "github_arkanoid_meta_2026",
+          "snippet": "2026-11-30 GitHub REST metadata：license.spdx_id=GPL-3.0。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "legacy_opengame_license_2026",
+          "snippet": "固定提交 c9bea377 的 LICENSE 为 Apache License Version 2.0；GitHub metadata license.spdx_id=Apache-2.0。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "github_legacy_opengame_meta_2026",
+          "snippet": "2026-11-30 GitHub REST metadata：license.spdx_id=Apache-2.0。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "nexu_opengame_license_2026",
+          "snippet": "固定提交 3797346 的 LICENSE 为 Apache License Version 2.0；GitHub metadata license.spdx_id=Apache-2.0。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "github_nexu_opengame_meta_2026",
+          "snippet": "2026-11-30 GitHub REST metadata：license.spdx_id=Apache-2.0。",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c33",
+      "text": "Hextris 的 GitHub license 字段显示 NOASSERTION，但固定提交 LICENSE.md 明确写有 GNU GPL Version 3；该差异是自动识别字段与许可证文本不一致，不能据 NOASSERTION 推断项目没有许可证。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "license_metadata_mismatch",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "github_hextris_meta_2026",
+          "snippet": "2026-11-30 GitHub REST metadata：license.spdx_id=NOASSERTION，license.name=Other。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "hextris_license_2022",
+          "snippet": "LICENSE.md:1-4 “GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007”。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c34",
+      "text": "GravitySwitch README 将物理、存档、每日挑战列为已由模拟器/类型检查覆盖，同时主动披露广告为立即 resolve 的 stub、分析只写 console、音效库为空；“30 关全部验证可解”的脚本本轮未执行，不能升级为独立运行验证。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "readme_implementation_audit",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "gravityswitch_readme_decisions_2026",
+          "snippet": "README:210-213 声称模拟器/typecheck 覆盖 physics、save、daily challenge 等；215-226 明确 ads 是立即 resolve 的 stub、analytics 只写 console、音效库为空；229-230 无真实付费。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "gravityswitch_readme_2026",
+          "snippet": "README:9-12 声称 30 关均通过 npm run validate:levels 的实际物理引擎回放验证；本轮仅静态读取，未运行该脚本。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c35",
+      "text": "Cocos MiniGame Forge 的 rewarded-video 参考文档规定广告不可用保留状态、提前关闭不发奖、完成只发一次且不连续请求，但这些是设计规范；模板同时明确微信/抖音 adapter、可玩样例和构建 profile 尚待实现，不能把文档规则当作已接入能力。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ads_fallback_documentation",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_forge_reward_2026",
+          "snippet": " rewarded-video.md:15-21 规定 ad unavailable 保留状态、early close 不发奖、complete 恰好发一次；23-28 规定先展示奖励、不链式广告、首次失败不请求广告。",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_forge_template_2026",
+          "snippet": "template README:3 明确不是完整 Cocos 工程；5-10 待补微信/抖音 adapter、scene generation、playable sample、build profiles。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c36",
+      "text": "取证日 CI 信号好坏并存：dsh-minigames 最近 auto-release 成功；leigest519/OpenGame 最近 Qwen Code CI 与 E2E 均为 failure；nexu-io/opengame 主 checks 在快照时为 queued，同日复审复测该 run 已 completed=success。CI 状态是维护信号且随时点变化，不能证明游戏留存或抖音真机可用。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ci_maintenance_audit",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "dsh_ci_run_2026",
+          "snippet": "run 46122731171：created_at=2026-11-28T07:46:22Z，status=completed，conclusion=success。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "legacy_opengame_ci_run_2026",
+          "snippet": "run 39971164571：created_at=2026-10-23T14:37:06Z，status=completed，conclusion=failure。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "legacy_opengame_e2e_run_2026",
+          "snippet": "run 24760810542：created_at=2026-04-22T04:50:56Z，status=completed，conclusion=failure。",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "nexu_opengame_ci_run_2026",
+          "snippet": "run 46370060723：created_at=2026-11-30T06:57:16Z，快照时 status=queued、conclusion 尚未产生；同日复审复测 status=completed，conclusion=success。",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c37",
+      "text": "Hextris 唯一检出的历史“slow”相关明确问题是 2014 年 issue #28，用户只报告游戏有时很慢且 CPU profile 超过 70% idle，没有复现步骤、基准或根因；performance、memory leak、lag 检索为 0，不能据此证明当前无尽模式长时间稳定。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "endless_performance_gap",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "hextris_issue_28_2014",
+          "snippet": "issue #28 创建于 2014-07-05，标题“Game is really, really slow sometimes”；body 仅称不知为何发生、CPU profile >70% idle，未给基准、复现或修复结论。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c38",
+      "text": "Arkanoid README 的高分记录依赖 PHP 后端与 JSON 存储，安装说明要求配置 PHP 环境；该仓库因此不是纯静态、无服务端的记录方案，也不能直接视为抖音小游戏云端排行榜实现。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "backend_dependency",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "bocaletto_arkanoid_readme_features_2025",
+          "snippet": "README:42 “Record Tracking: View high scores saved via a PHP backend and JSON storage.”；49-50 打开 index.html 或本地服务器，PHP 功能需配置 PHP 环境。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gabrielecirulli_2048_manager_2024",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L17-L89",
+      "title": "gabrielecirulli/2048 — game_manager.js @478b6ec",
+      "quality": "primary",
+      "published_at": "2024-10-24"
+    },
+    {
+      "id": "gabrielecirulli_2048_storage_2024",
+      "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/local_storage_manager.js#L21-L63",
+      "title": "gabrielecirulli/2048 — local_storage_manager.js @478b6ec",
+      "quality": "primary",
+      "published_at": "2024-10-24"
+    },
+    {
+      "id": "hextris_save_state_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/save-state.js#L1-L63",
+      "title": "Hextris — save-state.js @3f4847d",
+      "quality": "primary",
+      "published_at": "2022-02-08"
+    },
+    {
+      "id": "hextris_wavegen_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/wavegen.js#L1-L80",
+      "title": "Hextris — wavegen.js @3f4847d",
+      "quality": "primary",
+      "published_at": "2022-02-08"
+    },
+    {
+      "id": "hextris_main_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/js/main.js#L116-L185",
+      "title": "Hextris — main.js @3f4847d",
+      "quality": "primary",
+      "published_at": "2022-02-08"
+    },
+    {
+      "id": "hextris_license_2022",
+      "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/LICENSE.md#L1-L22",
+      "title": "Hextris — LICENSE.md @3f4847d",
+      "quality": "primary",
+      "published_at": "2022-02-08"
+    },
+    {
+      "id": "bocaletto_arkanoid_main_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/main.js#L40-L43",
+      "title": "Arkanoid — main.js @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    },
+    {
+      "id": "bocaletto_arkanoid_stage_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/stage.js#L11-L182",
+      "title": "Arkanoid — stage.js @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    },
+    {
+      "id": "bocaletto_arkanoid_readme_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/README.md#L17-L22",
+      "title": "Arkanoid — README.md @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    },
+    {
+      "id": "gravityswitch_loader_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/game/levels/levelLoader.ts#L23-L54",
+      "title": "GravitySwitch — levelLoader.ts @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_random_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/utils/random.ts#L23-L31",
+      "title": "GravitySwitch — random.ts @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_player_store_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/state/playerStore.ts#L105-L167",
+      "title": "GravitySwitch — playerStore.ts @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_daily_store_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/state/playerStore.ts#L186-L247",
+      "title": "GravitySwitch — daily state and persistence @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_achievements_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/constants/achievements.ts#L13-L85",
+      "title": "GravitySwitch — achievements.ts @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_ads_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/services/ads.ts#L1-L59",
+      "title": "GravitySwitch — ads.ts @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_readme_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/README.md#L9-L75",
+      "title": "GravitySwitch — README.md @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "gravityswitch_license_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/LICENSE#L1-L21",
+      "title": "GravitySwitch — LICENSE @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "daily_games_readme_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L3-L31",
+      "title": "Daily Games — README.md @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_key_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/dailyKey.ts#L3-L29",
+      "title": "Daily Games — dailyKey.ts @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_seed_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/seededRandom.ts#L9-L55",
+      "title": "Daily Games — seededRandom.ts @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_best_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/storage.ts#L73-L90",
+      "title": "Daily Games — best-result storage @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_share_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/share.ts#L139-L168",
+      "title": "Daily Games — share.ts @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "dsh_progress_2026",
+      "url": "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/src/client/games/level-progress.ts#L28-L49",
+      "title": "dsh-minigames — level-progress.ts @7daa409",
+      "quality": "primary",
+      "published_at": "2026-11-28"
+    },
+    {
+      "id": "dsh_pinball_2026",
+      "url": "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/src/client/games/pinball/index.ts#L25-L65",
+      "title": "dsh-minigames — pinball/index.ts @7daa409",
+      "quality": "primary",
+      "published_at": "2026-11-28"
+    },
+    {
+      "id": "dsh_pool_tests_2026",
+      "url": "https://github.com/lhh010/dsh-minigames/blob/7daa4095ac55a149d7142fd177c2426e2bd7b442/tests/pool-logic.spec.ts#L103-L329",
+      "title": "dsh-minigames — pool-logic.spec.ts @7daa409",
+      "quality": "primary",
+      "published_at": "2026-11-28"
+    },
+    {
+      "id": "cocos_ball_sort_package_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/package.json#L1-L8",
+      "title": "cocos-ball-sort — package.json @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_ball_sort_user_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/data/user.ts#L41-L238",
+      "title": "cocos-ball-sort — user.ts @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_ball_sort_util_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/util.ts#L121-L260",
+      "title": "cocos-ball-sort — util.ts @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_ball_sort_fail_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/game/page/page-fail.ts#L58-L97",
+      "title": "cocos-ball-sort — page-fail.ts @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_ball_sort_rank_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/game/page/page-rank.ts#L91-L114",
+      "title": "cocos-ball-sort — page-rank.ts @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_ball_sort_pool_2025",
+      "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/pool-manager.ts#L12-L55",
+      "title": "cocos-ball-sort — pool-manager.ts @e912e2c",
+      "quality": "primary",
+      "published_at": "2025-01-28"
+    },
+    {
+      "id": "cocos_forge_readme_2026",
+      "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/README.md#L1-L40",
+      "title": "Cocos MiniGame Forge — README.md @dfca566",
+      "quality": "primary",
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "cocos_forge_template_2026",
+      "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/templates/cocos-creator-3.8-2d/README.md#L1-L10",
+      "title": "Cocos MiniGame Forge — template README @dfca566",
+      "quality": "primary",
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "cocos_forge_web_2026",
+      "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/templates/cocos-creator-3.8-2d/src/platform/WebDevAdapter.ts#L3-L31",
+      "title": "Cocos MiniGame Forge — WebDevAdapter.ts @dfca566",
+      "quality": "primary",
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "cocos_forge_attempts_2026",
+      "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/templates/cocos-creator-3.8-2d/src/platform/GameAttemptsService.ts#L3-L29",
+      "title": "Cocos MiniGame Forge — GameAttemptsService.ts @dfca566",
+      "quality": "primary",
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "cocos_forge_reward_2026",
+      "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/skills/cocos-minigame-forge/references/rewarded-video.md#L1-L28",
+      "title": "Cocos MiniGame Forge — rewarded-video.md @dfca566",
+      "quality": "primary",
+      "published_at": "2026-06-29"
+    },
+    {
+      "id": "opengame_core_package_2026",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/package.json#L6-L31",
+      "title": "leigest519/OpenGame — browser core template @c9bea37",
+      "quality": "primary",
+      "published_at": "2026-09-03"
+    },
+    {
+      "id": "opengame_core_html_2026",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/agent-test/templates/core/index.html#L1-L21",
+      "title": "leigest519/OpenGame — index.html @c9bea37",
+      "quality": "primary",
+      "published_at": "2026-09-03"
+    },
+    {
+      "id": "opengame_publish_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/a1db1ecbf6b23e8159ee1adb815b7d0d61af318d/studio/src/super-agent/gamePublish/platforms.ts#L88-L125",
+      "title": "nexu-io/opengame — Douyin publish steps @a1db1ec",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "opengame_package_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/a1db1ecbf6b23e8159ee1adb815b7d0d61af318d/studio/src/super-agent/gamePublish/gamePackage.ts#L1-L12",
+      "title": "nexu-io/opengame — gamePackage.ts @a1db1ec",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_metadata_2026",
+      "url": "https://api.github.com/repos/lhh010/dsh-minigames",
+      "title": "GitHub REST metadata — lhh010/dsh-minigames (retrieved 2026-11-30)",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "cocos_storage_doc_2026",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/data-storage.html",
+      "title": "Cocos Creator 3.8 — 存储和读取用户数据",
+      "quality": "primary"
+    },
+    {
+      "id": "douyin_rewarded_ad_doc_2025",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/ad/incentive-ads",
+      "title": "抖音小游戏开放平台 — 激励视频广告",
+      "quality": "primary",
+      "published_at": "2025-04-24"
+    },
+    {
+      "id": "daily_games_catalog_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L157-L183",
+      "title": "Daily Games — catalog and daily seed rules @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_scoring_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L185-L210",
+      "title": "Daily Games — scoring and local-first rules @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_share_channels_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/share.ts#L284-L396",
+      "title": "Daily Games — share channels @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "gravityswitch_config_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/constants/config.ts#L39-L41",
+      "title": "GravitySwitch — daily challenge config @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "bocaletto_arkanoid_end_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/main.js#L379-L406",
+      "title": "Arkanoid — level completion and end @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    },
+    {
+      "id": "github_2048_meta_2026",
+      "url": "https://api.github.com/repos/gabrielecirulli/2048",
+      "title": "GitHub REST metadata — gabrielecirulli/2048",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_hextris_meta_2026",
+      "url": "https://api.github.com/repos/Hextris/hextris",
+      "title": "GitHub REST metadata — Hextris/hextris",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_gravity_meta_2026",
+      "url": "https://api.github.com/repos/ayushchauhan925/GravitySwitch",
+      "title": "GitHub REST metadata — GravitySwitch",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_daily_meta_2026",
+      "url": "https://api.github.com/repos/angelabenavente/daily-games",
+      "title": "GitHub REST metadata — Daily Games",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_cocos_meta_2026",
+      "url": "https://api.github.com/repos/Local-Travel/cocos-ball-sort",
+      "title": "GitHub REST metadata — cocos-ball-sort",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_forge_meta_2026",
+      "url": "https://api.github.com/repos/twodog-tt/cocos-minigame-forge",
+      "title": "GitHub REST metadata — Cocos MiniGame Forge",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "bocaletto_arkanoid_license_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/LICENSE#L1-L6",
+      "title": "Arkanoid — LICENSE @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    },
+    {
+      "id": "github_arkanoid_meta_2026",
+      "url": "https://api.github.com/repos/bocaletto-luca/Arkanoid",
+      "title": "GitHub REST metadata — bocaletto-luca/Arkanoid",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_legacy_opengame_meta_2026",
+      "url": "https://api.github.com/repos/leigest519/OpenGame",
+      "title": "GitHub REST metadata — leigest519/OpenGame",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "github_nexu_opengame_meta_2026",
+      "url": "https://api.github.com/repos/nexu-io/opengame",
+      "title": "GitHub REST metadata — nexu-io/opengame",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "legacy_opengame_license_2026",
+      "url": "https://github.com/leigest519/OpenGame/blob/c9bea37786af524bf3bbe802f2b67d23816fa5c0/LICENSE",
+      "title": "leigest519/OpenGame — LICENSE @c9bea37",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "nexu_opengame_license_2026",
+      "url": "https://github.com/nexu-io/opengame/blob/379734673169cab577227dabf05a341d6de6eccc/LICENSE",
+      "title": "nexu-io/opengame — LICENSE @3797346",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "dsh_ci_run_2026",
+      "url": "https://github.com/lhh010/dsh-minigames/actions/runs/46122731171",
+      "title": "dsh-minigames — auto-release run 46122731171",
+      "quality": "primary",
+      "published_at": "2026-11-28"
+    },
+    {
+      "id": "legacy_opengame_ci_run_2026",
+      "url": "https://github.com/leigest519/OpenGame/actions/runs/39971164571",
+      "title": "leigest519/OpenGame — Qwen Code CI run 39971164571",
+      "quality": "primary",
+      "published_at": "2026-10-23"
+    },
+    {
+      "id": "legacy_opengame_e2e_run_2026",
+      "url": "https://github.com/leigest519/OpenGame/actions/runs/24760810542",
+      "title": "leigest519/OpenGame — E2E Tests run 24760810542",
+      "quality": "primary",
+      "published_at": "2026-04-22"
+    },
+    {
+      "id": "nexu_opengame_ci_run_2026",
+      "url": "https://github.com/nexu-io/opengame/actions/runs/46370060723",
+      "title": "nexu-io/opengame — OpenGame checks run 46370060723",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "daily_games_stats_test_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/features/stats/tests/stats.test.ts#L180-L195",
+      "title": "Daily Games — stats migration test @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "daily_games_legal_2026",
+      "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/features/legal/content/en.ts#L18-L26",
+      "title": "Daily Games — local-first legal text @40ce615",
+      "quality": "primary",
+      "published_at": "2026-08-25"
+    },
+    {
+      "id": "gravityswitch_readme_decisions_2026",
+      "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/README.md#L179-L230",
+      "title": "GravitySwitch — design decisions and stubs @c8f3915",
+      "quality": "primary",
+      "published_at": "2026-09-18"
+    },
+    {
+      "id": "douyin_login_doc_2026",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/open-capacity/log-in/tt-login",
+      "title": "抖音小游戏开放平台 — tt.login",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "wechat_login_doc_2026",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html",
+      "title": "微信开放文档 — 小程序登录凭证校验",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "hextris_issue_28_2014",
+      "url": "https://github.com/Hextris/hextris/issues/28",
+      "title": "Hextris — issue #28 Game is really, really slow sometimes",
+      "quality": "primary",
+      "published_at": "2014-07-05"
+    },
+    {
+      "id": "bocaletto_arkanoid_readme_features_2025",
+      "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/README.md#L37-L50",
+      "title": "Arkanoid — features and installation @e9b1317",
+      "quality": "primary",
+      "published_at": "2025-07-04"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d4.w1",
+      "kind": "methodology",
+      "text": "研究分为 2026-11-30 初始 GitHub 源码审计与 supplement 补研：固定默认分支提交，读取 README、源码、许可证、package、测试和 CI；补研克隆八个游戏仓库，运行 2048 静态服务抽检及 Daily Games 安装/测试/生产构建。未执行 GravitySwitch 模拟器或 dsh 测试，未导入 Cocos/抖音 IDE，未做真机广告、分享或登录联调。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1",
+        "kq2",
+        "kq3",
+        "kq4",
+        "kq5"
+      ],
+      "use": "把“有代码”“仓库内有测试定义”“已运行”“已通过抖音真机验证”分开表述，不把静态审计升级为可运行或平台验收结论。"
+    },
+    {
+      "id": "d4.w2",
+      "kind": "scope_boundary",
+      "text": "项目内 2026-11-29 三开源项目评估属于 C 级内部 AI 综合；本轮只把其当作索引，并重新固定 leigest519/OpenGame 与 nexu-io/opengame 当前提交复核。旧文的模板数量、CI 状态和发布定位不能替代当前源码事实。",
+      "source_ids": [],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "引用旧评估时标注日期与 C 级；涉及当前能力时使用本轮固定提交证据，不互相背书。"
+    },
+    {
+      "id": "d4.w3",
+      "kind": "availability_gap",
+      "text": "所审计候选没有公开、可复现的真实玩家留存、次留、7 留或复玩数据；star、提交频率、README 的 addictive/viral 描述均不能作为商业效果证据。",
+      "source_ids": [],
+      "applies_to": [
+        "kq1",
+        "kq5"
+      ],
+      "use": "《魔砖》机制选择只能获得工程可实现性证据，留存提升幅度必须由本项目埋点与 A/B 测试另行验证。"
+    },
+    {
+      "id": "d4.w4",
+      "kind": "unresolved_gap",
+      "text": "未找到同时具备日期种子、固定时区、服务端时间、签名成绩与跨设备账号同步的完整开源每日挑战实现；GravitySwitch 与 Daily Games 都只证明本地一致或本地 08:00 一致。",
+      "source_ids": [
+        "gravityswitch_random_2026",
+        "daily_games_key_2026",
+        "cocos_storage_doc_2026"
+      ],
+      "applies_to": [
+        "kq2"
+      ],
+      "use": "若《魔砖》需要全球同题或防刷榜，应把服务端时间、时区、种子发布与成绩校验列为额外工程，不直接套用本地实现。"
+    },
+    {
+      "id": "d4.w5",
+      "kind": "availability_gap",
+      "text": "Daily Games 与 cocos-ball-sort 的 GitHub REST license 字段为 null，且所读目录树未见根许可证；这不构成法律结论，但缺少可直接依赖的授权证据。",
+      "source_ids": [
+        "github_daily_meta_2026",
+        "github_cocos_meta_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "代码复用前需向作者确认许可或替换为许可明确实现；GPLv3 项目与 MIT/BSD 项目的再分发义务不可混用。"
+    },
+    {
+      "id": "d4.w6",
+      "kind": "source_profile",
+      "text": "通用 web_search 入口返回 HTTP 402，备用 stepsearch 仅用于发现官方页面；最终采用的 Cocos 3.8 与抖音广告正文均通过直接 HTTP 抓取核对，没有把搜索摘要写入 evidence。",
+      "source_ids": [],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "说明检索降级路径；官方文档的当前内容以 2026-11-30 直接抓取为准。"
+    },
+    {
+      "id": "d4.w7",
+      "kind": "availability_gap",
+      "text": "登录候选扫描中 GitHub code search 配额中途耗尽；随后对八个固定提交本地克隆检索 tt.login、wx.login、access_token、openid、signIn、login，唯一命中为 Daily Games 明确声明无登录/云同步的 legal 文本。该阴性结果覆盖所克隆文本文件，不排除未克隆分支、生成物或外部服务中的实现。",
+      "source_ids": [
+        "daily_games_legal_2026",
+        "douyin_login_doc_2026",
+        "wechat_login_doc_2026"
+      ],
+      "applies_to": [
+        "kq4"
+      ],
+      "use": "表述为“本轮固定提交未找到登录实现”，不要写成所有开源项目均无登录；需要账号同步时按平台官方流程增加服务端。"
+    },
+    {
+      "id": "d4.w8",
+      "kind": "methodology",
+      "text": "最低运行抽检：2048 在固定提交 478b6ec 下用 python -m http.server 8765 起服，首页与两个核心 JS 均 HTTP 200；Daily Games 在 40ce615 下 npm ci --ignore-scripts 成功，npm test 为 115 通过、1 失败（stats.test.ts:190 迁移期望 850、实际 undefined），单独 npm run build 成功（tsc -b + Vite 5.4.21，258 modules）。Cocos 仅检查到 3.8.2 package 与 settings，未运行 IDE 构建。",
+      "source_ids": [
+        "daily_games_stats_test_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "把“可服务”“测试通过”“构建成功”“平台验证”分开；Daily Games 引用为“可构建但测试未全绿”，不得称为完全可运行。日志见 d4.research/supplement-audit.md。"
+    },
+    {
+      "id": "d4.w9",
+      "kind": "source_profile",
+      "text": "补研完成八仓库 README/注释—源码矩阵：2048 高分存储、Hextris 无尽、GravitySwitch 存档/成就/每日、Daily Games 五题/练习、Arkanoid 十关/PHP 记录、Cocos 3.8.2 配置、Forge 里程碑与 dsh 本地存储均有静态对应；确认冲突包括 GravitySwitch 同题注释与本地日期、Daily Games 成绩替换文档与源码、Arkanoid endless 宣称与十关实现。Forge fallback 仅为规范，不是平台实现。",
+      "source_ids": [
+        "gravityswitch_readme_decisions_2026",
+        "cocos_forge_reward_2026",
+        "cocos_forge_template_2026",
+        "bocaletto_arkanoid_readme_features_2025"
+      ],
+      "applies_to": [
+        "kq4",
+        "kq5"
+      ],
+      "use": "可写“系统对照发现 3 例宣称/注释与实现不一致”，仍不得推广为开源 README 普遍不可信。"
+    },
+    {
+      "id": "d4.w10",
+      "kind": "unresolved_gap",
+      "text": "未找到 Hextris、dsh-minigames、cocos-ball-sort 在固定提交上的长时间运行性能基准、内存泄漏追踪、节点回收压测或可复现性能回归；Hextris 只有 2014 年用户报告偶发慢，performance/memory leak/lag issue 检索为 0。静态难度上限和测试定义不能替代性能结论。",
+      "source_ids": [
+        "hextris_issue_28_2014",
+        "dsh_pool_tests_2026",
+        "cocos_ball_sort_pool_2025"
+      ],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "《魔砖》无尽模式需自建 30/60 分钟 soak、帧时间分位、内存与节点数监控；开源样本只提供生成与池化范式。"
+    },
+    {
+      "id": "d4.w11",
+      "kind": "scope_boundary",
+      "text": "本轮只记录许可证文件、SPDX 标识与缺失事实，不判断 GPLv3、Apache-2.0 对比赛提交包的传染性、再分发义务或素材合规；该部分属于法务或 d6。",
+      "source_ids": [
+        "bocaletto_arkanoid_license_2025",
+        "legacy_opengame_license_2026",
+        "nexu_opengame_license_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "许可证未知或强 copyleft 项目只能列为参考，不列为可直接复制进提交包的方案。"
+    },
+    {
+      "id": "d4.w12",
+      "kind": "source_profile",
+      "text": "维护审计显示八个游戏候选中仅 dsh-minigames 检出 Actions workflow，且最近 auto-release 成功；Hextris、Arkanoid、cocos-ball-sort 分别有 v1.1、v1.1.0、v1.1.8 release。近 90 天 issue/PR 计数（取证时刻快照）依次为 2048=28、Hextris=1、其余六游戏=0/0/0/0/0/4（Arkanoid、GravitySwitch、Daily Games、cocos-ball-sort、Forge、dsh）。两个 legacy 工具分别为 1 与 185，其中 nexu-io/opengame 在 2026-11-30 复审复测已升至 194，该仓库计数应读作 ≥185 的量级。",
+      "source_ids": [
+        "dsh_ci_run_2026",
+        "github_arkanoid_meta_2026",
+        "github_hextris_meta_2026",
+        "github_2048_meta_2026",
+        "github_nexu_opengame_meta_2026"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "提交频率、release、issue 与 CI 只用于工程维护风险评估，不反推商业留存或平台审核结果。"
+    }
+  ]
+}

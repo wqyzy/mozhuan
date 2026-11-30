@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "当前维度 evidence + review.md + perspectives/*.md 二分判断",
+    "target_report": "国内外社交平台与 GitHub 开源项目中让人持续投入的抖音类小游戏设计思路调研（用于修正《魔砖》MVP 的留存与重复可玩性）",
+    "date": "2026-11-30",
+    "principle": "所有待办均按当前维度已有 evidence 判定为 supplement_items 或 deferred_items：影响 kq1—kq6 核心回答、关键 claim 证据强度或来源可复核性的缺口进入 supplement_items；仅影响表述方式、术语层级或可诚实写入 writing_context 的边界进入 deferred_items",
+    "executed_at": "2026-11-30",
+    "execution_summary": "P0收敛补研：resolved 3（d6-s1/s2/s5）、partial 4（d6-s3/s4/s7/s8）、no_data 1（d6-s6）；evidence.json 更新为34 claims、10 sources、5 key_findings、11 writing_context，已通过 validator（--expected-mode supplement --plan）。复审后硬伤修复轮（2026-11-30，仅局部修正不扩大检索）：key_findings3 去掉“抖音禁老虎机”范围扩写并把法律层依据降级为 tertiary/官方文本待复核、key_findings5 收窄为 claims 可派生内容、headline 改为“规则未逐项明确，需平台预审，不等于许可”、d6.c33 标注非官方转载页待复核、新增 d6.c35（微信3.2.7信息安全与2.5.18内容安全 UGC 条款）闭合 d6-s2 的 UGC 子问题；evidence.json 更新为35 claims、10 sources、5 key_findings、11 writing_context，再次通过 validator（--expected-mode supplement --plan）。"
+  },
+  "dimension_id": "d6",
+  "dimension_name": "健康留存、平台规则与随机性合规边界",
+  "supplement_items": [
+    {
+      "id": "d6-s1",
+      "type": "coverage",
+      "gap": "现行规定层止于 2021 年国家新闻出版署通知与 2023 年《未成年人网络保护条例》，2024 年 11 月《移动互联网未成年人模式建设指南》这一最新操作化义务层在 evidence 中零条目，抖音、微信开发者侧适配要求也无 claim。",
+      "question": "截至取证日，《移动互联网未成年人模式建设指南》（国家网信办 2024 年 11 月发布）对应用程序与小游戏开发者提出哪些可适用义务（三方联动、一键启动、每日上网时长总量限制、分龄推荐、避免诱导沉迷的功能服务），其效力性质是部门指南还是法规；抖音、微信开放平台上未成年人模式适配的开发者侧要求分别是什么？",
+      "rationale": "kq1 要求列出截至取证日的现行有效规定、kq4 要求说明平台如何执行；缺该层会使现行规定清单少最新一层，并使 d5 健康留存证据向 d6 合规判断衔接时漏掉“避免诱导沉迷的功能服务”这一最新官方口径。",
+      "suggested_sources": [
+        "official",
+        "policy",
+        "news"
+      ],
+      "candidate_leads": [
+        "https://gbdsj.gd.gov.cn/zxzx/hydt/content/post_4527646.html",
+        "https://www.secrss.com/articles/72398",
+        "http://legalinfo.moj.gov.cn/pub/sfbzhfx/zhfxfzzx/fzzxyw/202411/t20241117_509725.html",
+        "央视新闻等未成年人模式正式发布（2025-04）报道"
+      ],
+      "source_refs": [
+        "perspective:stance:skeptic:needs_research:1",
+        "perspective:stance:skeptic:dimension_needs:1",
+        "perspective:stance:skeptic:exploratory_lead:1"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "kq1 的现行规定清单缺最新一层，kq4 无法回答抖音侧执行；《魔砖》留存机制建议会与最新监管表述脱节，未成年人模式适配要求也无法进入提交清单。",
+      "status": "resolved",
+      "resolution_note": "已取得《移动互联网未成年人模式建设指南》全文（gov.cn 转载国家网信办网站，2024-11-15，2026-11-30 抓取）：面向终端/应用/分发平台，三方联动与一键启动自动同步、分龄推荐、应用侧不得提供诱导沉迷产品和服务、网络游戏应健全防沉迷措施，终端侧时长默认值（<16岁1小时、16-18岁2小时、30分钟休息提醒、22时至次日6时）与豁免清单均已入 claims d6.c20—c24。平台侧：微信小游戏特别规范3.6要求增加适龄提示、实施未成年人防沉迷系统（d6.c30）；抖音侧适龄提示申报入口与分段规则已核（d6.c25）。遗留缺口：抖音实名认证与防沉迷的开发者侧专门条款、微信实名认证接口文档未取得，已写入 writing_context d6.w11。"
+    },
+    {
+      "id": "d6-s2",
+      "type": "coverage",
+      "gap": "抖音侧 claim 全部集中在广告频次、分享诱导与抽奖规则；防沉迷、实名、适龄申报、未成年人模式、隐私授权、本地存储、排行榜与 UGC 的开发者侧执行规则无任何 claim，来源 douyin_right_age 已登记但零引用。",
+      "question": "抖音小游戏当前实名认证与未成年人保护由平台 SDK 还是开发者承担；适龄提示分段表如何划分与申报（含随机道具的打砖块游戏应归入哪一段）；本地存储、广告与统计 SDK、分享截图、排行榜分别触发哪些隐私与数据要求？",
+      "rationale": "kq1 明确要求抖音与微信小游戏分别如何执行，kq2、kq5 也要求平台规范；主目标平台只覆盖微信侧会使平台对比失衡，《魔砖》提交前的适龄申报与实名依赖关系无法定位。",
+      "suggested_sources": [
+        "official"
+      ],
+      "candidate_leads": [
+        "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/right-age",
+        "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+        "source:douyin_right_age（evidence 已登记、零 claim 引用）"
+      ],
+      "source_refs": [
+        "review:hard_issue:8",
+        "review:suggestion:1",
+        "perspective:stance:skeptic:needs_research:2",
+        "perspective:boundary:jurisdiction:needs_research:2"
+      ],
+      "review_refs": [
+        "source:douyin_right_age",
+        "d6.w5"
+      ],
+      "impact_if_skipped": "kq1 平台对比只剩微信侧，kq2/kq5 对主平台只能部分回答；douyin_right_age 继续作为孤儿来源形成虚假覆盖感，提交清单缺适龄申报与实名依赖项。",
+      "status": "resolved",
+      "resolution_note": "孤儿来源 douyin_right_age 已完成整页抓取与引用：申报入口【设置】-「基础设置」-「小游戏适龄提示」、提交适龄分段与适龄说明以避免下架或行政处罚、恐怖/恋爱婚恋类必须默认16+、8+/12+/16+判定标准（休闲游戏优先参考8+）入 claim d6.c25；douyin_behavior_2025 全文核验后新增 d6.c26（砸金蛋/开宝箱/奖励翻倍点击过程弹出广告被禁）、d6.c27（现金奖励活动禁止与奖品金额建议）、d6.c28（隐私与数据规范3.2）、d6.c29（订阅消息与关注诱导限制）。抖音两份规范不含实名/防沉迷条款，该缺口写入 writing_context d6.w11。 复审硬伤5跟进（2026-11-30）：微信小游戏特别规范3.2.7（信息安全，内容安全管控机制与用户产生内容合规）及运营规范2.5.18（内容安全，内容安全检测接口与UGC平台类违规情形）已从已抓取正文逐字抽取为 claim d6.c35，UGC 子问题闭合；排行榜数据流缺口仍保留在 d6.w10。"
+    },
+    {
+      "id": "d6-s3",
+      "type": "coverage",
+      "gap": "所引微信条款多来自“小程序”运营规范表述，未核对其适用于“小游戏”的章节与版本；微信小游戏实名、防沉迷、未成年人消费管理与广告频次的完整执行规则亦缺 claim；wechat_rules_2026 正文被抓取截断且目标 snippet 无法在已返回正文中定位。",
+      "question": "逐条确认 d6.c11、c12、c18 所引分享、老虎机、健康游戏忠告与广告条款适用于微信小游戏的章节、版本与生效时间；微信小游戏实名认证、防沉迷、未成年人消费管理和广告频次的官方执行规则分别是什么？",
+      "rationale": "kq1、kq2 要求分平台给出执行规则；若把小程序通用规则与小游戏特别规范混用，跨平台比较与风险分级的证据强度不足，现有 claim 的适用范围也无法确认。",
+      "suggested_sources": [
+        "official"
+      ],
+      "candidate_leads": [
+        "https://developers.weixin.qq.com/minigame/product/",
+        "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+        "d6.w5 记录的微信实名认证社区页（登录墙，需绕行方案）"
+      ],
+      "source_refs": [
+        "perspective:boundary:jurisdiction:needs_research:3",
+        "perspective:boundary:jurisdiction:dimension_needs:3",
+        "review:hard_issue:7",
+        "review:hard_issue:8"
+      ],
+      "review_refs": [
+        "d6.c11",
+        "d6.c12",
+        "d6.c18",
+        "source:wechat_rules_2026"
+      ],
+      "impact_if_skipped": "微信侧结论可能混用小程序与小游戏规则，c11/c12/c18 的适用范围无法确认，kq1/kq2 的微信执行层仍为 partial。",
+      "status": "partial",
+      "resolution_note": "已完成：微信运营规范整页抓取，确认“三、小游戏特别规范”章节定位（3.2.5 游戏功能/3.2.6 信息标识/3.2.10 游戏体验），并确认小游戏须同时遵守小程序运营规范（d6.c30），c9/c11/c12/c18 的引文均在特别规范或适用章节中逐字定位；微信小游戏虚拟道具支付规范3.3与未成年人保护3.6已入 claims。未完成：微信小游戏实名认证接口文档（社区页登录墙，见 d6.w5）、未成年人消费管理的专门条款、广告频次的官方执行规则未在运营规范页面取得，保留为 availability_gap（d6.w11）。"
+    },
+    {
+      "id": "d6-s4",
+      "type": "coverage",
+      "gap": "kq3 的证据全部来自抖音、微信平台条款，缺少现行法律、司法解释或监管解释对赌博、赌博机、偶然获利、虚拟货币投入与道具转移的判定要素，也没有“可接受边界”的法律层表述。",
+      "question": "截至取证日，哪些法律、司法解释或监管文件适用于小游戏中的免费老虎机、随机道具、奖励翻倍、“有得有失”判定与虚拟货币循环；官方文本如何区分技巧型游戏奖励与涉赌，判定要素与禁止形态分别是什么？",
+      "rationale": "jurisdiction lens 要求法律、平台规则与商业建议分层；只有平台条款时只能结论到“平台禁止若干形态”，无法形成《魔砖》具体随机玩法的法律风险分级，也不能把平台未列明形态判为合法。",
+      "suggested_sources": [
+        "regulation",
+        "legal",
+        "official"
+      ],
+      "candidate_leads": [
+        "国家法律法规数据库、最高人民法院、最高人民检察院、主管部门官网（待检索官方原文）"
+      ],
+      "source_refs": [
+        "perspective:boundary:jurisdiction:needs_research:1",
+        "perspective:boundary:jurisdiction:dimension_needs:1",
+        "review:hard_issue:8"
+      ],
+      "review_refs": [
+        "d6.c8",
+        "d6.c9",
+        "d6.c12",
+        "d6.c13"
+      ],
+      "impact_if_skipped": "kq3 只能给出平台条款红线，缺少法律判定要素与可接受边界；《魔砖》局内老虎机与奖励翻倍无法做法律风险分级，只能整体标为待平台确认。",
+      "status": "partial",
+      "resolution_note": "已取得法律层两件核心文本：两高一部《关于办理网络赌博犯罪案件适用法律若干问题的意见》（公通字〔2010〕40号，贵州省公安厅政府网站全文）——开设赌场四种情形、赌资按投注点数或虚拟货币/道具购买所需资金认定（d6.c32）；法释〔2005〕3号——营利目的要件与第九条“不以营利为目的、少量财物输赢的娱乐活动不以赌博论处”（d6.c33，interpretive）。未完成：该2005年解释文本取自非官方转载页，刑法第三百零三条、治安管理处罚法第七十条与《个人信息保护法》官方正文未取得，已在 writing_context d6.w10 标注不确定性与复核建议，未据此下更强结论。"
+    },
+    {
+      "id": "d6-s5",
+      "type": "both",
+      "gap": "6 个唯一来源中 nppa_2021_notice、state_council_2023_regulation、douyin_behavior_2025 抓取失败，wechat_rules_2026 正文截断且 snippet 无法定位，仅 wechat_privacy_2026 完成正文核验；同时 d6.c3 的施行日期、c10 的处罚后果、c11 的“无需深度互动即可获利”、c13 后半句否定性结论、c15 的“非标准 API 须声明”、c17 的隐私范围推断均无所引 snippet 支撑，条例引文还依赖地方政府转载页。",
+      "question": "为 nppa_2021_notice、state_council_2023_regulation、douyin_behavior_2025、wechat_rules_2026 取得可访问直链、稳定锚点或存档快照并锁定页面版本与取证时间，逐条重核 d6.c1—c13、c18 的 snippet 是否可在正文中定位；state_council_2023_regulation 能否升级为 gov.cn 国务院令第 766 号官方页面并交叉核对 c3/c4/c16 引文、补齐 c3“2024年1月1日起施行”的原文依据；对 c10、c11、c13、c15、c17 五处无支撑扩写，能补充原文则补、不能则按 review 收窄为 snippet 可支撑的表述？",
+      "rationale": "review 判定任一硬伤即判 revise，其中 7 条硬伤直接来自来源不可复核或 claim 超出 snippet 支撑；不补研则多数关键 claim 无法通过可复核验收，终稿也不能区分官方原文与转载文本。",
+      "suggested_sources": [
+        "official",
+        "regulation"
+      ],
+      "candidate_leads": [
+        "https://www.gov.cn/zhengce/content/202310/content_6911288.htm",
+        "https://www.nppa.gov.cn//xxfb/tzgs/202108/t20210830_666285.html",
+        "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+        "https://developers.weixin.qq.com/minigame/product/",
+        "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html"
+      ],
+      "source_refs": [
+        "review:hard_issue:1",
+        "review:hard_issue:2",
+        "review:hard_issue:3",
+        "review:hard_issue:4",
+        "review:hard_issue:5",
+        "review:hard_issue:7",
+        "review:hard_issue:9",
+        "review:suggestion:3",
+        "perspective:stance:skeptic:needs_research:3"
+      ],
+      "review_refs": [
+        "d6.c1",
+        "d6.c2",
+        "d6.c3",
+        "d6.c4",
+        "d6.c10",
+        "d6.c11",
+        "d6.c13",
+        "d6.c15",
+        "d6.c16",
+        "d6.c17",
+        "d6.c18",
+        "source:nppa_2021_notice",
+        "source:state_council_2023_regulation",
+        "source:douyin_behavior_2025",
+        "source:wechat_rules_2026"
+      ],
+      "impact_if_skipped": "本维度多数关键 claim 停留在不可复核状态，review 的 revise 结论无法解除；引用强度停在转载级，c3 施行日期与 c10 处罚后果等表述可能被终稿当作已证实事实。",
+      "status": "resolved",
+      "resolution_note": "四个问题来源全部完成正文核验：state_council_2023_regulation 升级为 gov.cn 国务院令第766号官方页（引文第四十二/四十三/四十六/四十七/三十二条逐条一致，c3 补入“自2024年1月1日起施行”原文依据）；nppa_2021_notice 官方页全文取得（c1/c2 引文逐字一致，另确认文号国新出发〔2021〕14号与2021-09-01施行）；douyin_behavior_2025 与 wechat_rules_2026 整页正文抓取成功，c10 补入处罚规范原文（限制相关接口能力至下架处理）、c11 改写为2.5.1逐字引文（“无需深度互动即可获利”归位到微信原文无深度互动诱导分享条目）、c12 拆分为3.2.5两条逐字引文、c13 删除“不构成豁免”的无支撑后半句、c15 补入非标准API声明原文、c17 的推断改为匿名化/未处理承诺/朋友关系标准API逐字引文支撑。条例转载页来源性质变更记入 d6.w7。"
+    },
+    {
+      "id": "d6-s6",
+      "type": "coverage",
+      "gap": "kq6 完全没有可核证据：未取得 2023—2026 年抖音或微信小游戏因局内随机玩法、诱导分享或广告违规被处罚、驳回或下架的官方案例全文，也没有平台对《魔砖》具体玩法的书面审核口径。",
+      "question": "检索并取得 2023—2026 年官方处罚决定、下架公告、监管答复或平台规则执行案例中与局内随机玩法、诱导分享、广告误点相关的可核材料，记录案件时间、平台、玩法、认定理由、处罚结果与对应规则版本；同时整理可向平台提交预审的问题清单。",
+      "rationale": "kq6 要求用案例说明执行尺度并区分官方解释与媒体转述；完全没有案例时只能保留 availability gap，正文不能推断审核通过率、处罚概率或“某形态已被容忍”。",
+      "suggested_sources": [
+        "legal",
+        "official",
+        "news"
+      ],
+      "candidate_leads": [
+        "国家法律法规数据库、最高人民法院、最高人民检察院、主管部门官网（待检索官方原文）"
+      ],
+      "source_refs": [
+        "perspective:boundary:jurisdiction:needs_research:5",
+        "perspective:boundary:jurisdiction:dimension_needs:5",
+        "review:hard_issue:8"
+      ],
+      "review_refs": [
+        "d6.w3"
+      ],
+      "impact_if_skipped": "kq6 只能作为 availability gap；终稿无法用案例校准《魔砖》随机玩法与分享设计的审核风险，也给不出任何执行尺度参考。",
+      "status": "no_data",
+      "resolution_note": "按收敛要求未再扩展检索：公开渠道未取得2023—2026年抖音或微信小游戏因局内随机玩法、诱导分享或广告违规被处罚/驳回/下架的官方案例全文，也无平台对《魔砖》具体玩法的书面审核口径。缺口保留在 writing_context d6.w3（unresolved_gap），终稿不得引用未核媒体案例作为审核尺度，也不得推断处罚概率或“某形态已被容忍”。"
+    },
+    {
+      "id": "d6-s7",
+      "type": "coverage",
+      "gap": "两份与未成年人模式直接相关的征求意见稿状态未确认：《网络游戏管理办法（草案征求意见稿）》截至检索所见二级来源（2026-10）仍称未施行，《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》2026-09-18 征求意见、2026-10-17 截止，取证日 2026-11-30 之前是否完成立法程序无官方确认。",
+      "question": "以国家新闻出版署、国家网信办官网为唯一权威入口，复核两份文件截至取证日的当前状态（已出台、仍为草案或已撤回）；若任一已出台，其抽卡、充值、每日登录与未成年人模式条款对《魔砖》构成哪些新增义务，需如何重跑 kq1—kq4 的规则比对？",
+      "rationale": "kq1 的答案是“截至取证日现行有效规定”；草案若已出台而终稿未更新即构成旧规新用，若终稿把草案条款当现行规则则更直接错误，两者都影响《魔砖》设计红线的可信度。",
+      "suggested_sources": [
+        "official",
+        "policy"
+      ],
+      "candidate_leads": [
+        "https://www.cac.gov.cn/2026-09/18/c_1791482017777471.htm",
+        "https://www.youqibang.com/policy/1865"
+      ],
+      "source_refs": [
+        "perspective:stance:skeptic:needs_research:4",
+        "perspective:stance:skeptic:dimension_needs:4",
+        "perspective:stance:skeptic:exploratory_lead:3"
+      ],
+      "review_refs": [
+        "d6.c1",
+        "d6.c3",
+        "d6.c4"
+      ],
+      "impact_if_skipped": "无法排除取证日前后的版本性错误；若两份文件中任一新近出台，kq1—kq4 的现行规则清单与《魔砖》设计红线需整体重算。",
+      "status": "partial",
+      "resolution_note": "已核：2026年《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》官方页（cac.gov.cn，2026-09-18）全文取得，确认意见反馈截止2026-10-17、草案25条、施行日期留空，游戏相关条款（不得提供诱导沉迷服务、网络游戏应通过未成年人模式提供、不得设置诱导沉迷/过度消费算法模型、未成年人模式备案）入 claim d6.c34。未核：截至取证日2026-11-30未见其正式出台的官方文本；2023年《网络游戏管理办法（草案征求意见稿）》现态仅见二级来源称未施行（含2024-01链接失效报道），官方现态未直接核验。写入 writing_context d6.w9，终稿引用须带“征求意见稿＋日期＋未见施行”标注。"
+    },
+    {
+      "id": "d6-s8",
+      "type": "coverage",
+      "gap": "隐私证据集中在微信隐私指南与未成年人条例，缺少《个人信息保护法》及配套规范对告知同意、最小必要、第三方 SDK 的统一基线；也没有覆盖广告与统计 SDK、分享截图、云端排行榜与设备标识的数据流，抖音侧对应隐私文档缺失。",
+      "question": "纯本地分数、广告标识与设备信息、昵称头像、好友关系、分享截图与云端排行榜分别如何定性；《个人信息保护法》及配套规范对告知同意、最小必要与第三方 SDK 的要求是什么；用户拒绝非必要授权时的功能边界如何界定？",
+      "rationale": "kq5 要求回答分享战绩与排行榜的授权、告知与最小化要求，以及无后端本地最高分是否仍有合规义务；现有证据只能支持“微信场景下本地分数与好友关系处理范围不同”的有限判断，不足以支撑《魔砖》全量数据流的隐私结论。",
+      "suggested_sources": [
+        "regulation",
+        "legal",
+        "official"
+      ],
+      "candidate_leads": [
+        "https://developers.weixin.qq.com/minigame/introduction/guide/privacy.html",
+        "国家法律法规数据库、最高人民法院、最高人民检察院、主管部门官网（待检索官方原文）"
+      ],
+      "source_refs": [
+        "perspective:boundary:jurisdiction:needs_research:4",
+        "perspective:boundary:jurisdiction:dimension_needs:4",
+        "review:hard_issue:9"
+      ],
+      "review_refs": [
+        "d6.c14",
+        "d6.c15",
+        "d6.c16",
+        "d6.c17"
+      ],
+      "impact_if_skipped": "只能给出微信场景下的有限隐私判断，无法对《魔砖》接入广告、统计、分享或排行榜 SDK 后的数据流下结论，kq5 的“是否仍涉及合规义务”回答不完整。",
+      "status": "partial",
+      "resolution_note": "已完成微信侧：隐私指南整页核验，标准API范围表（昵称头像、位置、麦克风、摄像头、相册写入、微信朋友关系、游戏社区数据等）、非标准API需自行适配并声明披露、拒绝隐私政策时不得阻断主流程、授权结果上报要求均入 claims d6.c14—c17、d6.c28（抖音侧隐私）。未完成：《个人信息保护法》及配套规范对告知同意、最小必要、第三方SDK的统一基线未取得官方正文，广告/统计SDK、分享截图、云端排行榜与设备标识的全量数据流无平台侧成文要求，缺口写入 writing_context d6.w10，隐私结论限定在平台指南与已核条例范围内。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d6-d1",
+      "reason": "writing_context_only",
+      "item": "key_findings 第 3、5 条超出其 claim_ids 的证据范围：把“没有豁免清单”写成确定结论，并把“安全参数仍须平台确认或作为伦理设计”归因于并未证明该义务的 claim。",
+      "source_refs": [
+        "review:hard_issue:6"
+      ],
+      "writing_context_use": "只保留 claims 可派生的内容；其余移入 writing_context 并标为未知/待确认，与 d6.w2、d6.w6 并列，不作为正文事实主张。"
+    },
+    {
+      "id": "d6-d2",
+      "reason": "writing_context_only",
+      "item": "平台规则“未禁止”不等于被允许：headline“不是不能随机”的依据是规则空白处的解读，不是平台背书。",
+      "source_refs": [
+        "perspective:stance:skeptic:writing_boundary:2",
+        "perspective:boundary:jurisdiction:writing_boundary:1"
+      ],
+      "writing_context_use": "headline 或等价表述出现时在同一段落绑定 d6.w2；局内随机道具是否落入“抽奖环节”公示范围标为待确认项，不作二值结论，也不作为 block thesis。"
+    },
+    {
+      "id": "d6-d3",
+      "reason": "writing_context_only",
+      "item": "平台规则与法律规则的效力层级需要显式标注，避免把平台审核口径上升为法律普遍结论。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:writing_boundary:2"
+      ],
+      "writing_context_use": "以表注或段尾限定保留“法律/行政法规要求”与“平台规则要求”来源标签，二者证明强度与适用范围不同。"
+    },
+    {
+      "id": "d6-d4",
+      "reason": "writing_context_only",
+      "item": "两份征求意见稿的“草案当法”污染风险：2023《网络游戏管理办法（草案征求意见稿）》与 2026《国务院关于保障未成年人健康安全使用网络的规定（征求意见稿）》在二级传播中常被按现行法规呈现。",
+      "source_refs": [
+        "perspective:stance:skeptic:writing_boundary:1",
+        "perspective:stance:skeptic:exploratory_lead:3",
+        "perspective:stance:skeptic:exploratory_lead:4"
+      ],
+      "writing_context_use": "终稿若提及任一草案，须同时标注“征求意见稿＋发布日期＋截至取证日未见施行/待确认”，不得把草案条款写进行文义务清单；与 d6.c1—c4 现行规则分开排布。（草案最终状态的技术性复核另列为 d6-s7。）"
+    },
+    {
+      "id": "d6-d5",
+      "reason": "writing_context_only",
+      "item": "审核案例的污染路径：历史文化市场执法报道在二次传播中常被包装成当前平台审核尺度，旧案例对应的规则版本可能已变。",
+      "source_refs": [
+        "perspective:stance:skeptic:writing_boundary:3"
+      ],
+      "writing_context_use": "案例段落须带决定机关、文号、日期与规则版本；无官方决定或平台书面答复的案件只作线索级并明确降级，不引用未核媒体案例作为审核尺度。"
+    },
+    {
+      "id": "d6-d6",
+      "reason": "writing_context_only",
+      "item": "条例引文目前来自地方政府转载页（新疆自治区教育厅），非国务院官方发布渠道，引文强度取决于来源性质。",
+      "source_refs": [
+        "perspective:stance:skeptic:writing_boundary:4"
+      ],
+      "writing_context_use": "在 d6-s5 完成 gov.cn 升级前，条例引文以表注标注转载来源性质；复核升级后替换为 gov.cn 原文并登记官方 URL 与抓取时间。"
+    },
+    {
+      "id": "d6-d7",
+      "reason": "writing_context_only",
+      "item": "本地最高分的低风险结论只覆盖纯净本地分数；《魔砖》若同时接入广告、统计、登录、分享或排行榜 SDK，数据处理范围可能变化。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:writing_boundary:4"
+      ],
+      "writing_context_use": "把“无后端本地最高分”写成降低个人信息暴露面的设计选项，不写成整体产品无隐私义务；同时保留 SDK 数据流缺口。"
+    },
+    {
+      "id": "d6-d8",
+      "reason": "writing_context_only",
+      "item": "健康留存参数（单局时长、每日挑战次数、连续签到、夜间提醒）属于伦理与产品设计层，不是法定数值。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:writing_boundary:5"
+      ],
+      "writing_context_use": "作为健康设计建议或待测试参数呈现，不伪装成法律强制或平台统一审核标准；与 d6.w6 并列。"
+    },
+    {
+      "id": "d6-d9",
+      "reason": "writing_context_only",
+      "item": "海外惯例只能作为设计参照，不能进入国内合规论证。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:writing_boundary:6"
+      ],
+      "writing_context_use": "如终稿引用海外随机奖励、广告复活或签到案例，只用于说明设计形态；合规结论仍回到中国法律与抖音/微信平台规则。"
+    },
+    {
+      "id": "d6-d10",
+      "reason": "writing_context_only",
+      "item": "微信引文“小程序”措辞对小游戏的适用口径未在 evidence 内完成核对。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:writing_boundary:3"
+      ],
+      "writing_context_use": "在 d6-s3 核完章节定位前，写成“所引微信平台条款中……”，不扩大为全部微信小游戏统一适用结论。"
+    },
+    {
+      "id": "d6-d11",
+      "reason": "writing_context_only",
+      "item": "d6.w2、d6.w6 正确保留了随机奖励和健康参数的口径缺口，但没有列出可交给平台的具体确认问题。",
+      "source_refs": [
+        "review:suggestion:2"
+      ],
+      "writing_context_use": "在 writing_context 中增加待确认清单：虚拟货币投入、随机期望值、奖励翻倍、道具转移、广告频次例外、未成年人模式能力与本地存储边界，作为提交前向平台确认的问题集。"
+    },
+    {
+      "id": "d6-d12",
+      "reason": "not_actionable",
+      "item": "向抖音/微信平台提交《魔砖》具体玩法说明并获取书面预审意见。",
+      "source_refs": [
+        "perspective:boundary:jurisdiction:needs_research:5",
+        "perspective:boundary:jurisdiction:dimension_needs:5"
+      ],
+      "writing_context_use": "本研究阶段无法以开发者身份提交预审；保留为项目方提交前待办，正文只写“需平台确认”，不写已获得的审核口径。"
+    }
+  ]
+}

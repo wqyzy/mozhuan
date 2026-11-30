@@ -1,0 +1,338 @@
+{
+ "meta": {
+  "task": "补研计划",
+  "generated_from": "d3.evidence.json + d3.review.md 二分判断（本维度无 perspectives 输入，按空集合处理）",
+  "target_report": "国内外社交平台和 GitHub 开源项目中能够让人持续投入的抖音类或类似小游戏的设计思路——用于修正《魔砖》MVP 的留存与重复可玩性",
+  "date": "2026-11-30",
+  "principle": "8 项 review 硬伤均需写回 evidence 才能消除（claim 质量、来源链与覆盖缺口），按 review 补研优先级排序进入 supplement_items；可在写作层诚实处理、越界至 d1／d6 或受 8 条上限排除的待办进入 deferred_items；本轮 8 项全部 executed，resolved 8 / partial 0 / no_data 0 / out_of_scope 0（d3-s6 的不可核细节按计划删除并写入 writing_context d3.w7）。2026-11-30 final-fix 仅做局部修正：c29 的 BB3 limit=200 改为实测 160 并限定 US 检索范围；删除来源链断裂的 c19 与当前不可核的 c38；c34 删除播放／点赞数字；c25／c27／c10／c13 降级或归因；c2 保留单一 tertiary 与 403 限制；剩余缺口写入 d3.w9／d3.w10。"
+ },
+ "dimension_id": "d3",
+ "dimension_name": "打砖块／弹球近亲产品的直接迁移取证",
+ "supplement_items": [
+  {
+   "id": "d3-s1",
+   "type": "claim_fix",
+   "gap": "d3.c31 把移动端挡板输入映射的失效机制写反：claim 称「直接 1:1 映射把位移放大到半厘米即可从一端滑到另一端」，而 snippet 原文是玩家抱怨位移被过度放大（1/2 厘米移动即使挡板从一端滑到另一端）、并要求挡板与手指保持同一水平位置（即要求改成 1:1）。",
+   "question": "重新可核获取 r/dotnet 的 DrawnUi.Breakout 开源复刻讨论正文（本轮 Reddit 403，可尝试替代访问方式），确认玩家对挡板输入映射的实际诉求与失效描述，并把 d3.c31 重写为「位移被过度放大，玩家要求挡板与手指保持同一水平位置」；若无法重新取证，按现有 snippet 重述并标注该来源本轮不可复验。",
+   "rationale": "review 硬伤第 8 项、补研优先级第 1 项；该 claim 是 kq5 的反证样本，直接决定《魔砖》移动端挡板控制方案的修法方向，机制写反会让终稿给出相反的输入映射建议。",
+   "suggested_sources": [
+    "social_media",
+    "community"
+   ],
+   "candidate_leads": [
+    "https://www.reddit.com/r/dotnet/comments/1mw8eux/published_net_9_crossplatform_game_maui_open/",
+    "reddit_drawnui_2025"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c31",
+    "review:supplement_priority:1"
+   ],
+   "review_refs": [
+    "d3.c31",
+    "source:reddit_drawnui_2025"
+   ],
+   "impact_if_skipped": "终稿会把「位移过度放大」的失效机制写成「1:1 映射放大」，《魔砖》挡板控制朝错误方向修改，kq5 的失效样本同时失去反证价值。",
+   "status": "resolved",
+   "resolution_note": "已重写 d3.c31：Reddit 直连本轮 403，改经公开 Reddit 档案 API（PullPush／Arctic Shift，2026-11-30）复核原帖正文与全部 15 条评论，逐字确认玩家原话为「it magnifies the movement so 1/2 centimeter of movement can move the bar from left edge to right edge」并要求「keep the bar on the same horizontal position as the finger」——即位移被过度放大、玩家要求 1:1 位置跟随，机制方向已纠正；同时补入作者回复（Mode 1 无法同水平、Mode 2 按 HUD 方向键）与他人的挡板反向移动报告，并新增 d3.c40 引用 GitHub Discussion #9（挡板对位移不敏感、固定速度、死区与慢速改动的实测结论）。新增 claim：d3.c40；新增 source：github_drawnui_discussion_2025。"
+  },
+  {
+   "id": "d3-s2",
+   "type": "coverage",
+   "gap": "kq2「无尽模式形态」覆盖不完整：mediocre_pinout／reddit_pinout_2017／appstore_pinout 三个来源挂在 sources 中却无任何 claim 或 writing_context 引用（孤儿来源），PinOut 的「无尽下行＋无失败态」形态未进入证据；同时 claim 编号从 c10 直接跳到 c12。",
+   "question": "取证 PinOut（Mediocre 官方站、App Store 页与 r/iosgaming 评测）的无尽下行结构、无失败态／结束条件与关卡推进方式，补写一条 kq2 claim 引用这三个来源，并补上缺失的 claim 编号；若页面本轮不可得，记录可得的机制描述并标注证据等级，不得保留无引用来源。",
+   "rationale": "review 硬伤第 6 项、补研优先级第 2 项；无尽模式形态是 kq2 的核心答案维度，缺 PinOut 使《魔砖》无尽模式选型少一种可复现形态（程序化地点、生成器、成长选择型、检查点竞速之外的「无尽下行＋无失败态」）。",
+   "suggested_sources": [
+    "review",
+    "developer",
+    "community"
+   ],
+   "candidate_leads": [
+    "https://www.mediocre.se/pinout/",
+    "https://www.reddit.com/r/iosgaming/comments/5zb7a2/pinout_review/",
+    "https://apps.apple.com/us/app/pinout/id1108417718",
+    "mediocre_pinout",
+    "reddit_pinout_2017",
+    "appstore_pinout"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c11",
+    "review:supplement_priority:2"
+   ],
+   "review_refs": [
+    "d3.c11",
+    "source:mediocre_pinout",
+    "source:reddit_pinout_2017",
+    "source:appstore_pinout"
+   ],
+   "impact_if_skipped": "无尽模式形态清单缺第五种样本，《魔砖》无尽模式设计少一个可直接迁移的近亲；sources 中三个孤儿来源也会让来源统计与「多来源」表述失真。",
+   "status": "resolved",
+   "resolution_note": "已新增 d3.c11（kq2）补齐缺失编号并引用全部三个孤儿来源：mediocre.se 官方站（Race against time in a continuous journey）、App Store 页（版本历史 1.1.1／2024-04-22 至 1.0.0／2016-10-25、免费无广告＋内购解锁检查点继续）、r/iosgaming 2017 评测（拾白珠延长时间、小游戏给时间、球落底退回上一屏而非失败、时间耗尽才结束）；并补入 App Store 2016-12／2022-07 两条评价的边界（关卡静态、后期回到第 1 屏循环，「无尽」实为渐进）。新增 claim：d3.c11；三个来源均已进入 evidence 引用。"
+  },
+  {
+   "id": "d3-s3",
+   "type": "claim_fix",
+   "gap": "d3.c36 的微信畅玩榜名次清单（第 1–78 位具体条目、「砖了个砖」第 26 位）在 2026-11-30 抓取的页面静态 HTML 中无正文支撑（榜单由 JS 渲染、全文无「砖」字），且页面 meta 描述的当前前五与 snippet 的第五名「躺平发育」不符——claim 细节已被自身源页反驳。",
+   "question": "用可渲染方式重新抓取微信小游戏官方畅玩榜（https://xiaoyouxi.qq.com/rankdetail/4.html，核至取证日），确认抓取时可见条目中是否有纯打砖块／弹球玩法及其位次，并重写 d3.c36：只保留可核的 meta 描述与可核条目；若不可渲染抓取，删除名次清单并只保留「静态页面无法核实榜单构成」的缺口表述。",
+   "rationale": "review 硬伤第 3 项、补研优先级第 3 项；该 claim 细节被源页反驳，属来源链不可验证；《魔砖》本身是抖音小游戏，国内平台生态判断需要可核依据（国内平台一手证据的整体缺口另记 deferred d3-d1，移交 d1／d6）。",
+   "suggested_sources": [
+    "official",
+    "data"
+   ],
+   "candidate_leads": [
+    "https://xiaoyouxi.qq.com/rankdetail/4.html",
+    "wechat_rank_2026"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c36",
+    "review:supplement_priority:3"
+   ],
+   "review_refs": [
+    "d3.c36",
+    "source:wechat_rank_2026"
+   ],
+   "impact_if_skipped": "终稿会保留被源页反驳的榜单名次，国内平台生态判断失去可核基础，d3.w3 的平台边界也会被一处不可核细节架空。",
+   "status": "resolved",
+   "resolution_note": "本轮可直接抓取 https://xiaoyouxi.qq.com/rankdetail/4.html（686KB，含服务端渲染榜单），解析出前 100 位条目与官方分类：前五为羊了个羊：星球、沙画消消、抓大鹅、一找一个准、打个螺丝（与页面 meta 自述一致），躺平发育第 7、砖了个砖第 26（分类休闲／消除），前 100 位无纯打砖块／弹球玩法。d3.c36 已按可核正文重写，删除「第 1–78 位」与「躺平发育第五」的不可核细节。"
+  },
+  {
+   "id": "d3-s4",
+   "type": "claim_fix",
+   "gap": "d3.c7 混入 snippet 没有的内容（「黑屏」报告），并把「只有暂停时才强制跳个广告、这个广告也是可以跳过的」写成「暂停时强制插广告」，丢掉「可跳过」限定；claim 标注的评价日期（2025-12 至 2026-10）在 snippet 中亦无体现，TapTap 本轮抓取受阻。",
+   "question": "重新可核获取 TapTap《物理弹球》评价页（https://www.taptap.cn/app/73380/review，本轮受阻，可尝试替代访问），确认用户关于复活广告时长、弹窗跳转其他应用后丢失复活机会、暂停广告是否可跳过、断网不能玩与卡球的实际表述及各评价日期，重写 d3.c7：删除无出处的「黑屏」、保留暂停广告「有用户称强制、亦有用户称可跳过」的并存表述、日期可核或删除；若无法重新取证，按现有 snippet 收敛 claim 并标注来源本轮不可复验。",
+   "rationale": "review 硬伤第 1 项、补研优先级第 4 项；该 claim 是 kq1 复活广告与稳定性的反证样本，过度陈述会直接影响《魔砖》激励视频复活与广告节奏的设计取舍。",
+   "suggested_sources": [
+    "review",
+    "social_media"
+   ],
+   "candidate_leads": [
+    "https://www.taptap.cn/app/73380/review",
+    "taptap_wulidongqiu"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c7",
+    "review:improvement:5",
+    "review:supplement_priority:4"
+   ],
+   "review_refs": [
+    "d3.c7",
+    "source:taptap_wulidongqiu"
+   ],
+   "impact_if_skipped": "终稿会把并存的两类暂停广告体验写成单向「强制插广告」，并保留无出处的黑屏报告与评价日期，复活广告失效样本的可信度受损。",
+   "status": "resolved",
+   "resolution_note": "本轮 TapTap 评价页可直接抓取（data-release=2026-11-30），逐条核对到评价日期：40 余秒复活广告＋弹窗跳转丢失复活＝2026-10-21；黑屏进不去＝2026-10-05（「黑屏」报告有出处）；卡球与 44 万最高分＝2026-10-06；断网不能玩＋一天一把＝2026-02-04；「只有暂停时才强制跳个广告，这个广告也是可以跳过的」＝2025-12-27。d3.c7 已重写为并存表述（一条称暂停后有广告、一条称暂停广告可跳过）并保留日期区间 2025-12-27 至 2026-10-21。"
+  },
+  {
+   "id": "d3-s5",
+   "type": "claim_fix",
+   "gap": "d3.c10 的「300 关后基本必须用 rubies 才能过关」无出处：snippet 只说玩家当时位于 543 关并引更早讨论的同类感受，未出现「300 关」；Reddit 本轮 403 无法外部复核。",
+   "question": "重新可核获取 r/AndroidGaming 的 Bricks n Balls 讨论串（reddit_bnb_2019，本轮 403，可尝试替代访问），确认是否存在可引用的关卡门槛表述，并把 d3.c10 改为「数百关后（该玩家自述位于 543 关）基本必须用 rubies 才能过关」或删除门槛数字只保留玩家自述；若无法重新取证，按现有 snippet 重述。",
+   "rationale": "review 硬伤第 2 项、补研优先级第 4 项；该 claim 是 kq1 货币门槛的反证，无出处数字会让《魔砖》局内货币与关卡进度权衡失去可靠锚点。",
+   "suggested_sources": [
+    "social_media",
+    "community"
+   ],
+   "candidate_leads": [
+    "https://www.reddit.com/r/AndroidGaming/comments/e02q2a/bricks_n_balls_couple_questions_level_status_tips/",
+    "reddit_bnb_2019"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c10",
+    "review:supplement_priority:4"
+   ],
+   "review_refs": [
+    "d3.c10",
+    "source:reddit_bnb_2019"
+   ],
+   "impact_if_skipped": "终稿保留无出处的「300 关」门槛，货币门槛反证被夸大，引用该数字的参数建议失去依据。",
+   "status": "resolved",
+   "resolution_note": "经 Reddit 档案 API 复核原帖正文：「300 关」在来源中不存在（300 出现在 2020 帖「I was on level 300 and something」，指换机时的进度，与 rubies 门槛无关）。d3.c10 已改为「该玩家自述位于 543 关……基本必须用 rubies 才能过关」，并补入同作者 2019-12 跟帖「不到 1000 rubies 就不开局」与 2019-12 他人「1001 关起复用 501 关起关卡」（后者并入 d3.c39）。"
+  },
+  {
+   "id": "d3-s6",
+   "type": "claim_fix",
+   "gap": "d3.c29 引用的 apkcombo_bb3 页面（Block Breaker 3 Free+）现返回 404，claim 中「v1.0.6、2017-06-30 后停更、安装量 100+」随之失去可复核来源（c29 的 iTunes 部分经复核成立）。",
+   "question": "为 Block Breaker 3 Free+（com.gameloft.android.ANMP.GloftBUHM）的版本号、最后更新日期与安装量寻找可核替代来源（应用市场元数据页、开发者页面或其他可访问镜像），更新 d3.c29 的来源链；若找不到可核来源，删除该半句并在 resolution_note 记录已检索范围。",
+   "rationale": "review 硬伤第 4 项；来源失效使 kq4「经典近亲当前可得性」的一处细节不可验证，补研时需先确认替代来源可得性，再决定换源或删除。",
+   "suggested_sources": [
+    "review",
+    "data"
+   ],
+   "candidate_leads": [
+    "https://apkcombo.com/block-breaker-3-free/com.gameloft.android.ANMP.GloftBUHM/",
+    "apkcombo_bb3",
+    "com.gameloft.android.ANMP.GloftBUHM"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c29"
+   ],
+   "review_refs": [
+    "d3.c29",
+    "source:apkcombo_bb3"
+   ],
+   "impact_if_skipped": "终稿会保留一个 404 来源支撑的版本与安装量细节，kq4 的经典可得性结论带一处不可复核的断言。",
+   "status": "resolved",
+   "resolution_note": "已检索并实测替代来源均不可得：Google Play 详情页 404、APKCombo 应用页 404 且站内检索「GloftBUHM」无结果、Wayback 无该页快照、APKPure／APKMirror／APKFab 403（机器人拦截，不可判定）。按计划删除 v1.0.6／2017-06-30／安装量 100+ 半句，d3.c29 改写为「版本号、最后更新与安装量已无公开可核来源」，并新增 source play_bb3_404 与 writing_context d3.w7 记录缺口与 apkcombo_bb3 历史摘引的不可复验性。"
+  },
+  {
+   "id": "d3-s7",
+   "type": "claim_fix",
+   "gap": "d3.c29 的 itunes_search_bbd numeric snippet 写「term=block breaker deluxe 返回 4 条」，实测 US store resultCount=23、term=block breaker 3 为 19，数字与正文不符（结论方向不变）。",
+   "question": "重新执行 iTunes Search API 查询（entity=software，term=block breaker deluxe 与 term=block breaker 3，记录 store、limit 与查询时间），把 d3.c29 的 numeric snippet 改为实测值，并再次确认两条查询结果中均无 Gameloft 原版在售记录。",
+   "rationale": "review 硬伤第 5 项；numeric evidence 与正文不符会削弱 kq4「经典原版当前不可购」主结论的可复核性，且该查询可即时复现、成本低。",
+   "suggested_sources": [
+    "data",
+    "official"
+   ],
+   "candidate_leads": [
+    "https://itunes.apple.com/search?entity=software&term=block%20breaker%20deluxe",
+    "https://itunes.apple.com/search?entity=software&term=block%20breaker%203",
+    "itunes_search_bbd"
+   ],
+   "source_refs": [
+    "review:hard_issue:d3.c29"
+   ],
+   "review_refs": [
+    "d3.c29",
+    "source:itunes_search_bbd"
+   ],
+   "impact_if_skipped": "终稿保留与正文不符的检索条数，读者复现时得到不同结果，会连带怀疑「原版不可购」的核查质量。",
+   "status": "resolved",
+   "resolution_note": "已重跑 iTunes Search API（2026-11-30，entity=software，store=US 默认）：term=block breaker deluxe 的 resultCount 为 limit=25 时 23、不指定 limit 时 47、limit=200 时 178；term=block breaker 3 对应为 19／41／159；两查询返回结果中均无 Gameloft 发行应用。d3.c29 的 numeric snippet 已改为实测值（旧「返回 4 条」实为列举的应用数，非 API resultCount），新增 source itunes_search_bb3。2026-11-30 final-fix 进一步将 BB3 limit=200 修正为复现实测 160，并把可购性结论限定为 US iTunes 与 Google Play／APKCombo 检索范围，不外推全球。"
+  },
+  {
+   "id": "d3-s8",
+   "type": "claim_fix",
+   "gap": "key_findings #1「BBD 的每关时间限制是少数派」是跨产品频率判断，而其 claim_ids（d3.c1–d3.c6）没有任何一条提供其他近亲是否设置关卡时限的证据，属 key_findings 引入新判断。",
+   "question": "核对 d3.c1–d3.c6 及其来源（Wikipedia／MobyGames／Metacritic／Smash Hit／Many Bricks Breaker 等官方描述）中关于每关时间限制的表述，把 key_findings #1 收窄为「本维度取样的近亲官方描述中，仅 BBD 提到每关时间限制」，并确认收敛后的表述仍由现有 claims 支撑。",
+   "rationale": "review 硬伤第 7 项；该 finding 支撑 kq1 关于 Boss 节奏与关卡切分的《魔砖》建议，跨产品频率判断没有 claim 支撑会造成过度综合。",
+   "suggested_sources": [
+    "review",
+    "developer"
+   ],
+   "candidate_leads": [
+    "wikipedia_bbd",
+    "mobygames_bbd",
+    "metacritic_bb3",
+    "appstore_smashhit",
+    "appstore_manybricks_ios"
+   ],
+   "source_refs": [
+    "review:hard_issue:key_findings"
+   ],
+   "review_refs": [
+    "key_findings:1",
+    "d3.c1",
+    "d3.c2",
+    "d3.c3",
+    "d3.c4",
+    "d3.c5",
+    "d3.c6"
+   ],
+   "impact_if_skipped": "终稿把「少数派」当作有证据的频率结论，《魔砖》关卡时限设计会引用一个无 claim 支撑的跨产品判断。",
+   "status": "resolved",
+   "resolution_note": "已核对 d3.c1–c3.c6 及其来源引文：仅 mobygames_bbd 的 BBD 官方描述写明「Each level has a time limit」，BB3（Metacritic／TouchArcade）、Bricks n Balls（App Store／帮助中心）、Smash Hit（App Store）、Many Bricks Breaker（Steam／App Store）的描述均未提及每关时间限制。key_findings #1 已收窄为「在本维度取样的官方描述中，每关时间限制仅见于 BBD」，并新增 d3.c41（interpretive，多来源 paraphrase）承载该判断；key_findings #2／#4／#5 与 headline 同步更新以纳入 PinOut、修正后的挡板机制与 BB3 商店页失效。2026-11-30 final-fix 删除“并非近亲共性”，并将 c41 收窄为已读来源的提及差异，明确不能判断时间限制是否为近亲共性。"
+  }
+ ],
+ "deferred_items": [
+  {
+   "id": "d3-d1",
+   "reason": "out_of_scope",
+   "item": "抖音／微信小游戏一手产品页与榜单历史证据缺口：《魔砖》本身是抖音小游戏，国内平台适配判断需要一手平台证据，而 d3 无公开可检索的抖音商店详情页（d3.w3 已登记）。",
+   "source_refs": [
+    "review:improvement:9",
+    "review:hard_issue:d3.c36"
+   ],
+   "writing_context_use": "d3 只保留 d3.w3 的缺口陈述与 c36／c37 的降级表述；抖音一手证据显式移交 d1／d6，本维度不把 TapTap／海外案例当国内平台结论。"
+  },
+  {
+   "id": "d3-d2",
+   "reason": "writing_context_only",
+   "item": "同页多段摘引导致 source 独立性高估：d3.c2 用 mobygames_bbd 三条、d3.c7 用 taptap 四条、d3.c20 用 play_bbr_rpg 三条，实为同一页面的多段摘引。",
+   "source_refs": [
+    "review:improvement:11"
+   ],
+   "writing_context_use": "写「多来源」时按页面计，不把同页多段摘引当独立佐证；不影响可复核性，无需改 evidence。"
+  },
+  {
+   "id": "d3-d3",
+   "reason": "low_value",
+   "item": "d3.c8／c17／c18／c22／c35 的评价日期（2020-03、2026-04／2026-05、2021 等）在 snippet 中无体现，TapTap 与 Reddit 本轮抓取受阻，日期不可核（c7 的日期部分已并入 d3-s4 处理）。",
+   "source_refs": [
+    "review:improvement:5"
+   ],
+   "writing_context_use": "受 8 条上限排除；终稿呈现这些 claim 时不得写出无 snippet 支撑的评价日期，需要时间标注时标记为待补验，不以 source published_at 代替评价自身日期。"
+  },
+  {
+   "id": "d3-d4",
+   "reason": "writing_context_only",
+   "item": "d3.c13「Bricks n Balls 的 Endless 是成长选择型」为现在时表述，证据实为 2019 年版本描述，claim 文本未标时点。",
+   "source_refs": [
+    "review:improvement:6"
+   ],
+   "writing_context_use": "claim 与终稿均补「（2019 年玩家描述，当前版本可能已变）」时点限定，与 d3.w6 的版本缺口记录一致。"
+  },
+  {
+   "id": "d3-d5",
+   "reason": "writing_context_only",
+   "item": "d3.c25「高分比较依赖平台好友榜而非本地纪录」是由商店卖点推出的推断，却写在 factual claim 中。",
+   "source_refs": [
+    "review:improvement:7"
+   ],
+   "writing_context_use": "降为 interpretive 或加「官方宣称」限定；不作为「无本地纪录」的事实主张。"
+  },
+  {
+   "id": "d3-d6",
+   "reason": "writing_context_only",
+   "item": "d3.c15「IAP 含去广告、额外命与 rings」在抓取到的 App Store 页中未见内购清单（rings 仅出现在一条 2017 年评价里）。",
+   "source_refs": [
+    "review:improvement:2"
+   ],
+   "writing_context_use": "删除 rings／额外命细节或标注待版本历史／内购页补证；版本号与日期已由 iTunes lookup API 精确复核，可保留。"
+  },
+  {
+   "id": "d3-d7",
+   "reason": "writing_context_only",
+   "item": "d3.c34 的「341 万播放、11.2 万赞」本轮无法复核（B站抓取被拦截），且该视频为 2021-06，累计播放不宜当作当前热度。",
+   "source_refs": [
+    "review:improvement:3"
+   ],
+   "writing_context_use": "标注为历史样本，删去播放／点赞数字只留内容判断（「解压期待与实际压力体验相反」）。"
+  },
+  {
+   "id": "d3-d8",
+   "reason": "writing_context_only",
+   "item": "d3.c14 的 YouTube 页面 JS 渲染未取到标题，「2026 年仍有玩家发布全检查点无尽刷距离视频」无法复核。",
+   "source_refs": [
+    "review:improvement:4"
+   ],
+   "writing_context_use": "删去该视频句或待可核标题与发布时间；「Checkpoint Infinity 即 Endless Mode」的主体结论由 fandom wiki 支撑，不受影响。"
+  },
+  {
+   "id": "d3-d9",
+   "reason": "writing_context_only",
+   "item": "d3.c1「可购买解锁的随机生成无尽地点」目前仅 Wikipedia 一处支撑（MobyGames 与两篇 Pocket Gamer 评测均未覆盖）。",
+   "source_refs": [
+    "review:improvement:8"
+   ],
+   "writing_context_use": "标注单一来源（tertiary）；BBD 机制整体可多方交叉，该细节单独降级处理。"
+  },
+  {
+   "id": "d3-d10",
+   "reason": "writing_context_only",
+   "item": "metacritic_bb3／toucharcade_bb3／apkcombo_bb3 转载同一段发行商商店描述，被 d3.c3／c12／c19／c30 当作多源使用（其中 apkcombo 已 404）。",
+   "source_refs": [
+    "review:improvement:1"
+   ],
+   "writing_context_use": "统一标注为「发行商披露（商店描述）」，不把 3 个 source_id 当 3 个独立佐证；apkcombo 失效的处理见 d3-s6。"
+  },
+  {
+   "id": "d3-d11",
+   "reason": "low_value",
+   "item": "topic_tag 近义多 tag（level_structure／level_pool／mode_structure／checkpoint_structure、endless_generator／endless_growth／endless_score_race／endless_descent／endless_roguelike、daily_challenge／daily_slot／daily_quest_loot／daily_wheel_draft／daily_fairness、achievements_unlock／achievement_leaderboard）会让后续跨维度 support/refute 冲突聚类分裂。",
+   "source_refs": [
+    "review:improvement:10"
+   ],
+   "writing_context_use": "受 8 条上限排除；标签归一属记录口径整理，不阻断本维度结论，由后续聚类阶段按 level_form／endless_form／daily_layer／achievement 归一。"
+  }
+ ]
+}

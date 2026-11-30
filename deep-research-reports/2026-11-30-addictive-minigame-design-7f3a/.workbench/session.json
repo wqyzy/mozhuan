@@ -1,0 +1,17 @@
+{
+  "active": true,
+  "product": "research",
+  "instanceId": "research-RDpcY2Nwcm9q",
+  "deckDir": "D:\\ccproject\\douyin-minigame-competition\\deep-research-reports\\2026-11-30-addictive-minigame-design-7f3a",
+  "bindHost": "0.0.0.0",
+  "localUrl": "http://127.0.0.1:62818",
+  "url": "http://198.18.0.1:62818/",
+  "generationUrl": "http://198.18.0.1:62818/",
+  "progressRoute": "/",
+  "pid": 8832,
+  "startedAt": "2026-11-30T05:30:18.565Z",
+  "sourceSessionId": "",
+  "agentProvider": "hermes",
+  "agentTransport": "",
+  "sessionFile": "D:\\ccproject\\douyin-minigame-competition\\deep-research-reports\\2026-11-30-addictive-minigame-design-7f3a\\.workbench\\session.json"
+}

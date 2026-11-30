@@ -31,11 +31,14 @@ tags: [research, sources]
 
 ## 已归档研究产物
 
-- source-manifest.md：外部报告、引用和审查记录的原始路径、归档路径与 SHA-256。
-- competitor/2026-11-29-three-opensource-projects-summary.md：三个开源项目的游戏设计开发价值总结。
-- competitor/2026-11-29-three-opensource-projects-full-report.md：完整审计报告。
-- tech-stack/2026-11-29-ai-learning-stack.md：Cocos/Phaser/Godot/官方小游戏栈的 AI 学习方法。
-- platform/2026-11-29-douyin-minigame-technical-gaps.md：抖音平台门槛与三项目适配差距。
+- source-manifest.md：项目资料与来源清单，登记官方来源、外部归档、AI 衍生文档、证据等级和 SHA-256。
+- competition/2026-11-29-official-rules-verification.md：官方活动规则核验记录。
+- competition/2026-11-29-trae-official-9-directions.jpeg：官方 9 方向原图。
+- 2026-11-29-research-and-design-synthesis-by-trae.md：前期调研与设计汇总（项目内部 AI 综合）。
+- competitor/2026-11-29-three-opensource-projects-summary.md：三个开源项目的游戏设计开发价值总结（项目内部 AI 衍生）。
+- competitor/2026-11-29-three-opensource-projects-full-report.md：字节一致的外部审计归档。
+- tech-stack/2026-11-29-ai-learning-stack-by-trae.md：Cocos/Phaser/Godot/官方小游戏栈的 AI 学习方法（项目内部 AI 综合）。
+- platform/2026-11-29-douyin-minigame-technical-gaps.md：抖音平台门槛与三项目适配差距（项目内部 AI 综合）。
 
 ## 引用格式
 

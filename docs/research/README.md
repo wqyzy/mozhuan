@@ -1,31 +1,43 @@
 # 调研与来源
 
-本目录保存有来源、有版本、有边界的调研结论。搜索摘要不得直接作为事实证据。
+> 本目录保存有来源、有版本、有边界的调研资料。项目前期大量文档为跨会话 AI 助手综合产出，不构成独立第三方证据；作者归属与证据等级统一见 [资料与来源清单](<source-manifest.md>)。
 
 ## 分类
 
 | 子目录 | 用途 | 当前内容 |
 |---|---|---|
-| competitor | 开源项目、竞品、工具链评估 | 三个开源项目评估 |
+| competitor | 开源项目、竞品、工具链评估 | 三个开源项目评估与原始审计归档 |
 | tech-stack | Cocos/Phaser/Godot/官方小游戏技术路线与 AI 学习方法 | AI 学习与执行路线 |
 | platform | 抖音平台能力、运行时、审核与合规 | 抖音小游戏技术差距 |
 | market | 用户、市场、趋势、选题调研 | 待开展 |
-| competition | 比赛规则、评分、提交物研究 | 待开展 |
+| competition | 比赛规则、评分、提交物研究 | 官方规则核验与 9 方向原图 |
 
-## 当前归档
+## 当前主要资料
 
-- competitor/2026-11-29-three-opensource-projects-summary.md：决策用总结
-- competitor/2026-11-29-three-opensource-projects-full-report.md：完整审计报告
-- competitor/2026-11-29-three-opensource-projects-citations.json：引用清单
-- competitor/2026-11-29-three-opensource-projects-review.md：终稿审查记录
-- tech-stack/2026-11-29-ai-learning-stack.md：AI 学习 Cocos/Phaser/Godot/官方栈的方法
-- platform/2026-11-29-douyin-minigame-technical-gaps.md：抖音平台门槛与三项目适配差距
-- source-manifest.md：外部研究产物归档清单
+- [官方规则核验](<competition/2026-11-29-official-rules-verification.md>)：官网事实、9 方向、提交物和待核实项。
+- [官方 9 方向原图](<competition/2026-11-29-trae-official-9-directions.jpeg>)：官方配图归档。
+- [前期调研与设计汇总](<2026-11-29-research-and-design-synthesis-by-trae.md>)：项目内部决策视图。
+- [项目资料与来源清单](<source-manifest.md>)：官方来源、外部归档、AI 衍生文档和证据等级。
+- [三项目总结](<competitor/2026-11-29-three-opensource-projects-summary.md>)：前序深度研究的决策用总结。
+- [三项目完整报告](<competitor/2026-11-29-three-opensource-projects-full-report.md>)：字节一致的外部审计归档。
+- [AI 学习栈](<tech-stack/2026-11-29-ai-learning-stack-by-trae.md>)：项目内部技术学习方法。
+- [平台技术差距](<platform/2026-11-29-douyin-minigame-technical-gaps.md>)：抖音平台门槛与开源项目适配差距。
+- [AI 游戏开发生态调研](<2026-11-29-ai-game-dev-ecosystem-research-by-wb-hy4-flash.md>)：工具、社区和合规线索。
+- [AI 全流程开发调研总结](<2026-11-29-trae-ai-game-development-research-summary-QD-hungerG.md>)：AI 工作方法与案例总结。
+- [来源层级与初始官方入口](<sources.md>)：来源使用原则与官方入口。
+- [L6 打砖块参考计划](<competitor/2026-11-30-block-breaker-deluxe-reference-plan.md>)：原型参考拆解计划。
+- [L6 打砖块调研](<competitor/2026-11-30-l6-block-breaker-deluxe-research.md>)：版本、机制与版权边界。
+- [跨会话治理调研](<2026-11-30-cross-session-governance-research.md>)：单写入者、备份、回滚与证据规则。
+- [留存与重复可玩性调研摘要](<2026-11-30-addictive-minigame-design-summary.md>)：机制清单与 MVP 修订建议。
 
 ## 使用规则
 
-1. 先读总结，再按需读完整报告和引用。
-2. 总结不得强于完整报告。
-3. 外部报告只复制归档，不移动或删除原始文件。
-4. 新调研先确定子目录，再按 document-management.md 创建文档。
-5. 外部原始报告归档副本保持字节一致，元数据见 source-manifest.md。
+1. 先读官方规则核验和 source-manifest，再读汇总和专题资料。
+2. 官方事实、外部报告、项目内部推断、待验证项分开使用。
+3. 多份同源 AI 衍生文档不能互相背书为“多方一致”。
+4. 总结不得强于完整报告；gap、partial 和待验证项必须保留。
+5. 外部原始报告只复制归档，不移动或删除原始文件。
+6. 新调研先确定子目录，再按 document-management.md 创建文档。
+7. 先查热层结论，再查 source-manifest 目录卡；章节级读取，不整篇通读。
+8. 易变条目引用前复核官方现值；取用的结论以 1–3 行“事实 + 信源 ID + 日期”回写热层。
+9. 回写结论与热层冲突时，先进入 decision-log，不覆盖新决策；running 子报告不得作为结论依据。

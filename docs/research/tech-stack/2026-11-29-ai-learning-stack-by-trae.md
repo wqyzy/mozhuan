@@ -4,9 +4,11 @@ status: accepted
 owner: AI
 created: 2026-11-29
 updated: 2026-11-29
-source: 项目技术路线讨论
+source: 项目内部 AI 综合（项目技术路线讨论）
 tags: [research, tech-stack, ai, cocos, phaser, godot]
 ---
+
+> 作者说明：本文由 AI 助手基于项目技术路线讨论综合整理，属于项目内部方法论文档（证据等级 C）。
 
 # 以 Cocos/Phaser/Godot/官方小游戏栈为主的 AI 学习体系
 

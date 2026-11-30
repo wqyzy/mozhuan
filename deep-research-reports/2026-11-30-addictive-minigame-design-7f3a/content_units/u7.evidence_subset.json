@@ -1,0 +1,1055 @@
+{
+ "content_unit_id": "u7",
+ "claims": [
+  {
+   "id": "d5.c1",
+   "text": "在 60 名 Candy Crush Saga 玩家的被试内实验中，与自身水平匹配的关卡产生最高的技能-挑战平衡与心流；过易关卡心流最低且最无聊，过难关卡最挫败但心流与常规关卡相当",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "skill_challenge_balance",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Players felt the highest degree of skill-challenge balance when playing games around their level standing. Easy games produced the least flow, while both regular and hard games produced comparable flow despite hard games being far more challenging and frustrating.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "We had 60 Candy-Crush players play games near their level standing (maximal skill-challenge balance), or games that were too easy or too hard. Perceived skill, challenge, flow, and urge to continue gameplay were measured after each game.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Out of the 72 participants recruited, 12 had to be removed due to a failure of the difficulty manipulation. Specifically, we eliminated those who won a game that was supposed to be too hard, or those who lost an easy game. For the remaining 60 participants, their performance in the extreme games conformed to the difficulty manipulation",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c19",
+   "text": "一款手游解谜的玩家级数据加结构模型显示：按可观察特征个性化难度（摩擦）可使预期收入提升 71%，并整体提升玩家参与；失败耗尽体力、须等待或付费恢复的机制构成重试门槛（friction）",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "personalized_difficulty",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "while average difficulty across players is successfully set by the game developer to maximize revenue, personalization can further increase revenue by 71%. Personalized difficulty leads to an overall increase in player engagement and, consequently, revenue generation in the form of in-app purchases.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijio_puzzle_personalization_2024",
+     "snippet": "Players running out of lives cannot continue to play unless they acquire more lives or wait until their lives are replenished after a waiting time set by the firm",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d2.c4",
+   "text": "Foxora 官方商店页把单局描述为约一分钟、竖屏单手、下一局一次点击开始，并强调完全离线、无账号和可选广告。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "short_session",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "foxora_appstore_2025",
+     "snippet": "Short sessions — one climb is about a minute, and the next one starts with a tap. PRIVATE AND OFFLINE - Foxora is single-player and works completely offline. No account, no sign-up.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d3.c40",
+   "text": "DrawnUi.Breakout 的挡板控制在 GitHub Discussion #9（2025-08-21 起）被系统讨论：贡献者指出挡板对触摸与摇杆位移不敏感——无论推多少都以固定速度移动、手指回到起始位置挡板仍不停止，并提出「允许低于最大速度的慢速移动」与「死区」两条改法；维护者确认停止移动需抬手或松开摇杆；贡献者 2025-08-25 报告慢速移动改动让游戏「更容易且响应好得多」，而死区「让输入感觉更不灵敏」，维护者则认为死区「像创可贴」。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "paddle_mapping",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "When playing, I noticed that the control of the paddle is not sensitive to touch or axis controls. If I move the controller stick (or gesture) to the left all the way, it moves at a fixed speed in that direction. If I move the controller stick (or gesture) a tiny amount in a direction, it will continue at that direction at a fixed speed. If I move my finger back to where the gesture started, the paddle does not stop moving.（westbrookmd，2025-08-21）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "To stop the movement we actually release the finger or stop pressing paddle stick. I am not 100% sure that we should stop the movement if we move the finger to where it first touched down though, but i may be totally wrong.（维护者 taublast，2025-08-22）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "Quick update on this: I implemented the \"Allow for slower speeds than the fixed (maximum) speed.\" for controllers and it was a simple change. From my limited testing with a controller, it made the game easier and much more responsive. I tried out dead zones and it made input feel less responsive, but it may have been the values I was using.（westbrookmd，2025-08-25）"
+    },
+    {
+     "source_id": "github_drawnui_discussion_2025",
+     "quote_type": "direct",
+     "snippet": "Cool! Dead zones seem like a bandaid to me, not a path i would personally take, but as usual i might be totally wrong.（维护者 taublast，2025-08-25）"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d4.c1",
+   "text": "2048 开源实现把本地最高分与当前局存档分开：每次 actuate 时只在新分数高于旧纪录后写 bestScore；游戏结束时删除 gameState，重开时也先清空当前局，胜利后可选择继续玩。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "local_highscore_state",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "gabrielecirulli_2048_manager_2024",
+     "snippet": "game_manager.js:17-21 restart 调用 clearGameState 后 setup；23-27 keepPlaying 允许超过 2048；79-89 当 getBestScore() < score 时 setBestScore，over 时 clearGameState，否则 setGameState。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "gabrielecirulli_2048_storage_2024",
+     "snippet": "local_storage_manager.js:21-27 使用 bestScore/gameState 两个键并检测 localStorage 支持；42-63 提供最高分与 JSON 局存档的读写、删除。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d4.c25",
+   "text": "Cocos Creator 3.8 官方说明 sys.localStorage 按 Web Storage API 实现，Web 直接使用 Web Storage、原生平台使用 sqlite；官方同时明确本地加密只能延缓破解，要确保存档不被破解需使用服务器存取。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "storage_trust_boundary",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "cocos_storage_doc_2026",
+     "snippet": "官方正文：localStorage 接口按照 Web Storage API 实现，在 Web 平台直接调用 Web Storage API，在原生平台调用 sqlite；复杂对象通过 JSON 序列化；数据加密不能保证对用户档案的完全掌控，需要确保游戏存档不被破解请使用服务器进行数据存取。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c17",
+   "text": "Local-Travel/cocos-ball-sort 是 Cocos Creator 3.8.2 TypeScript 工程，使用 sys.localStorage 保存 JSON 用户数据，读写异常被捕获；用户单例从 user 键恢复等级、金币、皮肤和日常任务。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "cocos_storage",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "cocos_ball_sort_package_2025",
+     "snippet": "package.json:4-7 creator.version 与 version 均为 3.8.2。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "cocos_ball_sort_util_2025",
+     "snippet": "util.ts:215-237 setLocalStorage/getLocalStorage 使用 sys.localStorage 与 JSON.stringify/JSON.parse，异常时 console.error 并返回 null。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "cocos_ball_sort_user_2025",
+     "snippet": "user.ts:41-65 User.instance() 读取 Utils.getLocalStorage(\"user\")，构造时恢复 level/gold/losed/powerPoint/skinKeys/defaultSkin/dailyTask 等。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d6.c8",
+   "text": "抖音小游戏行为规范禁止提供或宣扬赌博功能，列举扎金花、梭哈、百家乐、21点、赌马等方式，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取产品和服务。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不得提供赌博或者宣扬赌博的功能，不得出现扎金花、梭哈、百家乐、21 点、赌马等宣扬赌博的方式；不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c13",
+   "text": "抖音小游戏行为规范规定游戏中出现抽奖环节时需在抽奖界面对奖品抽取概率进行公示、明确奖品具体金额，且奖励环节不可引导至线下。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "random_reward_disclosure",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "如游戏中出现抽奖环节，为避免用户对抽奖公平性质疑，需在抽奖界面对奖品抽取概率进行公示；游戏中出现的抽奖环节，需在抽奖界面明确奖品具体金额；游戏中的奖励环节不可引导至线下。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d5.c13",
+   "text": "社区叙事把可变比率奖励描述为「通过多巴胺预期实现的操控」，但所检实证只覆盖分钟级单局内的唤醒与冲动提升，没有任何证据把可变比率安排与长期留存（次留/7留）直接连因",
+   "kind": "interpretive",
+   "polarity": "refute",
+   "topic_tag": "vrr_longterm_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "hn_intermittent_reward_2024",
+     "snippet": "Random Intermittent Reward (known as Variable Ratio Reinforcement Schedule...) is a powerful concept from psychology. It states that the increase in motivation (through dopamine) from the anticipation of a reward is stronger when the reward is not guaranteed. You can see this effect in action with gambling, social media, mobile games (especially loot boxes)... If you’re noticing themes of manipulation or addiction, that’s not accidental.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "Across two sets of experiments, we show that loot boxes containing rarer items are more valuable, arousing, rewarding and urge-inducing to players",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d3.c30",
+   "text": "Metacritic 收录的 BB3 Unlimited 商店描述可核 100 关、7 地点末端 Boss、商店升级、8 种模式（含 Endless 与 Block Master）及 level generator，并记录 iOS 首发 2011-07-07；该正文未包含每日老虎机，不能据此确认 BB3 的每日老虎机机制。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "bb3_features",
+   "narrative_role": "reference_only",
+   "evidence": [
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Innovative new scrolling level design adds depth to all 100 of the game’s stages; Climatic boss battles at the end of each of the 7 locations; Spend in-game cash to upgrade your pad at the shop and buy new bonuses and powers; Experience 8 different game modes including Endless mode and Block Master; Enjoy never-ending fun thanks to the level generator!"
+    },
+    {
+     "source_id": "metacritic_bb3",
+     "quote_type": "direct",
+     "snippet": "Platforms: iOS (iPhone/iPad) Initial Release Date: Jul 7, 2011 Publisher: Gameloft"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d4.c9",
+   "text": "Daily Games 的每日键以本地 08:00 为换日边界，08:00 前返回前一日日期；每日关卡通过 gameSeed 与 Mulberry32 生成，README 明确要求每日内容不得调用 Math.random。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "daily_seed",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "daily_games_key_2026",
+     "snippet": "dailyKey.ts:3-18 DAILY_RENEWAL_HOUR=8；local.getHours()<8 时 setDate(getDate()-1)，再返回本地 YYYY-MM-DD。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "daily_games_seed_2026",
+     "snippet": "seededRandom.ts:9-27 createSeededRandom 接受字符串或数字，字符串逐字符哈希，零状态替换为 0x1a2b3c4d，再执行 Mulberry32；31-52 提供 int/pick/shuffle/bool。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "daily_games_catalog_2026",
+     "snippet": "README.md:171-173 getDailyKey 在本地 08:00 前返回昨日；每关使用 createSeededRandom(gameSeed(...))；Daily content must not call Math.random()。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c8",
+   "text": "GravitySwitch 代码注释宣称“给定日期每位玩家得到同一题”，但日期种子和日期键都使用设备本地 getFullYear/getMonth/getDate，没有固定时区或 UTC 换算，因此跨时区玩家在同一绝对时间可能拿到不同题目。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "daily_timezone_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "gravityswitch_loader_2026",
+     "snippet": "Seeded by the calendar date so every player gets the same puzzle on a given day.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "gravityswitch_random_2026",
+     "snippet": "random.ts:23-30 dateSeed 使用 `${date.getFullYear()}${date.getMonth()}${date.getDate()}` 后做 32 位哈希，未使用 UTC 或时区参数。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c15",
+   "text": "七项研究（现场加实验室；覆盖运动、语言学习与游戏）表明：被日志凸显的完整连续签到相对断裂签到提升后续参与，且该效应独立于实际历史行为；断裂归因于自身时效应放大、可修复时削弱——连续签到是双刃剑",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "streaks_double_edged",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "In seven studies, we find that intact streaks highlighted via behavioral logs increase consumers’ subsequent engagement in that behavior, relative to when broken streaks are highlighted. Importantly, this effect is independent of actual past behavior, and depends solely on how that behavior is represented within the log.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "the effect of intact (vs. broken) logged streaks is amplified when consumers attribute a break in the streak to themselves rather than to external factors, and attenuated when consumers can “repair” a broken streak",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jcr_streaks_2022",
+     "snippet": "all of these studies showed effects on real consumer choices, both in the field (Study 1) and controlled lab paradigms (Studies 2-7), as well as for a variety of consumer-relevant, consequential domains, including exercise (Studies 1 and 2), language learning (Studies 3 and 4), and games (Studies 5, 6, and 7)",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c28",
+   "text": "抓大鹅把「每日挑战+次数限制+每日限定」做成回访钩子并有玩家侧反应：新周刊记载打通第二关后系统送一只限定鹅但「显示当日再无游戏机会」，「玩家的胜利快感戛然而止……总会惦记着第二天再来」，每天能抓到的大鹅为设计不同的「每日限定」，有玩家称「本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定」；App Store 玩家自述「每天能挑战3次」。",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "daily_challenge",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "《抓大鹅》比《羊了个羊》更胜一筹的，还在于限制游戏次数的收集玩法。当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会。玩家的胜利快感戛然而止，不免怅然若失，总会惦记着第二天再来。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "更拿捏人的是，玩家每天能抓到的大鹅，甚至都是设计不同的“每日限定”……有玩家感慨：“本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定。”",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d6.c5",
+   "text": "抖音小游戏行为规范禁止把观看激励视频广告作为关卡解锁的前置条件，也禁止不看广告就无法正常体验游戏，以及同一奖励累计观看多个广告才能获取。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "rewarded_ad_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "禁止将观看激励视频广告作为关卡解锁的前置条件，出现不看广告不能正常体验游戏的情况；广告观看完毕收益符实，禁止出现观看多次激励视频广告才能获取一次奖励的情况。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d6.c7",
+   "text": "抖音小游戏行为规范规定小游戏启动后的前30秒不能展示插屏广告，两次插屏广告之间以及插屏与激励视频之间均需间隔60秒。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "ad_frequency",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏启动后的前30s，不能展示插屏广告。两次插屏广告之间需要间隔60s；插屏广告与激励视频广告之间需要间隔60s。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d2.c2",
+   "text": "Tap Tower Game 在失误后提供每局一次、观看激励广告获得额外机会的选择，保留当前塔；重新开始始终免费，广告不是继续游戏的必要条件。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "rewarded_retry",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "tap_tower_appstore_2025",
+     "snippet": "Watch a rewarded ad after a miss for one extra chance per run, keeping your tower. Starting over is always free.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c24",
+   "text": "抖音官方激励视频接入要求使用 adUnitId 创建全局单例，广告为客户端原生渲染并覆盖 Canvas，展示时暂停 JS；onClose 的 res.isEnded 用于判断是否完整观看，广告存在拉取失败情形，展示按钮前应判断拉取状态。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "platform_ads",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "douyin_rewarded_ad_doc_2025",
+     "snippet": "官方正文：tt.createRewardedVideoAd 返回全局单例；Video 广告覆盖整个小游戏 Canvas，观看时暂停所有 JS 逻辑；每个用户每天可观看次数有限；onClose 回调 res.isEnded 表示是否完整观看；文档“广告拉取成功与失败”一节说明 load/onLoad/onError 机制，并建议展示广告按钮前先判断广告是否拉取成功。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d2.c7",
+   "text": "Foxora 在纪录层保存高度、分数、金币、水果、踩踏、弹簧和结束原因，提供最近十局趋势、坚持度热力图及 46 项分级成就。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "achievements_stats",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "foxora_appstore_2025",
+     "snippet": "Every climb is logged with its height, score, coins, fruit, stomps, springs and what ended it... a form line over the last ten climbs, a consistency heatmap... 46 tiered achievements.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c14",
+   "text": "两门在线本科物理课的随机实验（N=102；N=88）中，徽章、排行榜及其组合对测验成绩与动机均无显著影响；徽章页面被查看均值超过 40 次但未改变成绩，说明注意力被抓取不等于行为改变",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "badges_leaderboards_null",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "No significant differences in the quiz outcomes were found for any of the between-subject effects: badges (Wilk’s Lambda = 0.984, F(3, 96) = 0.535, p = .660), leaderboards (Wilk’s Lambda = 0.982, F(3, 96) = 0.597, p = .618), or the interaction of badges and leaderboards",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "In Experiment 1 (N = 102), badges and leaderboards were implemented in only one part of the course grading system (i.e., quizzes). In Experiment 2 (N = 88), all course grading system was gamified (i.e., quizzes and assignments).",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "eit_badges_leaderboards_2022",
+     "snippet": "both groups looked at the badge page more than necessary, as mean numbers for both groups were above 40",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c1",
+   "text": "微信小游戏官方提供好友排行榜能力：通过 wx.setUserCloudStorage() 上传分数，在开放数据域用 wx.getFriendCloudStorage 获取同玩好友分数并自绘排行榜；按规范上报后还可在微信搜索、社交组件及「被超越」服务通知场景展现同玩好友排行。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "ranklist",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "weixin_ranklist_doc_2026",
+     "snippet": "以分数为排行榜数据为例，可以通过 wx.setUserCloudStorage() 上传当前用户的分数，然后在开放数据域中，通过 wx.getFriendCloudStorage 获取当前用户也玩该游戏的好友的用户的分数，然后根据数据，自行绘制排行榜界面",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "weixin_ranklist_doc_2026",
+     "snippet": "如果用户已通过 wx.requestSubscribeSystemMessage 订阅「排行互动提醒」，则当用户被排行超越时，会自动触发用户会通过 服务通知收到互动提醒",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c22",
+   "text": "Quantum Moves 公民科学游戏的自然实验：无排行榜、全时 Top 5、个性化相对位置三种实现顺序上线（期间超过 15 万玩家涌入，比较约 4500 名新玩家），留存与表现均无显著差异（作者称功效异常高）；Top 5 数值上留存比例最高但不显著，作者据此质疑排行榜作为通用表现增强器",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "leaderboard_null",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "The data collected in three different leaderboard conditions (no leaderboard, Top 5 leaderboard, and relative leaderboard) from the citizen science game Quantum Moves, have not revealed any strong preferences for a particular leaderboard implementation in terms of retention and performance, although the study was performed with an unusually high power for leaderboard studies.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "We do see that the Top 5 leaderboard systematically retains the highest fraction of players, but we have not been able to find a statistic significance of this.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "arxiv_quantum_moves_2017",
+     "snippet": "Our study thus questions the use of leaderboards as general performance enhancers in gamification contexts",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d6.c10",
+   "text": "抖音小游戏行为规范禁止以奖励或其他方式强制或诱导用户把游戏分享至好友、群或其他渠道；一经发现将根据违规程度进行限制相关接口能力至下架处理。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_inducement",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "小游戏中不得存在滥用分享能力的行为，包括但不限于：以奖励或其他方式，强制或诱导用户将游戏分享至好友、群、或其他渠道",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "一经发现将根据违规程度进行限制相关接口能力至下架处理",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d4.c31",
+   "text": "抖音 tt.login 返回有效期 3 分钟的临时 code 或设备匿名码，openid/session_key 需由服务端校验换取；微信 wx.login 的 code 也须传到开发者服务器调用 code2Session，且 appSecret 不能放在前端，因此账号登录与可信跨设备存档不是纯本地存储功能。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "platform_login_backend",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "douyin_login_doc_2026",
+     "snippet": "官方正文：code 为临时登录凭证，有效期 3 分钟，开发者可以在服务器端调用登录凭证校验接口换取 openid 和 session_key；anonymousCode 用于标识当前设备，同一台手机 anonymous_openid 相同。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "wechat_login_doc_2026",
+     "snippet": "官方正文：通过 wx.login 获得临时 code 后传到开发者服务器调用 code2Session；接口应在服务器端调用，不可在前端直接调用；请求需 appid、secret、js_code，不支持云调用。",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c16",
+   "text": "抓大鹅的内容更新节奏为月度限时主题：每月限定主题推出多只限定鹅（已出新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等），并配套品牌限定活动、公益项目、联名活动与「鹅时回忆」系列盲盒返场，官方称玩法仍在不断扩充。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "content_updates",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "已出的限定主题有：新年聚宝盆、缤纷水果节、三缺一、抓娃娃机等。除此之外，还有一些品牌限定活动、公益项目、联名活动！……游戏玩法还在不断扩充中~~~",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "2.玩偶返场活动进行中，本期返场是「鹅时回忆」系列盲盒，可随机抽到超可爱的玩偶哦",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c31",
+   "text": "向僵尸开炮的内容更新节奏可达月度级大版本：百度百科收录的版本记录显示 2026 年 3—6 月至少四次重要更新——v1.64（2026-03-16）新增主线关卡、深渊挑战和元素试炼层数与炫彩套装等，v1.10（2026-04-25）新增赛季技能「多维弹球」、主线关卡和角色时装，v1.56.1（2026-06-01）新增冰筑龙体属性词条选择，1.0(10)（2026-06-16）进行功能优化与赛季调整；下载站页面亦标注 2026-04 的 v1.10 官服版本。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "content_updates",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.64于2026年3月16日更新，新增了主线关卡、深渊挑战和元素试炼的层数，新增炫彩套装、炫彩防线蓝图及衣服、头盔、护臂宝石词条",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.10于2026年4月25日更新，新增赛季技能“多维弹球”、主线关卡和角色时装等",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "版本1.56.1于2026年6月1日更新，新增冰筑龙体属性词条选择……版本1.0 (10)于2026年6月16日更新，进行了功能优化、赛季调整和问题修复等",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "cbrcw_zombie_2026",
+     "snippet": "下载站页面标题标注「向僵尸开炮官服安卓版v1.10」，页面发布时间为 2026-04",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d1.c8",
+   "text": "抓大鹅玩家一手反馈（App Store 评价）自述因广告过多而减少/停止打开游戏：复活机制从「分享给微信好友」改为看广告后，「玩一关就得看七八次广告」，该玩家自述与好友「都很久没打开过这个游戏了」「都不怎么玩了，因为广告太多」，并请求把看广告复活换回分享。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_revival_fatigue",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "刚开始一切都挺好，复活只用分享给微信好友就行了，由于我不断死不断分享，然后身边的好多朋友也开始玩……但是后来复活就需要看广告了，本来这游戏就不怎么容易通关，都是复活好多次才通关，现在呢，玩一关就得看七八次广告，导致我都很久没打开过这个游戏了，我的朋友们也是，都不怎么玩了，因为广告太多。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c29",
+   "text": "分享裂变在国内产品中已造成可观察的刷屏负担与社交事故，构成「不宜直接移植」的反证：新周刊记录抓大鹅玩家「有人不慎误发到工作群，第二天早上才发现」，有人把链接发给考研公众号、收到「别玩了，赶紧学习」回复；当玩家重复分享给同一人或分享时点击取消，「系统也会提示『拜托分享给更多群』而拒绝发放道具」，网友总结的攻略是「多分享，多看广告，多拿道具」。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_loop",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "不得不分享的玩家们，闹出了不少社交笑话。有人不慎误发到工作群，第二天早上才发现。有的人把《抓大鹅》发给考研公众号，对方运营人员回复“别玩了，赶紧学习”。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "没办法，分享总是要分享的，如果每次都分享给同一个人，或是虚晃一枪在分享时点击取消，系统也会提示“拜托分享给更多群”而拒绝发放道具。套路不一定能得人心，但就是能让人付出行动力。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "网友们拿出钻研学问的劲头，总结出终极攻略“多分享，多看广告，多拿道具”，最后将一切“押注于下一把，说不定就抓到了”。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d4.c26",
+   "text": "候选仓库的权利与维护状态差异明显：2048 为 MIT、Hextris 为 GPLv3、GravitySwitch 与 Forge 为 MIT、dsh-minigames 为 BSD-3-Clause；Daily Games 与 cocos-ball-sort 的 GitHub license 字段为 null，不能按“GitHub 公开可见”推定可自由复用。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "license_audit",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "hextris_license_2022",
+     "snippet": "LICENSE.md:1-4 标明 GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "gravityswitch_license_2026",
+     "snippet": "LICENSE:1-21 为 MIT License 全文。",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "github_metadata_2026",
+     "snippet": "2026-11-30 GitHub REST 元数据：lhh010/dsh-minigames=BSD-3-Clause。",
+     "quote_type": "numeric"
+    },
+    {
+     "source_id": "github_2048_meta_2026",
+     "snippet": "GitHub REST license.spdx_id = MIT。",
+     "quote_type": "numeric"
+    },
+    {
+     "source_id": "github_daily_meta_2026",
+     "snippet": "GitHub REST license = null。",
+     "quote_type": "numeric"
+    },
+    {
+     "source_id": "github_cocos_meta_2026",
+     "snippet": "GitHub REST license = null。",
+     "quote_type": "numeric"
+    },
+    {
+     "source_id": "github_forge_meta_2026",
+     "snippet": "GitHub REST license.spdx_id = MIT。",
+     "quote_type": "numeric"
+    }
+   ],
+   "answers_key_question": "kq5"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d4.w9",
+   "kind": "source_profile",
+   "text": "补研完成八仓库 README/注释—源码矩阵：2048 高分存储、Hextris 无尽、GravitySwitch 存档/成就/每日、Daily Games 五题/练习、Arkanoid 十关/PHP 记录、Cocos 3.8.2 配置、Forge 里程碑与 dsh 本地存储均有静态对应；确认冲突包括 GravitySwitch 同题注释与本地日期、Daily Games 成绩替换文档与源码、Arkanoid endless 宣称与十关实现。Forge fallback 仅为规范，不是平台实现。",
+   "source_ids": [
+    "gravityswitch_readme_decisions_2026",
+    "cocos_forge_reward_2026",
+    "cocos_forge_template_2026",
+    "bocaletto_arkanoid_readme_features_2025"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq5"
+   ],
+   "use": "可写“系统对照发现 3 例宣称/注释与实现不一致”，仍不得推广为开源 README 普遍不可信。"
+  },
+  {
+   "id": "d4.w3",
+   "kind": "availability_gap",
+   "text": "所审计候选没有公开、可复现的真实玩家留存、次留、7 留或复玩数据；star、提交频率、README 的 addictive/viral 描述均不能作为商业效果证据。",
+   "source_ids": [],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "《魔砖》机制选择只能获得工程可实现性证据，留存提升幅度必须由本项目埋点与 A/B 测试另行验证。"
+  },
+  {
+   "id": "d6.w2",
+   "kind": "unresolved_gap",
+   "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+  },
+  {
+   "id": "d4.w4",
+   "kind": "unresolved_gap",
+   "text": "未找到同时具备日期种子、固定时区、服务端时间、签名成绩与跨设备账号同步的完整开源每日挑战实现；GravitySwitch 与 Daily Games 都只证明本地一致或本地 08:00 一致。",
+   "source_ids": [
+    "gravityswitch_random_2026",
+    "daily_games_key_2026",
+    "cocos_storage_doc_2026"
+   ],
+   "applies_to": [
+    "kq2"
+   ],
+   "use": "若《魔砖》需要全球同题或防刷榜，应把服务端时间、时区、种子发布与成绩校验列为额外工程，不直接套用本地实现。"
+  },
+  {
+   "id": "d5.w4",
+   "kind": "unresolved_gap",
+   "text": "「内容更新节奏」没有找到可复现的公开实证（具体频率、关卡池深度、道具组合多样性与时长/疲劳/回归意愿的因果关系均无数据）；无尽模式证据仅到 PCG 设计框架与闲置游戏调查层面。「本地最高分/单机纪录」几乎没有专门实验证据，只在 Quantum Moves（以 high-score 定义表现）与徽章实验中间接涉及。",
+   "source_ids": [
+    "chi_pcg_2014",
+    "ijhcs_idle_games_2018",
+    "arxiv_quantum_moves_2017"
+   ],
+   "applies_to": [
+    "kq4",
+    "kq3"
+   ],
+   "use": "报告中把内容更新频率与本地纪录相关结论标记为设计假设/待验证，不表述为实证结论。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "jba_urge_2020",
+   "url": "https://doi.org/10.1556/2006.2020.00070",
+   "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games (Journal of Behavioral Addictions)",
+   "quality": "primary",
+   "published_at": "2020-10"
+  },
+  {
+   "id": "ijio_puzzle_personalization_2024",
+   "url": "https://doi.org/10.1016/j.ijindorg.2024.103128",
+   "title": "Personalized content, engagement, and monetization in a mobile puzzle game (International Journal of Industrial Organization)",
+   "quality": "primary",
+   "published_at": "2024"
+  },
+  {
+   "id": "foxora_appstore_2025",
+   "url": "https://apps.apple.com/us/app/foxora-endless-jump-climb/id6794814509",
+   "title": "Foxora: Endless Jump Climb — App Store",
+   "quality": "primary"
+  },
+  {
+   "id": "github_drawnui_discussion_2025",
+   "url": "https://github.com/taublast/DrawnUi.Breakout/discussions/9",
+   "title": "Axis-sensitive/Touch-sensitive Input Support · Discussion #9 · taublast/DrawnUi.Breakout",
+   "quality": "primary",
+   "published_at": "2025-08"
+  },
+  {
+   "id": "gabrielecirulli_2048_manager_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/game_manager.js#L17-L89",
+   "title": "gabrielecirulli/2048 — game_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "gabrielecirulli_2048_storage_2024",
+   "url": "https://github.com/gabrielecirulli/2048/blob/478b6ec346e3787f589e4af751378d06ded4cbbc/js/local_storage_manager.js#L21-L63",
+   "title": "gabrielecirulli/2048 — local_storage_manager.js @478b6ec",
+   "quality": "primary",
+   "published_at": "2024-10-24"
+  },
+  {
+   "id": "cocos_storage_doc_2026",
+   "url": "https://docs.cocos.com/creator/3.8/manual/zh/advanced-topics/data-storage.html",
+   "title": "Cocos Creator 3.8 — 存储和读取用户数据",
+   "quality": "primary"
+  },
+  {
+   "id": "cocos_ball_sort_package_2025",
+   "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/package.json#L1-L8",
+   "title": "cocos-ball-sort — package.json @e912e2c",
+   "quality": "primary",
+   "published_at": "2025-01-28"
+  },
+  {
+   "id": "cocos_ball_sort_util_2025",
+   "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/utils/util.ts#L121-L260",
+   "title": "cocos-ball-sort — util.ts @e912e2c",
+   "quality": "primary",
+   "published_at": "2025-01-28"
+  },
+  {
+   "id": "cocos_ball_sort_user_2025",
+   "url": "https://github.com/Local-Travel/cocos-ball-sort/blob/e912e2c252b4f8a6dea67085a0b6266c10958f05/assets/scripts/data/user.ts#L41-L238",
+   "title": "cocos-ball-sort — user.ts @e912e2c",
+   "quality": "primary",
+   "published_at": "2025-01-28"
+  },
+  {
+   "id": "douyin_behavior_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+   "title": "小游戏行为规范_抖音开放平台",
+   "quality": "primary",
+   "published_at": "2025-10-23"
+  },
+  {
+   "id": "hn_intermittent_reward_2024",
+   "url": "https://news.ycombinator.com/item?id=39771488",
+   "title": "Ask HN: How are you using Intermittent Reward? (or why you ought to try it) — Hacker News 讨论",
+   "quality": "tertiary",
+   "published_at": "2024"
+  },
+  {
+   "id": "jgs_rare_lootbox_2019",
+   "url": "https://doi.org/10.1007/s10899-019-09913-5",
+   "title": "Rare Loot Box Rewards Trigger Larger Arousal and Reward Responses, and Greater Urge to Open More Loot Boxes (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "metacritic_bb3",
+   "url": "https://www.metacritic.com/game/block-breaker-3-unlimited/details/",
+   "title": "Block Breaker 3 Unlimited details — Metacritic",
+   "quality": "secondary",
+   "published_at": "2011-07"
+  },
+  {
+   "id": "daily_games_key_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/dailyKey.ts#L3-L29",
+   "title": "Daily Games — dailyKey.ts @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "daily_games_seed_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/src/core/lib/seededRandom.ts#L9-L55",
+   "title": "Daily Games — seededRandom.ts @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "daily_games_catalog_2026",
+   "url": "https://github.com/angelabenavente/daily-games/blob/40ce615b2884e130a90e8ebf78a4077c362ebd9e/README.md#L157-L183",
+   "title": "Daily Games — catalog and daily seed rules @40ce615",
+   "quality": "primary",
+   "published_at": "2026-08-25"
+  },
+  {
+   "id": "gravityswitch_loader_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/game/levels/levelLoader.ts#L23-L54",
+   "title": "GravitySwitch — levelLoader.ts @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "gravityswitch_random_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/src/utils/random.ts#L23-L31",
+   "title": "GravitySwitch — random.ts @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "jcr_streaks_2022",
+   "url": "https://doi.org/10.1093/jcr/ucac029",
+   "title": "On or Off Track: How (Broken) Streaks Affect Consumer Decisions (Journal of Consumer Research)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "xinzhoukan_zhuadae_2024",
+   "url": "https://finance.sina.cn/tech/2024-05-23/detail-inawemws8023253.d.html?vt=4",
+   "title": "前年拒绝《羊了个羊》的人，栽到这只鹅身上（新周刊，新浪财经科技频道转载）",
+   "quality": "secondary",
+   "published_at": "2024-05-23"
+  },
+  {
+   "id": "appstore_zhuadae_2026",
+   "url": "https://apps.apple.com/cn/app/id6475341440",
+   "title": "抓大鹅 App - App Store（官方介绍与用户评价）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "tap_tower_appstore_2025",
+   "url": "https://apps.apple.com/us/app/tap-tower-game/id6761689738",
+   "title": "Tap Tower Game — App Store",
+   "quality": "primary"
+  },
+  {
+   "id": "douyin_rewarded_ad_doc_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/ad/incentive-ads",
+   "title": "抖音小游戏开放平台 — 激励视频广告",
+   "quality": "primary",
+   "published_at": "2025-04-24"
+  },
+  {
+   "id": "eit_badges_leaderboards_2022",
+   "url": "https://doi.org/10.1007/s10639-022-10983-z",
+   "title": "Comparing the effectiveness of badges and leaderboards on academic performance and motivation of students in fully versus partially gamified online physics classes (Education and Information Technologies)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "weixin_ranklist_doc_2026",
+   "url": "https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ranklist.html",
+   "title": "排行榜 - 微信小游戏官方文档",
+   "quality": "primary",
+   "published_at": "2026"
+  },
+  {
+   "id": "arxiv_quantum_moves_2017",
+   "url": "https://arxiv.org/abs/1707.03704",
+   "title": "Leaderboard Effects on Player Performance in a Citizen Science Game (arXiv / Proceedings of ACSW 2017)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "douyin_login_doc_2026",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/open-capacity/log-in/tt-login",
+   "title": "抖音小游戏开放平台 — tt.login",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "wechat_login_doc_2026",
+   "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html",
+   "title": "微信开放文档 — 小程序登录凭证校验",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "baike_zombie_2026",
+   "url": "https://baike.baidu.com/item/%E5%90%91%E5%83%B5%E5%B0%B8%E5%BC%80%E7%82%AE/68240253",
+   "title": "向僵尸开炮 - 百度百科（词条收录玩法、模式、版本更新与荣誉记录）",
+   "quality": "tertiary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "cbrcw_zombie_2026",
+   "url": "https://m.cbrcw.com/azgame/5112.html",
+   "title": "向僵尸开炮手游下载最新版-向僵尸开炮官服安卓版v1.10 - 创速软件站",
+   "quality": "tertiary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "hextris_license_2022",
+   "url": "https://github.com/Hextris/hextris/blob/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396/LICENSE.md#L1-L22",
+   "title": "Hextris — LICENSE.md @3f4847d",
+   "quality": "primary",
+   "published_at": "2022-02-08"
+  },
+  {
+   "id": "gravityswitch_license_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/LICENSE#L1-L21",
+   "title": "GravitySwitch — LICENSE @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "github_metadata_2026",
+   "url": "https://api.github.com/repos/lhh010/dsh-minigames",
+   "title": "GitHub REST metadata — lhh010/dsh-minigames (retrieved 2026-11-30)",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "github_2048_meta_2026",
+   "url": "https://api.github.com/repos/gabrielecirulli/2048",
+   "title": "GitHub REST metadata — gabrielecirulli/2048",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "github_daily_meta_2026",
+   "url": "https://api.github.com/repos/angelabenavente/daily-games",
+   "title": "GitHub REST metadata — Daily Games",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "github_cocos_meta_2026",
+   "url": "https://api.github.com/repos/Local-Travel/cocos-ball-sort",
+   "title": "GitHub REST metadata — cocos-ball-sort",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "github_forge_meta_2026",
+   "url": "https://api.github.com/repos/twodog-tt/cocos-minigame-forge",
+   "title": "GitHub REST metadata — Cocos MiniGame Forge",
+   "quality": "primary",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "gravityswitch_readme_decisions_2026",
+   "url": "https://github.com/ayushchauhan925/GravitySwitch/blob/c8f3915dac4bfad19889917d20dbb01ea2ec4670/README.md#L179-L230",
+   "title": "GravitySwitch — design decisions and stubs @c8f3915",
+   "quality": "primary",
+   "published_at": "2026-09-18"
+  },
+  {
+   "id": "cocos_forge_reward_2026",
+   "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/skills/cocos-minigame-forge/references/rewarded-video.md#L1-L28",
+   "title": "Cocos MiniGame Forge — rewarded-video.md @dfca566",
+   "quality": "primary",
+   "published_at": "2026-06-29"
+  },
+  {
+   "id": "cocos_forge_template_2026",
+   "url": "https://github.com/twodog-tt/cocos-minigame-forge/blob/dfca566372fc351526b86cc8738087955a73f52d/templates/cocos-creator-3.8-2d/README.md#L1-L10",
+   "title": "Cocos MiniGame Forge — template README @dfca566",
+   "quality": "primary",
+   "published_at": "2026-06-29"
+  },
+  {
+   "id": "bocaletto_arkanoid_readme_features_2025",
+   "url": "https://github.com/bocaletto-luca/Arkanoid/blob/e9b13178ad59cff7866fe4e6cd14f260af6d6310/README.md#L37-L50",
+   "title": "Arkanoid — features and installation @e9b1317",
+   "quality": "primary",
+   "published_at": "2025-07-04"
+  },
+  {
+   "id": "wechat_rules_2026",
+   "url": "https://developers.weixin.qq.com/minigame/product/",
+   "title": "微信小程序平台运营规范（含小游戏特别规范）",
+   "quality": "primary",
+   "published_at": "2026-11-03"
+  },
+  {
+   "id": "chi_pcg_2014",
+   "url": "https://doi.org/10.1145/2556288.2557341",
+   "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "ijhcs_idle_games_2018",
+   "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+   "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+   "quality": "primary",
+   "published_at": "2018"
+  }
+ ]
+}

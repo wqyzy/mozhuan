@@ -1,0 +1,1014 @@
+{
+ "content_unit_id": "u3",
+ "claims": [
+  {
+   "id": "d1.c2",
+   "text": "抖音官方把首页侧边栏复访设计为平台级回访入口：引导用户养成「打开抖音→打开首页侧边栏→快速访问小游戏」心智，官方称该能力平均提升次日留存率12%+、7日留存率8%+，并建议把复访奖励设置成「每日任务」。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "sidebar_revisit",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "douyin_sidebar_retention_2026",
+     "snippet": "平台推荐开发者均接入抖音首页侧边栏复访功能，引导用户从首页侧边栏进入游戏，养成打开抖音 -> 打开首页侧边栏 -> 快速访问小游戏的心智，通过侧边栏留存的提升，带动小游戏大盘整体留存提升，平均提升次日留存率 12%+、7 日留存率 8%+",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_sidebar_retention_2026",
+     "snippet": "第四步：奖励下发，用户成功领取奖励，建议设置成「每日任务」",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c11",
+   "text": "第三方 AI 追踪页（游戏研究所pro）把抓大鹅的留存机制解读为「用高难度关卡制造挫败感，并通过分享复活、省份排名和每日次数限制形成『受苦社交』循环」，同时提示「极难关卡和次数限制也可能加重玩家挫败感」；该解读属该聚合页观点而非独立验证事实，其中高难关卡、分享复活与每日次数限制成分另有 App Store 玩家一手评价（「每天能挑战3次」）与新周刊报道（打通第二关后「当日再无游戏机会」）佐证，而精确榜单名次与在榜天数应以游戏客栈月度榜单为准——同一追踪页的快照已出现漂移（在榜天数记录 425 天变为 405 天、畅玩榜位由近 90 天最高 #3 移至 2026-11-09 的 #6）。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "zhuadae_mechanics",
+   "narrative_role": "reference_only",
+   "evidence": [
+    {
+     "source_id": "xianjianwendao_zhuadae_2026",
+     "snippet": "用高难度关卡制造挫败感，并通过分享复活、省份排名和每日次数限制形成“受苦社交”循环",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xianjianwendao_zhuadae_2026",
+     "snippet": "未上买量总榜，缺少投放量级与渠道侧重信息；极难关卡和次数限制也可能加重玩家挫败感",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xianjianwendao_zhuadae_2026",
+     "snippet": "畅玩榜全程 405 天有记录（2025-10-01 起）……近 90 天走势 畅玩榜#3 → #6……跨平台榜单·10-30 期：微信小游戏 人气#6 · 畅玩#6",
+     "quote_type": "paraphrase"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c28",
+   "text": "抓大鹅把「每日挑战+次数限制+每日限定」做成回访钩子并有玩家侧反应：新周刊记载打通第二关后系统送一只限定鹅但「显示当日再无游戏机会」，「玩家的胜利快感戛然而止……总会惦记着第二天再来」，每天能抓到的大鹅为设计不同的「每日限定」，有玩家称「本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定」；App Store 玩家自述「每天能挑战3次」。",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "daily_challenge",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "《抓大鹅》比《羊了个羊》更胜一筹的，还在于限制游戏次数的收集玩法。当玩家打通第二关时，系统会送一只设计好看的大鹅，但并不鼓励他们乘胜追击，反而显示当日再无游戏机会。玩家的胜利快感戛然而止，不免怅然若失，总会惦记着第二天再来。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "更拿捏人的是，玩家每天能抓到的大鹅，甚至都是设计不同的“每日限定”……有玩家感慨：“本来弃游了，没几天就被限定元气鹅骗回来了，人就是无法拒绝限定。”",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "每天能挑战3次的抓大鹅，我一般不看广告就能完成",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c21",
+   "text": "2025抖音小游戏生态大会（DataEye报道）：平台观察到好友互动可带来次日留存提升20%（分享卡片、玩家群、群铭牌等互动路径）；侧边栏日启动超1000万、直玩DAU达500万；小额破冰用户占付费用户约1/3。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "social_retention",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "dataeye_douyin_eco_2025",
+     "snippet": "通过分享卡片、玩家群、群铭牌等机制形成的互动路径，平台观察到好友互动可带来次日留存提升20%，社交行为已经直接参与到留存结构之中",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "dataeye_douyin_eco_2025",
+     "snippet": "目前抖音小游戏侧边栏日启动超过1000万，直玩DAU达到500万。付费层面，小额破冰用户占付费用户约1/3",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "dataeye_douyin_eco_sohu_2025",
+     "snippet": "平台观察到好友互动可带来次日留存提升20%……目前抖音小游戏侧边栏日启动超过1000万，直玩DAU达到500万",
+     "quote_type": "paraphrase"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c10",
+   "text": "中新经纬采访显示抓大鹅的「再试一局」节点带有强烈情绪驱动：玩家郝然称「有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩」，并描述通勤场景中反复点击、摇晃手机「颠锅」重排的行为。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "retry_loop",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "zhongxinjingwei_tojoyun_2024",
+     "snippet": "郝然是在玩名为《抓大鹅》的小程序游戏……摇晃手机是为「颠锅」重新排列，暂停则是失败后需要观看广告才能重启。「有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩。」",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c1",
+   "text": "在 60 名 Candy Crush Saga 玩家的被试内实验中，与自身水平匹配的关卡产生最高的技能-挑战平衡与心流；过易关卡心流最低且最无聊，过难关卡最挫败但心流与常规关卡相当",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "skill_challenge_balance",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Players felt the highest degree of skill-challenge balance when playing games around their level standing. Easy games produced the least flow, while both regular and hard games produced comparable flow despite hard games being far more challenging and frustrating.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "We had 60 Candy-Crush players play games near their level standing (maximal skill-challenge balance), or games that were too easy or too hard. Perceived skill, challenge, flow, and urge to continue gameplay were measured after each game.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "Out of the 72 participants recruited, 12 had to be removed due to a failure of the difficulty manipulation. Specifically, we eliminated those who won a game that was supposed to be too hard, or those who lost an easy game. For the remaining 60 participants, their performance in the extreme games conformed to the difficulty manipulation",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c2",
+   "text": "同一实验中，唤醒单独解释继续游戏冲动方差的 44.2%（常规局）/46.5%（困难局），心流在其上再解释 21.8%/20.2%（R²=0.660/0.667）；常规与困难局后的继续意愿高于过易局",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "urge_to_continue",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "At Step 1, arousal accounted for 44.2% of unique urge variance, F(1, 58) = 45.86, P < 0.001. Flow then accounted for an additional 21.8% of unique urge variance over and above arousal, R2 = 0.660, F-change (1, 57) = 36.69, P < 0.001. Similarly for the hard games, at Step 1 arousal accounted for 46.5% unique urge variance... At Step 2 flow accounted for an additional 20.2% unique urge variance over and above arousal, R2 = 0.667",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jba_urge_2020",
+     "snippet": "players reported higher urge-to-play following the regular and hard games, where flow was experienced, and relatively less urge-to-play following the easy games where flow was curtailed",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d5.c5",
+   "text": "60 名 Candy Crush 玩家 30 分钟实测中，近失误（差一两步升级）比普通失败更唤醒（心率升高）、被主观评为所有结果中最挫败，并触发最强的继续游戏冲动",
+   "kind": "factual",
+   "polarity": "support",
+   "topic_tag": "near_miss_puzzle",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Near-misses were more arousing than losses as indexed by increased heart rate and greater subjective arousal. Near-misses were also subjectively rated as the most frustrating of all outcomes. Most importantly, of any type of outcome, near-misses triggered the most substantial urge to continue play.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_candy_nearmiss_2017",
+     "snippet": "Sixty avid Candy Crush players were recruited to play the game for 30 min while having their Heart Rate, Skin Conductance Level, subjective arousal, frustration and urge to play recorded for three types of outcomes: wins... losses... and near-misses",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d3.c39",
+   "text": "Bricks Ball Crusher（v1.2.48，2026-04-29 更新，15.1 万评分 4.6）官方描述宣称 “tens of thousands of well-designed levels”、200+ 技能砖块与技能球、“lifesaving mode” 等挑战模式，并支持玩家设计自己的关卡参与全球共创——是近亲中关卡池深度与 UGC 的极端样本；另一近亲 Bricks n Balls 则有玩家（2019-12）报告自 1001 关起直接复用 501 关起的关卡。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_pool_depth",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appstore_bricksballcrusher",
+     "quote_type": "direct",
+     "snippet": "The game contains tens of thousands of well-designed levels and over 200 skill blocks and skill balls for you to explore, as well as different challenge modes, such as \"lifesaving mode\"."
+    },
+    {
+     "source_id": "appstore_bricksballcrusher",
+     "quote_type": "direct",
+     "snippet": "In the process of playing Bricks Ball Crusher, you can unlock various mysterious skill balls with levels upgrading, discover more hidden playing methods, and even participate in the design of your own unique level to enjoy creation with other global players."
+    },
+    {
+     "source_id": "reddit_bnb_2019",
+     "quote_type": "direct",
+     "snippet": "Cheetah Mobile is getting lazy with the game development though. Starting with level 1001, they are just reusing the levels from 501.（tip555，2019-12-30）"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c20",
+   "text": "PCG 设计分析指出，把「近乎无限的内容自动生成」当作可重玩性动机既过于宽泛也不完整；程序化内容在游戏中承担多样设计角色，无尽内容本身不保证重复游戏行为",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "pcg_replayability",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "chi_pcg_2014",
+     "snippet": "One of the most common reasons cited by PCG system creators and game designers is improving replayability by providing a means for automatically creating near-infinite amounts of content... However, this notion of replayability is both overly broad and incomplete as a motivation.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "ijhcs_idle_games_2018",
+     "snippet": "the actual gameplay is minimal and engagement lies mainly in the frequency and longitudinal duration of play",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c15",
+   "text": "向僵尸开炮以无尽模式承担长期目标层：百度百科确认无尽模式「挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限」，并有春节红包副本、端午龙舟 Boss 等赛季限时玩法；下载站与攻略站进一步描述其无关卡上限、可冲击个人最高纪录并解锁限定称号与稀有道具，还会定期下调老关卡通关门槛；「两三分钟就能完成一轮小关卡」仅见下载站营销文案，未获官方或实测核验（见 w9）。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "endless_mode",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "无尽模式挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "baike_zombie_2026",
+     "snippet": "赛季活动包括春节红包副本、端午龙舟Boss等限时玩法",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "无尽模式没有关卡上限，僵尸强度随波次持续提升，可冲击个人最高纪录，解锁限定称号与稀有道具",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "关卡难度梯度设计合理，前期开荒难度低，中期精英关卡适度提升挑战，还会定期下调老关卡通关门槛",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "cbrcw_zombie_2026",
+     "snippet": "无尽模式中挑战波次递增的僵尸潮，测试武器搭配与技能组合的上限",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d3.c1",
+   "text": "Block Breaker Deluxe（2004，Gameloft Romania）采用地图式推进：7 个地点、每个地点 10 关、关底一场 Boss，地点按通关顺序解锁，每关含一个用于积累地点声望的 gift，另有一个可购买解锁的随机生成无尽地点。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "level_structure",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "wikipedia_bbd",
+     "quote_type": "direct",
+     "snippet": "The player will progress through a map which shows different locations that contain a set of levels. Each set has 10 levels with a boss battle at the end. Initially, only one location is available at the start and more can be unlocked by finishing the level sets sequentially. Every location has its own character that acts as an in-game tutor who give tips and tricks during gameplay. Optionally, the player can purchase an unlockable location that offers an endless, randomly-generated levels. Each level contain a special \"gift\" power-up, which can be used to gain reputation at the specific location. There are seven different locations, with one of them are a special randomly-generated level."
+    },
+    {
+     "source_id": "mobygames_bbd",
+     "quote_type": "direct",
+     "snippet": "In the final level, you need to defeat an end boss or complete a tricky challenge."
+    },
+    {
+     "source_id": "pocketgamer_bbd_2006",
+     "quote_type": "direct",
+     "snippet": "There are seven maps to work your way through, each a lot trickier than at first appears. With an end of level boss (yes, you heard) awaiting you at the final hurdle, the challenge is a tough one indeed."
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d6.c8",
+   "text": "抖音小游戏行为规范禁止提供或宣扬赌博功能，列举扎金花、梭哈、百家乐、21点、赌马等方式，并禁止以随机抽取等偶然方式诱导用户投入法定货币或网络游戏虚拟货币获取产品和服务。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "random_gacha_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "不得提供赌博或者宣扬赌博的功能，不得出现扎金花、梭哈、百家乐、21 点、赌马等宣扬赌博的方式；不得以随机抽取等偶然方式，诱导用户采取投入法定货币或者网络游戏虚拟货币方式获取小游戏产品和服务。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d6.c13",
+   "text": "抖音小游戏行为规范规定游戏中出现抽奖环节时需在抽奖界面对奖品抽取概率进行公示、明确奖品具体金额，且奖励环节不可引导至线下。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "random_reward_disclosure",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "douyin_behavior_2025",
+     "snippet": "如游戏中出现抽奖环节，为避免用户对抽奖公平性质疑，需在抽奖界面对奖品抽取概率进行公示；游戏中出现的抽奖环节，需在抽奖界面明确奖品具体金额；游戏中的奖励环节不可引导至线下。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d5.c13",
+   "text": "社区叙事把可变比率奖励描述为「通过多巴胺预期实现的操控」，但所检实证只覆盖分钟级单局内的唤醒与冲动提升，没有任何证据把可变比率安排与长期留存（次留/7留）直接连因",
+   "kind": "interpretive",
+   "polarity": "refute",
+   "topic_tag": "vrr_longterm_boundary",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "hn_intermittent_reward_2024",
+     "snippet": "Random Intermittent Reward (known as Variable Ratio Reinforcement Schedule...) is a powerful concept from psychology. It states that the increase in motivation (through dopamine) from the anticipation of a reward is stronger when the reward is not guaranteed. You can see this effect in action with gambling, social media, mobile games (especially loot boxes)... If you’re noticing themes of manipulation or addiction, that’s not accidental.",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "jgs_rare_lootbox_2019",
+     "snippet": "Across two sets of experiments, we show that loot boxes containing rarer items are more valuable, arousing, rewarding and urge-inducing to players",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d5.c38",
+   "text": "153 人实验（20 分钟游戏，随机/固定/无奖励三种开箱条件，随后完成气球冒险风险任务 BART）显示：开箱暴露对后续风险行为无显著效应，贝叶斯检验提供中等到强证据支持零效应（BF=4.05–10.64），且不受问题赌博症状调节；既有开箱参与与自报赌博严重度相关（rs=0.35），作者认为问题赌博症状使玩家更容易过度消费开箱",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "loot_box_gateway_null",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "scirep_lootbox_null_2022",
+     "snippet": "153 participants (M age = 25) completed twenty minutes of gameplay—including exposure to one of the three reward conditions—before completing a gamified, online version of the Balloon Analogue Risk Task (BART). Self-reports of gambling and loot box engagement were collected via the Problem Gambling Severity Index, and Risky Loot-Box Index. Bayesian t-tests comparing BART scores across reward conditions provided moderate to strong evidence for a null effect of condition on risk-taking (BF = 4.05–10.64). Null effects were not moderated by players' problem gambling symptomatology. A Spearman correlation between past loot box engagement and self-reported gambling severity (rs = 0.35) aligned with existing literature.",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c20",
+   "text": "DataEye《2024年小游戏数据观察报告》：2024年国内小游戏市场规模预计500亿元、2025年预计610亿元（增速22%）；小游戏用户超10亿，微信小游戏用户达10亿、月活5亿、用户在线时长约一小时、14日留存超50%、过半通过私域场景启动；微信IAA在投游戏数从1月5100余款增至11月7119款。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "retention_benchmark",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "微信小游戏用户在线时长约一小时，14日留存超50%，过半通过私域场景启动",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "小游戏用户超10亿，微信小游戏用户达10亿，月活5亿；抖小用户约5亿",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "在投游戏数从1月的5100余款增长到11月的7119款",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c22",
+   "text": "国内可核的留存数据均为平台大盘口径（IAA/混变整体人均时长与活跃7留、14日留存超50%）或平台观察值（好友互动次留+20%、侧边栏次留+12%），公开材料未见按休闲/消除/打砖块品类拆分、且同时给出样本量、指标定义与测算方法的次留/7留基准，跨产品直接比较会失真。",
+   "kind": "interpretive",
+   "polarity": "refute",
+   "topic_tag": "metric_comparability",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "huxiu_wechat_iaa_2024",
+     "snippet": "微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min，活跃七日留存更是达到 60%……数据来源：QuestMobile / TRUTH 中国移动互联网数据库",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "微信小游戏用户在线时长约一小时，14日留存超50%",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_sidebar_retention_2026",
+     "snippet": "平均提升次日留存率 12%+、7 日留存率 8%+",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c23",
+   "text": "公开材料可核的时长口径均为「人均/单局自述」混合且不可比：DataEye称微信小游戏用户在线时长约一小时、虎嗅称IAA与混变大盘人均游戏时长60min（大盘人均口径），向僵尸开炮第三方说明称「两三分钟就能完成一轮小关卡」，抓大鹅玩家自述「一玩能玩两三个小时」；均未见单局时长分布数据。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "session_length",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "dataeye_2024_report_sohu",
+     "snippet": "微信小游戏用户在线时长约一小时",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "huxiu_wechat_iaa_2024",
+     "snippet": "微信 IAA 小游戏和混变类小游戏大盘人均游戏时长达到 60min",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "两三分钟就能完成一轮小关卡",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "zhongxinjingwei_tojoyun_2024",
+     "snippet": "有时候一玩能玩两三个小时，很烦人，抓不到大鹅的话就会一直想玩",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq3"
+  },
+  {
+   "id": "d2.c20",
+   "text": "AppsFlyer 2026Q3 页面称基准基于全球 100,000+ 应用；美国付费媒体超休闲 cohort 的留存为 iOS D1 28.22%、D7 6.51%，Android D1 22.67%、D7 5.02%；D1/D7 分别定义为安装次日返回、一周后仍活跃。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "retention_benchmark",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appsflyer_benchmarks_2026",
+     "snippet": "Based on AppsFlyer data from 100,000+ apps worldwide. Retention rate for gaming app users acquired via paid media, by genre, platform, and country for Q3 2026. Day 1 measures users who return the day after install; Day 7 those still active one week later. iOS Hypercasual Day 1 US 28.22%; Android Hypercasual Day 1 US 22.67%; iOS Hypercasual Day 7 US 6.51%; Android Hypercasual Day 7 US 5.02%.",
+     "quote_type": "numeric"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d1.c24",
+   "text": "2023—2026 年国内公开材料中反复出现的设计手法（逐项标注产品与证据层；没有任何单一案例被证明同时具备以下各项，也不构成《魔砖》应整套移植的依据）：①「第一关轻松+第二关难度陡增」的固定高难关卡——产品采用：抓大鹅官方产品页称「第二关开始真正的挑战」、疯狂玩螺丝第二关陡增经 Tech星球 报道；②失败复活/道具解锁绑定激励视频——产品采用：Tech星球 报道观看 30-60 秒广告可获取复活机会、关键道具或跳过关卡特权；③每日任务与限时主题回访钩子——平台官方建议：抖音建议把侧边栏复访奖励设为「每日任务」；产品采用：抓大鹅每月限定鹅与每日限定（官方产品页、新周刊报道）；④好友排行与分享复活构成的社交压力循环——产品采用：抓大鹅分享复活（App Store 玩家评价）与分享被拒时提示「拜托分享给更多群」（新周刊报道），「省份排名+受苦社交」仅为 AI 聚合页观点（c11）；⑤无尽模式+个人最高纪录+限定称号的长期目标层——产品采用（弱来源）：向僵尸开炮「无关卡上限、个人最高纪录、限定称号」仅见下载站文案（w9），百科词条仅确认无尽模式「挑战波次递增的僵尸潮」（c15）。",
+   "kind": "interpretive",
+   "polarity": "neutral",
+   "topic_tag": "cross_case_patterns",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "进入游戏先通过第一关，第二关开始真正的挑战！",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "第一关入门轻松，第二关难度陡增",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "玩家通过观看30-60秒广告获取复活机会、关键道具或跳过关卡的特权",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "douyin_sidebar_retention_2026",
+     "snippet": "奖励下发，用户成功领取奖励，建议设置成「每日任务」",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xianjianwendao_zhuadae_2026",
+     "snippet": "通过分享复活、省份排名和每日次数限制形成「受苦社交」循环",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "hnwuxiang_zombie_2026",
+     "snippet": "无尽模式没有关卡上限，僵尸强度随波次持续提升，可冲击个人最高纪录，解锁限定称号与稀有道具",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "除了普通关卡外，抓大鹅每个月还有限时玩法哦！每月的限定主题会推出多只限定鹅……游戏本身还有好友同屏对战、分屏对战，以及鹅村排名战！",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "没办法，分享总是要分享的，如果每次都分享给同一个人，或是虚晃一枪在分享时点击取消，系统也会提示“拜托分享给更多群”而拒绝发放道具。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c26",
+   "text": "游戏客栈月度榜单（依据引力引擎平台数据，Insightrackr 买量口径）显示抓大鹅 2026 年 4 月位列微信小游戏畅玩榜前五（仅次于榜首《羊了个羊：星球》）与抖音小游戏热门榜第 1，2026 年 9 月位列微信畅玩榜第 4 与抖音热门榜第 3；同一追踪页的「畅玩榜第 3、在榜 425 天、2025 年 2 月单日下载超 5 万次」等快照数值随时间漂移，不能作为稳定事实，月度榜单是更可复核的在榜证据。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "chart_performance",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "2026年4月微信小游戏畅玩榜，依据引力引擎平台数据，《羊了个羊：星球》再次登上榜首，《抓大鹅》《一箭又一箭》《打个螺丝》《箭头会拐弯》这四款游戏紧跟其后。环比上月，五款游戏排名维持原样，未有起伏。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "4月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《抓大鹅》《佛系消消消》《羊了个羊：星球》《时尚百货城》《全民象棋》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "2026年9月微信小游戏畅玩榜，依据引力引擎平台数据，前五名依次为《羊了个羊：星球》《赵云与阿斗》《一箭又一箭》《抓大鹅》《解压打毛线》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "9月抖音小游戏热门榜，依据引力引擎平台数据，前五名游戏为《羊了个羊：星球》《疯狂水世界》《抓大鹅》《赵云与阿斗》《梦幻消除战》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "数据来源：移动营销策略分析平台Insightrackr，引力引擎；曝光预估值并非实际曝光数，数据仅供参考",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d1.c27",
+   "text": "向僵尸开炮是无尽/肉鸽玩法在国内的长线头部案例：游戏客栈月度榜单（依据引力引擎平台数据、Insightrackr 买量口径）显示其 2026 年 4 月列微信小游戏畅销榜第 4、并以 254 亿预估曝光值居该期微信买量百强榜榜首，2026 年 9 月列微信畅销榜第 1、抖音畅销榜第 5；其 DAU、评分与 MAU 等运营精确数字无独立可复核来源，未作为事实收录（见 w13）。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "chart_performance",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "2026年4月微信小游戏畅销榜，依据引力引擎平台数据，前五名依次为《无尽冬日》《掌上谈兵》《三国：冰河时代》《向僵尸开炮》《我的花园世界》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_04_xueqiu",
+     "snippet": "本期买量榜上，《向僵尸开炮》以254亿预估曝光值登上榜首",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "2026年9月微信小游戏畅销榜，依据引力引擎平台数据，前六名依次为《向僵尸开炮》《三国：冰河时代》《无尽冬日》《疯狂水世界》《浪漫餐厅》《向往的生活》",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "youxikezhan_2026_09_netease",
+     "snippet": "2026年9月抖音小游戏畅销榜，依据引力引擎平台数据，前六名游戏为《疯狂水世界》《灵画师》《造化仙府》《时尚百货城》《向僵尸开炮》《三国：冰河时代》",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq4"
+  },
+  {
+   "id": "d3.c36",
+   "text": "抓取日（2026-11-30）微信小游戏官方畅玩榜（页面自述「按近7天受欢迎程度排序」）前 100 位由消除、益智、棋牌与塔防占据：前五为羊了个羊：星球、沙画消消、抓大鹅、一找一个准、打个螺丝，躺平发育第 7 位、砖了个砖第 26 位（官方分类休闲／消除），前 100 位中未见纯打砖块或弹球玩法。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "wechat_rank",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "wechat_rank_2026",
+     "quote_type": "direct",
+     "snippet": "小游戏畅玩榜：按近7天受欢迎程度排序。当前榜单前五名：羊了个羊：星球、沙画消消、抓大鹅、一找一个准、打个螺丝。"
+    },
+    {
+     "source_id": "wechat_rank_2026",
+     "quote_type": "paraphrase",
+     "snippet": "2026-11-30 抓取的畅玩榜前 100 位条目依次为：1 羊了个羊：星球、2 沙画消消、3 抓大鹅、4 一找一个准、5 打个螺丝、6 挪了下车、7 躺平发育、8 比比脑瓜子、9 一箭又一箭、10 捞个菜、11 猪了个猪、12 消个水果、13 守了个桥、14 救救鸽哥、15 密室出逃、16 掼蛋、17 消个水果游戏、18 让你过一关、19 俄罗斯方块拼图、20 天天象棋、21 猛鬼宿舍、22 点点消不停、23 套住那只羊、24 抓金猪游戏、25 鱼吃鱼、26 砖了个砖、27 贪吃蛇大作战……100 水果对对消；条目官方分类以休闲/消除、休闲/益智、棋牌/牌类、休闲/塔防为主，砖了个砖分类为休闲/消除，前 100 位中无打砖块或弹球玩法条目。"
+    }
+   ]
+  },
+  {
+   "id": "d1.c7",
+   "text": "国内产品用平台「社交分享奖励」接口把分享接进核心循环：玩家分享游戏到朋友圈可获得额外生命值、加速道具等，形成「分享→拉新→再分享」循环；Tech星球报道某烧脑小游戏62%新用户来自社交分享，获客成本约为传统买量游戏的八分之一。",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "share_loop",
+   "narrative_role": "supporting_context",
+   "evidence": [
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "微信、抖音等流量巨头开放了「社交分享奖励」接口，玩家分享游戏到朋友圈可获得额外生命值、加速道具等，形成「分享→拉新→再分享」的循环",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "techplanet_sina_2025",
+     "snippet": "一位烧脑小游戏的开发者告诉Tech星球，他们小游戏的62%新用户来自社交分享，而获客成本仅为传统买量游戏的八分之一",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  },
+  {
+   "id": "d1.c8",
+   "text": "抓大鹅玩家一手反馈（App Store 评价）自述因广告过多而减少/停止打开游戏：复活机制从「分享给微信好友」改为看广告后，「玩一关就得看七八次广告」，该玩家自述与好友「都很久没打开过这个游戏了」「都不怎么玩了，因为广告太多」，并请求把看广告复活换回分享。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_revival_fatigue",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "刚开始一切都挺好，复活只用分享给微信好友就行了，由于我不断死不断分享，然后身边的好多朋友也开始玩……但是后来复活就需要看广告了，本来这游戏就不怎么容易通关，都是复活好多次才通关，现在呢，玩一关就得看七八次广告，导致我都很久没打开过这个游戏了，我的朋友们也是，都不怎么玩了，因为广告太多。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c9",
+   "text": "另一位抓大鹅玩家列出具体的流失原因链：App更新比小程序晚、看广告时被反复跳转、30秒广告播不完、无法颠锅、广告加载失败后「前面白玩」，结论是「好几次下来真的没有动力再打开玩了」；其同时表示「每天都能抓到」并曾因小程序卡顿专门下载App打卡。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_revival_fatigue",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "appstore_zhuadae_2026",
+     "snippet": "看广告的时候即使手机就放在桌上没动，广告还是一直跳转一直跳转……30秒的广告永远播不完……时不时地无法颠锅……有时广告播到一半加载不出来了……只能关掉重来，前面白玩……好几次下来真的没有动力再打开玩了",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq2"
+  },
+  {
+   "id": "d1.c29",
+   "text": "分享裂变在国内产品中已造成可观察的刷屏负担与社交事故，构成「不宜直接移植」的反证：新周刊记录抓大鹅玩家「有人不慎误发到工作群，第二天早上才发现」，有人把链接发给考研公众号、收到「别玩了，赶紧学习」回复；当玩家重复分享给同一人或分享时点击取消，「系统也会提示『拜托分享给更多群』而拒绝发放道具」，网友总结的攻略是「多分享，多看广告，多拿道具」。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "share_loop",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "不得不分享的玩家们，闹出了不少社交笑话。有人不慎误发到工作群，第二天早上才发现。有的人把《抓大鹅》发给考研公众号，对方运营人员回复“别玩了，赶紧学习”。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "没办法，分享总是要分享的，如果每次都分享给同一个人，或是虚晃一枪在分享时点击取消，系统也会提示“拜托分享给更多群”而拒绝发放道具。套路不一定能得人心，但就是能让人付出行动力。",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "xinzhoukan_zhuadae_2024",
+     "snippet": "网友们拿出钻研学问的劲头，总结出终极攻略“多分享，多看广告，多拿道具”，最后将一切“押注于下一把，说不定就抓到了”。",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d1.c13",
+   "text": "法治日报调查（2023-05）记录广告密度已成为体验负担与商业模式问题：玩家抱怨「一分钟弹出了3个广告」，「开局、使用道具、升级啥的，都会弹出广告」；道具、复活、通关提示均需看广告，换主题、清炸弹、重排和提示都要看几十秒广告；无版号小游戏不能道具收费、广告是唯一或主要盈利模式，因此广告更多。",
+   "kind": "factual",
+   "polarity": "refute",
+   "topic_tag": "ad_density",
+   "narrative_role": "counter",
+   "evidence": [
+    {
+     "source_id": "fazhiribao_zjol_2023",
+     "snippet": "「玩游戏，一分钟弹出了3个广告，真不知道是在玩游戏还是看广告。」北京玩家小刘近日接受《法治日报》记者采访时抱怨道",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "fazhiribao_zjol_2023",
+     "snippet": "不管是使用道具、复活，还是获取通关提示都需要观看广告……在该游戏中换主题、「清炸弹」、重排和提示都需要观看几十秒的广告",
+     "quote_type": "direct"
+    },
+    {
+     "source_id": "fazhiribao_zjol_2023",
+     "snippet": "无版号小游戏，不能通过游戏内「道具收费」的方式获利，广告收费是其唯一或主要盈利模式，所以就导致无版号小游戏相对于有「道具收费」的游戏，广告更多",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq5"
+  },
+  {
+   "id": "d5.c6",
+   "text": "对 25,200 条手机游戏评论（140 款游戏、14 个类型）的内容分析显示，玩家自评「上瘾」的手机游戏中关联最强的关键词是「challenging」（n=5636），「free from advertisement」也在九个强关联关键词之内",
+   "kind": "factual",
+   "polarity": "neutral",
+   "topic_tag": "perceived_addictiveness",
+   "narrative_role": "primary_support",
+   "evidence": [
+    {
+     "source_id": "ijmah_perceived_addictiveness_2018",
+     "snippet": "The data comprised 25,200 game reviews of 140 smartphone games across 14 game genres... Results indicated nine keywords (or their synonyms) to be strongly associated with smartphone games classed as \"addictive\" (i.e., \"challenging,\" \"entertainment,\" \"friends and family,\" \"gameplay,\" \"creative,\" \"graphics/animation,\" \"fun,\" \"free from advertisement,\" and \"time killer\"). The most common keyword associated with a smartphone game being \"addictive\" was \"challenging\" (n = 5636).",
+     "quote_type": "direct"
+    }
+   ],
+   "answers_key_question": "kq1"
+  }
+ ],
+ "writing_context": [
+  {
+   "id": "d1.w10",
+   "kind": "unresolved_gap",
+   "text": "kq1/kq5 补研后仍缺：①成就系统、进度解锁与本地最高分的产品级采用证据（现有仅微信好友排行榜平台能力文档 c1 与弱来源描述，未取得 2023—2026 国内可核产品案例）；②未成年玩家针对广告复活、难度卡点、次数限制或广告密度的直接反馈——复核前收录的一条 13 岁未成年人充值投诉经查无法核验其小程序端口、且投诉正文含未成年人真实姓名，已按审查硬伤与隐私规则删除，c30 现仅保留抖音小程序《织梦森林》误触兑换类投诉；③咸鱼之王周年庆「丰富的签到活动」仅见 Sensor Tower 报道摘要，原文未能抓取核验。",
+   "source_ids": [
+    "heimao_37shouyou_2026"
+   ],
+   "applies_to": [
+    "kq1",
+    "kq5"
+   ],
+   "use": "这四项机制只写为设计候选或已补到的个案，不写成跨案例复现或行业惯例；未成年不适结论限于「抖音小程序误触兑换投诉可见」，不得外推为「未成年人对广告复活普遍不适」。"
+  },
+  {
+   "id": "d6.w2",
+   "kind": "unresolved_gap",
+   "text": "公开平台规范没有对“免费获得、不可充值、不可提现的局内老虎机或随机道具”给出逐项合规豁免清单，也没有说明随机期望值、每日次数和“有得有失”判定的安全阈值。",
+   "source_ids": [
+    "douyin_behavior_2025",
+    "wechat_rules_2026"
+   ],
+   "applies_to": [
+    "kq3"
+   ],
+   "use": "把《魔砖》局内老虎机、随机道具和奖励翻倍列为待平台预审事项，不作“合法/违法”二值结论。"
+  },
+  {
+   "id": "d1.w4",
+   "kind": "unresolved_gap",
+   "text": "国内公开留存数据均为大盘或平台观察值口径（IAA/混变整体人均时长与活跃7留、14日留存、好友互动次留+20%、侧边栏次留+12%），未见按休闲/消除/打砖块品类拆分且同时披露样本量、指标定义与测算方法的次留/7留基准。",
+   "source_ids": [
+    "huxiu_wechat_iaa_2024",
+    "dataeye_2024_report_sohu",
+    "douyin_sidebar_retention_2026"
+   ],
+   "applies_to": [
+    "kq4"
+   ],
+   "use": "《魔砖》设定留存目标时不得直接套用大盘数字；需在自有数据埋卦下建立口径，并标注与大盘的不可比性。"
+  }
+ ],
+ "sources": [
+  {
+   "id": "douyin_sidebar_retention_2026",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/-retention/sidebar",
+   "title": "「必接」侧边栏复访能力 - 抖音开放平台",
+   "quality": "primary",
+   "published_at": "2026"
+  },
+  {
+   "id": "xianjianwendao_zhuadae_2026",
+   "url": "https://ai.xianjianwendao.com/kb/tracking/games/850ab329bf00a915",
+   "title": "抓大鹅 · 热点追踪 · 游戏研究所pro（AI 聚合快照页，数值随时间漂移）",
+   "quality": "tertiary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "appstore_zhuadae_2026",
+   "url": "https://apps.apple.com/cn/app/id6475341440",
+   "title": "抓大鹅 App - App Store（官方介绍与用户评价）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "xinzhoukan_zhuadae_2024",
+   "url": "https://finance.sina.cn/tech/2024-05-23/detail-inawemws8023253.d.html?vt=4",
+   "title": "前年拒绝《羊了个羊》的人，栽到这只鹅身上（新周刊，新浪财经科技频道转载）",
+   "quality": "secondary",
+   "published_at": "2024-05-23"
+  },
+  {
+   "id": "dataeye_douyin_eco_2025",
+   "url": "https://new.qq.com/rain/a/20251222A06JBR00",
+   "title": "流水、DAU、内容场景带流水和作者数增长！抖音小游戏最新数据藏着哪些机会？（DataEye）",
+   "quality": "secondary",
+   "published_at": "2025-12-22"
+  },
+  {
+   "id": "dataeye_douyin_eco_sohu_2025",
+   "url": "https://m.sohu.com/a/967512600_100136645/",
+   "title": "新的增长驱动在发力！抖音小游戏的2025年：流水规模翻倍，10款新游月流水超1000万",
+   "quality": "secondary",
+   "published_at": "2025-12-20"
+  },
+  {
+   "id": "zhongxinjingwei_tojoyun_2024",
+   "url": "https://tojoyun.com/news/zixun/6743e33f0529be44f37dbc10",
+   "title": "《羊了个羊》《砖了个砖》们，一年揽入200亿（中新经纬）",
+   "quality": "secondary",
+   "published_at": "2024-11-25"
+  },
+  {
+   "id": "jba_urge_2020",
+   "url": "https://doi.org/10.1556/2006.2020.00070",
+   "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games (Journal of Behavioral Addictions)",
+   "quality": "primary",
+   "published_at": "2020-10"
+  },
+  {
+   "id": "jgs_candy_nearmiss_2017",
+   "url": "https://doi.org/10.1007/s10899-016-9633-7",
+   "title": "The Candy Crush Sweet Tooth: How “Near-misses” in Candy Crush Increase Frustration, and the Urge to Continue Gameplay (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2017"
+  },
+  {
+   "id": "appstore_bricksballcrusher",
+   "url": "https://apps.apple.com/us/app/bricks-ball-crusher/id1473232934",
+   "title": "Bricks Ball Crusher — App Store",
+   "quality": "primary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "reddit_bnb_2019",
+   "url": "https://www.reddit.com/r/AndroidGaming/comments/e02q2a/bricks_n_balls_couple_questions_level_status_tips/",
+   "title": "Bricks N Balls - Couple questions (level status / tips for game mode) — r/AndroidGaming",
+   "quality": "secondary",
+   "published_at": "2019-11"
+  },
+  {
+   "id": "chi_pcg_2014",
+   "url": "https://doi.org/10.1145/2556288.2557341",
+   "title": "Understanding procedural content generation: a design-centric analysis of the role of PCG in games (CHI 2014)",
+   "quality": "primary",
+   "published_at": "2014"
+  },
+  {
+   "id": "ijhcs_idle_games_2018",
+   "url": "https://doi.org/10.1016/j.ijhcs.2018.09.006",
+   "title": "Busy doing nothing? What do players do in idle games? (International Journal of Human-Computer Studies)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "baike_zombie_2026",
+   "url": "https://baike.baidu.com/item/%E5%90%91%E5%83%B5%E5%B0%B8%E5%BC%80%E7%82%AE/68240253",
+   "title": "向僵尸开炮 - 百度百科（词条收录玩法、模式、版本更新与荣誉记录）",
+   "quality": "tertiary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "hnwuxiang_zombie_2026",
+   "url": "https://www.hnwuxiang.com/hnsy04/192340.html",
+   "title": "向僵尸开炮下载_向僵尸开炮安卓版下载 - 五祥安卓网",
+   "quality": "tertiary",
+   "published_at": "2026"
+  },
+  {
+   "id": "cbrcw_zombie_2026",
+   "url": "https://m.cbrcw.com/azgame/5112.html",
+   "title": "向僵尸开炮手游下载最新版-向僵尸开炮官服安卓版v1.10 - 创速软件站",
+   "quality": "tertiary",
+   "published_at": "2026-04"
+  },
+  {
+   "id": "wikipedia_bbd",
+   "url": "https://en.wikipedia.org/wiki/Block_Breaker_Deluxe",
+   "title": "Block Breaker Deluxe — Wikipedia",
+   "quality": "tertiary"
+  },
+  {
+   "id": "mobygames_bbd",
+   "url": "https://www.mobygames.com/game/25211/block-breaker-deluxe/",
+   "title": "Block Breaker Deluxe (2004) — MobyGames",
+   "quality": "tertiary"
+  },
+  {
+   "id": "pocketgamer_bbd_2006",
+   "url": "https://www.pocketgamer.com/block-breaker-deluxe/review/",
+   "title": "Block Breaker Deluxe Review (Java, by John Thomson) — Pocket Gamer",
+   "quality": "secondary",
+   "published_at": "2006-02"
+  },
+  {
+   "id": "douyin_behavior_2025",
+   "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule",
+   "title": "小游戏行为规范_抖音开放平台",
+   "quality": "primary",
+   "published_at": "2025-10-23"
+  },
+  {
+   "id": "hn_intermittent_reward_2024",
+   "url": "https://news.ycombinator.com/item?id=39771488",
+   "title": "Ask HN: How are you using Intermittent Reward? (or why you ought to try it) — Hacker News 讨论",
+   "quality": "tertiary",
+   "published_at": "2024"
+  },
+  {
+   "id": "jgs_rare_lootbox_2019",
+   "url": "https://doi.org/10.1007/s10899-019-09913-5",
+   "title": "Rare Loot Box Rewards Trigger Larger Arousal and Reward Responses, and Greater Urge to Open More Loot Boxes (Journal of Gambling Studies)",
+   "quality": "primary",
+   "published_at": "2019"
+  },
+  {
+   "id": "scirep_lootbox_null_2022",
+   "url": "https://doi.org/10.1038/s41598-022-21222-3",
+   "title": "No effect of short term exposure to gambling like reward systems on post game risk taking (Scientific Reports)",
+   "quality": "primary",
+   "published_at": "2022"
+  },
+  {
+   "id": "dataeye_2024_report_sohu",
+   "url": "https://m.sohu.com/a/889425063_121838586/",
+   "title": "2024年小游戏数据观察报告-DataEye研究院",
+   "quality": "secondary",
+   "published_at": "2024-12"
+  },
+  {
+   "id": "huxiu_wechat_iaa_2024",
+   "url": "https://m.163.com/dy/article/J0U2O33K051188EA.html?spss=dy_author",
+   "title": "微信算是碰上硬茬了（虎嗅商业消费组，2024-04-29）",
+   "quality": "secondary",
+   "published_at": "2024-04-29"
+  },
+  {
+   "id": "appsflyer_benchmarks_2026",
+   "url": "https://www.appsflyer.com/?p=549948",
+   "title": "Gaming App Benchmarks Q3 2026: CPI, Retention & Spend",
+   "quality": "primary",
+   "published_at": "2026-11-05"
+  },
+  {
+   "id": "techplanet_sina_2025",
+   "url": "https://k.sina.cn/article_2177386743_81c848f700101b6pe.html?from=news",
+   "title": "疯狂的小游戏：2周开发，成本10万，月入4亿叫板《原神》（Tech星球）",
+   "quality": "secondary",
+   "published_at": "2025-04-22"
+  },
+  {
+   "id": "youxikezhan_2026_04_xueqiu",
+   "url": "https://xueqiu.com/8980528183/389273779",
+   "title": "2026年4月小游戏百强榜（游戏客栈月度榜单，经雪球用户转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-05"
+  },
+  {
+   "id": "youxikezhan_2026_09_netease",
+   "url": "https://m.163.com/dy/article/L980NOS305466ZM9.html",
+   "title": "9月小游戏百强榜：微信畅销榜零新游，抖音热玩榜10款新品（游戏客栈月度榜单，网易号「游娱fan」转载；数据来源：引力引擎/Insightrackr）",
+   "quality": "secondary",
+   "published_at": "2026-10-14"
+  },
+  {
+   "id": "wechat_rank_2026",
+   "url": "https://xiaoyouxi.qq.com/rankdetail/4.html",
+   "title": "小游戏畅玩榜 — 微信小游戏官方榜单",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "fazhiribao_zjol_2023",
+   "url": "https://china.zjol.com.cn/gnxw/202305/t20230519_25757010.shtml?mode=m2pc",
+   "title": "小游戏里广告泛滥暗藏各种陷阱（法治日报）",
+   "quality": "secondary",
+   "published_at": "2023-05-19"
+  },
+  {
+   "id": "ijmah_perceived_addictiveness_2018",
+   "url": "https://doi.org/10.1007/s11469-018-9897-5",
+   "title": "Perceived Addictiveness of Smartphone Games: A Content Analysis of Game Reviews by Players (International Journal of Mental Health and Addiction)",
+   "quality": "primary",
+   "published_at": "2018"
+  },
+  {
+   "id": "heimao_37shouyou_2026",
+   "url": "http://hainan.tousu.sina.cn/company/view/?couid=5105260413",
+   "title": "37手游 - 315黑猫投诉商家页（新浪旗下消费者服务平台，投诉为用户自发提交、未经司法或监管裁定）",
+   "quality": "primary",
+   "published_at": "2026-11"
+  },
+  {
+   "id": "wechat_rules_2026",
+   "url": "https://developers.weixin.qq.com/minigame/product/",
+   "title": "微信小程序平台运营规范（含小游戏特别规范）",
+   "quality": "primary",
+   "published_at": "2026-11-03"
+  }
+ ]
+}
