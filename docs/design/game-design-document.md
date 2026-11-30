@@ -1,77 +1,29 @@
 ---
-title: 游戏设计主文档
-status: draft
+title: 游戏设计主入口
+status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-11-29
-source: 项目内部
-tags: [design, gdd]
+updated: 2026-11-30
+source: 项目内部游戏设计与剧情版本管理
+tags: [design, gdd, index, versioning]
 ---
 
-# 游戏设计主文档
+# 游戏设计主入口
 
-> 当前为模板。比赛主题明确后，先提出 3 个候选玩法，再选择 1 个进入原型。
+> 本文件只做稳定导航，不复制具体版本内容。创作、修改和分析均进入对应版本包。
 
-## 一句话概念
+## 当前版本
 
-TBD
+- 游戏设计：[game-design v0.1](<game-design/versions/v0.1/meta.md>)，draft；
+- 剧情：[shadow-puppet-apprentice v0.1](<stories/shadow-puppet-apprentice/versions/v0.1/meta.md>)，draft；
+- 兼容矩阵：[INDEX.md](<INDEX.md>)。
 
-## 比赛契合点
+## 版本规则
 
-TBD
+- 新增章节、修改剧情、整体换故事必须创建新版本；
+- 已 accepted 版本不得覆盖；
+- 删除改为 archived 或 superseded；
+- 核心玩法与故事表现解耦；
+- 所有分析回写 analysis/。
 
-## 目标用户
-
-TBD
-
-## 核心循环
-
-1. 玩家看到什么？
-2. 玩家做什么？
-3. 系统如何反馈？
-4. 玩家为何想再来一局？
-
-## 玩法机制
-
-TBD
-
-## 关卡与进度
-
-TBD
-
-## 经济与数值
-
-TBD
-
-## UI/UX
-
-TBD
-
-## 美术与音频
-
-TBD
-
-## 抖音平台能力
-
-- 触摸：
-- 前后台生命周期：
-- 分享/排行榜/广告：
-- 隐私与未成年人：
-
-## 范围裁剪
-
-### 必须有
-
-TBD
-
-### 可以有
-
-TBD
-
-### 明确不做
-
-TBD
-
-## 验收标准
-
-TBD
+详细规则见 [版本管理规范](<version-management.md>)。
