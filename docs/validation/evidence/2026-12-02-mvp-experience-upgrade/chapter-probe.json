@@ -1,0 +1,59 @@
+{
+  "seed": "2026-12-01",
+  "rows": [
+    {
+      "id": "manual-light-hook",
+      "result": "clear",
+      "elapsedMs": 78467,
+      "grade": "divine",
+      "price": 18,
+      "fireLeft": 3
+    },
+    {
+      "id": "light-rack",
+      "result": "clear",
+      "elapsedMs": 57000,
+      "grade": "divine",
+      "price": 30,
+      "fireLeft": 3
+    },
+    {
+      "id": "shade-holder",
+      "result": "clear",
+      "elapsedMs": 32417,
+      "grade": "divine",
+      "price": 42,
+      "fireLeft": 3
+    },
+    {
+      "id": "plowshare",
+      "result": "clear",
+      "elapsedMs": 76050,
+      "grade": "divine",
+      "price": 54,
+      "fireLeft": 3
+    },
+    {
+      "id": "small-bronze-bell",
+      "result": "clear",
+      "elapsedMs": 41633,
+      "grade": "fine",
+      "price": 60,
+      "fireLeft": 3
+    }
+  ],
+  "campaign": {
+    "currentOrderIndex": 5,
+    "clearedOrderIds": [
+      "manual-light-hook",
+      "light-rack",
+      "shade-holder",
+      "plowshare",
+      "small-bronze-bell"
+    ],
+    "chapterCompleted": true
+  },
+  "bonds": [
+    "shangyuan-lamps"
+  ]
+}

@@ -88,8 +88,10 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
     }
   };
   const requireMethod = (operation: string, name: string): (...args: unknown[]) => unknown => {
-    if (!api || typeof api[name] !== "function") throw unavailable(operation);
-    return api[name].bind(api) as (...args: unknown[]) => unknown;
+    if (!api) throw unavailable(operation);
+    const method = api[name];
+    if (typeof method !== "function") throw unavailable(operation);
+    return method.bind(api) as (...args: unknown[]) => unknown;
   };
 
   const storage = {
@@ -141,8 +143,23 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
   const audio: AudioPort = {
     playSfx(id: string): void {
       try {
-        if (id === "brick-break") tone(520, 0.06, "square");
-        else if (id === "ball-lost") tone(180, 0.16, "sawtooth");
+        if (id === "paddle-hit") tone(300, 0.05, "square");
+        else if (id === "brick-hit") tone(420, 0.035, "triangle");
+        else if (id === "brick-break") tone(520, 0.06, "square");
+        else if (id === "drop-pickup") {
+          tone(740, 0.08, "sine");
+          tone(980, 0.1, "sine", 0.06);
+        } else if (id === "overdrive") {
+          tone(330, 0.12, "sawtooth");
+          tone(440, 0.12, "sawtooth", 0.08);
+          tone(660, 0.18, "sawtooth", 0.16);
+        } else if (id === "overdrive-end") {
+          tone(440, 0.12, "triangle");
+          tone(220, 0.18, "triangle", 0.08);
+        } else if (id === "combo") {
+          tone(880, 0.07, "square");
+          tone(1174, 0.09, "square", 0.06);
+        } else if (id === "ball-lost") tone(180, 0.16, "sawtooth");
         else if (id === "round-clear") {
           tone(660, 0.12, "sine");
           tone(880, 0.16, "sine", 0.1);

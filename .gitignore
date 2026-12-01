@@ -28,6 +28,7 @@ game/local/
 game/build/
 game/profiles/
 game/logs/
+log/
 
 # Node
 node_modules/

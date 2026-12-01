@@ -10,7 +10,7 @@ import {
   Vec3,
   view,
 } from "cc";
-import type { SimulationSnapshot } from "../core/simulation";
+import type { BrickType, DropType, GameEvent, SimulationSnapshot } from "../core/simulation";
 import type { CampaignProgress } from "../core/save";
 import type { FurnaceToolDefinition, ModifierCardDefinition, OrderDefinition, QualityResult } from "../core/model";
 import { formatText, MVP_TEXT } from "../data/text";
@@ -51,6 +51,30 @@ export interface GrayboxRenderState {
   paddleY: number;
 }
 
+interface Particle {
+  active: boolean;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+  size: number;
+  rotation: number;
+  spin: number;
+  color: Color;
+  shard: boolean;
+}
+
+interface Floater {
+  label: Label;
+  life: number;
+  maxLife: number;
+  drift: number;
+}
+
+interface TrailPoint { x: number; y: number; }
+
 export interface GrayboxCodexEntry {
   id: string;
   name: string;
@@ -64,18 +88,42 @@ export interface GrayboxSettlementDetails {
   chapterCompleted?: boolean;
 }
 
-const COLOR_BG = new Color(26, 20, 16);
-const COLOR_TOP = new Color(36, 28, 22);
-const COLOR_BOTTOM = new Color(48, 34, 25);
-const COLOR_TEXT = new Color(238, 226, 201);
-const COLOR_MUTED = new Color(194, 175, 147);
-const COLOR_ACCENT = new Color(242, 178, 74);
-const COLOR_RED = new Color(171, 61, 43);
-const COLOR_BUTTON = new Color(58, 48, 40);
-const COLOR_BUTTON_STROKE = new Color(120, 96, 72);
-const COLOR_DISABLED = new Color(43, 38, 33);
-const COLOR_DISABLED_TEXT = new Color(126, 113, 96);
-const COLOR_PANEL = new Color(31, 25, 21, 238);
+// Warm paper-and-copper palette: bright playfield, no large dark surfaces.
+const COLOR_BG = new Color(255, 247, 231);
+const COLOR_TOP = new Color(255, 237, 202);
+const COLOR_BOTTOM = new Color(247, 225, 185);
+const COLOR_TEXT = new Color(67, 45, 31);
+const COLOR_MUTED = new Color(126, 95, 68);
+const COLOR_ACCENT = new Color(211, 111, 37);
+const COLOR_RED = new Color(196, 67, 47);
+const COLOR_BUTTON = new Color(255, 250, 239);
+const COLOR_BUTTON_STROKE = new Color(190, 149, 104);
+const COLOR_DISABLED = new Color(235, 224, 204);
+const COLOR_DISABLED_TEXT = new Color(151, 127, 101);
+const COLOR_PANEL = new Color(255, 251, 241, 244);
+const COLOR_HEAT = new Color(245, 126, 36);
+const COLOR_HOT = new Color(255, 245, 205);
+const COLOR_TEAL = new Color(37, 151, 158);
+const COLOR_BLUE = new Color(59, 119, 205);
+const COLOR_VIOLET = new Color(139, 91, 185);
+const COLOR_GREEN = new Color(61, 157, 103);
+const BRICK_COLORS: Record<BrickType, { top: Color; body: Color; edge: Color }> = {
+  normal: { top: new Color(245, 185, 113), body: new Color(215, 132, 66), edge: new Color(157, 82, 42) },
+  heavy: { top: new Color(174, 170, 159), body: new Color(119, 120, 116), edge: new Color(76, 81, 82) },
+  rule: { top: new Color(236, 139, 113), body: new Color(190, 75, 56), edge: new Color(130, 43, 37) },
+  eye: { top: new Color(255, 190, 91), body: new Color(232, 93, 41), edge: new Color(153, 45, 30) },
+  shield: { top: new Color(155, 218, 222), body: new Color(76, 157, 177), edge: new Color(43, 100, 129) },
+  core: { top: new Color(255, 226, 128), body: new Color(238, 162, 47), edge: new Color(170, 90, 28) },
+};
+const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
+  multi: { color: COLOR_TEAL, textId: "drop.multi.name" },
+  slow: { color: COLOR_BLUE, textId: "drop.slow.name" },
+  shield: { color: COLOR_VIOLET, textId: "drop.shield.name" },
+  wide: { color: COLOR_GREEN, textId: "drop.wide.name" },
+};
+const MAX_PARTICLES = 180;
+const MAX_FLOATERS = 10;
+const MAX_TRAIL_SEGMENTS = 8;
 
 const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
 const LAYOUT_IDS = ["wall", "gate", "spiral"] as const;
@@ -85,10 +133,23 @@ function resolveText(id: string): string {
   return (MVP_TEXT as Readonly<Record<string, string>>)[id] ?? id;
 }
 
+function clamp01(value: number): number {
+  return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
+}
+
+function withAlpha(color: Color, alpha: number): Color {
+  return new Color(color.r, color.g, color.b, Math.round(clamp01(alpha) * 255));
+}
+
+function fadeColor(color: Color, alpha: number): Color {
+  return withAlpha(color, alpha);
+}
+
 export class GrayboxView {
   private readonly world: Node;
   private readonly uiRoot: Node;
   private readonly graphics: Graphics;
+  private readonly graphicsNode: Node;
   private readonly root: Node;
   private readonly onCommand: (command: ViewCommand) => void;
   private hudLabels: Label[] = [];
@@ -98,6 +159,18 @@ export class GrayboxView {
   private lastPointerX = 0;
   private mode: "screen" | "round" | "boss-intro" | "choice" = "screen";
   private hudRoundNumber = 1;
+  private particles: Particle[] = [];
+  private floaters: Floater[] = [];
+  private trails = new Map<string | number, TrailPoint[]>();
+  private brickFlashes = new Map<string, number>();
+  private paddleFlash = 0;
+  private shakeTime = 0;
+  private shakeDuration = 0;
+  private shakeStrength = 0;
+  private overdriveActive = false;
+  private lastBossPhase = 0;
+  private hudHeatLabel: Label | null = null;
+  private hudBuffLabel: Label | null = null;
 
   constructor(root: Node, onCommand: (command: ViewCommand) => void) {
     this.root = root;
@@ -115,7 +188,11 @@ export class GrayboxView {
     const graphicsNode = new Node("GameGraphics");
     graphicsNode.parent = this.world;
     graphicsNode.addComponent(UITransform).contentSize = new Size(720, 1280);
+    this.graphicsNode = graphicsNode;
     this.graphics = graphicsNode.addComponent(Graphics);
+    for (let i = 0; i < MAX_PARTICLES; i++) {
+      this.particles.push({ active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 1, size: 3, rotation: 0, spin: 0, color: COLOR_ACCENT, shard: false });
+    }
 
     this.uiRoot = new Node("UIRoot");
     this.uiRoot.parent = this.world;
@@ -127,11 +204,104 @@ export class GrayboxView {
   }
 
   destroy(): void {
+    this.resetFeedback();
     input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
     input.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
     input.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
     input.off(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
     this.world.removeFromParent();
+  }
+
+  /** Presentation-only event effects; safe in every screen and during headless probes. */
+  handleEvent(event: GameEvent): void {
+    switch (event.type) {
+      case "BRICK_HIT":
+        this.brickFlashes.set(event.brickId, 0.11);
+        this.emitParticles(event.x, event.y, 5, BRICK_COLORS[event.brickType].top, false, 90);
+        this.addShake(0.055, 1.5);
+        break;
+      case "BRICK_DESTROYED":
+        this.brickFlashes.delete(event.brickId);
+        this.emitParticles(event.x, event.y, event.overdrive ? 14 : 10, BRICK_COLORS[event.brickType].body, true, event.overdrive ? 250 : 180);
+        this.emitParticles(event.x, event.y, 4, event.overdrive ? COLOR_HOT : COLOR_ACCENT, false, 120);
+        this.addShake(event.overdrive ? 0.12 : 0.075, event.overdrive ? 5 : 3);
+        break;
+      case "PADDLE_HIT":
+        this.paddleFlash = 0.16;
+        this.emitParticles(event.x, event.y, event.perfect ? 12 : 6, event.perfect ? COLOR_HOT : COLOR_ACCENT, false, 140);
+        if (event.perfect) this.spawnFloater(MVP_TEXT["sys.fx.perfect"], event.x, event.y + 38, COLOR_ACCENT, 25);
+        break;
+      case "DROP_PICKED_UP":
+        this.emitParticles(event.x, event.y, 14, DROP_STYLE[event.dropType].color, false, 160);
+        this.spawnFloater(formatText(MVP_TEXT["sys.fx.pickup"], { name: resolveText(DROP_STYLE[event.dropType].textId) }), event.x, event.y + 24, DROP_STYLE[event.dropType].color, 24);
+        break;
+      case "OVERDRIVE_START":
+        this.overdriveActive = true;
+        this.trails.clear();
+        this.emitParticles(0, -300, 50, COLOR_HOT, false, 420);
+        this.addShake(0.32, 8);
+        this.spawnFloater(MVP_TEXT["sys.fx.overdriveStart"], 0, 110, COLOR_RED, 30);
+        break;
+      case "OVERDRIVE_END":
+        this.overdriveActive = false;
+        this.addShake(0.12, 2.5);
+        this.spawnFloater(MVP_TEXT["sys.fx.overdriveEnd"], 0, 110, COLOR_MUTED, 24);
+        break;
+      case "COMBO_MILESTONE":
+        if (event.combo > 0) this.spawnFloater(formatText(MVP_TEXT["sys.fx.combo"], { combo: event.combo }), 0, -300, COLOR_ACCENT, 30);
+        break;
+      case "STATE_CHANGED":
+        if (event.state === "RoundStart" || event.state === "Boss" || event.state === "BossIntro") {
+          this.trails.clear();
+          this.addShake(0.14, event.state === "Boss" ? 5 : 2.5);
+          if (event.state === "RoundStart") this.spawnFloater(MVP_TEXT["sys.fx.roundStart"], 0, 100, COLOR_ACCENT, 28);
+          if (event.state === "Boss") this.spawnFloater(MVP_TEXT["sys.fx.bossPhase"], 0, 110, COLOR_RED, 28);
+        }
+        if (event.state === "OrderSelect" || event.state === "RoundEnd" || event.state === "Settlement") this.resetFeedback();
+        break;
+      default:
+        break;
+    }
+  }
+
+  /** Advances purely visual timers. dt is seconds, clamped for lifecycle stalls. */
+  tick(dt: number): void {
+    if (!Number.isFinite(dt) || dt <= 0) return;
+    const step = Math.min(dt, 0.05);
+    for (const particle of this.particles) {
+      if (!particle.active) continue;
+      particle.life -= step;
+      if (particle.life <= 0) { particle.active = false; continue; }
+      particle.x += particle.vx * step;
+      particle.y += particle.vy * step;
+      particle.vy -= 260 * step;
+      particle.vx *= 1 - 1.8 * step;
+      particle.rotation += particle.spin * step;
+    }
+    for (let i = this.floaters.length - 1; i >= 0; i--) {
+      const floater = this.floaters[i];
+      floater.life -= step;
+      if (floater.life <= 0) {
+        floater.label.node.removeFromParent();
+        this.floaters.splice(i, 1);
+        continue;
+      }
+      const progress = 1 - floater.life / floater.maxLife;
+      floater.label.node.setPosition(floater.label.node.position.x, floater.label.node.position.y + floater.drift * step, 0);
+      floater.label.color = fadeColor(floater.label.color, Math.min(1, (1 - progress) * 2.5));
+    }
+    for (const [id, points] of this.trails) {
+      for (const point of points) point.y -= 95 * step;
+      if (points.length > 0) points.shift();
+      if (points.length === 0) this.trails.delete(id);
+    }
+    for (const [id, remaining] of this.brickFlashes) {
+      if (remaining <= step) this.brickFlashes.delete(id);
+      else this.brickFlashes.set(id, remaining - step);
+    }
+    this.paddleFlash = Math.max(0, this.paddleFlash - step);
+    this.shakeTime = Math.max(0, this.shakeTime - step);
+    this.graphicsNode.setPosition(this.shakeOffsetX(), this.shakeOffsetY(), 0);
   }
 
   showShop(coins: number, campaign: CampaignProgress, unlockedToolIds: string[], tools: FurnaceToolDefinition[], notice = ""): void {
@@ -318,77 +488,237 @@ export class GrayboxView {
   render(snapshot: SimulationSnapshot, renderState: GrayboxRenderState): void {
     const g = this.graphics;
     this.drawBackground();
+    this.overdriveActive = Boolean(snapshot.overdriveActive);
+    const phase = this.bossPhase(snapshot);
+    if (this.bossMaxHp(snapshot) > 0 && phase > 0 && phase !== this.lastBossPhase) {
+      if (this.lastBossPhase > 0) {
+        this.addShake(0.16, 4);
+        this.spawnFloater(MVP_TEXT["sys.fx.bossPhase"], 0, 110, COLOR_RED, 27);
+      }
+      this.lastBossPhase = phase;
+    }
+    this.updateTrails(renderState.balls);
+    this.drawTrails();
     for (const brick of renderState.bricks) {
-      if (!brick.alive) continue;
-      if (brick.type === "rule") g.fillColor = new Color(120, 45, 35);
-      else if (brick.type === "heavy") g.fillColor = new Color(70, 62, 55);
-      else if (brick.type === "eye") g.fillColor = COLOR_RED;
-      else if (brick.type === "shield") g.fillColor = new Color(84, 102, 112);
-      else if (brick.type === "core") g.fillColor = COLOR_ACCENT;
-      else g.fillColor = new Color(92, 74, 55);
-      g.roundRect(brick.x - brick.width / 2, brick.y - brick.height / 2, brick.width, brick.height, 6);
-      g.fill();
-      if (brick.hp < brick.maxHp) {
-        g.strokeColor = COLOR_ACCENT;
-        g.lineWidth = 2;
-        g.stroke();
+      if (brick.alive) this.drawBrick(brick);
+    }
+    this.drawParticles();
+    this.drawPaddle(renderState, snapshot.activeBuffs.shieldCharges);
+    for (const ball of renderState.balls) this.drawBall(ball.x, ball.y, ball.radius, this.overdriveActive);
+    for (const drop of renderState.drops) this.drawDrop(drop);
+    this.drawHudBars(snapshot);
+    this.updateHud(snapshot);
+    // Keep shake bounded even when render runs without tick (legacy callers/probes).
+    if (this.shakeTime <= 0) this.graphicsNode.setPosition(0, 0, 0);
+  }
+
+  private drawBrick(brick: GrayboxRenderBrick): void {
+    const g = this.graphics;
+    const palette = BRICK_COLORS[brick.type];
+    const x = brick.x - brick.width / 2;
+    const y = brick.y - brick.height / 2;
+    const bevel = Math.min(7, brick.height * 0.24);
+    g.fillColor = palette.edge;
+    g.roundRect(x, y, brick.width, brick.height, 7); g.fill();
+    g.fillColor = palette.body;
+    g.roundRect(x + 1.5, y + 1.5, brick.width - 3, brick.height - 3, 6); g.fill();
+    g.fillColor = palette.top;
+    g.roundRect(x + 3, y + brick.height - bevel, brick.width - 6, bevel - 2, 4); g.fill();
+    g.strokeColor = withAlpha(palette.edge, 0.7);
+    g.lineWidth = 1;
+    g.moveTo(x + 7, y + brick.height - bevel - 1); g.lineTo(x + brick.width - 7, y + brick.height - bevel - 1); g.stroke();
+    const flash = this.brickFlashes.get(brick.id) ?? 0;
+    if (flash > 0) {
+      g.fillColor = new Color(255, 255, 246, Math.round(235 * flash / 0.11));
+      g.roundRect(x + 2, y + 2, brick.width - 4, brick.height - 4, 5); g.fill();
+    }
+    if (brick.hp < brick.maxHp) this.drawCracks(brick, x, y);
+    if (brick.type === "eye") {
+      g.fillColor = COLOR_HOT; g.circle(brick.x, brick.y, 5); g.fill();
+      g.fillColor = palette.edge; g.circle(brick.x, brick.y, 2.3); g.fill();
+    } else if (brick.type === "shield") {
+      g.strokeColor = withAlpha(COLOR_HOT, 0.85); g.lineWidth = 2;
+      g.circle(brick.x, brick.y, Math.min(brick.width, brick.height) * 0.23); g.stroke();
+    } else if (brick.type === "core") {
+      g.strokeColor = COLOR_HOT; g.lineWidth = 2.5; g.circle(brick.x, brick.y, 8); g.stroke();
+    }
+  }
+
+  private drawCracks(brick: GrayboxRenderBrick, x: number, y: number): void {
+    const g = this.graphics;
+    const damage = clamp01(1 - brick.hp / Math.max(1, brick.maxHp));
+    const cx = brick.x + brick.width * 0.08;
+    const cy = brick.y - brick.height * 0.04;
+    g.strokeColor = withAlpha(BRICK_COLORS[brick.type].edge, 0.9);
+    g.lineWidth = 1.6;
+    g.moveTo(cx, cy + brick.height * 0.28); g.lineTo(cx - 5, cy + 2); g.lineTo(cx + 3, cy - 5); g.lineTo(cx - 3, cy - brick.height * 0.3); g.stroke();
+    if (damage > 0.25) {
+      g.moveTo(cx - 5, cy + 2); g.lineTo(cx - brick.width * 0.2, cy - 2); g.stroke();
+      g.moveTo(cx + 3, cy - 5); g.lineTo(cx + brick.width * 0.18, cy - 9); g.stroke();
+    }
+  }
+
+  private drawPaddle(state: GrayboxRenderState, shieldCharges: number): void {
+    const g = this.graphics;
+    const x = state.paddleX - state.paddleWidth / 2;
+    const y = state.paddleY - 12;
+    if (this.overdriveActive) {
+      g.fillColor = new Color(255, 178, 63, 65); g.roundRect(x - 8, y - 8, state.paddleWidth + 16, 40, 18); g.fill();
+    }
+    g.fillColor = new Color(117, 77, 45); g.roundRect(x, y, state.paddleWidth, 24, 10); g.fill();
+    g.fillColor = this.paddleFlash > 0 ? COLOR_HOT : new Color(231, 183, 112); g.roundRect(x + 2, y + 3, state.paddleWidth - 4, 16, 8); g.fill();
+    g.fillColor = new Color(255, 239, 196); g.roundRect(x + 8, y + 14, state.paddleWidth - 16, 4, 2); g.fill();
+    for (const capX of [x + 7, x + state.paddleWidth - 7]) {
+      g.fillColor = this.overdriveActive ? COLOR_HOT : COLOR_ACCENT; g.circle(capX, state.paddleY, 5); g.fill();
+    }
+    g.strokeColor = this.overdriveActive ? COLOR_HOT : COLOR_MUTED; g.lineWidth = 2;
+    g.circle(state.paddleX, state.paddleY, 6); g.stroke();
+    g.moveTo(state.paddleX - 10, state.paddleY); g.lineTo(state.paddleX - 4, state.paddleY);
+    g.moveTo(state.paddleX + 4, state.paddleY); g.lineTo(state.paddleX + 10, state.paddleY); g.stroke();
+    if (shieldCharges > 0) {
+      g.strokeColor = withAlpha(COLOR_VIOLET, 0.85); g.lineWidth = 3;
+      g.arc(state.paddleX, state.paddleY, state.paddleWidth * 0.55, 0.15, Math.PI - 0.15, false); g.stroke();
+    }
+  }
+
+  private drawBall(x: number, y: number, radius: number, hot: boolean): void {
+    const g = this.graphics;
+    g.fillColor = hot ? new Color(255, 174, 48, 70) : new Color(245, 170, 62, 48);
+    g.circle(x, y, radius + 9); g.fill();
+    g.fillColor = hot ? new Color(255, 239, 183, 125) : new Color(255, 209, 125, 110);
+    g.circle(x, y, radius + 4); g.fill();
+    g.fillColor = hot ? new Color(255, 255, 246) : new Color(255, 230, 167);
+    g.circle(x, y, radius); g.fill();
+    g.fillColor = new Color(255, 255, 255, 235); g.circle(x - radius * 0.28, y + radius * 0.32, radius * 0.3); g.fill();
+  }
+
+  private drawDrop(drop: GrayboxRenderDrop): void {
+    const g = this.graphics;
+    const style = DROP_STYLE[drop.type];
+    g.fillColor = withAlpha(style.color, 0.16); g.circle(drop.x, drop.y, 19); g.fill();
+    g.fillColor = new Color(255, 252, 242); g.circle(drop.x, drop.y, 13); g.fill();
+    g.strokeColor = style.color; g.lineWidth = 2.5; g.circle(drop.x, drop.y, 13); g.stroke();
+    g.strokeColor = style.color; g.lineWidth = 2.2;
+    if (drop.type === "multi") {
+      g.moveTo(drop.x - 5, drop.y - 4); g.lineTo(drop.x - 5, drop.y + 4);
+      g.moveTo(drop.x, drop.y - 4); g.lineTo(drop.x, drop.y + 4);
+      g.moveTo(drop.x + 5, drop.y - 4); g.lineTo(drop.x + 5, drop.y + 4); g.stroke();
+    } else if (drop.type === "slow") {
+      g.circle(drop.x, drop.y, 5.5); g.stroke();
+      g.moveTo(drop.x, drop.y); g.lineTo(drop.x, drop.y + 3.5); g.moveTo(drop.x, drop.y); g.lineTo(drop.x + 3, drop.y); g.stroke();
+    } else if (drop.type === "shield") {
+      g.moveTo(drop.x, drop.y + 6); g.lineTo(drop.x + 5, drop.y + 3); g.lineTo(drop.x + 4, drop.y - 3); g.lineTo(drop.x, drop.y - 6);
+      g.lineTo(drop.x - 4, drop.y - 3); g.lineTo(drop.x - 5, drop.y + 3); g.close(); g.stroke();
+    } else {
+      g.moveTo(drop.x - 6, drop.y); g.lineTo(drop.x + 6, drop.y);
+      g.moveTo(drop.x - 6, drop.y); g.lineTo(drop.x - 2, drop.y + 4); g.moveTo(drop.x - 6, drop.y); g.lineTo(drop.x - 2, drop.y - 4);
+      g.moveTo(drop.x + 6, drop.y); g.lineTo(drop.x + 2, drop.y + 4); g.moveTo(drop.x + 6, drop.y); g.lineTo(drop.x + 2, drop.y - 4); g.stroke();
+    }
+  }
+
+  private updateTrails(balls: GrayboxRenderBall[]): void {
+    const seen = new Set<string | number>();
+    for (const ball of balls) {
+      seen.add(ball.id);
+      const points = this.trails.get(ball.id) ?? [];
+      const last = points[points.length - 1];
+      if (!last || Math.hypot(last.x - ball.x, last.y - ball.y) >= 5) {
+        points.push({ x: ball.x, y: ball.y });
+        while (points.length > MAX_TRAIL_SEGMENTS) points.shift();
+      }
+      this.trails.set(ball.id, points);
+    }
+    for (const id of Array.from(this.trails.keys())) if (!seen.has(id)) this.trails.delete(id);
+  }
+
+  private drawTrails(): void {
+    const g = this.graphics;
+    for (const points of this.trails.values()) {
+      for (let i = 1; i < points.length; i++) {
+        const alpha = Math.round((i / points.length) * (this.overdriveActive ? 155 : 90));
+        g.strokeColor = this.overdriveActive ? new Color(255, 250, 224, alpha) : new Color(245, 158, 54, alpha);
+        g.lineWidth = 2 + (i / points.length) * 7;
+        g.moveTo(points[i - 1].x, points[i - 1].y); g.lineTo(points[i].x, points[i].y); g.stroke();
       }
     }
+  }
 
-    g.fillColor = COLOR_ACCENT;
-    g.roundRect(renderState.paddleX - renderState.paddleWidth / 2, renderState.paddleY - 12, renderState.paddleWidth, 24, 10);
-    g.fill();
-    for (const ball of renderState.balls) {
-      g.fillColor = new Color(255, 230, 170);
-      g.circle(ball.x, ball.y, ball.radius);
-      g.fill();
+  private drawParticles(): void {
+    const g = this.graphics;
+    for (const particle of this.particles) {
+      if (!particle.active) continue;
+      const alpha = Math.round(255 * clamp01(particle.life / particle.maxLife));
+      g.fillColor = withAlpha(particle.color, alpha / 255);
+      if (particle.shard) {
+        const angle = particle.rotation * Math.PI / 180;
+        const cos = Math.cos(angle); const sin = Math.sin(angle);
+        const corners = [[-particle.size, -particle.size * 0.6], [particle.size, -particle.size * 0.6], [particle.size, particle.size * 0.6], [-particle.size, particle.size * 0.6]];
+        corners.forEach(([px, py], index) => {
+          const x = particle.x + px * cos - py * sin; const y = particle.y + px * sin + py * cos;
+          if (index === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        });
+        g.close(); g.fill();
+      } else {
+        g.circle(particle.x, particle.y, particle.size * clamp01(particle.life / particle.maxLife)); g.fill();
+      }
     }
-    for (const drop of renderState.drops) {
-      g.fillColor = new Color(120, 200, 220);
-      g.circle(drop.x, drop.y, 12);
-      g.fill();
+  }
+
+  private drawHudBars(snapshot: SimulationSnapshot): void {
+    const g = this.graphics;
+    const heat = clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100);
+    g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 518, 360, 12, 6); g.fill();
+    if (heat > 0) {
+      g.fillColor = this.overdriveActive ? COLOR_RED : COLOR_HEAT; g.roundRect(-180, 518, Math.max(12, 360 * heat), 12, 6); g.fill();
+      g.fillColor = withAlpha(COLOR_HOT, 0.75); g.roundRect(-176, 522, Math.max(6, 352 * heat), 3, 2); g.fill();
     }
-    this.updateHud(snapshot);
+    const maxHp = this.bossMaxHp(snapshot);
+    if (maxHp > 0) {
+      const ratio = clamp01(this.bossHp(snapshot) / maxHp);
+      g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 518, 360, 12, 6); g.fill();
+      if (ratio > 0) { g.fillColor = COLOR_RED; g.roundRect(-180, 518, Math.max(12, 360 * ratio), 12, 6); g.fill(); }
+    }
   }
 
   private ensureHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length >= 6) return;
+    if (this.hudLabels.length >= 7) return;
     this.hudLabels = [
-      this.makeLabel("", 0, 575, 28, COLOR_ACCENT),
-      this.makeLabel("", 0, 525, 22, COLOR_MUTED),
-      this.makeLabel("", 0, 470, 25),
-      this.makeLabel("", 0, 420, 23),
-      this.makeLabel("", 0, -430, 21, COLOR_MUTED),
-      this.makeLabel("", 0, -480, 20, COLOR_MUTED, 650, 60),
+      this.makeLabel("", 0, 590, 28, COLOR_ACCENT),
+      this.makeLabel("", 0, 555, 21, COLOR_MUTED),
+      this.hudHeatLabel = this.makeLabel("", 0, 490, 21, COLOR_HEAT),
+      this.makeLabel("", 0, 458, 24),
+      this.makeLabel("", 0, -414, 21, COLOR_MUTED),
+      this.hudBuffLabel = this.makeLabel("", 0, -458, 20, COLOR_MUTED, 650, 54),
+      this.makeLabel("", 0, -505, 20, COLOR_MUTED, 650, 60),
     ];
     this.updateHud(snapshot);
   }
 
   private updateHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length < 6) return;
+    if (this.hudLabels.length < 7) return;
+    const maxHp = this.bossMaxHp(snapshot);
     this.hudLabels[0].string = formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" });
-    this.hudLabels[1].string = this.bossMaxHp(snapshot) > 0
+    this.hudLabels[1].string = maxHp > 0
       ? this.bossPhase(snapshot) === 2 ? MVP_TEXT["sys.boss.phase2"] : MVP_TEXT["sys.boss.phase1"]
       : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft));
-    this.hudLabels[2].string = this.bossMaxHp(snapshot) > 0
-      ? formatText(MVP_TEXT["sys.boss.hp"], { hp: this.bossHp(snapshot), max: this.bossMaxHp(snapshot) })
+    this.hudLabels[2].string = snapshot.overdriveActive
+      ? formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
+      : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) });
+    this.hudLabels[3].string = maxHp > 0
+      ? formatText(MVP_TEXT["sys.boss.hp"], { hp: this.bossHp(snapshot), max: maxHp })
       : formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) });
-    this.hudLabels[3].string = formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo });
-    this.hudLabels[4].string = formatText(MVP_TEXT["sys.round.progress"], { progress: Math.round(snapshot.progress * 100), remaining: snapshot.bricksRemaining });
-    this.hudLabels[5].string = snapshot.softTimeoutReached ? MVP_TEXT["sys.round.softTimeout"] : MVP_TEXT["sys.round.launch"];
+    this.hudLabels[4].string = formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo });
+    const buffs: string[] = [];
+    if (snapshot.activeBuffs.slowRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.slow"], { seconds: Math.ceil(snapshot.activeBuffs.slowRemainingMs / 1000) }));
+    if (snapshot.activeBuffs.wideRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.wide"], { seconds: Math.ceil(snapshot.activeBuffs.wideRemainingMs / 1000) }));
+    if (snapshot.activeBuffs.shieldRemainingMs > 0 || snapshot.activeBuffs.shieldCharges > 0) buffs.push(formatText(MVP_TEXT["sys.buff.shield"], { seconds: Math.ceil(snapshot.activeBuffs.shieldRemainingMs / 1000), charges: snapshot.activeBuffs.shieldCharges }));
+    this.hudLabels[5].string = buffs.join(" · ");
+    this.hudLabels[6].string = snapshot.softTimeoutReached ? MVP_TEXT["sys.round.softTimeout"] : MVP_TEXT["sys.round.launch"];
   }
 
-  private bossPhase(snapshot: SimulationSnapshot): number {
-    return (snapshot as SimulationSnapshot & { bossPhase?: number }).bossPhase ?? 0;
-  }
-
-  private bossHp(snapshot: SimulationSnapshot): number {
-    return (snapshot as SimulationSnapshot & { bossHp?: number }).bossHp ?? 0;
-  }
-
-  private bossMaxHp(snapshot: SimulationSnapshot): number {
-    return (snapshot as SimulationSnapshot & { bossMaxHp?: number }).bossMaxHp ?? 0;
-  }
+  private bossPhase(snapshot: SimulationSnapshot): number { return snapshot.bossPhase ?? 0; }
+  private bossHp(snapshot: SimulationSnapshot): number { return snapshot.bossHp ?? 0; }
+  private bossMaxHp(snapshot: SimulationSnapshot): number { return snapshot.bossMaxHp ?? 0; }
 
   private beginScreen(): void {
     this.clearUI();
@@ -398,7 +728,10 @@ export class GrayboxView {
 
   private clearUI(): void {
     this.uiRoot.removeAllChildren();
+    this.resetFeedback();
     this.hudLabels = [];
+    this.hudHeatLabel = null;
+    this.hudBuffLabel = null;
     this.bossIntroLabels = [];
     this.choiceCountdown = null;
     this.activePointerId = null;
@@ -410,27 +743,82 @@ export class GrayboxView {
     g.fillColor = COLOR_BG;
     g.fillRect(-360, -640, 720, 1280);
     g.fillColor = COLOR_TOP;
-    g.fillRect(-360, 470, 720, 170);
+    g.roundRect(-326, 445, 652, 150, 28); g.fill();
     g.fillColor = COLOR_BOTTOM;
-    g.fillRect(-360, -640, 720, 90);
-    g.strokeColor = new Color(82, 62, 45);
-    g.lineWidth = 2;
-    g.rect(-330, -590, 660, 1140);
-    g.stroke();
-    g.strokeColor = new Color(58, 44, 34);
+    g.roundRect(-326, -625, 652, 110, 26); g.fill();
+    g.strokeColor = new Color(225, 198, 158);
+    g.lineWidth = 1.5;
+    g.roundRect(-330, -590, 660, 1140, 24); g.stroke();
+    g.strokeColor = new Color(236, 216, 184);
     g.lineWidth = 1;
     for (let i = 0; i < 7; i++) {
       const y = 420 - i * 150;
-      g.moveTo(-330, y);
-      g.lineTo(330, y);
-      g.stroke();
+      g.moveTo(-330, y); g.lineTo(330, y); g.stroke();
     }
     const embers = [[-302, 410], [288, 390], [-270, -330], [305, -180], [-315, -80], [270, 80]];
     for (const [x, y] of embers) {
-      g.fillColor = new Color(112, 57, 34);
-      g.circle(x, y, 3);
-      g.fill();
+      g.fillColor = new Color(233, 181, 104); g.circle(x, y, 3); g.fill();
     }
+  }
+
+  private resetFeedback(): void {
+    for (const floater of this.floaters) floater.label.node.removeFromParent();
+    this.floaters = [];
+    for (const particle of this.particles) particle.active = false;
+    this.trails.clear();
+    this.brickFlashes.clear();
+    this.paddleFlash = 0;
+    this.overdriveActive = false;
+    this.lastBossPhase = 0;
+    this.shakeTime = 0;
+    this.shakeDuration = 0;
+    this.shakeStrength = 0;
+    this.graphicsNode.setPosition(0, 0, 0);
+  }
+
+  private emitParticles(x: number, y: number, count: number, color: Color, shard: boolean, speed: number): void {
+    let emitted = 0;
+    for (const particle of this.particles) {
+      if (particle.active) continue;
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = speed * (0.35 + Math.random() * 0.65);
+      particle.active = true;
+      particle.x = x; particle.y = y;
+      particle.vx = Math.cos(angle) * velocity;
+      particle.vy = Math.sin(angle) * velocity + speed * 0.18;
+      particle.maxLife = 0.35 + Math.random() * 0.4;
+      particle.life = particle.maxLife;
+      particle.size = shard ? 3 + Math.random() * 5 : 1.8 + Math.random() * 3.2;
+      particle.rotation = Math.random() * 360;
+      particle.spin = (Math.random() - 0.5) * 520;
+      particle.color = color;
+      particle.shard = shard;
+      if (++emitted >= count) break;
+    }
+  }
+
+  private spawnFloater(text: string, x: number, y: number, color: Color, fontSize: number): void {
+    if (this.floaters.length >= MAX_FLOATERS) {
+      const oldest = this.floaters.shift();
+      oldest?.label.node.removeFromParent();
+    }
+    const label = this.makeLabel(text, clamp01((x + 290) / 580) * 580 - 290, y, fontSize, color, 580, fontSize + 16);
+    this.floaters.push({ label, life: 0.9, maxLife: 0.9, drift: 58 });
+  }
+
+  private addShake(duration: number, strength: number): void {
+    if (duration >= this.shakeDuration) { this.shakeDuration = duration; this.shakeStrength = strength; }
+    this.shakeTime = Math.max(this.shakeTime, duration);
+  }
+
+  private shakeOffsetX(): number {
+    if (this.shakeTime <= 0 || this.shakeDuration <= 0) return 0;
+    return Math.sin(this.shakeTime * 133) * this.shakeStrength * (this.shakeTime / this.shakeDuration);
+  }
+
+  private shakeOffsetY(): number {
+    if (this.shakeTime <= 0 || this.shakeDuration <= 0) return 0;
+    return Math.cos(this.shakeTime * 117) * this.shakeStrength * 0.65 * (this.shakeTime / this.shakeDuration);
   }
 
   private drawWareGlyph(orderId: string, x: number, y: number): void {

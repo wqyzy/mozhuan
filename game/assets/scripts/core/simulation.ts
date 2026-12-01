@@ -32,6 +32,10 @@ const PADDLE_HEIGHT = 24;
 const BALL_RADIUS = 14;
 const BASE_BALL_SPEED = 620;
 const MAX_BALL_SPEED = 900;
+export const OVERDRIVE_DURATION_MS = 8000;
+export const OVERDRIVE_SPEED_MULTIPLIER = 1.15;
+const OVERDRIVE_PENETRATION_COOLDOWN_SECONDS = 0.35;
+const PERFECT_PADDLE_RATIO = 0.25;
 
 export interface SimulationSnapshot {
   state: GameState;
@@ -40,6 +44,9 @@ export interface SimulationSnapshot {
   toolId: string | null;
   layoutId: string | null;
   fireLeft: number;
+  heat: number;
+  overdriveRemainingMs: number;
+  overdriveActive: boolean;
   score: number;
   combo: number;
   maxCombo: number;
@@ -74,7 +81,13 @@ export type GameCommand =
 
 export type GameEvent =
   | { type: "STATE_CHANGED"; state: GameState }
-  | { type: "BRICK_DESTROYED"; brickId: string; combo: number }
+  | { type: "BRICK_HIT"; brickId: string; x: number; y: number; brickType: BrickType; hp: number; maxHp: number }
+  | { type: "BRICK_DESTROYED"; brickId: string; combo: number; x: number; y: number; brickType: BrickType; overdrive: boolean }
+  | { type: "PADDLE_HIT"; x: number; y: number; perfect: boolean }
+  | { type: "DROP_PICKED_UP"; x: number; y: number; dropType: DropType }
+  | { type: "OVERDRIVE_START" }
+  | { type: "OVERDRIVE_END" }
+  | { type: "COMBO_MILESTONE"; combo: number }
   | { type: "BALL_LOST"; fireLeft: number }
   | { type: "CHOICE_OPEN"; cardIds: string[]; timeoutMs: number }
   | { type: "ROUND_ENDED"; result: QualityResult }
@@ -196,6 +209,10 @@ export class RoundSimulation {
   private dropPity = 0;
   private revealDelayMs = 0;
   private fireLeft = 3;
+  private heat = 0;
+  private overdriveRemainingMs = 0;
+  private overdriveActive = false;
+  private overdriveHitCooldowns = new Map<string, number>();
   private score = 0;
   private combo = 0;
   private maxCombo = 0;
@@ -245,6 +262,9 @@ export class RoundSimulation {
       toolId: this.toolId,
       layoutId: this.layoutId,
       fireLeft: this.fireLeft,
+      heat: this.heat,
+      overdriveRemainingMs: Math.max(0, Math.round(this.overdriveRemainingMs)),
+      overdriveActive: this.overdriveActive,
       score: this.score,
       combo: this.combo,
       maxCombo: this.maxCombo,
@@ -425,6 +445,10 @@ export class RoundSimulation {
     this.accumulator = 0;
     this.launchTimer = ROUND_START_DELAY_SECONDS;
     this.fireLeft = 3;
+    this.heat = 0;
+    this.overdriveRemainingMs = 0;
+    this.overdriveActive = false;
+    this.overdriveHitCooldowns.clear();
     this.score = 0;
     this.combo = 0;
     this.maxCombo = 0;
@@ -466,6 +490,10 @@ export class RoundSimulation {
     this.order = null as unknown as OrderDefinition;
     this.toolId = null;
     this.layoutId = null;
+    this.heat = 0;
+    this.overdriveRemainingMs = 0;
+    this.overdriveActive = false;
+    this.overdriveHitCooldowns.clear();
     this.qualityResult = null;
     this.elapsedMs = 0;
     this.softTimeoutReached = false;
@@ -548,19 +576,23 @@ export class RoundSimulation {
       this.buildBoss();
       return;
     }
-    const cols = this.order.id === "light-rack" || this.order.id === "shade-holder" ? 7 : 8;
-    const rows = this.order.id === "light-rack" ? 3 : 4;
-    const width = 72;
+    const cols = this.order.id === "light-rack" || this.order.id === "shade-holder" ? 9 : 10;
+    const rows = 5;
+    const width = cols === 10 ? 64 : 72;
     const height = 44;
     const gapX = 8;
     const gapY = 8;
     const startX = -((cols - 1) * (width + gapX)) / 2;
     const startY = 250;
+    let seededSkips = 0;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        if (layoutId === "gate" && (col === 3 || col === 4) && row < 2) continue;
+        if (layoutId === "gate" && col === Math.floor(cols / 2) && row < 2) continue;
         if (layoutId === "spiral" && (row + col) % 5 === 0) continue;
-        if (layoutId === "seeded-wall" && this.random() < 0.12) continue;
+        if (layoutId === "seeded-wall" && seededSkips < 5 && this.random() < 0.12) {
+          seededSkips++;
+          continue;
+        }
         const roll = this.random();
         let type: BrickType = "normal";
         if (roll > 0.93) type = "eye";
@@ -569,7 +601,8 @@ export class RoundSimulation {
         let hp = type === "heavy" ? 2 : 1;
         if (this.toolId === "gold-chisel" && type === "heavy") hp = 1;
         if (this.toolId === "gold-chisel" && type === "normal") hp = 2;
-        this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), type, hp);
+        const brick = this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), type, hp);
+        brick.width = width;
       }
     }
 
@@ -684,6 +717,15 @@ export class RoundSimulation {
       }
       return;
     }
+    if (this.overdriveActive) {
+      this.overdriveRemainingMs = Math.max(0, this.overdriveRemainingMs - dt * 1000);
+      for (const brickId of Array.from(this.overdriveHitCooldowns.keys())) {
+        const remaining = this.overdriveHitCooldowns.get(brickId) ?? 0;
+        if (remaining <= dt + 1e-9) this.overdriveHitCooldowns.delete(brickId);
+        else this.overdriveHitCooldowns.set(brickId, remaining - dt);
+      }
+      if (this.overdriveRemainingMs <= 1e-9) this.endOverdrive();
+    }
     // RoundStart and Choice are paused; only the active Playing clock drives 90/120s.
     if (this._state === "Playing") {
       this.elapsedMs += dt * 1000;
@@ -735,7 +777,7 @@ export class RoundSimulation {
 
   private updatePhysics(dt: number): void {
     const subDt = dt / PHYSICS_SUBSTEPS;
-    const movementScale = this.slowTimer > 0 ? 0.7 : 1;
+    const movementScale = (this.slowTimer > 0 ? 0.7 : 1) * (this.overdriveActive ? OVERDRIVE_SPEED_MULTIPLIER : 1);
     for (let substep = 0; substep < PHYSICS_SUBSTEPS; substep++) {
       for (const ball of this.balls) {
         if (!ball.active) continue;
@@ -781,6 +823,9 @@ export class RoundSimulation {
     const speed = Math.min(MAX_BALL_SPEED, Math.max(1, Math.hypot(ball.vx, ball.vy)));
     ball.vx = Math.sin(angle) * speed;
     ball.vy = Math.cos(angle) * speed;
+    const perfect = Math.abs(offset) <= PERFECT_PADDLE_RATIO;
+    this.events.push({ type: "PADDLE_HIT", x: hit.x, y: PADDLE_Y + PADDLE_HEIGHT / 2, perfect });
+    if (perfect) this.addHeat(6);
     if (this.toolId === "split-hammer" && ball.splitCooldown <= 0 && this.countBalls() < MAX_BALLS) {
       this.spawnBall(ball, -ball.vx, ball.vy);
       ball.splitCooldown = 1;
@@ -788,6 +833,18 @@ export class RoundSimulation {
   }
 
   private collideBricks(ball: Ball): void {
+    if (this.overdriveActive) {
+      for (const brick of this.bricks) {
+        if (!brick.alive || (this.overdriveHitCooldowns.get(brick.id) ?? 0) > 0) continue;
+        const rect = { x: brick.x - brick.width / 2, y: brick.y - brick.height / 2, width: brick.width, height: brick.height };
+        const hit = sweepCircleRect({ x: ball.prevX, y: ball.prevY }, ball, ball.radius, rect);
+        if (!hit || ball.vx * hit.nx + ball.vy * hit.ny >= 0) continue;
+        this.overdriveHitCooldowns.set(brick.id, OVERDRIVE_PENETRATION_COOLDOWN_SECONDS);
+        this.damageBrick(brick);
+        if (this._state !== "Playing" && this._state !== "Boss") return;
+      }
+      return;
+    }
     let earliest: { brick: Brick; time: number; x: number; y: number; nx: number; ny: number; penetration: number } | null = null;
     for (const brick of this.bricks) {
       if (!brick.alive) continue;
@@ -814,9 +871,36 @@ export class RoundSimulation {
     }
   }
 
+  private addHeat(amount: number): void {
+    if (this.overdriveActive) return;
+    this.heat = clamp(this.heat + amount, 0, 100);
+    if (this.heat >= 100) this.startOverdrive();
+  }
+
+  private startOverdrive(): void {
+    this.overdriveActive = true;
+    this.overdriveRemainingMs = OVERDRIVE_DURATION_MS;
+    this.heat = 0;
+    this.overdriveHitCooldowns.clear();
+    this.events.push({ type: "OVERDRIVE_START" });
+  }
+
+  private endOverdrive(): void {
+    this.overdriveActive = false;
+    this.overdriveRemainingMs = 0;
+    this.heat = 0;
+    this.overdriveHitCooldowns.clear();
+    this.events.push({ type: "OVERDRIVE_END" });
+  }
+
   private damageBrick(brick: Brick, fromSplash = false): boolean {
     if (!brick.alive || brick.type === "rule") return false;
+    const overdrive = this.overdriveActive;
     brick.hp -= 1;
+    this.events.push({
+      type: "BRICK_HIT", brickId: brick.id, x: brick.x, y: brick.y,
+      brickType: brick.type, hp: brick.hp, maxHp: brick.maxHp,
+    });
     if (brick.hp > 0) return false;
     brick.alive = false;
     this.lastDestroyedX = brick.x + brick.width / 2;
@@ -825,9 +909,10 @@ export class RoundSimulation {
     this.combo++;
     this.maxCombo = Math.max(this.maxCombo, this.combo);
     this.comboTimer = this.comboWindow;
+    if (this.combo % 5 === 0) this.events.push({ type: "COMBO_MILESTONE", combo: this.combo });
     if (!this.softTimeoutReached) {
       const base = brick.type === "eye" ? 200 : brick.type === "heavy" ? 150 : brick.type === "core" ? 500 : 100;
-      this.score += base * comboMultiplier(this.combo, this.comboCap);
+      this.score += base * comboMultiplier(this.combo, this.comboCap) * (overdrive ? 2 : 1);
     }
     if (brick.type === "eye") this.clearedEyes++;
     if (brick.type === "core") this.bossCoreDestroyed = true;
@@ -844,7 +929,10 @@ export class RoundSimulation {
       }
     }
 
-    this.events.push({ type: "BRICK_DESTROYED", brickId: brick.id, combo: this.combo });
+    this.events.push({
+      type: "BRICK_DESTROYED", brickId: brick.id, combo: this.combo,
+      x: brick.x, y: brick.y, brickType: brick.type, overdrive,
+    });
     this.dropPity++;
     const guaranteed = brick.type === "eye" || this.dropPity >= 6;
     if (this.spawnDrop(undefined, guaranteed)) this.dropPity = 0;
@@ -861,6 +949,8 @@ export class RoundSimulation {
       }
       if (nearest) this.damageBrick(nearest, true);
     }
+    const heat = brick.type === "eye" ? 8 : brick.type === "heavy" ? 6 : brick.type === "core" ? 20 : 4;
+    this.addHeat(heat);
     return true;
   }
 
@@ -883,7 +973,8 @@ export class RoundSimulation {
 
   private spawnDrop(forcedType?: DropType, force = false): boolean {
     if (this.toolId === "official-mold") return false;
-    if (!force && this.random() >= 0.12) return false;
+    const dropRate = this.overdriveActive ? 0.24 : 0.12;
+    if (!force && this.random() >= dropRate) return false;
     let type = forcedType;
     if (!type) {
       const roll = this.random();
@@ -928,6 +1019,7 @@ export class RoundSimulation {
       drop.y += drop.vy * dt;
       if (circleRectOverlap(drop.x, drop.y, 14, paddle)) {
         drop.active = false;
+        this.events.push({ type: "DROP_PICKED_UP", x: drop.x, y: drop.y, dropType: drop.type });
         this.applyDrop(drop.type);
       } else if (drop.y < WORLD_BOTTOM - 20) {
         drop.active = false;
@@ -1019,6 +1111,7 @@ export class RoundSimulation {
 
   private finishRound(result: RoundResult): void {
     if (this._state !== "Playing" && this._state !== "Boss") return;
+    if (this.overdriveActive) this.endOverdrive();
     const completion = result === "clear" ? 1 : clamp(this.clearedBreakable / Math.max(1, this.totalBreakable), 0, 1);
     this.qualityResult = calculateQuality({
       completion,

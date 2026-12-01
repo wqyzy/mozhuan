@@ -8,7 +8,7 @@ import {
   type OrderDefinition,
   type QualityResult,
 } from "../core/model";
-import { RoundSimulation, type GameEvent, type SimulationSnapshot } from "../core/simulation";
+import { FIXED_DT, RoundSimulation, type GameEvent, type SimulationSnapshot } from "../core/simulation";
 import {
   applyRoundResult,
   createInitialSaveData,
@@ -52,6 +52,7 @@ export interface FurnaceFireAutomationApi {
   chooseCard(cardId: string): void;
   returnToShop(): void;
   simulate(seconds: number, autoPaddle?: boolean): SimulationSnapshot | null;
+  setPaused(paused: boolean): void;
 }
 
 function cloneSave(save: SaveData): SaveData {
@@ -73,6 +74,7 @@ export class GrayboxGame extends Component {
   private shopNotice = "";
   private initialized = false;
   private hidden = false;
+  private automationPaused = false;
   private unsubscribeLifecycle: Array<() => void> = [];
 
   onLoad(): void {
@@ -98,7 +100,9 @@ export class GrayboxGame extends Component {
   }
 
   update(dt: number): void {
-    if (this.hidden || !this.simulation || this.screen !== "Round") return;
+    if (this.automationPaused || this.hidden) return;
+    this.grayboxView.tick(dt);
+    if (!this.simulation || this.screen !== "Round") return;
     this.simulation.advance(dt);
     this.processEvents();
     const snapshot = this.simulation.snapshot;
@@ -322,7 +326,10 @@ export class GrayboxGame extends Component {
   private processEvents(): void {
     if (!this.simulation) return;
     const events = this.simulation.drainEvents();
-    for (const event of events) this.handleEvent(event);
+    for (const event of events) {
+      this.grayboxView.handleEvent(event);
+      this.handleEvent(event);
+    }
   }
 
   private handleEvent(event: GameEvent): void {
@@ -342,6 +349,30 @@ export class GrayboxGame extends Component {
     }
     if (event.type === "ROUND_ENDED") {
       this.settleRound(event.result);
+      return;
+    }
+    if (event.type === "PADDLE_HIT") {
+      this.platform.audio.playSfx("paddle-hit");
+      return;
+    }
+    if (event.type === "BRICK_HIT") {
+      this.platform.audio.playSfx("brick-hit");
+      return;
+    }
+    if (event.type === "DROP_PICKED_UP") {
+      this.platform.audio.playSfx("drop-pickup");
+      return;
+    }
+    if (event.type === "OVERDRIVE_START") {
+      this.platform.audio.playSfx("overdrive");
+      return;
+    }
+    if (event.type === "OVERDRIVE_END") {
+      this.platform.audio.playSfx("overdrive-end");
+      return;
+    }
+    if (event.type === "COMBO_MILESTONE") {
+      this.platform.audio.playSfx("combo");
       return;
     }
     if (event.type === "BRICK_DESTROYED") {
@@ -409,6 +440,7 @@ export class GrayboxGame extends Component {
       getState: () => this.simulation?.snapshot ?? null,
       getRenderState: () => this.simulation?.getRenderState() ?? null,
       getSaveData: () => cloneSave(this.saveData),
+      setPaused: (paused) => { this.automationPaused = Boolean(paused); },
       selectOrder: (orderId) => this.selectOrder(orderId),
       confirmOrder: () => this.confirmOrder(),
       selectTool: (toolId) => this.selectTool(toolId),
@@ -440,6 +472,7 @@ export class GrayboxGame extends Component {
           }
           this.simulation.stepFixed();
           this.processEvents();
+          this.grayboxView.tick(FIXED_DT);
           if (this.screen === "Settlement") break;
         }
         return this.simulation.snapshot;

@@ -92,6 +92,10 @@ Get-ChildItem -LiteralPath $root -File | ForEach-Object {
   }
 }
 Get-ChildItem -LiteralPath $root -Directory | ForEach-Object {
+  if ($_.Name -eq 'log') {
+    $nonLogFiles = @(Get-ChildItem -LiteralPath $_.FullName -File | Where-Object { $_.Extension -ne '.log' })
+    if ($nonLogFiles.Count -eq 0) { return }
+  }
   if ($_.Name -notin $allowedRootDirs) {
     $errors.Add("Unexpected root directory: $($_.Name)")
   }

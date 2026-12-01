@@ -400,12 +400,11 @@ test("light-hook round is winnable within 90 seconds with a non-degenerate paddl
   assert.ok(simulation.snapshot.elapsedMs <= 90000);
 });
 
-test("all P0 orders and Boss are winnable within 120 seconds with a deterministic paddle policy", () => {
-  const ids = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"];
-  for (const id of ids) {
-    const order = ORDERS.find((candidate) => candidate.id === id);
-    assert.ok(order, id);
+test("all orders including the procedural variant and Boss are winnable within 120 seconds", () => {
+  for (const order of ORDERS) {
+    const id = order.id;
     const simulation = startRound(order, undefined, undefined, "2026-12-01");
+    let overdriveStarts = 0;
     for (let i = 0; i < 120 * 60; i++) {
       if (simulation.state === "Choice") {
         const cardId = simulation.snapshot.offeredCardIds[0] ?? CARDS[0].id;
@@ -415,10 +414,12 @@ test("all P0 orders and Boss are winnable within 120 seconds with a deterministi
         steerLowestBall(simulation, i);
       }
       simulation.stepFixed();
+      overdriveStarts += simulation.drainEvents().filter((event) => event.type === "OVERDRIVE_START").length;
       if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
     }
     assert.equal(simulation.snapshot.result, "clear", id);
     assert.ok(simulation.snapshot.elapsedMs <= 120000, id);
+    assert.ok(overdriveStarts >= 1, `${id} should trigger overdrive through normal play`);
   }
 });
 
@@ -668,4 +669,285 @@ test("snapshot exposes independent active buff copies and reset clears them", ()
   snapshot.activeBuffs.shieldCharges = 99;
   assert.equal(buffSnapshot(simulation).slowRemainingMs, 8000);
   assert.equal(buffSnapshot(simulation).shieldCharges, 0);
+});
+
+
+test("overdrive snapshot starts empty and resets between rounds", () => {
+  const simulation = startRound();
+  assert.equal(simulation.snapshot.heat, 0);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 0);
+  assert.equal(simulation.snapshot.overdriveActive, false);
+  simulation.heat = 96;
+  const kindling = simulation.bricks.find((brick) => brick.alive && brick.type === "normal");
+  simulation.damageBrick(kindling);
+  assert.equal(simulation.snapshot.overdriveActive, true);
+  simulation._state = "GradeSettlement";
+  simulation.handleCommand({ type: "RETURN_TO_SHOP" });
+  assert.equal(simulation.snapshot.heat, 0);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 0);
+  assert.equal(simulation.snapshot.overdriveActive, false);
+});
+
+test("destroying each brick type adds its specified heat", () => {
+  const expected = { normal: 4, heavy: 6, eye: 8, core: 20 };
+  for (const [brickType, heat] of Object.entries(expected)) {
+    const simulation = startRound();
+    const brick = simulation.bricks.find((candidate) => candidate.alive && candidate.type !== "rule");
+    brick.type = brickType;
+    brick.hp = 1;
+    brick.maxHp = 1;
+    assert.equal(simulation.damageBrick(brick), true, brickType);
+    assert.equal(simulation.snapshot.heat, heat, brickType);
+  }
+});
+
+function triggerOverdrive(simulation) {
+  simulation.heat = 96;
+  const brick = simulation.bricks.find((candidate) => candidate.alive && candidate.type === "normal");
+  simulation.damageBrick(brick);
+  assert.equal(simulation.snapshot.overdriveActive, true);
+}
+
+function isolateBrick(simulation, type = "normal", hp = 1) {
+  const brick = simulation.bricks.find((candidate) => candidate.alive && candidate.type !== "rule");
+  for (const candidate of simulation.bricks) {
+    if (candidate !== brick) candidate.alive = false;
+  }
+  brick.type = type;
+  brick.hp = hp;
+  brick.maxHp = hp;
+  brick.x = 0;
+  brick.y = 0;
+  return brick;
+}
+
+function placeBallBelow(simulation, brick) {
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.x = brick.x;
+  ball.y = brick.y - brick.height / 2 - ball.radius - 1;
+  ball.prevX = ball.x;
+  ball.prevY = ball.y;
+  ball.vx = 0;
+  ball.vy = 620;
+  return ball;
+}
+
+test("full heat triggers eight-second overdrive and zeroes heat until it ends", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  triggerOverdrive(simulation);
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "OVERDRIVE_START"), [
+    { type: "OVERDRIVE_START" },
+  ]);
+  assert.equal(simulation.snapshot.heat, 0);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 8000);
+  steps(simulation, 479);
+  assert.equal(simulation.snapshot.overdriveActive, true);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 17);
+  steps(simulation, 1);
+  assert.equal(simulation.snapshot.overdriveActive, false);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 0);
+  assert.equal(simulation.snapshot.heat, 0);
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "OVERDRIVE_END"), [
+    { type: "OVERDRIVE_END" },
+  ]);
+  triggerOverdrive(simulation);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, 8000);
+  assert.equal(simulation.drainEvents().filter((event) => event.type === "OVERDRIVE_START").length, 1);
+});
+
+test("overdrive moves balls fifteen percent faster and pauses during Choice", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  triggerOverdrive(simulation);
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.x = 0;
+  ball.y = -400;
+  ball.prevX = ball.x;
+  ball.prevY = ball.y;
+  ball.vx = 0;
+  ball.vy = 620;
+  simulation.stepFixed();
+  assert.ok(Math.abs(ball.y - (-400 + 620 * 1.15 * FIXED_DT)) < 1e-9);
+  forceChoice(simulation);
+  const remaining = simulation.snapshot.overdriveRemainingMs;
+  steps(simulation, 60);
+  assert.equal(simulation.snapshot.overdriveRemainingMs, remaining);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  simulation.stepFixed();
+  assert.ok(simulation.snapshot.overdriveRemainingMs < remaining);
+});
+
+test("overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  triggerOverdrive(simulation);
+  const brick = isolateBrick(simulation, "heavy", 2);
+  const ball = placeBallBelow(simulation, brick);
+  simulation.stepFixed();
+  assert.equal(brick.hp, 1);
+  assert.equal(ball.vy, 620);
+  const firstHitCount = simulation.drainEvents().filter((event) => event.type === "BRICK_HIT" && event.brickId === brick.id).length;
+  assert.equal(firstHitCount, 1);
+  for (let i = 0; i < 20; i++) {
+    placeBallBelow(simulation, brick);
+    simulation.stepFixed();
+  }
+  assert.equal(brick.hp, 1);
+  placeBallBelow(simulation, brick);
+  simulation.stepFixed();
+  assert.equal(brick.alive, false);
+  const events = simulation.drainEvents();
+  assert.equal(firstHitCount + events.filter((event) => event.type === "BRICK_HIT" && event.brickId === brick.id).length, 2);
+  assert.equal(events.filter((event) => event.type === "BRICK_DESTROYED" && event.brickId === brick.id).length, 1);
+});
+
+test("one overdrive sweep can penetrate multiple bricks without changing direction", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  triggerOverdrive(simulation);
+  const lower = isolateBrick(simulation);
+  lower.x = 0;
+  lower.y = 0;
+  const upper = simulation.bricks.find((candidate) => !candidate.alive && candidate !== lower);
+  upper.type = "normal";
+  upper.hp = 1;
+  upper.maxHp = 1;
+  upper.x = 0;
+  upper.y = 52;
+  upper.alive = true;
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.prevX = 0;
+  ball.prevY = -100;
+  ball.x = 0;
+  ball.y = 100;
+  ball.vx = 0;
+  ball.vy = 620;
+  simulation.collideBricks(ball);
+  assert.equal(lower.alive, false);
+  assert.equal(upper.alive, false);
+  assert.equal(ball.vx, 0);
+  assert.equal(ball.vy, 620);
+});
+
+test("overdrive doubles break score and random drop rate", () => {
+  const baseline = startRound();
+  launch(baseline);
+  baseline.random = () => 0.2;
+  const baselineBrick = baseline.bricks.find((brick) => brick.alive && brick.type === "normal");
+  baseline.damageBrick(baselineBrick);
+  assert.equal(baseline.snapshot.score, 100);
+  assert.equal(baseline.getRenderState().drops.length, 0);
+
+  const boosted = startRound();
+  launch(boosted);
+  freezeBall(boosted);
+  triggerOverdrive(boosted);
+  const scoreBefore = boosted.snapshot.score;
+  boosted.random = () => 0.2;
+  const boostedBrick = boosted.bricks.find((brick) => brick.alive && brick.type === "normal");
+  boosted.damageBrick(boostedBrick);
+  assert.equal(boosted.snapshot.score - scoreBefore, 200);
+  assert.equal(boosted.getRenderState().drops.length, 1);
+  const destroyed = boosted.drainEvents().find((event) => event.type === "BRICK_DESTROYED" && event.brickId === boostedBrick.id);
+  assert.equal(destroyed.overdrive, true);
+});
+
+test("center paddle hit adds six heat and emits perfect feedback", () => {
+  const simulation = startRound();
+  launch(simulation);
+  for (const brick of simulation.bricks) brick.alive = false;
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.x = 0;
+  ball.y = -530;
+  ball.prevX = 0;
+  ball.prevY = -530;
+  ball.vx = 0;
+  ball.vy = -620;
+  simulation.stepFixed();
+  assert.equal(simulation.snapshot.heat, 6);
+  const event = simulation.drainEvents().find((candidate) => candidate.type === "PADDLE_HIT");
+  assert.ok(event);
+  assert.equal(event.perfect, true);
+  assert.equal(event.x, 0);
+  assert.equal(event.y, -523);
+
+  const edge = startRound();
+  launch(edge);
+  for (const brick of edge.bricks) brick.alive = false;
+  const edgeBall = edge.balls.find((candidate) => candidate.active);
+  edgeBall.x = 50;
+  edgeBall.y = -530;
+  edgeBall.prevX = 50;
+  edgeBall.prevY = -530;
+  edgeBall.vx = 0;
+  edgeBall.vy = -620;
+  edge.stepFixed();
+  assert.equal(edge.snapshot.heat, 0);
+  assert.equal(edge.drainEvents().find((candidate) => candidate.type === "PADDLE_HIT").perfect, false);
+});
+
+test("expanded events expose coordinates types HP and combo milestones", () => {
+  const simulation = startRound();
+  launch(simulation);
+  const bricks = simulation.bricks.filter((brick) => brick.alive && brick.type !== "rule" && brick.hp === 1).slice(0, 5);
+  for (const brick of bricks) simulation.damageBrick(brick);
+  const events = simulation.drainEvents();
+  const hit = events.find((event) => event.type === "BRICK_HIT");
+  assert.ok(hit);
+  assert.equal(hit.brickId, bricks[0].id);
+  assert.equal(hit.x, bricks[0].x);
+  assert.equal(hit.y, bricks[0].y);
+  assert.equal(hit.brickType, bricks[0].type);
+  assert.equal(hit.hp, 0);
+  assert.equal(hit.maxHp, 1);
+  const destroyed = events.find((event) => event.type === "BRICK_DESTROYED");
+  assert.equal(destroyed.x, bricks[0].x);
+  assert.equal(destroyed.y, bricks[0].y);
+  assert.equal(destroyed.brickType, bricks[0].type);
+  assert.equal(destroyed.overdrive, false);
+  assert.deepEqual(events.filter((event) => event.type === "COMBO_MILESTONE"), [
+    { type: "COMBO_MILESTONE", combo: 5 },
+  ]);
+
+  for (const drop of simulation.drops) drop.active = false;
+  simulation.spawnDrop("multi", true);
+  const drop = simulation.drops[0];
+  drop.x = 0;
+  drop.y = -535;
+  drop.vy = 0;
+  simulation.stepFixed();
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "DROP_PICKED_UP"), [
+    { type: "DROP_PICKED_UP", x: 0, y: -535, dropType: "multi" },
+  ]);
+});
+
+test("normal orders expand to forty to fifty bricks while preserving layouts and Boss", () => {
+  const cases = [
+    ["manual-light-hook", "wall", 50, 10],
+    ["plowshare", "spiral", 40, 10],
+    ["light-rack", "seeded-wall", null, 9],
+    ["shade-holder", "gate", 43, 9],
+  ];
+  for (const [id, layoutId, count, columns] of cases) {
+    const order = ORDERS.find((candidate) => candidate.id === id);
+    const simulation = startRound(order, undefined, undefined, "2026-12-01");
+    const bricks = simulation.getRenderState().bricks;
+    assert.equal(simulation.snapshot.layoutId, layoutId, id);
+    assert.equal(new Set(bricks.map((brick) => brick.x)).size, columns, id);
+    assert.equal(new Set(bricks.map((brick) => brick.y)).size, 5, id);
+    assert.ok(bricks.length >= 40 && bricks.length <= 50, id);
+    if (count !== null) assert.equal(bricks.length, count, id);
+    assert.ok(bricks.some((brick) => brick.type === "heavy"), id);
+    assert.ok(bricks.some((brick) => brick.type === "eye"), id);
+    assert.ok(bricks.some((brick) => brick.type === "rule"), id);
+  }
+  const bossOrder = ORDERS.find((order) => order.goal.type === "boss");
+  const boss = startRound(bossOrder);
+  assert.equal(boss.getRenderState().bricks.filter((brick) => brick.type === "shield").length, 12);
+  assert.equal(boss.snapshot.bossHp, 3);
 });
