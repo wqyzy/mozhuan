@@ -39,7 +39,7 @@ tags: [project-management, worktree, backup, integration]
 ## 4. MVP 工作树当前检查点
 
 - 分支：`feature/mvp-framework`
-- 最新提交：`83418ab docs: record overdrive remediation and release candidate`
+- 最新提交：`70e1708 docs: close rc.3 review loop and archive summary`
 - 标签：`mvp-vertical-slice-v0.1`
 - 远程：已推送 `origin`
 - 集成方式：MVP 收口后由主集成者合并 `main`，运行 validator、测试、Cocos 构建、抖音编译与真机门禁。
