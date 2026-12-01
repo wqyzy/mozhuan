@@ -16,7 +16,9 @@ tags: [status, handoff, current, furnace-fire]
 
 **四大问题已全部闭环，项目进入开发执行期。** 当前基线为 furnace-fire v0.1 + game-design v0.4 active；Cocos 正式工程、构建、抖音 CLI/编译/预览与首次真机启动均通过。后续工作按开发 Backlog 推进，不再作为准备度阻塞。
 
-Mnemon Native CLI 与项目 Store 已建在 D 盘，并写入 9 条长期 Insight；DSH 已配置 cliPath，重启后应自动发现该 Store。
+Mnemon Native CLI 与项目 Store 已建在 D 盘，并写入 10 条长期 Insight；DSH 已配置 cliPath，重启后应自动发现该 Store。
+
+每日固定触发语已配置：“开始今天的游戏开发”自动开工检查，“结束今天的开发工作”自动收尾与清理候选审查。
 
 ## 四大核心问题
 
@@ -54,7 +56,7 @@ Mnemon Native CLI 与项目 Store 已建在 D 盘，并写入 9 条长期 Insigh
 - 基线提交：`80d5316 feat: establish furnace-fire executable baseline`
 - 记录提交：`29aba3a docs: record GitHub remote and successful push`
 - 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`
-- 干净克隆 validator：通过（42 目录 / 125 文件 / 13 根目录）。
+- 干净克隆 validator：通过（42 目录 / 127 文件 / 13 根目录）。
 - 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main、WIP 分支与全部标签已推送，本地与远程同步。
 - D 盘备份恢复演练：通过（恢复提交 ce39b15，validator 42/120/13）。
 

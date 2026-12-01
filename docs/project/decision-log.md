@@ -510,6 +510,14 @@ tags: [decision, log]
 - 技术细节只在需要执行或核验时提供，并解释用途；需要用户做什么必须直接、简单、可操作。
 - 已写入 AGENTS.md、workflow.md、developer-onboarding.md 与 Mnemon 长期记忆。
 
+## 2026-12-01：配置每日开工与收尾固定触发语
+
+- 用户说“开始今天的游戏开发”或“开始今天的开发”时，自动执行开工准备。
+- 用户说“结束今天的开发工作”或“结束今天开发”时，自动执行阶段收尾。
+- 新增 scripts/start-day.ps1 与 scripts/end-day.ps1。
+- 收尾只列出临时、日志、生成目录和疑似废弃文件清理候选；未经用户确认不得删除或迁移。
+
+
 
 - 规范见 [parallel-development-and-sync.md](parallel-development-and-sync.md)。
 
