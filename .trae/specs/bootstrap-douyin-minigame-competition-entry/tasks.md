@@ -34,8 +34,8 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [ ] 4.4: P0/P1/P2 范围分层
 
 - [ ] Task 5: 初始化正式 Cocos 工程
-  - [ ] 5.1: 创建 game/ 2D 工程与目录分层
-  - [ ] 5.2: 编辑器启动、TypeScript、空场景冒烟
+  - [x] 5.1: 创建 game/ 2D 工程与目录分层
+  - [x] 5.2: 编辑器启动、TypeScript、空场景冒烟
   - [ ] 5.3: bytedance-minigame 空构建
 
 - [ ] Task 6: 打通抖音链路

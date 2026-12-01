@@ -21,9 +21,9 @@ tags: [status, handoff, current, furnace-fire]
 | 问题 | 状态 | 说明 |
 |---|---|---|
 | Q1 技术框架与并行模型 | 方向闭环，契约待工程化 | Cocos 3.8.8 + TypeScript；本地单机；逻辑/表现分离；单写入者；v0.4 已定义核心数据与平台端口，待正式工程验证 |
-| Q2 开发准备度 | 部分通过 | Cocos 已安装登录并完成编辑器冒烟；正式工程、抖音 CLI/构建/预览/真机、稳定性实测、TRAE 证据链未完成 |
+| Q2 开发准备度 | 部分通过 | Cocos 已安装登录并完成编辑器冒烟；正式 game/ 工程已初始化；抖音 CLI/构建/预览/真机、稳定性实测、TRAE 证据链未完成 |
 | Q3 MVP 定义 | draft 基线已建立 | furnace-fire v0.1 + game-design v0.4；P0/P1/P2 与降级线已写；核心默认值待用户确认 |
-| Q4 跨会话治理 | 本地检查点已建立 | 提交 2bf0308、标签 baseline-2026-12-01、干净克隆通过；私有远程未配置，完整恢复演练待首个可玩版本后 |
+| Q4 跨会话治理 | 远程检查点已建立 | main 与两个基线标签已推送 GitHub；干净克隆通过；每日自动备份、第二份备份与完整恢复演练待落实 |
 
 ## 当前版本
 
@@ -42,7 +42,7 @@ tags: [status, handoff, current, furnace-fire]
 ## 下一步
 
 1. 用户确认 v0.4 核心默认值；确认后更新 decision-log 与版本状态。
-2. 初始化正式 game/ Cocos 工程，完成编辑器与 bytedance-minigame 空构建。
+2. 关闭占用 game/ 的 Cocos 窗口，重试 bytedance-minigame 空构建。
 3. 修复/验证 douyinide CLI，完成抖音编译、预览和真机链路。
 4. 做 1 个手工订单 + 1 个程序变体灰盒，验证 90 秒、质量定价、失败产出和炉具换解法。
 5. TRAE 插件授权与证据留痕从正式开发第一天开始。
@@ -50,9 +50,10 @@ tags: [status, handoff, current, furnace-fire]
 
 ## Git 检查点
 
-- 提交：`2bf0308 chore: checkpoint pre-development docs and native baseline`
-- 标签：`baseline-2026-12-01`
-- 干净克隆 validator：通过（37 目录 / 84 文件 / 13 根目录）。
+- 基线提交：`80d5316 feat: establish furnace-fire executable baseline`
+- 记录提交：`29aba3a docs: record GitHub remote and successful push`
+- 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`
+- 干净克隆 validator：通过（42 目录 / 112 文件 / 13 根目录）。
 - 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main 与两个基线标签已推送。
 
 ## 阻塞与风险
