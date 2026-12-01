@@ -434,5 +434,12 @@ tags: [decision, log]
 - 计划任务：`DouyinMinigameCompetition-DailyBackup`，每天 23:30。
 - 状态：首次备份成功；完整恢复演练待首个可玩版本后。
 
+## 2026-12-01：GitHub 网络恢复并完成推送
+
+- 推送提交：`c27d580`、`58f4d7f`。
+- 远程 main SHA：`58f4d7fbbf4ec6e9446a3f8d45924c097db6b047`。
+- 状态：本地与远程同步。
+
+
 
 

@@ -52,7 +52,7 @@ tags: [status, handoff, current, furnace-fire]
 - 记录提交：`29aba3a docs: record GitHub remote and successful push`
 - 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`
 - 干净克隆 validator：通过（42 目录 / 115 文件 / 13 根目录）。
-- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main 与两个基线标签已推送。
+- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main 与两个基线标签已推送，最新 main 为 `58f4d7f`。
 
 ## 阻塞与风险
 
