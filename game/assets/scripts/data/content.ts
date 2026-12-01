@@ -116,10 +116,13 @@ export const TOOLS: FurnaceToolDefinition[] = [
   },
 ];
 
+export const BASE_CARD_IDS = ["add-coal", "change-water", "seal-furnace"] as const;
+
 export const CARDS: ModifierCardDefinition[] = [
   { version: 1, id: "add-coal", name: "添一把炭", benefit: "+1 球", cost: "球速 +10%" },
   { version: 1, id: "change-water", name: "换一勺水", benefit: "破碎范围 +1 砖", cost: "显形变慢 1.5 秒" },
   { version: 1, id: "seal-furnace", name: "封这一炉", benefit: "挡板 +20% 到终局", cost: "连击倍率上限 -1" },
+  { version: 1, id: "ask-help", name: "请帮手", benefit: "+1 球；连击窗口 +1 秒", cost: "球速 +10%" },
 ];
 
 export interface LayoutDefinition {

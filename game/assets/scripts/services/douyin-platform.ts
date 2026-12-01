@@ -21,7 +21,7 @@ type WebAudioContextLike = UnknownRecord & {
     type?: string;
     connect?: (target: unknown) => void;
     start?: () => void;
-    stop?: () => void;
+    stop?: (when?: number) => void;
   };
   createGain?: () => UnknownRecord & {
     gain?: { setValueAtTime?: (value: number, time: number) => void; exponentialRampToValueAtTime?: (value: number, time: number) => void };
@@ -118,7 +118,8 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
   const getWebAudio = (operation: string): WebAudioContextLike => {
     if (webAudio) return webAudio;
     if (!api || typeof api.createWebAudioContext !== "function") throw unavailable(operation);
-    webAudio = callApi(operation, () => api.createWebAudioContext()) as WebAudioContextLike;
+    const factory = api.createWebAudioContext as () => WebAudioContextLike;
+    webAudio = callApi(operation, () => factory()) as WebAudioContextLike;
     return webAudio;
   };
   const tone = (frequency: number, duration: number, type: OscillatorType, delay = 0): void => {
@@ -205,14 +206,16 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
     if (windowInfoCache) return windowInfoCache;
     try {
       if (typeof api.getWindowInfo === "function") {
-        const info = asRecord(callApi("safeArea.getWindowInfo", () => api.getWindowInfo()));
+        const getInfo = api.getWindowInfo as () => unknown;
+        const info = asRecord(callApi("safeArea.getWindowInfo", () => getInfo()));
         if (info) {
           windowInfoCache = info;
           return info;
         }
       }
       if (typeof api.getSystemInfoSync === "function") {
-        const info = asRecord(callApi("safeArea.getWindowInfo", () => api.getSystemInfoSync()));
+        const getInfo = api.getSystemInfoSync as () => unknown;
+        const info = asRecord(callApi("safeArea.getWindowInfo", () => getInfo()));
         if (info) {
           windowInfoCache = info;
           return info;

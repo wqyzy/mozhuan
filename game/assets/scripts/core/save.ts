@@ -1,4 +1,4 @@
-export const CURRENT_SAVE_SCHEMA_VERSION = 2;
+export const CURRENT_SAVE_SCHEMA_VERSION = 3;
 export const CURRENT_CONTENT_VERSION = "furnace-fire-v0.1";
 
 export type SaveDiagnosticCode =
@@ -28,6 +28,12 @@ export interface RoundLedgerEntry {
   appliedAt: string;
 }
 
+export interface CampaignProgress {
+  currentOrderIndex: number;
+  clearedOrderIds: string[];
+  chapterCompleted: boolean;
+}
+
 export interface SaveData {
   schemaVersion: number;
   contentVersion: string;
@@ -35,6 +41,7 @@ export interface SaveData {
   unlockedToolIds: string[];
   codex: Record<string, CodexProgress>;
   bonds: string[];
+  campaign: CampaignProgress;
   records: { bestScore: number; bestTimeMs: number; highestEndless: number };
   settings: { sound: boolean; haptics: boolean };
   roundLedger: Record<string, RoundLedgerEntry>;
@@ -53,6 +60,8 @@ export interface ApplyRoundResultInput {
   orderId: string;
   codexId?: string;
   elapsedMs?: number;
+  orderIndex?: number;
+  advanceCampaign?: boolean;
   result: RoundResultLike;
 }
 
@@ -75,6 +84,14 @@ function isIsoDate(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && Number.isFinite(Date.parse(value));
 }
 
+const P0_ORDER_IDS = [
+  "manual-light-hook",
+  "light-rack",
+  "shade-holder",
+  "plowshare",
+  "small-bronze-bell",
+] as const;
+
 export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION): SaveData {
   return {
     schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
@@ -83,6 +100,7 @@ export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION):
     unlockedToolIds: [],
     codex: {},
     bonds: [],
+    campaign: { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false },
     records: { bestScore: 0, bestTimeMs: 0, highestEndless: 0 },
     settings: { sound: true, haptics: true },
     roundLedger: {},
@@ -103,8 +121,8 @@ function migrateZeroToV1(input: UnknownRecord): UnknownRecord {
 }
 
 /**
- * Additive migrations only. A v1 payload keeps every existing field and gains
- * roundLedger; callers must persist the returned v2 payload separately.
+ * Additive migrations only. Legacy payloads keep existing fields and gain
+ * roundLedger (v2) and campaign progress (v3). Inputs are never mutated.
  */
 export function migrateSaveData(input: unknown): SaveData {
   if (!isRecord(input)) return createInitialSaveData();
@@ -114,8 +132,15 @@ export function migrateSaveData(input: unknown): SaveData {
   if (migrated.schemaVersion === 1) {
     migrated = {
       ...migrated,
-      schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
+      schemaVersion: 2,
       roundLedger: isRecord(migrated.roundLedger) ? migrated.roundLedger : {},
+    };
+  }
+  if (migrated.schemaVersion === 2) {
+    migrated = {
+      ...migrated,
+      schemaVersion: 3,
+      campaign: isRecord(migrated.campaign) ? migrated.campaign : createInitialSaveData().campaign,
     };
   }
   if (migrated.schemaVersion === CURRENT_SAVE_SCHEMA_VERSION) {
@@ -156,6 +181,24 @@ function sanitizeIdList(value: unknown, path: string, errors: SaveDiagnostic[]):
     ids.push(entry);
   });
   return ids;
+}
+
+function sanitizeCampaign(value: unknown, errors: SaveDiagnostic[]): CampaignProgress {
+  const fallback = createInitialSaveData().campaign;
+  if (!isRecord(value)) {
+    errors.push({ code: "missing-field", path: "campaign", message: "Expected an object; reset to initial campaign progress." });
+    return fallback;
+  }
+  if (typeof value.chapterCompleted !== "boolean") {
+    errors.push({ code: "invalid-value", path: "campaign.chapterCompleted", message: "Expected boolean; reset to false." });
+  }
+  return {
+    currentOrderIndex: sanitizeCount(value.currentOrderIndex, "campaign.currentOrderIndex", errors),
+    clearedOrderIds: sanitizeIdList(value.clearedOrderIds, "campaign.clearedOrderIds", errors),
+    chapterCompleted: typeof value.chapterCompleted === "boolean"
+      ? value.chapterCompleted
+      : fallback.chapterCompleted,
+  };
 }
 
 function sanitizeCodex(value: unknown, errors: SaveDiagnostic[]): Record<string, CodexProgress> {
@@ -279,6 +322,7 @@ export function sanitizeSaveData(input: unknown): SaveData {
     unlockedToolIds: sanitizeIdList(migrated.unlockedToolIds, "unlockedToolIds", errors),
     codex: sanitizeCodex(migrated.codex, errors),
     bonds: sanitizeIdList(migrated.bonds, "bonds", errors),
+    campaign: sanitizeCampaign(migrated.campaign, errors),
     records: sanitizeRecords(migrated.records, errors),
     settings: sanitizeSettings(migrated.settings, errors),
     roundLedger: sanitizeRoundLedger(migrated.roundLedger, errors),
@@ -320,6 +364,12 @@ export function applyRoundResult(save: SaveData, input: ApplyRoundResultInput): 
   if (input.result.result !== "clear" && input.result.result !== "fail") {
     throw new TypeError("applyRoundResult result must be clear or fail.");
   }
+  if (input.orderIndex !== undefined && (!Number.isSafeInteger(input.orderIndex) || input.orderIndex < 0)) {
+    throw new TypeError("applyRoundResult orderIndex must be a non-negative safe integer.");
+  }
+  if (input.advanceCampaign !== undefined && typeof input.advanceCampaign !== "boolean") {
+    throw new TypeError("applyRoundResult advanceCampaign must be boolean.");
+  }
   const next = sanitizeSaveData(save);
   delete next.diagnostics;
   if (Object.prototype.hasOwnProperty.call(next.roundLedger, input.roundId)) return next;
@@ -346,10 +396,45 @@ export function applyRoundResult(save: SaveData, input: ApplyRoundResultInput): 
   if (input.result.result === "clear" && !progress.firstClearAt) updated.firstClearAt = new Date().toISOString();
   else if (progress.firstClearAt) updated.firstClearAt = progress.firstClearAt;
   defineOwn(next.codex, codexId, updated);
+
+  if (input.result.result === "clear" && input.advanceCampaign === true) {
+    if (!next.campaign.clearedOrderIds.includes(input.orderId)) {
+      next.campaign.clearedOrderIds.push(input.orderId);
+    }
+    if (input.orderIndex !== undefined) {
+      next.campaign.currentOrderIndex = Math.max(next.campaign.currentOrderIndex, input.orderIndex + 1);
+    }
+    next.campaign.chapterCompleted = next.campaign.chapterCompleted
+      || P0_ORDER_IDS.every((orderId) => next.campaign.clearedOrderIds.includes(orderId));
+  }
+
+  if (!next.bonds.includes("shangyuan-lamps")
+    && ["denggou", "dengjia", "dengzhaotuo"].every((id) => (next.codex[id]?.clears ?? 0) > 0)) {
+    next.bonds.push("shangyuan-lamps");
+  }
+
   next.records.bestScore = Math.max(next.records.bestScore, score);
   if (typeof input.elapsedMs === "number" && Number.isFinite(input.elapsedMs) && input.elapsedMs > 0) {
     const elapsed = Math.floor(input.elapsedMs);
     if (next.records.bestTimeMs === 0 || elapsed < next.records.bestTimeMs) next.records.bestTimeMs = elapsed;
   }
+  return next;
+}
+
+/** Purchase one configured tool without mutating the supplied save. */
+export function purchaseTool(save: SaveData, toolId: string, price: number): SaveData {
+  if (typeof toolId !== "string" || toolId.length === 0 || !isSafeKey(toolId)) {
+    throw new TypeError("purchaseTool requires a non-empty safe toolId.");
+  }
+  if (typeof price !== "number" || !Number.isSafeInteger(price) || price < 0) {
+    throw new TypeError("purchaseTool requires a non-negative safe integer price.");
+  }
+
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (next.unlockedToolIds.includes(toolId) || next.coins < price) return next;
+
+  next.coins -= price;
+  next.unlockedToolIds.push(toolId);
   return next;
 }

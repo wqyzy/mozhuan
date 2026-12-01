@@ -1,0 +1,79 @@
+✔ corrupt JSON falls back to an initial save with an explainable diagnostic (4.9056ms)
+✔ v1 migration is additive and preserves historical progress (1.0461ms)
+✔ future and invalid root schemas restore initial data with diagnostics (1.0593ms)
+✔ duplicate roundId is idempotent for coins, codex and ledger (16.4802ms)
+✔ different rounds accumulate rewards and failed deliveries still add codex progress (0.5756ms)
+✔ round results use codex id and record best elapsed time (0.4493ms)
+✔ sanitize cleans NaN, negative and malformed values while retaining valid fields (0.6935ms)
+✔ serialize omits diagnostics and deserialize restores a clean save (1.1399ms)
+✔ content validation checks duplicate ids, versions, finite numbers and references (0.7258ms)
+✔ content validation supports optional references and rejects negative configured minima (0.2721ms)
+✔ content validation consumes one-shot iterable reference ids only once (0.2292ms)
+✔ local platform uses memory by default and supports save/load/clear (0.6619ms)
+✔ local platform can inject localStorage and exposes controllable fake services (0.4306ms)
+✔ local lifecycle listeners fire and unbind independently (0.3075ms)
+✔ missing Douyin API safely degrades with explicit storage errors and diagnostics (1.6889ms)
+✔ v2 to v3 migration is additive, preserves old fields and does not mutate input (0.3896ms)
+✔ initial and deserialized saves always contain campaign progress (0.183ms)
+✔ sanitize cleans campaign index, ids and boolean with diagnostics (0.2387ms)
+✔ campaign advances only on clear with advanceCampaign and never moves backwards (0.5792ms)
+✔ campaign supports omitted orderIndex without inventing progress (0.2051ms)
+✔ all five P0 clears complete the chapter exactly once (0.2888ms)
+✔ three cleared lamp codex entries automatically unlock shangyuan-lamps once (0.3468ms)
+✔ fails alone do not unlock the lamp bond (0.2863ms)
+✔ purchaseTool deducts coins and unlocks one tool without mutating input (0.2707ms)
+✔ purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically (0.1707ms)
+✔ purchaseTool rejects invalid ids and prices with explicit TypeError (0.6022ms)
+✔ Douyin adapter writes and reads storage and unbinds lifecycle listeners (1.2169ms)
+(node:19284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ grade thresholds match v0.4 contract (1.584ms)
+✔ successful clear with no bonuses is at least good (0.5898ms)
+✔ failure produces coarse grade and half price (2.2232ms)
+✔ orders, tools and cards have unique ids (0.4838ms)
+✔ seeded random is deterministic (1.0235ms)
+✔ geometry helpers detect circle-rect overlap (0.624ms)
+(node:7716) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ content rows are versioned and model re-exports the same arrays (2.6049ms)
+✔ ask-help is the versioned fourth fixed bond card (1.0675ms)
+✔ high metrics still lock failed delivery to coarse before half pricing (0.4679ms)
+✔ NaN and invalid numeric inputs degrade to finite coarse settlement (0.3918ms)
+✔ quality ratios clamp and grade multipliers remain deterministic (0.2719ms)
+✔ v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges (1.2805ms)
+✔ swept collision reports contact normal and separates current overlap (0.8615ms)
+(node:23108) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps (6.7676ms)
+✔ 90 seconds freezes score; 120 seconds fails with coarse half-price settlement (61.9019ms)
+✔ Choice pauses physics and clock for three seconds then defaults to the first card (40.2839ms)
+✔ all three card effects apply and only Choice accepts a card (0.7602ms)
+✔ bond fourth card appears and applies one ball plus combo window at ten percent speed cost (0.2812ms)
+✔ extra card ids are deduplicated against the base three and each other (0.3709ms)
+✔ boss snapshot reports phase one at full core HP and phase two at one HP (0.6347ms)
+✔ 2HP brick takes one hit per fixed tick across physics substeps (0.3381ms)
+✔ same seed and same commands produce identical snapshots, render state and events (26.0572ms)
+✔ four tools change the intended rule and tradeoff (0.8396ms)
+✔ rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six (0.3547ms)
+✔ render state and snapshot are read-only copies and illegal commands do not change state (0.3944ms)
+✔ boss flow exposes BossIntro and Boss and core destruction clears the round (0.2791ms)
+✔ light-hook round is winnable within 90 seconds with a non-degenerate paddle policy (36.5762ms)
+✔ all P0 orders and Boss are winnable within 120 seconds with a deterministic paddle policy (118.3873ms)
+(node:15648) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 624.099

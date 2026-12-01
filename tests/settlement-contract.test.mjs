@@ -27,6 +27,17 @@ test("content rows are versioned and model re-exports the same arrays", () => {
   }
 });
 
+test("ask-help is the versioned fourth fixed bond card", () => {
+  assert.equal(CARDS.length, 4);
+  assert.deepEqual(CARDS[3], {
+    version: 1,
+    id: "ask-help",
+    name: "请帮手",
+    benefit: "+1 球；连击窗口 +1 秒",
+    cost: "球速 +10%",
+  });
+});
+
 test("high metrics still lock failed delivery to coarse before half pricing", () => {
   const result = calculateQuality({ ...perfect, result: "fail" }, 30);
   assert.equal(result.score, 100);

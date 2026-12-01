@@ -1,27 +1,61 @@
-import { _decorator, Component, sys } from "cc";
+import { _decorator, Component } from "cc";
 import {
   CARDS,
-  ORDERS,
+  TOOLS,
   getCardById,
   getOrderById,
+  getToolById,
   type OrderDefinition,
+  type QualityResult,
 } from "../core/model";
-import { RoundSimulation, type GameCommand, type GameEvent, type SimulationSnapshot } from "../core/simulation";
-import { applyRoundResult, createInitialSaveData, sanitizeSaveData, type SaveData } from "../core/save";
-import { GrayboxView, type GrayboxRenderState } from "../presentation/GrayboxView";
+import { RoundSimulation, type GameEvent, type SimulationSnapshot } from "../core/simulation";
+import {
+  applyRoundResult,
+  createInitialSaveData,
+  purchaseTool,
+  sanitizeSaveData,
+  type SaveData,
+} from "../core/save";
+import { GrayboxView, type GrayboxCodexEntry, type GrayboxRenderState } from "../presentation/GrayboxView";
+import type { ViewCommand } from "../presentation/ViewCommand";
+import { formatText, MVP_TEXT } from "../data/text";
 import type { PlatformPort } from "../services/platform-port";
 import { createLocalPlatform } from "../services/local-platform";
 import { createDouyinPlatform } from "../services/douyin-platform";
 
 const { ccclass } = _decorator;
 
-interface AutomationApi {
+const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
+
+export type RuntimeScreen =
+  | "Shop"
+  | "OrderSelect"
+  | "OrderIntro"
+  | "ToolSelect"
+  | "LayoutSelect"
+  | "Round"
+  | "Settlement"
+  | "Codex";
+
+export interface FurnaceFireAutomationApi {
+  getScreen(): RuntimeScreen;
   getState(): SimulationSnapshot | null;
   getRenderState(): GrayboxRenderState | null;
+  getSaveData(): SaveData;
+  selectOrder(orderId: string): boolean;
+  confirmOrder(): boolean;
+  selectTool(toolId?: string): boolean;
+  unlockTool(toolId: string): boolean;
+  showCodex(): void;
+  backToShop(): void;
   startOrder(orderId: string, toolId?: string, layoutId?: string): void;
   chooseCard(cardId: string): void;
   returnToShop(): void;
   simulate(seconds: number, autoPaddle?: boolean): SimulationSnapshot | null;
+}
+
+function cloneSave(save: SaveData): SaveData {
+  return JSON.parse(JSON.stringify(save)) as SaveData;
 }
 
 @ccclass("GrayboxGame")
@@ -32,13 +66,18 @@ export class GrayboxGame extends Component {
   private saveData: SaveData = createInitialSaveData();
   private currentOrder: OrderDefinition | null = null;
   private currentRoundId: string | null = null;
+  private settledRoundId: string | null = null;
+  private selectedToolId: string | null = null;
+  private screen: RuntimeScreen = "Shop";
   private roundNumber = 0;
+  private shopNotice = "";
+  private initialized = false;
   private hidden = false;
   private unsubscribeLifecycle: Array<() => void> = [];
 
   onLoad(): void {
     this.platform = typeof (globalThis as any).tt !== "undefined" ? createDouyinPlatform() : createLocalPlatform();
-    this.grayboxView = new GrayboxView(this.node, (command) => this.handleCommand(command));
+    this.grayboxView = new GrayboxView(this.node, (command) => this.handleViewCommand(command));
     this.unsubscribeLifecycle.push(this.platform.lifecycle.onShow(() => {
       this.hidden = false;
     }));
@@ -59,14 +98,16 @@ export class GrayboxGame extends Component {
   }
 
   update(dt: number): void {
-    if (this.hidden || !this.simulation) return;
+    if (this.hidden || !this.simulation || this.screen !== "Round") return;
     this.simulation.advance(dt);
     this.processEvents();
     const snapshot = this.simulation.snapshot;
     if (snapshot.state === "Choice") {
       this.grayboxView.setChoiceCountdown(snapshot.choiceRemainingMs);
-    } else if (snapshot.state === "Playing" || snapshot.state === "RoundStart") {
-      this.grayboxView.showRound(snapshot, this.getRenderState());
+    } else if (snapshot.state === "BossIntro") {
+      this.grayboxView.showBossIntro(snapshot, this.getRenderState());
+    } else if (snapshot.state === "RoundStart" || snapshot.state === "Playing" || snapshot.state === "Boss") {
+      this.grayboxView.showRound(snapshot, this.getRenderState(), this.roundNumber);
     }
   }
 
@@ -74,59 +115,208 @@ export class GrayboxGame extends Component {
     try {
       const loaded = await this.platform.storage.load();
       this.saveData = sanitizeSaveData(loaded ?? createInitialSaveData());
-      this.showShop();
+      if (this.saveData.diagnostics?.length) {
+        this.shopNotice = MVP_TEXT["sys.error.body"];
+        console.warn("[FurnaceFire] save diagnostics: " + JSON.stringify(this.saveData.diagnostics));
+      }
     } catch (error) {
       this.saveData = createInitialSaveData();
-      this.grayboxView.showError(error instanceof Error ? error.message : "存档读取失败，已使用安全默认值。");
+      this.shopNotice = MVP_TEXT["sys.error.body"];
+      console.warn("[FurnaceFire] save load failed: " + (error instanceof Error ? error.message : String(error)));
     }
+    this.initialized = true;
+    this.showShop();
+  }
+
+  private p0Orders(): OrderDefinition[] {
+    return P0_ORDER_IDS
+      .map((id) => getOrderById(id))
+      .filter((order): order is OrderDefinition => Boolean(order));
+  }
+
+  private isOrderUnlocked(orderId: string): boolean {
+    const index = P0_ORDER_IDS.indexOf(orderId as typeof P0_ORDER_IDS[number]);
+    if (index < 0 || index > this.saveData.campaign.currentOrderIndex) return false;
+    return P0_ORDER_IDS.slice(0, index).every((id) => this.saveData.campaign.clearedOrderIds.indexOf(id) >= 0);
   }
 
   private showShop(): void {
     this.simulation = null;
     this.currentOrder = null;
     this.currentRoundId = null;
-    this.grayboxView.showShop(this.saveData.coins);
+    this.settledRoundId = null;
+    this.selectedToolId = null;
+    this.screen = "Shop";
+    this.grayboxView.showShop(
+      this.saveData.coins,
+      this.saveData.campaign,
+      this.saveData.unlockedToolIds,
+      TOOLS,
+      this.shopNotice,
+    );
   }
 
   private showOrderSelect(): void {
     this.simulation = null;
     this.currentOrder = null;
     this.currentRoundId = null;
-    this.grayboxView.showOrderSelect(ORDERS, this.roundNumber + 1);
+    this.selectedToolId = null;
+    this.shopNotice = "";
+    this.screen = "OrderSelect";
+    this.grayboxView.showOrderSelect(this.p0Orders(), this.saveData.campaign);
   }
 
-  private handleCommand(command: GameCommand): void {
-    if (command.type === "RETURN_TO_SHOP") {
-      this.showOrderSelect();
-      return;
-    }
-    if (command.type === "START_ROUND") {
-      const order = getOrderById(command.orderId);
-      if (!order) return;
-      if (command.toolId === "official-mold" && !command.layoutId) {
-        this.grayboxView.showLayoutSelect(order);
-        return;
-      }
-      this.startRound(order, command.toolId, command.layoutId);
-      return;
-    }
-    this.simulation?.handleCommand(command);
-    this.processEvents();
-  }
-
-  private startRound(order: OrderDefinition, toolId?: string, layoutId?: string): void {
-    this.roundNumber += 1;
+  private selectOrder(orderId: string): boolean {
+    if (!this.initialized || this.screen !== "OrderSelect") return false;
+    const order = getOrderById(orderId);
+    if (!order || P0_ORDER_IDS.indexOf(order.id as typeof P0_ORDER_IDS[number]) < 0 || !this.isOrderUnlocked(order.id)) return false;
     this.currentOrder = order;
+    this.screen = "OrderIntro";
+    this.grayboxView.showOrderIntro(order, P0_ORDER_IDS.indexOf(order.id as typeof P0_ORDER_IDS[number]));
+    this.platform.haptics.tap("light");
+    return true;
+  }
+
+  private confirmOrder(): boolean {
+    if (!this.initialized || this.screen !== "OrderIntro" || !this.currentOrder) return false;
+    this.screen = "ToolSelect";
+    this.selectedToolId = null;
+    const tools = TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0);
+    this.grayboxView.showToolSelect(this.currentOrder, tools);
+    this.platform.haptics.tap("light");
+    return true;
+  }
+
+  private selectTool(toolId?: string): boolean {
+    if (!this.initialized || !this.currentOrder) return false;
+    if (this.screen === "LayoutSelect" && !toolId) {
+      this.confirmOrder();
+      return true;
+    }
+    if (this.screen !== "ToolSelect") return false;
+    const normalized = !toolId || toolId === "none" ? null : toolId;
+    if (normalized && (!getToolById(normalized) || this.saveData.unlockedToolIds.indexOf(normalized) < 0)) return false;
+    this.selectedToolId = normalized;
+    if (normalized === "official-mold") {
+      this.screen = "LayoutSelect";
+      this.grayboxView.showLayoutSelect(this.currentOrder);
+      return true;
+    }
+    this.startSelectedRound(normalized === "official-mold" ? "wall" : this.currentOrder.goal.type === "boss" ? "boss" : this.currentOrder.patternId);
+    return true;
+  }
+
+  private selectLayout(layoutId: string): boolean {
+    if (!this.initialized || this.screen !== "LayoutSelect" || this.selectedToolId !== "official-mold") return false;
+    if (["wall", "gate", "spiral"].indexOf(layoutId) < 0) return false;
+    this.startSelectedRound(layoutId);
+    return true;
+  }
+
+  private unlockTool(toolId: string): boolean {
+    if (!this.initialized || this.screen !== "Shop") return false;
+    const tool = getToolById(toolId);
+    if (!tool) {
+      this.shopNotice = MVP_TEXT["sys.shop.toolInvalid"];
+      this.showShop();
+      return false;
+    }
+    if (this.saveData.unlockedToolIds.indexOf(toolId) >= 0) {
+      this.shopNotice = formatText(MVP_TEXT["sys.shop.toolUnlocked"], { name: tool.name });
+      this.showShop();
+      return true;
+    }
+    const before = this.saveData;
+    this.saveData = purchaseTool(before, toolId, tool.price);
+    const purchased = this.saveData.unlockedToolIds.indexOf(toolId) >= 0;
+    this.shopNotice = purchased
+      ? formatText(MVP_TEXT["sys.shop.toolUnlocked"], { name: tool.name })
+      : MVP_TEXT["sys.shop.toolInsufficient"];
+    this.showShop();
+    if (purchased) {
+      void this.persistSave();
+      this.platform.haptics.tap("light");
+    }
+    return purchased;
+  }
+
+  private showCodex(): void {
+    if (!this.initialized) return;
+    this.screen = "Codex";
+    this.shopNotice = "";
+    const entries: GrayboxCodexEntry[] = this.p0Orders().map((order) => {
+      const progress = this.saveData.codex[order.rewards.codexId] ?? { clears: 0, fails: 0 };
+      return { id: order.rewards.codexId, name: order.name, clears: progress.clears, fails: progress.fails };
+    });
+    this.grayboxView.showCodex(entries, this.saveData.bonds.indexOf("shangyuan-lamps") >= 0);
+  }
+
+  private backToShop(): void {
+    if (!this.initialized || this.screen === "Round") return;
+    this.showShop();
+  }
+
+  private startSelectedRound(layoutId: string): void {
+    if (!this.currentOrder) return;
+    const order = this.currentOrder;
+    this.roundNumber += 1;
     this.currentRoundId = `${Date.now()}-${this.roundNumber}`;
+    this.settledRoundId = null;
     this.simulation = new RoundSimulation({
       order,
-      toolId,
-      layoutId: layoutId ?? (toolId === "official-mold" ? "wall" : order.patternId),
-      seed: order.seed ?? `${order.id}-${this.roundNumber}`,
+      toolId: this.selectedToolId ?? undefined,
+      layoutId,
+      seed: order.seed ?? "2026-12-01",
     });
-    this.simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId: layoutId ?? (toolId === "official-mold" ? "wall" : order.patternId) });
-    this.grayboxView.showRound(this.simulation.snapshot, this.getRenderState());
+    this.simulation.handleCommand({
+      type: "START_ROUND",
+      orderId: order.id,
+      toolId: this.selectedToolId ?? undefined,
+      layoutId,
+      extraCardIds: this.saveData.bonds.indexOf("shangyuan-lamps") >= 0 ? ["ask-help"] : undefined,
+    });
+    this.screen = "Round";
+    this.grayboxView.showRound(this.simulation.snapshot, this.getRenderState(), this.roundNumber);
     this.processEvents();
+  }
+
+  private handleViewCommand(command: ViewCommand): void {
+    if (!this.initialized) return;
+    switch (command.type) {
+      case "OPEN_ORDERS":
+        if (this.screen === "Shop" || this.screen === "OrderIntro" || this.screen === "ToolSelect" || this.screen === "LayoutSelect") this.showOrderSelect();
+        return;
+      case "SELECT_ORDER":
+        this.selectOrder(command.orderId);
+        return;
+      case "CONFIRM_ORDER":
+        this.confirmOrder();
+        return;
+      case "SELECT_TOOL":
+        this.selectTool(command.toolId);
+        return;
+      case "SELECT_LAYOUT":
+        this.selectLayout(command.layoutId);
+        return;
+      case "UNLOCK_TOOL":
+        this.unlockTool(command.toolId);
+        return;
+      case "SHOW_CODEX":
+        if (this.screen === "Shop") this.showCodex();
+        return;
+      case "BACK_TO_SHOP":
+        this.backToShop();
+        return;
+      case "RETURN_TO_SHOP":
+        if (this.screen === "Settlement") this.showShop();
+        return;
+      case "MOVE_PADDLE_BY":
+      case "LAUNCH_BALL":
+      case "CHOOSE_CARD":
+        this.simulation?.handleCommand(command);
+        this.processEvents();
+        return;
+    }
   }
 
   private processEvents(): void {
@@ -136,24 +326,22 @@ export class GrayboxGame extends Component {
   }
 
   private handleEvent(event: GameEvent): void {
+    if (event.type === "STATE_CHANGED") {
+      if (event.state === "RoundStart" || event.state === "Playing" || event.state === "Boss") {
+        if (this.screen === "Round" && this.simulation) this.grayboxView.showRound(this.simulation.snapshot, this.getRenderState(), this.roundNumber);
+      } else if (event.state === "BossIntro") {
+        if (this.screen === "Round" && this.simulation) this.grayboxView.showBossIntro(this.simulation.snapshot, this.getRenderState());
+      }
+      return;
+    }
     if (event.type === "CHOICE_OPEN") {
+      if (this.screen !== "Round") return;
       const cards = event.cardIds.map(getCardById).filter((card): card is NonNullable<typeof card> => Boolean(card));
       this.grayboxView.showChoice(cards, event.timeoutMs);
       return;
     }
     if (event.type === "ROUND_ENDED") {
-      if (this.currentOrder && this.currentRoundId) {
-        this.saveData = applyRoundResult(this.saveData, {
-          roundId: this.currentRoundId,
-          orderId: this.currentOrder.id,
-          codexId: this.currentOrder.rewards.codexId,
-          elapsedMs: this.simulation?.snapshot.elapsedMs ?? 0,
-          result: event.result,
-        });
-        void this.persistSave();
-      }
-      if (this.currentOrder) this.grayboxView.showSettlement(this.currentOrder, event.result);
-      this.platform.audio.playSfx(event.result.result === "fail" ? "round-fail" : "round-clear");
+      this.settleRound(event.result);
       return;
     }
     if (event.type === "BRICK_DESTROYED") {
@@ -163,14 +351,44 @@ export class GrayboxGame extends Component {
     if (event.type === "BALL_LOST") {
       this.platform.audio.playSfx("ball-lost");
       this.platform.haptics.tap("medium");
+      return;
     }
+    if (event.type === "SAVE_FAILED") {
+      console.warn("[FurnaceFire] simulation: " + event.error);
+    }
+  }
+
+  private settleRound(result: QualityResult): void {
+    if (!this.currentOrder || !this.currentRoundId || this.settledRoundId === this.currentRoundId || !result) return;
+    this.settledRoundId = this.currentRoundId;
+    const before = this.saveData;
+    const orderIndex = P0_ORDER_IDS.indexOf(this.currentOrder.id as typeof P0_ORDER_IDS[number]);
+    this.saveData = applyRoundResult(before, {
+      roundId: this.currentRoundId,
+      orderId: this.currentOrder.id,
+      codexId: this.currentOrder.rewards.codexId,
+      elapsedMs: this.simulation?.snapshot.elapsedMs ?? 0,
+      orderIndex,
+      advanceCampaign: result.result === "clear",
+      result,
+    });
+    const bondUnlocked = before.bonds.indexOf("shangyuan-lamps") < 0 && this.saveData.bonds.indexOf("shangyuan-lamps") >= 0;
+    const campaignAdvanced = result.result === "clear" && (
+      this.saveData.campaign.currentOrderIndex > before.campaign.currentOrderIndex
+      || this.saveData.campaign.clearedOrderIds.length > before.campaign.clearedOrderIds.length
+    );
+    const chapterCompleted = !before.campaign.chapterCompleted && this.saveData.campaign.chapterCompleted;
+    this.screen = "Settlement";
+    this.grayboxView.showSettlement(this.currentOrder, result, { bondUnlocked, campaignAdvanced, chapterCompleted });
+    this.platform.audio.playSfx(result.result === "fail" ? "round-fail" : "round-clear");
+    void this.persistSave();
   }
 
   private async persistSave(): Promise<void> {
     try {
       await this.platform.storage.save(this.saveData);
     } catch (error) {
-      sys.warn("[FurnaceFire] save failed: " + (error instanceof Error ? error.message : String(error)));
+      console.warn("[FurnaceFire] save failed: " + (error instanceof Error ? error.message : String(error)));
     }
   }
 
@@ -186,27 +404,41 @@ export class GrayboxGame extends Component {
   }
 
   private exposeAutomation(): void {
-    const api: AutomationApi = {
+    const api: FurnaceFireAutomationApi = {
+      getScreen: () => this.screen,
       getState: () => this.simulation?.snapshot ?? null,
       getRenderState: () => this.simulation?.getRenderState() ?? null,
-      startOrder: (orderId, toolId, layoutId) => this.handleCommand({ type: "START_ROUND", orderId, toolId, layoutId }),
-      chooseCard: (cardId) => this.handleCommand({ type: "CHOOSE_CARD", cardId }),
-      returnToShop: () => this.handleCommand({ type: "RETURN_TO_SHOP" }),
+      getSaveData: () => cloneSave(this.saveData),
+      selectOrder: (orderId) => this.selectOrder(orderId),
+      confirmOrder: () => this.confirmOrder(),
+      selectTool: (toolId) => this.selectTool(toolId),
+      unlockTool: (toolId) => this.unlockTool(toolId),
+      showCodex: () => this.showCodex(),
+      backToShop: () => this.backToShop(),
+      startOrder: (orderId, toolId, layoutId) => {
+        if (this.screen === "Shop") this.showOrderSelect();
+        if (!this.selectOrder(orderId)) return;
+        this.confirmOrder();
+        this.selectTool(toolId);
+        if (layoutId && this.screen === "LayoutSelect") this.selectLayout(layoutId);
+      },
+      chooseCard: (cardId) => this.handleViewCommand({ type: "CHOOSE_CARD", cardId }),
+      returnToShop: () => this.handleViewCommand({ type: "RETURN_TO_SHOP" }),
       simulate: (seconds, autoPaddle = true) => {
-        if (!this.simulation) return null;
-        const steps = Math.ceil(seconds * 60);
+        if (!this.simulation || !Number.isFinite(seconds) || seconds <= 0) return this.simulation?.snapshot ?? null;
+        const steps = Math.ceil(Math.min(seconds, 600) * 60);
         for (let i = 0; i < steps; i++) {
           const snapshot = this.simulation.snapshot;
           if (snapshot.state === "Choice") {
-            this.handleCommand({ type: "CHOOSE_CARD", cardId: CARDS[0].id });
-          } else if (autoPaddle && snapshot.state === "Playing") {
-            const renderState = this.getRenderState();
-            const ball = renderState.balls[0];
-            if (ball) this.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+            const cardId = snapshot.offeredCardIds[0] ?? CARDS[0].id;
+            this.simulation.handleCommand({ type: "CHOOSE_CARD", cardId });
+          } else if (autoPaddle && (snapshot.state === "Playing" || snapshot.state === "Boss")) {
+            const ball = this.simulation.getRenderState().balls[0];
+            if (ball) this.simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
           }
-          this.simulation.advance(1 / 60);
+          this.simulation.stepFixed();
           this.processEvents();
-          if (["Settlement", "GradeSettlement", "FailSettlement"].includes(this.simulation.snapshot.state)) break;
+          if (this.screen === "Settlement") break;
         }
         return this.simulation.snapshot;
       },

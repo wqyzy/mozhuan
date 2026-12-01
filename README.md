@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，首个 MVP 垂直切片已完成。** 独立工作树 `feature/mvp-framework` 已通过 39 项测试、Cocos 构建、抖音模拟器真实点击、挡板滑动与灯钩订单完整探针；Release 主包约 1.83MB。剧情使用首章基础设定与部分文本，外部素材尚未导入；真机矩阵、稳定性与盲测待完成。
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，MVP 候选版已完成。** 独立工作树 `feature/mvp-framework` 已接通接单铺垫、工具选择、5 订单 + 两阶段 Boss、炉钱经济、图鉴、章节进度与羁绊；55 项测试、Cocos 兼容、TypeScript、Release 构建、抖音编译与全章节模拟器探针通过；Release 主包约 1.85MB。真实素材仍为占位，真机矩阵、稳定性、盲测与合规待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段
@@ -20,10 +20,11 @@
 - [x] 用户确认 v0.4 核心默认值
 - [x] 初始化正式 Cocos 工程并完成抖音空构建
 - [x] 完成首个 Cocos 可玩垂直切片（灯钩订单）
+- [x] 完成 MVP 候选版（5 订单 + Boss、经济、羁绊、完整流程）
 - [ ] 抖音构建、真机与合规验证
 - [ ] 提交材料与最终打包
 
-> 2026-12-01 进展：首个 MVP 垂直切片已在独立工作树完成并验证。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；测试、构建、截图与模拟器证据见 [MVP 垂直切片验证记录](<docs/validation/2026-12-01-mvp-vertical-slice-validation.md>)。
+> 2026-12-01 进展：MVP 候选版已在独立工作树完成并通过全章节模拟器探针。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；最终证据见 [MVP 候选版验证记录](<docs/validation/2026-12-01-mvp-candidate-validation.md>)。
 
 ## AI 第一次会话先读
 
@@ -64,7 +65,7 @@
 
 1. 对灯钩订单做 iOS/Android 真机触摸、安全区、音频与前后台验证；
 2. 完成 30 分钟稳定性、20 次前后台切换和性能实测；
-3. 逐条回归其余 5 个 P0 订单与 Boss；
+3. 接入首批生成素材，确认视觉方向并复测 5 订单 + Boss；
 4. 3 张首屏样张 + 5 人盲测：3 秒懂、90 秒完、愿重开、愿意换炉具；
 5. 真机验收、提交材料与打包；**MVP 后按 H14 证据决定是否引入数值成长（A）**。
 

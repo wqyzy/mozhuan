@@ -20,7 +20,7 @@ export interface StateTransition {
   to: GameState;
 }
 
-export const LEGAL_TRANSITIONS: readonly StateTransition[] = Object.freeze([
+export const LEGAL_TRANSITIONS: readonly StateTransition[] = Object.freeze(([
   { from: "Shop", to: "OrderSelect" },
   { from: "OrderSelect", to: "ToolSelect" },
   { from: "ToolSelect", to: "LayoutSelect" },
@@ -41,7 +41,8 @@ export const LEGAL_TRANSITIONS: readonly StateTransition[] = Object.freeze([
   { from: "Settlement", to: "Shop" },
   { from: "Failed", to: "FailSettlement" },
   { from: "FailSettlement", to: "Shop" },
-].map((transition) => Object.freeze(transition)));
+] as StateTransition[]).map((transition) => Object.freeze(transition))
+);
 
 export function canTransition(from: GameState, to: GameState): boolean {
   return LEGAL_TRANSITIONS.some((transition) => transition.from === from && transition.to === to);

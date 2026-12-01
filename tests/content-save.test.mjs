@@ -7,6 +7,7 @@ import {
   createInitialSaveData,
   deserialize,
   migrateSaveData,
+  purchaseTool,
   sanitizeSaveData,
   serialize,
 } from "../game/assets/scripts/core/save.ts";
@@ -64,8 +65,9 @@ test("v1 migration is additive and preserves historical progress", () => {
   };
   const snapshot = structuredClone(legacy);
   const migrated = migrateSaveData(legacy);
-  assert.equal(migrated.schemaVersion, 2);
+  assert.equal(migrated.schemaVersion, 3);
   assert.deepEqual(migrated.roundLedger, {});
+  assert.deepEqual(migrated.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
   for (const key of ["contentVersion", "coins", "unlockedToolIds", "codex", "bonds", "records", "settings"]) {
     assert.deepEqual(migrated[key], legacy[key]);
   }
@@ -293,6 +295,139 @@ test("missing Douyin API safely degrades with explicit storage errors and diagno
   assert.ok(platform.getDiagnostics().some((entry) => entry.operation === "storage.load"));
   assert.ok(platform.getDiagnostics().some((entry) => entry.operation === "audio.playSfx"));
 });
+
+
+const p0OrderIds = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"];
+
+test("v2 to v3 migration is additive, preserves old fields and does not mutate input", () => {
+  const legacy = {
+    ...createInitialSaveData(),
+    schemaVersion: 2,
+    coins: 88,
+    unlockedToolIds: ["split-hammer"],
+    codex: { denggou: { clears: 2, fails: 1 } },
+    bonds: ["existing-bond"],
+    roundLedger: { old: { orderId: "manual-light-hook", result: "clear", price: 6, score: 70, appliedAt: "2026-12-01T00:00:00.000Z" } },
+  };
+  delete legacy.campaign;
+  const snapshot = structuredClone(legacy);
+  const migrated = migrateSaveData(legacy);
+  assert.equal(migrated.schemaVersion, 3);
+  assert.deepEqual(migrated.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+  for (const key of ["contentVersion", "coins", "unlockedToolIds", "codex", "bonds", "records", "settings", "roundLedger"]) {
+    assert.deepEqual(migrated[key], legacy[key]);
+  }
+  assert.deepEqual(legacy, snapshot);
+});
+
+test("initial and deserialized saves always contain campaign progress", () => {
+  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 3);
+  assert.deepEqual(createInitialSaveData().campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+  const loaded = deserialize(JSON.stringify({ ...createInitialSaveData(), schemaVersion: 2 }));
+  assert.deepEqual(loaded.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+});
+
+test("sanitize cleans campaign index, ids and boolean with diagnostics", () => {
+  const clean = sanitizeSaveData({
+    ...createInitialSaveData(),
+    campaign: {
+      currentOrderIndex: -3,
+      clearedOrderIds: ["manual-light-hook", "manual-light-hook", "", 4, "__proto__"],
+      chapterCompleted: "yes",
+    },
+  });
+  assert.deepEqual(clean.campaign, { currentOrderIndex: 0, clearedOrderIds: ["manual-light-hook"], chapterCompleted: false });
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "campaign.currentOrderIndex"));
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "campaign.clearedOrderIds[1]"));
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "campaign.chapterCompleted"));
+  const valid = sanitizeSaveData({ ...createInitialSaveData(), campaign: { currentOrderIndex: 2.9, clearedOrderIds: [], chapterCompleted: true } });
+  assert.deepEqual(valid.campaign, { currentOrderIndex: 2, clearedOrderIds: [], chapterCompleted: true });
+  assert.equal(valid.diagnostics, undefined);
+  assert.deepEqual(sanitizeSaveData({ ...createInitialSaveData(), campaign: null }).campaign, createInitialSaveData().campaign);
+});
+
+test("campaign advances only on clear with advanceCampaign and never moves backwards", () => {
+  const initial = createInitialSaveData();
+  const failed = applyRoundResult(initial, { roundId: "r1", orderId: "manual-light-hook", orderIndex: 0, advanceCampaign: true, result: quality({ result: "fail" }) });
+  assert.deepEqual(failed.campaign, initial.campaign);
+  const clearWithoutAdvance = applyRoundResult(initial, { roundId: "r2", orderId: "manual-light-hook", orderIndex: 0, result: quality() });
+  assert.deepEqual(clearWithoutAdvance.campaign, initial.campaign);
+  let save = applyRoundResult(initial, { roundId: "r3", orderId: "manual-light-hook", orderIndex: 0, advanceCampaign: true, result: quality() });
+  assert.deepEqual(save.campaign, { currentOrderIndex: 1, clearedOrderIds: ["manual-light-hook"], chapterCompleted: false });
+  save = applyRoundResult(save, { roundId: "r4", orderId: "light-rack", orderIndex: 1, advanceCampaign: true, result: quality() });
+  save = applyRoundResult(save, { roundId: "r5", orderId: "manual-light-hook", orderIndex: 0, advanceCampaign: true, result: quality() });
+  assert.deepEqual(save.campaign, { currentOrderIndex: 2, clearedOrderIds: ["manual-light-hook", "light-rack"], chapterCompleted: false });
+  assert.deepEqual(initial.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+});
+
+test("campaign supports omitted orderIndex without inventing progress", () => {
+  const save = applyRoundResult(createInitialSaveData(), { roundId: "r1", orderId: "manual-light-hook", advanceCampaign: true, result: quality() });
+  assert.deepEqual(save.campaign, { currentOrderIndex: 0, clearedOrderIds: ["manual-light-hook"], chapterCompleted: false });
+});
+
+test("all five P0 clears complete the chapter exactly once", () => {
+  let save = createInitialSaveData();
+  p0OrderIds.forEach((orderId, orderIndex) => {
+    save = applyRoundResult(save, { roundId: "p0-" + orderIndex, orderId, orderIndex, advanceCampaign: true, result: quality() });
+    assert.equal(save.campaign.chapterCompleted, orderIndex === p0OrderIds.length - 1);
+  });
+  assert.deepEqual(save.campaign, { currentOrderIndex: 5, clearedOrderIds: p0OrderIds, chapterCompleted: true });
+  const completed = applyRoundResult(save, { roundId: "extra", orderId: "extra-order", orderIndex: 5, advanceCampaign: true, result: quality() });
+  assert.equal(completed.campaign.chapterCompleted, true);
+  assert.equal(completed.campaign.currentOrderIndex, 6);
+});
+
+test("three cleared lamp codex entries automatically unlock shangyuan-lamps once", () => {
+  let save = createInitialSaveData();
+  for (const [index, codexId] of ["denggou", "dengjia", "dengzhaotuo"].entries()) {
+    save = applyRoundResult(save, { roundId: "lamp-" + index, orderId: p0OrderIds[index], codexId, result: quality() });
+    assert.equal(save.bonds.includes("shangyuan-lamps"), index === 2);
+  }
+  const repeated = applyRoundResult(save, { roundId: "lamp-again", orderId: "manual-light-hook", codexId: "denggou", result: quality() });
+  assert.deepEqual(repeated.bonds, ["shangyuan-lamps"]);
+});
+
+test("fails alone do not unlock the lamp bond", () => {
+  let save = createInitialSaveData();
+  for (const [index, codexId] of ["denggou", "dengjia", "dengzhaotuo"].entries()) {
+    save = applyRoundResult(save, { roundId: "fail-" + index, orderId: p0OrderIds[index], codexId, result: quality({ result: "fail" }) });
+  }
+  assert.deepEqual(save.bonds, []);
+});
+
+test("purchaseTool deducts coins and unlocks one tool without mutating input", () => {
+  const initial = { ...createInitialSaveData(), coins: 60 };
+  const purchased = purchaseTool(initial, "split-hammer", 60);
+  assert.equal(purchased.coins, 0);
+  assert.deepEqual(purchased.unlockedToolIds, ["split-hammer"]);
+  assert.equal(initial.coins, 60);
+  assert.deepEqual(initial.unlockedToolIds, []);
+  const free = purchaseTool(initial, "official-mold", 0);
+  assert.equal(free.coins, 60);
+  assert.deepEqual(free.unlockedToolIds, ["official-mold"]);
+});
+
+test("purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically", () => {
+  const owned = { ...createInitialSaveData(), coins: 100, unlockedToolIds: ["split-hammer", "split-hammer"] };
+  const repeated = purchaseTool(owned, "split-hammer", 60);
+  assert.equal(repeated.coins, 100);
+  assert.deepEqual(repeated.unlockedToolIds, ["split-hammer"]);
+  const poor = { ...createInitialSaveData(), coins: 59 };
+  const declined = purchaseTool(poor, "split-hammer", 60);
+  assert.equal(declined.coins, 59);
+  assert.deepEqual(declined.unlockedToolIds, []);
+  assert.equal(poor.diagnostics, undefined);
+});
+
+test("purchaseTool rejects invalid ids and prices with explicit TypeError", () => {
+  for (const toolId of ["", "__proto__", null, 7]) {
+    assert.throws(() => purchaseTool(createInitialSaveData(), toolId, 1), { name: "TypeError", message: /toolId/ });
+  }
+  for (const price of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, "60", null]) {
+    assert.throws(() => purchaseTool(createInitialSaveData(), "split-hammer", price), { name: "TypeError", message: /price/ });
+  }
+});
+
 
 test("Douyin adapter writes and reads storage and unbinds lifecycle listeners", async () => {
   const values = new Map();

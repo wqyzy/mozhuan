@@ -476,6 +476,28 @@ tags: [decision, log]
 - 正式开发起点：MVP 验证通过后，再开始完整素材、完整文本、内容扩展和发布候选制作。
 - 状态：建议稿，待用户确认；详见 [MVP 收口标准](mvp-closure-criteria.md)。
 
+## 2026-12-01：外部工作树正式登记并纳入备份
+
+- 用户确认保留 MVP 外部工作树，但要求按项目管理规定补齐登记与备份。
+- main 与 MVP 分支已同步外部工作树规则；备份脚本自动发现所有 Git worktree，并分别备份到 _external_worktrees/。
+- 备份实测包含主项目、调研工作树与 MVP 工作树。
+- 状态：已合规化；MVP 收口并合并 main 后再由用户确认是否移除。
+
+## 2026-12-01：完成 MVP 候选版并修复 Cocos Set 展开问题
+
+- 补齐接单铺垫、工具选择、章节进度、炉钱经济、图鉴、羁绊与第 4 张改炉卡。
+- 5 个 P0 订单与两阶段 Boss 在固定种子下全部清完，章节完成，上元灯器解锁。
+- 修复 Cocos 3.8.8 将 Set 展开编译为单元素数组的问题，改用 Array.from，并新增 Cocos 兼容门禁。
+- 55 项测试、架构、TypeScript、Release 构建与抖音编译通过；Release 主包 1,851,273 字节。
+- 状态：MVP 候选版完成，进入真机与真人验证；尚未收口。
+- 证据：[MVP 候选版验证记录](../validation/2026-12-01-mvp-candidate-validation.md)。
+
+## 2026-12-01：禁止工具参数手工嵌套转义
+
+- 用户要求记录 run_code 内 edit/write 参数多层转义导致解析失败的教训。
+- AGENTS.md 增加明确规则：禁止手工反斜杠层层转义 old_string/new_string，优先单引号、String.raw 或 Node fs 精确替换。
+- 状态：已写入 main 与 MVP 分支规则。
+
 
 
 

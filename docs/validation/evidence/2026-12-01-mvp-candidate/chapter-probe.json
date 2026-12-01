@@ -1,0 +1,82 @@
+{
+  "seed": "2026-12-01",
+  "rows": [
+    {
+      "id": "manual-light-hook",
+      "result": "clear",
+      "elapsedMs": 83617,
+      "grade": "divine",
+      "price": 18,
+      "cards": [
+        "add-coal",
+        "change-water",
+        "seal-furnace"
+      ]
+    },
+    {
+      "id": "light-rack",
+      "result": "clear",
+      "elapsedMs": 57783,
+      "grade": "fine",
+      "price": 20,
+      "cards": [
+        "add-coal",
+        "change-water",
+        "seal-furnace",
+        "ask-help"
+      ]
+    },
+    {
+      "id": "shade-holder",
+      "result": "clear",
+      "elapsedMs": 93567,
+      "grade": "fine",
+      "price": 28,
+      "cards": [
+        "add-coal",
+        "change-water",
+        "seal-furnace"
+      ]
+    },
+    {
+      "id": "plowshare",
+      "result": "clear",
+      "elapsedMs": 81667,
+      "grade": "fine",
+      "price": 36,
+      "cards": [
+        "add-coal",
+        "change-water",
+        "seal-furnace",
+        "ask-help"
+      ]
+    },
+    {
+      "id": "small-bronze-bell",
+      "result": "clear",
+      "elapsedMs": 45250,
+      "grade": "good",
+      "price": 42,
+      "cards": [
+        "add-coal",
+        "change-water",
+        "seal-furnace",
+        "ask-help"
+      ]
+    }
+  ],
+  "campaign": {
+    "currentOrderIndex": 5,
+    "clearedOrderIds": [
+      "manual-light-hook",
+      "light-rack",
+      "shade-holder",
+      "plowshare",
+      "small-bronze-bell"
+    ],
+    "chapterCompleted": true
+  },
+  "bonds": [
+    "shangyuan-lamps"
+  ]
+}

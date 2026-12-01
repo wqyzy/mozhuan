@@ -1,5 +1,4 @@
 import {
-  CARDS,
   clamp,
   calculateQuality,
   getOrderById,
@@ -20,6 +19,8 @@ export const MAX_DROPS = 2;
 export const CHOICE_DURATION_MS = 3000;
 export const ROUND_START_DELAY_SECONDS = 2.5;
 const PHYSICS_SUBSTEPS = 2;
+const BASE_CARD_IDS = ["add-coal", "change-water", "seal-furnace"] as const;
+const VALID_CARD_IDS = new Set<string>(["add-coal", "change-water", "seal-furnace", "ask-help"]);
 const WORLD_LEFT = -360;
 const WORLD_RIGHT = 360;
 const WORLD_BOTTOM = -640;
@@ -45,6 +46,10 @@ export interface SimulationSnapshot {
   balls: number;
   elapsedMs: number;
   choiceRemainingMs: number;
+  offeredCardIds: string[];
+  bossPhase: number;
+  bossHp: number;
+  bossMaxHp: number;
   softTimeoutReached: boolean;
   grade: Grade | null;
   price: number | null;
@@ -52,7 +57,7 @@ export interface SimulationSnapshot {
 }
 
 export type GameCommand =
-  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string }
+  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string; extraCardIds?: string[] }
   | { type: "MOVE_PADDLE_BY"; deltaX: number }
   | { type: "SET_PADDLE_X"; x: number }
   | { type: "LAUNCH_BALL" }
@@ -191,6 +196,7 @@ export class RoundSimulation {
   private choiceTriggered = false;
   private choiceRemainingMs = 0;
   private offeredCardIds: string[] = [];
+  private extraCardIds: string[] = [];
   private waterSplash = false;
   private speedMultiplier = 1;
   private shield = false;
@@ -198,10 +204,11 @@ export class RoundSimulation {
   private softTimeoutReached = false;
   private qualityResult: QualityResult | null = null;
 
-  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string }) {
+  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string; extraCardIds?: string[] }) {
     this.order = options.order;
     this.toolId = options.toolId ?? null;
     this.layoutId = options.layoutId ?? null;
+    this.extraCardIds = Array.from(new Set(options.extraCardIds ?? []));
     this.seed = options.seed ?? options.order.seed ?? options.order.id;
     this.random = createSeededRandom(this.seed);
   }
@@ -215,6 +222,10 @@ export class RoundSimulation {
       (count, brick) => count + (brick.alive && brick.type !== "rule" ? 1 : 0),
       0,
     );
+    const isBoss = this.order?.goal.type === "boss";
+    const bossHp = isBoss ? this.bossCore?.hp ?? 0 : 0;
+    const bossMaxHp = isBoss ? this.bossCore?.maxHp ?? 0 : 0;
+    const bossPhase = isBoss ? (this.bossCore && bossHp <= 1 ? 2 : 1) : 0;
     return {
       state: this._state,
       orderId: this.order?.id ?? null,
@@ -230,6 +241,10 @@ export class RoundSimulation {
       balls: this.countBalls(),
       elapsedMs: Math.round(this.elapsedMs),
       choiceRemainingMs: Math.max(0, Math.round(this.choiceRemainingMs)),
+      offeredCardIds: [...this.offeredCardIds],
+      bossPhase,
+      bossHp,
+      bossMaxHp,
       softTimeoutReached: this.softTimeoutReached,
       grade: this.qualityResult?.grade ?? null,
       price: this.qualityResult?.price ?? null,
@@ -359,6 +374,7 @@ export class RoundSimulation {
     if (this._state === "OrderSelect") this.transitionTo("ToolSelect");
     this.order = order;
     this.toolId = requestedTool;
+    this.extraCardIds = Array.from(new Set(command.extraCardIds ?? this.extraCardIds));
 
     if (this._state === "LayoutSelect") {
       if (!command.layoutId) return;
@@ -433,6 +449,7 @@ export class RoundSimulation {
     this.elapsedMs = 0;
     this.softTimeoutReached = false;
     this.choiceRemainingMs = 0;
+    this.offeredCardIds = [];
     this.accumulator = 0;
     for (const ball of this.balls) ball.active = false;
     for (const drop of this.drops) drop.active = false;
@@ -504,8 +521,8 @@ export class RoundSimulation {
       this.buildBoss();
       return;
     }
-    const cols = 8;
-    const rows = 4;
+    const cols = this.order.id === "light-rack" || this.order.id === "shade-holder" ? 7 : 8;
+    const rows = this.order.id === "light-rack" ? 3 : 4;
     const width = 72;
     const height = 44;
     const gapX = 8;
@@ -540,7 +557,7 @@ export class RoundSimulation {
       if (target) target.type = "rule";
     }
     if (!active.some((brick) => brick.type === "heavy")) {
-      const target = active.find((brick) => brick.type === "normal" && brick.type !== "eye") ?? active[0];
+      const target = active.find((brick) => brick.type === "normal") ?? active[0];
       if (target && target.type !== "rule" && target.type !== "eye") {
         target.type = "heavy";
         target.hp = this.toolId === "gold-chisel" ? 1 : 2;
@@ -768,7 +785,7 @@ export class RoundSimulation {
     brick.alive = false;
     this.lastDestroyedX = brick.x + brick.width / 2;
     this.lastDestroyedY = brick.y;
-    if (brick.type !== "rule") this.clearedBreakable++;
+    this.clearedBreakable++;
     this.combo++;
     this.maxCombo = Math.max(this.maxCombo, this.combo);
     this.comboTimer = this.comboWindow;
@@ -884,13 +901,14 @@ export class RoundSimulation {
   private openChoice(): void {
     this.choiceTriggered = true;
     this.choiceRemainingMs = CHOICE_DURATION_MS;
-    this.offeredCardIds = CARDS.map((card) => card.id);
+    this.offeredCardIds = Array.from(new Set([...BASE_CARD_IDS, ...this.extraCardIds]))
+      .filter((cardId) => VALID_CARD_IDS.has(cardId));
     this.transitionTo("Choice");
     this.events.push({ type: "CHOICE_OPEN", cardIds: [...this.offeredCardIds], timeoutMs: CHOICE_DURATION_MS });
   }
 
   private applyCard(cardId: string): void {
-    if (cardId === "add-coal") {
+    if (cardId === "add-coal" || cardId === "ask-help") {
       this.speedMultiplier *= 1.1;
       for (const ball of this.balls) {
         if (!ball.active) continue;
@@ -901,6 +919,7 @@ export class RoundSimulation {
       const source = this.balls.find((ball) => ball.active);
       if (source) this.spawnBall(source, -source.vx, source.vy);
       else this.spawnBall();
+      if (cardId === "ask-help") this.comboWindow += 1;
     } else if (cardId === "change-water") {
       this.waterSplash = true;
       this.revealDelayMs = 1500;

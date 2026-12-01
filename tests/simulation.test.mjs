@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { CARDS, ORDERS } from "../game/assets/scripts/core/model.ts";
 import { FIXED_DT, MAX_BALLS, RoundSimulation } from "../game/assets/scripts/core/simulation.ts";
 
-function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed") {
-  const simulation = new RoundSimulation({ order, toolId, layoutId, seed });
-  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId });
+function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds) {
+  const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds });
+  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId, extraCardIds });
   if (simulation.state === "LayoutSelect") {
     simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId: layoutId ?? "wall" });
   }
@@ -39,7 +39,9 @@ function forceChoice(simulation) {
   simulation.clearedBreakable = Math.ceil(simulation.totalBreakable / 2);
   simulation.stepFixed();
   assert.equal(simulation.state, "Choice");
-  simulation.drainEvents();
+  const choice = simulation.drainEvents().find((event) => event.type === "CHOICE_OPEN");
+  assert.ok(choice);
+  return choice;
 }
 
 test("RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps", () => {
@@ -95,7 +97,7 @@ test("Choice pauses physics and clock for three seconds then defaults to the fir
   assert.equal(simulation.state, "Choice");
   const choice = simulation.drainEvents().find((event) => event.type === "CHOICE_OPEN");
   assert.ok(choice);
-  assert.deepEqual(choice.cardIds, CARDS.map((card) => card.id));
+  assert.deepEqual(choice.cardIds, CARDS.slice(0, 3).map((card) => card.id));
   assert.equal(choice.timeoutMs, 3000);
   const elapsed = simulation.snapshot.elapsedMs;
   const rendered = simulation.getRenderState();
@@ -142,6 +144,77 @@ test("all three card effects apply and only Choice accepts a card", () => {
   assert.equal(seal.comboCap, 4);
   seal.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
   assert.equal(seal.snapshot.balls, 1);
+});
+
+test("bond fourth card appears and applies one ball plus combo window at ten percent speed cost", () => {
+  const simulation = startRound(ORDERS[0], undefined, undefined, "bond-seed", ["ask-help"]);
+  launch(simulation);
+  const choice = forceChoice(simulation);
+  const expected = [...CARDS.slice(0, 3).map((card) => card.id), "ask-help"];
+  assert.deepEqual(choice.cardIds, expected);
+  assert.deepEqual(simulation.snapshot.offeredCardIds, expected);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "ask-help" });
+  assert.equal(simulation.state, "Playing");
+  assert.equal(simulation.snapshot.balls, 2);
+  assert.equal(simulation.comboWindow, 4);
+  assert.equal(simulation.speedMultiplier, 1.1);
+});
+
+test("extra card ids are deduplicated against the base three and each other", () => {
+  const fromCommand = startRound(ORDERS[0], undefined, undefined, "dedupe-command", [
+    "ask-help", "add-coal", "ask-help", "change-water",
+  ]);
+  launch(fromCommand);
+  const choice = forceChoice(fromCommand);
+  const expected = [...CARDS.slice(0, 3).map((card) => card.id), "ask-help"];
+  assert.deepEqual(fromCommand.snapshot.offeredCardIds, expected);
+  assert.deepEqual(choice.cardIds, expected);
+
+  const fromConstructor = new RoundSimulation({
+    order: ORDERS[0], seed: "dedupe-constructor", extraCardIds: ["ask-help", "seal-furnace", "ask-help"],
+  });
+  fromConstructor.handleCommand({ type: "START_ROUND", orderId: ORDERS[0].id });
+  launch(fromConstructor);
+  forceChoice(fromConstructor);
+  assert.deepEqual(fromConstructor.snapshot.offeredCardIds, expected);
+});
+
+test("boss snapshot reports phase one at full core HP and phase two at one HP", () => {
+  const bossOrder = ORDERS.find((order) => order.goal.type === "boss");
+  const simulation = startRound(bossOrder);
+  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossHp, 3);
+  assert.equal(simulation.snapshot.bossMaxHp, 3);
+  launch(simulation);
+  for (const brick of simulation.bricks) {
+    if (brick.alive && brick.type === "shield") simulation.damageBrick(brick);
+  }
+  simulation.stepFixed();
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  simulation.stepFixed();
+  assert.equal(simulation.state, "BossIntro");
+  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossHp, 3);
+  steps(simulation, 73);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.snapshot.bossPhase, 1);
+  simulation.damageBrick(simulation.bossCore);
+  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossHp, 2);
+  simulation.damageBrick(simulation.bossCore);
+  assert.equal(simulation.snapshot.bossPhase, 2);
+  assert.equal(simulation.snapshot.bossHp, 1);
+  assert.equal(simulation.snapshot.bossMaxHp, 3);
+  simulation.damageBrick(simulation.bossCore);
+  assert.equal(simulation.snapshot.bossPhase, 2);
+  assert.equal(simulation.snapshot.bossHp, 0);
+  simulation.stepFixed();
+  assert.equal(simulation.snapshot.result, "clear");
+
+  const normal = startRound();
+  assert.equal(normal.snapshot.bossPhase, 0);
+  assert.equal(normal.snapshot.bossHp, 0);
+  assert.equal(normal.snapshot.bossMaxHp, 0);
 });
 
 test("2HP brick takes one hit per fixed tick across physics substeps", () => {
@@ -317,4 +390,27 @@ test("light-hook round is winnable within 90 seconds with a non-degenerate paddl
   assert.equal(simulation.snapshot.result, "clear");
   assert.equal(simulation.snapshot.progress, 1);
   assert.ok(simulation.snapshot.elapsedMs <= 90000);
+});
+
+test("all P0 orders and Boss are winnable within 120 seconds with a deterministic paddle policy", () => {
+  const ids = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"];
+  for (const id of ids) {
+    const order = ORDERS.find((candidate) => candidate.id === id);
+    assert.ok(order, id);
+    const simulation = startRound(order, undefined, undefined, "2026-12-01");
+    for (let i = 0; i < 120 * 60; i++) {
+      if (simulation.state === "Choice") {
+        const cardId = simulation.snapshot.offeredCardIds[0] ?? CARDS[0].id;
+        simulation.handleCommand({ type: "CHOOSE_CARD", cardId });
+      }
+      if (simulation.state === "Playing" || simulation.state === "Boss") {
+        const ball = simulation.getRenderState().balls[0];
+        if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+      }
+      simulation.stepFixed();
+      if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
+    }
+    assert.equal(simulation.snapshot.result, "clear", id);
+    assert.ok(simulation.snapshot.elapsedMs <= 120000, id);
+  }
 });

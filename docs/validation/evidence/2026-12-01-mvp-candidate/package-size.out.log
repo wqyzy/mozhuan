@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "buildDir": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\bytedance-mini-game",
+  "mainBytes": 1851273,
+  "totalBytes": 1851273,
+  "limits": {
+    "main": 4194304,
+    "total": 20971520
+  },
+  "subPackages": []
+}
