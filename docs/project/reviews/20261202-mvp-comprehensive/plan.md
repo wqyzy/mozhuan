@@ -14,6 +14,9 @@ tags: [review, plan, mvp, release-candidate]
 
 - 工作树：D:/ccproject/douyin-minigame-competition-mvp
 - 分支：feature/mvp-framework
+- 评审基线提交：0192f9e feat: add white heat overdrive and game feel upgrade
+- 验证记录：docs/validation/2026-12-02-mvp-experience-upgrade-validation.md
+- 证据目录：docs/validation/evidence/2026-12-02-mvp-experience-upgrade/
 - 目标：判断当前版本是否已达到可对外发布测试的成熟 MVP，而不是基础打砖块 demo。
 
 ## 必审维度
