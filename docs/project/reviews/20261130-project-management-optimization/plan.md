@@ -1,3 +1,13 @@
+---
+title: 项目开发风险与调研资料归档设计（评审对象）
+status: archived
+owner: AI
+created: 2026-11-30
+updated: 2026-12-01
+source: 用户与另一 AI 的讨论
+tags: [review, governance, archive, historical]
+---
+
 # 项目开发风险与调研资料归档设计（评审对象）
 
 > 来源：用户与另一 AI 的讨论，会话 session-e668a563-16fa-4bbf-82c6-62f84cc47d6f；相关结论保存在 Mnemon Documents「抖音小游戏项目：管理体检与推进风险评估」与「调研资料冷存柜设计与协议」。

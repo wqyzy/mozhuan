@@ -1,3 +1,13 @@
+---
+title: 项目开发风险与调研资料归档设计 · 评审裁决
+status: archived
+owner: AI
+created: 2026-11-30
+updated: 2026-12-01
+source: 2026-11-30 项目评审流水线
+tags: [review, governance, archive, historical]
+---
+
 # 项目开发风险与调研资料归档设计 · 评审裁决
 
 ## 总判断

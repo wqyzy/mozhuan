@@ -3,7 +3,7 @@ title: 问题 1 讨论纪要：技术框架与并行协作
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 source: 2026-11-29 至 2026-11-30 开发前讨论
 tags: [meeting-minutes, q1, technical-framework, architecture]
 ---
@@ -81,4 +81,11 @@ tags: [meeting-minutes, q1, technical-framework, architecture]
 
 - Episode 剧情内容、玩法细节和 MVP 范围，归问题 3；
 - 开发准备度检查，归问题 2；
+
+## 2026-12-01 收口补充
+
+- 主栈锁定 Cocos Creator 3.8.8 + TypeScript + bytedance-minigame。
+- v0.4 已定义 GameState、GameCommand、GameEvent、SaveData 与 PlatformPort 草案，见 [data-contracts.md](../design/game-design/versions/v0.4/data-contracts.md)。
+- 逻辑/表现分离、编辑器资产单写入者、service 适配层保持不变。
+- 待工程化验证：正式 game/ 工程中的接口落位、MCP 回退、实际集成频率。
 - 跨会话备份、回滚和项目管理制度，归问题 4。

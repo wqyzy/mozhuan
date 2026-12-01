@@ -3,7 +3,7 @@ title: 问题 4 讨论纪要：成功项目调研与跨会话开发治理
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 source: 用户需求与项目现有规则盘点
 tags: [meeting-minutes, q4, governance, cross-session, backup, rollback]
 ---
@@ -140,4 +140,12 @@ tags: [meeting-minutes, q4, governance, cross-session, backup, rollback]
 
 - 不重新决定引擎和平台边界，归问题 1；
 - 不替代七项准备度审计，归问题 2；
+
+## 2026-12-01 检查点补充
+
+- 已提交当前成果：2bf0308。
+- 已打标签：baseline-2026-12-01。
+- 干净克隆 validator 通过：37 目录 / 84 文件 / 13 根目录。
+- 私有 GitHub 远程 URL 待用户提供；当前未推送。
+- 完整恢复演练仍按原计划放在首个可玩版本后。
 - 不定义具体玩法和 Episode 内容，归问题 3。

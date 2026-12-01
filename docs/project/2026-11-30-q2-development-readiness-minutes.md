@@ -3,7 +3,7 @@ title: 问题 2 讨论纪要：整体开发构成准备度
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 source: 2026-11-29 至 2026-11-30 开发前讨论
 tags: [meeting-minutes, q2, readiness, preparation]
 ---
@@ -103,4 +103,11 @@ tags: [meeting-minutes, q2, readiness, preparation]
 
 - 不重新讨论技术框架，归问题 1；
 - 不定义具体 MVP 内容，归问题 3；
+
+## 2026-12-01 重新对账
+
+- Cocos Creator 3.8.8 已安装、登录并完成临时项目编辑器冒烟。
+- 正式 game/ 工程、bytedance-minigame 构建、douyinide CLI、预览、真机和稳定性实测仍未完成。
+- 原七项表中的“皮影/水墨剪纸/老虎机”描述已过时；当前剧情、视觉与玩法基线改为 furnace-fire v0.1 + game-design v0.4。
+- 当前准备度结论：编辑器环境通过；交付链路未闭环。
 - 不制定跨会话治理规则，归问题 4。

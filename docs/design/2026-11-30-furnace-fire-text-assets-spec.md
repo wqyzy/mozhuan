@@ -12,7 +12,7 @@ tags: [content, text-assets, schema, localization, development, spec]
 
 > **本文回答什么**：把「文本、语言、故事类素材」变成**可被代码读取、可被验收、可被替换**的开发资产。不是世界观介绍，不是创作散文。
 > **复盘结论**：[世界观与设定集](<2026-11-30-furnace-fire-worldbuilding.md>) 只提供了事实基线（谁是谁、叫什么、什么调性），**不足以支撑开发**；缺的是按触发时机枚举的显示文本。本文定义这些文本的规格，[卷一](<2026-11-30-furnace-fire-text-assets-vol1.md>) 给出首批实物。
-> **本文不改动任何版本包**；文本资产属于内容层，按 [iteration-management.md](<iteration-management.md>) §2.2 通过配置数据驱动，替换时不改玩法骨架。
+> **本文属于内容层规格**，由 [furnace-fire v0.1](<stories/furnace-fire/versions/v0.1/meta.md>) 引用；当前执行以 [game-design v0.4](<game-design/versions/v0.4/meta.md>) 为准，替换文本时不改玩法骨架。
 
 ## 1. 层级区分（避免再次交付错层）
 
@@ -96,7 +96,7 @@ tags: [content, text-assets, schema, localization, development, spec]
 | 分享卡 | —— | 金句 ≤14 字 + 一行副文 ≤20 字 | 竖版 1080×1440 |
 | 设置/合规 | 24px | 单句 ≤14 字 | 无诱导、无恐吓 |
 
-> **局内只有 3 行固定字 + HUD**：完整台词全部在 `outside_round`。这是 [方向定稿](../analysis/2026-11-30-furnace-fire-direction.md) D3「故事退到目标 + 命名 + 结果」的落地方式，也是 [细节审查](../analysis/2026-11-30-story-gameplay-detail-review.md) §5.1 对「3 秒钩子」的修复前提。
+> **局内只有 3 行固定字 + HUD**：完整台词全部在 `outside_round`。这是 [方向定稿](analysis/2026-11-30-furnace-fire-direction.md) D3「故事退到目标 + 命名 + 结果」的落地方式，也是 [细节审查](analysis/2026-11-30-story-gameplay-detail-review.md) §5.1 对「3 秒钩子」的修复前提。
 
 ## 5. 命名与 id 规则
 
@@ -153,7 +153,7 @@ tags: [content, text-assets, schema, localization, development, spec]
 ## 10. 与既有文档的关系
 
 - 事实基线：[世界观与设定集](<2026-11-30-furnace-fire-worldbuilding.md>)
-- 方向约束：[《炉火不熄》玩法设计方向定稿](../analysis/2026-11-30-furnace-fire-direction.md)
-- 待修旧伤：[细节审查](../analysis/2026-11-30-story-gameplay-detail-review.md)（v0.3 版本包内部矛盾、基线不同步）
+- 方向约束：[《炉火不熄》玩法设计方向定稿](analysis/2026-11-30-furnace-fire-direction.md)
+- 待修旧伤：[细节审查](analysis/2026-11-30-story-gameplay-detail-review.md)（v0.3 版本包内部矛盾、基线不同步）
 - 决策/风险：[decision-log.md](../project/decision-log.md)、[risk-register.md](../project/risk-register.md) R26–R31、[mvp-hypotheses.md](<mvp-hypotheses.md>) H14
 - 本文与卷一均为 `draft`，**不改动任何故事/游戏设计版本包**；待用户确认后按版本规则纳入新故事 v0.1 的内容层。

@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：玩法方向已改定为 **《炉火不熄》**（国风炉城经营 + 打砖块），用户已拍板「横向炉具 B 为主、数值成长 A 留到 MVP 后再评估」；方向定稿已落盘，**尚未建立对应版本包**，工程实现待启动。
+> 状态：**《炉火不熄》已建立 furnace-fire v0.1 + game-design v0.4 draft 基线**；核心契约、P0/P1/P2 范围、订单、质量定价、炉具、羁绊、失败结算和数据契约已落盘。AI 新增默认值待用户确认，正式工程与抖音链路待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段
@@ -14,15 +14,16 @@
 - [x] 完成留存与重复可玩性深度调研
 - [x] 完成剧情玩法深度设计与调研（story v0.2 / game-design v0.2）
 - [x] 完成剧情玩法细节审查与《炉火不熄》方向定稿
-- [ ] 按版本规则创建新故事 ID、版本包与 migration-map
-- [ ] 展开 GDD 级细节（订单表、质量与定价、炉具清单、羁绊清单、局外铺子流程）
-- [ ] 锁定主栈版本并安装 Cocos Creator
-- [ ] 完成官方 Canvas 入门原型
+- [x] 按版本规则创建 furnace-fire v0.1、migration-map 与 game-design v0.4 draft
+- [x] 展开 GDD 级细节（订单、质量、定价、炉具、羁绊、失败结算、数据契约）
+- [x] 锁定并安装 Cocos Creator 3.8.8，完成编辑器冒烟
+- [ ] 用户确认 v0.4 核心默认值
+- [ ] 初始化正式 Cocos 工程并完成抖音空构建
 - [ ] 完成 Cocos 最小可玩版本
 - [ ] 抖音构建、真机与合规验证
 - [ ] 提交材料与最终打包
 
-> 2026-12-01 整体审查：总判断“修改后执行”。当前方向已定但版本包未收口，Git 基线与开发环境门禁仍需优先处理；详见 [整体审查报告](<docs/project/reviews/20261201-overall-project-review/final-report.md>)。
+> 2026-12-01 进展：Git 本地检查点 `2bf0308`、标签 `baseline-2026-12-01` 和干净克隆已通过；《炉火不熄》draft 基线已建立。私有 GitHub 远程仍待配置。详见 [整体审查报告](<docs/project/reviews/20261201-overall-project-review/final-report.md>) 与 [实施计划](<docs/project/reviews/20261201-overall-project-review/implementation-plan.md>)。
 
 ## AI 第一次会话先读
 
@@ -59,15 +60,14 @@
 
 ## 下一步建议
 
-方向已定，下一步按「确认定稿 → 建版本包 → 灰盒 → 样张 → 环境 → 盲测 → 提交」推进：
+基线已建立，下一步按「确认核心契约 → 正式工程 → 灰盒 → 样张 → 真机盲测 → 提交」推进：
 
-1. 用户确认 [《炉火不熄》玩法设计方向定稿](<docs/design/analysis/2026-11-30-furnace-fire-direction.md>)；
-2. 按 version-management「整体替换故事」流程创建新故事 ID 与 v0.1、写 migration-map，旧 story 线标 superseded；
-3. 展开 GDD 级细节（订单表、质量与定价、炉具清单、羁绊清单、局外铺子流程）；
-4. 纯 TS/Canvas 灰盒验证 90 秒一炉、订单差异、炉具换解法（H14）；
-5. 环境门禁：Cocos 安装、抖音开发者工具/真机链路；
-6. 3 张首屏样张 + 5 人盲测：3 秒懂、90 秒完、愿重开、愿意换炉具；
-7. 真机验收、提交材料与打包；**MVP 后按 H14 证据决定是否引入数值成长（A）**。
+1. 用户确认 [v0.4 核心契约](<docs/design/game-design/versions/v0.4/core-contract.md>) 与 [P0/P1/P2 范围](<docs/design/game-design/versions/v0.4/scope.md>)；
+2. 初始化正式 `game/` Cocos 工程，完成 bytedance-minigame 空构建；
+3. 打通 douyinide CLI、抖音编译/预览和真机链路；
+4. 做 1 个手工订单 + 1 个程序变体灰盒，验证 90 秒、质量定价、失败产出和炉具换解法；
+5. 3 张首屏样张 + 5 人盲测：3 秒懂、90 秒完、愿重开、愿意换炉具；
+6. 真机验收、提交材料与打包；**MVP 后按 H14 证据决定是否引入数值成长（A）**。
 
 - 方向定稿：[《炉火不熄》玩法设计方向定稿（讨论结论）](<docs/design/analysis/2026-11-30-furnace-fire-direction.md>)
 - 世界观设定集：[《炉火不熄》世界观与设定集](<docs/design/2026-11-30-furnace-fire-worldbuilding.md>)

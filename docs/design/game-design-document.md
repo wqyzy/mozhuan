@@ -3,19 +3,20 @@ title: 游戏设计主入口
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-01
 source: 项目内部游戏设计与剧情版本管理
-tags: [design, gdd, index, versioning]
+tags: [design, gdd, index, versioning, furnace-fire]
 ---
 
 # 游戏设计主入口
 
-> 本文件只做稳定导航，不复制具体版本内容。创作、修改和分析均进入对应版本包。
+> 本文件只做稳定导航，不复制具体版本内容。
 
 ## 当前版本
 
-- 游戏设计：[game-design v0.3](<game-design/versions/v0.3/meta.md>)，draft；
-- 剧情：[shadow-puppet-apprentice v0.2](<stories/shadow-puppet-apprentice/versions/v0.2/meta.md>)，draft，题材待定；
+- 游戏设计：[game-design v0.4](<game-design/versions/v0.4/meta.md>)，draft。
+- 剧情：[furnace-fire v0.1](<stories/furnace-fire/versions/v0.1/meta.md>)，draft。
+- 核心契约：[v0.4/core-contract.md](<game-design/versions/v0.4/core-contract.md>)。
 - 兼容矩阵：[INDEX.md](<INDEX.md>)。
 
 ## 版本规则
@@ -25,5 +26,3 @@ tags: [design, gdd, index, versioning]
 - 删除改为 archived 或 superseded；
 - 核心玩法与故事表现解耦；
 - 所有分析回写 analysis/。
-
-详细规则见 [版本管理规范](<version-management.md>)。

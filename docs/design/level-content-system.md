@@ -10,6 +10,8 @@ tags: [design, level, content, procedural, retention, douyin]
 
 # 关卡内容系统：让玩家持续体验不同关卡
 
+> **基线说明（2026-12-01）**：本文保留为关卡生成与内容节奏方法参考；当前执行范围以 [game-design v0.4/scope.md](<game-design/versions/v0.4/scope.md>) 为准。文中的铸剑/皮影命名、每日/无尽优先级和内容数量不自动覆盖 v0.4。
+
 ## 1. 问题与原则
 
 "持续体验不同关卡"不等于"做很多关"。抖音小游戏的真实问题是：

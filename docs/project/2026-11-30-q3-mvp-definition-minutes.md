@@ -3,7 +3,7 @@ title: 问题 3 讨论纪要：最小 MVP 定义
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 source: 2026-11-29 至 2026-11-30 开发前讨论
 tags: [meeting-minutes, q3, mvp, game-design]
 ---
@@ -187,4 +187,12 @@ tags: [meeting-minutes, q3, mvp, game-design]
 
 - 不重新选择引擎和平台能力，归问题 1；
 - 不展开七项准备度审计，归问题 2；
+
+## 2026-12-01 基线收口
+
+- 当前基线：furnace-fire v0.1 + game-design v0.4 draft。
+- P0：5 订单 + Boss、4 炉具、3 改炉卡、1 羁绊、质量定价经济闭环、本地纪录、真机与提交材料。
+- P1：每日种子、无尽前 10 关、额外内容。
+- 旧皮影、改戏、三段剧情、结局与影子观众不再作为当前基线。
+- 核心契约默认值仍待用户确认；确认后更新版本状态与决策日志。
 - 不制定跨会话备份和回滚规则，归问题 4。

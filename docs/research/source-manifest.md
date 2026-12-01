@@ -3,7 +3,7 @@ title: 项目资料与来源清单
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-01
 source: 项目前期资料盘点与官方来源核验
 tags: [research, source, manifest, provenance]
 ---
@@ -65,12 +65,22 @@ tags: [research, source, manifest, provenance]
 | D014 | docs/research/2026-11-30-cross-session-governance-research.md | 后台子 Agent 官方文档与 GitHub 实践调研 | C | 跨会话 AI 开发治理、备份、回滚与协作规则 |
 | D015 | docs/research/2026-11-30-addictive-minigame-design-summary.md | 深度调研报告与证据包综合 | C | 抖音类小游戏留存机制与《魔砖》MVP 修订建议 |
 | D016 | docs/research/2026-11-30-community-ideas-and-addiction-research.md | 三路调研子报告（A 海外、B 国内、C 机制）与项目既有调研 | C | 剧情玩法社区调研与上瘾机制综合；剧情决策的证据基线 |
-| D017 | docs/design/stories/shadow-puppet-apprentice/versions/v0.2/ | D016、D015、v0.1 故事 | C | 《第 99 次开演》故事版本包（draft） |
-| D018 | docs/design/game-design/versions/v0.2/ | D016、D015、v0.1 设计 | C | 改戏三选一、影子观众、图鉴与 60–90 秒单局的游戏设计包（draft） |
+| D017 | docs/design/stories/shadow-puppet-apprentice/versions/v0.2/ | D016、D015、v0.1 故事 | C | 《第 99 次开演》故事版本包（superseded） |
+| D018 | docs/design/game-design/versions/v0.2/ | D016、D015、v0.1 设计 | C | 改戏三选一、影子观众、图鉴与 60–90 秒单局的游戏设计包（superseded） |
 | D019 | docs/design/analysis/2026-11-30-story-gameplay-deep-design.md | D016、D015、v0.1 设计 | C | 五个候选剧情比较、决策、20 天范围与验证计划 |
 | D020 | docs/research/2026-11-30-overseas-breakout-research.md | 公开商店页、开发者材料、App Store/Reddit 原声 | B/C | 海外子报告归档：54 条去重 URL、50 条证据、19 条社区来源 |
 | D021 | docs/research/2026-11-30-china-douyin-research.md | 抖音官方文档/镜像、DataEye 转述、行业媒体、B站公开页 | B/C | 国内子报告归档：30 条证据、10 条用户原声 |
 | D022 | docs/research/2026-11-30-mechanics-research.md | 学术论文、WHO/国务院/文化部、开发者一手页 | A/B/C | 机制子报告归档：34 条来源，22 条学术/一手 |
+| D023 | docs/design/analysis/2026-11-30-furnace-fire-direction.md | 用户讨论与项目调研 | C | 《炉火不熄》方向定稿 |
+| D024 | docs/design/2026-11-30-furnace-fire-worldbuilding.md | 用户讨论与项目创作 | C | 炉城世界观、人物、器物、订单与经济设定 |
+| D025 | docs/design/2026-11-30-furnace-fire-text-assets-spec.md | D024 与方向定稿 | C | 文本资产 schema 与验收规格 |
+| D026 | docs/design/2026-11-30-furnace-fire-text-assets-vol1.md | D024、D025 | C | 首批文本资产实物 |
+| D027 | docs/design/stories/furnace-fire/versions/v0.1/ | D023、D024 | C | 当前故事版本包（draft） |
+| D028 | docs/design/game-design/versions/v0.4/ | D023、D024、用户讨论 | C | 当前可执行设计基线（draft） |
+| D029 | docs/design/mvp-hypotheses.md | D028 | C | 当前 MVP 假设清单 |
+| D030 | docs/project/reviews/20261201-overall-project-review/final-report.md | 项目文档、Git、validator、官方页面 | C | 2026-12-01 整体审查 |
+| D031 | docs/project/reviews/20261201-overall-project-review/implementation-plan.md | D030 与四问题对账 | C | 基线落地实施计划 |
+| D032 | docs/validation/2026-12-01-furnace-fire-baseline-validation.md | Git、validator、Cocos 与构建实测 | A/C | 基线与环境验收记录 |
 
 ## 5. 研究状态与冷存登记
 

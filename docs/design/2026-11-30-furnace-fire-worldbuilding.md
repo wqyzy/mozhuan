@@ -14,7 +14,7 @@ tags: [story, worldbuilding, characters, customers, props, currency, city, ball,
 >
 > **本文不是什么**：**故事不进单局**。用户已拍板废掉三幕剧情、隐喻与金句演出；玩家一局 60–90 秒里只看到 ≤3 行字（「炉火不熄 · 第 N 炉」／「今日打：灯钩」／「灯钩 · 良品 → 入库」）。本设定集里的完整故事、人物身世、城市传说，是**给创作者看的基调与素材库**，用于命名、视觉、台词碎片、图鉴文案和长线钩子，**不播给玩家、不占操作时间、不要求玩家理解**。
 >
-> **与既有文档的关系**：方向依据 [《炉火不熄》玩法设计方向定稿](../analysis/2026-11-30-furnace-fire-direction.md)（D1–D12）；旧皮影 story v0.2 不再适配、保留归档；本文**不改动任何版本包**，待用户确认后按 [version-management.md](version-management.md) 走「整体替换故事」流程创建新故事 ID 与 v0.1。
+> **与既有文档的关系**：方向依据 [《炉火不熄》玩法设计方向定稿](analysis/2026-11-30-furnace-fire-direction.md)（D1–D12）；旧皮影 story v0.2 不再适配、保留归档；本文作为 [furnace-fire v0.1](stories/furnace-fire/versions/v0.1/meta.md) 的内容层来源保留；当前执行以 [game-design v0.4](game-design/versions/v0.4/meta.md) 为准。
 >
 > **篇幅**：第一大块「整体剧情」为完整连贯故事，正文约 2600 字，满足「从头到尾写一个故事、至少 2000 字」的要求。
 
@@ -389,7 +389,7 @@ tags: [story, worldbuilding, characters, customers, props, currency, city, ball,
 | 松炭 | 耐烧的松炭 | 余火回复 1 盏（每局最多 1 次） | 火眼砖小概率 |
 | 引火绒 | 请火时剩下的绒 | 连击计时暂停但不衰减，6 秒 | 砖块掉落 |
 
-> 「松炭」补上了旧 mechanics §5「每局最多回复 1 格」却无实现路径的悬空规则（见[细节审查](../analysis/2026-11-30-story-gameplay-detail-review.md) §5.7）。
+> 「松炭」补上了旧 mechanics §5「每局最多回复 1 格」却无实现路径的悬空规则（见[细节审查](analysis/2026-11-30-story-gameplay-detail-review.md) §5.7）。
 
 ## 4.4 改炉卡详表（局中 50% 三选一，当局有效）
 
@@ -570,8 +570,8 @@ tags: [story, worldbuilding, characters, customers, props, currency, city, ball,
 
 ## 与既有文档的关系
 
-- 方向依据：[《炉火不熄》玩法设计方向定稿](../analysis/2026-11-30-furnace-fire-direction.md)
-- 问题清单：[剧情玩法细节审查与优化建议](../analysis/2026-11-30-story-gameplay-detail-review.md)
+- 方向依据：[《炉火不熄》玩法设计方向定稿](analysis/2026-11-30-furnace-fire-direction.md)
+- 问题清单：[剧情玩法细节审查与优化建议](analysis/2026-11-30-story-gameplay-detail-review.md)
 - 决策记录：[decision-log.md](../project/decision-log.md)（2026-11-30 末四条）
 - 风险：[risk-register.md](../project/risk-register.md) R26–R31；假设：[mvp-hypotheses.md](mvp-hypotheses.md) H14
 - 本文**不改动任何版本包**；story v0.2《第 99 次开演》保留归档、不再作为基线。

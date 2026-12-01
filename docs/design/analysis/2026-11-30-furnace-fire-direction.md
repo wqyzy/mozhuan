@@ -10,6 +10,8 @@ tags: [design, direction, story, gameplay, economy, furnace, collection, decisio
 
 # 《炉火不熄》玩法设计方向定稿（讨论结论）
 
+> **2026-12-01 基线更新**：本文作为方向来源保留；当前执行基线已建立为 [furnace-fire v0.1](../stories/furnace-fire/versions/v0.1/meta.md) + [game-design v0.4](../game-design/versions/v0.4/meta.md)。本文“尚未建立版本包”等历史状态不再适用。
+
 > 本文由 AI 基于当前会话多轮设计讨论整理，属于项目内部判断（证据等级 C）。
 > **状态说明**：用户已拍板方向，但**尚未建立对应的故事/游戏设计版本包**；在版本包建立前，本文不作为开发执行依据。
 > **本文不改动任何版本包**：story v0.2、game-design v0.2/v0.3 的文件保持原样；本轮只新增分析文档、追加决策与风险记录、同步状态与索引。

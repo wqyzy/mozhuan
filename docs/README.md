@@ -29,6 +29,8 @@
 
 - game-design-document.md：游戏设计稳定主入口
 - INDEX.md：游戏设计与剧情总索引
+- game-design/versions/v0.4/meta.md：当前《炉火不熄》可执行设计基线（draft）
+- stories/furnace-fire/versions/v0.1/meta.md：当前故事版本包（draft）
 - version-management.md：游戏设计与剧情版本管理规范
 - game-design/：核心玩法与体验版本线
 - stories/：独立故事版本线
@@ -52,6 +54,7 @@
 - playtest-report.md：试玩报告模板
 - 2026-11-29-documentation-governance-validation.md：前期资料治理验收记录
 - 2026-11-30-workspace-baseline-validation.md：干净基线与回滚演练验收
+- 2026-12-01-furnace-fire-baseline-validation.md：furnace-fire 基线、文档门禁与 Cocos 环境验收
 
 ## research
 
