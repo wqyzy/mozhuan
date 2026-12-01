@@ -45,7 +45,7 @@ $env:ELECTRON_RUN_AS_NODE = $null
 - 必需启动文件齐全。
 - 32 个文件，约 5.62MB。
 - 日志明确 `Finished`；进程退出码 36 伴随默认参数警告，需以产物和日志共同判定。
-- appid 当前为 `testappId`，导入抖音前替换正式 AppID。
+- 已通过 `scripts/prepare-bytedance-build.ps1` 写入正式 AppID `tt92ade4100cde33e202`。
 
 ## 通过条件
 

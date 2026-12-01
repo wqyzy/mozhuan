@@ -38,7 +38,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 修复 9 处相对链接错误。
 - 历史评审文档补 frontmatter。
 - 外部字节保真归档继续豁免 frontmatter 与链接检查。
-- 暂存本轮文件后，增强 validator 通过：42 个必需目录 / 114 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
+- 暂存本轮文件后，增强 validator 通过：42 个必需目录 / 115 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
 
 ## Cocos 编辑器
 
@@ -56,7 +56,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - Debug 包：32 个文件，5,890,245 字节（约 5.62MB）。
 - 构建进程退出码为 36，但构建日志明确完成且产物齐全；stderr 仅有默认参数警告。
 - Release 复验产物同为 32 个文件、约 5.62MB；若全部作为主包则超过 ≤4MB 门禁，需裁引擎模块或分子包。
-- 当前 project.config.json 的 appid 仍为 `testappId`，导入抖音前需替换为正式 AppID。
+- 已通过 `scripts/prepare-bytedance-build.ps1` 将原生项目的正式 AppID `tt92ade4100cde33e202` 写入构建产物。
 
 ## 自动备份
 

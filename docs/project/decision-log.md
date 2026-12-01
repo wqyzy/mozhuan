@@ -424,7 +424,7 @@ tags: [decision, log]
 - 正确 Cocos 平台 ID：`bytedance-mini-game`。
 - 产物：`game/build/bytedance-mini-game/`，启动文件齐全，32 个文件，约 5.62MB。
 - 日志显示构建任务 Finished；进程退出码 36，stderr 仅默认参数警告。
-- 状态：Debug 构建通过；Release 包体、正式 AppID、CLI/预览/真机待完成。
+- 状态：Debug/Release 构建通过；正式 AppID 已写入；主包包体、CLI/预览/真机待完成。
 
 ## 2026-12-01：建立 D 盘第二份备份与每日自动备份
 
