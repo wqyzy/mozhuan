@@ -108,3 +108,4 @@ tags: [validation, remediation, mvp, release-candidate]
 - 终评复核发现剔除脚本留下尾逗号，已修复为 `void 0` 并增加 `node --check` 语法门禁；Release 主包现可正常进入 QuickStart。
 - 炉具与羁绊旧文案已同步到最终数值。
 - 最终 Release：1,882,289 字节；主 JS SHA-256 A90F26B20649711685A2A991550B52158CC2219A692748103EEC3EC9EE9CC697；抖音编译与预览通过，运行时自动化 API 为 undefined。
+- 最终归档：builds/v0.1.0-rc.3/bytedance-mini-game.zip；SHA-256 0B3B41D8374C8F53F0C62E52C543C59D7C2731A9A0888D889D6568AD7E119884；预览 schema https://t.zijieimg.com/i4RURNj4/。
