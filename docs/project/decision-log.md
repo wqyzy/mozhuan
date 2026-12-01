@@ -440,6 +440,15 @@ tags: [decision, log]
 - 远程 main SHA：`58f4d7fbbf4ec6e9446a3f8d45924c097db6b047`。
 - 状态：本地与远程同步。
 
+## 2026-12-01：抖音 CLI、模拟器编译与预览通过
+
+- CLI：`D:\抖音开发者工具\@bytedminiprogram-ide\resources\douyin-ide-skill\douyinide.cmd`。
+- 窗口 ID：3；项目：game/build/bytedance-mini-game。
+- 编译：ok，Console 出现 LoadScene main.scene，无 error 级日志。
+- 预览：二维码已生成并在 IDE 显示，schema 为 https://t.zijieimg.com/i4RLschv/ 。
+- 状态：模拟器链路通过；真机、稳定性、性能与主包包体待完成。
+
+
 
 
 

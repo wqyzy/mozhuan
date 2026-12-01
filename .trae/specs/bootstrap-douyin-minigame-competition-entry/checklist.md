@@ -32,7 +32,8 @@ tags: [checklist, douyin, minigame, competition, furnace-fire]
 - [ ] 正式 game/ 工程初始化
 - [x] bytedance-mini-game debug 空构建
 - [ ] Release 包体 ≤4MB / 总包 ≤20MB
-- [ ] douyinide CLI、抖音编译、预览
+- [x] douyinide CLI、抖音编译、预览
+- [ ] 真机扫码与稳定性验证
 - [ ] iOS + Android 真机链路
 
 ## P0 游戏

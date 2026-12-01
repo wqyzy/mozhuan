@@ -81,6 +81,7 @@ tags: [research, source, manifest, provenance]
 | D030 | docs/project/reviews/20261201-overall-project-review/final-report.md | 项目文档、Git、validator、官方页面 | C | 2026-12-01 整体审查 |
 | D031 | docs/project/reviews/20261201-overall-project-review/implementation-plan.md | D030 与四问题对账 | C | 基线落地实施计划 |
 | D032 | docs/validation/2026-12-01-furnace-fire-baseline-validation.md | Git、validator、Cocos 与构建实测 | A/C | 基线与环境验收记录 |
+| D033 | docs/validation/2026-12-01-douyin-preview-validation.md | douyinide、IDE Console、截图与预览二维码 | A | 抖音编译与预览验收 |
 
 ## 5. 研究状态与冷存登记
 

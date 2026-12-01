@@ -12,7 +12,7 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、预览和真机尚未通过。
+正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、模拟器编译与预览二维码已通过；真机尚未验证。
 
 ## 环境
 

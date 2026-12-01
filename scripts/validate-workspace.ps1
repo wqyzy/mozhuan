@@ -69,7 +69,7 @@ $requiredFiles = @(
   'docs/research/market/README.md','docs/research/competition/README.md',
   'docs/research/competition/2026-11-29-official-rules-verification.md',
   'docs/research/competition/2026-11-29-trae-official-9-directions.jpeg',
-  'scripts/backup-workspace.ps1','scripts/prepare-bytedance-build.ps1','docs/operations/submission-checklist.md','game/README.md','game/package.json','game/project.json','game/tsconfig.json','game/assets/main.scene','game/assets/main.scene.meta','game/assets/README.md.meta','docs/validation/2026-12-01-furnace-fire-baseline-validation.md','docs/project/reviews/20261201-overall-project-review/implementation-plan.md','assets-source/asset-register.md',
+  'scripts/backup-workspace.ps1','scripts/prepare-bytedance-build.ps1','docs/operations/submission-checklist.md','game/README.md','game/package.json','game/project.json','game/tsconfig.json','game/assets/main.scene','game/assets/main.scene.meta','game/assets/README.md.meta','docs/validation/2026-12-01-furnace-fire-baseline-validation.md','docs/validation/2026-12-01-douyin-preview-validation.md','docs/project/reviews/20261201-overall-project-review/implementation-plan.md','assets-source/asset-register.md',
   'assets-source/licenses.md','builds/README.md','scripts/validate-workspace.ps1'
 )
 $allowedRootFiles = @('AGENTS.md','README.md','CLAUDE.md','GEMINI.md','.gitignore')

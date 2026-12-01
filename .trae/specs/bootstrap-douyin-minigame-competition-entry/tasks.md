@@ -40,8 +40,8 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 5.3: bytedance-mini-game debug 空构建（Release 包体待复验）
 
 - [ ] Task 6: 打通抖音链路
-  - [ ] 6.1: 用户安装/更新最新版抖音开发者工具后，修复/验证 douyinide CLI
-  - [ ] 6.2: 抖音开发者工具编译与预览
+  - [x] 6.1: 修复/验证 douyinide CLI（使用 IDE 内置 resources/douyin-ide-skill/douyinide.cmd）
+  - [x] 6.2: 抖音开发者工具编译与预览（窗口 3，二维码已生成）
   - [ ] 6.3: 至少 1 台 iOS + 1 台 Android 真机
   - [ ] 6.4: 生命周期、音频、安全区、包体、性能
 

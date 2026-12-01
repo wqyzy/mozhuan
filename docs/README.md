@@ -55,6 +55,7 @@
 - 2026-11-29-documentation-governance-validation.md：前期资料治理验收记录
 - 2026-11-30-workspace-baseline-validation.md：干净基线与回滚演练验收
 - 2026-12-01-furnace-fire-baseline-validation.md：furnace-fire 基线、文档门禁与 Cocos 环境验收
+- 2026-12-01-douyin-preview-validation.md：抖音 CLI、模拟器编译与预览二维码验收
 
 ## research
 
