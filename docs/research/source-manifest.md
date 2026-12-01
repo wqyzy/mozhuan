@@ -88,6 +88,7 @@ tags: [research, source, manifest, provenance]
 | D037 | docs/operations/trae-evidence/README.md | 官方活动页与参赛门禁 | A/C | TRAE 证据留痕规范 |
 | D038 | docs/project/2026-12-01-q4-closure.md | GitHub、D 盘备份与恢复演练 | A/C | Q4 治理闭环报告 |
 | D039 | docs/project/developer-onboarding.md | AGENTS、STATUS、任务板与工程契约 | C | 开发者上手与每日工作流 |
+| D040 | docs/project/parallel-development-and-sync.md | AGENTS、版本管理、协作规范与自动化现状 | C | 多窗口并行与同步规范 |
 
 ## 5. 研究状态与冷存登记
 

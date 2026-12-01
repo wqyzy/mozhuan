@@ -489,6 +489,14 @@ tags: [decision, log]
 - 标签 `four-questions-closed-2026-12-01` 已推送。
 - 本地与远程同步。
 
+## 2026-12-01：建立多窗口并行开发与会话启动规范
+
+- 三窗口并行使用独立 worktree/clone 与 feature 分支，主集成者统一合并 main。
+- 新增 scripts/start-session.ps1，一键 fetch/pull、validator、STATUS、未完成任务与最近提交。
+- 明确自动同步现状：仅每日备份自动；Git、文档、validator 与冲突处理仍由 Agent 执行。
+- 规范见 [parallel-development-and-sync.md](parallel-development-and-sync.md)。
+
+
 
 
 

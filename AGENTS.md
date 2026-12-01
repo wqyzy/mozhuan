@@ -24,6 +24,7 @@
 
 ## 3. 开始任务前必读
 
+0. 优先运行 `scripts/start-session.ps1`（或等效完成 git fetch/pull、validator、读取 STATUS/任务板/INDEX）；
 1. 本文件 AGENTS.md；
 2. 项目根目录 README.md；
 3. docs/project/directory-standard.md；
@@ -107,6 +108,7 @@
 - 备份频率：每个重要节点提交并推送；每日自动备份；本机第二份备份保留 30 天。
 - 备份必须经过恢复演练；回滚后重新构建和冒烟。
 - 分支策略：main 作为唯一稳定基线；新功能使用 feature/*；子 Agent 不直接写 main，由主 Agent 或用户完成最终集成；单用户默认不使用 worktree，Cocos 编辑器资产保持串行写入。
+- 三个以上聊天窗口并行时，每个窗口使用独立 worktree/clone 与 feature 分支；主集成者统一合并 main，Cocos 资产仍串行写入。
 - 发布候选使用 vX.Y.Z-rc.N，正式版本使用 vX.Y.Z；GDD accepted、P0 锁定且测试/构建/真机门禁通过后进入冻结，冻结后只修缺陷，新增需求进入下一版本。
 - 回滚到最近一个最后已知良好标签；回滚后重新构建和冒烟。
 

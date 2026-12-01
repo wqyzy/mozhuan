@@ -64,7 +64,7 @@ git status --short --branch
 
 ## 3. 每天开始
 
-1. **同步 main**：`git switch main; git pull --ff-only`。
+1. **运行会话启动脚本**：`& .\scripts\start-session.ps1`；脚本会 fetch、main 干净时 pull、跑 validator，并打印 STATUS、未完成任务和最近提交。
 2. **读现在时**：STATUS、任务板、decision-log 末尾、risk-register。
 3. **确认版本**：furnace-fire v0.1 + game-design v0.4；不要把旧皮影文档当基线。
 4. **检查工作树**：保留未提交改动，不覆盖他人文件。

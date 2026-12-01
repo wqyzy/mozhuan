@@ -25,6 +25,7 @@
 - risk-register.md：风险与应对
 - STATUS.md：项目唯一现在时与会话交接
 - developer-onboarding.md：开发者上手指南与每日工作流
+- parallel-development-and-sync.md：多窗口并行开发与项目级同步规范
 - reviews/：项目级评审计划、独立审查与裁决
 - [2026-12-01 整体审查报告](<project/reviews/20261201-overall-project-review/final-report.md>)：正式开发前基线、治理、环境与范围审查
 

@@ -17,6 +17,13 @@ tags: [engineering, collaboration, mcp, fallback, integration]
 - 子 Agent 不直接写 main，由主 Agent 集成。
 - 单用户默认不使用 worktree，编辑器资产保持串行。
 
+## 三窗口并行模式
+
+- 剧情、游戏逻辑、技术调研分别使用独立 worktree/clone 与 feature 分支。
+- 主集成者统一合并 main，Cocos 资产串行写入。
+- 同一工作目录不能同时 checkout 三个分支；共用目录时只能串行写文件。
+- 详细输出与冲突处理见 [多窗口并行开发与项目级同步规范](../project/parallel-development-and-sync.md)。
+
 ## 分支与集成
 
 - main：唯一稳定基线。

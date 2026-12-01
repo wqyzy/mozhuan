@@ -38,6 +38,7 @@
 7. [路线图](<docs/project/roadmap.md>)
 8. [AI 默认工作流](<docs/project/workflow.md>)
 9. [开发者上手指南与每日工作流](<docs/project/developer-onboarding.md>)
+10. [多窗口并行开发与项目级同步规范](<docs/project/parallel-development-and-sync.md>)
 
 ## 目录导航
 
