@@ -15,7 +15,7 @@ tags: [directory, standard]
 只允许以下全局文件和功能目录：
 
 - 文件：AGENTS.md、README.md、CLAUDE.md、GEMINI.md、.gitignore
-- 目录：.workbuddy/、.trae/、docs/、deep-research-reports/、game/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
+- 目录：.workbuddy/、.trae/、docs/、deep-research-reports/、game/、魔砖/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
 
 ## 目录职责
 
@@ -40,6 +40,7 @@ tags: [directory, standard]
 | docs/templates | 可复用文档模板 | 一次性任务文档 |
 | .trae/specs | 多阶段交付规范、任务和验收清单 | 与当前交付无关的临时草稿 |
 | game | Cocos Creator 工程与引擎内资源 | 外部授权原件、比赛材料 |
+| 魔砖 | 抖音原生空白项目与平台冒烟基线 | Cocos 正式工程、临时文件、云资源 |
 | assets-source | 外部原始素材、授权证明、资产台账 | 引擎可直接导入的散落文件 |
 | builds | 导出包、提交版本、校验和 | 临时编译缓存 |
 | scripts | 工作区校验、构建辅助、自动化 | 一次性脚本 |

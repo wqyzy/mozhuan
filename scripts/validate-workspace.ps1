@@ -3,10 +3,11 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $errors = [System.Collections.Generic.List[string]]::new()
+$nativeProject = [char]0x9B54 + [char]0x7816
 
 $requiredDirs = @(
-  '.workbuddy','.trae','.trae/specs','docs','deep-research-reports','docs/project','docs/project/reviews','docs/design','docs/engineering','docs/validation',
-  'docs/design/game-design','docs/design/game-design/versions','docs/design/game-design/versions/v0.1',
+  '.workbuddy','.trae','.trae/specs','docs','deep-research-reports',$nativeProject,'docs/project','docs/project/reviews','docs/design','docs/engineering','docs/validation',
+  'docs/design/game-design','docs/design/game-design/versions','docs/design/game-design/versions/v0.1','docs/design/game-design/versions/v0.3',
   'docs/design/stories','docs/design/stories/shadow-puppet-apprentice','docs/design/stories/shadow-puppet-apprentice/versions',
   'docs/design/stories/shadow-puppet-apprentice/versions/v0.1','docs/design/analysis','docs/design/templates',
   'docs/research','docs/research/competitor','docs/research/tech-stack','docs/research/platform',
@@ -15,6 +16,7 @@ $requiredDirs = @(
 )
 $requiredFiles = @(
   'AGENTS.md','README.md','CLAUDE.md','GEMINI.md','.gitignore','.workbuddy/rules.md',
+  "$nativeProject/project.config.json","$nativeProject/game.json","$nativeProject/game.js","$nativeProject/icon.png",
   'docs/README.md','docs/project/competition-brief.md','docs/project/directory-standard.md',
   'docs/project/document-management.md','docs/project/workflow.md','docs/project/tech-stack.md',
   'docs/project/roadmap.md','docs/project/decision-log.md','docs/project/risk-register.md','docs/project/STATUS.md',
@@ -25,6 +27,10 @@ $requiredFiles = @(
   'docs/design/game-design/versions/v0.1/ui-ux.md','docs/design/game-design/versions/v0.1/art-audio.md',
   'docs/design/game-design/versions/v0.1/acceptance.md','docs/design/game-design/versions/v0.1/changelog.md',
   'docs/design/game-design/versions/v0.1/review.md','docs/design/stories/README.md',
+  'docs/design/game-design/versions/v0.3/meta.md','docs/design/game-design/versions/v0.3/design.md',
+  'docs/design/game-design/versions/v0.3/mechanics.md','docs/design/game-design/versions/v0.3/ui-ux.md',
+  'docs/design/game-design/versions/v0.3/art-audio.md','docs/design/game-design/versions/v0.3/acceptance.md',
+  'docs/design/game-design/versions/v0.3/changelog.md','docs/design/game-design/versions/v0.3/review.md',
   'docs/design/stories/shadow-puppet-apprentice/README.md',
   'docs/design/stories/shadow-puppet-apprentice/versions/v0.1/meta.md',
   'docs/design/stories/shadow-puppet-apprentice/versions/v0.1/story-bible.md',
@@ -56,7 +62,7 @@ $requiredFiles = @(
   'assets-source/licenses.md','builds/README.md','scripts/validate-workspace.ps1'
 )
 $allowedRootFiles = @('AGENTS.md','README.md','CLAUDE.md','GEMINI.md','.gitignore')
-$allowedRootDirs = @('.workbuddy','.trae','docs','deep-research-reports','game','assets-source','builds','scripts','tests','tools','_temp','_archive')
+$allowedRootDirs = @('.workbuddy','.trae','docs','deep-research-reports','game',$nativeProject,'assets-source','builds','scripts','tests','tools','_temp','_archive')
 
 foreach ($dir in $requiredDirs) {
   if (-not (Test-Path -LiteralPath (Join-Path $root $dir) -PathType Container)) {

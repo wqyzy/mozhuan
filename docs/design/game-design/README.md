@@ -14,12 +14,14 @@ tags: [game-design, index, versioning]
 
 ## 当前版本
 
-- [v0.1](<versions/v0.1/meta.md>)：draft，首个可讨论版本。
+- [v0.3](<versions/v0.3/meta.md>)：draft，5 关 + Boss + 每日种子关 + 无尽模式，当前扩展 MVP 基线。
+- [v0.2](<versions/v0.2/meta.md>)：历史 draft，单集 + 改戏三选一 + 影子观众。
+- [v0.1](<versions/v0.1/meta.md>)：历史草稿，老虎机 + 修机关版本，不再作为开发基线。
 
 ## 包含内容
 
 - 核心循环与设计支柱；
-- 打砖块规则、道具、老虎机和 Boss；
+- 打砖块规则、道具、改戏三选一与 Boss；
 - UI/UX、输入、反馈与可访问性；
 - 美术与音频方向；
 - 验收标准；

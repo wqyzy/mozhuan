@@ -24,6 +24,7 @@ tags: [design, story, versioning, archive, governance]
 
 - docs/design/INDEX.md：总索引与当前版本；
 - docs/design/version-management.md：本规范；
+- docs/design/iteration-management.md：设计迭代、MVP 假设与证据驱动修改规范；
 - docs/design/game-design/：游戏设计版本线；
 - docs/design/game-design/versions/<版本号>/：游戏设计版本包；
 - docs/design/stories/<故事ID>/：故事版本线；

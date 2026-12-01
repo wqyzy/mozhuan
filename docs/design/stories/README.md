@@ -14,7 +14,7 @@ tags: [story, index, versioning]
 
 ## 当前故事
 
-- [shadow-puppet-apprentice](<shadow-puppet-apprentice/README.md>)：皮影戏小学徒，当前 v0.1，draft。
+- [shadow-puppet-apprentice](<shadow-puppet-apprentice/README.md>)：皮影戏小学徒，当前 v0.2《第 99 次开演》，draft。
 
 ## 新增故事
 

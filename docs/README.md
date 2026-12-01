@@ -23,6 +23,7 @@
 - risk-register.md：风险与应对
 - STATUS.md：项目唯一现在时与会话交接
 - reviews/：项目级评审计划、独立审查与裁决
+- [2026-12-01 整体审查报告](<project/reviews/20261201-overall-project-review/final-report.md>)：正式开发前基线、治理、环境与范围审查
 
 ## design
 

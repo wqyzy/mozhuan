@@ -14,8 +14,8 @@ tags: [design, gdd, index, versioning]
 
 ## 当前版本
 
-- 游戏设计：[game-design v0.1](<game-design/versions/v0.1/meta.md>)，draft；
-- 剧情：[shadow-puppet-apprentice v0.1](<stories/shadow-puppet-apprentice/versions/v0.1/meta.md>)，draft；
+- 游戏设计：[game-design v0.3](<game-design/versions/v0.3/meta.md>)，draft；
+- 剧情：[shadow-puppet-apprentice v0.2](<stories/shadow-puppet-apprentice/versions/v0.2/meta.md>)，draft，题材待定；
 - 兼容矩阵：[INDEX.md](<INDEX.md>)。
 
 ## 版本规则

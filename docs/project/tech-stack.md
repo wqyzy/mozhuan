@@ -14,12 +14,15 @@ tags: [tech-stack, version]
 
 | 项目 | 选择 | 版本 | 状态 |
 |---|---|---|---|
-| 游戏引擎 | Cocos Creator | 3.8.x，确切版本 TBD | 待安装 |
+| 游戏引擎 | Cocos Creator | 3.8.8 正式版（2025-12-16） | 已安装、已登录、编辑器界面验证通过 |
 | 脚本语言 | TypeScript | 跟随 Cocos Creator | 待确认 |
+| 脚本工具链 | Node.js / npm | 22.19.0 / 10.9.3 | 已安装，满足当前开发需求 |
 | 目标平台 | 抖音小游戏 | bytedance-minigame | 待验证 |
 | 版本控制 | Git | 本机版本 TBD | 已初始化，main 分支；工作树有未提交改动 |
 | 物理 | Cocos 2D 内置物理 | 跟随引擎 | 待确认 |
 | UI | Cocos UI | 跟随引擎 | 允许编辑器配置场景、UI 和动画 |
+| 后端/云 | 不使用抖音云 | 不适用 | MVP 本地单机；service 层预留云适配 |
+| 抖音原生项目 | 空白模板 | 工具版本待记录 | 已创建于 `魔砖/`，AppID 已配置，竖屏 |
 
 ## 辅助栈
 
@@ -43,10 +46,16 @@ tags: [tech-stack, version]
 - 每次升级后运行回归清单，并记录不兼容项。
 - 官方文档链接必须对应当前版本。
 
+## 本机启动注意事项
+
+- 当前 DSH 会话环境带有 `ELECTRON_RUN_AS_NODE=1`，会强制 Cocos Creator 以 Node 模式运行并立即退出。
+- 启动 Cocos 前需仅在子进程中移除该变量，不修改系统或用户环境变量。
+- 直接运行 Creator 首次会提示 Dashboard；使用 `--project <项目路径>` 可打开临时项目并进入登录/编辑器界面。
+
 ## 当前待确认
 
 1. Cocos Creator 3.8 的具体稳定版本。
 2. 抖音开发者工具版本。
-3. Node/TypeScript 工具链版本。
+3. TypeScript 版本跟随 Cocos Creator 3.8.8，安装后确认。
 4. 美术与音频生产工具。
-5. 是否需要后端服务；默认不需要。
+5. 后端服务：已确认 MVP 不需要；未来云开发通过 service adapter 适配。

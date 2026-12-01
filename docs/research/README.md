@@ -29,6 +29,10 @@
 - [L6 打砖块调研](<competitor/2026-11-30-l6-block-breaker-deluxe-research.md>)：版本、机制与版权边界。
 - [跨会话治理调研](<2026-11-30-cross-session-governance-research.md>)：单写入者、备份、回滚与证据规则。
 - [留存与重复可玩性调研摘要](<2026-11-30-addictive-minigame-design-summary.md>)：机制清单与 MVP 修订建议。
+- [剧情玩法社区调研与上瘾机制综合](<2026-11-30-community-ideas-and-addiction-research.md>)：国内外社区点子、竞品证据、抖音平台含义与 28 条可落地点子。
+- [海外打砖块子报告](<2026-11-30-overseas-breakout-research.md>)：现代变体生命周期、社区原声与短局叙事（A）。
+- [国内抖音子报告](<2026-11-30-china-douyin-research.md>)：市场结构、平台机制、案例拆解与用户原声（B）。
+- [机制与叙事子报告](<2026-11-30-mechanics-research.md>)：上瘾机制证据分级、60 秒节奏与 MVP 优先级（C）。
 
 ## 使用规则
 

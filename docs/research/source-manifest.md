@@ -64,12 +64,20 @@ tags: [research, source, manifest, provenance]
 | D013 | docs/research/competitor/2026-11-30-l6-block-breaker-deluxe-research.md | 后台子 Agent 公开资料调研 | C | Motorola L6 原型版本、机制、场景与版权边界 |
 | D014 | docs/research/2026-11-30-cross-session-governance-research.md | 后台子 Agent 官方文档与 GitHub 实践调研 | C | 跨会话 AI 开发治理、备份、回滚与协作规则 |
 | D015 | docs/research/2026-11-30-addictive-minigame-design-summary.md | 深度调研报告与证据包综合 | C | 抖音类小游戏留存机制与《魔砖》MVP 修订建议 |
+| D016 | docs/research/2026-11-30-community-ideas-and-addiction-research.md | 三路调研子报告（A 海外、B 国内、C 机制）与项目既有调研 | C | 剧情玩法社区调研与上瘾机制综合；剧情决策的证据基线 |
+| D017 | docs/design/stories/shadow-puppet-apprentice/versions/v0.2/ | D016、D015、v0.1 故事 | C | 《第 99 次开演》故事版本包（draft） |
+| D018 | docs/design/game-design/versions/v0.2/ | D016、D015、v0.1 设计 | C | 改戏三选一、影子观众、图鉴与 60–90 秒单局的游戏设计包（draft） |
+| D019 | docs/design/analysis/2026-11-30-story-gameplay-deep-design.md | D016、D015、v0.1 设计 | C | 五个候选剧情比较、决策、20 天范围与验证计划 |
+| D020 | docs/research/2026-11-30-overseas-breakout-research.md | 公开商店页、开发者材料、App Store/Reddit 原声 | B/C | 海外子报告归档：54 条去重 URL、50 条证据、19 条社区来源 |
+| D021 | docs/research/2026-11-30-china-douyin-research.md | 抖音官方文档/镜像、DataEye 转述、行业媒体、B站公开页 | B/C | 国内子报告归档：30 条证据、10 条用户原声 |
+| D022 | docs/research/2026-11-30-mechanics-research.md | 学术论文、WHO/国务院/文化部、开发者一手页 | A/B/C | 机制子报告归档：34 条来源，22 条学术/一手 |
 
 ## 5. 研究状态与冷存登记
 
 | ID | current_path | status | storage_tier | freshness | citable | byte_exact | last_verified_at |
 |---|---|---|---|---|---|---|---|
 | D015 | docs/research/2026-11-30-addictive-minigame-design-summary.md | accepted | warm | volatile | true | false | 2026-11-30 |
+| D016 | docs/research/2026-11-30-community-ideas-and-addiction-research.md | draft | warm | volatile | true | false | 2026-11-30 |
 | R015 | deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/report.html | accepted | warm | volatile | true | false | 2026-11-30 |
 | R016 | deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/stitched.md | accepted | warm | volatile | true | false | 2026-11-30 |
 
@@ -87,3 +95,30 @@ tags: [research, source, manifest, provenance]
 - 项目内部衍生文档不强行保持字节一致，但必须保留来源、证据等级和修改日期。
 - 总结不得强于完整报告；gap、partial 和待验证项必须保留。
 - 多份同源 AI 衍生文档不能互相背书为“多方一致”。
+
+## 8. 2026-11-30 剧情玩法调研新增外部来源
+
+> 本节只登记本轮实际引用、可复核的关键来源；完整来源清单见三份子报告。社区原声为自选择样本，不作为整体玩家比例。
+
+| ID | 来源 | URL | 类型 | 证据等级 | 用于 |
+|---|---|---|---|---|---|
+| S001 | 抖音开放平台·侧边栏复访能力技术指南 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/open-capacity/sidebar-capacity/Introduction-for-tech | 官方文档（正文 SPA 未获取，用公开镜像补充） | A/B | 侧边栏必接、次留/7 留定位 |
+| S002 | 抖音开放平台·推荐流复访版 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/feed/minigame-feedpush-setting-guide | 官方文档（SPA 未获取，检索条文） | A/B | "以游戏内高价值信息召回" |
+| S003 | 抖音开放平台·订阅消息 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/introduce | 官方文档 | A | 订阅能力与禁止诱导 |
+| S004 | 抖音开放平台·分享能力 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/ability/gain-user/retweet | 官方文档（SPA 未获取，检索条文） | A/B | 分享类型与素材审核 |
+| S005 | 抖音开放平台·激励视频 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/ad/incentive-ads | 官方文档（SPA 未获取，检索条文） | A/B | 视频广告暂停 JS、误触红线 |
+| S006 | 抖音未成年人游戏时段公告 | https://developer.open-douyin.com/forum/bulletin/post/612ef9e02ec6ae11f4a3e47d | 官方公告（2021） | A | 未成年人时段与实名 |
+| S007 | 国务院《未成年人网络保护条例》 | https://www.gov.cn/zhengce/zhengceku/202310/content_6911289.htm | 法规 | A | 防沉迷与诱导沉迷红线 |
+| S008 | 罗斯基《超能下蛋鸭》分析 | https://news.qq.com/rain/a/20250825A096EH00 | 行业媒体 | B | 弹球+RPG 的榜位与机制 |
+| S009 | 36氪《羊了个羊》制作人采访 | https://www.36kr.com/p/1917270720389124 | 行业媒体（单方口径） | B | 0.1% 通关、7 格、地区榜、复活广告 |
+| S010 | 第一财经《羊了个羊》制作人采访 | https://m.yicai.com/news/101677008.html | 行业媒体（单方口径） | B | 早期正常关卡留存约 20%、抖音个位数 |
+| S011 | 游侠《抓大鹅》攻略 | https://m.ali213.net/news/gl2403/1342445.html | 攻略站 | C | 7 格暂存、颠锅、村子排名 |
+| S012 | LIGHT GAME《砖块破坏王者》拆解 | https://www.lightgame.cc/game/douyin-df49f578c5.html | 第三方 AI 拆解站 | C | 抖音畅销榜尾部、长线常驻 |
+| S013 | Apple App Store《Bricks Ball Crusher》 | https://apps.apple.com/us/app/bricks-ball-crusher/id1473232934 | 商店页 | A | 10000+ 关卡、200+ 技能球、rescue 主题 |
+| S014 | Apple Ads《Bricks Breaker Quest》案例 | https://ads.apple.com/app-store/success-stories/bricks-breaker-quest | 平台案例（自述） | A | 2017 上架、18 个月下载增长超 10 倍 |
+| S015 | Meta 视频广告最佳实践 | https://www.facebook.com/business/news/video-ad-best-practices | 平台官方 | A | 前几秒讲故事 |
+| S016 | TikTok 创意最佳实践 | https://ads.tiktok.com/resources/help/article/creative-best-practices | 平台官方 | A | 3 秒命题、6 秒钩子 |
+| S017 | Unity 可玩广告最佳实践 | https://docs.unity.com/en-us/user-acquisition/creatives/best-practices/playable | 平台官方 | A | 首帧可操作、无 Logo、3–5 秒懂 |
+| S018 | Reddit r/BallzTheGame 玩家帖 | https://www.reddit.com/r/BallzTheGame/comments/gskpep/im_completely_obsessed_with_this_game/ | 社区（public-web 摘录） | C | "放松、不用全神贯注、看数字下降" |
+| S019 | Reddit r/MobileGaming 玩家帖 | https://www.reddit.com/r/MobileGaming/comments/1ocf6os/been_casually_playing_bricks_n_balls_for_about_12/ | 社区（public-web 摘录） | C | 卡关数周、排行榜 36 年、删除 |
+| S020 | B站打砖块相关视频（多条） | https://www.bilibili.com/video/BV1hB4y1M7va/ 等 | 社区（标题/简介） | C | 压力、Boss、11 分钟通关、解压、反怀旧 |
