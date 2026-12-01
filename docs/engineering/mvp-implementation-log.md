@@ -87,6 +87,9 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - [x] 固定种子全章节探针完成：5 订单全部 clear，章节完成，上元灯器解锁，后续改炉 4 选 1。
 - [x] 修复 Cocos Set 展开编译问题，并新增 `scripts/check-cocos-compat.mjs` 回归门禁。
 - [x] 核心规则修复：多球末球才扣血、0.8 秒重生、炭屏 12 秒、掉落 6 砖保底/上限 2/10 秒寿命、增益暂停与 activeBuffs 快照；65/65 测试通过。
+- [x] 白热超载：炉热积攒、8 秒穿透/提速/双倍分数/双倍掉落；砖阵扩容至 40–50 块；75/75 测试通过。
+- [x] 评审整改：竖直死循环、Boss 阶段/计时、炉具矩阵、卡牌代价、QuickStart、HUD/砖型、触控/安全区、质量文案、重开/设置/分享、账本上限；82/82 测试通过。
+- [x] Release 硬化：真实 AppID、自动化 API 缺席、构建 SHA-256 与 v0.1.0-rc.1 归档。
 - [ ] iOS/Android 真机矩阵、30 分钟稳定性与 5 人盲测。
 
 ## 6. 验证证据
@@ -96,6 +99,9 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - [候选版证据目录](../validation/evidence/2026-12-01-mvp-candidate/)
 - [核心规则修复验证记录](../validation/2026-12-01-core-rules-repair-validation.md)
 - [规则修复证据目录](../validation/evidence/2026-12-01-core-rules-repair/)
+- [体验升级验证记录](../validation/2026-12-02-mvp-experience-upgrade-validation.md)
+- [评审整改验证记录](../validation/2026-12-02-mvp-remediation-validation.md)
+- [整改证据目录](../validation/evidence/2026-12-02-mvp-remediation/)
 
 ## 7. 已知边界
 

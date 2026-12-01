@@ -508,6 +508,16 @@ tags: [decision, log]
 - 状态：核心规则修复完成，下一轮进入打砖块视觉与打击感优化。
 - 证据：[核心规则修复验证记录](../validation/2026-12-01-core-rules-repair-validation.md)。
 
+## 2026-12-02：白热超载体验升级与评审整改
+
+- 新增白热超载签名机制、40–50 砖阵、粒子/拖尾/震屏、炉热与增益 HUD。
+- 独立评审与复评确认竖直死循环、Boss 阶段/计时、炉具 dominance、卡牌纯收益、Release API 外露等问题。
+- 完成 R01–R18 整改：最小水平速度、Boss 计时、炉具矩阵、卡牌代价、QuickStart、HUD/砖型、触控/安全区、质量文案、重开/设置/分享、账本上限与契约同步。
+- 82 项测试、架构、Cocos 兼容、TypeScript、Debug/Release 构建与抖音编译通过；Release 使用真实 AppID，自动化 API 缺席。
+- 归档 v0.1.0-rc.1，主包 1,884,595 字节，SHA-256 已记录。
+- 状态：整改完成，等待独立终评；真机矩阵、30 分钟稳定性、20 次切换、5 人盲测仍未完成。
+- 证据：[评审整改验证记录](../validation/2026-12-02-mvp-remediation-validation.md)。
+
 
 
 
