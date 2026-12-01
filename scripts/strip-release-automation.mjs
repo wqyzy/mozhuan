@@ -8,7 +8,7 @@ let text = await fs.readFile(bundlePath, "utf8");
 const call = "this.exposeAutomation(),";
 const destroy = "this.automationExposed&&this.removeAutomation()";
 text = text.replace(call, "");
-text = text.replace(destroy, "");
+text = text.replace(destroy, "void 0");
 
 const startMarker = ",a.removeAutomation=function(){";
 const endMarker = ",n}(o))||b);";

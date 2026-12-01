@@ -2,5 +2,6 @@
   "build": "Release",
   "automationApiType": "undefined",
   "staticMarkers": "absent",
+  "jsSyntax": "pass",
   "result": "pass"
 }

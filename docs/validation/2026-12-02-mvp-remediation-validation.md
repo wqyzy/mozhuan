@@ -105,5 +105,6 @@ tags: [validation, remediation, mvp, release-candidate]
 - R10：新增 scripts/strip-release-automation.mjs，对 Release 主包做构建期剔除；静态门禁确认无 __furnaceFireAutomation__/__FURNACE_FIRE_AUTOMATION__。
 - R14：按钮最小高度由 88 提升到 96 设计单位，360dp 设备理论约 48dp。
 - R09：Release 清存档后 QuickStart 截图已补。
-- 最终 Release：1,882,224 字节；主 JS SHA-256 740A33414886F70E4A374D9C03CAA87C20E119594B27B889DC2C819D7D558EC1；抖音编译通过，运行时自动化 API 为 undefined。
-- 最终归档：builds/v0.1.0-rc.2/bytedance-mini-game.zip；SHA-256 788890E6B1DE6C6FB3F0320B684109AE596C7E8F1A9BF9E562EE8820C0B96E2F。
+- 终评复核发现剔除脚本留下尾逗号，已修复为 `void 0` 并增加 `node --check` 语法门禁；Release 主包现可正常进入 QuickStart。
+- 炉具与羁绊旧文案已同步到最终数值。
+- 最终 Release：1,882,289 字节；主 JS SHA-256 A90F26B20649711685A2A991550B52158CC2219A692748103EEC3EC9EE9CC697；抖音编译与预览通过，运行时自动化 API 为 undefined。

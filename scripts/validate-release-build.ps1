@@ -22,6 +22,8 @@ $mainJs = Join-Path $BuildRoot "assets\main\index.js"
 if (-not (Test-Path -LiteralPath $mainJs)) { throw "Main JS missing: $mainJs" }
 $mainHash = (Get-FileHash -LiteralPath $mainJs -Algorithm SHA256).Hash
 $mainText = Get-Content -LiteralPath $mainJs -Raw -Encoding UTF8
+& node --check $mainJs
+if ($LASTEXITCODE -ne 0) { throw "Release main JS syntax check failed." }
 if ($mainText.Contains('__FURNACE_FIRE_AUTOMATION__') -or $mainText.Contains('__furnaceFireAutomation__')) {
   throw 'Release bundle contains automation API markers; build-time stripping is required.'
 }

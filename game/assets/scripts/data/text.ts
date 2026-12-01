@@ -71,10 +71,10 @@ export const MVP_TEXT = {
   "sys.tool.none": "不带炉具",
   "sys.tool.back": "换张订单",
   "sys.tool.entry": "{name}\n得：{benefit}\n失：{cost}",
-  "tool.split-hammer.benefit": "碰挡板时分裂 1 个余火球",
-  "tool.split-hammer.cost": "挡板宽度 -15%",
-  "tool.gold-chisel.benefit": "夹灰砖 1 击可破",
-  "tool.gold-chisel.cost": "普通杂质砖需 2 击",
+  "tool.split-hammer.benefit": "每 2.5 秒碰挡板分裂 1 个余火球，最多 4 球",
+  "tool.split-hammer.cost": "球速 -50%；挡板宽度 -50%",
+  "tool.gold-chisel.benefit": "夹灰砖与普通砖均 1 击",
+  "tool.gold-chisel.cost": "普通砖不掉落",
   "tool.official-mold.benefit": "从 3 个砖阵中选 1 个",
   "tool.official-mold.cost": "本局没有落物",
   "tool.bellows.benefit": "球速 -15%，连击窗口 +1 秒",
@@ -134,7 +134,7 @@ export const MVP_TEXT = {
   "sys.codex.bondActive": "上元灯器已激活：改炉卡从三选一变四选一",
 
   "bond.shangyuan-lamps.name": "上元灯器",
-  "bond.shangyuan-lamps.description": "集齐三件灯器，请帮手加入改炉卡池；只多一个组合位，不给数值。",
+  "bond.shangyuan-lamps.description": "集齐三件灯器，请帮手加入改炉卡池；羁绊只加组合位，第 4 张卡有独立收益与代价。",
 
   "sys.boss.intro.title": "护盾将尽 · 钟心现",
   "sys.boss.intro.phase1": "第一阶段 · 破盾",
