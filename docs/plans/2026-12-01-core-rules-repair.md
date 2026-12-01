@@ -1,3 +1,13 @@
+---
+title: 核心规则修复实施计划
+status: active
+owner: AI
+created: 2026-12-01
+updated: 2026-12-01
+source: 核心规则修复设计与用户确认
+tags: [plan, gameplay, rules, mvp]
+---
+
 # Core Rules Repair Implementation Plan
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
