@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "checked": {
+    "core": 7,
+    "services": 3,
+    "data": 2
+  },
+  "errors": []
+}

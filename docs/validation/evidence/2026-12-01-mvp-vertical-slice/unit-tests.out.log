@@ -1,0 +1,63 @@
+✔ corrupt JSON falls back to an initial save with an explainable diagnostic (3.8348ms)
+✔ v1 migration is additive and preserves historical progress (0.8232ms)
+✔ future and invalid root schemas restore initial data with diagnostics (0.4218ms)
+✔ duplicate roundId is idempotent for coins, codex and ledger (3.2939ms)
+✔ different rounds accumulate rewards and failed deliveries still add codex progress (0.944ms)
+✔ round results use codex id and record best elapsed time (0.4539ms)
+(node:1924) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ sanitize cleans NaN, negative and malformed values while retaining valid fields (1.1026ms)
+✔ serialize omits diagnostics and deserialize restores a clean save (0.6181ms)
+✔ content validation checks duplicate ids, versions, finite numbers and references (2.0103ms)
+✔ content validation supports optional references and rejects negative configured minima (1.3644ms)
+✔ content validation consumes one-shot iterable reference ids only once (0.5586ms)
+✔ local platform uses memory by default and supports save/load/clear (0.8247ms)
+✔ local platform can inject localStorage and exposes controllable fake services (0.5871ms)
+✔ local lifecycle listeners fire and unbind independently (0.3625ms)
+✔ missing Douyin API safely degrades with explicit storage errors and diagnostics (2.7533ms)
+✔ Douyin adapter writes and reads storage and unbinds lifecycle listeners (0.771ms)
+✔ grade thresholds match v0.4 contract (1.4952ms)
+✔ successful clear with no bonuses is at least good (0.5979ms)
+✔ failure produces coarse grade and half price (0.4953ms)
+✔ orders, tools and cards have unique ids (1.9008ms)
+✔ seeded random is deterministic (0.4142ms)
+✔ geometry helpers detect circle-rect overlap (0.3211ms)
+(node:16284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ content rows are versioned and model re-exports the same arrays (2.4876ms)
+✔ high metrics still lock failed delivery to coarse before half pricing (1.4666ms)
+✔ NaN and invalid numeric inputs degrade to finite coarse settlement (0.5294ms)
+✔ quality ratios clamp and grade multipliers remain deterministic (0.3012ms)
+✔ v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges (0.9646ms)
+✔ swept collision reports contact normal and separates current overlap (0.7564ms)
+(node:22040) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps (5.1778ms)
+✔ 90 seconds freezes score; 120 seconds fails with coarse half-price settlement (63.687ms)
+✔ Choice pauses physics and clock for three seconds then defaults to the first card (42.4958ms)
+✔ all three card effects apply and only Choice accepts a card (1.1761ms)
+✔ 2HP brick takes one hit per fixed tick across physics substeps (0.7978ms)
+✔ same seed and same commands produce identical snapshots, render state and events (31.9714ms)
+✔ four tools change the intended rule and tradeoff (0.7132ms)
+✔ rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six (0.4634ms)
+(node:19788) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ render state and snapshot are read-only copies and illegal commands do not change state (0.6805ms)
+✔ boss flow exposes BossIntro and Boss and core destruction clears the round (0.9802ms)
+✔ light-hook round is winnable within 90 seconds with a non-degenerate paddle policy (47.8224ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.2544
