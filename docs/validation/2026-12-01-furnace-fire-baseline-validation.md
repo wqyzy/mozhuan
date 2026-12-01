@@ -17,6 +17,9 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 干净克隆：通过。
 - 克隆后 validator：37 目录 / 84 文件 / 13 根目录。
 - 私有远程：未配置，待用户提供 GitHub URL。
+- 基线提交：`80d5316 feat: establish furnace-fire executable baseline`。
+- 基线标签：`furnace-fire-baseline-v0.1`。
+- 最终干净克隆 validator：通过（42 目录 / 112 文件 / 13 根目录）。
 
 ## 设计基线
 
