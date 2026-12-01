@@ -56,6 +56,8 @@ tags: [validation, remediation, mvp, release-candidate]
 | Release 自动化 API | undefined |
 | Release 主包 | 1,884,595 字节，约 1.80MiB |
 | 主 JS SHA-256 | 30B162FF5170927D157B30E74B3EA3100C89555A627DE004364F6EFFDE2D8FD3 |
+| 归档包 | builds/v0.1.0-rc.1/bytedance-mini-game.zip |
+| 归档包 SHA-256 | 93650A722B647033860C9DF0380BDF29F1C5984C5A68A69D19D2CE25CF6B76E3 |
 
 证据：
 
