@@ -76,7 +76,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 8D.2: 打击感、HUD、道具与 Boss 表现
   - [x] 8D.3a: 隔离综合评审与复评完成，形成必改清单
   - [x] 8D.3b: 按评审意见修改后独立终评
-  - [x] 8D.4: 完成 v0.1.0-rc.2 发布候选归档
+  - [x] 8D.4: 完成 v0.1.0-rc.3 发布候选归档
   - [ ] 8D.5: 真机矩阵、稳定性、盲测与正式素材门禁
 
 - [ ] Task 8: 完成灰盒

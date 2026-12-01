@@ -527,6 +527,14 @@ tags: [decision, log]
 - 状态：代码与 Release 门禁收口；真机、30 分钟稳定性、20 次切换、5 人盲测与正式素材仍待完成。
 - 证据：[终评报告](reviews/20261202-mvp-comprehensive/final-review.md)、[整改验证记录](../validation/2026-12-02-mvp-remediation-validation.md)。
 
+## 2026-12-02：修复 Release 剔除语法并完成 rc.3 独立复核
+
+- 终评复核发现自动化剔除留下尾逗号，导致 rc.2 主包语法损坏；已修复为 void 0，并增加 node --check 门禁。
+- 炉具与羁绊旧文案同步到最终数值；预览配置改为 UTF-8 无 BOM。
+- v0.1.0-rc.3：1,882,289 字节，主 JS SHA-256 A90F26B20649711685A2A991550B52158CC2219A692748103EEC3EC9EE9CC697；82/82 测试、11/11 JS 语法、静态自动化标记 0、ZIP 对账与真实 QuickStart 截图通过。
+- 状态：代码与 Release 产物通过独立复核；剩余 R03 真机/稳定性/生命周期 P0 与 R11 正式资产 P1。
+- 证据：[rc.3 最终复核](reviews/20261202-mvp-comprehensive/final-recheck.md)、[评审迭代总结](reviews/20261202-mvp-comprehensive/final-summary.md)。
+
 
 
 
