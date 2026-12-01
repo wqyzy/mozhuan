@@ -38,7 +38,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 修复 9 处相对链接错误。
 - 历史评审文档补 frontmatter。
 - 外部字节保真归档继续豁免 frontmatter 与链接检查。
-- 暂存本轮文件后，增强 validator 通过：42 个必需目录 / 116 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
+- 四大问题收口后，增强 validator 通过：42 个必需目录 / 121 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
 
 ## Cocos 编辑器
 
@@ -65,6 +65,12 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 保留策略：30 天。
 - Windows 计划任务：`DouyinMinigameCompetition-DailyBackup`，每天 23:30。
 - 首次备份：成功，robocopy exit 1（有文件复制，无失败）。
+
+## 恢复演练
+
+- 源备份：`D:\ccproject\douyin-minigame-competition-backups\2026-12-01-125716`。
+- 恢复提交：`ce39b158b4780b81deefaf106fa9138e05653398`。
+- 恢复后 validator：42 目录 / 120 文件 / 13 根目录，通过。
 
 ## 待办
 

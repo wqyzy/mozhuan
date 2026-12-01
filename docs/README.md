@@ -19,6 +19,7 @@
 - 2026-11-30-q1-technical-framework-minutes.md：问题 1，技术框架与并行协作
 - 2026-11-30-q2-development-readiness-minutes.md：问题 2，整体开发构成准备度
 - 2026-12-01-q2-closure.md：Q2 七项准备度闭环报告
+- 2026-12-01-q4-closure.md：Q4 跨会话治理闭环报告
 - 2026-11-30-q3-mvp-definition-minutes.md：问题 3，最小 MVP 定义
 - 2026-11-30-q4-cross-session-governance-minutes.md：问题 4，成功项目调研与跨会话治理
 - risk-register.md：风险与应对

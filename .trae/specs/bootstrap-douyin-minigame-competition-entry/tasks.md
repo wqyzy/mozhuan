@@ -10,7 +10,14 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
 
 # Tasks
 
-> 当前基线：furnace-fire v0.1 + game-design v0.4 draft。标记完成前必须保存证据；需要用户操作或决策的事项不得由 AI 代替确认。
+> 当前基线：furnace-fire v0.1 + game-design v0.4 active。标记完成前必须保存证据；需要用户操作或决策的事项不得由 AI 代替确认。
+
+## 四大问题收口
+
+- [x] Q1 技术框架与并行模型：接口契约、MCP 回退、集成频率与平台链路已验证
+- [x] Q2 开发准备度：七项准备度重审完成，执行期门禁移入 Backlog
+- [x] Q3 MVP 定义：furnace-fire v0.1 + game-design v0.4 active
+- [x] Q4 跨会话治理：GitHub、D 盘备份、每日自动备份与恢复演练通过
 
 - [x] Task 1: 核验官方比赛规则并补全比赛简报
   - [x] 1.1: 官方名称、双轨、9 方向、截止时间、提交物、评选维度已核验

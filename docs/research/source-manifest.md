@@ -86,6 +86,7 @@ tags: [research, source, manifest, provenance]
 | D035 | docs/engineering/collaboration-model.md | AGENTS 与 Q1 纪要 | C | 多会话协作与 MCP 回退规范 |
 | D036 | docs/project/2026-12-01-q2-closure.md | Q2 七项对账与平台实测 | A/C | Q2 准备度闭环报告 |
 | D037 | docs/operations/trae-evidence/README.md | 官方活动页与参赛门禁 | A/C | TRAE 证据留痕规范 |
+| D038 | docs/project/2026-12-01-q4-closure.md | GitHub、D 盘备份与恢复演练 | A/C | Q4 治理闭环报告 |
 
 ## 5. 研究状态与冷存登记
 

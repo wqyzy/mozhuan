@@ -10,6 +10,8 @@ tags: [roadmap, furnace-fire, mvp]
 
 # 项目路线图
 
+> 2026-12-01：四大问题已全部闭环，项目进入开发执行期。
+
 ## 当前基线
 
 - 故事：furnace-fire v0.1 / draft。

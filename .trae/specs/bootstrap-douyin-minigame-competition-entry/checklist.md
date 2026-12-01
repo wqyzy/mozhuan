@@ -10,6 +10,13 @@ tags: [checklist, douyin, minigame, competition, furnace-fire]
 
 # Checklist
 
+## 四大问题
+
+- [x] Q1 技术框架与并行模型闭环
+- [x] Q2 开发准备度闭环
+- [x] Q3 MVP 定义闭环
+- [x] Q4 跨会话治理闭环
+
 ## 规则与基线
 
 - [x] 官方比赛口径已核验；未明确项保持 TBD

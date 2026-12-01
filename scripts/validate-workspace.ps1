@@ -20,7 +20,7 @@ $requiredFiles = @(
   'docs/README.md','docs/project/competition-brief.md','docs/project/directory-standard.md',
   'docs/project/document-management.md','docs/project/workflow.md','docs/project/tech-stack.md',
   'docs/project/roadmap.md','docs/project/decision-log.md','docs/project/risk-register.md','docs/project/STATUS.md',
-  'docs/project/2026-12-01-q2-closure.md','docs/operations/trae-evidence/README.md',
+  'docs/project/2026-12-01-q2-closure.md','docs/project/2026-12-01-q4-closure.md','docs/operations/trae-evidence/README.md',
   'docs/project/reviews/20261130-project-management-optimization/final-report.md',
   'docs/design/game-design-document.md','docs/design/INDEX.md','docs/design/version-management.md',
   'docs/design/game-design/README.md','docs/design/game-design/versions/v0.1/meta.md',
