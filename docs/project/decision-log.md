@@ -453,6 +453,22 @@ tags: [decision, log]
 - 用户扫描预览二维码，确认《炉火不熄》空场景可正常打开，无报错。
 - 结论：首次真机启动门禁通过；稳定性、性能与完整真机矩阵待完成。
 
+## 2026-12-01：Q1 技术框架与并行模型闭环
+
+- 正式 Cocos 工程、Cocos 构建、抖音 CLI/模拟器编译通过。
+- 接口契约见 [interface-contract.md](../engineering/interface-contract.md)。
+- MCP 回退与集成频率见 [collaboration-model.md](../engineering/collaboration-model.md)。
+- 结论：Q1 闭环。
+
+## 2026-12-01：Q2 开发准备度闭环
+
+- 七项准备度按 furnace-fire v0.1 + game-design v0.4 重新对账。
+- 正式工程、Cocos 构建、抖音 CLI/编译/预览与首次真机启动通过。
+- 视觉样张、灰盒、真机稳定性、包体优化与 TRAE 证据采集移入开发 Backlog。
+- 结论：Q2 作为正式开发前准备度闭环。
+
+
+
 
 
 

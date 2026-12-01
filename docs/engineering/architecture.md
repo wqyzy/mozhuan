@@ -37,6 +37,11 @@ tags: [engineering, architecture, typescript, cocos]
 
 类型与事件定义见 [game-design v0.4/data-contracts.md](../design/game-design/versions/v0.4/data-contracts.md)。
 
+## 接口与协作
+
+- [工程接口与集成契约](<interface-contract.md>)
+- [多会话协作与 MCP 回退规范](<collaboration-model.md>)
+
 ## 云开发适配边界
 
 MVP 不使用云；存储、身份、排行榜、配置、分析通过 service 接口隔离。未来云实现新增 adapter，不改 gameplay。

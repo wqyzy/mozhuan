@@ -82,6 +82,10 @@ tags: [research, source, manifest, provenance]
 | D031 | docs/project/reviews/20261201-overall-project-review/implementation-plan.md | D030 与四问题对账 | C | 基线落地实施计划 |
 | D032 | docs/validation/2026-12-01-furnace-fire-baseline-validation.md | Git、validator、Cocos 与构建实测 | A/C | 基线与环境验收记录 |
 | D033 | docs/validation/2026-12-01-douyin-preview-validation.md | douyinide、IDE Console、截图与预览二维码 | A | 抖音编译与预览验收 |
+| D034 | docs/engineering/interface-contract.md | game-design v0.4 与工程验证 | C | 工程接口与集成契约 |
+| D035 | docs/engineering/collaboration-model.md | AGENTS 与 Q1 纪要 | C | 多会话协作与 MCP 回退规范 |
+| D036 | docs/project/2026-12-01-q2-closure.md | Q2 七项对账与平台实测 | A/C | Q2 准备度闭环报告 |
+| D037 | docs/operations/trae-evidence/README.md | 官方活动页与参赛门禁 | A/C | TRAE 证据留痕规范 |
 
 ## 5. 研究状态与冷存登记
 

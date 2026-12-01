@@ -87,5 +87,7 @@ tags: [meeting-minutes, q1, technical-framework, architecture]
 - 主栈锁定 Cocos Creator 3.8.8 + TypeScript + bytedance-minigame。
 - v0.4 已定义 GameState、GameCommand、GameEvent、SaveData 与 PlatformPort 草案，见 [data-contracts.md](../design/game-design/versions/v0.4/data-contracts.md)。
 - 逻辑/表现分离、编辑器资产单写入者、service 适配层保持不变。
-- 待工程化验证：正式 game/ 工程中的接口落位、MCP 回退、实际集成频率。
+- 正式 game/ 工程、Cocos 构建与抖音模拟器编译已验证。
+- 接口契约、MCP 回退链与集成频率已写入 [interface-contract.md](../engineering/interface-contract.md) 和 [collaboration-model.md](../engineering/collaboration-model.md)。
+- 结论：Q1 闭环。
 - 跨会话备份、回滚和项目管理制度，归问题 4。

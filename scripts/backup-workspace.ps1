@@ -44,7 +44,11 @@ $manifest = @(
   "retention_days=$RetentionDays",
   "robocopy_exit=$copyExit"
 )
-$manifest | Set-Content -LiteralPath (Join-Path $destination "backup-manifest.txt") -Encoding UTF8
+$tempDir = Join-Path $destination "_temp"
+New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
+$sourceTempReadme = Join-Path $SourceRoot "_temp\README.md"
+if (Test-Path -LiteralPath $sourceTempReadme) { Copy-Item -LiteralPath $sourceTempReadme -Destination (Join-Path $tempDir "README.md") -Force }
+$manifest | Set-Content -LiteralPath (Join-Path $tempDir "backup-manifest.txt") -Encoding UTF8
 $destination | Set-Content -LiteralPath (Join-Path $BackupRoot "latest.txt") -Encoding UTF8
 
 $cutoff = (Get-Date).AddDays(-$RetentionDays)
