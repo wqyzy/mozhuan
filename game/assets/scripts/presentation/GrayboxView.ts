@@ -2,6 +2,7 @@ import {
   Color,
   Graphics,
   Input,
+  input,
   Label,
   Node,
   Size,
@@ -90,17 +91,17 @@ export class GrayboxView {
     this.uiRoot = new Node("UIRoot");
     this.uiRoot.parent = this.world;
 
-    root.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    root.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    root.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    root.on(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
+    input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
+    input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
+    input.on(Input.EventType.TOUCH_END, this.onTouchEnd, this);
+    input.on(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
   }
 
   destroy(): void {
-    this.root.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
-    this.root.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
-    this.root.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
-    this.root.off(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
+    input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
+    input.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
+    input.off(Input.EventType.TOUCH_END, this.onTouchEnd, this);
+    input.off(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
     this.world.removeFromParent();
   }
 
@@ -339,8 +340,13 @@ export class GrayboxView {
 
   private onTouchMove(event: any): void {
     const pointerId = event.pointerId ?? 0;
-    if (this.activePointerId !== pointerId) return;
     const x = this.toWorldX(event);
+    if (this.activePointerId === null) {
+      this.activePointerId = pointerId;
+      this.lastPointerX = x;
+      return;
+    }
+    if (this.activePointerId !== pointerId) return;
     const deltaX = x - this.lastPointerX;
     this.lastPointerX = x;
     if (Math.abs(deltaX) > 0.01) {
@@ -360,9 +366,10 @@ export class GrayboxView {
   }
 
   private toWorldX(event: any): number {
-    const ut = this.world.getComponent(UITransform);
-    if (!ut) return 0;
-    const local = ut.convertToNodeSpaceAR(event.getLocation());
-    return local.x;
+    const location = event.getLocation();
+    const visible = view.getVisibleSize();
+    const scale = Math.min(visible.width / 720, visible.height / 1280);
+    const x = (location.x - visible.width / 2) / scale;
+    return Number.isFinite(x) ? x : 0;
   }
 }

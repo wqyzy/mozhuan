@@ -55,6 +55,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 8A.3: 配置校验、存档迁移与 PlatformPort
   - [x] 8A.4: Cocos 表现层与灯钩订单完整探针（83.617 秒）
   - [x] 8A.5: 39 项测试、架构门禁、Cocos 构建与抖音编译
+  - [x] 8A.7: 挡板触摸修复，Release 滑动后 X 0→280
   - [ ] 8A.6: iOS/Android 真机矩阵与 30 分钟稳定性
 
 - [ ] Task 8: 完成灰盒

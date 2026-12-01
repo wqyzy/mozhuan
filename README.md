@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，首个 MVP 垂直切片已完成。** 独立工作树 `feature/mvp-framework` 已通过 39 项测试、Cocos 构建、抖音模拟器真实点击与灯钩订单完整探针；Release 主包约 1.83MB。真机矩阵、稳定性与盲测待完成。
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，首个 MVP 垂直切片已完成。** 独立工作树 `feature/mvp-framework` 已通过 39 项测试、Cocos 构建、抖音模拟器真实点击、挡板滑动与灯钩订单完整探针；Release 主包约 1.83MB。剧情使用首章基础设定与部分文本，外部素材尚未导入；真机矩阵、稳定性与盲测待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段

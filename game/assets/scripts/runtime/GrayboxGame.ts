@@ -17,6 +17,7 @@ const { ccclass } = _decorator;
 
 interface AutomationApi {
   getState(): SimulationSnapshot | null;
+  getRenderState(): GrayboxRenderState | null;
   startOrder(orderId: string, toolId?: string, layoutId?: string): void;
   chooseCard(cardId: string): void;
   returnToShop(): void;
@@ -187,6 +188,7 @@ export class GrayboxGame extends Component {
   private exposeAutomation(): void {
     const api: AutomationApi = {
       getState: () => this.simulation?.snapshot ?? null,
+      getRenderState: () => this.simulation?.getRenderState() ?? null,
       startOrder: (orderId, toolId, layoutId) => this.handleCommand({ type: "START_ROUND", orderId, toolId, layoutId }),
       chooseCard: (cardId) => this.handleCommand({ type: "CHOOSE_CARD", cardId }),
       returnToShop: () => this.handleCommand({ type: "RETURN_TO_SHOP" }),
@@ -204,7 +206,7 @@ export class GrayboxGame extends Component {
           }
           this.simulation.advance(1 / 60);
           this.processEvents();
-          if (this.simulation.snapshot.state === "Settlement") break;
+          if (["Settlement", "GradeSettlement", "FailSettlement"].includes(this.simulation.snapshot.state)) break;
         }
         return this.simulation.snapshot;
       },

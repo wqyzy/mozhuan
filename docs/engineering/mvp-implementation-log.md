@@ -66,7 +66,8 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - [x] Cocos Debug/Release 构建与抖音编译通过。
 - [x] 真实坐标点击完成铺子→订单→战斗流程。
 - [x] 灯钩订单固定种子 2026-12-01，83.617 秒清完，神品 18 炉钱。
-- [x] Release 主包 1,827,154 字节，低于 4MiB。
+- [x] Release 主包 1,827,419 字节，低于 4MiB。
+- [x] 修复挡板触摸：Cocos input 单例 + 手动坐标换算；Release 滑动后挡板 X 0→280。
 - [x] 归档证据并更新验证记录。
 - [ ] iOS/Android 真机矩阵、30 分钟稳定性与 5 人盲测。
 
@@ -81,3 +82,19 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - 不把 Node 自动探针结果替代真人试玩。
 - 不直接复制无明确许可证的 GitHub 代码或素材。
 - 构建产物只保留里程碑版本，临时日志放 `_temp`。
+
+## 8. 剧情与素材使用现状
+
+### 剧情
+
+- 已使用：作品名《炉火不熄》、首章订单“灯钩”、顾客“崔上元”的 ID、图鉴 ID `denggou`、羁绊 ID `shangyuan-lamps`。
+- 已使用文本：首屏标题、今日目标、余火 HUD、结算标题/价格/归因、铺子日常台词等稳定文本 ID。
+- 尚未使用：完整章节剧情、角色小传、地点、器物志、大部分顾客台词、图鉴与羁绊长文本。
+- 当前订单流程直接开打，工具选择页和接单台词尚未成为必经界面。
+
+### 素材
+
+- `assets-source/asset-register.md` 仍为 TBD，没有登记真实外部素材。
+- `game/assets/resources` 为空，没有导入图片、字体或音频文件。
+- 当前画面全部为代码绘制占位；音效为 Web Audio 程序合成，BGM 尚未接入。
+- 用户正在设计的新素材尚未进入 MVP；后续需按资产台账登记来源、许可、作者和使用位置。

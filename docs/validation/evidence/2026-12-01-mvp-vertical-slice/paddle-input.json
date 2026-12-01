@@ -1,0 +1,13 @@
+{
+  "windowId": 3,
+  "swipe": {
+    "startX": 196,
+    "startY": 700,
+    "endX": 300,
+    "endY": 700
+  },
+  "beforePaddleX": 0,
+  "afterPaddleX": 280,
+  "result": "pass",
+  "note": "Release build; simulator-refresh after compile"
+}

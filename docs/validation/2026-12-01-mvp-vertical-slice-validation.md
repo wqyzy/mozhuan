@@ -16,7 +16,7 @@ tags: [validation, mvp, vertical-slice, cocos, douyin]
 - 分支：`feature/mvp-framework`
 - 内容：灯钩订单、4 炉具、3 改炉卡、4 落物、失败结算、90/120 秒计时、存档与平台适配。
 - 引擎：Cocos Creator 3.8.8。
-- 平台：bytedance-mini-game，抖音开发者工具窗口 `2`。
+- 平台：bytedance-mini-game，抖音开发者工具窗口 `3`。
 
 ## 2. 自动测试
 
@@ -45,8 +45,8 @@ node scripts/check-package-size.mjs
 
 - Debug 与 Release 均完成构建。
 - CLI 退出码为 36，但构建日志明确显示 `build Task (bytedance-mini-game) Finished`，产物完整；该退出码同时伴随默认参数提示，不单独作为失败依据。
-- Release 主包：**1,827,154 字节**，约 **1.74MiB**，低于 4MiB 门禁。
-- 总包：**1,827,154 字节**，低于 20MiB 门禁。
+- Release 主包：**1,827,419 字节**，约 **1.74MiB**，低于 4MiB 门禁。
+- 总包：**1,827,419 字节**，低于 20MiB 门禁。
 - 通过引擎模块裁剪移除 3D、物理、Spine、音频文件、视频等未使用模块。
 
 证据：
@@ -95,6 +95,15 @@ node scripts/check-package-size.mjs
 ### 4.4 Console
 
 最终 Release 运行无 error；仅有引擎 info、verbose 与大于 500KB 文件的 es6 转换警告。音频已改为 Web Audio 合成短音，不再请求缺失的 mp3 文件。
+
+### 4.5 挡板触摸修复
+
+- 初始节点级监听没有收到拖动；静态 `Input.on` 在该版本不存在；`UITransform.convertToNodeSpaceAR` 在抖音运行时返回 NaN。
+- 修复为 Cocos `input` 单例监听，并按可视区域手动换算屏幕坐标到 720×1280 世界坐标。
+- Release 真实滑动 `(196,700) → (300,700)` 后，挡板 X 从 **0** 变为 **280**。
+- 编译后需执行一次 `simulator-refresh`，确保模拟器加载最新 Release 包。
+
+证据：[挡板拖动截图](<evidence/2026-12-01-mvp-vertical-slice/paddle-drag.png>)、[挡板输入数值记录](<evidence/2026-12-01-mvp-vertical-slice/paddle-input.json>)、[最终 Console](<evidence/2026-12-01-mvp-vertical-slice/simulator-console.json>)。
 
 ## 5. 已知限制
 

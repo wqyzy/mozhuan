@@ -48,6 +48,15 @@ type GameEvent =
 - `getRenderState()`：只读实体渲染数据。
 - `drainEvents()`：取出本步事件。
 
+### 自动化探针
+
+运行时通过 `tt.__furnaceFireAutomation__` 暴露只读/测试用接口：
+
+- `getState()`：紧凑状态快照。
+- `getRenderState()`：挡板、球、砖块与落物的只读渲染数据。
+- `startOrder()`、`chooseCard()`、`returnToShop()`：驱动流程。
+- `simulate(seconds, autoPaddle?)`：固定步长跑完整订单。
+
 ## 2. 平台端口
 
 实现：`game/assets/scripts/services/platform-port.ts`

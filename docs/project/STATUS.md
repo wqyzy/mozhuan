@@ -16,7 +16,7 @@ tags: [status, handoff, current, furnace-fire]
 
 《炉火不熄》已建立单一 active 基线：**furnace-fire v0.1 + game-design v0.4**。核心契约、P0/P1/P2 范围、订单、质量、定价、炉具、羁绊、失败结算和数据契约已于 2026-12-01 经用户确认。
 
-2026-12-01 在独立工作树 `D:/ccproject/douyin-minigame-competition-mvp` 的 `feature/mvp-framework` 完成首个 MVP 垂直切片：纯 TS 模拟内核、Cocos 表现层、平台适配、配置与存档已拆分；39 项测试通过；抖音模拟器真实点击可进入战斗；灯钩订单固定种子 83.617 秒清完；Release 主包 1,827,154 字节。真机矩阵、30 分钟稳定性、5 人盲测与 TRAE 证据链仍待完成。
+2026-12-01 在独立工作树 `D:/ccproject/douyin-minigame-competition-mvp` 的 `feature/mvp-framework` 完成首个 MVP 垂直切片：纯 TS 模拟内核、Cocos 表现层、平台适配、配置与存档已拆分；39 项测试通过；抖音模拟器真实点击可进入战斗；挡板触摸已修复并验证（滑动后 X 0→280）；灯钩订单固定种子 83.617 秒清完；Release 主包 1,827,419 字节。剧情仅使用首章基础设定与部分文本，外部素材尚未导入。真机矩阵、30 分钟稳定性、5 人盲测与 TRAE 证据链仍待完成。
 
 ## 四大核心问题
 
