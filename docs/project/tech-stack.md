@@ -26,6 +26,14 @@ tags: [tech-stack, version, cocos, typescript]
 | 后端/云 | 不使用抖音云 | 不适用 | MVP 本地单机 |
 | 抖音原生项目 | 空白模板 | 工具版本待记录 | 已创建于 `魔砖/`，AppID 已配置，竖屏 |
 
+## MVP 构建实测（2026-12-01）
+
+- 工作树：`D:/ccproject/douyin-minigame-competition-mvp`，分支 `feature/mvp-framework`。
+- 引擎模块：仅保留 2D、Graphics、UI、RichText、动画与自定义渲染管线；关闭 3D、物理、Spine、视频、WebView、TiledMap 等未使用模块。
+- Release 主包：1,827,154 字节（约 1.74MiB），总包同值，满足主包 ≤4MiB、总包 ≤20MiB。
+- 音频：抖音适配器使用 Web Audio 合成短音，不依赖外部 mp3；BGM 后置。
+- 验证记录：[MVP 垂直切片验证记录](../validation/2026-12-01-mvp-vertical-slice-validation.md)。
+
 ## 辅助栈
 
 - 抖音官方 JavaScript/Canvas：平台基线理解。

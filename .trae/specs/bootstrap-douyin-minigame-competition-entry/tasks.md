@@ -10,7 +10,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
 
 # Tasks
 
-> 当前基线：furnace-fire v0.1 + game-design v0.4 draft。标记完成前必须保存证据；需要用户操作或决策的事项不得由 AI 代替确认。
+> 当前基线：furnace-fire v0.1 + game-design v0.4 active。标记完成前必须保存证据；需要用户操作或决策的事项不得由 AI 代替确认。
 
 - [x] Task 1: 核验官方比赛规则并补全比赛简报
   - [x] 1.1: 官方名称、双轨、9 方向、截止时间、提交物、评选维度已核验
@@ -22,7 +22,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 2.3: 配置 GitHub 私有远程并推送（origin: https://github.com/wqyzy/mozhuan.git）
   - [x] 2.4: D 盘第二份备份 + 每天 23:30 自动备份任务
 
-- [x] Task 3: 建立《炉火不熄》draft 基线
+- [x] Task 3: 建立《炉火不熄》active 基线
   - [x] 3.1: furnace-fire v0.1 + migration-map
   - [x] 3.2: game-design v0.4 核心契约、范围、机制、数据契约
   - [x] 3.3: 重写 MVP 假设与验收
@@ -34,10 +34,10 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 4.3: 改炉卡暂停 3 秒、上元灯器 4 选 1
   - [x] 4.4: P0/P1/P2 范围分层
 
-- [ ] Task 5: 初始化正式 Cocos 工程
+- [x] Task 5: 初始化正式 Cocos 工程
   - [x] 5.1: 创建 game/ 2D 工程与目录分层
   - [x] 5.2: 编辑器启动、TypeScript、空场景冒烟
-  - [x] 5.3: bytedance-mini-game debug 空构建（Release 包体待复验）
+  - [x] 5.3: bytedance-mini-game debug/release 构建与 Release 包体复验（1.83MB）
 
 - [ ] Task 6: 打通抖音链路
   - [x] 6.1: 修复/验证 douyinide CLI（使用 IDE 内置 resources/douyin-ide-skill/douyinide.cmd）
@@ -48,6 +48,14 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
 - [ ] Task 7: 建立 TRAE 参赛证据链
   - [ ] 7.1: 确认参赛轨道、账号、插件授权
   - [ ] 7.2: 从第一天保存会话、截图、日志、预览/上传记录
+
+- [x] Task 8A: MVP 框架与首个垂直切片
+  - [x] 8A.1: 独立工作树与 feature/mvp-framework
+  - [x] 8A.2: 纯 TS 内核、状态机、结算、计时、输入与碰撞契约
+  - [x] 8A.3: 配置校验、存档迁移与 PlatformPort
+  - [x] 8A.4: Cocos 表现层与灯钩订单完整探针（83.617 秒）
+  - [x] 8A.5: 39 项测试、架构门禁、Cocos 构建与抖音编译
+  - [ ] 8A.6: iOS/Android 真机矩阵与 30 分钟稳定性
 
 - [ ] Task 8: 完成灰盒
   - [ ] 8.1: 1 个手工订单 + 1 个程序变体
@@ -78,7 +86,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
 # Task Dependencies
 
 - Task 4、5、6、7 在 Task 3 后并行。
-- Task 8 依赖 Task 4、5。
+- Task 8A 依赖 Task 4、5；Task 8 依赖 Task 8A。
 - Task 9 依赖 Task 8。
 - Task 10 依赖 Task 9，且可被降级。
 - Task 11 可与 Task 9 部分并行。

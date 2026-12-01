@@ -1,0 +1,47 @@
+export const MVP_TEXT = {
+  "line.in.title.01": "炉火不熄 · 第 {n} 炉",
+  "line.in.goal.01": "今日打：{ware}",
+  "line.in.result.01": "{ware} · {grade} → 入库",
+  "line.in.hud.round": "第 {n} 炉",
+  "line.in.hud.fire": "余火",
+  "line.in.hud.coin": "炉钱",
+  "line.in.hud.grade": "{grade}",
+  "line.in.toast.combo": "叫好",
+  "line.in.toast.eye": "火眼净了",
+  "line.in.toast.lost": "火小了",
+  "line.in.card.hint": "挑一张",
+  "line.in.skip": "跳过",
+  "line.out.cui.order.01": "上元给我孙女打枚灯钩吧。",
+  "line.out.cui.order.02": "她今年头一回自己提灯。",
+  "line.out.ajin.idle.01": "火不用大，别让它灭。",
+  "line.out.ajin.first.01": "第一枚，挂上街了。",
+  "line.out.ajin.fail.01": "火小了，添把柴。",
+  "line.out.ajin.tool.01": "今天让珠子换个走法。",
+  "sys.shop.title": "炉火不熄 · 铺子",
+  "sys.shop.coins": "炉钱 {coins}",
+  "sys.shop.next": "继续接单",
+  "sys.order.select": "选择今日订单",
+  "sys.order.goal": "目标：清完杂质，出一件器物",
+  "sys.tool.select": "开工前选 1 件炉具",
+  "sys.tool.none": "不带炉具",
+  "sys.layout.select": "官模：选择砖阵",
+  "sys.layout.wall": "墙",
+  "sys.layout.gate": "门",
+  "sys.layout.spiral": "旋",
+  "sys.round.launch": "点击屏幕可提前发球",
+  "sys.choice.title": "改炉三选一",
+  "sys.choice.countdown": "{seconds} 秒后默认第一张",
+  "sys.result.clear": "器物出炉",
+  "sys.result.fail": "回炉出粗品",
+  "sys.result.price": "卖得 {price} 枚炉钱",
+  "sys.result.reasons": "{reasons}",
+  "sys.result.return": "回铺子",
+  "sys.error.title": "炉火暂歇",
+  "sys.error.body": "存档读取失败，已使用安全默认值。",
+} as const;
+
+export type TextId = keyof typeof MVP_TEXT;
+
+export function formatText(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_match, key: string) => String(values[key] ?? ""));
+}

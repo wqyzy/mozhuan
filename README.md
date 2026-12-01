@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》已建立 furnace-fire v0.1 + game-design v0.4 draft 基线**；核心契约、P0/P1/P2 范围、订单、质量定价、炉具、羁绊、失败结算和数据契约已落盘。AI 新增默认值待用户确认，正式工程与抖音链路待完成。
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，首个 MVP 垂直切片已完成。** 独立工作树 `feature/mvp-framework` 已通过 39 项测试、Cocos 构建、抖音模拟器真实点击与灯钩订单完整探针；Release 主包约 1.83MB。真机矩阵、稳定性与盲测待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段
@@ -14,16 +14,16 @@
 - [x] 完成留存与重复可玩性深度调研
 - [x] 完成剧情玩法深度设计与调研（story v0.2 / game-design v0.2）
 - [x] 完成剧情玩法细节审查与《炉火不熄》方向定稿
-- [x] 按版本规则创建 furnace-fire v0.1、migration-map 与 game-design v0.4 draft
+- [x] 按版本规则创建 furnace-fire v0.1、migration-map 与 game-design v0.4 active
 - [x] 展开 GDD 级细节（订单、质量、定价、炉具、羁绊、失败结算、数据契约）
 - [x] 锁定并安装 Cocos Creator 3.8.8，完成编辑器冒烟
-- [ ] 用户确认 v0.4 核心默认值
-- [ ] 初始化正式 Cocos 工程并完成抖音空构建
-- [ ] 完成 Cocos 最小可玩版本
+- [x] 用户确认 v0.4 核心默认值
+- [x] 初始化正式 Cocos 工程并完成抖音空构建
+- [x] 完成首个 Cocos 可玩垂直切片（灯钩订单）
 - [ ] 抖音构建、真机与合规验证
 - [ ] 提交材料与最终打包
 
-> 2026-12-01 进展：Git 本地检查点 `2bf0308`、标签 `baseline-2026-12-01` 和干净克隆已通过；《炉火不熄》draft 基线已建立。私有 GitHub 远程仍待配置。详见 [整体审查报告](<docs/project/reviews/20261201-overall-project-review/final-report.md>) 与 [实施计划](<docs/project/reviews/20261201-overall-project-review/implementation-plan.md>)。
+> 2026-12-01 进展：首个 MVP 垂直切片已在独立工作树完成并验证。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；测试、构建、截图与模拟器证据见 [MVP 垂直切片验证记录](<docs/validation/2026-12-01-mvp-vertical-slice-validation.md>)。
 
 ## AI 第一次会话先读
 
@@ -62,12 +62,11 @@
 
 基线已建立，下一步按「确认核心契约 → 正式工程 → 灰盒 → 样张 → 真机盲测 → 提交」推进：
 
-1. 用户确认 [v0.4 核心契约](<docs/design/game-design/versions/v0.4/core-contract.md>) 与 [P0/P1/P2 范围](<docs/design/game-design/versions/v0.4/scope.md>)；
-2. 初始化正式 `game/` Cocos 工程，完成 bytedance-minigame 空构建；
-3. 打通 douyinide CLI、抖音编译/预览和真机链路；
-4. 做 1 个手工订单 + 1 个程序变体灰盒，验证 90 秒、质量定价、失败产出和炉具换解法；
-5. 3 张首屏样张 + 5 人盲测：3 秒懂、90 秒完、愿重开、愿意换炉具；
-6. 真机验收、提交材料与打包；**MVP 后按 H14 证据决定是否引入数值成长（A）**。
+1. 对灯钩订单做 iOS/Android 真机触摸、安全区、音频与前后台验证；
+2. 完成 30 分钟稳定性、20 次前后台切换和性能实测；
+3. 逐条回归其余 5 个 P0 订单与 Boss；
+4. 3 张首屏样张 + 5 人盲测：3 秒懂、90 秒完、愿重开、愿意换炉具；
+5. 真机验收、提交材料与打包；**MVP 后按 H14 证据决定是否引入数值成长（A）**。
 
 - 方向定稿：[《炉火不熄》玩法设计方向定稿（讨论结论）](<docs/design/analysis/2026-11-30-furnace-fire-direction.md>)
 - 世界观设定集：[《炉火不熄》世界观与设定集](<docs/design/2026-11-30-furnace-fire-worldbuilding.md>)

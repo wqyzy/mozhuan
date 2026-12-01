@@ -1,0 +1,320 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { CARDS, ORDERS } from "../game/assets/scripts/core/model.ts";
+import { FIXED_DT, MAX_BALLS, RoundSimulation } from "../game/assets/scripts/core/simulation.ts";
+
+function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed") {
+  const simulation = new RoundSimulation({ order, toolId, layoutId, seed });
+  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId });
+  if (simulation.state === "LayoutSelect") {
+    simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId: layoutId ?? "wall" });
+  }
+  simulation.drainEvents();
+  return simulation;
+}
+
+function launch(simulation) {
+  simulation.handleCommand({ type: "LAUNCH_BALL" });
+  simulation.drainEvents();
+}
+
+function steps(simulation, count) {
+  for (let i = 0; i < count; i++) simulation.stepFixed();
+}
+
+function freezeBall(simulation) {
+  for (const ball of simulation.balls) {
+    if (!ball.active) continue;
+    ball.x = 0;
+    ball.y = 0;
+    ball.prevX = 0;
+    ball.prevY = 0;
+    ball.vx = 0;
+    ball.vy = 0;
+  }
+  for (const drop of simulation.drops) drop.active = false;
+}
+
+function forceChoice(simulation) {
+  simulation.clearedBreakable = Math.ceil(simulation.totalBreakable / 2);
+  simulation.stepFixed();
+  assert.equal(simulation.state, "Choice");
+  simulation.drainEvents();
+}
+
+test("RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps", () => {
+  const simulation = startRound();
+  steps(simulation, 149);
+  assert.equal(simulation.state, "RoundStart");
+  assert.equal(simulation.snapshot.balls, 0);
+  steps(simulation, 1);
+  assert.equal(simulation.state, "Playing");
+  assert.equal(simulation.snapshot.balls, 1);
+  assert.equal(simulation.snapshot.elapsedMs, 0);
+
+  const capped = startRound();
+  launch(capped);
+  freezeBall(capped);
+  capped.advance(10);
+  assert.ok(capped.snapshot.elapsedMs > 0);
+  assert.ok(capped.snapshot.elapsedMs <= Math.ceil(FIXED_DT * 5 * 1000));
+});
+
+test("90 seconds freezes score; 120 seconds fails with coarse half-price settlement", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  steps(simulation, 5399);
+  assert.equal(simulation.snapshot.softTimeoutReached, false);
+  simulation.score = 123;
+  steps(simulation, 1);
+  assert.equal(simulation.snapshot.elapsedMs, 90000);
+  assert.equal(simulation.snapshot.softTimeoutReached, true);
+  assert.equal(simulation.snapshot.score, 123);
+  steps(simulation, 1800);
+  assert.equal(simulation.snapshot.state, "FailSettlement");
+  assert.equal(simulation.snapshot.result, "fail");
+  assert.equal(simulation.snapshot.grade, "coarse");
+  assert.equal(simulation.snapshot.price, 3);
+  assert.equal(simulation.snapshot.score, 123);
+  const ended = simulation.drainEvents().find((event) => event.type === "ROUND_ENDED");
+  assert.ok(ended);
+  assert.equal(ended.result.grade, "coarse");
+  assert.equal(ended.result.price, 3);
+  assert.ok(ended.result.reasons.length > 0);
+});
+
+test("Choice pauses physics and clock for three seconds then defaults to the first card", () => {
+  const simulation = startRound(ORDERS[1]);
+  launch(simulation);
+  for (let i = 0; i < 3600 && simulation.state === "Playing"; i++) {
+    const ball = simulation.getRenderState().balls[0];
+    if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + 45 * Math.sin(i / 24) });
+    simulation.stepFixed();
+  }
+  assert.equal(simulation.state, "Choice");
+  const choice = simulation.drainEvents().find((event) => event.type === "CHOICE_OPEN");
+  assert.ok(choice);
+  assert.deepEqual(choice.cardIds, CARDS.map((card) => card.id));
+  assert.equal(choice.timeoutMs, 3000);
+  const elapsed = simulation.snapshot.elapsedMs;
+  const rendered = simulation.getRenderState();
+  const ballsBefore = rendered.balls.length;
+  steps(simulation, 179);
+  assert.equal(simulation.state, "Choice");
+  assert.equal(simulation.snapshot.elapsedMs, elapsed);
+  assert.deepEqual(simulation.getRenderState(), rendered);
+  steps(simulation, 2);
+  assert.equal(simulation.state, "Playing");
+  assert.equal(simulation.snapshot.elapsedMs, elapsed);
+  assert.equal(simulation.snapshot.balls, Math.min(MAX_BALLS, ballsBefore + 1));
+  assert.equal(simulation.speedMultiplier, 1.1);
+});
+
+test("all three card effects apply and only Choice accepts a card", () => {
+  const coal = startRound();
+  launch(coal);
+  forceChoice(coal);
+  coal.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
+  assert.equal(coal.snapshot.balls, 2);
+  assert.equal(coal.speedMultiplier, 1.1);
+
+  const water = startRound();
+  launch(water);
+  forceChoice(water);
+  water.handleCommand({ type: "CHOOSE_CARD", cardId: "change-water" });
+  assert.equal(water.waterSplash, true);
+  assert.equal(water.revealDelayMs, 1500);
+  const target = water.bricks.find((brick) => brick.alive && brick.hp === 1 && brick.type !== "rule");
+  assert.ok(target);
+  const nearest = water.bricks
+    .filter((brick) => brick.alive && brick.hp === 1 && brick.type !== "rule" && brick.id !== target.id)
+    .sort((a, b) => Math.hypot(a.x - target.x, a.y - target.y) - Math.hypot(b.x - target.x, b.y - target.y))[0];
+  assert.ok(nearest);
+  water.damageBrick(target);
+  assert.equal(nearest.alive, false);
+
+  const seal = startRound();
+  launch(seal);
+  forceChoice(seal);
+  seal.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  assert.equal(seal.getRenderState().paddleWidth, 192);
+  assert.equal(seal.comboCap, 4);
+  seal.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
+  assert.equal(seal.snapshot.balls, 1);
+});
+
+test("2HP brick takes one hit per fixed tick across physics substeps", () => {
+  const simulation = startRound();
+  launch(simulation);
+  const brick = simulation.bricks.find((candidate) => candidate.alive && candidate.type === "heavy");
+  assert.ok(brick);
+  assert.equal(brick.hp, 2);
+  for (const candidate of simulation.bricks) {
+    if (candidate !== brick) candidate.alive = false;
+  }
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  const placeBelow = () => {
+    ball.x = brick.x + brick.width / 2;
+    ball.y = brick.y - brick.height / 2 - ball.radius - 1;
+    ball.prevX = ball.x;
+    ball.prevY = ball.y;
+    ball.vx = 0;
+    ball.vy = 620;
+  };
+  placeBelow();
+  simulation.stepFixed();
+  assert.equal(brick.hp, 1);
+  assert.equal(brick.alive, true);
+  assert.equal(simulation.drainEvents().filter((event) => event.type === "BRICK_DESTROYED").length, 0);
+  placeBelow();
+  simulation.stepFixed();
+  assert.equal(brick.alive, false);
+  assert.equal(simulation.drainEvents().filter((event) => event.type === "BRICK_DESTROYED" && event.brickId === brick.id).length, 1);
+});
+
+test("same seed and same commands produce identical snapshots, render state and events", () => {
+  const run = () => {
+    const simulation = startRound(ORDERS[1], undefined, undefined, "determinism-42");
+    launch(simulation);
+    const events = [];
+    for (let i = 0; i < 900; i++) {
+      const ball = simulation.getRenderState().balls[0];
+      if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x });
+      simulation.stepFixed();
+      events.push(...simulation.drainEvents());
+      if (simulation.state === "Choice") simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+      if (simulation.state === "FailSettlement" || simulation.state === "GradeSettlement") break;
+    }
+    return { snapshot: simulation.snapshot, render: simulation.getRenderState(), events };
+  };
+  assert.deepEqual(run(), run());
+});
+
+test("four tools change the intended rule and tradeoff", () => {
+  const baseline = startRound();
+  assert.equal(baseline.getRenderState().paddleWidth, 160);
+  launch(baseline);
+  assert.equal(Math.round(Math.hypot(baseline.balls[0].vx, baseline.balls[0].vy)), 620);
+
+  const split = startRound(ORDERS[0], "split-hammer");
+  assert.equal(split.getRenderState().paddleWidth, 136);
+  launch(split);
+  const splitBall = split.balls.find((ball) => ball.active);
+  splitBall.x = 0;
+  splitBall.y = -519;
+  splitBall.prevX = 0;
+  splitBall.prevY = -519;
+  splitBall.vx = 0;
+  splitBall.vy = -620;
+  split.stepFixed();
+  assert.ok(split.snapshot.balls >= 2);
+
+  const chisel = startRound(ORDERS[0], "gold-chisel");
+  assert.ok(chisel.bricks.some((brick) => brick.alive && brick.type === "heavy" && brick.maxHp === 1));
+  assert.ok(chisel.bricks.some((brick) => brick.alive && brick.type === "normal" && brick.maxHp === 2));
+
+  const mold = startRound(ORDERS[0], "official-mold");
+  assert.equal(mold.state, "RoundStart");
+  assert.equal(mold.snapshot.layoutId, "wall");
+  const selecting = new RoundSimulation({ order: ORDERS[0], toolId: "official-mold" });
+  selecting.handleCommand({ type: "START_ROUND", orderId: ORDERS[0].id, toolId: "official-mold" });
+  assert.equal(selecting.state, "LayoutSelect");
+  selecting.handleCommand({ type: "START_ROUND", orderId: ORDERS[0].id, toolId: "official-mold", layoutId: "gate" });
+  assert.equal(selecting.snapshot.layoutId, "gate");
+  selecting.spawnDrop("multi", true);
+  assert.equal(selecting.getRenderState().drops.length, 0);
+
+  const bellows = startRound(ORDERS[0], "bellows");
+  launch(bellows);
+  assert.equal(Math.round(Math.hypot(bellows.balls[0].vx, bellows.balls[0].vy)), 527);
+  assert.equal(bellows.comboWindow, 4);
+  assert.equal(bellows.comboCap, 4);
+});
+
+test("rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six", () => {
+  const simulation = startRound();
+  launch(simulation);
+  const render = simulation.getRenderState();
+  const rule = simulation.bricks.find((brick) => brick.alive && brick.type === "rule");
+  const eye = simulation.bricks.find((brick) => brick.alive && brick.type === "eye");
+  assert.ok(rule && eye);
+  assert.equal(simulation.totalBreakable, render.bricks.filter((brick) => brick.type !== "rule").length);
+  assert.equal(simulation.snapshot.bricksRemaining, simulation.totalBreakable);
+  assert.equal(simulation.totalEyes, render.bricks.filter((brick) => brick.type === "eye").length);
+  const progress = simulation.snapshot.progress;
+  assert.equal(simulation.damageBrick(rule), false);
+  assert.equal(simulation.snapshot.progress, progress);
+  simulation.damageBrick(eye);
+  assert.equal(simulation.clearedEyes, 1);
+
+  for (const type of ["multi", "slow", "shield", "wide"]) {
+    for (const drop of simulation.drops) drop.active = false;
+    simulation.spawnDrop(type, true);
+    assert.equal(simulation.getRenderState().drops[0].type, type);
+  }
+  simulation.spawnDrop("multi", true);
+  simulation.spawnDrop("slow", true);
+  assert.equal(simulation.getRenderState().drops.length, 2);
+  while (simulation.spawnBall() !== null) {}
+  assert.equal(simulation.snapshot.balls, MAX_BALLS);
+});
+
+test("render state and snapshot are read-only copies and illegal commands do not change state", () => {
+  const simulation = startRound();
+  launch(simulation);
+  const render = simulation.getRenderState();
+  const pristine = structuredClone(render);
+  render.bricks[0].x = 99999;
+  render.balls[0].x = 99999;
+  render.bricks.length = 0;
+  assert.deepEqual(simulation.getRenderState(), pristine);
+  const snapshot = simulation.snapshot;
+  snapshot.orderName = "mutated";
+  snapshot.score = 99999;
+  assert.equal(simulation.snapshot.orderName, ORDERS[0].name);
+  assert.notEqual(simulation.snapshot.score, 99999);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
+  simulation.handleCommand({ type: "RETURN_TO_SHOP" });
+  simulation.handleCommand({ type: "START_ROUND", orderId: ORDERS[0].id });
+  assert.equal(simulation.state, "Playing");
+});
+
+test("boss flow exposes BossIntro and Boss and core destruction clears the round", () => {
+  const bossOrder = ORDERS.find((order) => order.goal.type === "boss");
+  const simulation = startRound(bossOrder);
+  launch(simulation);
+  for (const brick of simulation.bricks) {
+    if (brick.alive && brick.type === "shield") simulation.damageBrick(brick);
+  }
+  simulation.stepFixed();
+  assert.equal(simulation.state, "Choice");
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  simulation.stepFixed();
+  assert.equal(simulation.state, "BossIntro");
+  steps(simulation, 73);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.bossCore.alive, true);
+  simulation.damageBrick(simulation.bossCore);
+  simulation.damageBrick(simulation.bossCore);
+  simulation.damageBrick(simulation.bossCore);
+  simulation.stepFixed();
+  assert.equal(simulation.snapshot.state, "GradeSettlement");
+  assert.equal(simulation.snapshot.result, "clear");
+});
+
+test("light-hook round is winnable within 90 seconds with a non-degenerate paddle policy", () => {
+  const simulation = startRound(ORDERS[0], undefined, undefined, "2026-12-01");
+  for (let i = 0; i < 120 * 60; i++) {
+    if (simulation.state === "Choice") simulation.handleCommand({ type: "CHOOSE_CARD", cardId: CARDS[0].id });
+    if (simulation.state === "Playing") {
+      const ball = simulation.getRenderState().balls[0];
+      if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+    }
+    simulation.stepFixed();
+    if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
+  }
+  assert.equal(simulation.snapshot.result, "clear");
+  assert.equal(simulation.snapshot.progress, 1);
+  assert.ok(simulation.snapshot.elapsedMs <= 90000);
+});
