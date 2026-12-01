@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，MVP 候选版已完成。** 独立工作树 `feature/mvp-framework` 已接通接单铺垫、工具选择、5 订单 + 两阶段 Boss、炉钱经济、图鉴、章节进度与羁绊；55 项测试、Cocos 兼容、TypeScript、Release 构建、抖音编译与全章节模拟器探针通过；Release 主包约 1.85MB。真实素材仍为占位，真机矩阵、稳定性、盲测与合规待完成。
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，MVP 候选版已完成。** 独立工作树 `feature/mvp-framework` 已接通接单铺垫、工具选择、5 订单 + 两阶段 Boss、炉钱经济、图鉴、章节进度与羁绊；65 项测试、Cocos 兼容、TypeScript、Release 构建、抖音编译与全章节模拟器探针通过；多球、掉落与增益规则已修复；Release 主包约 1.85MB。真实素材仍为占位，下一轮优先做打砖块视觉与打击感，真机矩阵、稳定性、盲测与合规待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段
@@ -24,7 +24,7 @@
 - [ ] 抖音构建、真机与合规验证
 - [ ] 提交材料与最终打包
 
-> 2026-12-01 进展：MVP 候选版已在独立工作树完成并通过全章节模拟器探针。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；最终证据见 [MVP 候选版验证记录](<docs/validation/2026-12-01-mvp-candidate-validation.md>)。
+> 2026-12-01 进展：MVP 候选版已在独立工作树完成，核心多球、掉落与增益规则已修复并通过全章节模拟器探针。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；证据见 [MVP 候选版验证记录](<docs/validation/2026-12-01-mvp-candidate-validation.md>) 与 [核心规则修复验证记录](<docs/validation/2026-12-01-core-rules-repair-validation.md>)。
 
 ## AI 第一次会话先读
 

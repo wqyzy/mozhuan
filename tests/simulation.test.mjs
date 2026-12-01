@@ -22,6 +22,15 @@ function steps(simulation, count) {
   for (let i = 0; i < count; i++) simulation.stepFixed();
 }
 
+function steerLowestBall(simulation, tick) {
+  const balls = simulation.getRenderState().balls;
+  let lowest = null;
+  for (const ball of balls) {
+    if (!lowest || ball.y < lowest.y) lowest = ball;
+  }
+  if (lowest) simulation.handleCommand({ type: "SET_PADDLE_X", x: lowest.x + Math.sin(tick * 0.03) * 30 });
+}
+
 function freezeBall(simulation) {
   for (const ball of simulation.balls) {
     if (!ball.active) continue;
@@ -381,8 +390,7 @@ test("light-hook round is winnable within 90 seconds with a non-degenerate paddl
   for (let i = 0; i < 120 * 60; i++) {
     if (simulation.state === "Choice") simulation.handleCommand({ type: "CHOOSE_CARD", cardId: CARDS[0].id });
     if (simulation.state === "Playing") {
-      const ball = simulation.getRenderState().balls[0];
-      if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+      steerLowestBall(simulation, i);
     }
     simulation.stepFixed();
     if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
@@ -404,8 +412,7 @@ test("all P0 orders and Boss are winnable within 120 seconds with a deterministi
         simulation.handleCommand({ type: "CHOOSE_CARD", cardId });
       }
       if (simulation.state === "Playing" || simulation.state === "Boss") {
-        const ball = simulation.getRenderState().balls[0];
-        if (ball) simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+        steerLowestBall(simulation, i);
       }
       simulation.stepFixed();
       if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
@@ -413,4 +420,252 @@ test("all P0 orders and Boss are winnable within 120 seconds with a deterministi
     assert.equal(simulation.snapshot.result, "clear", id);
     assert.ok(simulation.snapshot.elapsedMs <= 120000, id);
   }
+});
+
+function buffSnapshot(simulation) {
+  return simulation.snapshot.activeBuffs;
+}
+
+function activeBall(simulation) {
+  return simulation.balls.find((ball) => ball.active);
+}
+
+test("losing one of multiple balls only removes that ball", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.spawnBall();
+  simulation.combo = 7;
+  simulation.comboTimer = simulation.comboWindow;
+  const first = simulation.balls[0];
+  const second = simulation.balls[1];
+  simulation.loseBall(first);
+  assert.equal(first.active, false);
+  assert.equal(second.active, true);
+  assert.equal(simulation.snapshot.balls, 1);
+  assert.equal(simulation.snapshot.fireLeft, 3);
+  assert.equal(simulation.combo, 7);
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "BALL_LOST"), []);
+});
+
+test("last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.combo = 7;
+  simulation.comboTimer = simulation.comboWindow;
+  simulation.loseBall(activeBall(simulation));
+  assert.equal(simulation.snapshot.balls, 0);
+  assert.equal(simulation.snapshot.fireLeft, 2);
+  assert.equal(simulation.combo, 6);
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "BALL_LOST"), [
+    { type: "BALL_LOST", fireLeft: 2 },
+  ]);
+  simulation.handleCommand({ type: "SET_PADDLE_X", x: 120 });
+  assert.equal(simulation.getRenderState().paddleX, 120);
+  steps(simulation, 47);
+  assert.equal(simulation.snapshot.balls, 0);
+  steps(simulation, 1);
+  assert.equal(simulation.snapshot.balls, 1);
+  assert.equal(simulation.snapshot.fireLeft, 2);
+  assert.equal(simulation.drainEvents().filter((event) => event.type === "BALL_LOST").length, 0);
+});
+
+test("respawn wait pauses during Choice and BossIntro", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.combo = 5;
+  simulation.comboTimer = simulation.comboWindow;
+  simulation.applyDrop("slow");
+  simulation.applyDrop("wide");
+  simulation.applyDrop("shield");
+  simulation.loseBall(activeBall(simulation));
+  const before = { buffs: buffSnapshot(simulation), comboTimer: simulation.comboTimer };
+  simulation.openChoice();
+  steps(simulation, 179);
+  assert.deepEqual(buffSnapshot(simulation), before.buffs);
+  assert.equal(simulation.comboTimer, before.comboTimer);
+  assert.equal(simulation.snapshot.balls, 0);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  assert.equal(simulation.snapshot.balls, 0);
+  simulation.respawnTimer = 0.8;
+  simulation._state = "BossIntro";
+  simulation.bossIntroTimer = 1.2;
+  const introBuffs = buffSnapshot(simulation);
+  const introComboTimer = simulation.comboTimer;
+  steps(simulation, 60);
+  assert.equal(simulation.snapshot.balls, 0);
+  assert.deepEqual(buffSnapshot(simulation), introBuffs);
+  assert.equal(simulation.comboTimer, introComboTimer);
+  steps(simulation, 12);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.snapshot.balls, 0);
+  steps(simulation, 48);
+  assert.equal(simulation.snapshot.balls, 1);
+});
+
+test("respawn wait only advances its timer and multi-ball pickup cancels it immediately", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.combo = 5;
+  simulation.comboTimer = simulation.comboWindow;
+  simulation.applyDrop("slow");
+  simulation.applyDrop("wide");
+  simulation.applyDrop("shield");
+  simulation.spawnDrop("multi", true);
+  simulation.drops[0].y = 0;
+  simulation.drops[0].vy = 0;
+  simulation.loseBall(activeBall(simulation));
+  const before = {
+    elapsedMs: simulation.snapshot.elapsedMs,
+    comboTimer: simulation.comboTimer,
+    buffs: buffSnapshot(simulation),
+    dropTtl: simulation.drops[0].remainingTtl,
+  };
+  steps(simulation, 47);
+  assert.equal(simulation.snapshot.balls, 0);
+  assert.equal(simulation.snapshot.elapsedMs, before.elapsedMs);
+  assert.equal(simulation.comboTimer, before.comboTimer);
+  assert.deepEqual(buffSnapshot(simulation), before.buffs);
+  assert.equal(simulation.drops[0].remainingTtl, before.dropTtl);
+  assert.ok(Math.abs(simulation.respawnTimer - 0.8 + 47 / 60) < 1e-9);
+  simulation.applyDrop("multi");
+  assert.equal(simulation.snapshot.balls, 1);
+  assert.equal(simulation.respawnTimer, 0);
+});
+
+test("shield consumes only on last-ball fire loss and expires after twelve seconds", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.spawnBall();
+  simulation.combo = 7;
+  simulation.comboTimer = simulation.comboWindow;
+  simulation.applyDrop("shield");
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 0, wideRemainingMs: 0, shieldRemainingMs: 12000, shieldCharges: 1,
+  });
+  simulation.loseBall(simulation.balls[0]);
+  assert.equal(simulation.snapshot.fireLeft, 3);
+  assert.equal(buffSnapshot(simulation).shieldCharges, 1);
+  simulation.loseBall(simulation.balls[1]);
+  assert.equal(simulation.snapshot.fireLeft, 3);
+  assert.equal(simulation.combo, 7);
+  assert.equal(simulation.comboTimer, simulation.comboWindow);
+  assert.equal(buffSnapshot(simulation).shieldCharges, 0);
+  assert.equal(buffSnapshot(simulation).shieldRemainingMs, 0);
+  assert.equal(simulation.respawnTimer, 0.8);
+  assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "BALL_LOST"), []);
+  steps(simulation, 48);
+  simulation.loseBall(activeBall(simulation));
+  assert.equal(simulation.snapshot.fireLeft, 2);
+
+  const expiring = startRound();
+  launch(expiring);
+  freezeBall(expiring);
+  expiring.applyDrop("shield");
+  steps(expiring, 719);
+  assert.equal(buffSnapshot(expiring).shieldCharges, 1);
+  steps(expiring, 1);
+  assert.deepEqual(buffSnapshot(expiring), {
+    slowRemainingMs: 0, wideRemainingMs: 0, shieldRemainingMs: 0, shieldCharges: 0,
+  });
+});
+
+test("sixth consecutive breakable brick guarantees a drop and eye always drops", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.random = () => 0.99;
+  const breakable = simulation.bricks.filter((brick) => brick.alive && brick.type === "normal" && brick.hp === 1);
+  for (let i = 0; i < 5; i++) {
+    simulation.damageBrick(breakable[i]);
+    assert.equal(simulation.getRenderState().drops.length, 0);
+  }
+  simulation.damageBrick(breakable[5]);
+  assert.equal(simulation.getRenderState().drops.length, 1);
+  assert.equal(simulation.dropPity, 0);
+  const eye = simulation.bricks.find((brick) => brick.alive && brick.type === "eye");
+  simulation.damageBrick(eye);
+  assert.equal(simulation.getRenderState().drops.length, 2);
+});
+
+test("drop capacity skips new drops without replacing existing ones", () => {
+  const simulation = startRound();
+  launch(simulation);
+  simulation.spawnDrop("slow", true);
+  simulation.spawnDrop("wide", true);
+  const before = simulation.getRenderState().drops;
+  simulation.spawnDrop("shield", true);
+  simulation.spawnDrop("multi", true);
+  assert.deepEqual(simulation.getRenderState().drops, before);
+});
+
+test("drops expire after ten seconds and Choice pauses their lifetime", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  simulation.spawnDrop("slow", true);
+  simulation.drops[0].y = 0;
+  simulation.drops[0].vy = 0;
+  steps(simulation, 598);
+  assert.equal(simulation.getRenderState().drops.length, 1);
+  forceChoice(simulation);
+  steps(simulation, 179);
+  assert.equal(simulation.getRenderState().drops.length, 1);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  steps(simulation, 1);
+  assert.equal(simulation.getRenderState().drops.length, 0);
+});
+
+test("timed buffs refresh without stacking and pause during Choice and BossIntro", () => {
+  const simulation = startRound();
+  launch(simulation);
+  freezeBall(simulation);
+  simulation.applyDrop("slow");
+  simulation.applyDrop("wide");
+  simulation.applyDrop("shield");
+  steps(simulation, 120);
+  simulation.applyDrop("slow");
+  simulation.applyDrop("wide");
+  simulation.applyDrop("shield");
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 8000, wideRemainingMs: 10000, shieldRemainingMs: 12000, shieldCharges: 1,
+  });
+  steps(simulation, 480);
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 0, wideRemainingMs: 2000, shieldRemainingMs: 4000, shieldCharges: 1,
+  });
+  forceChoice(simulation);
+  const beforeChoice = buffSnapshot(simulation);
+  const choiceState = simulation.state;
+  steps(simulation, 179);
+  assert.equal(simulation.state, choiceState);
+  assert.deepEqual(buffSnapshot(simulation), beforeChoice);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  simulation._state = "BossIntro";
+  simulation.bossIntroTimer = 1.2;
+  const beforeIntro = buffSnapshot(simulation);
+  steps(simulation, 60);
+  assert.deepEqual(buffSnapshot(simulation), beforeIntro);
+  steps(simulation, 12);
+  assert.equal(simulation.state, "Boss");
+  steps(simulation, 120);
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 0, wideRemainingMs: 0, shieldRemainingMs: beforeIntro.shieldRemainingMs - 2000, shieldCharges: 1,
+  });
+  steps(simulation, 120);
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 0, wideRemainingMs: 0, shieldRemainingMs: 0, shieldCharges: 0,
+  });
+});
+
+test("snapshot exposes independent active buff copies and reset clears them", () => {
+  const simulation = startRound();
+  assert.deepEqual(buffSnapshot(simulation), {
+    slowRemainingMs: 0, wideRemainingMs: 0, shieldRemainingMs: 0, shieldCharges: 0,
+  });
+  launch(simulation);
+  simulation.applyDrop("slow");
+  const snapshot = simulation.snapshot;
+  snapshot.activeBuffs.slowRemainingMs = 99999;
+  snapshot.activeBuffs.shieldCharges = 99;
+  assert.equal(buffSnapshot(simulation).slowRemainingMs, 8000);
+  assert.equal(buffSnapshot(simulation).shieldCharges, 0);
 });

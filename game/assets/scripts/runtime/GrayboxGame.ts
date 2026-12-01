@@ -433,8 +433,10 @@ export class GrayboxGame extends Component {
             const cardId = snapshot.offeredCardIds[0] ?? CARDS[0].id;
             this.simulation.handleCommand({ type: "CHOOSE_CARD", cardId });
           } else if (autoPaddle && (snapshot.state === "Playing" || snapshot.state === "Boss")) {
-            const ball = this.simulation.getRenderState().balls[0];
-            if (ball) this.simulation.handleCommand({ type: "SET_PADDLE_X", x: ball.x + Math.sin(i * 0.03) * 90 });
+            const balls = this.simulation.getRenderState().balls;
+            let lowest = balls.length > 0 ? balls[0] : null;
+            for (const ball of balls) if (!lowest || ball.y < lowest.y) lowest = ball;
+            if (lowest) this.simulation.handleCommand({ type: "SET_PADDLE_X", x: lowest.x + Math.sin(i * 0.03) * 30 });
           }
           this.simulation.stepFixed();
           this.processEvents();

@@ -49,6 +49,18 @@ export interface BondDefinition {
   effectId: string;
 }
 
+export interface ActiveBuffs {
+  slowRemainingMs: number;
+  wideRemainingMs: number;
+  shieldRemainingMs: number;
+  shieldCharges: number;
+}
+
+export interface SimulationSnapshot {
+  activeBuffs: ActiveBuffs;
+  // 其余既有字段保持不变
+}
+
 export interface QualityResult {
   score: number;
   grade: Grade;
@@ -89,7 +101,7 @@ export type GameCommand =
 
 export type GameEvent =
   | { type: "BRICK_DESTROYED"; brickId: string; combo: number }
-  | { type: "BALL_LOST"; fireLeft: number }
+  | { type: "BALL_LOST"; fireLeft: number } // 仅最后一颗球丢失、真正消耗余火时触发
   | { type: "CHOICE_OPEN"; cardIds: string[] }
   | { type: "ROUND_ENDED"; result: QualityResult }
   | { type: "SAVE_FAILED"; error: string };

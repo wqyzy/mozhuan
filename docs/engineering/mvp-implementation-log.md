@@ -86,6 +86,7 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - [x] Cocos Release 构建、抖音编译与新增 `.meta` 生成完成。
 - [x] 固定种子全章节探针完成：5 订单全部 clear，章节完成，上元灯器解锁，后续改炉 4 选 1。
 - [x] 修复 Cocos Set 展开编译问题，并新增 `scripts/check-cocos-compat.mjs` 回归门禁。
+- [x] 核心规则修复：多球末球才扣血、0.8 秒重生、炭屏 12 秒、掉落 6 砖保底/上限 2/10 秒寿命、增益暂停与 activeBuffs 快照；65/65 测试通过。
 - [ ] iOS/Android 真机矩阵、30 分钟稳定性与 5 人盲测。
 
 ## 6. 验证证据
@@ -93,6 +94,8 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - [MVP 垂直切片验证记录](../validation/2026-12-01-mvp-vertical-slice-validation.md)
 - [MVP 候选版验证记录](../validation/2026-12-01-mvp-candidate-validation.md)
 - [候选版证据目录](../validation/evidence/2026-12-01-mvp-candidate/)
+- [核心规则修复验证记录](../validation/2026-12-01-core-rules-repair-validation.md)
+- [规则修复证据目录](../validation/evidence/2026-12-01-core-rules-repair/)
 
 ## 7. 已知边界
 

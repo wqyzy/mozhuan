@@ -16,6 +16,8 @@ import { createSeededRandom } from "./random";
 export const FIXED_DT = 1 / 60;
 export const MAX_BALLS = 6;
 export const MAX_DROPS = 2;
+export const DROP_TTL_SECONDS = 10;
+export const RESPAWN_DELAY_SECONDS = 0.8;
 export const CHOICE_DURATION_MS = 3000;
 export const ROUND_START_DELAY_SECONDS = 2.5;
 const PHYSICS_SUBSTEPS = 2;
@@ -51,6 +53,12 @@ export interface SimulationSnapshot {
   bossHp: number;
   bossMaxHp: number;
   softTimeoutReached: boolean;
+  activeBuffs: {
+    slowRemainingMs: number;
+    wideRemainingMs: number;
+    shieldRemainingMs: number;
+    shieldCharges: number;
+  };
   grade: Grade | null;
   price: number | null;
   result: RoundResult | null;
@@ -142,6 +150,7 @@ interface Drop {
   vy: number;
   type: DropType;
   active: boolean;
+  remainingTtl: number;
 }
 
 function isFiniteNumber(value: unknown): value is number {
@@ -181,6 +190,10 @@ export class RoundSimulation {
   private basePaddleWidth = 160;
   private wideTimer = 0;
   private slowTimer = 0;
+  private shieldTimer = 0;
+  private shieldCharges = 0;
+  private respawnTimer = 0;
+  private dropPity = 0;
   private revealDelayMs = 0;
   private fireLeft = 3;
   private score = 0;
@@ -199,7 +212,6 @@ export class RoundSimulation {
   private extraCardIds: string[] = [];
   private waterSplash = false;
   private speedMultiplier = 1;
-  private shield = false;
   private elapsedMs = 0;
   private softTimeoutReached = false;
   private qualityResult: QualityResult | null = null;
@@ -246,6 +258,12 @@ export class RoundSimulation {
       bossHp,
       bossMaxHp,
       softTimeoutReached: this.softTimeoutReached,
+      activeBuffs: {
+        slowRemainingMs: Math.max(0, Math.round(this.slowTimer * 1000)),
+        wideRemainingMs: Math.max(0, Math.round(this.wideTimer * 1000)),
+        shieldRemainingMs: Math.max(0, Math.round(this.shieldTimer * 1000)),
+        shieldCharges: this.shieldCharges,
+      },
       grade: this.qualityResult?.grade ?? null,
       price: this.qualityResult?.price ?? null,
       result: this.qualityResult?.result ?? null,
@@ -417,8 +435,11 @@ export class RoundSimulation {
     this.paddleX = 0;
     this.wideTimer = 0;
     this.slowTimer = 0;
+    this.shieldTimer = 0;
+    this.shieldCharges = 0;
+    this.respawnTimer = 0;
+    this.dropPity = 0;
     this.revealDelayMs = 0;
-    this.shield = false;
     this.speedMultiplier = 1;
     this.waterSplash = false;
     this.clearedBreakable = 0;
@@ -450,6 +471,12 @@ export class RoundSimulation {
     this.softTimeoutReached = false;
     this.choiceRemainingMs = 0;
     this.offeredCardIds = [];
+    this.slowTimer = 0;
+    this.wideTimer = 0;
+    this.shieldTimer = 0;
+    this.shieldCharges = 0;
+    this.respawnTimer = 0;
+    this.dropPity = 0;
     this.accumulator = 0;
     for (const ball of this.balls) ball.active = false;
     for (const drop of this.drops) drop.active = false;
@@ -649,6 +676,14 @@ export class RoundSimulation {
   }
 
   private updateActiveTick(dt: number): void {
+    if (this.countBalls() === 0 && this.respawnTimer > 0) {
+      this.respawnTimer = Math.max(0, this.respawnTimer - dt);
+      if (this.respawnTimer <= 1e-9) {
+        this.respawnTimer = 0;
+        this.spawnBall();
+      }
+      return;
+    }
     // RoundStart and Choice are paused; only the active Playing clock drives 90/120s.
     if (this._state === "Playing") {
       this.elapsedMs += dt * 1000;
@@ -668,8 +703,12 @@ export class RoundSimulation {
         this.comboTimer = this.comboWindow;
       }
     }
-    if (this.slowTimer > 0) this.slowTimer = Math.max(0, this.slowTimer - dt);
-    if (this.wideTimer > 0) this.wideTimer = Math.max(0, this.wideTimer - dt);
+    if (this.slowTimer > 0) this.slowTimer = this.slowTimer - dt <= 1e-9 ? 0 : this.slowTimer - dt;
+    if (this.wideTimer > 0) this.wideTimer = this.wideTimer - dt <= 1e-9 ? 0 : this.wideTimer - dt;
+    if (this.shieldTimer > 0) {
+      this.shieldTimer = this.shieldTimer - dt <= 1e-9 ? 0 : this.shieldTimer - dt;
+      if (this.shieldTimer === 0) this.shieldCharges = 0;
+    }
     if (this.revealDelayMs > 0) this.revealDelayMs = Math.max(0, this.revealDelayMs - dt * 1000);
     for (const ball of this.balls) if (ball.active) ball.splitCooldown = Math.max(0, ball.splitCooldown - dt);
 
@@ -724,9 +763,6 @@ export class RoundSimulation {
         if (ball.active && ball.y - ball.radius < WORLD_BOTTOM - 10) this.loseBall(ball);
         if (this._state !== "Playing" && this._state !== "Boss") return;
       }
-    }
-    if (this.countBalls() === 0 && (this._state === "Playing" || this._state === "Boss") && this.fireLeft > 0) {
-      this.spawnBall();
     }
   }
 
@@ -809,7 +845,9 @@ export class RoundSimulation {
     }
 
     this.events.push({ type: "BRICK_DESTROYED", brickId: brick.id, combo: this.combo });
-    this.spawnDrop(undefined, brick.type === "eye");
+    this.dropPity++;
+    const guaranteed = brick.type === "eye" || this.dropPity >= 6;
+    if (this.spawnDrop(undefined, guaranteed)) this.dropPity = 0;
     if (this.waterSplash && !fromSplash) {
       let nearest: Brick | null = null;
       let nearestDistance = Infinity;
@@ -827,27 +865,31 @@ export class RoundSimulation {
   }
 
   private loseBall(ball: Ball): void {
-    if (!ball.active) return;
+    if (!ball || !ball.active) return;
     ball.active = false;
-    if (this.shield) this.shield = false;
-    else this.fireLeft = Math.max(0, this.fireLeft - 1);
+    if (this.countBalls() > 0) return;
+    if (this.shieldCharges > 0) {
+      this.shieldCharges = 0;
+      this.shieldTimer = 0;
+      this.respawnTimer = RESPAWN_DELAY_SECONDS;
+      return;
+    }
+    this.fireLeft = Math.max(0, this.fireLeft - 1);
     this.combo = Math.max(0, this.combo - 1);
     this.events.push({ type: "BALL_LOST", fireLeft: this.fireLeft });
     if (this.fireLeft <= 0) this.finishRound("fail");
+    else this.respawnTimer = RESPAWN_DELAY_SECONDS;
   }
 
-  private spawnDrop(forcedType?: DropType, force = false): void {
-    if (this.toolId === "official-mold") return;
-    if (!force && this.random() >= 0.12) return;
+  private spawnDrop(forcedType?: DropType, force = false): boolean {
+    if (this.toolId === "official-mold") return false;
+    if (!force && this.random() >= 0.12) return false;
     let type = forcedType;
     if (!type) {
       const roll = this.random();
       type = roll < 0.3 ? "multi" : roll < 0.55 ? "slow" : roll < 0.8 ? "shield" : "wide";
     }
-    if (this.drops.filter((drop) => drop.active).length >= MAX_DROPS) {
-      const oldest = this.drops.find((drop) => drop.active);
-      if (oldest) oldest.active = false;
-    }
+    if (this.drops.filter((drop) => drop.active).length >= MAX_DROPS) return false;
     const drop = this.drops.find((candidate) => !candidate.active);
     if (drop) {
       drop.id = this.nextDropId++;
@@ -855,6 +897,7 @@ export class RoundSimulation {
       drop.y = this.lastDestroyedY;
       drop.vy = -120;
       drop.type = type;
+      drop.remainingTtl = DROP_TTL_SECONDS;
       drop.active = true;
     } else {
       this.drops.push({
@@ -863,9 +906,11 @@ export class RoundSimulation {
         y: this.lastDestroyedY,
         vy: -120,
         type,
+        remainingTtl: DROP_TTL_SECONDS,
         active: true,
       });
     }
+    return true;
   }
 
   private lastDestroyedX = 0;
@@ -875,6 +920,11 @@ export class RoundSimulation {
     const paddle = this.paddleRect();
     for (const drop of this.drops) {
       if (!drop.active) continue;
+      drop.remainingTtl = Math.max(0, drop.remainingTtl - dt);
+      if (drop.remainingTtl <= 1e-9) {
+        drop.active = false;
+        continue;
+      }
       drop.y += drop.vy * dt;
       if (circleRectOverlap(drop.x, drop.y, 14, paddle)) {
         drop.active = false;
@@ -889,10 +939,15 @@ export class RoundSimulation {
     if (type === "multi") {
       const source = this.balls.find((ball) => ball.active);
       if (source) this.spawnBall(source, -source.vx, source.vy);
+      else if (this.respawnTimer > 0) {
+        this.spawnBall();
+        this.respawnTimer = 0;
+      }
     } else if (type === "slow") {
       this.slowTimer = 8;
     } else if (type === "shield") {
-      this.shield = true;
+      this.shieldTimer = 12;
+      this.shieldCharges = 1;
     } else if (type === "wide") {
       this.wideTimer = 10;
     }
