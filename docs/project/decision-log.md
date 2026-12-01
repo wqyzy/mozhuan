@@ -494,6 +494,15 @@ tags: [decision, log]
 - 三窗口并行使用独立 worktree/clone 与 feature 分支，主集成者统一合并 main。
 - 新增 scripts/start-session.ps1，一键 fetch/pull、validator、STATUS、未完成任务与最近提交。
 - 明确自动同步现状：仅每日备份自动；Git、文档、validator 与冲突处理仍由 Agent 执行。
+
+## 2026-12-01：Mnemon Native 在 D 盘完成配置
+
+- CLI：D:\mnemon-cli，版本 0.2.15；npm 缓存与临时文件也在 D 盘。
+- 数据目录：D:\mnemon-data；项目 Store：douyin-minigame-competition。
+- 已写入 8 条长期 Insight：基线、硬规则、会话工作流、备份、多窗口、冲突处理、工具链与当前风险。
+- DSH 已配置 mnemon.cliPath 指向 D 盘包装脚本；重启 DSH 后应自动发现 Store。
+- C 盘安装前后可用空间几乎无变化，未增加明显负担。
+
 - 规范见 [parallel-development-and-sync.md](parallel-development-and-sync.md)。
 
 
