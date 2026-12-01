@@ -146,6 +146,6 @@ tags: [meeting-minutes, q4, governance, cross-session, backup, rollback]
 - 已提交当前成果：2bf0308。
 - 已打标签：baseline-2026-12-01。
 - 干净克隆 validator 通过：37 目录 / 84 文件 / 13 根目录。
-- 私有 GitHub 远程 URL 待用户提供；当前未推送。
+- 私有 GitHub 远程已配置：https://github.com/wqyzy/mozhuan.git；main 与基线标签已推送。
 - 完整恢复演练仍按原计划放在首个可玩版本后。
 - 不定义具体玩法和 Episode 内容，归问题 3。

@@ -19,7 +19,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
 - [x] Task 2: 建立 Git 本地检查点
   - [x] 2.1: 提交 2bf0308，标签 baseline-2026-12-01
   - [x] 2.2: 干净克隆 validator 通过
-  - [ ] 2.3: 配置 GitHub 私有远程并推送（待用户提供 URL）
+  - [x] 2.3: 配置 GitHub 私有远程并推送（origin: https://github.com/wqyzy/mozhuan.git）
 
 - [x] Task 3: 建立《炉火不熄》draft 基线
   - [x] 3.1: furnace-fire v0.1 + migration-map

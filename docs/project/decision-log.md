@@ -404,3 +404,11 @@ tags: [decision, log]
 - 改炉卡暂停 3 秒，固定 3 张，不选默认第一张。
 - 上元灯器集齐后改炉卡由 3 选 1 变 4 选 1。
 - 状态：均为 AI 默认值，待用户确认后转 active/accepted。
+
+## 2026-12-01：配置 GitHub 私有远程并推送
+
+- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`。
+- 推送：main 与标签 `baseline-2026-12-01`、`furnace-fire-baseline-v0.1`。
+- 远程 main SHA：`12cfd6469fe64246bc54f067ff95694eb28fa2f6`。
+- 状态：远程备份链路已建立；每日自动备份与本机第二份备份仍待落实。
+

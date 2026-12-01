@@ -22,7 +22,7 @@ tags: [checklist, douyin, minigame, competition, furnace-fire]
 
 - [x] Git 本地检查点 2bf0308 与标签 baseline-2026-12-01
 - [x] 干净克隆 validator 通过
-- [ ] GitHub 私有远程配置并推送
+- [x] GitHub 私有远程配置并推送
 - [ ] 完整恢复演练（首个可玩版本后）
 
 ## 环境与工程

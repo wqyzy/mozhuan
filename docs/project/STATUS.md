@@ -37,8 +37,7 @@ tags: [status, handoff, current, furnace-fire]
 ## 待用户确认
 
 1. v0.4 核心契约默认值：质量公式、失败粗品 ×0.5、失败仍进图鉴、90–120 秒超时、改炉卡暂停 3 秒、上元灯器 4 选 1。
-2. GitHub 私有远程仓库 URL；当前仅本地检查点，尚未推送。
-3. 外显名用《炉火不熄》还是《魔砖：炉火不熄》（不阻塞开发）。
+2. 外显名用《炉火不熄》还是《魔砖：炉火不熄》（不阻塞开发）。
 
 ## 下一步
 
@@ -54,12 +53,12 @@ tags: [status, handoff, current, furnace-fire]
 - 提交：`2bf0308 chore: checkpoint pre-development docs and native baseline`
 - 标签：`baseline-2026-12-01`
 - 干净克隆 validator：通过（37 目录 / 84 文件 / 13 根目录）。
-- 远程：未配置。
+- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main 与两个基线标签已推送。
 
 ## 阻塞与风险
 
 - v0.4 核心默认值待用户确认；未确认前保持 draft，不进入大规模功能开发。
 - 正式 Cocos 工程、抖音 CLI/构建/预览/真机未通过。
 - TRAE 参赛证据链尚未开始。
-- 私有 Git 远程未配置，当前成果仅本地保存。
+- 私有 Git 远程已配置并推送；每日自动备份与本机第二份备份仍待落实。
 - 经济闭环、B 方案留存与失败结算仍需灰盒和盲测验证。
