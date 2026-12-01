@@ -24,6 +24,7 @@
 - 2026-11-30-q4-cross-session-governance-minutes.md：问题 4，成功项目调研与跨会话治理
 - risk-register.md：风险与应对
 - STATUS.md：项目唯一现在时与会话交接
+- developer-onboarding.md：开发者上手指南与每日工作流
 - reviews/：项目级评审计划、独立审查与裁决
 - [2026-12-01 整体审查报告](<project/reviews/20261201-overall-project-review/final-report.md>)：正式开发前基线、治理、环境与范围审查
 

@@ -38,7 +38,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 修复 9 处相对链接错误。
 - 历史评审文档补 frontmatter。
 - 外部字节保真归档继续豁免 frontmatter 与链接检查。
-- 四大问题收口后，增强 validator 通过：42 个必需目录 / 121 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
+- 四大问题收口后，增强 validator 通过：42 个必需目录 / 122 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
 
 ## Cocos 编辑器
 
