@@ -60,5 +60,5 @@ douyinide preview -c DeepSeek --window-id 3 --show-in-ide --file-name "C:\Users\
 
 - 抖音模拟器编译：通过。
 - 预览二维码：已生成并在 IDE 显示。
-- 真机扫码：待用户验证。
+- 真机扫码：用户已确认可正常打开，无报错。
 - 稳定性、性能、包体 ≤4MB：待完成。

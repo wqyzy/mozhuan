@@ -14,7 +14,7 @@ tags: [status, handoff, current, furnace-fire]
 
 ## 当前阶段
 
-《炉火不熄》已建立单一 active 基线：**furnace-fire v0.1 + game-design v0.4**。核心契约、P0/P1/P2 范围、订单、质量、定价、炉具、羁绊、失败结算和数据契约已于 2026-12-01 经用户确认。Cocos 3.8.8 编辑器环境、正式 game/ 工程、抖音 debug/release 空构建、抖音模拟器编译与预览二维码均已通过；主包包体、真机、稳定性实测与 TRAE 证据链待完成。
+《炉火不熄》已建立单一 active 基线：**furnace-fire v0.1 + game-design v0.4**。核心契约、P0/P1/P2 范围、订单、质量、定价、炉具、羁绊、失败结算和数据契约已于 2026-12-01 经用户确认。Cocos 3.8.8 编辑器环境、正式 game/ 工程、抖音 debug/release 空构建、抖音模拟器编译与预览二维码均已通过；主包包体、真机稳定性实测与 TRAE 证据链待完成；首次真机启动已通过。
 
 ## 四大核心问题
 
