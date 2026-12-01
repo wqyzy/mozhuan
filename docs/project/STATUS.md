@@ -16,6 +16,8 @@ tags: [status, handoff, current, furnace-fire]
 
 **四大问题已全部闭环，项目进入开发执行期。** 当前基线为 furnace-fire v0.1 + game-design v0.4 active；Cocos 正式工程、构建、抖音 CLI/编译/预览与首次真机启动均通过。后续工作按开发 Backlog 推进，不再作为准备度阻塞。
 
+Mnemon 已配置项目 Documents 与 Runtime 指针；完整 Memory Space 仍待安装 mnemon CLI 或连接可用 Provider。
+
 ## 四大核心问题
 
 | 问题 | 状态 | 说明 |

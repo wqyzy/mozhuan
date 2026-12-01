@@ -135,7 +135,15 @@ $ide = "D:\抖音开发者工具\@bytedminiprogram-ide\resources\douyin-ide-skil
 是否需要用户操作：
 ```
 
-## 8. 当前注意事项
+## 8. Mnemon 记忆使用
+
+- 当前 Mnemon 插件健康，但无可用 Provider、无 Memory Space，`mnemon` CLI 未安装。
+- 现阶段使用 Mnemon Documents + Runtime Memory 指针；仓库文档仍是最终事实源。
+- 涉及项目基线、决策、风险、备份、多窗口协作时，先用 `mnemon_document_search` 查询项目文档。
+- 不把密钥、临时进度、原始聊天记录或可自行推导的仓库事实写入记忆。
+- 完整 Memory Space 需先安装 `mnemon` CLI 或连接可用 Provider。
+
+## 9. 当前注意事项
 
 - 主包当前约 5.62MB，需优化至 ≤4MB。
 - 真机稳定性、性能与完整设备矩阵待实测。
