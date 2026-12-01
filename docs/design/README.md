@@ -22,8 +22,8 @@ tags: [design, index, versioning, furnace-fire]
 
 ## 当前版本
 
-- game-design v0.4：draft，《炉火不熄》可执行基线。
-- furnace-fire v0.1：draft，炉城订单故事。
+- game-design v0.4：active，《炉火不熄》可执行基线。
+- furnace-fire v0.1：active，炉城订单故事。
 - 旧皮影 v0.1–v0.3 仅保留追溯。
 
 ## 目录

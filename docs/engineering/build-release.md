@@ -12,7 +12,7 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、模拟器编译与预览二维码已通过；真机尚未验证。
+正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、模拟器编译、预览二维码与首次真机启动已通过；完整真机矩阵与稳定性待验证。
 
 ## 环境
 
@@ -32,7 +32,7 @@ tags: [engineering, build, release, bytedance]
 8. 真机验证触摸、生命周期、音频、安全区、性能。
 9. 归档构建、校验和与验证记录到 builds/。
 
-## 构建命令（待复验）
+## 常用构建命令
 
 ```powershell
 $env:ELECTRON_RUN_AS_NODE = $null

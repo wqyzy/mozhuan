@@ -14,7 +14,7 @@ tags: [game-design, index, versioning, furnace-fire]
 
 ## 当前版本
 
-- [v0.4](<versions/v0.4/meta.md>)：draft，《炉火不熄》订单经营 + 打砖块 + 质量定价经济闭环。
+- [v0.4](<versions/v0.4/meta.md>)：active，《炉火不熄》订单经营 + 打砖块 + 质量定价经济闭环。
 - [v0.3](<versions/v0.3/meta.md>)：superseded，旧皮影/改戏扩展方案。
 - [v0.2](<versions/v0.2/meta.md>)：历史 draft。
 - [v0.1](<versions/v0.1/meta.md>)：历史草稿。

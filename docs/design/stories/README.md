@@ -14,7 +14,7 @@ tags: [story, index, versioning, furnace-fire]
 
 ## 当前故事
 
-- [furnace-fire](<furnace-fire/README.md>)：《炉火不熄》，当前 v0.1，draft。
+- [furnace-fire](<furnace-fire/README.md>)：《炉火不熄》，当前 v0.1，active。
 
 ## 历史故事
 

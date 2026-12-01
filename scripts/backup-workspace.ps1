@@ -1,6 +1,7 @@
 param(
   [string]$SourceRoot = "D:\ccproject\douyin-minigame-competition",
   [string]$BackupRoot = "D:\ccproject\douyin-minigame-competition-backups",
+  [string]$MnemonDataRoot = "D:\mnemon-data",
   [int]$RetentionDays = 30
 )
 
@@ -51,17 +52,31 @@ if (Test-Path -LiteralPath $sourceTempReadme) { Copy-Item -LiteralPath $sourceTe
 $manifest | Set-Content -LiteralPath (Join-Path $tempDir "backup-manifest.txt") -Encoding UTF8
 $destination | Set-Content -LiteralPath (Join-Path $BackupRoot "latest.txt") -Encoding UTF8
 
+$mnemonDestination = $null
+if (Test-Path -LiteralPath $MnemonDataRoot -PathType Container) {
+  $mnemonRoot = Join-Path $BackupRoot "mnemon"
+  $mnemonDestination = Join-Path $mnemonRoot $stamp
+  New-Item -ItemType Directory -Force -Path $mnemonDestination | Out-Null
+  & robocopy $MnemonDataRoot $mnemonDestination /E /R:1 /W:1 /NFL /NDL /NP /NJH /NJS | Out-Null
+  $mnemonCopyExit = $LASTEXITCODE
+  if ($mnemonCopyExit -ge 8) { throw "Mnemon backup failed with exit code $mnemonCopyExit" }
+}
+
 $cutoff = (Get-Date).AddDays(-$RetentionDays)
 $removed = @()
-Get-ChildItem -LiteralPath $BackupRoot -Directory | Where-Object {
-  $_.Name -match "^\d{4}-\d{2}-\d{2}-\d{6}$" -and $_.CreationTime -lt $cutoff
-} | ForEach-Object {
-  $target = [System.IO.Path]::GetFullPath($_.FullName)
-  if (-not $target.StartsWith($BackupRoot + "\", [System.StringComparison]::OrdinalIgnoreCase)) {
-    throw "Refusing to remove path outside BackupRoot: $target"
+$retentionRoots = @($BackupRoot)
+if (Test-Path -LiteralPath (Join-Path $BackupRoot "mnemon") -PathType Container) { $retentionRoots += Join-Path $BackupRoot "mnemon" }
+foreach ($retentionRoot in $retentionRoots) {
+  Get-ChildItem -LiteralPath $retentionRoot -Directory | Where-Object {
+    $_.Name -match "^\d{4}-\d{2}-\d{2}-\d{6}$" -and $_.CreationTime -lt $cutoff
+  } | ForEach-Object {
+    $target = [System.IO.Path]::GetFullPath($_.FullName)
+    if (-not $target.StartsWith($retentionRoot + "\", [System.StringComparison]::OrdinalIgnoreCase)) {
+      throw "Refusing to remove path outside retention root: $target"
+    }
+    $removed += $target
+    Remove-Item -LiteralPath $target -Recurse -Force
   }
-  $removed += $target
-  Remove-Item -LiteralPath $target -Recurse -Force
 }
 
 [pscustomobject]@{
@@ -70,5 +85,6 @@ Get-ChildItem -LiteralPath $BackupRoot -Directory | Where-Object {
   git_commit = $commit
   git_branch = $branch
   robocopy_exit = $copyExit
+  mnemon_destination = $mnemonDestination
   removed_old_backups = $removed
 } | ConvertTo-Json -Depth 4

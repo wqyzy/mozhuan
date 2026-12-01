@@ -29,7 +29,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 2.3: 配置 GitHub 私有远程并推送（origin: https://github.com/wqyzy/mozhuan.git）
   - [x] 2.4: D 盘第二份备份 + 每天 23:30 自动备份任务
 
-- [x] Task 3: 建立《炉火不熄》draft 基线
+- [x] Task 3: 建立《炉火不熄》active 基线
   - [x] 3.1: furnace-fire v0.1 + migration-map
   - [x] 3.2: game-design v0.4 核心契约、范围、机制、数据契约
   - [x] 3.3: 重写 MVP 假设与验收
@@ -41,7 +41,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 4.3: 改炉卡暂停 3 秒、上元灯器 4 选 1
   - [x] 4.4: P0/P1/P2 范围分层
 
-- [ ] Task 5: 初始化正式 Cocos 工程
+- [x] Task 5: 初始化正式 Cocos 工程
   - [x] 5.1: 创建 game/ 2D 工程与目录分层
   - [x] 5.2: 编辑器启动、TypeScript、空场景冒烟
   - [x] 5.3: bytedance-mini-game debug 空构建（Release 包体待复验）

@@ -16,16 +16,16 @@ tags: [design, story, index, versioning, furnace-fire]
 
 | 类型 | ID | 当前版本 | 状态 | 入口 |
 |---|---|---|---|---|
-| 游戏设计 | game-design | v0.4 | draft | [游戏设计 v0.4](<game-design/versions/v0.4/meta.md>) |
-| 剧情 | furnace-fire | v0.1 | draft | [炉火不熄 v0.1](<stories/furnace-fire/versions/v0.1/meta.md>) |
+| 游戏设计 | game-design | v0.4 | active | [游戏设计 v0.4](<game-design/versions/v0.4/meta.md>) |
+| 剧情 | furnace-fire | v0.1 | active | [炉火不熄 v0.1](<stories/furnace-fire/versions/v0.1/meta.md>) |
 
-> 当前基线为《炉火不熄》draft；核心契约中的 AI 默认值待用户确认。v0.1–v0.3 与 shadow-puppet-apprentice 仅保留追溯。
+> 当前基线为《炉火不熄》active；核心契约已经用户确认。v0.1–v0.3 与 shadow-puppet-apprentice 仅保留追溯。
 
 ## 兼容矩阵
 
 | 游戏设计版本 | 剧情版本 | 兼容状态 | 说明 |
 |---|---|---|---|
-| game-design v0.4 | furnace-fire v0.1 | active | 当前 draft：订单经营 + 打砖块 + 质量定价经济闭环 |
+| game-design v0.4 | furnace-fire v0.1 | active | 当前 active：订单经营 + 打砖块 + 质量定价经济闭环 |
 | game-design v0.3 | shadow-puppet-apprentice v0.2 | superseded | 旧皮影/改戏扩展方案，不再执行 |
 | game-design v0.2 | shadow-puppet-apprentice v0.2 | archived | 历史 draft：单集 + 改戏三选一 |
 | game-design v0.1 | shadow-puppet-apprentice v0.1 | archived | 历史草稿：老虎机 + 修机关 |

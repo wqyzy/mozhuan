@@ -54,8 +54,8 @@ Mnemon Native CLI 与项目 Store 已建在 D 盘，并写入 8 条长期 Insigh
 - 基线提交：`80d5316 feat: establish furnace-fire executable baseline`
 - 记录提交：`29aba3a docs: record GitHub remote and successful push`
 - 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`
-- 干净克隆 validator：通过（42 目录 / 124 文件 / 13 根目录）。
-- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main、WIP 分支与全部标签已推送，main 为 `587b95d`。
+- 干净克隆 validator：通过（42 目录 / 125 文件 / 13 根目录）。
+- 远程：`origin -> https://github.com/wqyzy/mozhuan.git`；main、WIP 分支与全部标签已推送，本地与远程同步。
 - D 盘备份恢复演练：通过（恢复提交 ce39b15，validator 42/120/13）。
 
 ## 阻塞与风险

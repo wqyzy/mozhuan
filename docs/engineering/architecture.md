@@ -12,7 +12,7 @@ tags: [engineering, architecture, typescript, cocos]
 
 ## 当前状态
 
-正式 Cocos 3.8.8 工程已初始化于 `game/`，包含 Main 2D 场景、项目设置与 strict TypeScript 配置。编辑器可打开；bytedance-minigame 空构建尚未取得可复现产物，抖音 CLI/预览/真机待验证。
+正式 Cocos 3.8.8 工程已初始化于 `game/`，包含 Main 2D 场景、项目设置与 strict TypeScript 配置。编辑器、bytedance-mini-game 构建、抖音 CLI/模拟器编译/预览与首次真机启动均已通过；完整真机矩阵与稳定性待验证。
 
 ## 分层
 

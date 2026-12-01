@@ -19,12 +19,12 @@ tags: [tech-stack, version, cocos, typescript]
 | 官方下载入口 | Cocos Dashboard | https://www.cocos.com/creator-download | 已记录 |
 | 脚本语言 | TypeScript | 跟随 Cocos Creator 3.8.8 | 正式工程 strict=true；构建时确认编译器版本 |
 | 脚本工具链 | Node.js / npm | 22.19.0 / 10.9.3 | 已安装 |
-| 目标平台 | 抖音小游戏 | bytedance-mini-game | 构建、CLI、模拟器编译与预览通过；真机待验证 |
-| 版本控制 | Git | 本机版本待记录 | main；检查点 2bf0308；远程待配置 |
+| 目标平台 | 抖音小游戏 | bytedance-mini-game | 构建、CLI、模拟器编译、预览与首次真机启动通过；完整真机矩阵待验证 |
+| 版本控制 | Git | 2.50.1.windows.1 | main；检查点 2bf0308；GitHub 远程已配置 |
 | 物理 | Cocos 2D 内置物理 | 跟随引擎 | 待正式工程确认 |
 | UI | Cocos UI | 跟随引擎 | 允许编辑器配置 |
 | 后端/云 | 不使用抖音云 | 不适用 | MVP 本地单机 |
-| 抖音原生项目 | 空白模板 | 工具版本待记录 | 已创建于 `魔砖/`，AppID 已配置，竖屏 |
+| 抖音原生项目 | 空白模板 | 抖音开发者工具 V4.5.7 | 已创建于 `魔砖/`，AppID 已配置，竖屏 |
 
 ## 辅助栈
 
@@ -49,4 +49,4 @@ tags: [tech-stack, version, cocos, typescript]
 
 - DSH 会话带有 `ELECTRON_RUN_AS_NODE=1`，启动 Cocos 前需仅在子进程中移除。
 - 直接运行 Creator 首次会提示 Dashboard；使用 `--project <路径>` 打开项目。
-- 当前本机有多个 Cocos 进程，正式构建前需关闭占用项目日志的编辑器窗口。
+- 正式构建前确保没有占用 game/ 项目日志的 Cocos 编辑器窗口。
