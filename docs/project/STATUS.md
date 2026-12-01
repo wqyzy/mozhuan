@@ -18,6 +18,8 @@ tags: [status, handoff, current, furnace-fire]
 
 2026-12-01 在独立工作树 `D:/ccproject/douyin-minigame-competition-mvp` 的 `feature/mvp-framework` 完成首个 MVP 垂直切片：纯 TS 模拟内核、Cocos 表现层、平台适配、配置与存档已拆分；39 项测试通过；抖音模拟器真实点击可进入战斗；挡板触摸已修复并验证（滑动后 X 0→280）；灯钩订单固定种子 83.617 秒清完；Release 主包 1,827,419 字节。剧情仅使用首章基础设定与部分文本，外部素材尚未导入。真机矩阵、30 分钟稳定性、5 人盲测与 TRAE 证据链仍待完成。
 
+当前定位为**技术垂直切片**，不是完整 MVP。收口门禁与正式开发起点见 [MVP 收口标准](mvp-closure-criteria.md)（建议稿，待用户确认）。
+
 ## 四大核心问题
 
 | 问题 | 状态 | 说明 |
