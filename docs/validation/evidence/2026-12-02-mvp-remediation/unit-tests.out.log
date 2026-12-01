@@ -1,0 +1,116 @@
+✔ corrupt JSON falls back to an initial save with an explainable diagnostic (2.8576ms)
+✔ v1 migration is additive and preserves historical progress (0.8908ms)
+✔ future and invalid root schemas restore initial data with diagnostics (0.5942ms)
+✔ duplicate roundId is idempotent for coins, codex and ledger (11.3775ms)
+✔ different rounds accumulate rewards and failed deliveries still add codex progress (0.3268ms)
+✔ roundLedger retains only the latest 200 entries after 1000 rounds (304.1767ms)
+✔ sanitize caps an oversized roundLedger to the latest 200 entries (1.3946ms)
+✔ round results use codex id and record best elapsed time (0.4464ms)
+✔ sanitize cleans NaN, negative and malformed values while retaining valid fields (0.8405ms)
+✔ serialize omits diagnostics and deserialize restores a clean save (0.3461ms)
+✔ content validation checks duplicate ids, versions, finite numbers and references (0.8123ms)
+✔ content validation supports optional references and rejects negative configured minima (0.201ms)
+✔ content validation consumes one-shot iterable reference ids only once (0.1157ms)
+✔ local platform uses memory by default and supports save/load/clear (0.3447ms)
+(node:23024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ local platform can inject localStorage and exposes controllable fake services (0.2827ms)
+✔ local lifecycle listeners fire and unbind independently (0.204ms)
+✔ missing Douyin API safely degrades with explicit storage errors and diagnostics (1.0657ms)
+✔ v2 to v3 migration is additive, preserves old fields and does not mutate input (0.2155ms)
+✔ initial and deserialized saves always contain campaign progress (0.1139ms)
+✔ sanitize cleans campaign index, ids and boolean with diagnostics (0.2486ms)
+✔ campaign advances only on clear with advanceCampaign and never moves backwards (0.3179ms)
+✔ campaign supports omitted orderIndex without inventing progress (0.3312ms)
+✔ all five P0 clears complete the chapter exactly once (0.6618ms)
+✔ three cleared lamp codex entries automatically unlock shangyuan-lamps once (0.536ms)
+✔ fails alone do not unlock the lamp bond (0.3271ms)
+✔ purchaseTool deducts coins and unlocks one tool without mutating input (0.3094ms)
+✔ purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically (0.1473ms)
+✔ purchaseTool rejects invalid ids and prices with explicit TypeError (0.6051ms)
+✔ Douyin adapter writes and reads storage and unbinds lifecycle listeners (1.2721ms)
+✔ grade thresholds match v0.4 contract (1.9187ms)
+✔ successful clear with no bonuses is at least good (0.6029ms)
+✔ failure produces coarse grade and half price (0.4794ms)
+✔ orders, tools and cards have unique ids (0.5168ms)
+✔ seeded random is deterministic (0.4062ms)
+✔ geometry helpers detect circle-rect overlap (0.3099ms)
+(node:5132) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ content rows are versioned and model re-exports the same arrays (1.9154ms)
+✔ ask-help is the versioned fourth fixed bond card (3.5047ms)
+✔ high metrics still lock failed delivery to coarse before half pricing (0.4243ms)
+✔ NaN and invalid numeric inputs degrade to finite coarse settlement (0.2546ms)
+✔ quality ratios clamp and grade multipliers remain deterministic (0.1607ms)
+✔ v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges (0.547ms)
+✔ swept collision reports contact normal and separates current overlap (0.3608ms)
+(node:11844) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+R06 5订单×5炉具矩阵（clear 时为毫秒用时）：
+┌─────────┬─────────────────────┬────────┬────────┬────────┬───────┬───────┐
+│ (index) │ order               │ 无炉具 │ 分光锤 │ 错金錾 │ 官模  │ 风箱  │
+├─────────┼─────────────────────┼────────┼────────┼────────┼───────┼───────┤
+│ 0       │ 'manual-light-hook' │ 55233  │ 17117  │ 59867  │ 55233 │ 71933 │
+│ 1       │ 'light-rack'        │ 43600  │ 35183  │ 17550  │ 63450 │ 53467 │
+│ 2       │ 'shade-holder'      │ 60267  │ 30000  │ 43300  │ 52533 │ 59933 │
+│ 3       │ 'plowshare'         │ 62950  │ 21617  │ 33733  │ 58283 │ 84733 │
+│ 4       │ 'small-bronze-bell' │ 44417  │ 24800  │ 44417  │ 50450 │ 59083 │
+└─────────┴─────────────────────┴────────┴────────┴────────┴───────┴───────┘
+✔ RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps (7.6331ms)
+✔ 90 seconds freezes score; 120 seconds fails with coarse half-price settlement (15.2575ms)
+✔ Choice pauses physics and clock for three seconds then defaults to the first card (84.9866ms)
+✔ all three card effects apply and only Choice accepts a card (4.2721ms)
+✔ bond fourth card appears and applies one ball plus combo window at ten percent speed cost (0.7079ms)
+✔ extra card ids are deduplicated against the base three and each other (0.617ms)
+✔ boss snapshot keeps phase one through shields and switches to phase two when the core is revealed (1.2001ms)
+✔ 2HP brick takes one hit per fixed tick across physics substeps (0.5457ms)
+✔ same seed and same commands produce identical snapshots, render state and events (39.5172ms)
+✔ four tools change the intended rule and tradeoff (1.0654ms)
+✔ gold chisel keeps normal bricks at one hit but suppresses their drops (0.3007ms)
+✔ rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six (0.2623ms)
+✔ render state and snapshot are read-only copies and illegal commands do not change state (0.5803ms)
+✔ boss flow exposes BossIntro and Boss and core destruction clears the round (0.2915ms)
+✔ Boss timeout clock crosses Playing, Choice, and BossIntro (0.4152ms)
+✔ center-tracking paddle policy still clears light-hook within 120 seconds (66.692ms)
+✔ all orders including the procedural variant and Boss are winnable within 120 seconds (179.955ms)
+✔ five orders by five furnace tools stay winnable and split-hammer is not universally dominant (482.0893ms)
+✔ losing one of multiple balls only removes that ball (0.2687ms)
+✔ last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds (0.5013ms)
+✔ respawn wait pauses during Choice and BossIntro (0.4406ms)
+✔ respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately (0.2519ms)
+(node:18008) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ shield consumes only on last-ball fire loss and expires after twelve seconds (11.556ms)
+✔ sixth consecutive breakable brick guarantees a drop and eye always drops (0.3241ms)
+✔ drop capacity skips new drops without replacing existing ones (0.1091ms)
+✔ drops expire after ten seconds and Choice pauses their lifetime (8.0165ms)
+✔ timed buffs refresh without stacking and pause during Choice and BossIntro (7.9505ms)
+✔ snapshot exposes independent active buff copies and reset clears them (0.5168ms)
+✔ overdrive snapshot starts empty and resets between rounds (0.2716ms)
+✔ destroying each brick type adds its specified heat (0.2958ms)
+✔ full heat triggers eight-second overdrive and zeroes heat until it ends (4.732ms)
+✔ overdrive moves balls fifteen percent faster and pauses during Choice (0.2964ms)
+✔ overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds (0.3598ms)
+✔ one overdrive sweep can penetrate multiple bricks without changing direction (0.1437ms)
+✔ overdrive doubles break score and random drop rate (0.2169ms)
+✔ center paddle hit adds six heat and emits perfect feedback (0.2209ms)
+✔ center paddle hits alternate direction and never rebound below 70 px/s horizontally (0.1834ms)
+✔ ten seconds without a brick break nudges every active ball angle while preserving speed (0.1797ms)
+✔ expanded events expose coordinates types HP and combo milestones (0.4494ms)
+✔ normal orders expand to forty to fifty bricks while preserving layouts and Boss (0.3139ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1314.0621

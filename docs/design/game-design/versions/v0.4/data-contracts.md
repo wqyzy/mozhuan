@@ -58,6 +58,10 @@ export interface ActiveBuffs {
 
 export interface SimulationSnapshot {
   activeBuffs: ActiveBuffs;
+  heat: number;
+  overdriveRemainingMs: number;
+  overdriveActive: boolean;
+  revealDelayMs: number;
   // 其余既有字段保持不变
 }
 
@@ -102,6 +106,10 @@ export type GameCommand =
 export type GameEvent =
   | { type: "BRICK_DESTROYED"; brickId: string; combo: number }
   | { type: "BALL_LOST"; fireLeft: number } // 仅最后一颗球丢失、真正消耗余火时触发
+  | { type: "OVERDRIVE_START" }
+  | { type: "OVERDRIVE_END" }
+  | { type: "PADDLE_HIT"; x: number; y: number; perfect: boolean }
+  | { type: "DROP_PICKED_UP"; x: number; y: number; dropType: string }
   | { type: "CHOICE_OPEN"; cardIds: string[] }
   | { type: "ROUND_ENDED"; result: QualityResult }
   | { type: "SAVE_FAILED"; error: string };
@@ -132,4 +140,5 @@ export interface PlatformPort {
 - gameplay、UI、场景脚本不得直接调用 tt API。
 - 所有配置表带 `id` 与 `version`。
 - 存档迁移只增加新版本，不覆盖旧 schema。
+- roundLedger 最多保留最近 200 条，超出按插入顺序淘汰最旧记录。
 - 文本只引用 id，不在玩法代码中拼字符串。

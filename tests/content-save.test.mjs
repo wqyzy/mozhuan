@@ -111,6 +111,51 @@ test("different rounds accumulate rewards and failed deliveries still add codex 
   assert.equal(save.roundLedger["round-2"].result, "fail");
 });
 
+test("roundLedger retains only the latest 200 entries after 1000 rounds", () => {
+  let save = createInitialSaveData();
+  for (let round = 1; round <= 1000; round += 1) {
+    save = applyRoundResult(save, {
+      roundId: "round-" + round,
+      orderId: "manual-light-hook",
+      result: quality(),
+    });
+  }
+
+  const retainedRoundIds = Object.keys(save.roundLedger);
+  assert.equal(retainedRoundIds.length, 200);
+  assert.equal(retainedRoundIds[0], "round-801");
+  assert.equal(retainedRoundIds.at(-1), "round-1000");
+  assert.equal(save.roundLedger["round-800"], undefined);
+  assert.equal(save.roundLedger["round-1000"].orderId, "manual-light-hook");
+
+  const raw = serialize(save);
+  const serializedBytes = Buffer.byteLength(raw, "utf8");
+  assert.ok(serializedBytes <= 64 * 1024, "1000-round save must stay bounded, got " + serializedBytes + " bytes");
+  const reloaded = deserialize(raw);
+  assert.equal(Object.keys(reloaded.roundLedger).length, 200);
+  assert.equal(reloaded.roundLedger["round-1000"].orderId, "manual-light-hook");
+});
+
+test("sanitize caps an oversized roundLedger to the latest 200 entries", () => {
+  const roundLedger = Object.fromEntries(Array.from({ length: 250 }, (_, index) => [
+    "stored-" + index,
+    {
+      orderId: "manual-light-hook",
+      result: "clear",
+      price: 20,
+      score: 72,
+      appliedAt: "2026-12-01T00:00:00.000Z",
+    },
+  ]));
+  const clean = sanitizeSaveData({ ...createInitialSaveData(), roundLedger });
+  const retainedRoundIds = Object.keys(clean.roundLedger);
+
+  assert.equal(retainedRoundIds.length, 200);
+  assert.equal(retainedRoundIds[0], "stored-50");
+  assert.equal(retainedRoundIds.at(-1), "stored-249");
+  assert.equal(clean.roundLedger["stored-49"], undefined);
+});
+
 test("round results use codex id and record best elapsed time", () => {
   let save = createInitialSaveData();
   save = applyRoundResult(save, {

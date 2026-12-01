@@ -31,6 +31,12 @@ type WebAudioContextLike = UnknownRecord & {
 
 const STORAGE_KEY = "furnace-fire-save-v1";
 
+export type DouyinShareResult = "shared" | "cancelled" | "failed" | "unsupported";
+export interface DouyinSharePayload { title: string; query?: string }
+export interface DouyinPlatformPort extends PlatformPort {
+  shareResult(payload: DouyinSharePayload): Promise<DouyinShareResult>;
+}
+
 function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -60,7 +66,7 @@ function resolveApi(scope: unknown): UnknownRecord | null {
  * storage rejects with an explicit error; synchronous capabilities record a
  * readable diagnostic and become no-ops (or zero safe-area insets).
  */
-export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort {
+export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatformPort {
   const api = resolveApi(scope);
   const diagnostics: PlatformDiagnostic[] = [];
   const reported = new Set<string>();
@@ -189,7 +195,10 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
     onShow(callback: () => void): () => void {
       try {
         const onShow = requireMethod("lifecycle.onShow", "onShow");
-        const unsubscribe = callApi("lifecycle.onShow", () => onShow(callback));
+        const unsubscribe = callApi("lifecycle.onShow", () => onShow(() => {
+          windowInfoCache = null;
+          callback();
+        }));
         if (typeof unsubscribe === "function") return unsubscribe as () => void;
         const offShow = api && typeof api.offShow === "function" ? api.offShow.bind(api) as () => unknown : null;
         if (!offShow) throw new Error("lifecycle.onShow: API returned no unsubscribe and offShow is unavailable.");
@@ -275,12 +284,50 @@ export function createDouyinPlatform(scope: unknown = globalThis): PlatformPort 
     },
   };
 
+  const shareResult = async (payload: DouyinSharePayload): Promise<DouyinShareResult> => {
+    let shareAppMessage: (...args: unknown[]) => unknown;
+    try {
+      shareAppMessage = requireMethod("share.result", "shareAppMessage");
+    } catch {
+      return "unsupported";
+    }
+    return new Promise<DouyinShareResult>((resolve) => {
+      let settled = false;
+      const finish = (outcome: DouyinShareResult): void => {
+        if (settled) return;
+        settled = true;
+        resolve(outcome);
+      };
+      try {
+        const returned = callApi("share.result", () => shareAppMessage({
+          title: payload.title,
+          query: payload.query,
+          fail: () => {
+            report("share.result", "shareAppMessage failed");
+            finish("failed");
+          },
+          cancel: () => finish("cancelled"),
+        }));
+        if (returned && typeof (returned as PromiseLike<unknown>).then === "function") {
+          void (returned as PromiseLike<unknown>).then(() => finish("shared"), () => {
+            report("share.result", "shareAppMessage promise rejected");
+            finish("failed");
+          });
+        } else finish("shared");
+      } catch (error) {
+        report("share.result", error instanceof Error ? error.message : String(error));
+        finish("failed");
+      }
+    });
+  };
+
   return {
     storage,
     audio,
     haptics,
     lifecycle,
     safeArea,
+    shareResult,
     getDiagnostics(): readonly PlatformDiagnostic[] { return diagnostics.slice(); },
   };
 }

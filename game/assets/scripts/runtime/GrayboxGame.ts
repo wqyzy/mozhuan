@@ -21,13 +21,16 @@ import type { ViewCommand } from "../presentation/ViewCommand";
 import { formatText, MVP_TEXT } from "../data/text";
 import type { PlatformPort } from "../services/platform-port";
 import { createLocalPlatform } from "../services/local-platform";
-import { createDouyinPlatform } from "../services/douyin-platform";
+import { createDouyinPlatform, type DouyinShareResult } from "../services/douyin-platform";
 
 const { ccclass } = _decorator;
 
 const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
+const GRADE_LABEL = { coarse: "粗品", good: "良品", fine: "精品", divine: "神品" } as const;
 
 export type RuntimeScreen =
+  | "QuickStart"
+  | "Settings"
   | "Shop"
   | "OrderSelect"
   | "OrderIntro"
@@ -72,6 +75,9 @@ export class GrayboxGame extends Component {
   private screen: RuntimeScreen = "Shop";
   private roundNumber = 0;
   private shopNotice = "";
+  private settingsReturnScreen: RuntimeScreen = "Shop";
+  private codexReturnScreen: RuntimeScreen = "Shop";
+  private automationExposed = false;
   private initialized = false;
   private hidden = false;
   private automationPaused = false;
@@ -82,10 +88,12 @@ export class GrayboxGame extends Component {
     this.grayboxView = new GrayboxView(this.node, (command) => this.handleViewCommand(command));
     this.unsubscribeLifecycle.push(this.platform.lifecycle.onShow(() => {
       this.hidden = false;
+      this.refreshSafeArea();
     }));
     this.unsubscribeLifecycle.push(this.platform.lifecycle.onHide(() => {
       this.hidden = true;
     }));
+    this.refreshSafeArea();
     this.exposeAutomation();
     void this.initialize();
   }
@@ -94,9 +102,7 @@ export class GrayboxGame extends Component {
     this.unsubscribeLifecycle.forEach((unsubscribe) => unsubscribe());
     this.unsubscribeLifecycle = [];
     this.grayboxView?.destroy();
-    delete (globalThis as any).__furnaceFireAutomation__;
-    if ((globalThis as any).window) delete (globalThis as any).window.__furnaceFireAutomation__;
-    if ((globalThis as any).tt) delete (globalThis as any).tt.__furnaceFireAutomation__;
+    if (this.automationExposed) this.removeAutomation();
   }
 
   update(dt: number): void {
@@ -129,7 +135,9 @@ export class GrayboxGame extends Component {
       console.warn("[FurnaceFire] save load failed: " + (error instanceof Error ? error.message : String(error)));
     }
     this.initialized = true;
-    this.showShop();
+    this.platform.audio.setBgmEnabled(this.saveData.settings.sound);
+    if (this.isNewPlayer()) this.showQuickStart();
+    else this.showShop();
   }
 
   private p0Orders(): OrderDefinition[] {
@@ -144,6 +152,60 @@ export class GrayboxGame extends Component {
     return P0_ORDER_IDS.slice(0, index).every((id) => this.saveData.campaign.clearedOrderIds.indexOf(id) >= 0);
   }
 
+  private isNewPlayer(): boolean {
+    return this.saveData.campaign.currentOrderIndex === 0 && this.saveData.campaign.clearedOrderIds.length === 0;
+  }
+
+  private refreshSafeArea(): void {
+    if (!this.platform || !this.grayboxView) return;
+    this.grayboxView.setSafeAreaInsets(this.platform.safeArea.getInsets(), this.platform.safeArea.getWindowInfo());
+  }
+
+  private showQuickStart(): void {
+    this.simulation = null;
+    this.currentOrder = null;
+    this.currentRoundId = null;
+    this.settledRoundId = null;
+    this.selectedToolId = null;
+    this.shopNotice = "";
+    this.screen = "QuickStart";
+    const order = this.p0Orders()[Math.min(this.saveData.campaign.currentOrderIndex, P0_ORDER_IDS.length - 1)] ?? this.p0Orders()[0];
+    if (order) this.grayboxView.showQuickStart(this.saveData.coins, this.saveData.campaign, order);
+    else this.showShop();
+  }
+
+  private startQuickOrder(): void {
+    if (!this.initialized || this.screen !== "QuickStart") return;
+    const order = this.p0Orders()[Math.min(this.saveData.campaign.currentOrderIndex, P0_ORDER_IDS.length - 1)];
+    if (!order || !this.isOrderUnlocked(order.id)) return;
+    this.currentOrder = order;
+    this.screen = "ToolSelect";
+    this.selectedToolId = null;
+    this.grayboxView.showToolSelect(order, TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0));
+    this.tapHaptics("light");
+  }
+
+  private showSettings(returnScreen: RuntimeScreen): void {
+    if (!this.initialized) return;
+    this.settingsReturnScreen = returnScreen;
+    this.screen = "Settings";
+    this.grayboxView.showSettings(this.saveData.settings, () => this.returnFromSettings());
+  }
+
+  private returnFromSettings(): void {
+    if (this.settingsReturnScreen === "QuickStart") this.showQuickStart();
+    else this.showShop();
+  }
+
+  private updateSetting(setting: "sound" | "haptics", enabled: boolean): void {
+    if (!this.initialized || this.screen !== "Settings") return;
+    this.saveData = { ...this.saveData, settings: { ...this.saveData.settings, [setting]: enabled } };
+    if (setting === "sound") this.platform.audio.setBgmEnabled(enabled);
+    this.grayboxView.showSettings(this.saveData.settings, () => this.returnFromSettings());
+    void this.persistSave();
+    if (setting === "haptics" && enabled) this.tapHaptics("light");
+  }
+
   private showShop(): void {
     this.simulation = null;
     this.currentOrder = null;
@@ -151,6 +213,7 @@ export class GrayboxGame extends Component {
     this.settledRoundId = null;
     this.selectedToolId = null;
     this.screen = "Shop";
+    this.refreshSafeArea();
     this.grayboxView.showShop(
       this.saveData.coins,
       this.saveData.campaign,
@@ -167,6 +230,7 @@ export class GrayboxGame extends Component {
     this.selectedToolId = null;
     this.shopNotice = "";
     this.screen = "OrderSelect";
+    this.refreshSafeArea();
     this.grayboxView.showOrderSelect(this.p0Orders(), this.saveData.campaign);
   }
 
@@ -177,7 +241,7 @@ export class GrayboxGame extends Component {
     this.currentOrder = order;
     this.screen = "OrderIntro";
     this.grayboxView.showOrderIntro(order, P0_ORDER_IDS.indexOf(order.id as typeof P0_ORDER_IDS[number]));
-    this.platform.haptics.tap("light");
+    this.tapHaptics("light");
     return true;
   }
 
@@ -187,7 +251,7 @@ export class GrayboxGame extends Component {
     this.selectedToolId = null;
     const tools = TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0);
     this.grayboxView.showToolSelect(this.currentOrder, tools);
-    this.platform.haptics.tap("light");
+    this.tapHaptics("light");
     return true;
   }
 
@@ -239,25 +303,58 @@ export class GrayboxGame extends Component {
     this.showShop();
     if (purchased) {
       void this.persistSave();
-      this.platform.haptics.tap("light");
+      this.tapHaptics("light");
     }
     return purchased;
   }
 
   private showCodex(): void {
     if (!this.initialized) return;
+    this.codexReturnScreen = this.screen === "QuickStart" ? "QuickStart" : "Shop";
     this.screen = "Codex";
     this.shopNotice = "";
     const entries: GrayboxCodexEntry[] = this.p0Orders().map((order) => {
       const progress = this.saveData.codex[order.rewards.codexId] ?? { clears: 0, fails: 0 };
       return { id: order.rewards.codexId, name: order.name, clears: progress.clears, fails: progress.fails };
     });
-    this.grayboxView.showCodex(entries, this.saveData.bonds.indexOf("shangyuan-lamps") >= 0);
+    this.grayboxView.showCodex(entries, this.saveData.bonds.indexOf("shangyuan-lamps") >= 0, () => this.backToShop());
   }
 
   private backToShop(): void {
     if (!this.initialized || this.screen === "Round") return;
-    this.showShop();
+    if (this.screen === "Codex" && this.codexReturnScreen === "QuickStart") this.showQuickStart();
+    else this.showShop();
+    this.codexReturnScreen = "Shop";
+  }
+
+  private replayOrder(): void {
+    if (!this.initialized || this.screen !== "Settlement" || !this.currentOrder) return;
+    this.screen = "ToolSelect";
+    this.selectedToolId = null;
+    this.grayboxView.showToolSelect(this.currentOrder, TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0));
+    this.tapHaptics("light");
+  }
+
+  private async shareResult(): Promise<void> {
+    if (!this.initialized || this.screen !== "Settlement" || !this.currentOrder) return;
+    const share = (this.platform as typeof this.platform & { shareResult?: (payload: { title: string; query?: string }) => Promise<DouyinShareResult> }).shareResult;
+    let outcome: DouyinShareResult = "unsupported";
+    if (share) {
+      try {
+        outcome = await share.call(this.platform, {
+          title: formatText(MVP_TEXT["sys.result.grade"], { ware: this.currentOrder.name, grade: GRADE_LABEL[this.simulation?.snapshot.grade ?? "coarse"], score: this.simulation?.snapshot.score ?? 0 }),
+          query: "order=" + this.currentOrder.id,
+        });
+      } catch {
+        outcome = "failed";
+      }
+    }
+    const message = (MVP_TEXT as Readonly<Record<string, string>>)["sys.share." + outcome] ?? MVP_TEXT["sys.share.failed"];
+    if (this.screen === "Settlement") this.grayboxView.showNotice(message);
+  }
+
+  private tapHaptics(pattern: "light" | "medium"): void {
+    if (this.saveData.settings.haptics) this.platform.haptics.tap(pattern);
   }
 
   private startSelectedRound(layoutId: string): void {
@@ -287,8 +384,11 @@ export class GrayboxGame extends Component {
   private handleViewCommand(command: ViewCommand): void {
     if (!this.initialized) return;
     switch (command.type) {
+      case "START_QUICK_ORDER":
+        this.startQuickOrder();
+        return;
       case "OPEN_ORDERS":
-        if (this.screen === "Shop" || this.screen === "OrderIntro" || this.screen === "ToolSelect" || this.screen === "LayoutSelect") this.showOrderSelect();
+        if (this.screen === "Shop" || this.screen === "QuickStart" || this.screen === "OrderIntro" || this.screen === "ToolSelect" || this.screen === "LayoutSelect") this.showOrderSelect();
         return;
       case "SELECT_ORDER":
         this.selectOrder(command.orderId);
@@ -306,13 +406,32 @@ export class GrayboxGame extends Component {
         this.unlockTool(command.toolId);
         return;
       case "SHOW_CODEX":
-        if (this.screen === "Shop") this.showCodex();
+        if (this.screen === "Shop" || this.screen === "QuickStart") this.showCodex();
+        return;
+      case "SHOW_SETTINGS":
+        if (this.screen === "Shop" || this.screen === "QuickStart") this.showSettings(this.screen);
+        return;
+      case "SET_SOUND":
+        this.updateSetting("sound", Boolean(command.enabled));
+        return;
+      case "SET_HAPTICS":
+        this.updateSetting("haptics", Boolean(command.enabled));
         return;
       case "BACK_TO_SHOP":
         this.backToShop();
         return;
       case "RETURN_TO_SHOP":
-        if (this.screen === "Settlement") this.showShop();
+        if (this.screen === "Settlement") {
+          this.refreshSafeArea();
+          if (this.isNewPlayer()) this.showQuickStart();
+          else this.showShop();
+        }
+        return;
+      case "REPLAY_ORDER":
+        this.replayOrder();
+        return;
+      case "SHARE_RESULT":
+        void this.shareResult();
         return;
       case "MOVE_PADDLE_BY":
       case "LAUNCH_BALL":
@@ -321,6 +440,10 @@ export class GrayboxGame extends Component {
         this.processEvents();
         return;
     }
+  }
+
+  private playSfx(id: string): void {
+    if (this.saveData.settings.sound) this.platform.audio.playSfx(id);
   }
 
   private processEvents(): void {
@@ -352,36 +475,36 @@ export class GrayboxGame extends Component {
       return;
     }
     if (event.type === "PADDLE_HIT") {
-      this.platform.audio.playSfx("paddle-hit");
+      this.playSfx("paddle-hit");
       return;
     }
     if (event.type === "BRICK_HIT") {
-      this.platform.audio.playSfx("brick-hit");
+      this.playSfx("brick-hit");
       return;
     }
     if (event.type === "DROP_PICKED_UP") {
-      this.platform.audio.playSfx("drop-pickup");
+      this.playSfx("drop-pickup");
       return;
     }
     if (event.type === "OVERDRIVE_START") {
-      this.platform.audio.playSfx("overdrive");
+      this.playSfx("overdrive");
       return;
     }
     if (event.type === "OVERDRIVE_END") {
-      this.platform.audio.playSfx("overdrive-end");
+      this.playSfx("overdrive-end");
       return;
     }
     if (event.type === "COMBO_MILESTONE") {
-      this.platform.audio.playSfx("combo");
+      this.playSfx("combo");
       return;
     }
     if (event.type === "BRICK_DESTROYED") {
-      this.platform.audio.playSfx("brick-break");
+      this.playSfx("brick-break");
       return;
     }
     if (event.type === "BALL_LOST") {
-      this.platform.audio.playSfx("ball-lost");
-      this.platform.haptics.tap("medium");
+      this.playSfx("ball-lost");
+      this.tapHaptics("medium");
       return;
     }
     if (event.type === "SAVE_FAILED") {
@@ -411,7 +534,7 @@ export class GrayboxGame extends Component {
     const chapterCompleted = !before.campaign.chapterCompleted && this.saveData.campaign.chapterCompleted;
     this.screen = "Settlement";
     this.grayboxView.showSettlement(this.currentOrder, result, { bondUnlocked, campaignAdvanced, chapterCompleted });
-    this.platform.audio.playSfx(result.result === "fail" ? "round-fail" : "round-clear");
+    this.playSfx(result.result === "fail" ? "round-fail" : "round-clear");
     void this.persistSave();
   }
 
@@ -434,7 +557,20 @@ export class GrayboxGame extends Component {
     };
   }
 
+  private automationEnabled(): boolean {
+    const scope = globalThis as any;
+    return scope.CC_DEBUG === true || scope.__FURNACE_FIRE_AUTOMATION__ === true;
+  }
+
+  private removeAutomation(): void {
+    delete (globalThis as any).__furnaceFireAutomation__;
+    if ((globalThis as any).window) delete (globalThis as any).window.__furnaceFireAutomation__;
+    if ((globalThis as any).tt) delete (globalThis as any).tt.__furnaceFireAutomation__;
+    this.automationExposed = false;
+  }
+
   private exposeAutomation(): void {
+    if (!this.automationEnabled()) return;
     const api: FurnaceFireAutomationApi = {
       getScreen: () => this.screen,
       getState: () => this.simulation?.snapshot ?? null,
@@ -448,7 +584,7 @@ export class GrayboxGame extends Component {
       showCodex: () => this.showCodex(),
       backToShop: () => this.backToShop(),
       startOrder: (orderId, toolId, layoutId) => {
-        if (this.screen === "Shop") this.showOrderSelect();
+        if (this.screen === "Shop" || this.screen === "QuickStart") this.showOrderSelect();
         if (!this.selectOrder(orderId)) return;
         this.confirmOrder();
         this.selectTool(toolId);
@@ -481,5 +617,6 @@ export class GrayboxGame extends Component {
     (globalThis as any).__furnaceFireAutomation__ = api;
     if ((globalThis as any).window) (globalThis as any).window.__furnaceFireAutomation__ = api;
     if ((globalThis as any).tt) (globalThis as any).tt.__furnaceFireAutomation__ = api;
+    this.automationExposed = true;
   }
 }

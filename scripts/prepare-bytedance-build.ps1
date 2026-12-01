@@ -1,12 +1,13 @@
 param(
-  [string]$BuildRoot = "D:\ccproject\douyin-minigame-competition\game\build\bytedance-mini-game",
-  [string]$NativeProject = "D:\ccproject\douyin-minigame-competition\魔砖"
+  [string]$BuildRoot = "",
+  [string]$NativeProject = ""
 )
 
 $ErrorActionPreference = "Stop"
 $nativeName = [char]0x9B54 + [char]0x7816
-$ProjectRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $BuildRoot))
-$NativeProject = Join-Path $ProjectRoot $nativeName
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($BuildRoot)) { $BuildRoot = Join-Path $ProjectRoot "game\build\bytedance-mini-game" }
+if ([string]::IsNullOrWhiteSpace($NativeProject)) { $MainProjectRoot = Join-Path (Split-Path -Parent $ProjectRoot) "douyin-minigame-competition"; $NativeProject = Join-Path $MainProjectRoot $nativeName }
 $nativeConfig = Get-Content -LiteralPath (Join-Path $NativeProject "project.config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 if (-not $nativeConfig.appid) { throw "Native project appid is missing" }
 

@@ -1,5 +1,6 @@
 export const CURRENT_SAVE_SCHEMA_VERSION = 3;
 export const CURRENT_CONTENT_VERSION = "furnace-fire-v0.1";
+export const MAX_ROUND_LEDGER_ENTRIES = 200;
 
 export type SaveDiagnosticCode =
   | "damaged-root"
@@ -78,6 +79,14 @@ function isSafeKey(key: string): boolean {
 function defineOwn<T>(target: Record<string, T>, key: string, value: T): void {
   if (!isSafeKey(key)) return;
   Object.defineProperty(target, key, { value, enumerable: true, configurable: true, writable: true });
+}
+
+function trimRoundLedger(ledger: Record<string, RoundLedgerEntry>): void {
+  const roundIds = Object.keys(ledger);
+  const excess = roundIds.length - MAX_ROUND_LEDGER_ENTRIES;
+  for (let index = 0; index < excess; index += 1) {
+    delete ledger[roundIds[index]];
+  }
 }
 
 function isIsoDate(value: unknown): value is string {
@@ -288,6 +297,7 @@ function sanitizeRoundLedger(value: unknown, errors: SaveDiagnostic[]): Record<s
     });
     if (!isIsoDate(raw.appliedAt)) errors.push({ code: "invalid-value", path: path + ".appliedAt", message: "Invalid timestamp reset to epoch." });
   }
+  trimRoundLedger(ledger);
   return ledger;
 }
 
@@ -383,6 +393,7 @@ export function applyRoundResult(save: SaveData, input: ApplyRoundResultInput): 
     score,
     appliedAt: new Date().toISOString(),
   });
+  trimRoundLedger(next.roundLedger);
   const codexId = typeof input.codexId === "string" && input.codexId.length > 0 && isSafeKey(input.codexId)
     ? input.codexId
     : input.orderId;

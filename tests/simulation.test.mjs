@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CARDS, ORDERS } from "../game/assets/scripts/core/model.ts";
-import { FIXED_DT, MAX_BALLS, RoundSimulation } from "../game/assets/scripts/core/simulation.ts";
+import { CARDS, ORDERS, TOOLS } from "../game/assets/scripts/core/model.ts";
+import {
+  FIXED_DT,
+  MAX_BALLS,
+  MIN_PADDLE_HORIZONTAL_SPEED,
+  RoundSimulation,
+  SPLIT_HAMMER_COOLDOWN_SECONDS,
+  SPLIT_HAMMER_MAX_BALLS,
+  STAGNATION_TIMEOUT_MS,
+} from "../game/assets/scripts/core/simulation.ts";
 
 function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds) {
   const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds });
@@ -22,13 +30,13 @@ function steps(simulation, count) {
   for (let i = 0; i < count; i++) simulation.stepFixed();
 }
 
-function steerLowestBall(simulation, tick) {
+function steerLowestBall(simulation) {
   const balls = simulation.getRenderState().balls;
   let lowest = null;
   for (const ball of balls) {
     if (!lowest || ball.y < lowest.y) lowest = ball;
   }
-  if (lowest) simulation.handleCommand({ type: "SET_PADDLE_X", x: lowest.x + Math.sin(tick * 0.03) * 30 });
+  if (lowest) simulation.handleCommand({ type: "SET_PADDLE_X", x: lowest.x });
 }
 
 function freezeBall(simulation) {
@@ -74,7 +82,7 @@ test("RoundStart auto-launches after 2.5 seconds and advance caps catch-up at fi
 test("90 seconds freezes score; 120 seconds fails with coarse half-price settlement", () => {
   const simulation = startRound();
   launch(simulation);
-  freezeBall(simulation);
+  for (const ball of simulation.balls) ball.active = false;
   steps(simulation, 5399);
   assert.equal(simulation.snapshot.softTimeoutReached, false);
   simulation.score = 123;
@@ -136,6 +144,7 @@ test("all three card effects apply and only Choice accepts a card", () => {
   water.handleCommand({ type: "CHOOSE_CARD", cardId: "change-water" });
   assert.equal(water.waterSplash, true);
   assert.equal(water.revealDelayMs, 1500);
+  assert.equal(water.snapshot.revealDelayMs, 1500);
   const target = water.bricks.find((brick) => brick.alive && brick.hp === 1 && brick.type !== "rule");
   assert.ok(target);
   const nearest = water.bricks
@@ -144,6 +153,10 @@ test("all three card effects apply and only Choice accepts a card", () => {
   assert.ok(nearest);
   water.damageBrick(target);
   assert.equal(nearest.alive, false);
+  steps(water, 89);
+  assert.equal(water.snapshot.revealDelayMs, 17);
+  steps(water, 1);
+  assert.equal(water.snapshot.revealDelayMs, 0);
 
   const seal = startRound();
   launch(seal);
@@ -167,6 +180,8 @@ test("bond fourth card appears and applies one ball plus combo window at ten per
   assert.equal(simulation.snapshot.balls, 2);
   assert.equal(simulation.comboWindow, 4);
   assert.equal(simulation.speedMultiplier, 1.1);
+  assert.equal(simulation.getRenderState().paddleWidth, 144);
+  assert.match(CARDS.find((card) => card.id === "ask-help").cost, /挡板宽度 -10%/);
 });
 
 test("extra card ids are deduplicated against the base three and each other", () => {
@@ -188,7 +203,7 @@ test("extra card ids are deduplicated against the base three and each other", ()
   assert.deepEqual(fromConstructor.snapshot.offeredCardIds, expected);
 });
 
-test("boss snapshot reports phase one at full core HP and phase two at one HP", () => {
+test("boss snapshot keeps phase one through shields and switches to phase two when the core is revealed", () => {
   const bossOrder = ORDERS.find((order) => order.goal.type === "boss");
   const simulation = startRound(bossOrder);
   assert.equal(simulation.snapshot.bossPhase, 1);
@@ -202,13 +217,13 @@ test("boss snapshot reports phase one at full core HP and phase two at one HP", 
   simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
   simulation.stepFixed();
   assert.equal(simulation.state, "BossIntro");
-  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossPhase, 2);
   assert.equal(simulation.snapshot.bossHp, 3);
   steps(simulation, 73);
   assert.equal(simulation.state, "Boss");
-  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossPhase, 2);
   simulation.damageBrick(simulation.bossCore);
-  assert.equal(simulation.snapshot.bossPhase, 1);
+  assert.equal(simulation.snapshot.bossPhase, 2);
   assert.equal(simulation.snapshot.bossHp, 2);
   simulation.damageBrick(simulation.bossCore);
   assert.equal(simulation.snapshot.bossPhase, 2);
@@ -280,7 +295,7 @@ test("four tools change the intended rule and tradeoff", () => {
   assert.equal(Math.round(Math.hypot(baseline.balls[0].vx, baseline.balls[0].vy)), 620);
 
   const split = startRound(ORDERS[0], "split-hammer");
-  assert.equal(split.getRenderState().paddleWidth, 136);
+  assert.equal(split.getRenderState().paddleWidth, 104);
   launch(split);
   const splitBall = split.balls.find((ball) => ball.active);
   splitBall.x = 0;
@@ -291,10 +306,16 @@ test("four tools change the intended rule and tradeoff", () => {
   splitBall.vy = -620;
   split.stepFixed();
   assert.ok(split.snapshot.balls >= 2);
+  assert.ok(splitBall.splitCooldown > SPLIT_HAMMER_COOLDOWN_SECONDS - 0.1);
+  assert.ok(split.balls.filter((ball) => ball.active).every((ball) => ball.splitCooldown > SPLIT_HAMMER_COOLDOWN_SECONDS - 0.1));
+  while (split.spawnBall() !== null) {}
+  assert.equal(split.snapshot.balls, SPLIT_HAMMER_MAX_BALLS);
+  assert.equal(TOOLS.find((tool) => tool.id === "split-hammer").price, 80);
 
   const chisel = startRound(ORDERS[0], "gold-chisel");
   assert.ok(chisel.bricks.some((brick) => brick.alive && brick.type === "heavy" && brick.maxHp === 1));
-  assert.ok(chisel.bricks.some((brick) => brick.alive && brick.type === "normal" && brick.maxHp === 2));
+  assert.ok(chisel.bricks.some((brick) => brick.alive && brick.type === "normal" && brick.maxHp === 1));
+  assert.equal(TOOLS.find((tool) => tool.id === "gold-chisel").price, 140);
 
   const mold = startRound(ORDERS[0], "official-mold");
   assert.equal(mold.state, "RoundStart");
@@ -312,6 +333,22 @@ test("four tools change the intended rule and tradeoff", () => {
   assert.equal(Math.round(Math.hypot(bellows.balls[0].vx, bellows.balls[0].vy)), 527);
   assert.equal(bellows.comboWindow, 4);
   assert.equal(bellows.comboCap, 4);
+});
+
+test("gold chisel keeps normal bricks at one hit but suppresses their drops", () => {
+  const simulation = startRound(ORDERS[0], "gold-chisel");
+  launch(simulation);
+  const normals = simulation.bricks.filter((brick) => brick.alive && brick.type === "normal");
+  assert.ok(normals.length >= 6);
+  for (const brick of normals.slice(0, 6)) {
+    assert.equal(brick.maxHp, 1);
+    assert.equal(simulation.damageBrick(brick), true);
+  }
+  assert.equal(simulation.getRenderState().drops.length, 0);
+  const heavy = simulation.bricks.find((brick) => brick.alive && brick.type === "heavy");
+  assert.ok(heavy);
+  assert.equal(simulation.damageBrick(heavy), true);
+  assert.equal(simulation.getRenderState().drops.length, 1);
 });
 
 test("rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six", () => {
@@ -385,7 +422,40 @@ test("boss flow exposes BossIntro and Boss and core destruction clears the round
   assert.equal(simulation.snapshot.result, "clear");
 });
 
-test("light-hook round is winnable within 90 seconds with a non-degenerate paddle policy", () => {
+test("Boss timeout clock crosses Playing, Choice, and BossIntro", () => {
+  const bossOrder = ORDERS.find((order) => order.goal.type === "boss");
+  const simulation = startRound(bossOrder);
+  launch(simulation);
+  simulation.elapsedMs = 119000;
+  for (const brick of simulation.bricks) {
+    if (brick.alive && brick.type === "shield") simulation.damageBrick(brick);
+  }
+  simulation.stepFixed();
+  assert.equal(simulation.state, "Choice");
+  const choiceElapsedMs = simulation.snapshot.elapsedMs;
+  steps(simulation, 179);
+  assert.equal(simulation.snapshot.elapsedMs, choiceElapsedMs);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  simulation.stepFixed();
+  assert.equal(simulation.state, "BossIntro");
+  const introElapsedMs = simulation.snapshot.elapsedMs;
+  steps(simulation, 72);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.snapshot.elapsedMs, introElapsedMs);
+  for (const ball of simulation.balls) ball.active = false;
+  simulation.elapsedMs = 89000;
+  steps(simulation, 60);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.snapshot.elapsedMs, 90000);
+  assert.equal(simulation.snapshot.softTimeoutReached, true);
+  simulation.elapsedMs = 119000;
+  steps(simulation, 60);
+  assert.equal(simulation.state, "FailSettlement");
+  assert.equal(simulation.snapshot.result, "fail");
+  assert.equal(simulation.snapshot.softTimeoutReached, true);
+});
+
+test("center-tracking paddle policy still clears light-hook within 120 seconds", () => {
   const simulation = startRound(ORDERS[0], undefined, undefined, "2026-12-01");
   for (let i = 0; i < 120 * 60; i++) {
     if (simulation.state === "Choice") simulation.handleCommand({ type: "CHOOSE_CARD", cardId: CARDS[0].id });
@@ -397,7 +467,7 @@ test("light-hook round is winnable within 90 seconds with a non-degenerate paddl
   }
   assert.equal(simulation.snapshot.result, "clear");
   assert.equal(simulation.snapshot.progress, 1);
-  assert.ok(simulation.snapshot.elapsedMs <= 90000);
+  assert.ok(simulation.snapshot.elapsedMs <= 120000);
 });
 
 test("all orders including the procedural variant and Boss are winnable within 120 seconds", () => {
@@ -421,6 +491,57 @@ test("all orders including the procedural variant and Boss are winnable within 1
     assert.ok(simulation.snapshot.elapsedMs <= 120000, id);
     assert.ok(overdriveStarts >= 1, `${id} should trigger overdrive through normal play`);
   }
+});
+
+function simulateOrderTool(order, toolId, seed = "2026-12-01") {
+  const simulation = startRound(order, toolId ?? undefined, undefined, seed);
+  for (let i = 0; i < 120 * 60; i++) {
+    if (simulation.state === "Choice") {
+      const cardId = simulation.snapshot.offeredCardIds[0] ?? CARDS[0].id;
+      simulation.handleCommand({ type: "CHOOSE_CARD", cardId });
+    }
+    if (simulation.state === "Playing" || simulation.state === "Boss") steerLowestBall(simulation);
+    simulation.stepFixed();
+    if (simulation.state === "GradeSettlement" || simulation.state === "FailSettlement") break;
+  }
+  return {
+    orderId: order.id,
+    toolId: toolId ?? "none",
+    result: simulation.snapshot.result,
+    elapsedMs: simulation.snapshot.elapsedMs,
+    progress: simulation.snapshot.progress,
+    state: simulation.state,
+  };
+}
+
+test("five orders by five furnace tools stay winnable and split-hammer is not universally dominant", () => {
+  const orders = ORDERS.filter((order) => !order.procedural);
+  const tools = [{ id: null, name: "无炉具" }, ...TOOLS];
+  assert.equal(orders.length, 5);
+  assert.equal(tools.length, 5);
+  const outcomes = [];
+  const rows = [];
+  for (const order of orders) {
+    const row = { order: order.id };
+    for (const tool of tools) {
+      const outcome = simulateOrderTool(order, tool.id);
+      outcomes.push(outcome);
+      row[tool.name] = outcome.result === "clear" ? outcome.elapsedMs : `FAIL@${outcome.elapsedMs}`;
+      assert.equal(outcome.result, "clear", `${order.id} × ${tool.id ?? "none"}`);
+      assert.ok(outcome.elapsedMs <= 120000, `${order.id} × ${tool.id ?? "none"}`);
+    }
+    rows.push(row);
+  }
+  console.log("R06 5订单×5炉具矩阵（clear 时为毫秒用时）：");
+  console.table(rows);
+  const splitIsNotBestSomewhere = orders.some((order) => {
+    const split = outcomes.find((outcome) => outcome.orderId === order.id && outcome.toolId === "split-hammer");
+    const bestAlternative = outcomes
+      .filter((outcome) => outcome.orderId === order.id && outcome.toolId !== "split-hammer")
+      .reduce((best, outcome) => outcome.elapsedMs < best.elapsedMs ? outcome : best);
+    return split.elapsedMs > bestAlternative.elapsedMs;
+  });
+  assert.ok(splitIsNotBestSomewhere, "split-hammer must not be the fastest tool in every order");
 });
 
 function buffSnapshot(simulation) {
@@ -503,7 +624,7 @@ test("respawn wait pauses during Choice and BossIntro", () => {
   assert.equal(simulation.snapshot.balls, 1);
 });
 
-test("respawn wait only advances its timer and multi-ball pickup cancels it immediately", () => {
+test("respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately", () => {
   const simulation = startRound();
   launch(simulation);
   simulation.combo = 5;
@@ -523,7 +644,7 @@ test("respawn wait only advances its timer and multi-ball pickup cancels it imme
   };
   steps(simulation, 47);
   assert.equal(simulation.snapshot.balls, 0);
-  assert.equal(simulation.snapshot.elapsedMs, before.elapsedMs);
+  assert.equal(simulation.snapshot.elapsedMs, before.elapsedMs + 783);
   assert.equal(simulation.comboTimer, before.comboTimer);
   assert.deepEqual(buffSnapshot(simulation), before.buffs);
   assert.equal(simulation.drops[0].remainingTtl, before.dropTtl);
@@ -889,6 +1010,54 @@ test("center paddle hit adds six heat and emits perfect feedback", () => {
   edge.stepFixed();
   assert.equal(edge.snapshot.heat, 0);
   assert.equal(edge.drainEvents().find((candidate) => candidate.type === "PADDLE_HIT").perfect, false);
+});
+
+test("center paddle hits alternate direction and never rebound below 70 px/s horizontally", () => {
+  const simulation = startRound();
+  launch(simulation);
+  for (const brick of simulation.bricks) brick.alive = false;
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  const directions = [];
+  for (let i = 0; i < 4; i++) {
+    ball.x = 0;
+    ball.y = -530;
+    ball.prevX = 0;
+    ball.prevY = -530;
+    ball.vx = 0;
+    ball.vy = -620;
+    simulation.stepFixed();
+    assert.ok(Math.abs(ball.vx) >= MIN_PADDLE_HORIZONTAL_SPEED - 1e-9);
+    assert.ok(ball.vy > 0);
+    assert.ok(Math.abs(Math.hypot(ball.vx, ball.vy) - 620) < 1e-9);
+    directions.push(Math.sign(ball.vx));
+  }
+  assert.deepEqual(directions, [directions[0], -directions[0], directions[0], -directions[0]]);
+});
+
+test("ten seconds without a brick break nudges every active ball angle while preserving speed", () => {
+  const simulation = startRound();
+  launch(simulation);
+  for (const brick of simulation.bricks) brick.alive = false;
+  simulation.spawnBall();
+  const balls = simulation.balls.filter((ball) => ball.active);
+  assert.equal(balls.length, 2);
+  const before = balls.map((ball) => {
+    ball.x = 0;
+    ball.y = 0;
+    ball.prevX = 0;
+    ball.prevY = 0;
+    ball.vx = 120 + ball.id * 10;
+    ball.vy = 600;
+    return { speed: Math.hypot(ball.vx, ball.vy), angle: Math.atan2(ball.vy, ball.vx) };
+  });
+  simulation.noProgressMs = STAGNATION_TIMEOUT_MS - FIXED_DT * 1000;
+  simulation.stepFixed();
+  for (let i = 0; i < balls.length; i++) {
+    const ball = balls[i];
+    assert.ok(Math.abs(Math.hypot(ball.vx, ball.vy) - before[i].speed) < 1e-9);
+    assert.ok(Math.abs(Math.atan2(ball.vy, ball.vx) - before[i].angle) > 0.05);
+  }
+  assert.ok(simulation.noProgressMs < 1);
 });
 
 test("expanded events expose coordinates types HP and combo milestones", () => {

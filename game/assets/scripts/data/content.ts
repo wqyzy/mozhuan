@@ -79,22 +79,22 @@ export const ORDERS: OrderDefinition[] = [
 
 export const TOOLS: FurnaceToolDefinition[] = [
   {
-    version: 1,
+    version: 2,
     id: "split-hammer",
     name: "分光锤",
-    price: 60,
+    price: 80,
     ruleId: "split-ball",
     tradeoffId: "narrow-paddle",
-    description: "碰挡板分裂余火球；挡板宽度 -15%",
+    description: "碰挡板分裂余火球；2.5 秒分裂冷却；最多 4 球；挡板宽度 -35%",
   },
   {
-    version: 1,
+    version: 2,
     id: "gold-chisel",
     name: "错金錾",
     price: 140,
     ruleId: "heavy-one-hit",
-    tradeoffId: "normal-two-hit",
-    description: "夹灰砖一击碎；普通杂质砖需两击",
+    tradeoffId: "normal-no-drops",
+    description: "夹灰砖一击碎；普通砖一击碎但不掉落",
   },
   {
     version: 1,
@@ -122,7 +122,7 @@ export const CARDS: ModifierCardDefinition[] = [
   { version: 1, id: "add-coal", name: "添一把炭", benefit: "+1 球", cost: "球速 +10%" },
   { version: 1, id: "change-water", name: "换一勺水", benefit: "破碎范围 +1 砖", cost: "显形变慢 1.5 秒" },
   { version: 1, id: "seal-furnace", name: "封这一炉", benefit: "挡板 +20% 到终局", cost: "连击倍率上限 -1" },
-  { version: 1, id: "ask-help", name: "请帮手", benefit: "+1 球；连击窗口 +1 秒", cost: "球速 +10%" },
+  { version: 2, id: "ask-help", name: "请帮手", benefit: "+1 球；连击窗口 +1 秒", cost: "球速 +10%；挡板宽度 -10%" },
 ];
 
 export interface LayoutDefinition {

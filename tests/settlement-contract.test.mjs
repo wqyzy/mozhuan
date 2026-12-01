@@ -22,7 +22,7 @@ test("content rows are versioned and model re-exports the same arrays", () => {
   assert.equal(CARDS, CONTENT_CARDS);
   for (const rows of [ORDERS, TOOLS, CARDS]) {
     assert.ok(rows.length > 0);
-    for (const row of rows) assert.equal(row.version, 1);
+    for (const row of rows) assert.ok(Number.isInteger(row.version) && row.version > 0);
     assert.equal(new Set(rows.map((row) => row.id)).size, rows.length);
   }
 });
@@ -30,11 +30,11 @@ test("content rows are versioned and model re-exports the same arrays", () => {
 test("ask-help is the versioned fourth fixed bond card", () => {
   assert.equal(CARDS.length, 4);
   assert.deepEqual(CARDS[3], {
-    version: 1,
+    version: 2,
     id: "ask-help",
     name: "请帮手",
     benefit: "+1 球；连击窗口 +1 秒",
-    cost: "球速 +10%",
+    cost: "球速 +10%；挡板宽度 -10%",
   });
 });
 

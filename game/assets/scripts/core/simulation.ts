@@ -15,6 +15,10 @@ import { createSeededRandom } from "./random";
 
 export const FIXED_DT = 1 / 60;
 export const MAX_BALLS = 6;
+export const SPLIT_HAMMER_MAX_BALLS = 4;
+export const SPLIT_HAMMER_COOLDOWN_SECONDS = 2.5;
+export const MIN_PADDLE_HORIZONTAL_SPEED = 70;
+export const STAGNATION_TIMEOUT_MS = 10000;
 export const MAX_DROPS = 2;
 export const DROP_TTL_SECONDS = 10;
 export const RESPAWN_DELAY_SECONDS = 0.8;
@@ -54,6 +58,7 @@ export interface SimulationSnapshot {
   bricksRemaining: number;
   balls: number;
   elapsedMs: number;
+  revealDelayMs: number;
   choiceRemainingMs: number;
   offeredCardIds: string[];
   bossPhase: number;
@@ -199,6 +204,7 @@ export class RoundSimulation {
   private bossIntroStarted = false;
   private bossCoreDestroyed = false;
   private bossCore: Brick | null = null;
+  private bossPhase = 0;
   private paddleX = 0;
   private basePaddleWidth = 160;
   private wideTimer = 0;
@@ -207,6 +213,8 @@ export class RoundSimulation {
   private shieldCharges = 0;
   private respawnTimer = 0;
   private dropPity = 0;
+  private noProgressMs = 0;
+  private paddleCenterHitDirection = 1;
   private revealDelayMs = 0;
   private fireLeft = 3;
   private heat = 0;
@@ -254,7 +262,6 @@ export class RoundSimulation {
     const isBoss = this.order?.goal.type === "boss";
     const bossHp = isBoss ? this.bossCore?.hp ?? 0 : 0;
     const bossMaxHp = isBoss ? this.bossCore?.maxHp ?? 0 : 0;
-    const bossPhase = isBoss ? (this.bossCore && bossHp <= 1 ? 2 : 1) : 0;
     return {
       state: this._state,
       orderId: this.order?.id ?? null,
@@ -272,9 +279,10 @@ export class RoundSimulation {
       bricksRemaining: remaining,
       balls: this.countBalls(),
       elapsedMs: Math.round(this.elapsedMs),
+      revealDelayMs: Math.max(0, Math.round(this.revealDelayMs)),
       choiceRemainingMs: Math.max(0, Math.round(this.choiceRemainingMs)),
       offeredCardIds: [...this.offeredCardIds],
-      bossPhase,
+      bossPhase: this.bossPhase,
       bossHp,
       bossMaxHp,
       softTimeoutReached: this.softTimeoutReached,
@@ -455,7 +463,7 @@ export class RoundSimulation {
     this.comboTimer = 0;
     this.comboWindow = this.toolId === "bellows" ? 4 : 3;
     this.comboCap = this.toolId === "bellows" ? 4 : 5;
-    this.basePaddleWidth = this.toolId === "split-hammer" ? 160 * 0.85 : 160;
+    this.basePaddleWidth = this.toolId === "split-hammer" ? 160 * 0.65 : 160;
     this.paddleX = 0;
     this.wideTimer = 0;
     this.slowTimer = 0;
@@ -463,6 +471,8 @@ export class RoundSimulation {
     this.shieldCharges = 0;
     this.respawnTimer = 0;
     this.dropPity = 0;
+    this.noProgressMs = 0;
+    this.paddleCenterHitDirection = 1;
     this.revealDelayMs = 0;
     this.speedMultiplier = 1;
     this.waterSplash = false;
@@ -475,7 +485,9 @@ export class RoundSimulation {
     this.softTimeoutReached = false;
     this.qualityResult = null;
     this.bossIntroStarted = false;
+    this.bossIntroTimer = 0;
     this.bossCoreDestroyed = false;
+    this.bossPhase = this.order.goal.type === "boss" ? 1 : 0;
     this.bossSpawnWaves = 0;
     this.bossSpawnTimer = 0;
     this.bossCore = null;
@@ -505,6 +517,10 @@ export class RoundSimulation {
     this.shieldCharges = 0;
     this.respawnTimer = 0;
     this.dropPity = 0;
+    this.noProgressMs = 0;
+    this.paddleCenterHitDirection = 1;
+    this.revealDelayMs = 0;
+    this.bossPhase = 0;
     this.accumulator = 0;
     for (const ball of this.balls) ball.active = false;
     for (const drop of this.drops) drop.active = false;
@@ -598,9 +614,7 @@ export class RoundSimulation {
         if (roll > 0.93) type = "eye";
         else if (roll > 0.82) type = "rule";
         else if (roll > 0.55) type = "heavy";
-        let hp = type === "heavy" ? 2 : 1;
-        if (this.toolId === "gold-chisel" && type === "heavy") hp = 1;
-        if (this.toolId === "gold-chisel" && type === "normal") hp = 2;
+        const hp = type === "heavy" && this.toolId !== "gold-chisel" ? 2 : 1;
         const brick = this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), type, hp);
         brick.width = width;
       }
@@ -657,8 +671,12 @@ export class RoundSimulation {
     if (this._state === "RoundStart") this.transitionTo("Playing");
   }
 
+  private ballLimit(): number {
+    return this.toolId === "split-hammer" ? SPLIT_HAMMER_MAX_BALLS : MAX_BALLS;
+  }
+
   private spawnBall(source?: Ball, vx?: number, vy?: number): Ball | null {
-    if (this.countBalls() >= MAX_BALLS) return null;
+    if (this.countBalls() >= this.ballLimit()) return null;
     const ball = this.balls.find((candidate) => !candidate.active);
     if (ball) {
       ball.active = true;
@@ -699,6 +717,20 @@ export class RoundSimulation {
     return Math.min(MAX_BALL_SPEED, BASE_BALL_SPEED * (this.toolId === "bellows" ? 0.85 : 1) * this.speedMultiplier * destructionStep);
   }
 
+  private nudgeStalledBalls(): void {
+    for (const ball of this.balls) {
+      if (!ball.active) continue;
+      const speed = Math.hypot(ball.vx, ball.vy);
+      const safeSpeed = speed > 1 ? speed : this.currentBaseSpeed();
+      const baseAngle = speed > 1 ? Math.atan2(ball.vy, ball.vx) : Math.PI / 4;
+      const direction = ball.id % 2 === 0 ? 1 : -1;
+      const angle = baseAngle + direction * Math.PI / 36;
+      ball.vx = Math.cos(angle) * safeSpeed;
+      ball.vy = Math.sin(angle) * safeSpeed;
+      this.capBallSpeed(ball);
+    }
+  }
+
   private capBallSpeed(ball: Ball): void {
     const speed = Math.hypot(ball.vx, ball.vy);
     if (speed > MAX_BALL_SPEED) {
@@ -709,6 +741,22 @@ export class RoundSimulation {
   }
 
   private updateActiveTick(dt: number): void {
+    // Playing and Boss are active operation time; Choice and BossIntro never call this method.
+    this.elapsedMs += dt * 1000;
+    const soft = this.order.goal.timeLimitSoft * 1000;
+    const hard = this.order.goal.timeLimitHard * 1000;
+    if (!this.softTimeoutReached && this.elapsedMs + 1e-6 >= soft) this.softTimeoutReached = true;
+    if (this.elapsedMs + 1e-6 >= hard) {
+      this.finishRound("fail");
+      return;
+    }
+
+    this.noProgressMs += dt * 1000;
+    if (this.noProgressMs + 1e-6 >= STAGNATION_TIMEOUT_MS) {
+      this.noProgressMs = Math.max(0, this.noProgressMs - STAGNATION_TIMEOUT_MS);
+      this.nudgeStalledBalls();
+    }
+
     if (this.countBalls() === 0 && this.respawnTimer > 0) {
       this.respawnTimer = Math.max(0, this.respawnTimer - dt);
       if (this.respawnTimer <= 1e-9) {
@@ -725,17 +773,6 @@ export class RoundSimulation {
         else this.overdriveHitCooldowns.set(brickId, remaining - dt);
       }
       if (this.overdriveRemainingMs <= 1e-9) this.endOverdrive();
-    }
-    // RoundStart and Choice are paused; only the active Playing clock drives 90/120s.
-    if (this._state === "Playing") {
-      this.elapsedMs += dt * 1000;
-      const soft = this.order.goal.timeLimitSoft * 1000;
-      const hard = this.order.goal.timeLimitHard * 1000;
-      if (!this.softTimeoutReached && this.elapsedMs + 1e-6 >= soft) this.softTimeoutReached = true;
-      if (this.elapsedMs + 1e-6 >= hard) {
-        this.finishRound("fail");
-        return;
-      }
     }
 
     if (this.combo > 0) {
@@ -769,6 +806,7 @@ export class RoundSimulation {
     if (this.order.goal.type === "boss" && this.choiceTriggered && !this.bossIntroStarted && this.shieldsRemaining() === 0) {
       this.bossIntroStarted = true;
       this.bossIntroTimer = 1.2;
+      this.bossPhase = 2;
       this.transitionTo("BossIntro");
       return;
     }
@@ -820,15 +858,28 @@ export class RoundSimulation {
     ball.y = hit.y + hit.ny * (hit.penetration + 0.01);
     const offset = clamp((hit.x - this.paddleX) / (this.effectivePaddleWidth() / 2), -1, 1);
     const angle = offset * Math.PI / 3;
-    const speed = Math.min(MAX_BALL_SPEED, Math.max(1, Math.hypot(ball.vx, ball.vy)));
-    ball.vx = Math.sin(angle) * speed;
-    ball.vy = Math.cos(angle) * speed;
+    const speed = Math.min(MAX_BALL_SPEED, Math.max(MIN_PADDLE_HORIZONTAL_SPEED, Math.hypot(ball.vx, ball.vy)));
+    let vx = Math.sin(angle) * speed;
+    let vy = Math.cos(angle) * speed;
+    if (Math.abs(vx) < MIN_PADDLE_HORIZONTAL_SPEED) {
+      if (Math.abs(offset) <= 1e-9) {
+        this.paddleCenterHitDirection *= -1;
+        vx = this.paddleCenterHitDirection * MIN_PADDLE_HORIZONTAL_SPEED;
+      } else {
+        vx = Math.sign(offset) * MIN_PADDLE_HORIZONTAL_SPEED;
+      }
+      vy = Math.sqrt(Math.max(0, speed * speed - vx * vx));
+    }
+    ball.vx = vx;
+    ball.vy = vy;
     const perfect = Math.abs(offset) <= PERFECT_PADDLE_RATIO;
     this.events.push({ type: "PADDLE_HIT", x: hit.x, y: PADDLE_Y + PADDLE_HEIGHT / 2, perfect });
     if (perfect) this.addHeat(6);
-    if (this.toolId === "split-hammer" && ball.splitCooldown <= 0 && this.countBalls() < MAX_BALLS) {
+    if (this.toolId === "split-hammer" && ball.splitCooldown <= 0 && this.countBalls() < this.ballLimit()) {
       this.spawnBall(ball, -ball.vx, ball.vy);
-      ball.splitCooldown = 1;
+      for (const activeBall of this.balls) {
+        if (activeBall.active) activeBall.splitCooldown = SPLIT_HAMMER_COOLDOWN_SECONDS;
+      }
     }
   }
 
@@ -903,6 +954,7 @@ export class RoundSimulation {
     });
     if (brick.hp > 0) return false;
     brick.alive = false;
+    this.noProgressMs = 0;
     this.lastDestroyedX = brick.x + brick.width / 2;
     this.lastDestroyedY = brick.y;
     this.clearedBreakable++;
@@ -935,7 +987,8 @@ export class RoundSimulation {
     });
     this.dropPity++;
     const guaranteed = brick.type === "eye" || this.dropPity >= 6;
-    if (this.spawnDrop(undefined, guaranteed)) this.dropPity = 0;
+    const normalCannotDrop = this.toolId === "gold-chisel" && brick.type === "normal";
+    if (!normalCannotDrop && this.spawnDrop(undefined, guaranteed)) this.dropPity = 0;
     if (this.waterSplash && !fromSplash) {
       let nearest: Brick | null = null;
       let nearestDistance = Infinity;
@@ -1066,7 +1119,11 @@ export class RoundSimulation {
       const source = this.balls.find((ball) => ball.active);
       if (source) this.spawnBall(source, -source.vx, source.vy);
       else this.spawnBall();
-      if (cardId === "ask-help") this.comboWindow += 1;
+      if (cardId === "ask-help") {
+        this.comboWindow += 1;
+        this.basePaddleWidth *= 0.9;
+        this.setPaddleX(this.paddleX);
+      }
     } else if (cardId === "change-water") {
       this.waterSplash = true;
       this.revealDelayMs = 1500;
