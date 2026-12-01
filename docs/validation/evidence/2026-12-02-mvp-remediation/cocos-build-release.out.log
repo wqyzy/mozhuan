@@ -19,7 +19,7 @@ Arguments:
 [Package] preferences@1.0.0 enable
 [EditorQuickCompiler]Version information looks good.
 Note, quick compiler does not get launched.
-engine:compile-builtin-engine-success (135ms)
+engine:compile-builtin-engine-success (141ms)
 Load engine in D:\Cocos\CocosCreator-v3.8.8\resources\resources\3d\engine
 Register native engine in D:\Cocos\CocosCreator-v3.8.8\resources\resources\3d\engine\native
 [Package] engine@1.0.12 enable
@@ -91,8 +91,8 @@ Preview import map: {
 [Build] internalRegister pkg(scene) in xr-inmo platform success!
 [Build] internalRegister pkg(scene) in xr-lenovo platform success!
 [Build] internalRegister pkg(scene) in android-hmi platform success!
-[Build-plugin] register pkg scene: 49ms
-Builder PluginManager init: 49ms
+[Build-plugin] register pkg scene: 43ms
+Builder PluginManager init: 44ms
 [Package] shortcuts@1.0.1 enable
 [Package] animation-graph@1.0.0 enable
 [Package] about@1.0.0 enable
@@ -163,14 +163,14 @@ Builder PluginManager init: 49ms
 [Build] internalRegister pkg(adsense-h5g-plugin) in android-hmi platform success!
 [Build] internalRegister pkg(adsense-h5g-plugin) in web-desktop platform success!
 [Build] internalRegister pkg(adsense-h5g-plugin) in web-mobile platform success!
-[Build-plugin] register pkg adsense-h5g-plugin: 18ms
+[Build-plugin] register pkg adsense-h5g-plugin: 16ms
 [Package] alipay-mini-game@1.0.2 enable
 [Build] internalRegister pkg(alipay-mini-game) in alipay-mini-game platform success!
-[Build-plugin] register pkg alipay-mini-game: 7ms
+[Build-plugin] register pkg alipay-mini-game: 6ms
 [Package] android@1.0.1 enable
 [Build] internalRegister pkg(android) in android platform success!
 [Build] internalRegister pkg(android) in huawei-agc platform success!
-[Build-plugin] register pkg android: 8ms
+[Build-plugin] register pkg android: 9ms
 [Package] bytedance-mini-game@1.0.3 enable
 [Build] internalRegister pkg(bytedance-mini-game) in bytedance-mini-game platform success!
 [Build-plugin] register pkg bytedance-mini-game: 5ms
@@ -178,31 +178,31 @@ Builder PluginManager init: 49ms
 [Package] channel-upload-tools@1.0.0 enable
 [Package] fb-instant-games@1.0.0 enable
 [Build] internalRegister pkg(fb-instant-games) in fb-instant-games platform success!
-[Build-plugin] register pkg fb-instant-games: 5ms
+[Build-plugin] register pkg fb-instant-games: 4ms
 [Package] google-play@1.0.1 enable
 [Build] internalRegister pkg(google-play) in google-play platform success!
-[Build-plugin] register pkg google-play: 4ms
+[Build-plugin] register pkg google-play: 7ms
 [Package] harmonyos-next@1.0.0 enable
 [Build] internalRegister pkg(harmonyos-next) in harmonyos-next platform success!
 [Build-plugin] register pkg harmonyos-next: 6ms
 [Package] honor-mini-game@1.0.0 enable
 [Build] internalRegister pkg(honor-mini-game) in honor-mini-game platform success!
-[Build-plugin] register pkg honor-mini-game: 4ms
+[Build-plugin] register pkg honor-mini-game: 5ms
 [Package] huawei-agc@1.0.0 enable
 [Build] internalRegister pkg(huawei-agc) in huawei-agc platform success!
-[Build-plugin] register pkg huawei-agc: 4ms
+[Build-plugin] register pkg huawei-agc: 2ms
 [Package] huawei-quick-game@1.0.3 enable
 [Build] internalRegister pkg(huawei-quick-game) in huawei-quick-game platform success!
-[Build-plugin] register pkg huawei-quick-game: 5ms
+[Build-plugin] register pkg huawei-quick-game: 6ms
 [Package] ios@1.0.1 enable
 [Build-plugin] register pkg ios: 4ms
 [Package] linux@1.0.0 enable
 平台 linux 不存在，无法添加该平台
 [Package] mac@1.0.0 enable
-[Build-plugin] register pkg mac: 3ms
+[Build-plugin] register pkg mac: 4ms
 [Package] migu-mini-game@1.0.0 enable
 [Build] internalRegister pkg(migu-mini-game) in migu-mini-game platform success!
-[Build-plugin] register pkg migu-mini-game: 5ms
+[Build-plugin] register pkg migu-mini-game: 4ms
 [Package] native@1.0.2 enable
 [Build] internalRegister pkg(native) in ios platform success!
 [Build] internalRegister pkg(native) in android platform success!
@@ -231,13 +231,13 @@ Builder PluginManager init: 49ms
 [Build] internalRegister pkg(native) in xr-nreal platform success!
 [Build] internalRegister pkg(native) in xr-inmo platform success!
 [Build] internalRegister pkg(native) in xr-lenovo platform success!
-[Build-plugin] register pkg native: 19ms
+[Build-plugin] register pkg native: 16ms
 [Package] ohos@1.0.0 enable
 [Build] internalRegister pkg(ohos) in ohos platform success!
 [Build-plugin] register pkg ohos: 4ms
 [Package] oppo-mini-game@1.0.3 enable
 [Build] internalRegister pkg(oppo-mini-game) in oppo-mini-game platform success!
-[Build-plugin] register pkg oppo-mini-game: 6ms
+[Build-plugin] register pkg oppo-mini-game: 5ms
 [Package] runtime-dev-tools@1.0.0 enable
 [Package] taobao-mini-game@1.0.1 enable
 [Build] internalRegister pkg(taobao-mini-game) in taobao-mini-game platform success!
@@ -247,18 +247,18 @@ Builder PluginManager init: 49ms
 [Build-plugin] register pkg vivo-mini-game: 5ms
 [Package] web-desktop@1.0.1 enable
 [Build] internalRegister pkg(web-desktop) in web-desktop platform success!
-[Build-plugin] register pkg web-desktop: 5ms
+[Build-plugin] register pkg web-desktop: 4ms
 [Package] web-mobile@1.0.1 enable
 [Build] internalRegister pkg(web-mobile) in web-mobile platform success!
-[Build-plugin] register pkg web-mobile: 4ms
+[Build-plugin] register pkg web-mobile: 5ms
 [Package] wechatgame@1.0.4 enable
 [Build] internalRegister pkg(wechatgame) in wechatgame platform success!
-[Build-plugin] register pkg wechatgame: 6ms
+[Build-plugin] register pkg wechatgame: 4ms
 [Package] wechatprogram@1.0.2 enable
 平台 wechatprogram 不存在，无法添加该平台
 [Package] windows@1.0.1 enable
 [Build] internalRegister pkg(windows) in windows platform success!
-[Build-plugin] register pkg windows: 4ms
+[Build-plugin] register pkg windows: 5ms
 [Package] xiaomi-quick-game@1.0.2 enable
 [Build] internalRegister pkg(xiaomi-quick-game) in xiaomi-quick-game platform success!
 [Build-plugin] register pkg xiaomi-quick-game: 5ms
@@ -312,7 +312,7 @@ Builder PluginManager init: 49ms
 [Build] internalRegister pkg(cocos-service) in xr-inmo platform success!
 [Build] internalRegister pkg(cocos-service) in xr-lenovo platform success!
 [Build] internalRegister pkg(cocos-service) in android-hmi platform success!
-[Build-plugin] register pkg cocos-service: 18ms
+[Build-plugin] register pkg cocos-service: 17ms
 [Package] im-plugin@3.0.14 enable
 [Package] placeholder@1.0.0 enable
 Start enter command build with options {"platform":"bytedance-mini-game","debug":"false"}
@@ -338,524 +338,522 @@ Check and complete build options {
   taskName: 'bytedance-mini-game',
   buildMode: 'normal'
 }
-2026-12-2 01:04:49 - debug: =================================== build Task (bytedance-mini-game) Start ================================
+2026-12-2 01:25:02 - debug: =================================== build Task (bytedance-mini-game) Start ================================
 
-2026-12-2 01:04:49 - debug: Start build task, options:
-{"platform":"bytedance-mini-game","debug":false,"outputName":"bytedance-mini-game","taskName":"bytedance-mini-game","buildMode":"normal","mainBundleCompressionType":"merge_dep","packages":{"bytedance-mini-game":{"buildOpenDataContextTemplate":"","appid":"testappId","orientation":"portrait","physX":{"use":"project","notPackPhysXLibs":false,"multiThread":false,"subThreadCount":1,"epsilon":0.001},"devToolsLaunchMethod":"lite","separateEngine":false}},"name":"furnace-fire","server":"","engineModulesConfigKey":"defaultConfig","buildPath":"project://build","mangleProperties":false,"md5Cache":false,"skipCompressTexture":false,"sourceMaps":false,"overwriteProjectSettings":{"macroConfig":{"cleanupImageCache":"inherit-project-setting"},"includeModules":{"physics":"inherit-project-setting","physics-2d":"inherit-project-setting","gfx-webgl2":"off"}},"nativeCodeBundleMode":"both","polyfills":{"asyncFunctions":false},"experimentalEraseModules":false,"startSceneAssetBundle":false,"bundleConfigs":[],"inlineEnum":true,"useBuiltinServer":false,"md5CacheOptions":{"excludes":[],"includes":[],"replaceOnly":[],"handleTemplateMd5Link":true},"mainBundleIsRemote":false,"useSplashScreen":true,"bundleCommonChunk":false,"packAutoAtlas":true,"startScene":"28c11170-8dfe-41c6-8fb2-c1e64cb24e90","scenes":[{"url":"db://assets/main.scene","uuid":"28c11170-8dfe-41c6-8fb2-c1e64cb24e90"}],"wasmCompressionMode":false,"binGroupConfig":{"threshold":16,"enable":false},"logDest":"project://temp/builder/log/bytedance-mini-game2026-12-2 01-04.log"}
+2026-12-2 01:25:02 - debug: Start build task, options:
+{"platform":"bytedance-mini-game","debug":false,"outputName":"bytedance-mini-game","taskName":"bytedance-mini-game","buildMode":"normal","mainBundleCompressionType":"merge_dep","packages":{"bytedance-mini-game":{"buildOpenDataContextTemplate":"","appid":"testappId","orientation":"portrait","physX":{"use":"project","notPackPhysXLibs":false,"multiThread":false,"subThreadCount":1,"epsilon":0.001},"devToolsLaunchMethod":"lite","separateEngine":false}},"name":"furnace-fire","server":"","engineModulesConfigKey":"defaultConfig","buildPath":"project://build","mangleProperties":false,"md5Cache":false,"skipCompressTexture":false,"sourceMaps":false,"overwriteProjectSettings":{"macroConfig":{"cleanupImageCache":"inherit-project-setting"},"includeModules":{"physics":"inherit-project-setting","physics-2d":"inherit-project-setting","gfx-webgl2":"off"}},"nativeCodeBundleMode":"both","polyfills":{"asyncFunctions":false},"experimentalEraseModules":false,"startSceneAssetBundle":false,"bundleConfigs":[],"inlineEnum":true,"useBuiltinServer":false,"md5CacheOptions":{"excludes":[],"includes":[],"replaceOnly":[],"handleTemplateMd5Link":true},"mainBundleIsRemote":false,"useSplashScreen":true,"bundleCommonChunk":false,"packAutoAtlas":true,"startScene":"28c11170-8dfe-41c6-8fb2-c1e64cb24e90","scenes":[{"url":"db://assets/main.scene","uuid":"28c11170-8dfe-41c6-8fb2-c1e64cb24e90"}],"wasmCompressionMode":false,"binGroupConfig":{"threshold":16,"enable":false},"logDest":"project://temp/builder/log/bytedance-mini-game2026-12-2 01-24.log"}
 
-2026-12-2 01:04:49 - debug: Build with Cocos Creator 3.8.8
+2026-12-2 01:25:02 - debug: Build with Cocos Creator 3.8.8
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBuild) start..., progress: 0%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBuild) start..., progress: 0%
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onBeforeBuild ----
+2026-12-2 01:25:02 - debug: // ---- build task bytedance-mini-game：onBeforeBuild ----
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onBeforeBuild ---- (5ms)
+2026-12-2 01:25:02 - debug: // ---- build task bytedance-mini-game：onBeforeBuild ---- (2ms)
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBuild) in 5 ms ✓, progress: 2%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBuild) in 2 ms ✓, progress: 2%
 
-2026-12-2 01:04:49 - debug: cocos-service:(onBeforeBuild) start..., progress: 2%
+2026-12-2 01:25:02 - debug: cocos-service:(onBeforeBuild) start..., progress: 2%
 
-2026-12-2 01:04:49 - debug: // ---- build task cocos-service：onBeforeBuild ----
+2026-12-2 01:25:02 - debug: // ---- build task cocos-service：onBeforeBuild ----
 
-2026-12-2 01:04:49 - debug: // ---- build task cocos-service：onBeforeBuild ---- (2ms)
+2026-12-2 01:25:02 - debug: // ---- build task cocos-service：onBeforeBuild ---- (1ms)
 
-2026-12-2 01:04:49 - debug: cocos-service:(onBeforeBuild) in 2 ms ✓, progress: 4%
+2026-12-2 01:25:02 - debug: cocos-service:(onBeforeBuild) in 1 ms ✓, progress: 4%
 
-2026-12-2 01:04:49 - debug: scene:(onBeforeBuild) start..., progress: 4%
+2026-12-2 01:25:02 - debug: scene:(onBeforeBuild) start..., progress: 4%
 
-2026-12-2 01:04:49 - debug: // ---- build task scene：onBeforeBuild ----
+2026-12-2 01:25:02 - debug: // ---- build task scene：onBeforeBuild ----
 
-2026-12-2 01:04:49 - debug: // ---- build task scene：onBeforeBuild ---- (1ms)
+2026-12-2 01:25:02 - debug: // ---- build task scene：onBeforeBuild ---- (1ms)
 
-2026-12-2 01:04:49 - debug: scene:(onBeforeBuild) in 1 ms ✓, progress: 5%
+2026-12-2 01:25:02 - debug: scene:(onBeforeBuild) in 1 ms ✓, progress: 5%
 
-2026-12-2 01:04:49 - debug: Start lock asset db..., progress: 5%
+2026-12-2 01:25:02 - debug: Start lock asset db..., progress: 5%
 
-2026-12-2 01:04:49 - log: Asset DB is paused with build!
+2026-12-2 01:25:02 - log: Asset DB is paused with build!
 
-2026-12-2 01:04:49 - debug: Query all assets info in project
+2026-12-2 01:25:02 - debug: Query all assets info in project
 
-2026-12-2 01:04:49 - debug: init custom config: keepNodeUuid: false, useCache: true
+2026-12-2 01:25:02 - debug: init custom config: keepNodeUuid: false, useCache: true
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onAfterInit) start..., progress: 5%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onAfterInit) start..., progress: 5%
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onAfterInit ----
+2026-12-2 01:25:02 - debug: // ---- build task bytedance-mini-game：onAfterInit ----
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onAfterInit ---- (1ms)
+2026-12-2 01:25:02 - debug: // ---- build task bytedance-mini-game：onAfterInit ---- (-1ms)
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onAfterInit) in 1 ms ✓, progress: 7%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onAfterInit) in -1 ms ✓, progress: 7%
 
-2026-12-2 01:04:49 - debug: cocos-service:(onAfterInit) start..., progress: 7%
+2026-12-2 01:25:02 - debug: cocos-service:(onAfterInit) start..., progress: 7%
 
-2026-12-2 01:04:49 - debug: // ---- build task cocos-service：onAfterInit ----
+2026-12-2 01:25:02 - debug: // ---- build task cocos-service：onAfterInit ----
 
-2026-12-2 01:04:49 - debug: // ---- build task cocos-service：onAfterInit ---- (4ms)
+2026-12-2 01:25:02 - debug: // ---- build task cocos-service：onAfterInit ---- (1ms)
 
-2026-12-2 01:04:49 - debug: cocos-service:(onAfterInit) in 4 ms ✓, progress: 9%
+2026-12-2 01:25:02 - debug: cocos-service:(onAfterInit) in 1 ms ✓, progress: 9%
 
-2026-12-2 01:04:49 - debug: Skip compress image, progress: 0%
+2026-12-2 01:25:02 - debug: Skip compress image, progress: 0%
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBundleInit) start..., progress: 9%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBundleInit) start..., progress: 9%
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBundleInit) start..., progress: 0%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBundleInit) start..., progress: 0%
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onBeforeBundleInit ----
+2026-12-2 01:25:02 - debug: // ---- build task bytedance-mini-game：onBeforeBundleInit ----
 
-2026-12-2 01:04:49 - debug: // ---- build task bytedance-mini-game：onBeforeBundleInit ---- (1ms)
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBundleInit) in 0 ms ✓, progress: 9%
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBundleInit) in 1 ms ✓, progress: 9%
+2026-12-2 01:25:02 - debug: bytedance-mini-game:(onBeforeBundleInit) in 0 ms ✓, progress: 7%
 
-2026-12-2 01:04:49 - debug: bytedance-mini-game:(onBeforeBundleInit) in 1 ms ✓, progress: 7%
+2026-12-2 01:25:02 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 9%
 
-2026-12-2 01:04:49 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 9%
+2026-12-2 01:25:02 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 7%
 
-2026-12-2 01:04:49 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 7%
+2026-12-2 01:25:02 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ----
 
-2026-12-2 01:04:49 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ----
+2026-12-2 01:25:02 - debug: [adsense-h5g-plugin] remove script success
 
-2026-12-2 01:04:49 - debug: [adsense-h5g-plugin] remove script success
+2026-12-2 01:25:02 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ---- (4ms)
 
-2026-12-2 01:04:49 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ---- (2ms)
+2026-12-2 01:25:02 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 4 ms ✓, progress: 9%
 
-2026-12-2 01:04:49 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 2 ms ✓, progress: 9%
+2026-12-2 01:25:02 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 4 ms ✓, progress: 13%
 
-2026-12-2 01:04:49 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 2 ms ✓, progress: 13%
+2026-12-2 01:25:02 - debug: Init all bundles start..., progress: 9%
 
-2026-12-2 01:04:49 - debug: Init all bundles start..., progress: 9%
+2026-12-2 01:25:02 - debug: Init all bundles start..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Init all bundles start..., progress: 13%
+2026-12-2 01:25:02 - debug: Num of bundles: 2..., progress: 9%
 
-2026-12-2 01:04:50 - debug: Num of bundles: 2..., progress: 9%
+2026-12-2 01:25:02 - debug: Num of bundles: 2..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Num of bundles: 2..., progress: 13%
+2026-12-2 01:25:02 - debug: 查询 Asset Bundle start, progress: 9%
 
-2026-12-2 01:04:50 - debug: 查询 Asset Bundle start, progress: 9%
+2026-12-2 01:25:02 - debug: // ---- build task 查询 Asset Bundle ----
 
-2026-12-2 01:04:50 - debug: // ---- build task 查询 Asset Bundle ----
+2026-12-2 01:25:02 - debug: Init bundle root assets start..., progress: 9%
 
-2026-12-2 01:04:50 - debug: Init bundle root assets start..., progress: 9%
+2026-12-2 01:25:02 - debug: Init bundle root assets start..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Init bundle root assets start..., progress: 13%
+2026-12-2 01:25:02 - debug: Query preload assets/scripts from cc.config.json: 60f7195c-ec2a-45eb-ba94-8955f60e81d0,1c02ae6f-4492-4915-b8f8-7492a3b1e4cd,810e96e4-e456-4468-9b59-f4e8f39732c0,efe8e2a3-eace-427b-b4f1-cb8a937ec77d,e9aa9a3e-5b2b-4ac7-a2c7-073de2b2b24f,8bbdbcdd-5cd4-4100-b6d5-b7c9625b6107,50f4348b-c883-4e2f-8f11-ce233b859fa1,fda095cb-831d-4601-ad94-846013963de8,f92806d7-1768-443f-afe8-12bcde84d0f0,dd3a144d-ab7f-41f0-82b8-2e43a090d496,f0416e68-0200-4b77-a926-4f9d16e494da,970b0598-bcb0-4714-91fb-2e81440dccd8,bcd64cc6-2dd9-43f6-abbe-66318d332032,d930590d-bb92-4cc8-8bd1-23cd027f9edf,a3cd009f-0ab0-420d-9278-b9fdab939bbc,6a2d0734-bd9e-4ddf-946e-caa52498cb75,ff9b0199-ce04-4cfe-86cc-6c719f08d6e4,de1c2107-70c8-4021-8459-6399f24d01c6,cbf30902-517f-40dc-af90-a550bac27cf1,5c601d96-e4c7-4698-991b-7ee674b11079
 
-2026-12-2 01:04:50 - debug: Query preload assets/scripts from cc.config.json: 60f7195c-ec2a-45eb-ba94-8955f60e81d0,1c02ae6f-4492-4915-b8f8-7492a3b1e4cd,810e96e4-e456-4468-9b59-f4e8f39732c0,efe8e2a3-eace-427b-b4f1-cb8a937ec77d,e9aa9a3e-5b2b-4ac7-a2c7-073de2b2b24f,8bbdbcdd-5cd4-4100-b6d5-b7c9625b6107,50f4348b-c883-4e2f-8f11-ce233b859fa1,fda095cb-831d-4601-ad94-846013963de8,f92806d7-1768-443f-afe8-12bcde84d0f0,dd3a144d-ab7f-41f0-82b8-2e43a090d496,f0416e68-0200-4b77-a926-4f9d16e494da,970b0598-bcb0-4714-91fb-2e81440dccd8,bcd64cc6-2dd9-43f6-abbe-66318d332032,d930590d-bb92-4cc8-8bd1-23cd027f9edf,a3cd009f-0ab0-420d-9278-b9fdab939bbc,6a2d0734-bd9e-4ddf-946e-caa52498cb75,ff9b0199-ce04-4cfe-86cc-6c719f08d6e4,de1c2107-70c8-4021-8459-6399f24d01c6,cbf30902-517f-40dc-af90-a550bac27cf1,5c601d96-e4c7-4698-991b-7ee674b11079
+2026-12-2 01:25:02 - debug:   Number of all scenes: 1
 
-2026-12-2 01:04:50 - debug:   Number of all scenes: 1
+2026-12-2 01:25:02 - debug:   Number of all scripts: 22
 
-2026-12-2 01:04:50 - debug:   Number of all scripts: 22
+2026-12-2 01:25:02 - debug:   Number of other assets: 312
 
-2026-12-2 01:04:50 - debug:   Number of other assets: 312
+2026-12-2 01:25:02 - debug: Init bundle root assets success..., progress: 9%
 
-2026-12-2 01:04:50 - debug: Init bundle root assets success..., progress: 9%
+2026-12-2 01:25:02 - debug: Init bundle root assets success..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Init bundle root assets success..., progress: 13%
+2026-12-2 01:25:02 - debug: reload all scripts.
 
-2026-12-2 01:04:50 - debug: reload all scripts.
+2026-12-2 01:25:02 - log: creating executor ...
 
-2026-12-2 01:04:50 - log: creating executor ...
+2026-12-2 01:25:02 - debug: [[Executor]] reload before lock
 
-2026-12-2 01:04:50 - debug: [[Executor]] reload before lock
+2026-12-2 01:25:02 - debug: Set detail map pack:///resolution-detail-map.json: {}
 
-2026-12-2 01:04:50 - debug: Set detail map pack:///resolution-detail-map.json: {}
+2026-12-2 01:25:02 - groupCollapsed: Invalidate all modules
 
-2026-12-2 01:04:50 - groupCollapsed: Invalidate all modules
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+2026-12-2 01:25:02 - debug: Invalidating 'pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js'
 
-2026-12-2 01:04:50 - debug: Invalidating 'pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js'
+2026-12-2 01:25:02 - groupEnd: Invalidate all modules
 
-2026-12-2 01:04:50 - groupEnd: Invalidate all modules
+2026-12-2 01:25:02 - groupCollapsed: Imports all modules
 
-2026-12-2 01:04:50 - groupCollapsed: Imports all modules
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\61\611df85784e261fe3e8eb63b7fac7177aca7ce27.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\61\611df85784e261fe3e8eb63b7fac7177aca7ce27.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\61\611df85784e261fe3e8eb63b7fac7177aca7ce27.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\61\611df85784e261fe3e8eb63b7fac7177aca7ce27.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01429c90b1485609aab8c45454fd17386ea2ae6d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01429c90b1485609aab8c45454fd17386ea2ae6d.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01429c90b1485609aab8c45454fd17386ea2ae6d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01429c90b1485609aab8c45454fd17386ea2ae6d.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8d\8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8d\8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8d\8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8d\8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01185859994ce296636a47d3df3afb5383c4ab28.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01185859994ce296636a47d3df3afb5383c4ab28.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01185859994ce296636a47d3df3afb5383c4ab28.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\01\01185859994ce296636a47d3df3afb5383c4ab28.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\d3\d3f631903a696534b554ec821eaffc7d8096aef7.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\d3\d3f631903a696534b554ec821eaffc7d8096aef7.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\d3\d3f631903a696534b554ec821eaffc7d8096aef7.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\d3\d3f631903a696534b554ec821eaffc7d8096aef7.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/d3/d3f631903a696534b554ec821eaffc7d8096aef7.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/d3/d3f631903a696534b554ec821eaffc7d8096aef7.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Register BuiltinPipelineSettings
 
-2026-12-2 01:04:50 - debug: [[Executor]] Register BuiltinPipelineSettings
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/8d/8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/8d/8d4dc36c46169fecb6d1eaa3878ce57bc91cc63f.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/01/01185859994ce296636a47d3df3afb5383c4ab28.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/01/01185859994ce296636a47d3df3afb5383c4ab28.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Register BuiltinPipelinePassBuilder
 
-2026-12-2 01:04:50 - debug: [[Executor]] Register BuiltinPipelinePassBuilder
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/01/01429c90b1485609aab8c45454fd17386ea2ae6d.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/01/01429c90b1485609aab8c45454fd17386ea2ae6d.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Register BuiltinDepthOfFieldPass
 
-2026-12-2 01:04:50 - debug: [[Executor]] Register BuiltinDepthOfFieldPass
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/61/611df85784e261fe3e8eb63b7fac7177aca7ce27.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/61/611df85784e261fe3e8eb63b7fac7177aca7ce27.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\47\477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\47\477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\47\477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\47\477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Register DebugViewRuntimeControl
 
-2026-12-2 01:04:50 - debug: [[Executor]] Register DebugViewRuntimeControl
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/47/477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/47/477473bbe961e1dcadf71b512b3e36e9bc1cb8ec.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\fd\fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\fd\fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\fd\fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\fd\fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/fd/fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/fd/fdd1dc3e0c7eae86a36fd90ab2962ded76da854b.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93bd831f7a908ebce6f9b165f95da56c4b6493e1.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93bd831f7a908ebce6f9b165f95da56c4b6493e1.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93bd831f7a908ebce6f9b165f95da56c4b6493e1.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\93\93bd831f7a908ebce6f9b165f95da56c4b6493e1.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/93/93bd831f7a908ebce6f9b165f95da56c4b6493e1.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/93/93bd831f7a908ebce6f9b165f95da56c4b6493e1.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8f\8f7aff1317908e65ee600aacffe33743002e288a.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8f\8f7aff1317908e65ee600aacffe33743002e288a.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8f\8f7aff1317908e65ee600aacffe33743002e288a.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\8f\8f7aff1317908e65ee600aacffe33743002e288a.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\65\65a3dc47558fba933ecca04d178492494ca4b449.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\65\65a3dc47558fba933ecca04d178492494ca4b449.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\65\65a3dc47558fba933ecca04d178492494ca4b449.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\65\65a3dc47558fba933ecca04d178492494ca4b449.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/65/65a3dc47558fba933ecca04d178492494ca4b449.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/65/65a3dc47558fba933ecca04d178492494ca4b449.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/8f/8f7aff1317908e65ee600aacffe33743002e288a.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/8f/8f7aff1317908e65ee600aacffe33743002e288a.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\2c\2c0857718b0bcad15e7b078bd9276a1f60910707.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\2c\2c0857718b0bcad15e7b078bd9276a1f60910707.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\2c\2c0857718b0bcad15e7b078bd9276a1f60910707.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\2c\2c0857718b0bcad15e7b078bd9276a1f60910707.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/2c/2c0857718b0bcad15e7b078bd9276a1f60910707.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/2c/2c0857718b0bcad15e7b078bd9276a1f60910707.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\36\364d2d7b97fc3480046515d5a455b29bd613adfc.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\36\364d2d7b97fc3480046515d5a455b29bd613adfc.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\36\364d2d7b97fc3480046515d5a455b29bd613adfc.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\36\364d2d7b97fc3480046515d5a455b29bd613adfc.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/36/364d2d7b97fc3480046515d5a455b29bd613adfc.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/36/364d2d7b97fc3480046515d5a455b29bd613adfc.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\94\94494cf56588f35318e1b93b92a9919e2aab92ca.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\94\94494cf56588f35318e1b93b92a9919e2aab92ca.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\94\94494cf56588f35318e1b93b92a9919e2aab92ca.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\94\94494cf56588f35318e1b93b92a9919e2aab92ca.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\3e\3e733faf8365099296f93313fca43b33264466ee.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\3e\3e733faf8365099296f93313fca43b33264466ee.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\3e\3e733faf8365099296f93313fca43b33264466ee.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\3e\3e733faf8365099296f93313fca43b33264466ee.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/3e/3e733faf8365099296f93313fca43b33264466ee.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/3e/3e733faf8365099296f93313fca43b33264466ee.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/94/94494cf56588f35318e1b93b92a9919e2aab92ca.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/94/94494cf56588f35318e1b93b92a9919e2aab92ca.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\53\53df94479c047c6336d22f4a219378ee075496c0.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\53\53df94479c047c6336d22f4a219378ee075496c0.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\53\53df94479c047c6336d22f4a219378ee075496c0.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\53\53df94479c047c6336d22f4a219378ee075496c0.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/53/53df94479c047c6336d22f4a219378ee075496c0.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/53/53df94479c047c6336d22f4a219378ee075496c0.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\31\312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\31\312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\31\312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\31\312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/31/312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/31/312979c37e9fa5560a3667ab7a91fa8cf08cd8a6.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f9\f91ad6c547493009e632ce21ef52f6555f34cd5d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f9\f91ad6c547493009e632ce21ef52f6555f34cd5d.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f9\f91ad6c547493009e632ce21ef52f6555f34cd5d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f9\f91ad6c547493009e632ce21ef52f6555f34cd5d.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/f9/f91ad6c547493009e632ce21ef52f6555f34cd5d.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/f9/f91ad6c547493009e632ce21ef52f6555f34cd5d.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ff\ff13eb533a9a809d5ae356223709d6bc67dc88d7.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ff\ff13eb533a9a809d5ae356223709d6bc67dc88d7.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ff\ff13eb533a9a809d5ae356223709d6bc67dc88d7.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ff\ff13eb533a9a809d5ae356223709d6bc67dc88d7.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/ff/ff13eb533a9a809d5ae356223709d6bc67dc88d7.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/ff/ff13eb533a9a809d5ae356223709d6bc67dc88d7.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ab\abb86df5551a07d905c2a33f4e986b2b4871b653.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ab\abb86df5551a07d905c2a33f4e986b2b4871b653.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ab\abb86df5551a07d905c2a33f4e986b2b4871b653.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\ab\abb86df5551a07d905c2a33f4e986b2b4871b653.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\71\7186b50646fd610824669f0d6d892d52b9eeeeb3.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\71\7186b50646fd610824669f0d6d892d52b9eeeeb3.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\71\7186b50646fd610824669f0d6d892d52b9eeeeb3.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\71\7186b50646fd610824669f0d6d892d52b9eeeeb3.js is not in module cache!
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f1\f16aeda46957c40fd47a6279e73247445fcba01d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f1\f16aeda46957c40fd47a6279e73247445fcba01d.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f1\f16aeda46957c40fd47a6279e73247445fcba01d.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\f1\f16aeda46957c40fd47a6279e73247445fcba01d.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/71/7186b50646fd610824669f0d6d892d52b9eeeeb3.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/71/7186b50646fd610824669f0d6d892d52b9eeeeb3.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/f1/f16aeda46957c40fd47a6279e73247445fcba01d.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/f1/f16aeda46957c40fd47a6279e73247445fcba01d.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Register GrayboxGame
 
-2026-12-2 01:04:50 - debug: [[Executor]] Register GrayboxGame
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/ab/abb86df5551a07d905c2a33f4e986b2b4871b653.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/ab/abb86df5551a07d905c2a33f4e986b2b4871b653.js" loaded.
+2026-12-2 01:25:02 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\0e\0e9bd9634db90d3dae85e66a702ab5899c908bb9.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\0e\0e9bd9634db90d3dae85e66a702ab5899c908bb9.js is not in module cache!
 
-2026-12-2 01:04:50 - debug: D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\0e\0e9bd9634db90d3dae85e66a702ab5899c908bb9.js resolved to D:\ccproject\douyin-minigame-competition-mvp\game\temp\programming\packer-driver\targets\editor\chunks\0e\0e9bd9634db90d3dae85e66a702ab5899c908bb9.js is not in module cache!
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/0e/0e9bd9634db90d3dae85e66a702ab5899c908bb9.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/0e/0e9bd9634db90d3dae85e66a702ab5899c908bb9.js" loaded.
+2026-12-2 01:25:02 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
 
-2026-12-2 01:04:50 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+2026-12-2 01:25:02 - groupEnd: Imports all modules
 
-2026-12-2 01:04:50 - groupEnd: Imports all modules
+2026-12-2 01:25:02 - debug: [[Executor]] after unlock
 
-2026-12-2 01:04:50 - debug: [[Executor]] after unlock
+2026-12-2 01:25:02 - debug: Incremental keys: regeneratorRuntime,b2jsb
 
-2026-12-2 01:04:50 - debug: Incremental keys: regeneratorRuntime,b2jsb
+2026-12-2 01:25:02 - debug: Init bundle share assets start..., progress: 9%
 
-2026-12-2 01:04:50 - debug: Init bundle share assets start..., progress: 9%
+2026-12-2 01:25:02 - debug: Init bundle share assets start..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Init bundle share assets start..., progress: 13%
+2026-12-2 01:25:02 - debug: Init bundle share assets success..., progress: 9%
 
-2026-12-2 01:04:50 - debug: Init bundle share assets success..., progress: 9%
+2026-12-2 01:25:02 - debug: Init bundle share assets success..., progress: 13%
 
-2026-12-2 01:04:50 - debug: Init bundle share assets success..., progress: 13%
+2026-12-2 01:25:02 - debug: handle json group in bundle internal
 
-2026-12-2 01:04:50 - debug: handle json group in bundle internal
+2026-12-2 01:25:02 - debug: handle json group in bundle internal success
 
-2026-12-2 01:04:50 - debug: handle json group in bundle internal success
+2026-12-2 01:25:02 - debug: handle json group in bundle main
 
-2026-12-2 01:04:50 - debug: handle json group in bundle main
+2026-12-2 01:25:02 - debug: init image compress task 0 in bundle internal
 
-2026-12-2 01:04:50 - debug: init image compress task 0 in bundle internal
+2026-12-2 01:25:02 - debug: handle json group in bundle main success
 
-2026-12-2 01:04:50 - debug: handle json group in bundle main success
+2026-12-2 01:25:02 - debug: init image compress task 0 in bundle main
 
-2026-12-2 01:04:50 - debug: init image compress task 0 in bundle main
+2026-12-2 01:25:02 - debug: // ---- build task 查询 Asset Bundle ---- (194ms)
 
-2026-12-2 01:04:50 - debug: // ---- build task 查询 Asset Bundle ---- (202ms)
+2026-12-2 01:25:02 - log: run build task 查询 Asset Bundle success in 194 ms√, progress: 14%
 
-2026-12-2 01:04:50 - log: run build task 查询 Asset Bundle success in 202 ms√, progress: 14%
+2026-12-2 01:25:02 - debug: [Build Memory track]: 查询 Asset Bundle start:233.31MB, end 236.59MB, increase: 3.28MB
 
-2026-12-2 01:04:50 - debug: [Build Memory track]: 查询 Asset Bundle start:233.03MB, end 236.54MB, increase: 3.52MB
+2026-12-2 01:25:02 - debug: 查询 Asset Bundle start, progress: 14%
 
-2026-12-2 01:04:50 - debug: 查询 Asset Bundle start, progress: 14%
+2026-12-2 01:25:02 - debug: // ---- build task 查询 Asset Bundle ----
 
-2026-12-2 01:04:50 - debug: // ---- build task 查询 Asset Bundle ----
+2026-12-2 01:25:02 - debug: // ---- build task 查询 Asset Bundle ---- (2ms)
 
-2026-12-2 01:04:50 - debug: // ---- build task 查询 Asset Bundle ---- (7ms)
+2026-12-2 01:25:02 - log: run build task 查询 Asset Bundle success in 2 ms√, progress: 19%
 
-2026-12-2 01:04:50 - log: run build task 查询 Asset Bundle success in 7 ms√, progress: 19%
+2026-12-2 01:25:02 - debug: [Build Memory track]: 查询 Asset Bundle start:236.64MB, end 236.76MB, increase: 118.76KB
 
-2026-12-2 01:04:50 - debug: [Build Memory track]: 查询 Asset Bundle start:236.59MB, end 236.71MB, increase: 123.41KB
+2026-12-2 01:25:02 - debug: 打包脚本 start, progress: 19%
 
-2026-12-2 01:04:50 - debug: 打包脚本 start, progress: 19%
+2026-12-2 01:25:02 - debug: // ---- build task 打包脚本 ----
 
-2026-12-2 01:04:50 - debug: // ---- build task 打包脚本 ----
+2026-12-2 01:25:03 - log: [buildPolyfillsCommand]enter sub process 20500, 9229, see: chrome://inspect/#devices
 
-2026-12-2 01:04:50 - log: [buildPolyfillsCommand]enter sub process 18616, 9229, see: chrome://inspect/#devices
 
 
+2026-12-2 01:25:06 - debug: execute-script-end with buildPolyfillsCommand 3449ms
 
-2026-12-2 01:04:53 - debug: execute-script-end with buildPolyfillsCommand 3458ms
+2026-12-2 01:25:06 - debug: Generate systemJs..., progress: 19%
 
-2026-12-2 01:04:53 - debug: Generate systemJs..., progress: 19%
+2026-12-2 01:25:09 - debug: execute-script-end with buildSystemJsCommand 3149ms
 
-2026-12-2 01:04:56 - debug: execute-script-end with buildSystemJsCommand 2978ms
+2026-12-2 01:25:09 - debug: 构建项目脚本 start..., progress: 19%
 
-2026-12-2 01:04:56 - debug: 构建项目脚本 start..., progress: 19%
+2026-12-2 01:25:09 - debug: 构建项目脚本 start..., progress: 13%
 
-2026-12-2 01:04:56 - debug: 构建项目脚本 start..., progress: 13%
+2026-12-2 01:25:13 - log: [buildScriptCommand]Number of non-entry chunks: 2
 
-2026-12-2 01:05:00 - log: [buildScriptCommand]Number of non-entry chunks: 2
 
 
+2026-12-2 01:25:13 - debug: execute-script-end with buildScriptCommand 4285ms
 
-2026-12-2 01:05:00 - debug: execute-script-end with buildScriptCommand 4169ms
+2026-12-2 01:25:13 - debug: Copy externalScripts success!
 
-2026-12-2 01:05:00 - debug: Copy externalScripts success!
+2026-12-2 01:25:13 - debug: 构建项目脚本 in (4335 ms) √, progress: 19%
 
-2026-12-2 01:05:00 - debug: 构建项目脚本 in (4210 ms) √, progress: 19%
+2026-12-2 01:25:13 - debug: 构建项目脚本 in (4335 ms) √, progress: 13%
 
-2026-12-2 01:05:00 - debug: 构建项目脚本 in (4210 ms) √, progress: 13%
+2026-12-2 01:25:13 - debug: 构建引擎脚本 start..., progress: 19%
 
-2026-12-2 01:05:00 - debug: 构建引擎脚本 start..., progress: 19%
+2026-12-2 01:25:13 - debug: mangleProperties is enabled, found engine-mangle-config.json, use it
 
-2026-12-2 01:05:00 - debug: mangleProperties is enabled, found engine-mangle-config.json, use it
-
-2026-12-2 01:05:00 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-script
+2026-12-2 01:25:13 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-script
     at ChildProcess.<anonymous> (D:\Cocos\CocosCreator-v3.8.8\resources\app.asar\builtin\builder\dist\worker\worker-pools\sub-process-manager.ccc:1:2409)
     at ChildProcess.emit (node:events:519:28)
     at Process.ChildProcess._handle.onexit (node:internal/child_process:294:12)
 
 
-2026-12-2 01:05:01 - debug: Use cache engine: {link(C:\Users\yzywq\AppData\Local\Temp\CocosCreator\3.8.8\builder\engine\8f185d9d2340ad78047271a22fe20f1e)}
+2026-12-2 01:25:13 - debug: Use cache engine: {link(C:\Users\yzywq\AppData\Local\Temp\CocosCreator\3.8.8\builder\engine\8f185d9d2340ad78047271a22fe20f1e)}
 
-2026-12-2 01:05:01 - debug: Use cache, md5String: debug=false,
+2026-12-2 01:25:13 - debug: Use cache, md5String: debug=false,
 sourceMaps=false,
 includeModules=["2d",
 "affine-transform",
@@ -889,7 +887,7 @@ inlineEnum=true,
 
 
 
-2026-12-2 01:05:01 - debug: Use cache, options: {
+2026-12-2 01:25:13 - debug: Use cache, options: {
   "entry": "D:\\Cocos\\CocosCreator-v3.8.8\\resources\\resources\\3d\\engine",
   "debug": false,
   "mangleProperties": false,
@@ -925,235 +923,233 @@ inlineEnum=true,
 }
 
 
-2026-12-2 01:05:01 - debug: 构建引擎脚本 in (122 ms) √, progress: 19%
+2026-12-2 01:25:13 - debug: 构建引擎脚本 in (152 ms) √, progress: 19%
 
-2026-12-2 01:05:01 - debug: Copy plugin script ..., progress: 19%
+2026-12-2 01:25:13 - debug: Copy plugin script ..., progress: 19%
 
-2026-12-2 01:05:01 - debug: Generate import-map..., progress: 19%
+2026-12-2 01:25:13 - debug: Generate import-map..., progress: 19%
 
-2026-12-2 01:05:01 - debug: // ---- build task 打包脚本 ---- (10862ms)
+2026-12-2 01:25:13 - debug: // ---- build task 打包脚本 ---- (11194ms)
 
-2026-12-2 01:05:01 - log: run build task 打包脚本 success in 10 s√, progress: 24%
+2026-12-2 01:25:13 - log: run build task 打包脚本 success in 11 s√, progress: 24%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 打包脚本 start:236.83MB, end 236.62MB, increase: -213.02KB
+2026-12-2 01:25:13 - debug: [Build Memory track]: 打包脚本 start:236.88MB, end 236.62MB, increase: -268.20KB
 
-2026-12-2 01:05:01 - debug: Build Assets start, progress: 24%
+2026-12-2 01:25:13 - debug: Build Assets start, progress: 24%
 
-2026-12-2 01:05:01 - debug: // ---- build task Build Assets ----
+2026-12-2 01:25:13 - debug: // ---- build task Build Assets ----
 
-2026-12-2 01:05:01 - debug: Build bundles..., progress: 24%
+2026-12-2 01:25:13 - debug: Build bundles..., progress: 24%
 
-2026-12-2 01:05:01 - debug: Pack Images start, progress: 24%
+2026-12-2 01:25:13 - debug: Pack Images start, progress: 24%
 
-2026-12-2 01:05:01 - debug: Pack Images start, progress: 13%
+2026-12-2 01:25:13 - debug: Pack Images start, progress: 13%
 
-2026-12-2 01:05:01 - debug: Number of pac assets: 1
+2026-12-2 01:25:13 - debug: Number of pac assets: 1
 
-2026-12-2 01:05:01 - debug: No pack results
+2026-12-2 01:25:13 - debug: No pack results
 
-2026-12-2 01:05:01 - debug: Compress image start..., progress: 24%
+2026-12-2 01:25:13 - debug: Compress image start..., progress: 24%
 
-2026-12-2 01:05:01 - debug: Compress image start..., progress: 13%
+2026-12-2 01:25:13 - debug: Compress image start..., progress: 13%
 
-2026-12-2 01:05:01 - group: Compress image...
+2026-12-2 01:25:13 - group: Compress image...
 
-2026-12-2 01:05:01 - debug: sort compress task {}
+2026-12-2 01:25:13 - debug: sort compress task {}
 
-2026-12-2 01:05:01 - debug: Num of all image compress task 0, really: 0, configTasks: 0
+2026-12-2 01:25:13 - debug: Num of all image compress task 0, really: 0, configTasks: 0
 
-2026-12-2 01:05:01 - debug: No image need to compress
+2026-12-2 01:25:13 - debug: No image need to compress
 
-2026-12-2 01:05:01 - groupEnd: Compress image...
+2026-12-2 01:25:13 - groupEnd: Compress image...
 
-2026-12-2 01:05:01 - debug: Compress image success..., progress: 24%
+2026-12-2 01:25:13 - debug: Compress image success..., progress: 24%
 
-2026-12-2 01:05:01 - debug: Compress image success..., progress: 13%
+2026-12-2 01:25:13 - debug: Compress image success..., progress: 13%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles start, progress: 24%
+2026-12-2 01:25:13 - debug: Output asset in bundles start, progress: 24%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles start, progress: 13%
+2026-12-2 01:25:13 - debug: Output asset in bundles start, progress: 13%
 
-2026-12-2 01:05:01 - debug: Handle all json groups in bundle internal
+2026-12-2 01:25:13 - debug: Handle all json groups in bundle internal
 
-2026-12-2 01:05:01 - debug: handle json group
+2026-12-2 01:25:13 - debug: handle json group
 
-2026-12-2 01:05:01 - debug: Handle all json groups in bundle main
+2026-12-2 01:25:13 - debug: Handle all json groups in bundle main
 
-2026-12-2 01:05:01 - debug: handle json group
+2026-12-2 01:25:13 - debug: handle json group
 
-2026-12-2 01:05:01 - debug: handle single json
+2026-12-2 01:25:13 - debug: handle single json
 
-2026-12-2 01:05:01 - debug: Json group(0e107f583) compile success，json number: 6
+2026-12-2 01:25:14 - debug: Json group(0e107f583) compile success，json number: 6
 
-2026-12-2 01:05:01 - debug: handle single json
+2026-12-2 01:25:14 - debug: handle single json
 
-2026-12-2 01:05:01 - debug: Output asset in bundles success, progress: 24%
+2026-12-2 01:25:14 - debug: Output asset in bundles success, progress: 24%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles success, progress: 13%
+2026-12-2 01:25:14 - debug: Output asset in bundles success, progress: 13%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles start, progress: 24%
+2026-12-2 01:25:14 - debug: Output asset in bundles start, progress: 24%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles start, progress: 13%
+2026-12-2 01:25:14 - debug: Output asset in bundles start, progress: 13%
 
-2026-12-2 01:05:01 - debug: compress config of bundle internal...
+2026-12-2 01:25:14 - debug: compress config of bundle internal...
 
-2026-12-2 01:05:01 - debug: compress config of bundle internal success
+2026-12-2 01:25:14 - debug: compress config of bundle internal success
 
-2026-12-2 01:05:01 - debug: compress config of bundle main...
+2026-12-2 01:25:14 - debug: compress config of bundle main...
 
-2026-12-2 01:05:01 - debug: compress config of bundle main success
+2026-12-2 01:25:14 - debug: compress config of bundle main success
 
-2026-12-2 01:05:01 - debug: output config of bundle internal
+2026-12-2 01:25:14 - debug: output config of bundle internal
 
-2026-12-2 01:05:01 - debug: output config of bundle internal success
+2026-12-2 01:25:14 - debug: output config of bundle internal success
 
-2026-12-2 01:05:01 - debug: output config of bundle main
+2026-12-2 01:25:14 - debug: output config of bundle main
 
-2026-12-2 01:05:01 - debug: output config of bundle main success
+2026-12-2 01:25:14 - debug: output config of bundle main success
 
-2026-12-2 01:05:01 - debug: Output asset in bundles success, progress: 24%
+2026-12-2 01:25:14 - debug: Output asset in bundles success, progress: 24%
 
-2026-12-2 01:05:01 - debug: Output asset in bundles success, progress: 13%
+2026-12-2 01:25:14 - debug: Output asset in bundles success, progress: 13%
 
-2026-12-2 01:05:01 - debug: // ---- build task Build Assets ---- (150ms)
+2026-12-2 01:25:14 - debug: // ---- build task Build Assets ---- (82ms)
 
-2026-12-2 01:05:01 - log: run build task Build Assets success in 150 ms√, progress: 29%
+2026-12-2 01:25:14 - log: run build task Build Assets success in 82 ms√, progress: 29%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: Build Assets start:236.65MB, end 236.78MB, increase: 125.66KB
+2026-12-2 01:25:14 - debug: [Build Memory track]: Build Assets start:236.66MB, end 236.76MB, increase: 104.45KB
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBundleBuildTask) start..., progress: 29%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBundleBuildTask) start..., progress: 29%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBundleBuildTask) start..., progress: 13%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBundleBuildTask) start..., progress: 13%
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterBundleBuildTask ----
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterBundleBuildTask ----
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterBundleBuildTask ---- (2ms)
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterBundleBuildTask ---- (2ms)
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBundleBuildTask) in 2 ms ✓, progress: 29%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBundleBuildTask) in 2 ms ✓, progress: 29%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBundleBuildTask) in 2 ms ✓, progress: 20%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBundleBuildTask) in 2 ms ✓, progress: 20%
 
-2026-12-2 01:05:01 - debug: 整理部分构建选项内数据到 settings.json start, progress: 29%
+2026-12-2 01:25:14 - debug: 整理部分构建选项内数据到 settings.json start, progress: 29%
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+2026-12-2 01:25:14 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (1ms)
+2026-12-2 01:25:14 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (8ms)
 
-2026-12-2 01:05:01 - log: run build task 整理部分构建选项内数据到 settings.json success in 1 ms√, progress: 31%
+2026-12-2 01:25:14 - log: run build task 整理部分构建选项内数据到 settings.json success in 8 ms√, progress: 31%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:236.93MB, end 236.97MB, increase: 33.30KB
+2026-12-2 01:25:14 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:236.92MB, end 236.95MB, increase: 33.29KB
 
-2026-12-2 01:05:01 - debug: 填充脚本数据到 settings.json start, progress: 31%
+2026-12-2 01:25:14 - debug: 填充脚本数据到 settings.json start, progress: 31%
 
-2026-12-2 01:05:01 - debug: // ---- build task 填充脚本数据到 settings.json ----
+2026-12-2 01:25:14 - debug: // ---- build task 填充脚本数据到 settings.json ----
 
-2026-12-2 01:05:01 - debug: // ---- build task 填充脚本数据到 settings.json ---- (11ms)
+2026-12-2 01:25:14 - debug: // ---- build task 填充脚本数据到 settings.json ---- (11ms)
 
-2026-12-2 01:05:01 - log: run build task 填充脚本数据到 settings.json success in 11 ms√, progress: 32%
+2026-12-2 01:25:14 - log: run build task 填充脚本数据到 settings.json success in 11 ms√, progress: 32%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 填充脚本数据到 settings.json start:237.00MB, end 224.96MB, increase: -12331.45KB
+2026-12-2 01:25:14 - debug: [Build Memory track]: 填充脚本数据到 settings.json start:236.99MB, end 224.75MB, increase: -12533.56KB
 
-2026-12-2 01:05:01 - debug: 整理部分构建选项内数据到 settings.json start, progress: 32%
+2026-12-2 01:25:14 - debug: 整理部分构建选项内数据到 settings.json start, progress: 32%
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+2026-12-2 01:25:14 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (7ms)
+2026-12-2 01:25:14 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (6ms)
 
-2026-12-2 01:05:01 - log: run build task 整理部分构建选项内数据到 settings.json success in 7 ms√, progress: 34%
+2026-12-2 01:25:14 - log: run build task 整理部分构建选项内数据到 settings.json success in 6 ms√, progress: 34%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:225.00MB, end 225.16MB, increase: 165.53KB
+2026-12-2 01:25:14 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:224.78MB, end 224.95MB, increase: 170.80KB
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onBeforeCompressSettings) start..., progress: 34%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onBeforeCompressSettings) start..., progress: 34%
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onBeforeCompressSettings ----
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onBeforeCompressSettings ----
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onBeforeCompressSettings ---- (2ms)
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onBeforeCompressSettings ---- (1ms)
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onBeforeCompressSettings) in 2 ms ✓, progress: 36%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onBeforeCompressSettings) in 1 ms ✓, progress: 36%
 
-2026-12-2 01:05:01 - debug: cocos-service:(onBeforeCompressSettings) start..., progress: 36%
+2026-12-2 01:25:14 - debug: cocos-service:(onBeforeCompressSettings) start..., progress: 36%
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onBeforeCompressSettings ----
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onBeforeCompressSettings ----
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onBeforeCompressSettings ---- (2ms)
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onBeforeCompressSettings ---- (1ms)
 
-2026-12-2 01:05:01 - debug: cocos-service:(onBeforeCompressSettings) in 2 ms ✓, progress: 38%
+2026-12-2 01:25:14 - debug: cocos-service:(onBeforeCompressSettings) in 1 ms ✓, progress: 38%
 
-2026-12-2 01:05:01 - debug: 整理静态模板文件 start, progress: 38%
+2026-12-2 01:25:14 - debug: 整理静态模板文件 start, progress: 38%
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理静态模板文件 ----
+2026-12-2 01:25:14 - debug: // ---- build task 整理静态模板文件 ----
 
-2026-12-2 01:05:01 - debug: // ---- build task 整理静态模板文件 ---- (51ms)
+2026-12-2 01:25:14 - debug: // ---- build task 整理静态模板文件 ---- (51ms)
 
-2026-12-2 01:05:01 - log: run build task 整理静态模板文件 success in 51 ms√, progress: 43%
+2026-12-2 01:25:14 - log: run build task 整理静态模板文件 success in 51 ms√, progress: 43%
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 整理静态模板文件 start:225.34MB, end 227.94MB, increase: 2.61MB
+2026-12-2 01:25:14 - debug: [Build Memory track]: 整理静态模板文件 start:225.12MB, end 227.78MB, increase: 2.66MB
 
-2026-12-2 01:05:01 - debug: cocos-service:(onAfterCompressSettings) start..., progress: 43%
+2026-12-2 01:25:14 - debug: cocos-service:(onAfterCompressSettings) start..., progress: 43%
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onAfterCompressSettings ----
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onAfterCompressSettings ----
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onAfterCompressSettings ---- (2ms)
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onAfterCompressSettings ---- (3ms)
 
-2026-12-2 01:05:01 - debug: cocos-service:(onAfterCompressSettings) in 2 ms ✓, progress: 45%
+2026-12-2 01:25:14 - debug: cocos-service:(onAfterCompressSettings) in 3 ms ✓, progress: 45%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onBeforeCopyBuildTemplate) start..., progress: 45%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onBeforeCopyBuildTemplate) start..., progress: 45%
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onBeforeCopyBuildTemplate ----
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onBeforeCopyBuildTemplate ----
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onBeforeCopyBuildTemplate ---- (16ms)
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onBeforeCopyBuildTemplate ---- (11ms)
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onBeforeCopyBuildTemplate) in 16 ms ✓, progress: 46%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onBeforeCopyBuildTemplate) in 11 ms ✓, progress: 46%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterCopyBuildTemplate) start..., progress: 46%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterCopyBuildTemplate) start..., progress: 46%
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterCopyBuildTemplate ----
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterCopyBuildTemplate ----
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterCopyBuildTemplate ---- (69ms)
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterCopyBuildTemplate ---- (1ms)
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterCopyBuildTemplate) in 69 ms ✓, progress: 48%
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterCopyBuildTemplate) in 1 ms ✓, progress: 48%
 
-2026-12-2 01:05:01 - debug: 给所有的资源加上 MD5 后缀 start, progress: 48%
+2026-12-2 01:25:14 - debug: 给所有的资源加上 MD5 后缀 start, progress: 48%
 
-2026-12-2 01:05:01 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ----
+2026-12-2 01:25:14 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ----
 
-2026-12-2 01:05:01 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ---- (10ms)
+2026-12-2 01:25:14 - log: run build task 给所有的资源加上 MD5 后缀 success in √, progress: 58%
 
-2026-12-2 01:05:01 - log: run build task 给所有的资源加上 MD5 后缀 success in 10 ms√, progress: 58%
+2026-12-2 01:25:14 - debug: [Build Memory track]: 给所有的资源加上 MD5 后缀 start:228.25MB, end 228.27MB, increase: 18.14KB
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: 给所有的资源加上 MD5 后缀 start:228.52MB, end 228.55MB, increase: 29.43KB
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBuild) start..., progress: 58%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBuild) start..., progress: 58%
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterBuild ----
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterBuild ----
+2026-12-2 01:25:14 - debug: // ---- build task bytedance-mini-game：onAfterBuild ---- (-1ms)
 
-2026-12-2 01:05:01 - debug: // ---- build task bytedance-mini-game：onAfterBuild ---- (3ms)
+2026-12-2 01:25:14 - debug: bytedance-mini-game:(onAfterBuild) in -1 ms ✓, progress: 60%
 
-2026-12-2 01:05:01 - debug: bytedance-mini-game:(onAfterBuild) in 3 ms ✓, progress: 60%
+2026-12-2 01:25:14 - debug: cocos-service:(onAfterBuild) start..., progress: 60%
 
-2026-12-2 01:05:01 - debug: cocos-service:(onAfterBuild) start..., progress: 60%
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onAfterBuild ----
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onAfterBuild ----
+2026-12-2 01:25:14 - debug: // ---- build task cocos-service：onAfterBuild ---- (1ms)
 
-2026-12-2 01:05:01 - debug: // ---- build task cocos-service：onAfterBuild ---- (2ms)
+2026-12-2 01:25:14 - debug: cocos-service:(onAfterBuild) in 1 ms ✓, progress: 62%
 
-2026-12-2 01:05:01 - debug: cocos-service:(onAfterBuild) in 2 ms ✓, progress: 62%
+2026-12-2 01:25:14 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 62%
 
-2026-12-2 01:05:01 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 62%
+2026-12-2 01:25:14 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
 
-2026-12-2 01:05:01 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+2026-12-2 01:25:14 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
 
-2026-12-2 01:05:01 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
+2026-12-2 01:25:14 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 64%
 
-2026-12-2 01:05:01 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 64%
+2026-12-2 01:25:14 - log: Asset DB is resume!
 
-2026-12-2 01:05:01 - log: Asset DB is resume!
+2026-12-2 01:25:14 - debug: builder:build-project-total (11786ms)
 
-2026-12-2 01:05:01 - debug: builder:build-project-total (11541ms)
+2026-12-2 01:25:14 - debug: build task(bytedance-mini-game) in 11786!
 
-2026-12-2 01:05:01 - debug: build task(bytedance-mini-game) in 11541!
+2026-12-2 01:25:14 - debug: [Build Memory track]: builder:build-project-total start:230.36MB, end 226.78MB, increase: -3663.73KB
 
-2026-12-2 01:05:01 - debug: [Build Memory track]: builder:build-project-total start:230.27MB, end 226.95MB, increase: -3398.35KB
-
-2026-12-2 01:05:01 - debug: ================================ build Task (bytedance-mini-game) Finished in (11 s)ms ================================
+2026-12-2 01:25:14 - debug: ================================ build Task (bytedance-mini-game) Finished in (11 s)ms ================================
 

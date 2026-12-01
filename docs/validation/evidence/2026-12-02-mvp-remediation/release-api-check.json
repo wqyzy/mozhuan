@@ -1,5 +1,6 @@
 {
   "build": "Release",
   "automationApiType": "undefined",
+  "staticMarkers": "absent",
   "result": "pass"
 }

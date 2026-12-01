@@ -97,3 +97,12 @@ tags: [validation, remediation, mvp, release-candidate]
 - 正式美术、音频与字体仍未接入，当前为代码绘制灰盒。
 - 5 人盲测与分享动机验证仍未完成。
 - 未完成以上门禁前，不宣称“可正式对外发布测试”。
+
+## 7. 终评后最终加固
+
+- R06：分光锤追加球速 -50%、挡板宽度 -50%；25 格矩阵仍全 clear，但灯架与犁铧由错金錾更快，取消跨订单唯一最优。
+- R08：玩家文案改为“羁绊只加组合位；第 4 张卡有独立收益与代价”。
+- R10：新增 scripts/strip-release-automation.mjs，对 Release 主包做构建期剔除；静态门禁确认无 __furnaceFireAutomation__/__FURNACE_FIRE_AUTOMATION__。
+- R14：按钮最小高度由 88 提升到 96 设计单位，360dp 设备理论约 48dp。
+- R09：Release 清存档后 QuickStart 截图已补。
+- 最终 Release：1,882,224 字节；主 JS SHA-256 740A33414886F70E4A374D9C03CAA87C20E119594B27B889DC2C819D7D558EC1；抖音编译通过，运行时自动化 API 为 undefined。

@@ -79,13 +79,13 @@ export const ORDERS: OrderDefinition[] = [
 
 export const TOOLS: FurnaceToolDefinition[] = [
   {
-    version: 2,
+    version: 3,
     id: "split-hammer",
     name: "分光锤",
     price: 80,
     ruleId: "split-ball",
-    tradeoffId: "narrow-paddle",
-    description: "碰挡板分裂余火球；2.5 秒分裂冷却；最多 4 球；挡板宽度 -35%",
+    tradeoffId: "slow-ball-narrow-paddle",
+    description: "碰挡板分裂余火球；2.5 秒分裂冷却；最多 4 球；球速 -50%；挡板宽度 -50%",
   },
   {
     version: 2,

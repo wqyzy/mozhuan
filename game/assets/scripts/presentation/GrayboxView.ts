@@ -135,7 +135,7 @@ const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
 const MAX_PARTICLES = 180;
 const MAX_FLOATERS = 10;
 const MAX_TRAIL_SEGMENTS = 8;
-const MIN_BUTTON_HEIGHT = 88;
+const MIN_BUTTON_HEIGHT = 96;
 const BRICK_LEGEND: Array<{ label: string; color: Color }> = [
   { label: "杂质", color: BRICK_COLORS.normal.body },
   { label: "夹灰", color: BRICK_COLORS.heavy.body },

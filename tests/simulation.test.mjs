@@ -295,9 +295,10 @@ test("four tools change the intended rule and tradeoff", () => {
   assert.equal(Math.round(Math.hypot(baseline.balls[0].vx, baseline.balls[0].vy)), 620);
 
   const split = startRound(ORDERS[0], "split-hammer");
-  assert.equal(split.getRenderState().paddleWidth, 104);
+  assert.equal(split.getRenderState().paddleWidth, 80);
   launch(split);
   const splitBall = split.balls.find((ball) => ball.active);
+  assert.equal(Math.round(Math.hypot(splitBall.vx, splitBall.vy)), 310);
   splitBall.x = 0;
   splitBall.y = -519;
   splitBall.prevX = 0;
@@ -510,6 +511,7 @@ function simulateOrderTool(order, toolId, seed = "2026-12-01") {
     result: simulation.snapshot.result,
     elapsedMs: simulation.snapshot.elapsedMs,
     progress: simulation.snapshot.progress,
+    fireLeft: simulation.snapshot.fireLeft,
     state: simulation.state,
   };
 }
@@ -526,7 +528,9 @@ test("five orders by five furnace tools stay winnable and split-hammer is not un
     for (const tool of tools) {
       const outcome = simulateOrderTool(order, tool.id);
       outcomes.push(outcome);
-      row[tool.name] = outcome.result === "clear" ? outcome.elapsedMs : `FAIL@${outcome.elapsedMs}`;
+      row[tool.name] = outcome.result === "clear"
+        ? `${outcome.elapsedMs}ms/${outcome.fireLeft}火`
+        : `FAIL@${outcome.elapsedMs}`;
       assert.equal(outcome.result, "clear", `${order.id} × ${tool.id ?? "none"}`);
       assert.ok(outcome.elapsedMs <= 120000, `${order.id} × ${tool.id ?? "none"}`);
     }
@@ -534,14 +538,14 @@ test("five orders by five furnace tools stay winnable and split-hammer is not un
   }
   console.log("R06 5订单×5炉具矩阵（clear 时为毫秒用时）：");
   console.table(rows);
-  const splitIsNotBestSomewhere = orders.some((order) => {
+  const ordersWhereAnotherToolIsFaster = orders.filter((order) => {
     const split = outcomes.find((outcome) => outcome.orderId === order.id && outcome.toolId === "split-hammer");
-    const bestAlternative = outcomes
-      .filter((outcome) => outcome.orderId === order.id && outcome.toolId !== "split-hammer")
-      .reduce((best, outcome) => outcome.elapsedMs < best.elapsedMs ? outcome : best);
-    return split.elapsedMs > bestAlternative.elapsedMs;
+    return outcomes.some((outcome) =>
+      outcome.orderId === order.id && outcome.toolId !== "split-hammer" && outcome.elapsedMs < split.elapsedMs,
+    );
   });
-  assert.ok(splitIsNotBestSomewhere, "split-hammer must not be the fastest tool in every order");
+  assert.ok(ordersWhereAnotherToolIsFaster.length >= 2,
+    `split-hammer must be slower than another tool in at least two orders; got ${ordersWhereAnotherToolIsFaster.length}`);
 });
 
 function buffSnapshot(simulation) {

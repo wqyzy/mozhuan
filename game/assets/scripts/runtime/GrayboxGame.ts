@@ -25,6 +25,9 @@ import { createDouyinPlatform, type DouyinShareResult } from "../services/douyin
 
 const { ccclass } = _decorator;
 
+// Cocos supplies this compile-time build constant; Release can dead-code-eliminate the probe API.
+declare const CC_DEBUG: boolean;
+
 const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
 const GRADE_LABEL = { coarse: "粗品", good: "良品", fine: "精品", divine: "神品" } as const;
 
@@ -557,11 +560,6 @@ export class GrayboxGame extends Component {
     };
   }
 
-  private automationEnabled(): boolean {
-    const scope = globalThis as any;
-    return scope.CC_DEBUG === true || scope.__FURNACE_FIRE_AUTOMATION__ === true;
-  }
-
   private removeAutomation(): void {
     delete (globalThis as any).__furnaceFireAutomation__;
     if ((globalThis as any).window) delete (globalThis as any).window.__furnaceFireAutomation__;
@@ -570,7 +568,7 @@ export class GrayboxGame extends Component {
   }
 
   private exposeAutomation(): void {
-    if (!this.automationEnabled()) return;
+    if (typeof CC_DEBUG === "undefined" || !CC_DEBUG) return;
     const api: FurnaceFireAutomationApi = {
       getScreen: () => this.screen,
       getState: () => this.simulation?.snapshot ?? null,

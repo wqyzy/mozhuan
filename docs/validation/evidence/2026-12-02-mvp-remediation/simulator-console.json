@@ -15,18 +15,18 @@
       "level": "verbose",
       "line": 1,
       "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
-      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210791)\n    at ve (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210188)",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210791)\n    at ve (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210188)",
       "type": "log",
-      "url": "blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06"
+      "url": "blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea"
     },
     {
       "column": 0,
       "level": "verbose",
       "line": 1,
       "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
-      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210791)\n    at ve (blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06:1:210188)",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210791)\n    at ve (blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea:1:210188)",
       "type": "log",
-      "url": "blob:http://127.0.0.1:7044/e208ae62-6ccc-4718-9093-8d63fab01b06"
+      "url": "blob:http://127.0.0.1:7044/2afa561b-ff82-49a5-9e96-001b5070e3ea"
     },
     {
       "column": 83,
@@ -41,7 +41,7 @@
       "column": 652703,
       "level": "info",
       "line": 1,
-      "messageText": "LoadScene db://assets/main.scene: 16.767822265625 ms",
+      "messageText": "LoadScene db://assets/main.scene: 16.4208984375 ms",
       "stackTrace": "    at eval (cocos-js/cc.js:1:652703)",
       "type": "timeEnd",
       "url": "cocos-js/cc.js"

@@ -463,7 +463,7 @@ export class RoundSimulation {
     this.comboTimer = 0;
     this.comboWindow = this.toolId === "bellows" ? 4 : 3;
     this.comboCap = this.toolId === "bellows" ? 4 : 5;
-    this.basePaddleWidth = this.toolId === "split-hammer" ? 160 * 0.65 : 160;
+    this.basePaddleWidth = this.toolId === "split-hammer" ? 160 * 0.5 : 160;
     this.paddleX = 0;
     this.wideTimer = 0;
     this.slowTimer = 0;
@@ -714,7 +714,8 @@ export class RoundSimulation {
 
   private currentBaseSpeed(): number {
     const destructionStep = 1 + Math.floor(this.clearedBreakable / 10) * 0.05;
-    return Math.min(MAX_BALL_SPEED, BASE_BALL_SPEED * (this.toolId === "bellows" ? 0.85 : 1) * this.speedMultiplier * destructionStep);
+    const toolSpeed = this.toolId === "bellows" ? 0.85 : this.toolId === "split-hammer" ? 0.5 : 1;
+    return Math.min(MAX_BALL_SPEED, BASE_BALL_SPEED * toolSpeed * this.speedMultiplier * destructionStep);
   }
 
   private nudgeStalledBalls(): void {

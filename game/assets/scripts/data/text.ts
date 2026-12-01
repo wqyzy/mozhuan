@@ -111,7 +111,7 @@ export const MVP_TEXT = {
   "sys.choice.title": "改炉三选一",
   "sys.choice.titleFour": "上元灯器 · 改炉四选一",
   "sys.choice.countdown": "{seconds} 秒后默认第一张",
-  "sys.choice.bond": "请帮手已入池：多一个选择，不增数值。",
+  "sys.choice.bond": "上元灯器只加组合位；第 4 张卡有独立收益与代价。",
 
   "sys.result.clear": "器物出炉",
   "sys.result.fail": "回炉出粗品",

@@ -24,7 +24,7 @@
 - [ ] 抖音构建、真机与合规验证
 - [ ] 提交材料与最终打包
 
-> 2026-12-01 进展：MVP 候选版已在独立工作树完成，核心多球、掉落与增益规则已修复并通过全章节模拟器探针。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；证据见 [MVP 候选版验证记录](<docs/validation/2026-12-01-mvp-candidate-validation.md>) 与 [核心规则修复验证记录](<docs/validation/2026-12-01-core-rules-repair-validation.md>)。
+> 2026-12-02 进展：白热超载体验升级与 R01–R18 评审整改已完成，v0.1.0-rc.1 已归档。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；证据见 [体验升级验证记录](<docs/validation/2026-12-02-mvp-experience-upgrade-validation.md>) 与 [评审整改验证记录](<docs/validation/2026-12-02-mvp-remediation-validation.md>)。
 
 ## AI 第一次会话先读
 
