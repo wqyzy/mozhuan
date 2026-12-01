@@ -1,6 +1,6 @@
 ---
 title: 游戏设计 v0.4 美术与音频
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01

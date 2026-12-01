@@ -1,6 +1,6 @@
 ---
 title: furnace-fire v0.1 元数据
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01
@@ -12,7 +12,7 @@ tags: [story, furnace-fire, v0.1, meta]
 
 - version：v0.1
 - parent：无（新故事 ID）
-- status：draft
+- status：active
 - author：AI
 - source：项目内部设计讨论与创作
 - tags：[story, furnace-fire, furnace-city, order, economy]

@@ -1,6 +1,6 @@
 ---
 title: 游戏设计 v0.4 元数据
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01
@@ -12,7 +12,7 @@ tags: [game-design, v0.4, furnace-fire, meta]
 
 - version：v0.4
 - parent：v0.3
-- status：draft
+- status：active
 - author：AI
 - source：项目内部设计；新增数值与规则为 AI 默认值，待用户确认
 - tags：[game-design, v0.4, furnace-fire, order, economy, breakout]

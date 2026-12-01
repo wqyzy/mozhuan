@@ -109,5 +109,7 @@ tags: [meeting-minutes, q2, readiness, preparation]
 - Cocos Creator 3.8.8 已安装、登录并完成临时项目编辑器冒烟。
 - 正式 game/ 工程、bytedance-minigame 构建、douyinide CLI、预览、真机和稳定性实测仍未完成。
 - 原七项表中的“皮影/水墨剪纸/老虎机”描述已过时；当前剧情、视觉与玩法基线改为 furnace-fire v0.1 + game-design v0.4。
-- 当前准备度结论：编辑器环境通过；交付链路未闭环。
+- 正式 game/ 工程与 bytedance-mini-game debug/release 空构建通过；当前包体约 5.62MB，主包 ≤4MB 待优化。
+- douyinide CLI 按官方流程唤起一次后仍未注册，待用户安装/更新最新版抖音开发者工具。
+- 当前准备度结论：编辑器与构建通过；平台预览、真机与包体门禁未闭环。
 - 不制定跨会话治理规则，归问题 4。

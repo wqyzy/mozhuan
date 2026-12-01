@@ -16,12 +16,13 @@ tags: [checklist, douyin, minigame, competition, furnace-fire]
 - [x] 《炉火不熄》方向已确认
 - [x] furnace-fire v0.1 + game-design v0.4 draft 已建立
 - [x] 核心契约、范围、假设、验收已落盘
-- [ ] 用户确认 v0.4 核心默认值与 P0/P1/P2 分层
+- [x] 用户确认 v0.4 核心默认值与 P0/P1/P2 分层
 
 ## 治理
 
 - [x] Git 本地检查点 2bf0308 与标签 baseline-2026-12-01
 - [x] 干净克隆 validator 通过
+- [x] D 盘第二份备份与每日自动备份
 - [x] GitHub 私有远程配置并推送
 - [ ] 完整恢复演练（首个可玩版本后）
 
@@ -29,7 +30,8 @@ tags: [checklist, douyin, minigame, competition, furnace-fire]
 
 - [x] Cocos Creator 3.8.8 安装、登录、编辑器冒烟
 - [ ] 正式 game/ 工程初始化
-- [ ] bytedance-minigame 空构建
+- [x] bytedance-mini-game debug 空构建
+- [ ] Release 包体 ≤4MB / 总包 ≤20MB
 - [ ] douyinide CLI、抖音编译、预览
 - [ ] iOS + Android 真机链路
 

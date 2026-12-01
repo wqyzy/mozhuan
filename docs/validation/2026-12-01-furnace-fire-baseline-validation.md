@@ -25,8 +25,9 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 
 ## 设计基线
 
-- 故事：furnace-fire v0.1 / draft。
-- GDD：game-design v0.4 / draft。
+- 故事：furnace-fire v0.1 / active。
+- GDD：game-design v0.4 / active。
+- 用户于 2026-12-01 确认核心契约与 P0/P1/P2 分层。
 - 核心契约、P0/P1/P2、订单、质量、定价、炉具、羁绊、失败结算、数据契约已落盘。
 - INDEX、STATUS、README、决策、风险、来源与任务板已同步。
 - 旧 v0.3 与 shadow-puppet-apprentice v0.2 标 superseded。
@@ -37,7 +38,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 修复 9 处相对链接错误。
 - 历史评审文档补 frontmatter。
 - 外部字节保真归档继续豁免 frontmatter 与链接检查。
-- 暂存本轮文件后，增强 validator 通过：42 个必需目录 / 112 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
+- 暂存本轮文件后，增强 validator 通过：42 个必需目录 / 114 个必需文件 / 13 个授权根目录；frontmatter、相对链接、Git 跟踪与当前基线指针均通过。
 
 ## Cocos 编辑器
 
@@ -49,13 +50,25 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 
 ## 抖音构建
 
-- 首次正式工程构建：`EPERM: game/temp/logs/project.log`，本机 Cocos 进程占用项目日志。
-- 隔离副本构建：未产生可验证产物。
-- 结论：**未通过**。关闭占用 game/ 的 Cocos 窗口后需重试，不宣称构建成功。
+- 正确 Cocos 平台 ID 为 `bytedance-mini-game`。
+- Debug 空构建完成，日志显示 `build Task (bytedance-mini-game) Finished`。
+- 产物：`game/build/bytedance-mini-game/`，包含 game.js、game.json、project.config.json、application.js、engine-adapter.js、web-adapter.js 与引擎/资源文件。
+- Debug 包：32 个文件，5,890,245 字节（约 5.62MB）。
+- 构建进程退出码为 36，但构建日志明确完成且产物齐全；stderr 仅有默认参数警告。
+- Release 复验产物同为 32 个文件、约 5.62MB；若全部作为主包则超过 ≤4MB 门禁，需裁引擎模块或分子包。
+- 当前 project.config.json 的 appid 仍为 `testappId`，导入抖音前需替换为正式 AppID。
+
+## 自动备份
+
+- 脚本：`scripts/backup-workspace.ps1`。
+- 备份目录：`D:\ccproject\douyin-minigame-competition-backups`。
+- 保留策略：30 天。
+- Windows 计划任务：`DouyinMinigameCompetition-DailyBackup`，每天 23:30。
+- 首次备份：成功，robocopy exit 1（有文件复制，无失败）。
 
 ## 待办
 
-- 用户确认 v0.4 核心默认值。
-- 配置 GitHub 私有远程并推送。
-- 修复 douyinide CLI，完成抖音编译、预览、真机。
+- 用户安装/更新最新版抖音开发者工具，恢复 douyinide CLI。
+- 主包 ≤4MB 优化（当前 debug/release 产物均约 5.62MB）。
+- 替换正式 AppID，完成抖音编译、预览、真机。
 - 建立 TRAE 证据链。

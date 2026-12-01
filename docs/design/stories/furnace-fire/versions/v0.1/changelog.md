@@ -1,6 +1,6 @@
 ---
 title: furnace-fire v0.1 变更记录
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01

@@ -412,3 +412,27 @@ tags: [decision, log]
 - 远程 main SHA：`12cfd6469fe64246bc54f067ff95694eb28fa2f6`。
 - 状态：远程备份链路已建立；每日自动备份与本机第二份备份仍待落实。
 
+## 2026-12-01：用户确认 v0.4 核心契约与范围分层
+
+- 用户回复“确认”，同意质量公式、失败粗品 ×0.5、失败仍进图鉴、90–120 秒超时、改炉卡暂停 3 秒、上元灯器 4 选 1。
+- 用户同意 P0/P1/P2 分层与降级顺序。
+- 决策：furnace-fire v0.1 与 game-design v0.4 由 draft 转为 active。
+- 影响：Q3 设计基线闭环；后续实现以 v0.4 active 为准。
+
+## 2026-12-01：抖音 debug 空构建通过
+
+- 正确 Cocos 平台 ID：`bytedance-mini-game`。
+- 产物：`game/build/bytedance-mini-game/`，启动文件齐全，32 个文件，约 5.62MB。
+- 日志显示构建任务 Finished；进程退出码 36，stderr 仅默认参数警告。
+- 状态：Debug 构建通过；Release 包体、正式 AppID、CLI/预览/真机待完成。
+
+## 2026-12-01：建立 D 盘第二份备份与每日自动备份
+
+- 用户要求备份放在 D 盘项目区域，不放 C 盘。
+- 备份目录：`D:\ccproject\douyin-minigame-competition-backups`。
+- 脚本：`scripts/backup-workspace.ps1`，保留 30 天。
+- 计划任务：`DouyinMinigameCompetition-DailyBackup`，每天 23:30。
+- 状态：首次备份成功；完整恢复演练待首个可玩版本后。
+
+
+

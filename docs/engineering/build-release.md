@@ -12,7 +12,7 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-正式工程已初始化，Main 2D 场景存在。已尝试 bytedance-minigame 空构建，但本机 Cocos 进程占用项目日志，出现 `EPERM: game/temp/logs/project.log`；隔离副本构建未产生可验证产物。当前不宣称构建通过。
+正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、预览和真机尚未通过。
 
 ## 环境
 
@@ -36,8 +36,16 @@ tags: [engineering, build, release, bytedance]
 
 ```powershell
 $env:ELECTRON_RUN_AS_NODE = $null
-& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition\game" --build "platform=bytedance-minigame;debug=true"
+& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition\game" --build "platform=bytedance-mini-game;debug=true"
 ```
+
+## Debug 空构建结果
+
+- 产物目录：`game/build/bytedance-mini-game/`。
+- 必需启动文件齐全。
+- 32 个文件，约 5.62MB。
+- 日志明确 `Finished`；进程退出码 36 伴随默认参数警告，需以产物和日志共同判定。
+- appid 当前为 `testappId`，导入抖音前替换正式 AppID。
 
 ## 通过条件
 

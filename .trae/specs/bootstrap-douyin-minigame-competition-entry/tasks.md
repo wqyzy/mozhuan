@@ -20,6 +20,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 2.1: 提交 2bf0308，标签 baseline-2026-12-01
   - [x] 2.2: 干净克隆 validator 通过
   - [x] 2.3: 配置 GitHub 私有远程并推送（origin: https://github.com/wqyzy/mozhuan.git）
+  - [x] 2.4: D 盘第二份备份 + 每天 23:30 自动备份任务
 
 - [x] Task 3: 建立《炉火不熄》draft 基线
   - [x] 3.1: furnace-fire v0.1 + migration-map
@@ -27,19 +28,19 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 3.3: 重写 MVP 假设与验收
   - [x] 3.4: 同步 INDEX/STATUS/决策/风险/来源
 
-- [ ] Task 4: 用户确认 v0.4 核心默认值
-  - [ ] 4.1: 质量公式与失败粗品 ×0.5
-  - [ ] 4.2: 失败仍进图鉴、90–120 秒超时
-  - [ ] 4.3: 改炉卡暂停 3 秒、上元灯器 4 选 1
-  - [ ] 4.4: P0/P1/P2 范围分层
+- [x] Task 4: 用户确认 v0.4 核心默认值
+  - [x] 4.1: 质量公式与失败粗品 ×0.5
+  - [x] 4.2: 失败仍进图鉴、90–120 秒超时
+  - [x] 4.3: 改炉卡暂停 3 秒、上元灯器 4 选 1
+  - [x] 4.4: P0/P1/P2 范围分层
 
 - [ ] Task 5: 初始化正式 Cocos 工程
   - [x] 5.1: 创建 game/ 2D 工程与目录分层
   - [x] 5.2: 编辑器启动、TypeScript、空场景冒烟
-  - [ ] 5.3: bytedance-minigame 空构建
+  - [x] 5.3: bytedance-mini-game debug 空构建（Release 包体待复验）
 
 - [ ] Task 6: 打通抖音链路
-  - [ ] 6.1: 修复/验证 douyinide CLI
+  - [ ] 6.1: 用户安装/更新最新版抖音开发者工具后，修复/验证 douyinide CLI
   - [ ] 6.2: 抖音开发者工具编译与预览
   - [ ] 6.3: 至少 1 台 iOS + 1 台 Android 真机
   - [ ] 6.4: 生命周期、音频、安全区、包体、性能

@@ -1,16 +1,16 @@
 ---
 title: game-design v0.4 范围与降级线
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01
-source: 用户确认的 C 方案、20 天排期与降级线；P0/P1 分层为本轮收口建议
+source: 用户确认的 C 方案、20 天排期与 2026-12-01 P0/P1/P2 分层
 tags: [game-design, v0.4, scope, mvp, p0, p1]
 ---
 
 # game-design v0.4 范围与降级线
 
-> C 方案是目标范围，不等于所有内容都必须进入首个可提交构建。以下分层用于 20 天内的实际砍范围。
+> C 方案是目标范围，不等于所有内容都必须进入首个可提交构建。以下分层已于 2026-12-01 经用户确认，用于 20 天内的实际砍范围。
 
 ## P0：必须可提交
 

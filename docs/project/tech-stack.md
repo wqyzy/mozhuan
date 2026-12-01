@@ -19,7 +19,7 @@ tags: [tech-stack, version, cocos, typescript]
 | 官方下载入口 | Cocos Dashboard | https://www.cocos.com/creator-download | 已记录 |
 | 脚本语言 | TypeScript | 跟随 Cocos Creator 3.8.8 | 正式工程 strict=true；构建时确认编译器版本 |
 | 脚本工具链 | Node.js / npm | 22.19.0 / 10.9.3 | 已安装 |
-| 目标平台 | 抖音小游戏 | bytedance-minigame | 待构建/预览/真机验证 |
+| 目标平台 | 抖音小游戏 | bytedance-mini-game | Debug 空构建通过；CLI/预览/真机待验证 |
 | 版本控制 | Git | 本机版本待记录 | main；检查点 2bf0308；远程待配置 |
 | 物理 | Cocos 2D 内置物理 | 跟随引擎 | 待正式工程确认 |
 | UI | Cocos UI | 跟随引擎 | 允许编辑器配置 |

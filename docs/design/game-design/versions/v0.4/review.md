@@ -1,6 +1,6 @@
 ---
 title: 游戏设计 v0.4 初始审查
-status: draft
+status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01
@@ -12,7 +12,7 @@ tags: [game-design, v0.4, review]
 
 ## 结论
 
-- 作为 draft 基线通过；用户确认核心默认值后才可转 active/accepted。
+- 用户已于 2026-12-01 确认核心默认值，版本状态转为 active。
 - 旧皮影元素已从当前版本包移除。
 - P0 范围可在 20 天内形成最小经济闭环；每日/无尽按 P1 降级。
 
