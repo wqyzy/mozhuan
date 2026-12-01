@@ -482,6 +482,14 @@ tags: [decision, log]
 - Q4：GitHub、D 盘备份、每日自动备份与恢复演练通过。
 - 结论：项目进入开发执行期；灰盒 WIP 保留在 feature/graybox-wip。
 
+## 2026-12-01：四大问题收口提交推送完成
+
+- main 推送至 `af996e9`。
+- WIP 分支 `feature/graybox-wip` 推送至 `c0329c5`。
+- 标签 `four-questions-closed-2026-12-01` 已推送。
+- 本地与远程同步。
+
+
 
 
 

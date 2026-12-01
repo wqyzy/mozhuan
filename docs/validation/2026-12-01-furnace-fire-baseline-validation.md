@@ -17,7 +17,7 @@ tags: [validation, baseline, furnace-fire, git, cocos]
 - 干净克隆：通过。
 - 克隆后 validator：37 目录 / 84 文件 / 13 根目录。
 - 私有远程：`origin -> https://github.com/wqyzy/mozhuan.git`，已推送。
-- 远程 main：`58f4d7fbbf4ec6e9446a3f8d45924c097db6b047`。
+- 远程 main：`af996e9b9545532d3a9f905f1f4490b6ca58ade0`。
 - 远程标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`。
 - 基线提交：`80d5316 feat: establish furnace-fire executable baseline`。
 - 基线标签：`furnace-fire-baseline-v0.1`。
