@@ -503,6 +503,14 @@ tags: [decision, log]
 - DSH 已配置 mnemon.cliPath 指向 D 盘包装脚本；重启 DSH 后应自动发现 Store。
 - C 盘安装前后可用空间几乎无变化，未增加明显负担。
 
+## 2026-12-01：确立面向用户的通俗沟通规则
+
+- 用户要求：汇报进展、提示风险、说明问题和提供开发建议时，使用普通人能听懂的中文。
+- 先讲结论，再讲影响和下一步；不以代码、命令、路径、字段名、状态枚举或报错堆栈作为主要表达。
+- 技术细节只在需要执行或核验时提供，并解释用途；需要用户做什么必须直接、简单、可操作。
+- 已写入 AGENTS.md、workflow.md、developer-onboarding.md 与 Mnemon 长期记忆。
+
+
 - 规范见 [parallel-development-and-sync.md](parallel-development-and-sync.md)。
 
 

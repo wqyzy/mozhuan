@@ -135,7 +135,13 @@ $ide = "D:\抖音开发者工具\@bytedminiprogram-ide\resources\douyin-ide-skil
 是否需要用户操作：
 ```
 
-## 8. Mnemon 记忆使用
+## 8. 面向用户的沟通
+
+- 汇报进展、风险和开发建议时，先说结论，再用普通人能听懂的中文解释影响和下一步。
+- 不把代码、命令、路径、字段名或报错日志直接丢给用户。
+- 技术细节只在需要执行或核验时提供，并解释用途。
+
+## 9. Mnemon 记忆使用
 
 - Mnemon CLI 已安装到 `D:\mnemon-cli`，数据目录为 `D:\mnemon-data`，项目 store 已创建。
 - DSH 已配置 `mnemon.cliPath` 指向 D 盘包装脚本；若 Provider 尚未就绪，重启 DSH 后生效。
@@ -144,7 +150,7 @@ $ide = "D:\抖音开发者工具\@bytedminiprogram-ide\resources\douyin-ide-skil
 - 不把密钥、临时进度、原始聊天记录或可自行推导的仓库事实写入记忆。
 - 完整 Memory Space 需先安装 `mnemon` CLI 或连接可用 Provider。
 
-## 9. 当前注意事项
+## 10. 当前注意事项
 
 - 主包当前约 5.62MB，需优化至 ≤4MB。
 - 真机稳定性、性能与完整设备矩阵待实测。
