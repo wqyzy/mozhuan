@@ -51,6 +51,7 @@ tags: [status, handoff, current, furnace-fire]
 
 ## Git 检查点
 
+- MVP 分支：`feature/mvp-framework`，提交 `9348f2e`，标签 `mvp-vertical-slice-v0.1`，已推送 origin。
 - 基线提交：`80d5316 feat: establish furnace-fire executable baseline`
 - 记录提交：`29aba3a docs: record GitHub remote and successful push`
 - 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`

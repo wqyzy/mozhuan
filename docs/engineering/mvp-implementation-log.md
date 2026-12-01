@@ -16,6 +16,7 @@ tags: [engineering, mvp, implementation, workflow, file-management]
 - MVP 分支：`feature/mvp-framework`
 - 起点：`feature/graybox-wip` 的 `c0329c5`
 - 调研文档分支：`docs/mvp-research-20261201`，提交 `9f27b1c`
+- MVP 检查点：`feature/mvp-framework` 提交 `9348f2e`，标签 `mvp-vertical-slice-v0.1`，已推送 origin
 - 调研文档与 MVP 代码分开保存，后续合并由主集成者按顺序处理。
 
 ## 2. 文件所有权
