@@ -17,6 +17,12 @@ tags: [directory, standard]
 - 文件：AGENTS.md、README.md、CLAUDE.md、GEMINI.md、.gitignore
 - 目录：.workbuddy/、.trae/、docs/、deep-research-reports/、game/、魔砖/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
 
+## 外部工作树
+
+- 外部 worktree/clone 不属于项目根目录，也不是第二项目；必须先登记到 [外部工作树登记](external-worktrees.md)。
+- 主项目 `main` 仍是唯一事实源；外部工作树仅用于隔离开发，成果通过 feature/docs 分支合并回 main。
+- 外部工作树不得绕开项目的目录、文档、备份和验收规则。
+
 ## 目录职责
 
 | 目录 | 存放内容 | 禁止存放 |
