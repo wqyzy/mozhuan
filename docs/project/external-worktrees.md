@@ -16,7 +16,7 @@ tags: [project-management, worktree, backup, integration]
 
 | 路径 | 分支 | 用途 | 负责人 | 状态 | 清理条件 |
 |---|---|---|---|---|---|
-| `D:/ccproject/douyin-minigame-competition` | `main` | 唯一稳定基线与最终集成 | 主集成者 |  active | 不清理 |
+| `D:/ccproject/douyin-minigame-competition` | `main` | 唯一稳定基线与最终集成 | 主集成者 | active | 不清理 |
 | `D:/ccproject/douyin-minigame-competition/.agents/worktrees/dsh-4d93b361-a6e5` | `docs/mvp-research-20261201` | MVP 前期调研文档与证据 | 调研会话 | active | 合并 docs 分支并验证后，经用户确认移除 |
 | `D:/ccproject/douyin-minigame-competition-mvp` | `feature/mvp-framework` | MVP 框架、P0 内容与验证开发 | MVP 会话 | active | MVP 收口、合并 main、全量门禁与备份完成后，经用户确认移除 |
 
@@ -39,7 +39,7 @@ tags: [project-management, worktree, backup, integration]
 ## 4. MVP 工作树当前检查点
 
 - 分支：`feature/mvp-framework`
-- 最新提交：`d3aec07 docs: define MVP closure gates and production start`
+- 最新提交：`c2f3cc7 feat: complete MVP candidate with full chapter loop`
 - 标签：`mvp-vertical-slice-v0.1`
 - 远程：已推送 `origin`
 - 集成方式：MVP 收口后由主集成者合并 `main`，运行 validator、测试、Cocos 构建、抖音编译与真机门禁。
