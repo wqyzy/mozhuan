@@ -10,6 +10,8 @@ tags: [parallel, multi-window, sync, conflict, workflow]
 
 # 多窗口并行开发与项目级同步规范
 
+> 外部 worktree/clone 必须先登记到 [外部工作树登记](external-worktrees.md)，并满足本文的写入、备份、集成与清理规则。
+
 ## 1. 推荐的三窗口模式
 
 | 窗口 | 职责 | 建议分支 | 可写范围 |
