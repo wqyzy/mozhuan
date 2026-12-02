@@ -35,7 +35,7 @@ tags: [validation, assets, p0, cocos, release]
 
 ## 3. 模拟器验证
 
-- P0 资源加载：60/60 成功，failures=0。
+- P0 资源路径：61 项；Console 报告 failures=0。
 - QuickStart：真实显示“炉火不熄·开张 / 今日打：灯钩 / 接下这单”。
 - 战斗：砖块、挡板、走珠、落物、Boss、HUD 使用导入素材。
 - 结算：器物、顾客、品级、羁绊图标使用导入素材。

@@ -30,7 +30,7 @@ tags: [review, summary, mvp, release-candidate]
 6. 终评复核：发现剔除脚本导致 Release 语法损坏。
 7. 第三轮整改：修复尾逗号、增加 node --check、BOM-free 配置、重建 rc.3。
 8. rc.3 独立复核：82/82 测试、11/11 JS 语法、静态自动化标记 0、ZIP 逐文件 SHA 一致、真实 QuickStart 截图通过。
-9. P0 素材接入：81 个源文件、2 张明亮派生背景、2 个 TTF 引擎副本、10 个 MP3；60/60 运行时资源加载成功。
+9. P0 素材接入：81 个源文件、2 张明亮派生背景、2 个 TTF 引擎副本、10 个 MP3；61 项运行时资源路径，failures=0。
 
 ## 已关闭
 

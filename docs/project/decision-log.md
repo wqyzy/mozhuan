@@ -539,7 +539,7 @@ tags: [decision, log]
 
 - 导入 81 个引擎可用源文件，新增 2 张明亮店铺/城镇背景与 2 个 TTF 字体引擎副本。
 - 图像按 Texture2D 子路径加载；音频使用 Cocos UUID 打包路径；OTF 原文件保留。
-- 60/60 运行时资源加载成功；5 订单 + Boss 全章节通过。
+- 61 项运行时资源路径，failures=0；5 订单 + Boss 全章节通过。
 - v0.1.0-rc.4 归档：3,864,326 字节，主 JS SHA-256 85297CDF968755654D18D6A171FECE62AA4E365BEA84876C85A8EE207329AF80。
 - 状态：P0 素材接入完成；剩余 R03 真机/稳定性/生命周期门禁与 5 人盲测。
 - 证据：[P0 素材接入验证记录](../validation/2026-12-02-p0-asset-integration-validation.md)。

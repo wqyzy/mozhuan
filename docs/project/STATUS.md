@@ -16,7 +16,7 @@ tags: [status, handoff, current, furnace-fire]
 
 《炉火不熄》已建立单一 active 基线：**furnace-fire v0.1 + game-design v0.4**。核心契约、P0/P1/P2 范围、订单、质量、定价、炉具、羁绊、失败结算和数据契约已于 2026-12-01 经用户确认。
 
-2026-12-02 在独立工作树 `D:/ccproject/douyin-minigame-competition-mvp` 的 `feature/mvp-framework` 完成 **v0.1.0-rc.4**：新增白热超载、40–50 砖阵、粒子/拖尾/震屏与炉热 HUD；完成 R01–R18 评审整改，修复竖直死循环、Boss 阶段/计时、炉具 dominance、卡牌纯收益、Release API 外露等问题；82 项测试、架构、Cocos 兼容、TypeScript、Debug/Release 构建与抖音编译通过；Release 使用真实 AppID 且无自动化 API，主包 1,882,224 字节，已归档 SHA-256。正式美术、音频与字体仍为占位，素材生成中。
+2026-12-02 在独立工作树 `D:/ccproject/douyin-minigame-competition-mvp` 的 `feature/mvp-framework` 完成 **v0.1.0-rc.4**：新增白热超载、40–50 砖阵、粒子/拖尾/震屏与炉热 HUD；完成 R01–R18 评审整改，修复竖直死循环、Boss 阶段/计时、炉具 dominance、卡牌纯收益、Release API 外露等问题；接入 81 个 P0 源文件、2 张明亮背景、2 个 TTF 副本与 10 个 MP3；82 项测试、架构、Cocos 兼容、TypeScript、Debug/Release 构建与抖音编译通过；Release 使用真实 AppID 且无自动化 API，主包 3,864,326 字节，已归档 SHA-256。
 
 当前定位为**v0.1.0-rc.4 已归档并通过独立复核，剩余真机门禁**，尚未收口。真机矩阵、30 分钟稳定性、20 次前后台切换、5 人盲测、合规与 TRAE 证据链仍待完成。验收证据见 [评审整改验证记录](../validation/2026-12-02-mvp-remediation-validation.md)，收口门禁见 [MVP 收口标准](mvp-closure-criteria.md)。
 
@@ -46,7 +46,7 @@ tags: [status, handoff, current, furnace-fire]
 
 1. 对 v0.1.0-rc.4 做 iOS/Android 真机触摸、安全区、音频与前后台验证。
 2. 完成 30 分钟稳定性、20 次前后台切换和性能实测。
-3. 接入首批生成素材，做 3 张首屏样张与 5 人盲测。
+3. 用已接入素材做 3 张首屏样张与 5 人盲测。
 4. 补齐 TRAE 插件授权与证据链。
 5. 时间不足按先无尽、再每日种子降级，不压缩真机、盲测和提交门禁。
 
@@ -62,7 +62,7 @@ tags: [status, handoff, current, furnace-fire]
 ## 阻塞与风险
 
 - v0.4 核心默认值已确认，基线已转 active。
-- v0.1.0-rc.4 自动门禁、全章节探针、Release 语法/API 静态剔除、ZIP 对账与独立复核已通过；主包 1.88MB；真机矩阵、稳定性与盲测未完成。
+- v0.1.0-rc.4 自动门禁、全章节探针、Release 语法/API 静态剔除、ZIP 对账与独立复核已通过；主包 3.86MB；真机矩阵、稳定性与盲测未完成。
 - TRAE 参赛证据链尚未开始。
 - 私有 Git 远程、D 盘第二份备份与每日自动备份已建立；完整恢复演练待首个可玩版本后。
 - 经济闭环、B 方案留存与失败结算仍需灰盒和盲测验证。
