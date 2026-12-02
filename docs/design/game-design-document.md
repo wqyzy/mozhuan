@@ -14,7 +14,8 @@ tags: [design, gdd, index, versioning, furnace-fire]
 
 ## 当前版本
 
-- 游戏设计：[game-design v0.4](<game-design/versions/v0.4/meta.md>)，draft。
+- 游戏设计定稿候选：[game-design v0.5](<game-design/versions/v0.5/meta.md>)，draft。
+- 当前实现基线：[game-design v0.4](<game-design/versions/v0.4/meta.md>)，active。
 - 剧情：[furnace-fire v0.1](<stories/furnace-fire/versions/v0.1/meta.md>)，draft。
 - 核心契约：[v0.4/core-contract.md](<game-design/versions/v0.4/core-contract.md>)。
 - 兼容矩阵：[INDEX.md](<INDEX.md>)。
