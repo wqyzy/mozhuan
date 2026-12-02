@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "C09",
+  "state": "selected",
+  "image": "c09-selected.png",
+  "width": 620,
+  "height": 160,
+  "stretch": [
+    26,
+    26,
+    594,
+    134
+  ],
+  "content": [
+    26,
+    26,
+    594,
+    134
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

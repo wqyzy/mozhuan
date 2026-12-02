@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "C09",
+  "state": "discovered",
+  "image": "c09-codex-discovered.png",
+  "width": 112,
+  "height": 112,
+  "stretch": [
+    18,
+    18,
+    94,
+    94
+  ],
+  "content": [
+    18,
+    18,
+    94,
+    94
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

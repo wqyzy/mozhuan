@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "C02",
+  "state": "normal",
+  "image": "c02-primary-normal.png",
+  "width": 360,
+  "height": 112,
+  "stretch": [
+    40,
+    28,
+    320,
+    84
+  ],
+  "content": [
+    40,
+    28,
+    320,
+    84
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

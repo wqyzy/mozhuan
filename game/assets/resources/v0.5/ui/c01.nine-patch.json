@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "C01",
+  "image": "c01.png",
+  "width": 720,
+  "height": 1280,
+  "stretch": [
+    48,
+    48,
+    672,
+    1232
+  ],
+  "content": [
+    48,
+    48,
+    672,
+    1232
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

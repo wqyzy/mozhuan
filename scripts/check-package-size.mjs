@@ -22,8 +22,9 @@ if (!fs.existsSync(buildDir)) {
 
 const gameJsonPath = path.join(buildDir, "game.json");
 const gameJson = fs.existsSync(gameJsonPath) ? JSON.parse(fs.readFileSync(gameJsonPath, "utf8")) : {};
-const subPackageRoots = Array.isArray(gameJson.subPackages)
-  ? gameJson.subPackages.map((entry) => String(entry.root ?? "")).filter(Boolean)
+const subPackageEntries = Array.isArray(gameJson.subpackages) ? gameJson.subpackages : gameJson.subPackages;
+const subPackageRoots = Array.isArray(subPackageEntries)
+  ? subPackageEntries.map((entry) => String(entry.root ?? "")).filter(Boolean)
   : [];
 const files = walk(buildDir);
 let mainBytes = 0;

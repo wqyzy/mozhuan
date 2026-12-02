@@ -1,6 +1,20 @@
 import { CARDS, ORDERS, TOOLS } from "../data/content";
+import { V05_ORDERS } from "./content";
 
 export { CARDS, LAYOUTS, ORDERS, TOOLS } from "../data/content";
+export {
+  BOSS_INTRO_SECONDS,
+  CORE_SHIELD_COUNT,
+  RARITY_CONFIG,
+  RARITY_ORDER,
+  V05_CONTENT_VERSION,
+  V05_ORDERS,
+  generateDailyOffers,
+  getRarityConfig,
+  getV05OrderById,
+  isV05Order,
+} from "./content";
+export type { DailyOrderOffer, RarityConfig } from "./content";
 export type { LayoutDefinition } from "../data/content";
 export type { GameState } from "./state-machine";
 export type { GameCommand, GameEvent, SimulationSnapshot } from "./simulation";
@@ -10,6 +24,7 @@ export const CONFIG_VERSION = 1;
 
 export type Grade = "coarse" | "good" | "fine" | "divine";
 export type RoundResult = "clear" | "fail";
+export type OrderRarity = "normal" | "fine" | "rare" | "epic" | "mythic";
 
 export interface OrderDefinition {
   version: number;
@@ -23,6 +38,11 @@ export interface OrderDefinition {
   rewards: { codexId: string; bondId?: string };
   procedural?: boolean;
   seed?: string;
+  rarity?: OrderRarity;
+  brickCount?: number;
+  bumperCount?: number;
+  coreMaxHp?: number;
+  skinId?: string;
 }
 
 export interface FurnaceToolDefinition {
@@ -49,6 +69,7 @@ export interface QualityInput {
   maxCombo: number;
   eyeClearRatio: number;
   result: RoundResult;
+  coreDefeated?: boolean;
 }
 
 export interface QualityResult {
@@ -59,6 +80,7 @@ export interface QualityResult {
   maxCombo: number;
   eyeClearRatio: number;
   result: RoundResult;
+  coreDefeated: boolean;
   price: number;
   reasons: string[];
 }
@@ -77,7 +99,7 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 export function getOrderById(id: string): OrderDefinition | undefined {
-  return ORDERS.find((order) => order.id === id);
+  return [...ORDERS, ...V05_ORDERS].find((order) => order.id === id);
 }
 
 export function getToolById(id: string): FurnaceToolDefinition | undefined {
@@ -124,5 +146,5 @@ export function calculateQuality(input: QualityInput, basePrice: number): Qualit
   reasons.push(`最大连击 ${maxCombo}`);
   reasons.push(`火眼清除 ${Math.round(eyeClearRatio * 100)}%`);
   if (failed) reasons.push("失败回炉，锁定粗品，价格 ×0.5");
-  return { score, grade, completion, fireLeftRatio, maxCombo, eyeClearRatio, result: failed ? "fail" : "clear", price, reasons };
+  return { score, grade, completion, fireLeftRatio, maxCombo, eyeClearRatio, result: failed ? "fail" : "clear", coreDefeated: input?.coreDefeated ?? !failed, price, reasons };
 }

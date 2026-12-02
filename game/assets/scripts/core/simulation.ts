@@ -7,7 +7,9 @@ import {
   type OrderDefinition,
   type QualityResult,
   type RoundResult,
+  type OrderRarity,
 } from "./model";
+import { BOSS_INTRO_SECONDS, CORE_SHIELD_COUNT, getRarityConfig, isV05Order } from "./content";
 import { LAYOUTS } from "../data/content";
 import { canTransition, transitionState, type GameState } from "./state-machine";
 import { circleRectOverlap, reflectVelocity, sweepCircleRect, type RectLike } from "./geometry";
@@ -23,6 +25,8 @@ export const MAX_DROPS = 2;
 export const DROP_TTL_SECONDS = 10;
 export const RESPAWN_DELAY_SECONDS = 0.8;
 export const CHOICE_DURATION_MS = 3000;
+export const CORE_HIT_COOLDOWN_SECONDS = 0.12;
+export const REBOUND_HIT_COOLDOWN_SECONDS = 0.06;
 export const ROUND_START_DELAY_SECONDS = 2.5;
 const PHYSICS_SUBSTEPS = 2;
 const BASE_CARD_IDS = ["add-coal", "change-water", "seal-furnace"] as const;
@@ -47,6 +51,8 @@ export interface SimulationSnapshot {
   orderName: string | null;
   toolId: string | null;
   layoutId: string | null;
+  rarity: OrderRarity | null;
+  skinId: string | null;
   fireLeft: number;
   heat: number;
   overdriveRemainingMs: number;
@@ -56,6 +62,11 @@ export interface SimulationSnapshot {
   maxCombo: number;
   progress: number;
   bricksRemaining: number;
+  bumpers: number;
+  shieldsRemaining: number;
+  coreHp: number;
+  coreMaxHp: number;
+  coreDefeated: boolean;
   balls: number;
   elapsedMs: number;
   revealDelayMs: number;
@@ -77,7 +88,7 @@ export interface SimulationSnapshot {
 }
 
 export type GameCommand =
-  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string; extraCardIds?: string[] }
+  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string; extraCardIds?: string[]; skinId?: string }
   | { type: "MOVE_PADDLE_BY"; deltaX: number }
   | { type: "SET_PADDLE_X"; x: number }
   | { type: "LAUNCH_BALL" }
@@ -88,6 +99,8 @@ export type GameEvent =
   | { type: "STATE_CHANGED"; state: GameState }
   | { type: "BRICK_HIT"; brickId: string; x: number; y: number; brickType: BrickType; hp: number; maxHp: number }
   | { type: "BRICK_DESTROYED"; brickId: string; combo: number; x: number; y: number; brickType: BrickType; overdrive: boolean }
+  | { type: "CORE_HIT"; x: number; y: number; hp: number; maxHp: number }
+  | { type: "BUMPER_HIT"; x: number; y: number }
   | { type: "PADDLE_HIT"; x: number; y: number; perfect: boolean }
   | { type: "DROP_PICKED_UP"; x: number; y: number; dropType: DropType }
   | { type: "OVERDRIVE_START" }
@@ -98,7 +111,7 @@ export type GameEvent =
   | { type: "ROUND_ENDED"; result: QualityResult }
   | { type: "SAVE_FAILED"; error: string };
 
-export type BrickType = "normal" | "heavy" | "rule" | "eye" | "shield" | "core";
+export type BrickType = "normal" | "heavy" | "rule" | "eye" | "rebound" | "shield" | "core";
 export type DropType = "multi" | "slow" | "shield" | "wide";
 
 export interface RenderBrick {
@@ -131,6 +144,8 @@ export interface RenderState {
   bricks: RenderBrick[];
   balls: RenderBall[];
   drops: RenderDrop[];
+  bumpers: RenderBrick[];
+  core: RenderBrick | null;
   paddleX: number;
   paddleWidth: number;
   paddleY: number;
@@ -159,6 +174,8 @@ interface Ball {
   radius: number;
   active: boolean;
   splitCooldown: number;
+  coreCooldown: number;
+  reboundCooldown: number;
 }
 
 interface Drop {
@@ -186,6 +203,7 @@ export class RoundSimulation {
   private order: OrderDefinition;
   private toolId: string | null;
   private layoutId: string | null;
+  private skinId: string | null;
   private readonly seed: string;
   private random: () => number;
   private bricks: Brick[] = [];
@@ -241,10 +259,11 @@ export class RoundSimulation {
   private softTimeoutReached = false;
   private qualityResult: QualityResult | null = null;
 
-  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string; extraCardIds?: string[] }) {
+  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string; extraCardIds?: string[]; skinId?: string }) {
     this.order = options.order;
     this.toolId = options.toolId ?? null;
     this.layoutId = options.layoutId ?? null;
+    this.skinId = options.skinId ?? null;
     this.extraCardIds = Array.from(new Set(options.extraCardIds ?? []));
     this.seed = options.seed ?? options.order.seed ?? options.order.id;
     this.random = createSeededRandom(this.seed);
@@ -255,19 +274,26 @@ export class RoundSimulation {
   }
 
   get snapshot(): SimulationSnapshot {
-    const remaining = this.bricks.reduce(
-      (count, brick) => count + (brick.alive && brick.type !== "rule" ? 1 : 0),
-      0,
-    );
+    const v05 = isV05Order(this.order);
     const isBoss = this.order?.goal.type === "boss";
-    const bossHp = isBoss ? this.bossCore?.hp ?? 0 : 0;
-    const bossMaxHp = isBoss ? this.bossCore?.maxHp ?? 0 : 0;
+    const remaining = this.bricks.reduce((count, brick) => {
+      if (!brick.alive) return count;
+      if (v05) return count + (brick.type === "normal" || brick.type === "heavy" || brick.type === "eye" ? 1 : 0);
+      return count + (brick.type !== "rule" ? 1 : 0);
+    }, 0);
+    const coreHp = v05 ? this.bossCore?.hp ?? 0 : isBoss ? this.bossCore?.hp ?? 0 : 0;
+    const coreMaxHp = v05 ? this.order?.coreMaxHp ?? this.bossCore?.maxHp ?? 0 : isBoss ? this.bossCore?.maxHp ?? 0 : 0;
+    const progress = v05
+      ? clamp(1 - coreHp / Math.max(1, coreMaxHp), 0, 1)
+      : clamp(this.clearedBreakable / Math.max(1, this.totalBreakable), 0, 1);
     return {
       state: this._state,
       orderId: this.order?.id ?? null,
       orderName: this.order?.name ?? null,
       toolId: this.toolId,
       layoutId: this.layoutId,
+      rarity: this.order?.rarity ?? null,
+      skinId: this.skinId,
       fireLeft: this.fireLeft,
       heat: this.heat,
       overdriveRemainingMs: Math.max(0, Math.round(this.overdriveRemainingMs)),
@@ -275,16 +301,21 @@ export class RoundSimulation {
       score: this.score,
       combo: this.combo,
       maxCombo: this.maxCombo,
-      progress: clamp(this.clearedBreakable / Math.max(1, this.totalBreakable), 0, 1),
+      progress,
       bricksRemaining: remaining,
+      bumpers: this.bricks.filter((brick) => brick.alive && brick.type === "rebound").length,
+      shieldsRemaining: this.shieldsRemaining(),
+      coreHp,
+      coreMaxHp,
+      coreDefeated: this.bossCoreDestroyed,
       balls: this.countBalls(),
       elapsedMs: Math.round(this.elapsedMs),
       revealDelayMs: Math.max(0, Math.round(this.revealDelayMs)),
       choiceRemainingMs: Math.max(0, Math.round(this.choiceRemainingMs)),
       offeredCardIds: [...this.offeredCardIds],
       bossPhase: this.bossPhase,
-      bossHp,
-      bossMaxHp,
+      bossHp: coreHp,
+      bossMaxHp: coreMaxHp,
       softTimeoutReached: this.softTimeoutReached,
       activeBuffs: {
         slowRemainingMs: Math.max(0, Math.round(this.slowTimer * 1000)),
@@ -300,26 +331,27 @@ export class RoundSimulation {
 
   /** Fresh copies prevent presentation code from mutating simulation state. */
   getRenderState(): RenderState {
+    const renderBrick = (brick: Brick): RenderBrick => ({
+      id: brick.id,
+      x: brick.x,
+      y: brick.y,
+      width: brick.width,
+      height: brick.height,
+      hp: brick.hp,
+      maxHp: brick.maxHp,
+      type: brick.type,
+      alive: brick.alive,
+    });
     return {
-      bricks: this.bricks
-        .filter((brick) => brick.alive)
-        .map((brick) => ({
-          id: brick.id,
-          x: brick.x,
-          y: brick.y,
-          width: brick.width,
-          height: brick.height,
-          hp: brick.hp,
-          maxHp: brick.maxHp,
-          type: brick.type,
-          alive: brick.alive,
-        })),
+      bricks: this.bricks.filter((brick) => brick.alive).map(renderBrick),
       balls: this.balls
         .filter((ball) => ball.active)
         .map((ball) => ({ id: ball.id, x: ball.x, y: ball.y, radius: ball.radius })),
       drops: this.drops
         .filter((drop) => drop.active)
         .map((drop) => ({ id: drop.id, x: drop.x, y: drop.y, type: drop.type })),
+      bumpers: this.bricks.filter((brick) => brick.alive && brick.type === "rebound").map(renderBrick),
+      core: this.bossCore?.alive ? renderBrick(this.bossCore) : null,
       paddleX: this.paddleX,
       paddleWidth: this.effectivePaddleWidth(),
       paddleY: PADDLE_Y,
@@ -376,6 +408,7 @@ export class RoundSimulation {
         if (this.launchTimer <= 1e-9) this.launchBall();
         return;
       case "Choice":
+        if (isV05Order(this.order)) return;
         this.choiceRemainingMs = Math.max(0, this.choiceRemainingMs - dt * 1000);
         if (this.choiceRemainingMs <= 0 && this.offeredCardIds.length > 0) {
           this.applyCard(this.offeredCardIds[0]);
@@ -383,10 +416,10 @@ export class RoundSimulation {
         return;
       case "BossIntro":
         this.bossIntroTimer -= dt;
-        if (this.bossIntroTimer <= 0) {
+        if (this.bossIntroTimer <= 1e-9) {
           this.transitionTo("Boss");
-          if (this.bossCore) this.bossCore.alive = true;
-          this.bossSpawnTimer = 6;
+          if (!isV05Order(this.order) && this.bossCore) this.bossCore.alive = true;
+          if (!isV05Order(this.order)) this.bossSpawnTimer = 6;
         }
         return;
       case "Playing":
@@ -420,6 +453,7 @@ export class RoundSimulation {
     if (this._state === "OrderSelect") this.transitionTo("ToolSelect");
     this.order = order;
     this.toolId = requestedTool;
+    if (command.skinId !== undefined) this.skinId = command.skinId;
     this.extraCardIds = Array.from(new Set(command.extraCardIds ?? this.extraCardIds));
 
     if (this._state === "LayoutSelect") {
@@ -487,7 +521,7 @@ export class RoundSimulation {
     this.bossIntroStarted = false;
     this.bossIntroTimer = 0;
     this.bossCoreDestroyed = false;
-    this.bossPhase = this.order.goal.type === "boss" ? 1 : 0;
+    this.bossPhase = isV05Order(this.order) ? (this.order.goal.type === "boss" ? 1 : 0) : this.order.goal.type === "boss" ? 1 : 0;
     this.bossSpawnWaves = 0;
     this.bossSpawnTimer = 0;
     this.bossCore = null;
@@ -500,6 +534,8 @@ export class RoundSimulation {
 
   private resetAfterShop(): void {
     this.order = null as unknown as OrderDefinition;
+    this.skinId = null;
+    this.bossCore = null;
     this.toolId = null;
     this.layoutId = null;
     this.heat = 0;
@@ -573,12 +609,12 @@ export class RoundSimulation {
     return brick;
   }
 
-  private placeBrick(x: number, y: number, type: BrickType, hp: number, alive = true): Brick {
+  private placeBrick(x: number, y: number, type: BrickType, hp: number, alive = true, width = 72, height = 44): Brick {
     const brick = this.acquireBrick();
     brick.x = x;
     brick.y = y;
-    brick.width = 72;
-    brick.height = 44;
+    brick.width = width;
+    brick.height = height;
     brick.type = type;
     brick.hp = hp;
     brick.maxHp = hp;
@@ -586,7 +622,102 @@ export class RoundSimulation {
     return brick;
   }
 
+  private buildV05Bricks(): void {
+    if (!isV05Order(this.order)) return;
+    const config = getRarityConfig(this.order.rarity);
+    const cols = 15;
+    const rows = 32;
+    const width = 44;
+    const height = 24;
+    const gapX = 4;
+    const gapY = 4;
+    const startX = -((cols - 1) * (width + gapX)) / 2;
+    const startY = 540;
+    const key = (col: number, row: number) => `${col}:${row}`;
+    const blocked = new Set<string>();
+    for (let row = 14; row <= 16; row++) {
+      for (let col = 6; col <= 8; col++) blocked.add(key(col, row));
+    }
+    if (this.order.goal.type === "boss") {
+      for (let row = 10; row <= 11; row++) {
+        for (let col = 4; col <= 9; col++) blocked.add(key(col, row));
+      }
+    }
+    const nearCoreBumpers: Array<[number, number]> = [
+      [5, 13], [9, 13], [5, 17], [9, 17],
+      [4, 14], [10, 14], [4, 16], [10, 16],
+    ];
+    for (const [col, row] of nearCoreBumpers) blocked.add(key(col, row));
+    const free: Array<{ col: number; row: number; x: number; y: number }> = [];
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        if (blocked.has(key(col, row))) continue;
+        free.push({ col, row, x: startX + col * (width + gapX), y: startY - row * (height + gapY) });
+      }
+    }
+    const shuffle = (cells: typeof free) => {
+      for (let i = cells.length - 1; i > 0; i--) {
+        const j = Math.floor(this.random() * (i + 1));
+        [cells[i], cells[j]] = [cells[j], cells[i]];
+      }
+      return cells;
+    };
+    const preferred = free.filter(({ col, row }) => {
+      if (this.layoutId === "gate") return !(col === 7 && row < 12);
+      if (this.layoutId === "spiral") return (row + col) % 9 !== 0;
+      return true;
+    });
+    const preferredKeys = new Set(preferred.map(({ col, row }) => key(col, row)));
+    const ordered = [...shuffle(preferred), ...shuffle(free.filter(({ col, row }) => !preferredKeys.has(key(col, row))))];
+    const entryGaps = new Set([[7, 13], [7, 17], [5, 15], [9, 15]].map(([col, row]) => key(col, row)));
+    const bumperCandidates = ordered.filter(({ col, row }) => !entryGaps.has(key(col, row)));
+    for (const [col, row] of nearCoreBumpers) {
+      this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), "rebound", 1, true, width, height);
+    }
+    const extraBumpers = Math.max(0, config.bumperCount - nearCoreBumpers.length);
+    for (let i = 0; i < extraBumpers && i < bumperCandidates.length; i++) {
+      const cell = bumperCandidates[i];
+      this.placeBrick(cell.x, cell.y, "rebound", 1, true, width, height);
+    }
+    let cursor = extraBumpers;
+    let placed = 0;
+    while (placed < config.brickCount && cursor < ordered.length) {
+      const cell = ordered[cursor++];
+      const roll = this.random();
+      const type: BrickType = roll > 0.93 ? "eye" : roll > 0.55 ? "heavy" : "normal";
+      const hp = type === "heavy" && this.toolId !== "gold-chisel" ? 2 : 1;
+      this.placeBrick(cell.x, cell.y, type, hp, true, width, height);
+      placed++;
+    }
+    const active = this.bricks.filter((brick) => brick.alive && brick.type !== "rebound" && brick.type !== "core" && brick.type !== "shield");
+    if (!active.some((brick) => brick.type === "eye")) {
+      const target = active.find((brick) => brick.type === "normal");
+      if (target) target.type = "eye";
+    }
+    if (!active.some((brick) => brick.type === "heavy")) {
+      const target = active.find((brick) => brick.type === "normal");
+      if (target) {
+        target.type = "heavy";
+        target.hp = this.toolId === "gold-chisel" ? 1 : 2;
+        target.maxHp = target.hp;
+      }
+    }
+    if (this.order.goal.type === "boss") {
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 6; col++) {
+          this.placeBrick(startX + (col + 4) * (width + gapX), startY - (row + 10) * (height + gapY), "shield", 1, true, width, height);
+        }
+      }
+    }
+    this.bossCore = this.placeBrick(0, 120, "core", config.coreMaxHp, true, 96, 72);
+    this.recountBricks();
+  }
+
   private buildBricks(): void {
+    if (isV05Order(this.order)) {
+      this.buildV05Bricks();
+      return;
+    }
     const layoutId = this.layoutId ?? "wall";
     if (this.order.goal.type === "boss") {
       this.buildBoss();
@@ -657,9 +788,15 @@ export class RoundSimulation {
   private recountBricks(): void {
     this.totalBreakable = 0;
     this.totalEyes = 0;
+    const v05 = isV05Order(this.order);
     for (const brick of this.bricks) {
-      if (brick.type === "rule") continue;
-      if (!brick.alive && brick.type !== "core") continue;
+      if (v05) {
+        if (!brick.alive) continue;
+        if (brick.type !== "normal" && brick.type !== "heavy" && brick.type !== "eye") continue;
+      } else {
+        if (brick.type === "rule") continue;
+        if (!brick.alive && brick.type !== "core") continue;
+      }
       this.totalBreakable++;
       if (brick.type === "eye") this.totalEyes++;
     }
@@ -692,6 +829,8 @@ export class RoundSimulation {
         radius: BALL_RADIUS,
         active: true,
         splitCooldown: 0,
+        coreCooldown: 0,
+        reboundCooldown: 0,
       };
       this.balls.push(created);
       created.active = false;
@@ -708,6 +847,8 @@ export class RoundSimulation {
     ball.vy = vy ?? source?.vy ?? Math.cos(angle) * speed;
     ball.radius = BALL_RADIUS;
     ball.splitCooldown = source?.splitCooldown ?? 0;
+    ball.coreCooldown = 0;
+    ball.reboundCooldown = 0;
     this.capBallSpeed(ball);
     return ball;
   }
@@ -790,9 +931,14 @@ export class RoundSimulation {
       if (this.shieldTimer === 0) this.shieldCharges = 0;
     }
     if (this.revealDelayMs > 0) this.revealDelayMs = Math.max(0, this.revealDelayMs - dt * 1000);
-    for (const ball of this.balls) if (ball.active) ball.splitCooldown = Math.max(0, ball.splitCooldown - dt);
+    for (const ball of this.balls) {
+      if (!ball.active) continue;
+      ball.splitCooldown = Math.max(0, ball.splitCooldown - dt);
+      ball.coreCooldown = Math.max(0, ball.coreCooldown - dt);
+      ball.reboundCooldown = Math.max(0, ball.reboundCooldown - dt);
+    }
 
-    if (this._state === "Boss") {
+    if (this._state === "Boss" && !isV05Order(this.order)) {
       this.bossSpawnTimer -= dt;
       if (this.bossSpawnTimer <= 0 && this.bossSpawnWaves < 2) this.spawnBossShields();
     }
@@ -804,7 +950,15 @@ export class RoundSimulation {
     if (this._state !== "Playing" && this._state !== "Boss") return;
 
     if (this.checkClear()) return;
-    if (this.order.goal.type === "boss" && this.choiceTriggered && !this.bossIntroStarted && this.shieldsRemaining() === 0) {
+    const v05 = isV05Order(this.order);
+    if (v05 && this.order.goal.type === "boss" && !this.bossIntroStarted && this.shieldsRemaining() === 0) {
+      this.bossIntroStarted = true;
+      this.bossIntroTimer = BOSS_INTRO_SECONDS;
+      this.bossPhase = 2;
+      this.transitionTo("BossIntro");
+      return;
+    }
+    if (!v05 && this.order.goal.type === "boss" && this.choiceTriggered && !this.bossIntroStarted && this.shieldsRemaining() === 0) {
       this.bossIntroStarted = true;
       this.bossIntroTimer = 1.2;
       this.bossPhase = 2;
@@ -888,9 +1042,28 @@ export class RoundSimulation {
     if (this.overdriveActive) {
       for (const brick of this.bricks) {
         if (!brick.alive || (this.overdriveHitCooldowns.get(brick.id) ?? 0) > 0) continue;
+        if (brick.type === "rebound" && ball.reboundCooldown > 0) continue;
+        if (brick.type === "core" && isV05Order(this.order) && ball.coreCooldown > 0) continue;
         const rect = { x: brick.x - brick.width / 2, y: brick.y - brick.height / 2, width: brick.width, height: brick.height };
         const hit = sweepCircleRect({ x: ball.prevX, y: ball.prevY }, ball, ball.radius, rect);
         if (!hit || ball.vx * hit.nx + ball.vy * hit.ny >= 0) continue;
+        const shieldedCore = brick.type === "core" && isV05Order(this.order) && this.order.goal.type === "boss" && this.shieldsRemaining() > 0;
+        if (brick.type === "rebound" || shieldedCore) {
+          ball.x = hit.x + hit.nx * (hit.penetration + 0.01);
+          ball.y = hit.y + hit.ny * (hit.penetration + 0.01);
+          const reflected = reflectVelocity(ball.vx, ball.vy, hit.nx, hit.ny);
+          ball.vx = reflected.vx;
+          ball.vy = reflected.vy;
+        }
+        if (brick.type === "rebound") {
+          ball.reboundCooldown = REBOUND_HIT_COOLDOWN_SECONDS;
+          this.events.push({ type: "BUMPER_HIT", x: brick.x, y: brick.y });
+          continue;
+        }
+        if (brick.type === "core" && isV05Order(this.order)) {
+          ball.coreCooldown = CORE_HIT_COOLDOWN_SECONDS;
+          if (shieldedCore) continue;
+        }
         this.overdriveHitCooldowns.set(brick.id, OVERDRIVE_PENETRATION_COOLDOWN_SECONDS);
         this.damageBrick(brick);
         if (this._state !== "Playing" && this._state !== "Boss") return;
@@ -900,6 +1073,8 @@ export class RoundSimulation {
     let earliest: { brick: Brick; time: number; x: number; y: number; nx: number; ny: number; penetration: number } | null = null;
     for (const brick of this.bricks) {
       if (!brick.alive) continue;
+      if (brick.type === "rebound" && ball.reboundCooldown > 0) continue;
+      if (brick.type === "core" && isV05Order(this.order) && ball.coreCooldown > 0) continue;
       const key = `${ball.id}:${brick.id}`;
       if (this.contactKeys.has(key)) continue;
       const rect = { x: brick.x - brick.width / 2, y: brick.y - brick.height / 2, width: brick.width, height: brick.height };
@@ -915,6 +1090,11 @@ export class RoundSimulation {
     ball.y = earliest.y + earliest.ny * (earliest.penetration + 0.01);
     const dot = ball.vx * earliest.nx + ball.vy * earliest.ny;
     this.contactKeys.add(`${ball.id}:${brick.id}`);
+    if (brick.type === "rebound") {
+      ball.reboundCooldown = REBOUND_HIT_COOLDOWN_SECONDS;
+      this.events.push({ type: "BUMPER_HIT", x: brick.x, y: brick.y });
+    }
+    if (brick.type === "core" && isV05Order(this.order)) ball.coreCooldown = CORE_HIT_COOLDOWN_SECONDS;
     if (dot < 0) {
       const reflected = reflectVelocity(ball.vx, ball.vy, earliest.nx, earliest.ny);
       ball.vx = reflected.vx;
@@ -946,8 +1126,33 @@ export class RoundSimulation {
   }
 
   private damageBrick(brick: Brick, fromSplash = false): boolean {
-    if (!brick.alive || brick.type === "rule") return false;
+    if (!brick.alive || brick.type === "rule" || brick.type === "rebound") return false;
     const overdrive = this.overdriveActive;
+    if (isV05Order(this.order) && brick.type === "core") {
+      if (this.order.goal.type === "boss" && this.shieldsRemaining() > 0) return false;
+      brick.hp = Math.max(0, brick.hp - 1);
+      this.noProgressMs = 0;
+      this.combo++;
+      this.maxCombo = Math.max(this.maxCombo, this.combo);
+      this.comboTimer = this.comboWindow;
+      if (this.combo % 5 === 0) this.events.push({ type: "COMBO_MILESTONE", combo: this.combo });
+      if (!this.softTimeoutReached) this.score += 250 * comboMultiplier(this.combo, this.comboCap) * (overdrive ? 2 : 1);
+      this.events.push({
+        type: "BRICK_HIT", brickId: brick.id, x: brick.x, y: brick.y,
+        brickType: brick.type, hp: brick.hp, maxHp: brick.maxHp,
+      });
+      this.events.push({ type: "CORE_HIT", x: brick.x, y: brick.y, hp: brick.hp, maxHp: brick.maxHp });
+      this.addHeat(10);
+      if (brick.hp > 0) return false;
+      brick.alive = false;
+      this.bossCoreDestroyed = true;
+      this.events.push({
+        type: "BRICK_DESTROYED", brickId: brick.id, combo: this.combo,
+        x: brick.x, y: brick.y, brickType: brick.type, overdrive,
+      });
+      this.addHeat(20);
+      return true;
+    }
     brick.hp -= 1;
     this.events.push({
       type: "BRICK_HIT", brickId: brick.id, x: brick.x, y: brick.y,
@@ -994,7 +1199,7 @@ export class RoundSimulation {
       let nearest: Brick | null = null;
       let nearestDistance = Infinity;
       for (const candidate of this.bricks) {
-        if (!candidate.alive || candidate.type === "rule" || candidate.id === brick.id) continue;
+        if (!candidate.alive || (candidate.type !== "normal" && candidate.type !== "heavy" && candidate.type !== "eye") || candidate.id === brick.id) continue;
         const distance = Math.hypot(candidate.x - brick.x, candidate.y - brick.y);
         if (distance < nearestDistance) {
           nearest = candidate;
@@ -1101,11 +1306,12 @@ export class RoundSimulation {
 
   private openChoice(): void {
     this.choiceTriggered = true;
-    this.choiceRemainingMs = CHOICE_DURATION_MS;
+    const v05 = isV05Order(this.order);
+    this.choiceRemainingMs = v05 ? 0 : CHOICE_DURATION_MS;
     this.offeredCardIds = Array.from(new Set([...BASE_CARD_IDS, ...this.extraCardIds]))
       .filter((cardId) => VALID_CARD_IDS.has(cardId));
     this.transitionTo("Choice");
-    this.events.push({ type: "CHOICE_OPEN", cardIds: [...this.offeredCardIds], timeoutMs: CHOICE_DURATION_MS });
+    this.events.push({ type: "CHOICE_OPEN", cardIds: [...this.offeredCardIds], timeoutMs: v05 ? 0 : CHOICE_DURATION_MS });
   }
 
   private applyCard(cardId: string): void {
@@ -1159,9 +1365,11 @@ export class RoundSimulation {
   }
 
   private checkClear(): boolean {
-    const clear = this.order.goal.type === "boss"
+    const clear = isV05Order(this.order)
       ? this.bossCoreDestroyed
-      : this.totalBreakable > 0 && this.clearedBreakable >= this.totalBreakable;
+      : this.order.goal.type === "boss"
+        ? this.bossCoreDestroyed
+        : this.totalBreakable > 0 && this.clearedBreakable >= this.totalBreakable;
     if (!clear) return false;
     this.finishRound("clear");
     return true;
@@ -1170,13 +1378,18 @@ export class RoundSimulation {
   private finishRound(result: RoundResult): void {
     if (this._state !== "Playing" && this._state !== "Boss") return;
     if (this.overdriveActive) this.endOverdrive();
-    const completion = result === "clear" ? 1 : clamp(this.clearedBreakable / Math.max(1, this.totalBreakable), 0, 1);
+    const completion = result === "clear"
+      ? 1
+      : isV05Order(this.order)
+        ? clamp(1 - (this.bossCore?.hp ?? 0) / Math.max(1, this.order.coreMaxHp ?? this.bossCore?.maxHp ?? 1), 0, 1)
+        : clamp(this.clearedBreakable / Math.max(1, this.totalBreakable), 0, 1);
     this.qualityResult = calculateQuality({
       completion,
       fireLeftRatio: this.fireLeft / 3,
       maxCombo: this.maxCombo,
       eyeClearRatio: this.totalEyes > 0 ? this.clearedEyes / this.totalEyes : 0,
       result,
+      coreDefeated: isV05Order(this.order) ? this.bossCoreDestroyed : result === "clear",
     }, this.order.basePrice);
     this.events.push({ type: "ROUND_ENDED", result: this.qualityResult });
     if (result === "fail") {

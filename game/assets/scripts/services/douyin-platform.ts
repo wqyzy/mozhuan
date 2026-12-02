@@ -1,5 +1,5 @@
 import { deserialize, serialize, type SaveData } from "../core/save";
-import { P0_AUDIO_PATHS } from "../data/audio-paths";
+import { AUDIO_PATHS } from "../data/audio-paths";
 import type {
   AudioPort,
   HapticPattern,
@@ -44,19 +44,26 @@ type InnerAudioContextLike = UnknownRecord & {
 
 const STORAGE_KEY = "furnace-fire-save-v1";
 const AUDIO_ASSET_ROOT = "assets/main/resources/p0/audio/";
-const BGM_ASSET_ID = "bgm_furnace_loop";
+const BGM_ASSET_ID = "F10";
 const SFX_ASSET_IDS = new Map<string, string>([
-  ["paddle-hit", "sfx_catch"],
-  ["brick-hit", "sfx_hammer"],
-  ["brick-break", "sfx_brick_break"],
+  ["paddle-hit", "F01"],
+  ["brick-hit", "F01"],
+  ["brick-break", "F02"],
+  ["heavy-brick-hit", "F03"],
+  ["heavy-brick-break", "F03"],
+  ["eye-brick-hit", "F01"],
+  ["eye-brick-break", "F04"],
+  ["bounce-brick-hit", "F05"],
+  ["core-hit", "F06"],
+  ["core-break", "F07"],
+  ["overdrive", "F08"],
+  ["ui-click", "F09"],
   ["drop-pickup", "sfx_coin"],
-  ["overdrive", "sfx_bell"],
   ["overdrive-end", "sfx_quench"],
   ["combo", "sfx_coin"],
   ["ball-lost", "sfx_fail"],
   ["round-clear", "sfx_ware_in"],
   ["round-fail", "sfx_fail"],
-  ["ui-click", "sfx_ui_click"],
 ]);
 
 export type DouyinShareResult = "shared" | "cancelled" | "failed" | "unsupported";
@@ -186,9 +193,25 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
   };
   const synthesizeSfx = (id: string): void => {
     if (id === "paddle-hit") tone(300, 0.05, "square");
-    else if (id === "brick-hit") tone(420, 0.035, "triangle");
+    else if (id === "brick-hit" || id === "eye-brick-hit") tone(420, 0.035, "triangle");
     else if (id === "brick-break") tone(520, 0.06, "square");
-    else if (id === "drop-pickup") {
+    else if (id === "heavy-brick-hit" || id === "heavy-brick-break") {
+      tone(140, 0.12, "triangle");
+      tone(90, 0.16, "sine", 0.04);
+    } else if (id === "eye-brick-break") {
+      tone(740, 0.08, "sine");
+      tone(1174, 0.16, "sine", 0.05);
+    } else if (id === "bounce-brick-hit") {
+      tone(520, 0.08, "square");
+      tone(260, 0.12, "triangle", 0.04);
+    } else if (id === "core-hit") {
+      tone(196, 0.22, "sine");
+      tone(392, 0.18, "sine", 0.03);
+    } else if (id === "core-break") {
+      tone(196, 0.36, "sine");
+      tone(392, 0.3, "sine", 0.05);
+      tone(784, 0.24, "sine", 0.12);
+    } else if (id === "drop-pickup") {
       tone(740, 0.08, "sine");
       tone(980, 0.1, "sine", 0.06);
     } else if (id === "overdrive") {
@@ -225,7 +248,7 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
       destroyInnerAudio(context);
       throw new Error(operation + ": Inner Audio API is incomplete.");
     }
-    context.src = P0_AUDIO_PATHS[assetId] ?? (AUDIO_ASSET_ROOT + assetId + ".mp3");
+    context.src = AUDIO_PATHS[assetId] ?? (AUDIO_ASSET_ROOT + assetId + ".mp3");
     context.loop = loop;
     context.autoplay = false;
     if (typeof context.volume === "number") context.volume = loop ? 0.35 : 0.8;

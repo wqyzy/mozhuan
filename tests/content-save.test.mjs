@@ -2,14 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import {
+  CODEX_ARTIFACT_IDS,
   CURRENT_SAVE_SCHEMA_VERSION,
+  ORDER_RARITIES,
   applyRoundResult,
+  checkout,
   createInitialSaveData,
   deserialize,
+  getUnlockedSetIds,
   migrateSaveData,
   purchaseTool,
+  queueSettlement,
   sanitizeSaveData,
+  selectDailyOrder,
+  selectSkin,
   serialize,
+  setDailyOffers,
 } from "../game/assets/scripts/core/save.ts";
 import { validateContentCollection } from "../game/assets/scripts/core/content-validation.ts";
 
@@ -65,10 +73,12 @@ test("v1 migration is additive and preserves historical progress", () => {
   };
   const snapshot = structuredClone(legacy);
   const migrated = migrateSaveData(legacy);
-  assert.equal(migrated.schemaVersion, 3);
+  assert.equal(migrated.schemaVersion, CURRENT_SAVE_SCHEMA_VERSION);
   assert.deepEqual(migrated.roundLedger, {});
   assert.deepEqual(migrated.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
-  for (const key of ["contentVersion", "coins", "unlockedToolIds", "codex", "bonds", "records", "settings"]) {
+  assert.equal(migrated.codex["manual-light-hook"].rarities.normal.clears, 2);
+  assert.equal(migrated.codex["manual-light-hook"].rarities.normal.fails, 1);
+  for (const key of ["contentVersion", "coins", "unlockedToolIds", "bonds", "records", "settings"]) {
     assert.deepEqual(migrated[key], legacy[key]);
   }
   assert.deepEqual(legacy, snapshot, "migration must not mutate its input");
@@ -92,6 +102,7 @@ test("duplicate roundId is idempotent for coins, codex and ledger", () => {
   assert.deepEqual(twice.roundLedger, once.roundLedger);
   assert.deepEqual(twice.codex, once.codex);
   assert.equal(twice.codex["manual-light-hook"].clears, 1);
+  assert.equal(twice.codex["manual-light-hook"].rarities.normal.clears, 1);
   assert.equal(twice.records.bestScore, 72);
   assert.equal(initial.coins, 0, "applyRoundResult must not mutate its input");
   assert.deepEqual(initial.roundLedger, {});
@@ -165,8 +176,8 @@ test("round results use codex id and record best elapsed time", () => {
     elapsedMs: 61234.8,
     result: quality(),
   });
-  assert.equal(save.codex.denggou.clears, 1);
-  assert.equal(save.codex["manual-light-hook"], undefined);
+  assert.equal(save.codex["manual-light-hook"].rarities.normal.clears, 1);
+  assert.equal(save.codex.denggou, undefined);
   assert.equal(save.records.bestTimeMs, 61234);
 });
 
@@ -189,8 +200,10 @@ test("sanitize cleans NaN, negative and malformed values while retaining valid f
   });
   assert.equal(clean.coins, 0);
   assert.deepEqual(clean.unlockedToolIds, ["split-hammer"]);
-  assert.deepEqual(clean.codex.valid, { clears: 0, fails: 0 });
-  assert.deepEqual(clean.codex.broken, { clears: 0, fails: 0 });
+  assert.equal(clean.codex.valid.clears, 0);
+  assert.equal(clean.codex.valid.rarities.normal.clears, 0);
+  assert.equal(clean.codex.broken.clears, 0);
+  assert.deepEqual(clean.codex.broken.rarities, {});
   assert.deepEqual(clean.bonds, ["shangyuan-lamps"]);
   assert.deepEqual(clean.records, { bestScore: 0, bestTimeMs: 0, highestEndless: 3 });
   assert.deepEqual(clean.settings, { sound: true, haptics: false });
@@ -342,9 +355,185 @@ test("missing Douyin API safely degrades with explicit storage errors and diagno
 });
 
 
+const v05DailyOffers = [
+  { orderId: "light-hook-normal", rarity: "normal" },
+  { orderId: "light-rack-rare-gate", rarity: "rare" },
+  { orderId: "small-bronze-bell-epic-boss", rarity: "epic" },
+];
+
+const completeV05Round = (save, input) => checkout(queueSettlement(save, input), input.roundId);
+
+test("daily order selection locks and pending settlement survives restart before checkout", () => {
+  let save = setDailyOffers(createInitialSaveData(), v05DailyOffers);
+  save = selectDailyOrder(save, v05DailyOffers[0].orderId);
+  assert.equal(save.selectedDailyOrder, v05DailyOffers[0].orderId);
+  assert.throws(() => selectDailyOrder(save, v05DailyOffers[1].orderId), /already locked/);
+
+  save = queueSettlement(save, {
+    roundId: "daily-round-1",
+    orderId: v05DailyOffers[0].orderId,
+    rarity: "normal",
+    result: quality({ price: 12 }),
+    basePrice: 12,
+    coreDefeated: true,
+  });
+  assert.equal(save.coins, 0, "queueing must not pay before checkout");
+  assert.equal(save.pendingSettlement.roundId, "daily-round-1");
+
+  const restored = deserialize(serialize(save));
+  assert.deepEqual(restored.pendingSettlement, save.pendingSettlement);
+  assert.equal(restored.selectedDailyOrder, v05DailyOffers[0].orderId);
+
+  const checkedOut = checkout(restored, "daily-round-1");
+  assert.equal(checkedOut.coins, 12);
+  assert.equal(checkedOut.dayNumber, 2, "checkout advances exactly one day");
+  assert.equal(checkedOut.pendingSettlement, null);
+  assert.equal(checkedOut.selectedDailyOrder, null);
+  assert.deepEqual(checkedOut.dailyOffers, []);
+  assert.equal(checkedOut.lastCheckoutRoundId, "daily-round-1");
+  assert.equal(checkedOut.codex["manual-light-hook"].rarities.normal.clears, 1);
+  assert.equal(checkedOut.codex["manual-light-hook"].highestRarity, "normal");
+  assert.ok(checkedOut.codex["manual-light-hook"].firstClearAt);
+});
+
+test("checkout is idempotent across repeated clicks and restart", () => {
+  const queued = queueSettlement(createInitialSaveData(), {
+    roundId: "idempotent-round",
+    orderId: "manual-light-hook",
+    rarity: "normal",
+    result: quality({ price: 20 }),
+    basePrice: 20,
+    coreDefeated: true,
+  });
+  const once = checkout(queued, "idempotent-round");
+  const restarted = deserialize(serialize(once));
+  const twice = checkout(restarted, "idempotent-round");
+
+  assert.equal(twice.coins, once.coins);
+  assert.equal(twice.dayNumber, once.dayNumber);
+  assert.equal(Object.keys(twice.roundLedger).length, 1);
+  assert.deepEqual(twice.codex, once.codex);
+  assert.deepEqual(twice.records, once.records);
+});
+
+test("failed rounds pay coarse half price and record only scorch progress", () => {
+  const checkedOut = completeV05Round(createInitialSaveData(), {
+    roundId: "failed-round",
+    orderId: "light-rack",
+    rarity: "rare",
+    result: quality({ result: "fail", grade: "divine", score: 99, price: 32 }),
+    basePrice: 32,
+    coreDefeated: false,
+  });
+  const progress = checkedOut.codex["light-rack"];
+
+  assert.equal(checkedOut.coins, 16);
+  assert.equal(checkedOut.roundLedger["failed-round"].result, "fail");
+  assert.equal(progress.rarities.rare.clears, 0);
+  assert.equal(progress.rarities.rare.fails, 1);
+  assert.equal(progress.highestRarity, undefined);
+  assert.equal(progress.firstClearAt, undefined);
+  assert.deepEqual(checkedOut.unlockedSetIds, []);
+});
+
+test("a clear result without a defeated core is normalized to failed half-price settlement", () => {
+  const queued = queueSettlement(createInitialSaveData(), {
+    roundId: "false-clear",
+    orderId: "manual-light-hook",
+    rarity: "normal",
+    result: quality({ price: 20 }),
+    basePrice: 20,
+    coreDefeated: false,
+  });
+  assert.equal(queued.pendingSettlement.result, "fail");
+  assert.equal(queued.pendingSettlement.grade, "coarse");
+  assert.equal(queued.pendingSettlement.price, 10);
+  const checkedOut = checkout(queued, "false-clear");
+  assert.equal(checkedOut.codex["manual-light-hook"].rarities.normal.clears, 0);
+  assert.deepEqual(checkedOut.unlockedSetIds, []);
+});
+
+test("codex set rewards require the specified successful rarity thresholds", () => {
+  let save = createInitialSaveData();
+  const succeed = (artifactId, rarity, roundId) => {
+    save = completeV05Round(save, {
+      roundId,
+      orderId: artifactId,
+      artifactId,
+      rarity,
+      result: quality({ price: 20 }),
+      basePrice: 20,
+      coreDefeated: true,
+    });
+  };
+
+  succeed("manual-light-hook", "normal", "set-1");
+  succeed("light-rack", "normal", "set-2");
+  assert.deepEqual(getUnlockedSetIds(save.codex), []);
+  succeed("shade-holder", "normal", "set-3");
+  assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps"]);
+
+  succeed("manual-light-hook", "rare", "set-4");
+  succeed("light-rack", "rare", "set-5");
+  succeed("shade-holder", "rare", "set-6");
+  succeed("plowshare", "rare", "set-7");
+  assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps", "liujin"]);
+
+  for (const [index, artifactId] of CODEX_ARTIFACT_IDS.entries()) succeed(artifactId, "epic", "set-epic-" + index);
+  assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps", "liujin", "buxi"]);
+  assert.equal(save.codex["manual-light-hook"].highestRarity, "epic");
+  assert.equal(save.codex["small-bronze-bell"].highestRarity, "epic");
+});
+
+test("skin selection is locked by set rewards and changes presentation only", () => {
+  assert.throws(() => selectSkin(createInitialSaveData(), "ember-pattern"), /locked/);
+  let save = createInitialSaveData();
+  for (const [index, artifactId] of CODEX_ARTIFACT_IDS.slice(0, 3).entries()) {
+    save = completeV05Round(save, {
+      roundId: "skin-unlock-" + index,
+      orderId: artifactId,
+      artifactId,
+      rarity: "normal",
+      result: quality({ price: 20 }),
+      basePrice: 20,
+      coreDefeated: true,
+    });
+  }
+  const before = structuredClone(save);
+  const selected = selectSkin(save, "ember-pattern");
+  assert.equal(selected.selectedSkin, "ember-pattern");
+  for (const key of ["coins", "unlockedToolIds", "codex", "bonds", "campaign", "records", "settings", "roundLedger", "dayNumber", "dailyOffers", "pendingSettlement", "unlockedSetIds"]) {
+    assert.deepEqual(selected[key], before[key], key + " must remain unchanged by skin selection");
+  }
+  assert.equal(selectSkin(selected, "default").selectedSkin, "default");
+});
+
+test("sanitize validates v0.5 daily, pending settlement and skin fields", () => {
+  const clean = sanitizeSaveData({
+    ...createInitialSaveData(),
+    dayNumber: -2,
+    dailyOffers: [{ orderId: "manual-light-hook-normal-wall", rarity: "unknown" }],
+    selectedDailyOrder: "missing",
+    pendingSettlement: { roundId: "broken" },
+    lastCheckoutRoundId: "__proto__",
+    unlockedSetIds: ["unknown-set"],
+    selectedSkin: "liquid-gold",
+  });
+  assert.equal(clean.dayNumber, 1);
+  assert.deepEqual(clean.dailyOffers, []);
+  assert.equal(clean.selectedDailyOrder, null);
+  assert.equal(clean.pendingSettlement, null);
+  assert.equal(clean.lastCheckoutRoundId, null);
+  assert.deepEqual(clean.unlockedSetIds, []);
+  assert.equal(clean.selectedSkin, "default");
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "dayNumber"));
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "pendingSettlement"));
+  assert.ok(clean.diagnostics.some((entry) => entry.path === "selectedSkin"));
+});
+
 const p0OrderIds = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"];
 
-test("v2 to v3 migration is additive, preserves old fields and does not mutate input", () => {
+test("v2 to v4 migration is additive, preserves old fields and does not mutate input", () => {
   const legacy = {
     ...createInitialSaveData(),
     schemaVersion: 2,
@@ -357,19 +546,31 @@ test("v2 to v3 migration is additive, preserves old fields and does not mutate i
   delete legacy.campaign;
   const snapshot = structuredClone(legacy);
   const migrated = migrateSaveData(legacy);
-  assert.equal(migrated.schemaVersion, 3);
+  assert.equal(migrated.schemaVersion, CURRENT_SAVE_SCHEMA_VERSION);
   assert.deepEqual(migrated.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
-  for (const key of ["contentVersion", "coins", "unlockedToolIds", "codex", "bonds", "records", "settings", "roundLedger"]) {
+  assert.equal(migrated.codex["manual-light-hook"].rarities.normal.clears, 2);
+  assert.equal(migrated.codex["manual-light-hook"].rarities.normal.fails, 1);
+  for (const key of ["contentVersion", "coins", "unlockedToolIds", "bonds", "records", "settings", "roundLedger"]) {
     assert.deepEqual(migrated[key], legacy[key]);
   }
   assert.deepEqual(legacy, snapshot);
 });
 
-test("initial and deserialized saves always contain campaign progress", () => {
-  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 3);
-  assert.deepEqual(createInitialSaveData().campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+test("initial and deserialized saves always contain campaign and v0.5 daily progress", () => {
+  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 4);
+  assert.equal(CODEX_ARTIFACT_IDS.length * ORDER_RARITIES.length, 25);
+  const initial = createInitialSaveData();
+  assert.deepEqual(initial.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+  assert.equal(initial.dayNumber, 1);
+  assert.deepEqual(initial.dailyOffers, []);
+  assert.equal(initial.selectedDailyOrder, null);
+  assert.equal(initial.pendingSettlement, null);
+  assert.equal(initial.lastCheckoutRoundId, null);
+  assert.deepEqual(initial.unlockedSetIds, []);
+  assert.equal(initial.selectedSkin, "default");
   const loaded = deserialize(JSON.stringify({ ...createInitialSaveData(), schemaVersion: 2 }));
   assert.deepEqual(loaded.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
+  assert.equal(loaded.dayNumber, 1);
 });
 
 test("sanitize cleans campaign index, ids and boolean with diagnostics", () => {

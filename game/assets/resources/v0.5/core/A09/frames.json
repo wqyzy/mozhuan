@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "A09",
+  "name": "炼器核心动画",
+  "seed": 20261211,
+  "nativeSize": [
+    128,
+    128
+  ],
+  "frameSize": [
+    256,
+    256
+  ],
+  "columns": 4,
+  "rows": 3,
+  "frameCount": 12,
+  "sheet": "A09/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "呼吸_A",
+      "durationMs": 140,
+      "file": "A09/frames/frame_00_呼吸_A.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "seed": 20261211
+    },
+    {
+      "index": 1,
+      "label": "呼吸_B",
+      "durationMs": 140,
+      "file": "A09/frames/frame_01_呼吸_B.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "seed": 20262220
+    },
+    {
+      "index": 2,
+      "label": "呼吸_C",
+      "durationMs": 140,
+      "file": "A09/frames/frame_02_呼吸_C.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "seed": 20263229
+    },
+    {
+      "index": 3,
+      "label": "呼吸_D",
+      "durationMs": 140,
+      "file": "A09/frames/frame_03_呼吸_D.png",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "seed": 20264238
+    },
+    {
+      "index": 4,
+      "label": "受击",
+      "durationMs": 140,
+      "file": "A09/frames/frame_04_受击.png",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "seed": 20265247
+    },
+    {
+      "index": 5,
+      "label": "半血_A",
+      "durationMs": 140,
+      "file": "A09/frames/frame_05_半血_A.png",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "seed": 20266256
+    },
+    {
+      "index": 6,
+      "label": "半血_B",
+      "durationMs": 140,
+      "file": "A09/frames/frame_06_半血_B.png",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "seed": 20267265
+    },
+    {
+      "index": 7,
+      "label": "半血_C",
+      "durationMs": 140,
+      "file": "A09/frames/frame_07_半血_C.png",
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "seed": 20268274
+    },
+    {
+      "index": 8,
+      "label": "残血_A",
+      "durationMs": 140,
+      "file": "A09/frames/frame_08_残血_A.png",
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "seed": 20269283
+    },
+    {
+      "index": 9,
+      "label": "残血_B",
+      "durationMs": 140,
+      "file": "A09/frames/frame_09_残血_B.png",
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "seed": 20270292
+    },
+    {
+      "index": 10,
+      "label": "收光",
+      "durationMs": 140,
+      "file": "A09/frames/frame_10_收光.png",
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "seed": 20271301
+    },
+    {
+      "index": 11,
+      "label": "爆闪",
+      "durationMs": 140,
+      "file": "A09/frames/frame_11_爆闪.png",
+      "rect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "seed": 20272310
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

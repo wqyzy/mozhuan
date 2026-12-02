@@ -19,6 +19,9 @@ import type { ViewCommand } from "./ViewCommand";
 import { AssetCatalog } from "./AssetCatalog";
 import {
   P0_BRICK_ASSETS,
+  V05_ANIMATION_FRAMES,
+  V05_FRAME_MS,
+  V05_PADDLE_COLLISION_RECT,
   P0_CARD_ASSETS,
   P0_CUSTOMER_ASSETS,
   P0_DROP_ASSETS,
@@ -36,7 +39,7 @@ export interface GrayboxRenderBrick {
   height: number;
   hp: number;
   maxHp: number;
-  type: "normal" | "heavy" | "rule" | "eye" | "shield" | "core";
+  type: "normal" | "heavy" | "rule" | "eye" | "rebound" | "shield" | "core";
   alive: boolean;
 }
 
@@ -56,6 +59,8 @@ export interface GrayboxRenderDrop {
 
 export interface GrayboxRenderState {
   bricks: GrayboxRenderBrick[];
+  bumpers?: GrayboxRenderBrick[];
+  core?: GrayboxRenderBrick | null;
   balls: GrayboxRenderBall[];
   drops: GrayboxRenderDrop[];
   paddleX: number;
@@ -89,6 +94,7 @@ interface TrailPoint { x: number; y: number; }
 
 interface PressableButton {
   node: Node;
+  backgroundId: string;
   sprite: Sprite | null;
   label: Label;
   width: number;
@@ -104,6 +110,28 @@ export interface GrayboxCodexEntry {
   name: string;
   clears: number;
   fails: number;
+  wareId?: string;
+  highestRarity?: DailyOrderView["rarity"];
+}
+
+export interface DailyOrderView {
+  id: string;
+  orderId: string;
+  ware: string;
+  customerId: string;
+  customerName: string;
+  rarity: "normal" | "fine" | "rare" | "epic" | "mythic";
+  basePrice: number;
+  brickCount: number;
+  coreHp: number;
+}
+
+export interface GrayboxCodexSetView {
+  id: string;
+  name: string;
+  description: string;
+  unlocked: boolean;
+  reward: string;
 }
 
 export interface GrayboxSettlementDetails {
@@ -138,6 +166,7 @@ const BRICK_COLORS: Record<BrickType, { top: Color; body: Color; edge: Color }> 
   eye: { top: new Color(255, 190, 91), body: new Color(232, 93, 41), edge: new Color(153, 45, 30) },
   shield: { top: new Color(155, 218, 222), body: new Color(76, 157, 177), edge: new Color(43, 100, 129) },
   core: { top: new Color(255, 226, 128), body: new Color(238, 162, 47), edge: new Color(170, 90, 28) },
+  rebound: { top: new Color(126, 214, 226), body: new Color(49, 139, 163), edge: new Color(28, 78, 105) },
 };
 const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
   multi: { color: COLOR_TEAL, textId: "drop.multi.name" },
@@ -145,25 +174,46 @@ const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
   shield: { color: COLOR_VIOLET, textId: "drop.shield.name" },
   wide: { color: COLOR_GREEN, textId: "drop.wide.name" },
 };
-const MAX_PARTICLES = 180;
+const MAX_PARTICLES = 240;
 const MAX_FLOATERS = 10;
-const MAX_TRAIL_SEGMENTS = 8;
+const MAX_TRAIL_SEGMENTS = 6;
 const MIN_BUTTON_HEIGHT = 96;
 const BRICK_LEGEND: Array<{ label: string; color: Color }> = [
-  { label: "杂质", color: BRICK_COLORS.normal.body },
-  { label: "夹灰", color: BRICK_COLORS.heavy.body },
-  { label: "官模", color: BRICK_COLORS.rule.body },
-  { label: "火眼", color: BRICK_COLORS.eye.body },
+  { label: "料砖", color: BRICK_COLORS.normal.body },
+  { label: "夹灰器坯", color: BRICK_COLORS.heavy.body },
+  { label: "火眼器坯", color: BRICK_COLORS.eye.body },
+  { label: "回弹砖", color: BRICK_COLORS.rebound.body },
 ];
 
 const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
 const LAYOUT_IDS = ["wall", "gate", "spiral"] as const;
 const GRADE_NAMES = { coarse: "粗品", good: "良品", fine: "精品", divine: "神品" } as const;
 const CODEX_WARE_ASSETS: Readonly<Record<string, P0ResourceId>> = { denggou: "ware_denggou", dengjia: "ware_dengjia", dengzhaotuo: "ware_dengzhaotuo", lihua: "ware_lihua", tongzhong: "ware_xiaotongzhong" };
+const V05_ORDER_ASSETS: Readonly<Record<string, string>> = { "manual-light-hook": "v05.ware.denggou", "light-rack": "v05.ware.dengjia", "shade-holder": "v05.ware.dengzhaotuo", plowshare: "v05.ware.lihua", "small-bronze-bell": "v05.ware.xiaotongzhong" };
+const V05_TOOL_ASSETS: Readonly<Record<string, string>> = { "split-hammer": "v05.tool.fengxiang", "gold-chisel": "v05.tool.cuojinzhan", "official-mold": "v05.tool.guanmo", bellows: "v05.tool.fenguangchui" };
+const V05_CARD_ASSETS: Readonly<Record<string, string>> = { "add-coal": "v05.card.tiantan", "change-water": "v05.card.huanshui", "seal-furnace": "v05.card.fenglu", "ask-help": "v05.card.qingbangshou" };
+const V05_CUSTOMER_ASSETS: Readonly<Record<string, string>> = { cui: "v05.customer.cui", tie: "v05.customer.alu", monastery: "v05.customer.tongbo", alu: "v05.customer.alu", tongbo: "v05.customer.tongbo" };
+const V05_GRADE_ASSETS = P0_GRADE_ASSETS;
+const RARITY_NAMES = { normal: "普通", fine: "精良", rare: "稀有", epic: "史诗", mythic: "神话" } as const;
+const RARITY_TIERS = { normal: 1, fine: 2, rare: 3, epic: 4, mythic: 5 } as const;
 
 function resolveText(id: string): string {
   return (MVP_TEXT as Readonly<Record<string, string>>)[id] ?? id;
 }
+
+function orderText(order: OrderDefinition, suffix: "reason" | "goal"): string {
+  const legacyId = order.id.replace(/-(normal|fine|rare|epic|mythic)$/, "");
+  const key = "line.in.order." + legacyId + "." + suffix;
+  const value = resolveText(key);
+  if (value !== key) return value;
+  return suffix === "goal"
+    ? (order.goal.type === "boss" ? "先破 12 块护盾，再击破炼器核心" : "击破炼器核心，砖块可以不清")
+    : order.name + "，火候要稳。";
+}
+
+const SKIN_NAMES: Readonly<Record<string, string>> = { default: "默认外观", "ember-pattern": "余火纹", "liquid-gold": "流金", "undying-heart": "不熄炉心" };
+const SET_SKIN_IDS: Readonly<Record<string, string>> = { "shangyuan-lamps": "ember-pattern", liujin: "liquid-gold", buxi: "undying-heart" };
+function skinName(id: string): string { return SKIN_NAMES[id] ?? id; }
 
 function clamp01(value: number): number {
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
@@ -193,7 +243,18 @@ export class GrayboxView {
   private readonly dropSprites = new Map<string | number, Sprite>();
   private paddleSprite: Sprite | null = null;
   private progressSprite: Sprite | null = null;
-  private currentBackgroundId: P0ResourceId = "bg_shop";
+  private currentBackgroundId: string = "v05.bg.shop";
+  private selectedDailyOrderId = "";
+  private reducedEffects = false;
+  private hitStopFrames = 0;
+  private finisherMs = 0;
+  private finisherTriggered = false;
+  private lastPaddleX = 0;
+  private ballSquashMs = 0;
+  private lastSnapshot: SimulationSnapshot | null = null;
+  private lastRenderState: GrayboxRenderState | null = null;
+  private coreSprite: Sprite | null = null;
+  private wareBlueprintSprite: Sprite | null = null;
   private hudLabels: Label[] = [];
   private bossIntroLabels: Label[] = [];
   private choiceCountdown: Label | null = null;
@@ -232,7 +293,7 @@ export class GrayboxView {
 
     this.backgroundNode = new Node("AssetBackground");
     this.backgroundNode.parent = this.world;
-    this.backgroundSprite = this.makeAssetSprite("bg_shop", this.backgroundNode, 0, 0, 720, 1280);
+    this.backgroundSprite = this.makeAssetSprite("v05.bg.shop", this.backgroundNode, 0, 0, 720, 1280);
     this.bossBackdropSprite = this.makeAssetSprite("boss_bell", this.backgroundNode, 0, 120, 300, 300);
 
     const graphicsNode = new Node("GameGraphics");
@@ -264,20 +325,21 @@ export class GrayboxView {
     console.log("[FurnaceFire] P0 assets ready; failures=" + this.assets.getFailureCount());
   }
 
-  private makeAssetSprite(id: P0ResourceId | null | undefined, parent: Node, x: number, y: number, width: number, height: number, alpha = 1): Sprite {
+  private makeAssetSprite(id: string | null | undefined, parent: Node, x: number, y: number, width: number, height: number, alpha = 1): Sprite {
     const node = new Node(id ? "asset:" + id : "AssetSprite");
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, height);
     const sprite = node.addComponent(Sprite);
+    const sliced = Boolean(id && (id.includes("button") || id.includes("panel") || id.includes("card") || id.includes("order.") || id.includes("tool.") || id.includes("codex.")));
     sprite.sizeMode = Sprite.SizeMode.CUSTOM;
-    sprite.type = Sprite.Type.SIMPLE;
+    sprite.type = sliced ? Sprite.Type.SLICED : Sprite.Type.SIMPLE;
     sprite.spriteFrame = this.assets.getSprite(id);
     sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
     return sprite;
   }
 
-  private setAssetSprite(sprite: Sprite | null, id: P0ResourceId | null | undefined, x: number, y: number, width: number, height: number, alpha = 1): boolean {
+  private setAssetSprite(sprite: Sprite | null, id: string | null | undefined, x: number, y: number, width: number, height: number, alpha = 1): boolean {
     if (!sprite) return false;
     const frame = this.assets.getSprite(id);
     sprite.spriteFrame = frame;
@@ -286,6 +348,26 @@ export class GrayboxView {
     if (ut) ut.contentSize = new Size(width, height);
     sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
     return Boolean(frame);
+  }
+
+  setReducedEffects(enabled: boolean): void { this.reducedEffects = Boolean(enabled); }
+
+  private animationSprite(group: string): Sprite | null {
+    if (this.assets.getAnimationFrames(group).length === 0) return null;
+    if (!this.coreSprite) this.coreSprite = this.makeAssetSprite("v05." + group + ".0", this.graphicsNode, 0, 0, 1, 1);
+    return this.coreSprite;
+  }
+
+  private setAnimationSprite(sprite: Sprite | null, group: string, frameIndex: number, x: number, y: number, width: number, height: number, alpha = 1): boolean {
+    const frames = this.assets.getAnimationFrames(group);
+    if (!sprite || frames.length === 0) return false;
+    const index = Math.max(0, Math.min(frames.length - 1, frameIndex));
+    sprite.spriteFrame = frames[index];
+    sprite.node.setPosition(x, y, 0);
+    const ut = sprite.node.getComponent(UITransform);
+    if (ut) ut.contentSize = new Size(width, height);
+    sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
+    return true;
   }
 
   private bindAssetSprites(node: Node): void {
@@ -339,6 +421,7 @@ export class GrayboxView {
   handleEvent(event: GameEvent): void {
     switch (event.type) {
       case "BRICK_HIT":
+        this.triggerHitStop();
         this.brickFlashes.set(event.brickId, 0.11);
         this.emitParticles(event.x, event.y, 5, BRICK_COLORS[event.brickType].top, false, 90);
         this.addShake(0.055, 1.5);
@@ -350,6 +433,7 @@ export class GrayboxView {
         this.addShake(event.overdrive ? 0.12 : 0.075, event.overdrive ? 5 : 3);
         break;
       case "PADDLE_HIT":
+        this.ballSquashMs = 80;
         this.paddleFlash = 0.16;
         this.emitParticles(event.x, event.y, event.perfect ? 12 : 6, event.perfect ? COLOR_HOT : COLOR_ACCENT, false, 140);
         if (event.perfect) this.spawnFloater(MVP_TEXT["sys.fx.perfect"], event.x, event.y + 38, COLOR_ACCENT, 25);
@@ -382,16 +466,29 @@ export class GrayboxView {
         }
         if (event.state === "OrderSelect" || event.state === "RoundEnd" || event.state === "Settlement") this.resetFeedback();
         break;
-      default:
+      default: {
+        const expandedType = (event as GameEvent & { type: string }).type;
+        if (expandedType === "CORE_HIT" || expandedType === "BUMPER_HIT") {
+          this.triggerHitStop();
+          this.addShake(0.08, 3);
+        }
         break;
+      }
     }
+  }
+
+  private triggerHitStop(): void {
+    this.hitStopFrames = this.reducedEffects ? 1 : 4;
   }
 
   /** Advances purely visual timers. dt is seconds, clamped for lifecycle stalls. */
   tick(dt: number): void {
     if (!Number.isFinite(dt) || dt <= 0) return;
     const step = Math.min(dt, 0.05);
-    this.visualTime += step;
+    if (this.hitStopFrames > 0) { this.hitStopFrames--; return; }
+    this.ballSquashMs = Math.max(0, this.ballSquashMs - step * 1000);
+    this.finisherMs = Math.max(0, this.finisherMs - step * 1000);
+    this.visualTime += step * (this.finisherMs > 0 ? 0.25 : 1);
     for (const particle of this.particles) {
       if (!particle.active) continue;
       particle.life -= step;
@@ -428,11 +525,50 @@ export class GrayboxView {
     this.graphicsNode.setPosition(this.shakeOffsetX(), this.shakeOffsetY(), 0);
   }
 
+  showDailyOrders(orders: DailyOrderView[], dayNumber: number, coins: number, selectedOrderId = ""): void {
+    this.beginScreen("v05.bg.daily");
+    this.selectedDailyOrderId = selectedOrderId || (orders.length === 1 ? orders[0].id : "");
+    this.makeAssetSprite("v05.ui.icon.calendar", this.uiRoot, -245, 555, 42, 42);
+    this.makeLabel(formatText(MVP_TEXT["sys.daily.title"], { day: dayNumber }), 0, 555, 38, COLOR_ACCENT);
+    this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 0, 500, 24, COLOR_MUTED);
+    orders.slice(0, 3).forEach((offer, index) => {
+      const selected = offer.id === this.selectedDailyOrderId;
+      const y = 365 - index * 172;
+      const tier = RARITY_TIERS[offer.rarity];
+      const text = formatText(MVP_TEXT["sys.daily.offer"], {
+        rarity: RARITY_NAMES[offer.rarity], ware: offer.ware, customer: offer.customerName,
+        price: offer.basePrice, bricks: offer.brickCount, core: offer.coreHp,
+      });
+      this.makeButton(text, 0, y, 640, 154, () => {
+        this.selectedDailyOrderId = offer.id;
+        this.command({ type: "SELECT_DAILY_ORDER", orderId: offer.orderId, offerId: offer.id });
+      }, false, 21, false, V05_ORDER_ASSETS[offer.orderId] ?? P0_ORDER_ASSETS[offer.orderId], selected ? "v05.ui.order.selected" : "v05.ui.order.normal");
+      this.makeAssetSprite("v05.ui.tier." + tier, this.uiRoot, 275, y + 48, 54, 54);
+    });
+    const selected = orders.find((offer) => offer.id === this.selectedDailyOrderId);
+    this.makeButton(selected ? MVP_TEXT["sys.daily.confirm"] : MVP_TEXT["sys.daily.select"], 0, -205, 540, 96, () => {
+      if (selected) this.command({ type: "CONFIRM_DAILY_ORDER", orderId: selected.orderId, offerId: selected.id });
+    }, true, 27, !selected);
+    this.makeButton(MVP_TEXT["sys.guide.title"], -160, -320, 300, 96, () => this.command({ type: "SHOW_GUIDE" }), false, 22, false, "v05.ui.icon.codex");
+    this.makeButton(MVP_TEXT["sys.shop.title"], 160, -320, 300, 96, () => this.command({ type: "BACK_TO_SHOP" }), false, 22, false, "v05.ui.icon.furnace");
+    this.makeButton(MVP_TEXT["sys.shop.settings"], 0, -435, 460, 96, () => this.command({ type: "SHOW_SETTINGS" }), false, 22, false, "v05.ui.icon.settings");
+  }
+
+  showGuide(onBack?: () => void): void {
+    this.beginScreen("v05.bg.town");
+    this.makeLabel(MVP_TEXT["sys.guide.title"], 0, 520, 38, COLOR_ACCENT);
+    this.makeLabel(MVP_TEXT["sys.guide.goal"], 0, 430, 25, COLOR_TEXT, 650, 100);
+    this.makeLabel(MVP_TEXT["sys.guide.controls"], 0, 300, 23, COLOR_TEXT, 650, 130);
+    this.makeLabel(MVP_TEXT["sys.guide.elements"], 0, 150, 22, COLOR_MUTED, 650, 150);
+    this.makeLabel(MVP_TEXT["sys.guide.beginner"], 0, -30, 23, COLOR_ACCENT, 650, 150);
+    this.makeButton(MVP_TEXT["sys.guide.back"], 0, -250, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true, 25, false, "v05.ui.icon.back");
+  }
+
   showShop(coins: number, campaign: CampaignProgress, unlockedToolIds: string[], tools: FurnaceToolDefinition[], notice = ""): void {
     this.beginScreen();
     this.makeLabel(MVP_TEXT["sys.shop.title"], 0, 555, 40, COLOR_ACCENT);
     this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 0, 495, 30);
-    this.makeAssetSprite("icon_coin", this.uiRoot, 205, 495, 34, 34);
+    this.makeAssetSprite("v05.ui.icon.coin", this.uiRoot, 205, 495, 34, 34);
     this.makeAssetSprite(campaign.chapterCompleted ? "lantern_on" : "lantern_off", this.uiRoot, 275, 448, 46, 46);
     this.makeLabel(
       campaign.chapterCompleted
@@ -449,7 +585,7 @@ export class GrayboxView {
       const text = owned
         ? formatText(MVP_TEXT["sys.shop.toolOwned"], { name: tool.name })
         : formatText(MVP_TEXT["sys.shop.toolEntry"], { name: tool.name, price: tool.price, description: tool.description });
-      this.makeButton(text, 0, 78 - index * 112, 620, 98, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 21, owned || !affordable, P0_TOOL_ASSETS[tool.id]);
+      this.makeButton(text, 0, 78 - index * 112, 620, 98, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 21, owned || !affordable, V05_TOOL_ASSETS[tool.id]);
     });
     this.makeButton(MVP_TEXT["sys.shop.settings"], 0, -480, 460, 88, () => this.command({ type: "SHOW_SETTINGS" }), false, 24, false, "icon_settings");
     if (notice) this.showNotice(notice);
@@ -461,7 +597,7 @@ export class GrayboxView {
     this.makeLabel(MVP_TEXT["sys.quick.title"], 0, 555, 40, COLOR_ACCENT);
     this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 0, 505, 24, COLOR_MUTED);
     this.makeLabel(MVP_TEXT["sys.quick.today"], 0, 435, 25, COLOR_ACCENT);
-    this.makeAssetSprite(P0_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 330, 130, 130);
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 330, 130, 130);
     this.drawWareGlyph(order.id, 0, 330);
     this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), 0, 235, 34);
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: resolveText("line.in.order." + order.id + ".goal") }), 0, 165, 23, COLOR_TEXT, 650, 96);
@@ -476,19 +612,20 @@ export class GrayboxView {
     this.makeLabel(status, 0, -335, 20, COLOR_MUTED);
   }
 
-  showSettings(settings: { sound: boolean; haptics: boolean }, onBack?: () => void): void {
+  showSettings(settings: { sound: boolean; haptics: boolean }, onBack?: () => void, reducedEffects = this.reducedEffects): void {
     this.beginScreen();
     this.makeLabel(MVP_TEXT["sys.settings.title"], 0, 480, 40, COLOR_ACCENT);
-    this.makeAssetSprite("icon_settings", this.uiRoot, 0, 565, 64, 64);
+    this.makeAssetSprite("v05.ui.icon.settings", this.uiRoot, 0, 565, 64, 64);
     this.makeLabel(MVP_TEXT["sys.settings.saved"], 0, 410, 22, COLOR_MUTED);
     this.makeButton(settings.sound ? MVP_TEXT["sys.settings.sound.on"] : MVP_TEXT["sys.settings.sound.off"], 0, 250, 540, 96, () => this.command({ type: "SET_SOUND", enabled: !settings.sound }), settings.sound, 28);
     this.makeButton(settings.haptics ? MVP_TEXT["sys.settings.haptics.on"] : MVP_TEXT["sys.settings.haptics.off"], 0, 100, 540, 96, () => this.command({ type: "SET_HAPTICS", enabled: !settings.haptics }), settings.haptics, 28);
-    this.makeButton(MVP_TEXT["sys.settings.back"], 0, -160, 460, 88, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
+    this.makeButton(reducedEffects ? MVP_TEXT["sys.settings.effects.off"] : MVP_TEXT["sys.settings.effects.on"], 0, -50, 540, 96, () => { this.reducedEffects = !reducedEffects; this.command({ type: "SET_REDUCED_EFFECTS", enabled: this.reducedEffects }); }, !reducedEffects, 24);
+    this.makeButton(MVP_TEXT["sys.settings.back"], 0, -250, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
   }
 
   showOrderSelect(orders: OrderDefinition[], campaign: CampaignProgress): void {
     this.beginScreen("bg_town");
-    this.makeAssetSprite("scroll_page", this.uiRoot, 0, 40, 640, 930);
+    this.makeAssetSprite("v05.ui.card", this.uiRoot, 0, 40, 640, 930);
     this.makeAssetSprite(campaign.chapterCompleted ? "lantern_on" : "lantern_off", this.uiRoot, 275, 495, 44, 44);
     this.makeLabel(MVP_TEXT["sys.order.select"], 0, 550, 38, COLOR_ACCENT);
     this.makeLabel(
@@ -507,7 +644,7 @@ export class GrayboxView {
         price: order.basePrice,
         status: resolveText(statusId),
       });
-      this.makeButton(text, 0, 385 - index * 130, 620, 112, () => this.command({ type: "SELECT_ORDER", orderId: order.id }), unlocked && !cleared, 22, !unlocked, P0_ORDER_ASSETS[order.id]);
+      this.makeButton(text, 0, 385 - index * 130, 620, 112, () => this.command({ type: "SELECT_ORDER", orderId: order.id }), unlocked && !cleared, 22, !unlocked, V05_ORDER_ASSETS[order.id]);
     });
     this.makeButton(MVP_TEXT["sys.order.back"], 0, -335, 420, 78, () => this.command({ type: "BACK_TO_SHOP" }));
   }
@@ -515,12 +652,12 @@ export class GrayboxView {
   showOrderIntro(order: OrderDefinition, orderIndex: number): void {
     this.beginScreen();
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.title"], { index: orderIndex + 1 }), 0, 550, 38, COLOR_ACCENT);
-    this.makeLabel(resolveText("line.in.order." + order.id + ".reason"), 0, 455, 24, COLOR_TEXT, 650, 82);
-    this.makeAssetSprite(P0_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 340, 150, 150);
+    this.makeLabel(orderText(order, "reason"), 0, 455, 24, COLOR_TEXT, 650, 82);
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 340, 150, 150);
     this.drawWareGlyph(order.id, 0, 340);
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.ware"], { ware: order.name }), 0, 275, 27);
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.base"], { price: order.basePrice }), 0, 225, 24, COLOR_MUTED);
-    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: resolveText("line.in.order." + order.id + ".goal") }), 0, 160, 22, COLOR_TEXT, 650, 82);
+    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: orderText(order, "goal") }), 0, 160, 22, COLOR_TEXT, 650, 82);
     this.makeButton(MVP_TEXT["sys.order.intro.confirm"], 0, 25, 460, 86, () => this.command({ type: "CONFIRM_ORDER" }), true);
     this.makeButton(MVP_TEXT["sys.order.intro.back"], 0, -100, 420, 88, () => this.command({ type: "OPEN_ORDERS" }));
   }
@@ -530,13 +667,15 @@ export class GrayboxView {
     this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), 0, 550, 36, COLOR_ACCENT);
     this.makeLabel(MVP_TEXT["sys.tool.select"], 0, 488, 26);
     this.makeLabel(MVP_TEXT["line.out.ajin.tool.01"], 0, 440, 21, COLOR_MUTED);
+    this.makeAssetSprite(V05_ORDER_ASSETS[order.id] ?? P0_ORDER_ASSETS[order.id], this.uiRoot, -245, 500, 74, 74);
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, 245, 500, 74, 74);
     tools.forEach((tool, index) => {
       const text = formatText(MVP_TEXT["sys.tool.entry"], {
         name: tool.name,
         benefit: resolveText("tool." + tool.id + ".benefit"),
         cost: resolveText("tool." + tool.id + ".cost"),
       });
-      this.makeButton(text, 0, 310 - index * 132, 620, 116, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), false, 21, false, P0_TOOL_ASSETS[tool.id]);
+      this.makeButton(text, 0, 310 - index * 132, 620, 116, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), false, 21, false, V05_TOOL_ASSETS[tool.id]);
     });
     const noneY = tools.length > 0 ? 310 - tools.length * 132 : 300;
     this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 460, 82, () => this.command({ type: "SELECT_TOOL" }), true);
@@ -568,8 +707,8 @@ export class GrayboxView {
   showChoice(cards: ModifierCardDefinition[], timeoutMs: number): void {
     this.clearUI();
     this.mode = "choice";
-    this.currentBackgroundId = "bg_shop";
-    this.makeAssetSprite("scroll_page", this.uiRoot, 0, 35, 650, 930);
+    this.currentBackgroundId = "v05.bg.shop";
+    this.makeAssetSprite("v05.ui.card", this.uiRoot, 0, 35, 650, 930);
     this.drawBackground();
     this.makeLabel(cards.length >= 4 ? MVP_TEXT["sys.choice.titleFour"] : MVP_TEXT["sys.choice.title"], 0, 520, 36, COLOR_ACCENT);
     this.makeLabel(MVP_TEXT["line.in.card.hint"], 0, 460, 23, COLOR_MUTED);
@@ -578,10 +717,10 @@ export class GrayboxView {
     const spacing = cards.length >= 4 ? 140 : 185;
     cards.forEach((card, index) => {
       const text = card.name + "\n" + card.benefit + "｜" + card.cost;
-      this.makeButton(text, 0, top - index * spacing, 620, cards.length >= 4 ? 120 : 154, () => this.command({ type: "CHOOSE_CARD", cardId: card.id }), index === 0, 22, false, P0_CARD_ASSETS[card.id]);
+      this.makeButton(text, 0, top - index * spacing, 620, cards.length >= 4 ? 120 : 154, () => this.command({ type: "CHOOSE_CARD", cardId: card.id }), index === 0, 22, false, V05_CARD_ASSETS[card.id]);
     });
-    this.choiceCountdown = this.makeLabel("", 0, -430, 22, COLOR_MUTED);
-    this.setChoiceCountdown(timeoutMs);
+    this.choiceCountdown = null;
+    this.makeLabel(MVP_TEXT["sys.choice.manual"], 0, -430, 22, COLOR_ACCENT);
   }
 
   setChoiceCountdown(timeoutMs: number): void {
@@ -615,9 +754,9 @@ export class GrayboxView {
     this.makeLabel(result.result === "fail" ? MVP_TEXT["sys.result.fail"] : MVP_TEXT["sys.result.clear"], 0, 540, 40, COLOR_ACCENT);
     this.makeLabel(formatText(MVP_TEXT["sys.result.grade"], { ware: order.name, grade: GRADE_NAMES[result.grade], score: result.score }), 0, 465, 30);
     this.makeLabel(formatText(MVP_TEXT["sys.result.price"], { price: result.price }), 0, 395, 29);
-    this.makeAssetSprite(P0_GRADE_ASSETS[result.grade], this.uiRoot, -240, 465, 84, 84);
+    this.makeAssetSprite(V05_GRADE_ASSETS[result.grade], this.uiRoot, -240, 465, 84, 84);
     this.drawWareGlyph(order.id, 0, 335, 100);
-    this.makeAssetSprite(P0_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 150, 120, 120);
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 150, 120, 120);
     this.makeLabel(formatText(MVP_TEXT["sys.result.reasons"], { reasons: result.reasons.join("｜") }), 0, 285, 19, COLOR_MUTED, 650, 130);
     const epilogueId = result.result === "fail"
       ? "line.in.order." + order.id + ".aftermath"
@@ -630,14 +769,14 @@ export class GrayboxView {
       this.makeLabel(MVP_TEXT["sys.result.bondUnlocked"], 0, -35, 21, COLOR_ACCENT, 650, 64);
       this.makeAssetSprite("bond_shangyuan", this.uiRoot, 245, -35, 58, 58);
     }
-    this.makeButton(MVP_TEXT["sys.result.replay"], 0, -190, 460, 88, () => this.command({ type: "REPLAY_ORDER" }), true, 26);
-    this.makeButton(MVP_TEXT["sys.result.share"], 0, -295, 460, 88, () => this.command({ type: "SHARE_RESULT" }), false, 24);
-    this.makeButton(MVP_TEXT["sys.result.return"], 0, -400, 460, 88, () => this.command({ type: "RETURN_TO_SHOP" }), false, 24);
+    this.makeButton(MVP_TEXT["sys.result.checkout"], 0, -190, 460, 96, () => this.command({ type: "CHECKOUT" }), true, 25);
+    this.makeButton(MVP_TEXT["sys.result.share"], 0, -305, 460, 96, () => this.command({ type: "SHARE_RESULT" }), false, 24, false, "v05.ui.icon.share");
+    this.makeButton(MVP_TEXT["sys.result.return"], 0, -420, 460, 96, () => this.command({ type: "RETURN_TO_SHOP" }), false, 24);
   }
 
   showCodex(entries: GrayboxCodexEntry[], bondActive: boolean, onBack?: () => void): void {
     this.beginScreen("bg_town");
-    this.makeAssetSprite("scroll_page", this.uiRoot, 0, 40, 640, 930);
+    this.makeAssetSprite("v05.ui.card", this.uiRoot, 0, 40, 640, 930);
     this.makeLabel(MVP_TEXT["sys.codex.title"], 0, 550, 40, COLOR_ACCENT);
     const discovered = entries.filter((entry) => entry.clears + entry.fails > 0).length;
     this.makeLabel(formatText(MVP_TEXT["sys.codex.summary"], { discovered, total: entries.length }), 0, 490, 23, COLOR_MUTED);
@@ -654,6 +793,30 @@ export class GrayboxView {
     this.makeButton(MVP_TEXT["sys.codex.back"], 0, -455, 420, 88, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
   }
 
+  showCodexV05(entries: GrayboxCodexEntry[], sets: GrayboxCodexSetView[], selectedSkin: string, onBack?: () => void): void {
+    this.beginScreen("v05.bg.town");
+    this.makeLabel(MVP_TEXT["sys.codex.title"], 0, 550, 38, COLOR_ACCENT);
+    const discovered = entries.filter((entry) => entry.clears + entry.fails > 0).length;
+    this.makeLabel(formatText(MVP_TEXT["sys.codex.summary"], { discovered, total: entries.length }), 0, 495, 22, COLOR_MUTED);
+    entries.slice(0, 25).forEach((entry, index) => {
+      const col = index % 5;
+      const row = Math.floor(index / 5);
+      const found = entry.clears + entry.fails > 0;
+      const state = !found ? "locked" : entry.highestRarity === "mythic" ? "mythic" : "discovered";
+      const ware = entry.wareId ? V05_ORDER_ASSETS[entry.wareId] ?? P0_ORDER_ASSETS[entry.wareId] : undefined;
+      this.makeButton(entry.highestRarity ? RARITY_NAMES[entry.highestRarity] : "?", -244 + col * 122, 365 - row * 104, 110, 96, () => undefined, false, 16, true, ware, "v05.ui.codex." + state);
+    });
+    this.makeLabel(MVP_TEXT["sys.codex.sets"], 0, -185, 25, COLOR_ACCENT);
+    sets.slice(0, 3).forEach((set, index) => {
+      const y = -265 - index * 92;
+      this.makeButton(formatText(MVP_TEXT["sys.codex.setEntry"], { name: set.name, reward: set.reward }), 0, y, 620, 84, () => {
+        if (set.unlocked && SET_SKIN_IDS[set.id]) this.command({ type: "SELECT_SKIN", skinId: SET_SKIN_IDS[set.id] });
+      }, set.unlocked, 19, !set.unlocked, index === 0 ? "v05.set.shangyuan" : index === 1 ? "v05.set.liujin" : "v05.set.buxi", "v05.ui.tool." + (set.unlocked ? "selected" : "locked"));
+    });
+    this.makeLabel(formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(selectedSkin) }), 0, -535, 19, COLOR_MUTED);
+    this.makeButton(MVP_TEXT["sys.codex.back"], 0, -590, 420, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true, 23, false, "v05.ui.icon.back");
+  }
+
   showError(message: string): void {
     this.beginScreen();
     this.makeLabel(MVP_TEXT["sys.error.title"], 0, 480, 40, COLOR_ACCENT);
@@ -661,8 +824,24 @@ export class GrayboxView {
   }
 
   render(snapshot: SimulationSnapshot, renderState: GrayboxRenderState): void {
+    if (this.hitStopFrames > 0 && this.lastSnapshot && this.lastRenderState) {
+      snapshot = this.lastSnapshot;
+      renderState = this.lastRenderState;
+    } else {
+      this.lastSnapshot = snapshot;
+      this.lastRenderState = renderState;
+    }
+    const v = snapshot as SimulationSnapshot & {
+      rarity?: DailyOrderView["rarity"]; skinId?: string; coreHp?: number; coreMaxHp?: number;
+      coreDefeated?: boolean; bumpers?: number; shieldsRemaining?: number;
+    };
+    if (v.coreDefeated && !this.finisherTriggered) {
+      this.finisherTriggered = true;
+      this.finisherMs = this.reducedEffects ? 0 : 400;
+      this.addShake(0.16, 6);
+    }
     const g = this.graphics;
-    this.currentBackgroundId = this.bossMaxHp(snapshot) > 0 ? "bg_boss" : "bg_gameplay";
+    this.currentBackgroundId = "v05.bg.battle";
     this.drawBackground();
     this.overdriveActive = Boolean(snapshot.overdriveActive);
     const phase = this.bossPhase(snapshot);
@@ -673,28 +852,31 @@ export class GrayboxView {
       }
       this.lastBossPhase = phase;
     }
+    this.drawWareBlueprint(snapshot.orderId);
     this.updateTrails(renderState.balls);
     this.drawTrails();
     const seenBricks = new Set<string>();
     for (const brick of renderState.bricks) {
-      if (!brick.alive) continue;
+      if (!brick.alive || brick.type === "core") continue;
       seenBricks.add(brick.id);
-      const sprite = this.dynamicSprite(this.brickSprites, brick.id, P0_BRICK_ASSETS[brick.type]);
-      const flash = this.brickFlashes.get(brick.id) ?? 0;
-      if (this.setAssetSprite(sprite, P0_BRICK_ASSETS[brick.type], brick.x, brick.y, brick.width, brick.height, this.brickRevealAlpha(snapshot))) {
-        if (sprite && flash > 0) sprite.color = new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot)));
-        continue;
-      }
-      this.drawBrick(brick, this.brickRevealAlpha(snapshot));
+      this.drawV05Brick(brick, snapshot);
+    }
+    for (const bumper of renderState.bumpers ?? []) {
+      if (!bumper.alive || seenBricks.has(bumper.id)) continue;
+      seenBricks.add(bumper.id);
+      this.drawV05Brick(bumper, snapshot);
     }
     this.pruneDynamicSprites(this.brickSprites, seenBricks);
+    this.drawV05Core(renderState.core ?? renderState.bricks.find((brick) => brick.alive && brick.type === "core") ?? null, v);
     this.drawParticles();
-    this.drawPaddle(renderState, snapshot.activeBuffs.shieldCharges);
+    this.drawPaddle(renderState, snapshot.activeBuffs.shieldCharges, v.skinId);
     const seenBalls = new Set<string | number>();
     for (const ball of renderState.balls) {
       seenBalls.add(ball.id);
-      const sprite = this.dynamicSprite(this.ballSprites, ball.id, "ball_ember");
-      if (!this.setAssetSprite(sprite, "ball_ember", ball.x, ball.y, ball.radius * 3.2, ball.radius * 3.2)) this.drawBall(ball.x, ball.y, ball.radius, this.overdriveActive);
+      const sprite = this.dynamicAnimationSprite(this.ballSprites, ball.id, "A01");
+      const movingFrame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A01) % 2 + 2;
+      const frame = this.ballSquashMs > 0 ? 4 : movingFrame;
+      if (!this.setAnimationSprite(sprite, "A01", frame, ball.x, ball.y, ball.radius * 3.2, ball.radius * 3.2)) this.drawBall(ball.x, ball.y, ball.radius, this.overdriveActive);
     }
     this.pruneDynamicSprites(this.ballSprites, seenBalls);
     const seenDrops = new Set<string | number>();
@@ -707,11 +889,56 @@ export class GrayboxView {
     this.pruneDynamicSprites(this.dropSprites, seenDrops);
     this.drawHudBars(snapshot);
     this.updateHud(snapshot);
-    // Keep shake bounded even when render runs without tick (legacy callers/probes).
     if (this.shakeTime <= 0) this.graphicsNode.setPosition(0, 0, 0);
   }
 
-  private dynamicSprite<K extends string | number>(map: Map<K, Sprite>, key: K, id: P0ResourceId): Sprite | null {
+  private drawV05Brick(brick: GrayboxRenderBrick, snapshot: SimulationSnapshot): void {
+    const groups: Record<GrayboxRenderBrick["type"], string> = { normal: "A04", heavy: "A05", rule: "A06", eye: "A07", rebound: "A08", shield: "A10", core: "A09" };
+    const group = groups[brick.type];
+    const sprite = this.dynamicAnimationSprite(this.brickSprites, brick.id, group);
+    let frame = 0;
+    if (brick.type === "heavy") frame = brick.hp < brick.maxHp ? (brick.hp <= 1 ? 2 : 1) : 0;
+    else if (brick.type === "eye") frame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A07) % 4;
+    else if (brick.type === "rebound") frame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A08) % 3;
+    else if (brick.type === "shield") frame = brick.hp < brick.maxHp ? 3 + Math.min(2, brick.maxHp - brick.hp) : Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A10) % 3;
+    const flash = this.brickFlashes.get(brick.id) ?? 0;
+    if (this.setAnimationSprite(sprite, group, frame, brick.x, brick.y, brick.width, brick.height, this.brickRevealAlpha(snapshot))) {
+      if (sprite && flash > 0) sprite.color = new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot)));
+      return;
+    }
+    this.drawBrick(brick, this.brickRevealAlpha(snapshot));
+  }
+
+  private drawV05Core(core: GrayboxRenderBrick | null, snapshot: { coreHp?: number; coreMaxHp?: number; coreDefeated?: boolean }): void {
+    if (!core) { if (this.coreSprite) this.coreSprite.node.active = false; return; }
+    if (!this.coreSprite && this.assets.getAnimationFrames("A09").length > 0) this.coreSprite = this.makeAssetSprite("v05.A09.0", this.graphicsNode, 0, 0, 1, 1);
+    if (this.coreSprite) this.coreSprite.node.active = true;
+    const ratio = snapshot.coreMaxHp ? clamp01((snapshot.coreHp ?? 0) / snapshot.coreMaxHp) : clamp01(core.hp / Math.max(1, core.maxHp));
+    let frame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A09) % 4;
+    if (snapshot.coreDefeated) frame = this.finisherMs > 0 ? 10 + (Math.floor(this.finisherMs / 70) % 2) : 11;
+    else if (ratio <= 0.25) frame = 8 + (Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A09) % 2);
+    else if (ratio <= 0.5) frame = 5 + (Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A09) % 3);
+    if (!this.setAnimationSprite(this.coreSprite, "A09", frame, core.x, core.y, core.width, core.height)) this.drawBrick(core, 1);
+  }
+
+  private drawWareBlueprint(orderId: string | null): void {
+    const index = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"].indexOf(orderId ?? "");
+    if (index < 0) { if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = false; return; }
+    if (!this.wareBlueprintSprite && this.assets.getAnimationFrames("A11").length > 0) this.wareBlueprintSprite = this.makeAssetSprite("v05.A11.0", this.graphicsNode, 0, 0, 1, 1);
+    if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = true;
+    this.setAnimationSprite(this.wareBlueprintSprite, "A11", index, 0, 330, 150, 150, 0.16);
+  }
+
+  private dynamicAnimationSprite<K extends string | number>(map: Map<K, Sprite>, key: K, group: string): Sprite | null {
+    if (this.assets.getAnimationFrames(group).length === 0) return null;
+    const existing = map.get(key);
+    if (existing) return existing;
+    const sprite = this.makeAssetSprite("v05." + group + ".0", this.graphicsNode, 0, 0, 1, 1);
+    map.set(key, sprite);
+    return sprite;
+  }
+
+  private dynamicSprite<K extends string | number>(map: Map<K, Sprite>, key: K, id: string): Sprite | null {
     if (!this.assets.getSprite(id)) return null;
     const existing = map.get(key);
     if (existing) return existing;
@@ -763,7 +990,7 @@ export class GrayboxView {
     }
     const flash = this.brickFlashes.get(brick.id) ?? 0;
     if (flash > 0) {
-      g.fillColor = new Color(255, 255, 246, Math.round(235 * flash / 0.11 * revealAlpha));
+      g.fillColor = new Color(255, 255, 246, Math.round((this.reducedEffects ? 120 : 235) * flash / 0.11 * revealAlpha));
       g.roundRect(x + 2, y + 2, brick.width - 4, brick.height - 4, 5); g.fill();
     }
     if (brick.hp < brick.maxHp) this.drawCracks(brick, x, y);
@@ -792,9 +1019,22 @@ export class GrayboxView {
     }
   }
 
-  private drawPaddle(state: GrayboxRenderState, shieldCharges: number): void {
-    if (!this.paddleSprite && this.assets.getSprite("paddle_old_tongs")) this.paddleSprite = this.makeAssetSprite("paddle_old_tongs", this.graphicsNode, 0, 0, 1, 1);
-    if (this.setAssetSprite(this.paddleSprite, "paddle_old_tongs", state.paddleX, state.paddleY, state.paddleWidth, 48)) return;
+  private drawPaddle(state: GrayboxRenderState, shieldCharges: number, skinId?: string): void {
+    const skinned = Boolean(skinId && skinId !== "default");
+    const skinIndex = skinId === "undying-heart" ? 2 : skinId === "liquid-gold" ? 1 : 0;
+    const group = skinned ? "A03" : "A02";
+    if (!this.paddleSprite && this.assets.getAnimationFrames(group).length > 0) this.paddleSprite = this.makeAssetSprite("v05." + group + ".0", this.graphicsNode, 0, 0, 1, 1);
+    const displayWidth = state.paddleWidth * 256 / V05_PADDLE_COLLISION_RECT[2];
+    const displayHeight = displayWidth * 128 / 256;
+    const brassCenterFromBottom = 1 - (V05_PADDLE_COLLISION_RECT[1] + V05_PADDLE_COLLISION_RECT[3] / 2) / 128;
+    const displayY = state.paddleY - (brassCenterFromBottom - 0.5) * displayHeight;
+    let frame = skinIndex > 0 ? skinIndex : Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A02) % 2;
+    if (!skinned && Math.abs(state.paddleX - this.lastPaddleX) > 0.5) frame = state.paddleX < this.lastPaddleX ? 2 : 3;
+    if (!skinned && this.paddleFlash > 0) frame = 4;
+    else if (!skinned && shieldCharges > 0) frame = 5;
+    else if (!skinned && this.overdriveActive) frame = 6;
+    this.lastPaddleX = state.paddleX;
+    if (this.setAnimationSprite(this.paddleSprite, group, frame, state.paddleX, displayY, displayWidth, displayHeight)) return;
     const g = this.graphics;
     const x = state.paddleX - state.paddleWidth / 2;
     const y = state.paddleY - 12;
@@ -874,7 +1114,8 @@ export class GrayboxView {
   private drawTrails(): void {
     const g = this.graphics;
     for (const points of this.trails.values()) {
-      for (let i = 1; i < points.length; i++) {
+      const start = this.reducedEffects ? Math.max(1, points.length - 3) : 1;
+      for (let i = start; i < points.length; i++) {
         const alpha = Math.round((i / points.length) * (this.overdriveActive ? 155 : 90));
         g.strokeColor = this.overdriveActive ? new Color(255, 250, 224, alpha) : new Color(245, 158, 54, alpha);
         g.lineWidth = 2 + (i / points.length) * 7;
@@ -912,10 +1153,11 @@ export class GrayboxView {
       g.fillColor = this.overdriveActive ? COLOR_RED : COLOR_HEAT; g.roundRect(-180, 518, Math.max(12, 360 * heat), 12, 6); g.fill();
       g.fillColor = withAlpha(COLOR_HOT, 0.75); g.roundRect(-176, 522, Math.max(6, 352 * heat), 3, 2); g.fill();
     }
-    const progress = clamp01(snapshot.progress);
+    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number };
+    const progress = v.coreMaxHp ? clamp01(1 - (v.coreHp ?? 0) / v.coreMaxHp) : clamp01(snapshot.progress);
     if (this.progressSprite) {
       const width = Math.max(0, 360 * progress);
-      this.setAssetSprite(this.progressSprite, "progress_fill", -180 + width / 2, 408.5, width, 9);
+      this.setAssetSprite(this.progressSprite, "v05.ui.coreProgress", -180 + width / 2, 408.5, width, 9);
       this.progressSprite.node.active = width > 0;
     }
     g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 404, 360, 9, 5); g.fill();
@@ -928,20 +1170,15 @@ export class GrayboxView {
       g.fillColor = entry.color; g.roundRect(x, -383, 14, 14, 4); g.fill();
       g.fillColor = withAlpha(COLOR_HOT, 0.75); g.fillRect(x + 2, -381, 10, 3);
     });
-    const maxHp = this.bossMaxHp(snapshot);
-    if (maxHp > 0) {
-      const ratio = clamp01(this.bossHp(snapshot) / maxHp);
-      g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 518, 360, 12, 6); g.fill();
-      if (ratio > 0) { g.fillColor = COLOR_RED; g.roundRect(-180, 518, Math.max(12, 360 * ratio), 12, 6); g.fill(); }
-    }
+
   }
 
   private ensureHud(snapshot: SimulationSnapshot): void {
     if (this.hudLabels.length >= 9) return;
-    this.makeAssetSprite("hud_frame", this.uiRoot, 0, 548, 660, 122);
-    this.makeAssetSprite("icon_fire", this.uiRoot, -245, 490, 30, 30);
-    this.makeAssetSprite("icon_coin", this.uiRoot, -245, 590, 30, 30);
-    this.progressSprite = this.makeAssetSprite("progress_fill", this.graphicsNode, 0, 408.5, 1, 9);
+    this.makeAssetSprite("v05.ui.panel", this.uiRoot, 0, 548, 660, 122);
+    this.makeAssetSprite("v05.ui.icon.fire", this.uiRoot, -245, 490, 30, 30);
+    this.makeAssetSprite("v05.ui.icon.coin", this.uiRoot, -245, 590, 30, 30);
+    this.progressSprite = this.makeAssetSprite("v05.ui.coreProgress", this.graphicsNode, 0, 408.5, 1, 9);
     this.hudLabels = [
       this.makeLabel("", 0, 590, 28, COLOR_ACCENT),
       this.makeLabel("", 0, 555, 21, COLOR_MUTED),
@@ -960,17 +1197,16 @@ export class GrayboxView {
     if (this.hudLabels.length < 9) return;
     const maxHp = this.bossMaxHp(snapshot);
     this.hudLabels[0].string = formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" });
-    this.hudLabels[1].string = maxHp > 0
-      ? this.bossPhase(snapshot) === 2 ? MVP_TEXT["sys.boss.phase2"] : MVP_TEXT["sys.boss.phase1"]
+    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number; skinId?: string };
+    this.hudLabels[1].string = v.coreMaxHp
+      ? formatText(MVP_TEXT["sys.round.core"], { hp: v.coreHp ?? 0, max: v.coreMaxHp })
       : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft));
     this.hudLabels[2].string = snapshot.overdriveActive
       ? formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
       : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) });
-    this.hudLabels[3].string = maxHp > 0
-      ? formatText(MVP_TEXT["sys.boss.hp"], { hp: this.bossHp(snapshot), max: maxHp })
-      : formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) });
-    this.hudLabels[4].string = formatText(MVP_TEXT["sys.round.progress"], { progress: Math.round(clamp01(snapshot.progress) * 100), remaining: snapshot.bricksRemaining });
-    this.hudLabels[6].string = formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo });
+    this.hudLabels[3].string = formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) }) + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : "");
+    this.hudLabels[4].string = formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining });
+    this.hudLabels[6].string = formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }) + (v.skinId ? " · " + formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : "");
     const buffs: string[] = [];
     if (snapshot.activeBuffs.slowRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.slow"], { seconds: Math.ceil(snapshot.activeBuffs.slowRemainingMs / 1000) }));
     if (snapshot.activeBuffs.wideRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.wide"], { seconds: Math.ceil(snapshot.activeBuffs.wideRemainingMs / 1000) }));
@@ -986,11 +1222,11 @@ export class GrayboxView {
   private bossHp(snapshot: SimulationSnapshot): number { return snapshot.bossHp ?? 0; }
   private bossMaxHp(snapshot: SimulationSnapshot): number { return snapshot.bossMaxHp ?? 0; }
 
-  private beginScreen(backgroundId: P0ResourceId = "bg_shop"): void {
+  private beginScreen(backgroundId = "v05.bg.shop"): void {
     this.clearUI();
     this.mode = "screen";
     this.currentBackgroundId = backgroundId;
-    this.makeAssetSprite("panel_frame", this.uiRoot, 0, 0, 660, 1140);
+    this.makeAssetSprite("v05.ui.panel", this.uiRoot, 0, 0, 660, 1140);
     this.drawBackground();
   }
 
@@ -1019,6 +1255,9 @@ export class GrayboxView {
     if (this.progressSprite) this.progressSprite.node.removeFromParent();
     this.paddleSprite = null;
     this.progressSprite = null;
+    this.coreSprite = null;
+    this.wareBlueprintSprite = null;
+    this.finisherTriggered = false;
   }
 
   private drawBackground(): void {
@@ -1029,7 +1268,7 @@ export class GrayboxView {
     this.backgroundSprite.node.active = Boolean(background);
     const bossFrame = this.assets.getSprite("boss_bell");
     this.bossBackdropSprite.spriteFrame = bossFrame;
-    this.bossBackdropSprite.node.active = Boolean(background) && this.currentBackgroundId === "bg_boss";
+    this.bossBackdropSprite.node.active = Boolean(background) && this.currentBackgroundId === "v05.bg.battle";
     if (background) return;
     g.fillColor = COLOR_BG;
     g.fillRect(-360, -640, 720, 1280);
@@ -1091,6 +1330,7 @@ export class GrayboxView {
   }
 
   private emitParticles(x: number, y: number, count: number, color: Color, shard: boolean, speed: number): void {
+    if (this.reducedEffects) count = Math.ceil(count / 2);
     let emitted = 0;
     for (const particle of this.particles) {
       if (particle.active) continue;
@@ -1121,6 +1361,7 @@ export class GrayboxView {
   }
 
   private addShake(duration: number, strength: number): void {
+    if (this.reducedEffects) strength *= 0.5;
     if (duration >= this.shakeDuration) { this.shakeDuration = duration; this.shakeStrength = strength; }
     this.shakeTime = Math.max(this.shakeTime, duration);
   }
@@ -1136,7 +1377,7 @@ export class GrayboxView {
   }
 
   private drawWareGlyph(orderId: string, x: number, y: number, size = 150): void {
-    const sprite = this.makeAssetSprite(P0_ORDER_ASSETS[orderId], this.uiRoot, x, y, size, size);
+    const sprite = this.makeAssetSprite(V05_ORDER_ASSETS[orderId] ?? P0_ORDER_ASSETS[orderId], this.uiRoot, x, y, size, size);
     if (sprite.spriteFrame) return;
     const g = this.graphics;
     g.strokeColor = COLOR_ACCENT;
@@ -1182,7 +1423,7 @@ export class GrayboxView {
     return label;
   }
 
-  private makeButton(text: string, x: number, y: number, width: number, height: number, onClick: () => void, accent = false, fontSize = 24, disabled = false, iconId?: P0ResourceId): Node {
+  private makeButton(text: string, x: number, y: number, width: number, height: number, onClick: () => void, accent = false, fontSize = 24, disabled = false, iconId?: string, backgroundId?: string): Node {
     height = Math.max(MIN_BUTTON_HEIGHT, height);
     const node = new Node("Button");
     node.parent = this.uiRoot;
@@ -1190,7 +1431,8 @@ export class GrayboxView {
     const ut = node.addComponent(UITransform);
     ut.contentSize = new Size(width, height);
     const g = node.addComponent(Graphics);
-    const sprite = this.makeAssetSprite(accent ? "button_primary" : "button_secondary", node, 0, 0, width, height);
+    const resolvedBackground = backgroundId ?? (accent ? "v05.ui.button.primary" : "v05.ui.button.secondary");
+    const sprite = this.makeAssetSprite(resolvedBackground, node, 0, 0, width, height);
     const iconSize = Math.min(64, height - 24);
     if (iconId) this.makeAssetSprite(iconId, node, -width / 2 + 24 + iconSize / 2, 0, iconSize, iconSize);
     const labelNode = new Node("ButtonLabel");
@@ -1206,7 +1448,7 @@ export class GrayboxView {
     label.verticalAlign = Label.VerticalAlign.CENTER;
     label.overflow = Label.Overflow.SHRINK;
     label.font = this.assets.getFont(fontSize >= 34 ? "font.title" : "font.body");
-    const button: PressableButton = { node, sprite, label, width, height, accent, disabled, pressed: false, pointerId: null };
+    const button: PressableButton = { node, backgroundId: resolvedBackground, sprite, label, width, height, accent, disabled, pressed: false, pointerId: null };
     this.buttons.set(node, button);
     this.paintButton(button);
     if (!disabled) {
@@ -1234,7 +1476,8 @@ export class GrayboxView {
     const g = button.node.getComponent(Graphics);
     if (!g) return;
     const { width, height, disabled, accent, pressed, sprite } = button;
-    const frame = this.assets.getSprite(accent ? "button_primary" : "button_secondary");
+    const stateId = this.buttonStateId(button.backgroundId, pressed, disabled);
+    const frame = this.assets.getSprite(stateId);
     if (sprite) {
       sprite.spriteFrame = frame;
       sprite.node.active = Boolean(frame);
@@ -1257,6 +1500,15 @@ export class GrayboxView {
       g.roundRect(-width / 2 + 9, height / 2 - 10 + (pressed ? 3 : 0), width - 18, 4, 2); g.fill();
     }
     button.label.node.setPosition(button.label.node.position.x, pressed ? -2 : 0, 0);
+  }
+
+  private buttonStateId(id: string, pressed: boolean, disabled: boolean): string {
+    if (id.startsWith("v05.ui.button.")) {
+      if (disabled) return id + ".disabled";
+      if (pressed) return id + ".pressed";
+      return id;
+    }
+    return id;
   }
 
   private setButtonPressed(button: PressableButton, pressed: boolean): void {

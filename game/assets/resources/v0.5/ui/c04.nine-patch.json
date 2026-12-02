@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "C04",
+  "image": "c04.png",
+  "width": 720,
+  "height": 180,
+  "stretch": [
+    24,
+    24,
+    696,
+    156
+  ],
+  "content": [
+    24,
+    24,
+    696,
+    156
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

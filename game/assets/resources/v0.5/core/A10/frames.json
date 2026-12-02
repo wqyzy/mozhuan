@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "A10",
+  "name": "Boss护盾",
+  "seed": 20261212,
+  "nativeSize": [
+    64,
+    64
+  ],
+  "frameSize": [
+    128,
+    128
+  ],
+  "columns": 6,
+  "rows": 1,
+  "frameCount": 6,
+  "sheet": "A10/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "完整_A",
+      "durationMs": 140,
+      "file": "A10/frames/frame_00_完整_A.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "seed": 20261212
+    },
+    {
+      "index": 1,
+      "label": "完整_B",
+      "durationMs": 140,
+      "file": "A10/frames/frame_01_完整_B.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "seed": 20262221
+    },
+    {
+      "index": 2,
+      "label": "完整_C",
+      "durationMs": 140,
+      "file": "A10/frames/frame_02_完整_C.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "seed": 20263230
+    },
+    {
+      "index": 3,
+      "label": "接缝开裂",
+      "durationMs": 140,
+      "file": "A10/frames/frame_03_接缝开裂.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "seed": 20264239
+    },
+    {
+      "index": 4,
+      "label": "破盾",
+      "durationMs": 140,
+      "file": "A10/frames/frame_04_破盾.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "seed": 20265248
+    },
+    {
+      "index": 5,
+      "label": "消散",
+      "durationMs": 140,
+      "file": "A10/frames/frame_05_消散.png",
+      "rect": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "seed": 20266257
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

@@ -1,10 +1,21 @@
-import { assetManager, Font, resources, SpriteFrame, Texture2D, type Asset, type Constructor } from "cc";
-import { P0_FONT_IDS, P0_RESOURCE_PATHS, type P0ResourceId } from "../data/asset-manifest";
+import { assetManager, Font, SpriteFrame, Texture2D, type Asset, type Constructor } from "cc";
 
-function loadResource<T extends Asset>(path: string, type: Constructor<T>): Promise<T | null> {
+interface AssetBundleLike {
+  load<T extends Asset>(path: string, type: Constructor<T>, onProgress: (completed: number, total: number) => void, onComplete: (error: Error | null, data: T | null) => void): void;
+}
+import {
+  P0_FONT_IDS,
+  P0_RESOURCE_PATHS,
+  V05_ANIMATION_FRAMES,
+  V05_FALLBACK_SPRITES,
+  V05_RESOURCE_PATHS,
+  type P0ResourceId,
+} from "../data/asset-manifest";
+
+function loadResource<T extends Asset>(bundle: AssetBundleLike, path: string, type: Constructor<T>): Promise<T | null> {
   return new Promise((resolve) => {
     try {
-      resources.load(path, type, () => {}, (error: Error | null, data) => {
+      bundle.load(path, type, () => {}, (error: Error | null, data: T | null) => {
         const asset = data as T | null;
         if (error || !asset) {
           console.warn("[FurnaceFire] asset unavailable: " + path + (error ? " (" + error.message + ")" : ""));
@@ -20,7 +31,15 @@ function loadResource<T extends Asset>(path: string, type: Constructor<T>): Prom
   });
 }
 
-/** Fail-soft resource cache. A missing asset never rejects view initialization. */
+const ANIMATION_FALLBACK: Readonly<Record<string, P0ResourceId>> = {
+  A01: "ball_ember", A02: "paddle_old_tongs", A03: "paddle_old_tongs",
+  A04: "brick_normal", A05: "brick_heavy", A06: "brick_rule", A07: "brick_eye",
+  A08: "boss_shield", A09: "boss_core", A10: "boss_shield",
+  B01: "particle_spark", B02: "particle_smoke", B03: "particle_spark", B04: "ball_ember",
+  B05: "particle_spark", B06: "particle_spark", B07: "particle_spark",
+};
+
+/** Fail-soft v0.5 + P0 cache. Missing assets never reject view initialization. */
 export class AssetCatalog {
   private readonly sprites = new Map<string, SpriteFrame | null>();
   private readonly fonts = new Map<string, Font | null>();
@@ -34,34 +53,52 @@ export class AssetCatalog {
   }
 
   private async loadResources(): Promise<void> {
+    let bundle: AssetBundleLike | null = null;
+    let prefix = "";
     await new Promise<void>((resolve) => {
       try {
-        assetManager.loadBundle("resources", (error) => {
-          if (error) console.warn("[FurnaceFire] resources bundle load failed: " + error.message);
+        assetManager.loadBundle("v05", (error, loaded) => {
+          if (!error && loaded) bundle = loaded;
           resolve();
         });
-      } catch (error) {
-        console.warn("[FurnaceFire] resources bundle load threw: " + (error instanceof Error ? error.message : String(error)));
+      } catch {
         resolve();
       }
     });
-    const jobs: Array<{ id: string; promise: Promise<unknown> }> = [];
-    for (const id of Object.keys(P0_RESOURCE_PATHS) as P0ResourceId[]) {
-      const path = P0_RESOURCE_PATHS[id];
-      if (P0_FONT_IDS.indexOf(id) >= 0) {
-        jobs.push({ id, promise: loadResource<Font>(path, Font).then((font) => {
-          this.fonts.set(id, font);
-          if (!font) this.failures.add(id);
-        }) });
-      } else {
-        jobs.push({ id, promise: loadResource<Texture2D>(path + "/texture", Texture2D).then((asset) => {
-          const frame = this.toSpriteFrame(asset);
-          this.sprites.set(id, frame);
-          if (!frame) this.failures.add(id);
-        }) });
-      }
+    if (!bundle) {
+      await new Promise<void>((resolve) => {
+        try {
+          assetManager.loadBundle("resources", (error, loaded) => {
+            if (error) console.warn("[FurnaceFire] resources bundle load failed: " + error.message);
+            bundle = loaded ?? null;
+            prefix = "v0.5/";
+            resolve();
+          });
+        } catch (error) {
+          console.warn("[FurnaceFire] resources bundle load threw: " + (error instanceof Error ? error.message : String(error)));
+          resolve();
+        }
+      });
     }
-    await Promise.all(jobs.map((job) => job.promise));
+    const activeBundle = bundle;
+    if (!activeBundle) return;
+    const jobs: Array<Promise<void>> = [];
+    for (const id of Object.keys(V05_RESOURCE_PATHS)) {
+      const path = prefix + V05_RESOURCE_PATHS[id].replace(/^v0\.5\//, "");
+      if (id === "v05.font.body" || id === "v05.font.title") jobs.push(loadResource<Font>(activeBundle, path, Font).then((font) => this.storeFont(id, font)));
+      else jobs.push(loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => frame ? this.storeSprite(id, frame) : loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((asset) => this.storeSprite(id, this.toSpriteFrame(asset)))));
+    }
+    for (let index = 0; index < jobs.length; index += 24) await Promise.all(jobs.slice(index, index + 24));
+  }
+
+  private storeSprite(id: string, frame: SpriteFrame | null): void {
+    this.sprites.set(id, frame);
+    if (!frame) this.failures.add(id);
+  }
+
+  private storeFont(id: string, font: Font | null): void {
+    this.fonts.set(id, font);
+    if (!font) this.failures.add(id);
   }
 
   private toSpriteFrame(asset: SpriteFrame | Texture2D | null): SpriteFrame | null {
@@ -77,17 +114,42 @@ export class AssetCatalog {
 
   getSprite(id: string | null | undefined): SpriteFrame | null {
     if (!id) return null;
-    if (this.sprites.has(id)) return this.sprites.get(id) ?? null;
-    const pending = this.pending;
-    if (pending) {
-      // The completion pass in GrayboxView binds placeholders after loadAll resolves.
-      return null;
+    if (this.sprites.has(id)) {
+      const frame = this.sprites.get(id) ?? null;
+      if (frame) return frame;
     }
-    return null;
+    const baseId = id.replace(/\.(pressed|disabled)$/, "");
+    if (baseId !== id) {
+      const base = this.sprites.get(baseId) ?? null;
+      if (base) return base;
+    }
+    const fallback = V05_FALLBACK_SPRITES[id] ?? V05_FALLBACK_SPRITES[baseId];
+    return fallback ? this.sprites.get(fallback) ?? null : null;
+  }
+
+  getAnimationFrames(group: string | null | undefined): SpriteFrame[] {
+    if (!group) return [];
+    const ids = V05_ANIMATION_FRAMES[group];
+    if (ids) {
+      const frames: SpriteFrame[] = [];
+      for (const id of ids) {
+        const frame = this.sprites.get(id) ?? null;
+        if (frame) frames.push(frame);
+      }
+      if (frames.length === ids.length) return frames;
+    }
+    const fallback = ANIMATION_FALLBACK[group];
+    const frame = fallback ? this.sprites.get(fallback) ?? null : null;
+    return frame ? [frame] : [];
   }
 
   getFont(id: string | null | undefined): Font | null {
-    return id ? this.fonts.get(id) ?? null : null;
+    if (!id) return null;
+    if (id === "font.body" || id === "font.title") {
+      const v05 = this.fonts.get("v05." + id);
+      if (v05) return v05;
+    }
+    return this.fonts.get(id) ?? null;
   }
 
   getFailureCount(): number { return this.failures.size; }

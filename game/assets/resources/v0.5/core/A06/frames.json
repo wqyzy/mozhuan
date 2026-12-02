@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "A06",
+  "name": "官模砖",
+  "seed": 20261208,
+  "nativeSize": [
+    48,
+    24
+  ],
+  "frameSize": [
+    96,
+    48
+  ],
+  "columns": 1,
+  "rows": 1,
+  "frameCount": 1,
+  "sheet": "A06/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "官模砖",
+      "durationMs": 0,
+      "file": "A06/frames/frame_00_官模砖.png",
+      "rect": [
+        0,
+        0,
+        96,
+        48
+      ],
+      "seed": 20261208
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

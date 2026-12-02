@@ -1,0 +1,21 @@
+{
+  "shape": "rect",
+  "nativeRect": [
+    14,
+    23,
+    100,
+    12
+  ],
+  "exportRect": [
+    28,
+    46,
+    200,
+    24
+  ],
+  "frameSize": [
+    256,
+    128
+  ],
+  "decorationsCollidable": false,
+  "note": "Only the brass bar collides. All skin decorations and mounts stay below the top bounce line."
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "A07",
+  "name": "火眼器坯",
+  "seed": 20261209,
+  "nativeSize": [
+    48,
+    28
+  ],
+  "frameSize": [
+    96,
+    56
+  ],
+  "columns": 4,
+  "rows": 1,
+  "frameCount": 4,
+  "sheet": "A07/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "微光",
+      "durationMs": 140,
+      "file": "A07/frames/frame_00_微光.png",
+      "rect": [
+        0,
+        0,
+        96,
+        56
+      ],
+      "seed": 20261209
+    },
+    {
+      "index": 1,
+      "label": "亮",
+      "durationMs": 140,
+      "file": "A07/frames/frame_01_亮.png",
+      "rect": [
+        96,
+        0,
+        96,
+        56
+      ],
+      "seed": 20262218
+    },
+    {
+      "index": 2,
+      "label": "脉冲",
+      "durationMs": 140,
+      "file": "A07/frames/frame_02_脉冲.png",
+      "rect": [
+        192,
+        0,
+        96,
+        56
+      ],
+      "seed": 20263227
+    },
+    {
+      "index": 3,
+      "label": "高亮",
+      "durationMs": 140,
+      "file": "A07/frames/frame_03_高亮.png",
+      "rect": [
+        288,
+        0,
+        96,
+        56
+      ],
+      "seed": 20264236
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

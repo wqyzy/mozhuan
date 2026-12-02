@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "C02",
+  "variant": "ghost",
+  "state": "disabled",
+  "image": "c02-ghost-disabled.png",
+  "width": 360,
+  "height": 112,
+  "stretch": [
+    40,
+    28,
+    320,
+    84
+  ],
+  "content": [
+    40,
+    28,
+    320,
+    84
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

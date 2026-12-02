@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "C07",
+  "state": "locked",
+  "image": "c07-locked.png",
+  "width": 620,
+  "height": 112,
+  "stretch": [
+    26,
+    26,
+    594,
+    86
+  ],
+  "content": [
+    26,
+    26,
+    594,
+    86
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": false
+}

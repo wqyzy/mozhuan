@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CARDS, ORDERS, TOOLS } from "../game/assets/scripts/core/model.ts";
+import { CARDS, ORDERS, RARITY_CONFIG, TOOLS, V05_ORDERS, generateDailyOffers, getV05OrderById } from "../game/assets/scripts/core/model.ts";
 import {
   FIXED_DT,
   MAX_BALLS,
@@ -11,9 +11,9 @@ import {
   STAGNATION_TIMEOUT_MS,
 } from "../game/assets/scripts/core/simulation.ts";
 
-function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds) {
-  const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds });
-  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId, extraCardIds });
+function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds, skinId) {
+  const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds, skinId });
+  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId, extraCardIds, skinId });
   if (simulation.state === "LayoutSelect") {
     simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId: layoutId ?? "wall" });
   }
@@ -1123,4 +1123,162 @@ test("normal orders expand to forty to fifty bricks while preserving layouts and
   const boss = startRound(bossOrder);
   assert.equal(boss.getRenderState().bricks.filter((brick) => brick.type === "shield").length, 12);
   assert.equal(boss.snapshot.bossHp, 3);
+});
+
+test("v0.5 daily offers are deterministic, unique and advance with the game day", () => {
+  const first = generateDailyOffers(1, "2026-12-02");
+  assert.deepEqual(first, generateDailyOffers(1, "2026-12-02"));
+  assert.equal(first.length, 3);
+  assert.equal(new Set(first.map((offer) => offer.orderId)).size, 3);
+  for (const offer of first) {
+    assert.ok(RARITY_CONFIG[offer.rarity]);
+    assert.equal(getV05OrderById(offer.orderId).rarity, offer.rarity);
+  }
+  assert.notDeepEqual(first, generateDailyOffers(2, "2026-12-02"));
+});
+
+test("v0.5 rarity rows have exact brick, bumper, core and reward scaling", () => {
+  const expected = [
+    ["normal", 260, 18, 20, 12],
+    ["fine", 300, 22, 25, 20],
+    ["rare", 340, 26, 30, 32],
+    ["epic", 380, 30, 36, 50],
+    ["mythic", 420, 34, 42, 80],
+  ];
+  for (const [rarity, brickCount, bumperCount, coreMaxHp, basePrice] of expected) {
+    const order = V05_ORDERS.find((candidate) => candidate.rarity === rarity && candidate.id.startsWith("light-hook-"));
+    const simulation = startRound(order, undefined, undefined, "v05-counts", undefined, "skin-equipment");
+    const snapshot = simulation.snapshot;
+    const render = simulation.getRenderState();
+    assert.equal(snapshot.rarity, rarity);
+    assert.equal(snapshot.skinId, "skin-equipment");
+    assert.equal(snapshot.bricksRemaining, brickCount);
+    assert.equal(snapshot.bumpers, bumperCount);
+    assert.equal(snapshot.coreHp, coreMaxHp);
+    assert.equal(snapshot.coreMaxHp, coreMaxHp);
+    assert.equal(order.basePrice, basePrice);
+    assert.equal(render.bumpers.length, bumperCount);
+    assert.equal(render.core.type, "core");
+    assert.equal(render.core.maxHp, coreMaxHp);
+    for (const [x, y] of [[0, 176], [0, 64], [-96, 120], [96, 120]]) {
+      assert.equal(render.bumpers.some((brick) => Math.abs(brick.x - x) < 0.01 && Math.abs(brick.y - y) < 0.01), false);
+    }
+  }
+});
+
+test("v0.5 core victory allows remaining bricks and reports coreDefeated", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-normal");
+  const simulation = startRound(order);
+  launch(simulation);
+  const core = simulation.bossCore;
+  for (let i = 0; i < core.maxHp; i++) simulation.damageBrick(core);
+  simulation.stepFixed();
+  assert.equal(simulation.snapshot.state, "GradeSettlement");
+  assert.equal(simulation.snapshot.result, "clear");
+  assert.equal(simulation.snapshot.coreDefeated, true);
+  assert.equal(simulation.snapshot.progress, 1);
+  assert.ok(simulation.snapshot.bricksRemaining > 0);
+  const ended = simulation.drainEvents().find((event) => event.type === "ROUND_ENDED");
+  assert.equal(ended.result.coreDefeated, true);
+});
+
+test("v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-normal");
+  const simulation = startRound(order);
+  launch(simulation);
+  const bumper = simulation.bricks.find((brick) => brick.alive && brick.type === "rebound");
+  assert.ok(bumper);
+  const beforeProgress = simulation.snapshot.progress;
+  const beforeRemaining = simulation.snapshot.bricksRemaining;
+  assert.equal(simulation.damageBrick(bumper), false);
+  assert.equal(bumper.alive, true);
+  assert.equal(simulation.snapshot.progress, beforeProgress);
+  assert.equal(simulation.snapshot.bricksRemaining, beforeRemaining);
+  for (const brick of simulation.bricks) {
+    if (brick !== bumper && brick.type !== "core") brick.alive = false;
+  }
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.x = bumper.x;
+  ball.y = bumper.y - bumper.height / 2 - ball.radius - 1;
+  ball.prevX = ball.x;
+  ball.prevY = ball.y;
+  ball.vx = 0;
+  ball.vy = 620;
+  simulation.stepFixed();
+  assert.ok(ball.vy < 0);
+  assert.equal(bumper.alive, true);
+  const events = simulation.drainEvents();
+  assert.equal(events.some((event) => event.type === "BUMPER_HIT"), true);
+  assert.equal(events.some((event) => event.type === "BRICK_DESTROYED" && event.brickId === bumper.id), false);
+});
+
+test("v0.5 Choice waits for a click at half core HP and never auto-selects", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-normal");
+  const simulation = startRound(order);
+  launch(simulation);
+  for (let i = 0; i < 10; i++) simulation.damageBrick(simulation.bossCore);
+  simulation.stepFixed();
+  assert.equal(simulation.state, "Choice");
+  assert.equal(simulation.snapshot.coreHp, 10);
+  const choice = simulation.drainEvents().find((event) => event.type === "CHOICE_OPEN");
+  assert.equal(choice.timeoutMs, 0);
+  const elapsed = simulation.snapshot.elapsedMs;
+  const render = simulation.getRenderState();
+  steps(simulation, 3600);
+  assert.equal(simulation.state, "Choice");
+  assert.equal(simulation.snapshot.elapsedMs, elapsed);
+  assert.deepEqual(simulation.getRenderState(), render);
+  simulation.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
+  assert.equal(simulation.state, "Playing");
+});
+
+test("v0.5 small bell keeps twelve shields before the core can be damaged", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "small-bronze-bell-normal");
+  const simulation = startRound(order);
+  launch(simulation);
+  assert.equal(simulation.snapshot.shieldsRemaining, 12);
+  assert.equal(simulation.damageBrick(simulation.bossCore), false);
+  assert.equal(simulation.snapshot.coreHp, 20);
+  for (const brick of simulation.bricks) {
+    if (brick.alive && brick.type === "shield") simulation.damageBrick(brick);
+  }
+  simulation.stepFixed();
+  assert.equal(simulation.state, "BossIntro");
+  const elapsed = simulation.snapshot.elapsedMs;
+  steps(simulation, 72);
+  assert.equal(simulation.state, "Boss");
+  assert.equal(simulation.snapshot.elapsedMs, elapsed);
+  assert.equal(simulation.damageBrick(simulation.bossCore), false);
+  assert.equal(simulation.snapshot.coreHp, 19);
+  for (let i = 0; i < 19; i++) simulation.damageBrick(simulation.bossCore);
+  simulation.stepFixed();
+  assert.equal(simulation.snapshot.result, "clear");
+  assert.equal(simulation.snapshot.coreDefeated, true);
+});
+
+test("v0.5 core contact cooldown prevents duplicate damage across nearby ticks", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-normal");
+  const simulation = startRound(order);
+  launch(simulation);
+  for (const brick of simulation.bricks) {
+    if (brick !== simulation.bossCore) brick.alive = false;
+  }
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  const hitCore = () => {
+    ball.x = simulation.bossCore.x;
+    ball.y = simulation.bossCore.y;
+    ball.prevX = ball.x;
+    ball.prevY = ball.y;
+    ball.vx = 0;
+    ball.vy = 620;
+    simulation.stepFixed();
+  };
+  hitCore();
+  assert.equal(simulation.snapshot.coreHp, 19);
+  assert.equal(simulation.drainEvents().filter((event) => event.type === "CORE_HIT").length, 1);
+  hitCore();
+  assert.equal(simulation.snapshot.coreHp, 19);
+  steps(simulation, 8);
+  hitCore();
+  assert.equal(simulation.snapshot.coreHp, 18);
 });

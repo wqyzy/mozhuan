@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "A01",
+  "name": "余火珠动画",
+  "seed": 20261203,
+  "nativeSize": [
+    64,
+    64
+  ],
+  "frameSize": [
+    128,
+    128
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "sheet": "A01/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "待机_A",
+      "durationMs": 120,
+      "file": "A01/frames/frame_00_待机_A.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "seed": 20261203
+    },
+    {
+      "index": 1,
+      "label": "待机_B",
+      "durationMs": 120,
+      "file": "A01/frames/frame_01_待机_B.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "seed": 20262212
+    },
+    {
+      "index": 2,
+      "label": "移动_A",
+      "durationMs": 120,
+      "file": "A01/frames/frame_02_移动_A.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "seed": 20263221
+    },
+    {
+      "index": 3,
+      "label": "移动_B",
+      "durationMs": 120,
+      "file": "A01/frames/frame_03_移动_B.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "seed": 20264230
+    },
+    {
+      "index": 4,
+      "label": "挤压",
+      "durationMs": 120,
+      "file": "A01/frames/frame_04_挤压.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "seed": 20265239
+    },
+    {
+      "index": 5,
+      "label": "命中",
+      "durationMs": 120,
+      "file": "A01/frames/frame_05_命中.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "seed": 20266248
+    },
+    {
+      "index": 6,
+      "label": "白热",
+      "durationMs": 120,
+      "file": "A01/frames/frame_06_白热.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "seed": 20267257
+    },
+    {
+      "index": 7,
+      "label": "消失",
+      "durationMs": 120,
+      "file": "A01/frames/frame_07_消失.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "seed": 20268266
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}
