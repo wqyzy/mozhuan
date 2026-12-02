@@ -7,6 +7,7 @@ import {
   Node,
   Size,
   Sprite,
+  type SpriteFrame,
   UITransform,
   Vec3,
   view,
@@ -92,6 +93,19 @@ interface Floater {
 
 interface TrailPoint { x: number; y: number; }
 
+interface SpriteCache {
+  frame: SpriteFrame | null;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color: Color;
+}
+
+const BRICK_GROUPS: Readonly<Record<GrayboxRenderBrick["type"], string>> = {
+  normal: "A04", heavy: "A05", rule: "A06", eye: "A07", rebound: "A08", shield: "A10", core: "A09",
+};
+
 interface PressableButton {
   node: Node;
   backgroundId: string;
@@ -174,7 +188,7 @@ const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
   shield: { color: COLOR_VIOLET, textId: "drop.shield.name" },
   wide: { color: COLOR_GREEN, textId: "drop.wide.name" },
 };
-const MAX_PARTICLES = 240;
+const MAX_PARTICLES = 160;
 const MAX_FLOATERS = 10;
 const MAX_TRAIL_SEGMENTS = 6;
 const MIN_BUTTON_HEIGHT = 96;
@@ -241,6 +255,7 @@ export class GrayboxView {
   private readonly brickSprites = new Map<string, Sprite>();
   private readonly ballSprites = new Map<string | number, Sprite>();
   private readonly dropSprites = new Map<string | number, Sprite>();
+  private readonly spriteCache = new WeakMap<Sprite, SpriteCache>();
   private paddleSprite: Sprite | null = null;
   private progressSprite: Sprite | null = null;
   private currentBackgroundId: string = "v05.bg.shop";
@@ -277,6 +292,10 @@ export class GrayboxView {
   private buttons = new Map<Node, PressableButton>();
   private visualTime = 0;
   private safeArea = { left: 0, top: 0, right: 0, bottom: 0 };
+  private renderSamples: number[] = [];
+  private lastRenderMs = 0;
+  private performanceMode = false;
+  private hudTextCache: string[] = [];
 
   constructor(root: Node, onCommand: (command: ViewCommand) => void, loadBundle?: (name: string) => Promise<void>) {
     this.root = root;
@@ -342,13 +361,43 @@ export class GrayboxView {
 
   private setAssetSprite(sprite: Sprite | null, id: string | null | undefined, x: number, y: number, width: number, height: number, alpha = 1): boolean {
     if (!sprite) return false;
-    const frame = this.assets.getSprite(id);
-    sprite.spriteFrame = frame;
-    sprite.node.setPosition(x, y, 0);
-    const ut = sprite.node.getComponent(UITransform);
-    if (ut) ut.contentSize = new Size(width, height);
-    sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
+    return this.applySpriteState(sprite, this.assets.getSprite(id), x, y, width, height, alpha);
+  }
+
+  private applySpriteState(sprite: Sprite, frame: SpriteFrame | null, x: number, y: number, width: number, height: number, alpha: number): boolean {
+    const cache = this.spriteCache.get(sprite);
+    const targetAlpha = Math.round(clamp01(alpha) * 255);
+    if (!cache) {
+      sprite.spriteFrame = frame;
+      sprite.node.setPosition(x, y, 0);
+      const ut = sprite.node.getComponent(UITransform);
+      if (ut) ut.contentSize = new Size(width, height);
+      sprite.color = new Color(255, 255, 255, targetAlpha);
+      this.spriteCache.set(sprite, { frame, x, y, width, height, color: new Color(255, 255, 255, targetAlpha) });
+      return Boolean(frame);
+    }
+    if (cache.frame !== frame) { sprite.spriteFrame = frame; cache.frame = frame; }
+    if (Math.abs(cache.x - x) > 0.01 || Math.abs(cache.y - y) > 0.01) {
+      sprite.node.setPosition(x, y, 0);
+      cache.x = x; cache.y = y;
+    }
+    if (Math.abs(cache.width - width) > 0.01 || Math.abs(cache.height - height) > 0.01) {
+      const ut = sprite.node.getComponent(UITransform);
+      if (ut) ut.contentSize = new Size(width, height);
+      cache.width = width; cache.height = height;
+    }
+    if (cache.color.r !== 255 || cache.color.g !== 255 || cache.color.b !== 255 || cache.color.a !== targetAlpha) {
+      sprite.color = new Color(255, 255, 255, targetAlpha);
+      cache.color = new Color(255, 255, 255, targetAlpha);
+    }
     return Boolean(frame);
+  }
+
+  private setSpriteTint(sprite: Sprite, color: Color): void {
+    const cache = this.spriteCache.get(sprite);
+    if (cache && cache.color.r === color.r && cache.color.g === color.g && cache.color.b === color.b && cache.color.a === color.a) return;
+    sprite.color = color;
+    if (cache) cache.color = new Color(color.r, color.g, color.b, color.a);
   }
 
   setReducedEffects(enabled: boolean): void { this.reducedEffects = Boolean(enabled); }
@@ -363,12 +412,7 @@ export class GrayboxView {
     const frames = this.assets.getAnimationFrames(group);
     if (!sprite || frames.length === 0) return false;
     const index = Math.max(0, Math.min(frames.length - 1, frameIndex));
-    sprite.spriteFrame = frames[index];
-    sprite.node.setPosition(x, y, 0);
-    const ut = sprite.node.getComponent(UITransform);
-    if (ut) ut.contentSize = new Size(width, height);
-    sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
-    return true;
+    return this.applySpriteState(sprite, frames[index], x, y, width, height, alpha);
   }
 
   private bindAssetSprites(node: Node): void {
@@ -479,7 +523,11 @@ export class GrayboxView {
   }
 
   private triggerHitStop(): void {
-    this.hitStopFrames = this.reducedEffects ? 1 : 4;
+    this.hitStopFrames = this.reducedEffects ? 1 : this.performanceMode ? 2 : 4;
+  }
+
+  private effectScale(): number {
+    return this.reducedEffects ? 0.5 : this.performanceMode ? 0.35 : 1;
   }
 
   /** Advances purely visual timers. dt is seconds, clamped for lifecycle stalls. */
@@ -825,6 +873,7 @@ export class GrayboxView {
   }
 
   render(snapshot: SimulationSnapshot, renderState: GrayboxRenderState): void {
+    const renderStart = Date.now();
     if (this.hitStopFrames > 0 && this.lastSnapshot && this.lastRenderState) {
       snapshot = this.lastSnapshot;
       renderState = this.lastRenderState;
@@ -891,11 +940,37 @@ export class GrayboxView {
     this.drawHudBars(snapshot);
     this.updateHud(snapshot);
     if (this.shakeTime <= 0) this.graphicsNode.setPosition(0, 0, 0);
+    this.lastRenderMs = Date.now() - renderStart;
+    this.renderSamples.push(this.lastRenderMs);
+    if (this.renderSamples.length > 120) this.renderSamples.shift();
+    if (!this.performanceMode && this.renderSamples.length >= 120) {
+      let total = 0;
+      for (const sample of this.renderSamples) total += sample;
+      if (total / this.renderSamples.length > 20) this.performanceMode = true;
+    }
+  }
+
+  getPerformanceStats(): { lastRenderMs: number; avgRenderMs: number; maxRenderMs: number; performanceMode: boolean; brickSprites: number; activeParticles: number; trailSegments: number } {
+    let total = 0;
+    let max = 0;
+    for (const sample of this.renderSamples) { total += sample; if (sample > max) max = sample; }
+    let activeParticles = 0;
+    for (const particle of this.particles) if (particle.active) activeParticles++;
+    let trailSegments = 0;
+    for (const points of this.trails.values()) trailSegments += points.length;
+    return {
+      lastRenderMs: this.lastRenderMs,
+      avgRenderMs: this.renderSamples.length ? total / this.renderSamples.length : 0,
+      maxRenderMs: max,
+      performanceMode: this.performanceMode,
+      brickSprites: this.brickSprites.size,
+      activeParticles,
+      trailSegments,
+    };
   }
 
   private drawV05Brick(brick: GrayboxRenderBrick, snapshot: SimulationSnapshot): void {
-    const groups: Record<GrayboxRenderBrick["type"], string> = { normal: "A04", heavy: "A05", rule: "A06", eye: "A07", rebound: "A08", shield: "A10", core: "A09" };
-    const group = groups[brick.type];
+    const group = BRICK_GROUPS[brick.type];
     const sprite = this.dynamicAnimationSprite(this.brickSprites, brick.id, group);
     let frame = 0;
     if (brick.type === "heavy") frame = brick.hp < brick.maxHp ? (brick.hp <= 1 ? 2 : 1) : 0;
@@ -904,7 +979,7 @@ export class GrayboxView {
     else if (brick.type === "shield") frame = brick.hp < brick.maxHp ? 3 + Math.min(2, brick.maxHp - brick.hp) : Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A10) % 3;
     const flash = this.brickFlashes.get(brick.id) ?? 0;
     if (this.setAnimationSprite(sprite, group, frame, brick.x, brick.y, brick.width, brick.height, this.brickRevealAlpha(snapshot))) {
-      if (sprite && flash > 0) sprite.color = new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot)));
+      if (sprite && flash > 0) this.setSpriteTint(sprite, new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot))));
       return;
     }
     this.drawBrick(brick, this.brickRevealAlpha(snapshot));
@@ -949,10 +1024,9 @@ export class GrayboxView {
   }
 
   private pruneDynamicSprites<K extends string | number>(map: Map<K, Sprite>, seen: Set<K>): void {
-    for (const key of Array.from(map.keys())) {
+    for (const [key, sprite] of map) {
       if (seen.has(key)) continue;
-      const sprite = map.get(key);
-      sprite?.node.removeFromParent();
+      sprite.node.removeFromParent();
       map.delete(key);
     }
   }
@@ -1115,7 +1189,7 @@ export class GrayboxView {
   private drawTrails(): void {
     const g = this.graphics;
     for (const points of this.trails.values()) {
-      const start = this.reducedEffects ? Math.max(1, points.length - 3) : 1;
+      const start = this.reducedEffects || this.performanceMode ? Math.max(1, points.length - 3) : 1;
       for (let i = start; i < points.length; i++) {
         const alpha = Math.round((i / points.length) * (this.overdriveActive ? 155 : 90));
         g.strokeColor = this.overdriveActive ? new Color(255, 250, 224, alpha) : new Color(245, 158, 54, alpha);
@@ -1134,11 +1208,12 @@ export class GrayboxView {
       if (particle.shard) {
         const angle = particle.rotation * Math.PI / 180;
         const cos = Math.cos(angle); const sin = Math.sin(angle);
-        const corners = [[-particle.size, -particle.size * 0.6], [particle.size, -particle.size * 0.6], [particle.size, particle.size * 0.6], [-particle.size, particle.size * 0.6]];
-        corners.forEach(([px, py], index) => {
-          const x = particle.x + px * cos - py * sin; const y = particle.y + px * sin + py * cos;
-          if (index === 0) g.moveTo(x, y); else g.lineTo(x, y);
-        });
+        const halfW = particle.size;
+        const halfH = particle.size * 0.6;
+        g.moveTo(particle.x - halfW * cos + halfH * sin, particle.y - halfW * sin - halfH * cos);
+        g.lineTo(particle.x + halfW * cos + halfH * sin, particle.y + halfW * sin - halfH * cos);
+        g.lineTo(particle.x + halfW * cos - halfH * sin, particle.y + halfW * sin + halfH * cos);
+        g.lineTo(particle.x - halfW * cos - halfH * sin, particle.y - halfW * sin + halfH * cos);
         g.close(); g.fill();
       } else {
         g.circle(particle.x, particle.y, particle.size * clamp01(particle.life / particle.maxLife)); g.fill();
@@ -1194,29 +1269,35 @@ export class GrayboxView {
     this.updateHud(snapshot);
   }
 
+  private setHudText(index: number, text: string): void {
+    if (this.hudTextCache[index] === text) return;
+    this.hudTextCache[index] = text;
+    if (this.hudLabels[index]) this.hudLabels[index].string = text;
+  }
+
   private updateHud(snapshot: SimulationSnapshot): void {
     if (this.hudLabels.length < 9) return;
     const maxHp = this.bossMaxHp(snapshot);
-    this.hudLabels[0].string = formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" });
+    this.setHudText(0, formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" }));
     const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number; skinId?: string };
-    this.hudLabels[1].string = v.coreMaxHp
+    this.setHudText(1, v.coreMaxHp
       ? formatText(MVP_TEXT["sys.round.core"], { hp: v.coreHp ?? 0, max: v.coreMaxHp })
-      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft));
-    this.hudLabels[2].string = snapshot.overdriveActive
+      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft)));
+    this.setHudText(2, snapshot.overdriveActive
       ? formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
-      : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) });
-    this.hudLabels[3].string = formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) }) + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : "");
-    this.hudLabels[4].string = formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining });
-    this.hudLabels[6].string = formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }) + (v.skinId ? " · " + formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : "");
+      : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) }));
+    this.setHudText(3, formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) }) + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : ""));
+    this.setHudText(4, formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining }));
+    this.setHudText(6, formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }) + (v.skinId ? " · " + formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : ""));
     const buffs: string[] = [];
     if (snapshot.activeBuffs.slowRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.slow"], { seconds: Math.ceil(snapshot.activeBuffs.slowRemainingMs / 1000) }));
     if (snapshot.activeBuffs.wideRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.wide"], { seconds: Math.ceil(snapshot.activeBuffs.wideRemainingMs / 1000) }));
     if (snapshot.activeBuffs.shieldRemainingMs > 0 || snapshot.activeBuffs.shieldCharges > 0) buffs.push(formatText(MVP_TEXT["sys.buff.shield"], { seconds: Math.ceil(snapshot.activeBuffs.shieldRemainingMs / 1000), charges: snapshot.activeBuffs.shieldCharges }));
-    this.hudLabels[7].string = buffs.join(" · ");
+    this.setHudText(7, buffs.join(" · "));
     const revealDelay = snapshot.revealDelayMs;
-    this.hudLabels[8].string = revealDelay > 0
+    this.setHudText(8, revealDelay > 0
       ? formatText(MVP_TEXT["sys.round.reveal"], { seconds: Math.max(1, Math.ceil(revealDelay / 1000)) })
-      : snapshot.softTimeoutReached ? MVP_TEXT["sys.round.softTimeout"] : MVP_TEXT["sys.round.launch"];
+      : snapshot.softTimeoutReached ? MVP_TEXT["sys.round.softTimeout"] : MVP_TEXT["sys.round.launch"]);
   }
 
   private bossPhase(snapshot: SimulationSnapshot): number { return snapshot.bossPhase ?? 0; }
@@ -1235,6 +1316,9 @@ export class GrayboxView {
     this.uiRoot.removeAllChildren();
     this.resetFeedback();
     this.hudLabels = [];
+    this.hudTextCache = [];
+    this.renderSamples = [];
+    this.lastRenderMs = 0;
     this.hudHeatLabel = null;
     this.hudBuffLabel = null;
     this.bossIntroLabels = [];
@@ -1265,11 +1349,13 @@ export class GrayboxView {
     const g = this.graphics;
     g.clear();
     const background = this.assets.getSprite(this.currentBackgroundId);
-    this.backgroundSprite.spriteFrame = background;
-    this.backgroundSprite.node.active = Boolean(background);
+    if (this.backgroundSprite.spriteFrame !== background) this.backgroundSprite.spriteFrame = background;
+    const backgroundActive = Boolean(background);
+    if (this.backgroundSprite.node.active !== backgroundActive) this.backgroundSprite.node.active = backgroundActive;
     const bossFrame = this.assets.getSprite("boss_bell");
-    this.bossBackdropSprite.spriteFrame = bossFrame;
-    this.bossBackdropSprite.node.active = Boolean(background) && this.currentBackgroundId === "v05.bg.battle";
+    if (this.bossBackdropSprite.spriteFrame !== bossFrame) this.bossBackdropSprite.spriteFrame = bossFrame;
+    const bossActive = backgroundActive && this.currentBackgroundId === "v05.bg.battle";
+    if (this.bossBackdropSprite.node.active !== bossActive) this.bossBackdropSprite.node.active = bossActive;
     if (background) return;
     g.fillColor = COLOR_BG;
     g.fillRect(-360, -640, 720, 1280);
@@ -1331,7 +1417,7 @@ export class GrayboxView {
   }
 
   private emitParticles(x: number, y: number, count: number, color: Color, shard: boolean, speed: number): void {
-    if (this.reducedEffects) count = Math.ceil(count / 2);
+    count = Math.ceil(count * this.effectScale());
     let emitted = 0;
     for (const particle of this.particles) {
       if (particle.active) continue;
@@ -1362,7 +1448,7 @@ export class GrayboxView {
   }
 
   private addShake(duration: number, strength: number): void {
-    if (this.reducedEffects) strength *= 0.5;
+    strength *= this.effectScale();
     if (duration >= this.shakeDuration) { this.shakeDuration = duration; this.shakeStrength = strength; }
     this.shakeTime = Math.max(this.shakeTime, duration);
   }

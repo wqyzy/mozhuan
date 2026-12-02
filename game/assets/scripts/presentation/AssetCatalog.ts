@@ -43,6 +43,7 @@ const ANIMATION_FALLBACK: Readonly<Record<string, P0ResourceId>> = {
 export class AssetCatalog {
   private readonly sprites = new Map<string, SpriteFrame | null>();
   private readonly fonts = new Map<string, Font | null>();
+  private readonly animationCache = new Map<string, SpriteFrame[]>();
   private readonly failures = new Set<string>();
   private pending: Promise<void> | null = null;
 
@@ -138,18 +139,24 @@ export class AssetCatalog {
 
   getAnimationFrames(group: string | null | undefined): SpriteFrame[] {
     if (!group) return [];
+    const cached = this.animationCache.get(group);
+    if (cached) return cached;
     const ids = V05_ANIMATION_FRAMES[group];
+    let frames: SpriteFrame[] = [];
     if (ids) {
-      const frames: SpriteFrame[] = [];
       for (const id of ids) {
         const frame = this.sprites.get(id) ?? null;
         if (frame) frames.push(frame);
       }
-      if (frames.length === ids.length) return frames;
+      if (frames.length !== ids.length) frames = [];
     }
-    const fallback = ANIMATION_FALLBACK[group];
-    const frame = fallback ? this.sprites.get(fallback) ?? null : null;
-    return frame ? [frame] : [];
+    if (frames.length === 0) {
+      const fallback = ANIMATION_FALLBACK[group];
+      const frame = fallback ? this.sprites.get(fallback) ?? null : null;
+      frames = frame ? [frame] : [];
+    }
+    this.animationCache.set(group, frames);
+    return frames;
   }
 
   getFont(id: string | null | undefined): Font | null {

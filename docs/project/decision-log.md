@@ -574,6 +574,15 @@ tags: [decision, log]
 - 状态：灰盒接入与分包整理完成；真机与盲测未完成。
 - 证据：[v0.5 接入验证记录](<../validation/2026-12-02-v05-integration-validation.md>)、[玩家说明](<../design/game-guide-v0.5.md>)。
 
+## 2026-12-02：白热超载卡顿优化
+
+- 用户真机反馈整体卡顿，白热超载明显，判定为 P0。
+- 新增精灵状态缓存、动画帧数组缓存、HUD 文本缓存；粒子池 240→160，并加入 >20ms 自动性能档。
+- 移除动态精灵键数组、碎片角点数组与背景重复写入；Release 剔除改为括号匹配。
+- 96/96 测试、TypeScript、架构、Cocos 兼容、Release 语法/AppID/API 缺席门禁通过。
+- 已生成优化版真机预览二维码，等待用户复测 FPS 与白热稳定性。
+- 证据：[性能优化记录](<../validation/2026-12-02-v05-performance-optimization.md>)。
+
 
 
 

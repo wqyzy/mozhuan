@@ -72,6 +72,7 @@ export interface FurnaceFireAutomationApi {
   getScreen(): RuntimeScreen;
   getState(): SimulationSnapshot | null;
   getRenderState(): GrayboxRenderState | null;
+  getPerformanceStats(): ReturnType<GrayboxView["getPerformanceStats"]> | null;
   getSaveData(): SaveData;
   selectDailyOrder(orderId: string, offerId?: string): boolean;
   confirmDailyOrder(orderId: string, offerId?: string): boolean;
@@ -87,7 +88,7 @@ export interface FurnaceFireAutomationApi {
   startOrder(orderId: string, toolId?: string, layoutId?: string): void;
   chooseCard(cardId: string): void;
   returnToShop(): void;
-  simulate(seconds: number, autoPaddle?: boolean, autoChoose?: boolean): SimulationSnapshot | null;
+  simulate(seconds: number, autoPaddle?: boolean, autoChoose?: boolean, render?: boolean): SimulationSnapshot | null;
   setPaused(paused: boolean): void;
 }
 
@@ -698,6 +699,7 @@ export class GrayboxGame extends Component {
       getScreen: () => this.screen,
       getState: () => this.simulation?.snapshot ?? null,
       getRenderState: () => this.simulation?.getRenderState() ?? null,
+      getPerformanceStats: () => this.grayboxView?.getPerformanceStats() ?? null,
       getSaveData: () => cloneSave(this.saveData),
       setPaused: (paused) => { this.automationPaused = Boolean(paused); },
       selectDailyOrder: (orderId, offerId) => this.selectDailyOrder(orderId, offerId),
@@ -721,7 +723,7 @@ export class GrayboxGame extends Component {
       },
       chooseCard: (cardId) => this.handleViewCommand({ type: "CHOOSE_CARD", cardId }),
       returnToShop: () => this.handleViewCommand({ type: "RETURN_TO_SHOP" }),
-      simulate: (seconds, autoPaddle = true, autoChoose = true) => {
+      simulate: (seconds, autoPaddle = true, autoChoose = true, render = false) => {
         if (!this.simulation || !Number.isFinite(seconds) || seconds <= 0) return this.simulation?.snapshot ?? null;
         const steps = Math.ceil(Math.min(seconds, 600) * 60);
         for (let i = 0; i < steps; i++) {
@@ -739,6 +741,7 @@ export class GrayboxGame extends Component {
           this.simulation.stepFixed();
           this.processEvents();
           this.grayboxView.tick(FIXED_DT);
+          if (render && this.screen === "Round") this.grayboxView.showRound(this.simulation.snapshot, this.getRenderState(), this.roundNumber);
           if (this.screen === "Settlement") break;
         }
         return this.simulation.snapshot;
