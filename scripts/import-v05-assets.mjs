@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const sourceRoot = path.resolve('D:/ccproject/douyin-minigame-competition/assets-source/furnace-fire/assets/v0.5');
-const destRoot = path.resolve('game/assets/resources/v0.5');
+const destRoot = path.resolve('game/assets/v05');
 const manifest = JSON.parse(await fs.readFile(path.join(sourceRoot, 'engine-ready-manifest.json'), 'utf8'));
 
 function keep(rel) {

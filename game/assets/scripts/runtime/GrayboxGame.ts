@@ -145,7 +145,7 @@ export class GrayboxGame extends Component {
 
   onLoad(): void {
     this.platform = typeof (globalThis as any).tt !== "undefined" ? createDouyinPlatform() : createLocalPlatform();
-    this.grayboxView = new GrayboxView(this.node, (command) => this.handleViewCommand(command));
+    this.grayboxView = new GrayboxView(this.node, (command) => this.handleViewCommand(command), (name) => this.platform.assets.load(name));
     this.unsubscribeLifecycle.push(this.platform.lifecycle.onShow(() => {
       this.hidden = false;
       this.refreshSafeArea();

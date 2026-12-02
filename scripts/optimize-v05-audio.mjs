@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 
 const root = process.cwd();
-const file = path.join(root, 'game/assets/resources/v0.5/audio/v05_F10_战斗BGM_轻打击古风五声.mp3');
+const file = path.join(root, 'game/assets/v05/audio/v05_F10_战斗BGM_轻打击古风五声.mp3');
 const temp = path.join(root, '_temp/v05-bgm-96k.mp3');
 await fs.mkdir(path.dirname(temp), { recursive: true });
 await new Promise((resolve, reject) => {
@@ -13,7 +13,7 @@ await new Promise((resolve, reject) => {
   child.on('exit', (code) => code === 0 ? resolve() : reject(new Error('ffmpeg exit ' + code)));
 });
 await fs.copyFile(temp, file);
-const manifestPath = path.join(root, 'game/assets/resources/v0.5/asset-manifest.json');
+const manifestPath = path.join(root, 'game/assets/v05/asset-manifest.json');
 const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
 const rel = 'audio/v05_F10_战斗BGM_轻打击古风五声.mp3';
 const item = manifest.files.find((entry) => entry.path === rel);

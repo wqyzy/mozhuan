@@ -12,7 +12,7 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、模拟器编译与预览二维码已通过；真机尚未验证。
+v0.5 Cocos 灰盒已完成 Debug/Release 构建与抖音编译。P0 与 v0.5 已拆为独立 Asset Bundle；Release 主包 1,953,721 字节，总包 6,658,210 字节，资源加载 failures=0，自动化 API 缺席。真机矩阵、稳定性与盲测尚未验证。
 
 ## 环境
 
@@ -27,10 +27,11 @@ tags: [engineering, build, release, bytedance]
 3. 编辑器内完成 Main 场景回归。
 4. 构建 bytedance-minigame。
 5. 检查 game.js、game.json、project.config.json、AppID、方向、资源路径。
-6. 统计主包/总包体积。
-7. 导入抖音开发者工具，编译、预览。
-8. 真机验证触摸、生命周期、音频、安全区、性能。
-9. 归档构建、校验和与验证记录到 builds/。
+6. 运行 scripts/configure-v05-subpackages.mjs，写入官方 subPackages 配置与分包 game.js 入口。
+7. 统计主包/总包体积。
+8. 导入抖音开发者工具，编译、预览。
+9. 真机验证触摸、生命周期、音频、安全区、性能。
+10. 归档构建、校验和与验证记录到 builds/。
 
 ## 构建命令（待复验）
 

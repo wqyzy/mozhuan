@@ -569,8 +569,9 @@ tags: [decision, log]
 - 五级订单、每日三选一、260–420 砖、炼器核心、回弹砖、手动改炉、Boss 护盾、图鉴套装与皮肤全部跑通。
 - 96/96 测试、TypeScript、架构、Cocos 兼容、素材哈希与 Debug 构建通过。
 - 真实运行截图覆盖每日三单、接单、炉具、战斗、手动改炉、结算、图鉴、说明与 Boss。
-- Release 当前 resources 布局约 6.66MB；需用户批准将 P0/v0.5 移到独立 Asset Bundle 后才能满足主包 ≤4MB。
-- 状态：灰盒接入完成，分包整理等待用户批准；真机与盲测未完成。
+- 用户批准后将 P0/v0.5 移到独立 Asset Bundle，并按抖音官方 subPackages 格式配置分包入口。
+- Release 主包 1,953,721 字节，总包 6,658,210 字节；资源加载 failures=0，自动化 API 缺席。
+- 状态：灰盒接入与分包整理完成；真机与盲测未完成。
 - 证据：[v0.5 接入验证记录](<../validation/2026-12-02-v05-integration-validation.md>)、[玩家说明](<../design/game-guide-v0.5.md>)。
 
 

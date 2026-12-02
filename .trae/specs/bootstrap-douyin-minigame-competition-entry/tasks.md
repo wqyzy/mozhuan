@@ -89,7 +89,7 @@ tags: [tasks, douyin, minigame, competition, furnace-fire]
   - [x] 8F.1: 核心、存档、View、音频与运行时接入
   - [x] 8F.2: 玩家玩法说明页与说明文档
   - [x] 8F.3: Debug 全流程探针与真实运行截图
-  - [ ] 8F.4: 用户批准后完成 Asset Bundle 分包整理
+  - [x] 8F.4: 用户批准后完成 Asset Bundle 分包整理
   - [ ] 8F.5: 真机矩阵、稳定性与盲测
 
 - [ ] Task 8: 完成灰盒

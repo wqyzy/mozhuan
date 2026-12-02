@@ -3,7 +3,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("D:/ccproject/douyin-minigame-competition/assets-source/furnace-fire/mockups")
-DEST = ROOT / "game/assets/resources/p0/backgrounds"
+DEST = ROOT / "game/assets/p0/backgrounds"
 DEST.mkdir(parents=True, exist_ok=True)
 
 items = [

@@ -10,7 +10,7 @@ for file in (root / 'game/assets/scripts').rglob('*.ts'):
     chars.update(file.read_text(encoding='utf-8'))
 chars.update((root / 'docs/design/game-guide-v0.5.md').read_text(encoding='utf-8'))
 text = ''.join(sorted(chars))
-asset_root = root / 'game/assets/resources/v0.5'
+asset_root = root / 'game/assets/v05'
 manifest_path = asset_root / 'asset-manifest.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 

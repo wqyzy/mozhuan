@@ -158,6 +158,7 @@ export function createLocalPlatform(options: LocalPlatformOptions = {}): LocalPl
   };
   return {
     storage,
+    assets: { async load(): Promise<void> {} },
     audio,
     audioState,
     haptics,

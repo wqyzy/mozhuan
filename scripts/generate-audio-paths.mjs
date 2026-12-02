@@ -2,12 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
-const p0AudioDir = path.join(root, 'game/assets/resources/p0/audio');
-const v05AudioDir = path.join(root, 'game/assets/resources/v0.5/audio');
-const v05ManifestPath = path.join(root, 'game/assets/resources/v0.5/asset-manifest.json');
+const p0AudioDir = path.join(root, 'game/assets/p0/audio');
+const v05AudioDir = path.join(root, 'game/assets/v05/audio');
+const v05ManifestPath = path.join(root, 'game/assets/v05/asset-manifest.json');
 const outPath = path.join(root, 'game/assets/scripts/data/audio-paths.ts');
 
-async function readCocosAudioPaths(audioDir, idFromMetaName) {
+async function readCocosAudioPaths(audioDir, bundleRoot, idFromMetaName) {
   const entries = [];
   const names = (await fs.readdir(audioDir)).sort();
   for (const name of names) {
@@ -18,7 +18,7 @@ async function readCocosAudioPaths(audioDir, idFromMetaName) {
     const uuid = meta.uuid;
     entries.push({
       id,
-      packaged: 'assets/resources/native/' + uuid.slice(0, 2) + '/' + uuid + '.mp3',
+      packaged: bundleRoot + '/native/' + uuid.slice(0, 2) + '/' + uuid + '.mp3',
     });
   }
   return entries;
@@ -34,11 +34,11 @@ function uniqueById(entries, label) {
 }
 
 const p0Entries = uniqueById(
-  await readCocosAudioPaths(p0AudioDir, (name) => name.replace('.mp3.meta', '')),
+  await readCocosAudioPaths(p0AudioDir, 'assets/p0', (name) => name.replace('.mp3.meta', '')),
   'P0 audio metadata',
 );
 const v05Entries = uniqueById(
-  await readCocosAudioPaths(v05AudioDir, (name) => /^v05_(F\d{2})_/.exec(name)?.[1] ?? ''),
+  await readCocosAudioPaths(v05AudioDir, 'assets/v05', (name) => /^v05_(F\d{2})_/.exec(name)?.[1] ?? ''),
   'v0.5 audio metadata',
 );
 
@@ -47,7 +47,7 @@ const v05FallbackEntries = uniqueById(manifest.files
   .map((file) => {
     const match = /^audio\/(v05_(F\d{2})_.*\.mp3)$/.exec(file.path);
     if (!match) return null;
-    return { id: match[2], packaged: 'assets/main/resources/v0.5/audio/' + match[1] };
+    return { id: match[2], packaged: 'assets/v05/audio/' + match[1] };
   })
   .filter(Boolean), 'v0.5 audio manifest');
 const expectedV05Ids = Array.from({ length: 10 }, (_, index) => 'F' + String(index + 1).padStart(2, '0'));

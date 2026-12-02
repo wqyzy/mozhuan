@@ -52,8 +52,13 @@ export interface PlatformDiagnostic {
   message: string;
 }
 
+export interface AssetBundlePort {
+  load(name: string): Promise<void>;
+}
+
 export interface PlatformPort {
   storage: StoragePort;
+  assets: AssetBundlePort;
   audio: AudioPort;
   haptics: HapticsPort;
   lifecycle: LifecyclePort;

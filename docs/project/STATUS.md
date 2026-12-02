@@ -33,7 +33,7 @@ tags: [status, handoff, current, furnace-fire]
 
 - GDD 当前基线：game-design v0.5 / active（用户已确认）。
 - v0.5 Cocos 灰盒：核心、存档、View、音频、运行时与玩法说明已接入；96/96 测试通过。
-- 已实现代码基线：game-design v0.4 / superseded，待迁移。
+- 已实现代码基线：game-design v0.5 / active（Cocos 灰盒）。
 - 故事：furnace-fire v0.1 / active。
 - 核心契约：[v0.4/core-contract.md](../design/game-design/versions/v0.4/core-contract.md)。
 - 范围：[v0.4/scope.md](../design/game-design/versions/v0.4/scope.md)。
@@ -46,14 +46,10 @@ tags: [status, handoff, current, furnace-fire]
 
 ## 下一步
 
-1. 用户批准后，将 P0 与 v0.5 素材移到独立 Asset Bundle 目录，完成主包 ≤4MB 分包。
-2. 分包后重建 Release，复验资源加载、包体、SHA 与自动化 API 缺席。
-3. 对 v0.5 做 iOS/Android 真机触摸、安全区、音频与前后台验证。
-4. 完成 30 分钟稳定性、20 次前后台切换、5 人盲测与分享动机验证。
-5. 完成 30 分钟稳定性、20 次前后台切换和性能实测。
-6. 做 3 张首屏样张与 5 人盲测。
-4. 补齐 TRAE 插件授权与证据链。
-5. 时间不足按先无尽、再每日种子降级，不压缩真机、盲测和提交门禁。
+1. 对 v0.5 做 iOS/Android 真机触摸、安全区、音频与前后台验证。
+2. 完成 30 分钟稳定性、20 次前后台切换和性能实测。
+3. 做 3 张首屏样张与 5 人盲测，验证分享动机。
+4. 补齐 TRAE 插件授权与证据链；时间不足时降级扩展内容，不压缩真机、盲测和提交门禁。
 
 ## Git 检查点
 
@@ -67,7 +63,7 @@ tags: [status, handoff, current, furnace-fire]
 ## 阻塞与风险
 
 - v0.4 核心默认值已确认，基线已转 active。
-- v0.5 灰盒自动门禁、全流程探针与真实运行截图已通过；当前 resources 布局 Release 约 6.66MB，待用户批准 Asset Bundle 分包整理。
+- v0.5 灰盒自动门禁、全流程探针与真实运行截图已通过；Asset Bundle 分包完成，Release 主包 1.95MB、总包 6.66MB，资源加载 failures=0。
 - 真机矩阵、稳定性、盲测与正式发布归档未完成。
 - TRAE 参赛证据链尚未开始。
 - 私有 Git 远程、D 盘第二份备份与每日自动备份已建立；完整恢复演练待首个可玩版本后。

@@ -58,9 +58,16 @@ tags: [validation, v0.5, cocos, integration]
 - [玩法说明](<evidence/2026-12-02-v05-integration/v05-guide.png>)
 - [Boss 护盾](<evidence/2026-12-02-v05-integration/v05-boss-shield.png>)
 
-## 5. 剩余阻塞
+## 5. 分包与包体
 
-- **包体分包**：当前源码布局把 P0 与 v0.5 都放在 resources 主包，Release 约 6.66MB。需要用户批准将两者移到独立 Asset Bundle 目录，才能满足主包 ≤4MB。
-- 已准备 scripts/migrate-v05-asset-bundles.mjs 与 scripts/configure-v05-subpackages.mjs，未执行目录移动。
+- 用户批准后，P0 与 v0.5 已移到独立 Asset Bundle：game/assets/v05、game/assets/p0。
+- game.json 使用官方 subPackages 驼峰字段，root 带结尾斜杠；每个分包目录补 game.js 入口。
+- PlatformPort 统一加载分包，AssetCatalog 优先加载 v05 bundle。
+- Release 主包 **1,953,721 字节**，v05 分包 2,739,478 字节，P0 分包 1,965,011 字节，总包 6,658,210 字节。
+- 主包 ≤4MB、总包 ≤20MB；Release 运行 failures=0，自动化 API 缺席。
+- 证据：[Release 分包配置](<evidence/2026-12-02-v05-integration/release-game.json>)、[包体报告](<evidence/2026-12-02-v05-integration/release-package-size.json>)、[Release 截图](<evidence/2026-12-02-v05-integration/v05-release-bundled.png>)。
+
+## 6. 剩余门禁
+
 - R03 真机矩阵、30 分钟稳定性、20 次前后台切换、音频中断与性能仍未完成。
 - 5 人盲测仍未完成。

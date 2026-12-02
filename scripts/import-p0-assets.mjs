@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const sourceRoot = path.resolve(process.argv[2] ?? "D:/ccproject/douyin-minigame-competition");
-const destRoot = path.resolve(process.argv[3] ?? "D:/ccproject/douyin-minigame-competition-mvp/game/assets/resources/p0");
+const destRoot = path.resolve(process.argv[3] ?? "D:/ccproject/douyin-minigame-competition-mvp/game/assets/p0");
 const manifestPath = path.join(sourceRoot, "assets-source/furnace-fire/assets/p0/engine-ready-manifest.json");
 const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
 

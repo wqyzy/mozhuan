@@ -510,8 +510,29 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     });
   };
 
+  const assets = {
+    async load(name: string): Promise<void> {
+      const loadSubpackage = requireMethod("assets.load", "loadSubpackage");
+      await new Promise<void>((resolve, reject) => {
+        try {
+          callApi("assets.load", () => loadSubpackage({
+            name,
+            success: () => resolve(),
+            fail: (error: unknown) => {
+              report("assets.load", error instanceof Error ? error.message : String(error));
+              reject(error instanceof Error ? error : new Error(String(error)));
+            },
+          }));
+        } catch (error) {
+          reject(error);
+        }
+      });
+    },
+  };
+
   return {
     storage,
+    assets,
     audio,
     haptics,
     lifecycle,

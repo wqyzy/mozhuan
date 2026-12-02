@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const root = path.resolve("game/assets/resources/p0");
+const root = path.resolve("game/assets/p0");
 const manifest = JSON.parse(await fs.readFile(path.join(root, "asset-manifest.json"), "utf8"));
 const errors = [];
 let totalBytes = 0;

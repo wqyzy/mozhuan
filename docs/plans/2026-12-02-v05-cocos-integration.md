@@ -107,7 +107,7 @@ tags: [plan, v0.5, cocos, integration]
 4. 玩家说明用一句话规则 + 图标示例，不堆术语。
 5. Debug 自动化接口同步 v0.5；Release 构建期剔除。
 
-## Task 7：分包整理（待用户批准目录调整）
+## Task 7：分包整理（已完成）
 
 **Files:**
 - Create: scripts/migrate-v05-asset-bundles.mjs
@@ -115,7 +115,7 @@ tags: [plan, v0.5, cocos, integration]
 - Modify: scripts/check-package-size.mjs
 
 **Steps:**
-1. 用户批准后，将 game/assets/resources/v0.5 移到 game/assets/v05，将 p0 移到 game/assets/p0。
+1. 用户批准后，已将 game/assets/resources/v0.5 移到 game/assets/v05，将 p0 移到 game/assets/p0。
 2. 两个目录 .meta 标记为 Asset Bundle，名称 v05 / p0。
 3. AssetCatalog 优先加载 v05 bundle，失败回退 resources。
 4. 构建后写入 game.json subpackages。

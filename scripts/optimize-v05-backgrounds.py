@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image
 import json, hashlib
 
-root = Path('D:/ccproject/douyin-minigame-competition-mvp/game/assets/resources/v0.5')
+root = Path('D:/ccproject/douyin-minigame-competition-mvp/game/assets/v05')
 manifest_path = root / 'asset-manifest.json'
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 for item in manifest['files']:

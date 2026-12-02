@@ -46,6 +46,8 @@ export class AssetCatalog {
   private readonly failures = new Set<string>();
   private pending: Promise<void> | null = null;
 
+  constructor(private readonly loadBundle?: (name: string) => Promise<void>) {}
+
   async loadAll(): Promise<void> {
     if (this.pending) return this.pending;
     this.pending = this.loadResources();
@@ -55,6 +57,13 @@ export class AssetCatalog {
   private async loadResources(): Promise<void> {
     let bundle: AssetBundleLike | null = null;
     let prefix = "";
+    if (this.loadBundle) {
+      try {
+        await this.loadBundle("v05");
+      } catch (error) {
+        console.warn("[FurnaceFire] v05 subpackage load failed: " + (error instanceof Error ? error.message : String(error)));
+      }
+    }
     await new Promise<void>((resolve) => {
       try {
         assetManager.loadBundle("v05", (error, loaded) => {

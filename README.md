@@ -1,6 +1,6 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，v0.1.0-rc.4 已归档。** 独立工作树 `feature/mvp-framework` 已新增白热超载、40–50 砖阵、打击感与 HUD，并完成 R01–R18 评审整改；82 项测试、Cocos 兼容、TypeScript、Debug/Release 构建、抖音编译与全章节探针通过；Release 使用真实 AppID 且无自动化 API，主包约 3.86MB。P0 美术、音频与字体已接入；v0.5 灰盒已完成核心、存档、View、音频、运行时与玩法说明，96/96 测试通过。当前待批准 Asset Bundle 分包整理以满足主包 ≤4MB；真机矩阵、稳定性、盲测与合规待完成。
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.4 active，v0.1.0-rc.4 已归档。** 独立工作树 `feature/mvp-framework` 已新增白热超载、40–50 砖阵、打击感与 HUD，并完成 R01–R18 评审整改；82 项测试、Cocos 兼容、TypeScript、Debug/Release 构建、抖音编译与全章节探针通过；Release 使用真实 AppID 且无自动化 API，主包约 3.86MB。P0 美术、音频与字体已接入；v0.5 灰盒已完成核心、存档、View、音频、运行时与玩法说明，96/96 测试通过。Asset Bundle 分包已完成，Release 主包 1.95MB、总包 6.66MB；真机矩阵、稳定性、盲测与合规待完成。
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 
 ## 当前阶段

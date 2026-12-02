@@ -234,7 +234,7 @@ export class GrayboxView {
   private readonly graphicsNode: Node;
   private readonly root: Node;
   private readonly onCommand: (command: ViewCommand) => void;
-  private readonly assets = new AssetCatalog();
+  private readonly assets: AssetCatalog;
   private readonly backgroundNode: Node;
   private readonly backgroundSprite: Sprite;
   private readonly bossBackdropSprite: Sprite;
@@ -278,9 +278,10 @@ export class GrayboxView {
   private visualTime = 0;
   private safeArea = { left: 0, top: 0, right: 0, bottom: 0 };
 
-  constructor(root: Node, onCommand: (command: ViewCommand) => void) {
+  constructor(root: Node, onCommand: (command: ViewCommand) => void, loadBundle?: (name: string) => Promise<void>) {
     this.root = root;
     this.onCommand = onCommand;
+    this.assets = new AssetCatalog(loadBundle);
     const visible = view.getVisibleSize();
     const scale = Math.min(visible.width / 720, visible.height / 1280);
 
