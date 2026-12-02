@@ -1,6 +1,6 @@
 ---
 title: 游戏设计 v0.5 机制
-status: draft
+status: active
 owner: AI
 created: 2026-12-02
 updated: 2026-12-02

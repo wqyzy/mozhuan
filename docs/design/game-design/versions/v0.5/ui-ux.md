@@ -1,6 +1,6 @@
 ---
 title: game-design v0.5 UI/UX
-status: draft
+status: active
 owner: AI
 created: 2026-12-02
 updated: 2026-12-02

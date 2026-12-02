@@ -31,8 +31,8 @@ tags: [status, handoff, current, furnace-fire]
 
 ## 当前版本
 
-- GDD 定稿候选：game-design v0.5 / draft。
-- 当前实现基线：game-design v0.4 / active。
+- GDD 当前基线：game-design v0.5 / active（用户已确认）。
+- 已实现代码基线：game-design v0.4 / superseded，待迁移。
 - 故事：furnace-fire v0.1 / active。
 - 核心契约：[v0.4/core-contract.md](../design/game-design/versions/v0.4/core-contract.md)。
 - 范围：[v0.4/scope.md](../design/game-design/versions/v0.4/scope.md)。
@@ -45,9 +45,9 @@ tags: [status, handoff, current, furnace-fire]
 
 ## 下一步
 
-1. 确认 v0.5 定稿口径：每日三选一、五级订单、图鉴奖励、炼器核心、回弹砖、手动增益与强化手感。
-2. 生成所有页面效果预览图并逐张视觉审核。
-3. 根据预览整理素材 Agent 生成清单。
+1. 按 v0.5 素材清单生成核心战斗素材、UI、背景与音频。
+2. 将 v0.4 实现迁移到 v0.5：每日三选一、五级订单、图鉴奖励、炼器核心、回弹砖、手动增益与强化手感。
+3. 实现后导出真实运行截图，逐页复验并修复可读性问题。
 4. 对 v0.1.0-rc.4 做 iOS/Android 真机触摸、安全区、音频与前后台验证。
 5. 完成 30 分钟稳定性、20 次前后台切换和性能实测。
 6. 做 3 张首屏样张与 5 人盲测。

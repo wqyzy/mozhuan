@@ -554,6 +554,15 @@ tags: [decision, log]
 - 状态：草案完成，待用户确认后生成全页面预览与素材清单。
 - 证据：[v0.5 meta](../design/game-design/versions/v0.5/meta.md)、[v0.5 review](../design/game-design/versions/v0.5/review.md)。
 
+## 2026-12-02：用户确认 v0.5 并完成页面预览与素材清单
+
+- 用户确认 v0.5 定稿口径；game-design v0.5 转为 active，v0.4 标记 superseded。
+- 生成 16 张全页面效果预览与 1 张总览接触表，逐张完成视觉检查。
+- 工具选择页改为明亮信息面板；战斗页确认 260 砖、炼器核心、回弹砖、手动改炉与终结慢镜的可读性。
+- 输出 45 项素材 Agent 请求清单与机器可读 JSON，区分新增、升级与复用。
+- 下一步：按清单生成素材，并将 v0.4 实现迁移到 v0.5。
+- 证据：[页面预览](<../design/previews/v0.5/README.md>)、[素材清单](<../design/asset-requests/v0.5-asset-request.md>)。
+
 
 
 
