@@ -137,6 +137,7 @@ export class GrayboxGame extends Component {
       this.shopNotice = MVP_TEXT["sys.error.body"];
       console.warn("[FurnaceFire] save load failed: " + (error instanceof Error ? error.message : String(error)));
     }
+    await this.grayboxView.loadAssets();
     this.initialized = true;
     this.platform.audio.setBgmEnabled(this.saveData.settings.sound);
     if (this.isNewPlayer()) this.showQuickStart();

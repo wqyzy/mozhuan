@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "source": "furnace-fire P0 engine-ready manifest",
+  "fileCount": 81,
+  "totalBytes": 1306142,
+  "files": [
+    {
+      "id": "brick_normal",
+      "category": "gameplay",
+      "path": "gameplay/brick_normal.png",
+      "bytes": 3286,
+      "sha256": "83e7ffcd6d16ba3c8680055777d81ef822e217868057155b6a4ef636bdf272d4",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/brick_normal.png"
+    },
+    {
+      "id": "brick_heavy",
+      "category": "gameplay",
+      "path": "gameplay/brick_heavy.png",
+      "bytes": 2313,
+      "sha256": "1cdde43a934a2d1f12474ffde1ae6b60850112200139a2416119486b7034f60f",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/brick_heavy.png"
+    },
+    {
+      "id": "brick_rule",
+      "category": "gameplay",
+      "path": "gameplay/brick_rule.png",
+      "bytes": 2695,
+      "sha256": "4c286d6143b2ad656df6f86d42684686c126655e6594c9abf6c3e5300edc6167",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/brick_rule.png"
+    },
+    {
+      "id": "brick_eye",
+      "category": "gameplay",
+      "path": "gameplay/brick_eye.png",
+      "bytes": 7218,
+      "sha256": "c0e12a8cdb8d162a7840f10c4dd5a117a3f68d45fa97c23c20120b9d94c709c1",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/brick_eye.png"
+    },
+    {
+      "id": "paddle_old_tongs",
+      "category": "gameplay",
+      "path": "gameplay/paddle_old_tongs.png",
+      "bytes": 12881,
+      "sha256": "8495aa330aeee7e85d0934c4ea70f0bd534b015c6ea2de797681ffe0136214bb",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/paddle_old_tongs.png"
+    },
+    {
+      "id": "ball_ember",
+      "category": "gameplay",
+      "path": "gameplay/ball_ember.png",
+      "bytes": 5662,
+      "sha256": "d7de4e6a79109c79b6cf799503180f520de09eb1fa378f33784a96908ad6156d",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/ball_ember.png"
+    },
+    {
+      "id": "drop_spark",
+      "category": "gameplay",
+      "path": "gameplay/drop_spark.png",
+      "bytes": 15547,
+      "sha256": "2445bdda31071357bab73b7636403d5f03ef9eef3cd1d44ea85a639395abce54",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/drop_spark.png"
+    },
+    {
+      "id": "drop_water",
+      "category": "gameplay",
+      "path": "gameplay/drop_water.png",
+      "bytes": 6635,
+      "sha256": "23e6ad90824740bb6a84c790fa10731621cddd89a2b6e4264960afa7ea440266",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/drop_water.png"
+    },
+    {
+      "id": "drop_charcoal",
+      "category": "gameplay",
+      "path": "gameplay/drop_charcoal.png",
+      "bytes": 7061,
+      "sha256": "1af11658a90c34096e00e1b8aa9942d7aeb460597d86b2f4278b30563c57aa4a",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/drop_charcoal.png"
+    },
+    {
+      "id": "drop_tongs",
+      "category": "gameplay",
+      "path": "gameplay/drop_tongs.png",
+      "bytes": 3934,
+      "sha256": "b77e266674a2007619274911a2148331ca0d2ca501766efe40d5d260f2bbb099",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/drop_tongs.png"
+    },
+    {
+      "id": "boss_bell",
+      "category": "gameplay",
+      "path": "gameplay/boss_bell.png",
+      "bytes": 101998,
+      "sha256": "dc4e1caaf14d35d2d924ce8392b9260b8e92abc59658984fb032685c6480cdb7",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/boss_bell.png"
+    },
+    {
+      "id": "boss_shield",
+      "category": "gameplay",
+      "path": "gameplay/boss_shield.png",
+      "bytes": 3861,
+      "sha256": "e1812e9fa1eac0588709b57c8272c10b0a8f003b9f8cd37609516bc331991a75",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/boss_shield.png"
+    },
+    {
+      "id": "boss_core",
+      "category": "gameplay",
+      "path": "gameplay/boss_core.png",
+      "bytes": 17467,
+      "sha256": "fc5a6628d0754408e846f26dbfc6b6f1e023e1f9caeb015a1680db0ebea9e160",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/boss_core.png"
+    },
+    {
+      "id": "particle_spark",
+      "category": "gameplay",
+      "path": "gameplay/particle_spark.png",
+      "bytes": 1476,
+      "sha256": "6b68292e8facccb48d1984cc9d0bc1a143715ebe8128330d28ba67c62ae94f5e",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/particle_spark.png"
+    },
+    {
+      "id": "particle_smoke",
+      "category": "gameplay",
+      "path": "gameplay/particle_smoke.png",
+      "bytes": 9920,
+      "sha256": "f72d1f076b61977fba2c90621db46a352800d54c531bb0c0ad53d3271f27770f",
+      "source": "assets-source/furnace-fire/assets/p0/gameplay/optimized/particle_smoke.png"
+    },
+    {
+      "id": "panel_frame",
+      "category": "ui",
+      "path": "ui/panel_frame.png",
+      "bytes": 4690,
+      "sha256": "9d3d59b31de6a0fab73ad5c8a5096b889bb0989ae355734e4a95f56f2d01fe70",
+      "source": "assets-source/furnace-fire/assets/p0/ui/panel_frame.png"
+    },
+    {
+      "id": "button_primary",
+      "category": "ui",
+      "path": "ui/button_primary.png",
+      "bytes": 2874,
+      "sha256": "b3daafb9d1ea4163fb1aeca97e83a2dcd7a69c8907edea4d58fba2a8b3d44c29",
+      "source": "assets-source/furnace-fire/assets/p0/ui/button_primary.png"
+    },
+    {
+      "id": "button_secondary",
+      "category": "ui",
+      "path": "ui/button_secondary.png",
+      "bytes": 2747,
+      "sha256": "7799be63aac89fa03559b426634ec4d62349bef7768d161326ff036b153dd142",
+      "source": "assets-source/furnace-fire/assets/p0/ui/button_secondary.png"
+    },
+    {
+      "id": "hud_frame",
+      "category": "ui",
+      "path": "ui/hud_frame.png",
+      "bytes": 4033,
+      "sha256": "ce9949ce938c67a8e99f8adbda85a0e38871deeb8797d47d5f845b5aa7d52b29",
+      "source": "assets-source/furnace-fire/assets/p0/ui/hud_frame.png"
+    },
+    {
+      "id": "tab_orders",
+      "category": "ui",
+      "path": "ui/tab_orders.png",
+      "bytes": 1479,
+      "sha256": "3288da5f0326bf76b1c54b7b43f1cc3dbaa0e633c90118af91ccf9caf235c957",
+      "source": "assets-source/furnace-fire/assets/p0/ui/tab_orders.png"
+    },
+    {
+      "id": "tab_tools",
+      "category": "ui",
+      "path": "ui/tab_tools.png",
+      "bytes": 1499,
+      "sha256": "50b9da49a9aac425a39905d75459bb76d09cd840fae6eb5fa7cf0334e7e1ae51",
+      "source": "assets-source/furnace-fire/assets/p0/ui/tab_tools.png"
+    },
+    {
+      "id": "tab_forge",
+      "category": "ui",
+      "path": "ui/tab_forge.png",
+      "bytes": 1529,
+      "sha256": "ff2f2aaa0d5768fd60d27914a252009771b5c760bba5d3631eb58ec7bb6dcef6",
+      "source": "assets-source/furnace-fire/assets/p0/ui/tab_forge.png"
+    },
+    {
+      "id": "tab_codex",
+      "category": "ui",
+      "path": "ui/tab_codex.png",
+      "bytes": 1540,
+      "sha256": "1327ca9e76105791bb0be854a82733e4c5fc58edaeb9ad2b5bd509fee5ae6a02",
+      "source": "assets-source/furnace-fire/assets/p0/ui/tab_codex.png"
+    },
+    {
+      "id": "icon_fire",
+      "category": "ui",
+      "path": "ui/icon_fire.png",
+      "bytes": 1880,
+      "sha256": "4b5f6910e57bcfd1e56a1903914de167fb27481014c39c17a07876d4ba15e66f",
+      "source": "assets-source/furnace-fire/assets/p0/ui/icon_fire.png"
+    },
+    {
+      "id": "icon_coin",
+      "category": "ui",
+      "path": "ui/icon_coin.png",
+      "bytes": 2069,
+      "sha256": "383cd00dfd372dce18077a410193dbd5ebf3d0fce1dca938873fe48cb58d7b20",
+      "source": "assets-source/furnace-fire/assets/p0/ui/icon_coin.png"
+    },
+    {
+      "id": "icon_settings",
+      "category": "ui",
+      "path": "ui/icon_settings.png",
+      "bytes": 2080,
+      "sha256": "622d776ffc830fd185f0c2b66fff9d14367397a9f56ee0b91af962e1532e2e75",
+      "source": "assets-source/furnace-fire/assets/p0/ui/icon_settings.png"
+    },
+    {
+      "id": "lantern_on",
+      "category": "ui",
+      "path": "ui/lantern_on.png",
+      "bytes": 2061,
+      "sha256": "017a036895b8929774c3e59c0e8d8227b5516ceb90f9119d96721cf210d65b09",
+      "source": "assets-source/furnace-fire/assets/p0/ui/lantern_on.png"
+    },
+    {
+      "id": "lantern_off",
+      "category": "ui",
+      "path": "ui/lantern_off.png",
+      "bytes": 1563,
+      "sha256": "d3e5903276f39ee9425286a3f252707279cf81660958952ff543d6d256dcb4d6",
+      "source": "assets-source/furnace-fire/assets/p0/ui/lantern_off.png"
+    },
+    {
+      "id": "grade_coarse",
+      "category": "ui",
+      "path": "ui/grade_coarse.png",
+      "bytes": 2086,
+      "sha256": "3945b0515acd3059872d1775ec1930df5bdaaebbea9d256e28458f1280908dd6",
+      "source": "assets-source/furnace-fire/assets/p0/ui/grade_coarse.png"
+    },
+    {
+      "id": "grade_good",
+      "category": "ui",
+      "path": "ui/grade_good.png",
+      "bytes": 2739,
+      "sha256": "e4c92c16ded7b9595e2080cf677a06a8395e998962719e057a1fef6b14ce63f0",
+      "source": "assets-source/furnace-fire/assets/p0/ui/grade_good.png"
+    },
+    {
+      "id": "grade_fine",
+      "category": "ui",
+      "path": "ui/grade_fine.png",
+      "bytes": 2727,
+      "sha256": "fc45544ac887bacae3efe1d827ab0d316a13175e9df0cc58159a68bd311fe756",
+      "source": "assets-source/furnace-fire/assets/p0/ui/grade_fine.png"
+    },
+    {
+      "id": "grade_divine",
+      "category": "ui",
+      "path": "ui/grade_divine.png",
+      "bytes": 3713,
+      "sha256": "3a0ded6086ae4a089da0e4af5bae0133e4658da6d9cda5b5a614a7769dfa9e75",
+      "source": "assets-source/furnace-fire/assets/p0/ui/grade_divine.png"
+    },
+    {
+      "id": "progress_fill",
+      "category": "ui",
+      "path": "ui/progress_fill.png",
+      "bytes": 1267,
+      "sha256": "a280cdf29199e3020cf1e4a7815d85184ba6fa4f5e2e179454358df8593d62c9",
+      "source": "assets-source/furnace-fire/assets/p0/ui/progress_fill.png"
+    },
+    {
+      "id": "bond_shangyuan",
+      "category": "ui",
+      "path": "ui/bond_shangyuan.png",
+      "bytes": 8430,
+      "sha256": "4b8de9e52cf12384fb65cf2f6ddb8fe64927d7bd2c8cbd5fdc9096bfbdc2bd82",
+      "source": "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.png"
+    },
+    {
+      "id": "fire_mark_full",
+      "category": "ui",
+      "path": "ui/fire_mark_full.png",
+      "bytes": 4984,
+      "sha256": "a4cfd6345e57979b9332c6750a8d7bcc3d7e8dc8c142d221f60353e0d226146f",
+      "source": "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.png"
+    },
+    {
+      "id": "fire_mark_shallow",
+      "category": "ui",
+      "path": "ui/fire_mark_shallow.png",
+      "bytes": 3441,
+      "sha256": "f5be793ba6ed965bf0e3b858c44ba83a07ae0ba039366994650fe0e46b9f14df",
+      "source": "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.png"
+    },
+    {
+      "id": "scroll_page",
+      "category": "ui",
+      "path": "ui/scroll_page.png",
+      "bytes": 5152,
+      "sha256": "9a9cd93d99ad9a911909ca2fd49e6835ae047446480aca47cfbca0a62d94c58b",
+      "source": "assets-source/furnace-fire/assets/p0/ui/scroll_page.png"
+    },
+    {
+      "id": "fenguangchui",
+      "category": "content",
+      "path": "content/fenguangchui.png",
+      "bytes": 13626,
+      "sha256": "8eb367514e9ebb6a2d702cb0814f5d0fb845038c6a6fb444bad0d1202edd9dc2",
+      "source": "assets-source/furnace-fire/assets/p0/content/tools/fenguangchui.png"
+    },
+    {
+      "id": "cuojinzhan",
+      "category": "content",
+      "path": "content/cuojinzhan.png",
+      "bytes": 10307,
+      "sha256": "8232355db38b9d9ff86800a8af1048c74403a7d92dca50f5db5308184a7004be",
+      "source": "assets-source/furnace-fire/assets/p0/content/tools/cuojinzhan.png"
+    },
+    {
+      "id": "guanmo",
+      "category": "content",
+      "path": "content/guanmo.png",
+      "bytes": 6835,
+      "sha256": "46e0d9ddc1c6e619991c89b8ad7589e2a0d87bd12a325b15489814fbb17edbc8",
+      "source": "assets-source/furnace-fire/assets/p0/content/tools/guanmo.png"
+    },
+    {
+      "id": "fengxiang",
+      "category": "content",
+      "path": "content/fengxiang.png",
+      "bytes": 8281,
+      "sha256": "510d9504474b41f20a5c2b68bc9c8bbe5ac3b9a04ea8ad438f7e6f544aba5f81",
+      "source": "assets-source/furnace-fire/assets/p0/content/tools/fengxiang.png"
+    },
+    {
+      "id": "tiantan",
+      "category": "content",
+      "path": "content/tiantan.png",
+      "bytes": 10995,
+      "sha256": "512d2cf7a5e9da8db8a71b9993a55edc3794b9777156028a8718e0f22009432a",
+      "source": "assets-source/furnace-fire/assets/p0/content/cards/tiantan.png"
+    },
+    {
+      "id": "huanshui",
+      "category": "content",
+      "path": "content/huanshui.png",
+      "bytes": 11997,
+      "sha256": "199eb3f282030eea1d3172ab0c5e677c27dd46a6cf3dba46eba1f4c5d9a14486",
+      "source": "assets-source/furnace-fire/assets/p0/content/cards/huanshui.png"
+    },
+    {
+      "id": "fenglu",
+      "category": "content",
+      "path": "content/fenglu.png",
+      "bytes": 13668,
+      "sha256": "77ad099082177c225da4d406933896d1abb8b7f779ff0d9610536d10074f5f40",
+      "source": "assets-source/furnace-fire/assets/p0/content/cards/fenglu.png"
+    },
+    {
+      "id": "qingbangshou",
+      "category": "content",
+      "path": "content/qingbangshou.png",
+      "bytes": 11105,
+      "sha256": "f56bb367dea3085e94d49a493552c9272b109e5d4db2370197986bc65c7a3885",
+      "source": "assets-source/furnace-fire/assets/p0/content/cards/qingbangshou.png"
+    },
+    {
+      "id": "denggou",
+      "category": "content",
+      "path": "content/denggou.png",
+      "bytes": 19613,
+      "sha256": "ac8aa55bc1870528b259022dd07e35bf2655bfadf8f0b26f0569437ba7dd40dc",
+      "source": "assets-source/furnace-fire/assets/p0/content/wares/denggou.png"
+    },
+    {
+      "id": "dengjia",
+      "category": "content",
+      "path": "content/dengjia.png",
+      "bytes": 16325,
+      "sha256": "30efa93ebf40ef4e963ccb52c36496a160a5a474c9ced32f601c4514482bb606",
+      "source": "assets-source/furnace-fire/assets/p0/content/wares/dengjia.png"
+    },
+    {
+      "id": "dengzhaotuo",
+      "category": "content",
+      "path": "content/dengzhaotuo.png",
+      "bytes": 21479,
+      "sha256": "7dcfe2ebbfe98df8ef7b2aca7990b39cd9084c987bf85e60fc8e103babbdd796",
+      "source": "assets-source/furnace-fire/assets/p0/content/wares/dengzhaotuo.png"
+    },
+    {
+      "id": "lihua",
+      "category": "content",
+      "path": "content/lihua.png",
+      "bytes": 19176,
+      "sha256": "923803c1cc2e9c387ead7490253dc0441cf2a1fbc37ebbd3c3ee5f8df6c55760",
+      "source": "assets-source/furnace-fire/assets/p0/content/wares/lihua.png"
+    },
+    {
+      "id": "xiaotongzhong",
+      "category": "content",
+      "path": "content/xiaotongzhong.png",
+      "bytes": 25251,
+      "sha256": "23d6b1b964b10af8f391250e067e220c86ffc4d16dcde85cd03ee404c6d70541",
+      "source": "assets-source/furnace-fire/assets/p0/content/wares/xiaotongzhong.png"
+    },
+    {
+      "id": "cui",
+      "category": "content",
+      "path": "content/cui.png",
+      "bytes": 16447,
+      "sha256": "6114cb2dfdad639600a954af00a63bd7b4f6988b182e57ce43bcdba17ee692b6",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/cui.png"
+    },
+    {
+      "id": "alu",
+      "category": "content",
+      "path": "content/alu.png",
+      "bytes": 18228,
+      "sha256": "d96e1d5b2bdad949c460fb9db33abe9d3a12c104a5ccb94ec13208135190af0d",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/alu.png"
+    },
+    {
+      "id": "tongbo",
+      "category": "content",
+      "path": "content/tongbo.png",
+      "bytes": 15923,
+      "sha256": "62a7d07b2f3e55ee265f73d245eaefb402bea37d434fce3448f7251f88aba8ef",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/tongbo.png"
+    },
+    {
+      "id": "zhishi",
+      "category": "content",
+      "path": "content/zhishi.png",
+      "bytes": 17139,
+      "sha256": "ca262ccdc240ebfce1de7db642ee1f473cc57d1b5494a39951daa28c7f733fd6",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/zhishi.png"
+    },
+    {
+      "id": "npc_ajin",
+      "category": "content",
+      "path": "content/npc_ajin.png",
+      "bytes": 17964,
+      "sha256": "871e2b130834052ea3f81070ef88ca3b5e06783d0975669799e292481265b352",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/npc_ajin.png"
+    },
+    {
+      "id": "npc_xinbo",
+      "category": "content",
+      "path": "content/npc_xinbo.png",
+      "bytes": 18191,
+      "sha256": "4ccaa9c9eb509c0b445f505ecd9b4c2a9e88b6898acfc421839d844d8755ec7c",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/npc_xinbo.png"
+    },
+    {
+      "id": "npc_louxiazi",
+      "category": "content",
+      "path": "content/npc_louxiazi.png",
+      "bytes": 17089,
+      "sha256": "0d9c382428c3ec81be8a10be9a9d6102770bcbe3aa886ffbe1d8a52cbd4f89a8",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/npc_louxiazi.png"
+    },
+    {
+      "id": "npc_heisan",
+      "category": "content",
+      "path": "content/npc_heisan.png",
+      "bytes": 15420,
+      "sha256": "9a14985802929efc03e98fab15d20ceb762d2ba54762b0fff3193a12dfe67c2e",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/npc_heisan.png"
+    },
+    {
+      "id": "npc_zhupopo",
+      "category": "content",
+      "path": "content/npc_zhupopo.png",
+      "bytes": 17543,
+      "sha256": "8e36df51b21be30c1f4217922a0e96f14f8ff3312d87239ccaad3c92428617b8",
+      "source": "assets-source/furnace-fire/assets/p0/content/customers/npc_zhupopo.png"
+    },
+    {
+      "id": "sfx_hammer",
+      "category": "audio",
+      "path": "audio/sfx_hammer.mp3",
+      "bytes": 6941,
+      "sha256": "e7c40682baa3272f85ec69ca667115ce808adc5df3db4ef86f9b8b8a7639248a",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_hammer.mp3"
+    },
+    {
+      "id": "sfx_brick_break",
+      "category": "audio",
+      "path": "audio/sfx_brick_break.mp3",
+      "bytes": 9762,
+      "sha256": "ba09c5399c5bdeacd65e9e4636269a274350bf20e02babb6d53aa4ba3e54ea88",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_brick_break.mp3"
+    },
+    {
+      "id": "sfx_catch",
+      "category": "audio",
+      "path": "audio/sfx_catch.mp3",
+      "bytes": 4120,
+      "sha256": "11c8f3935a95fb4e8575be342fc85df7a216a81d64f0ad71d142144885ffd0fe",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_catch.mp3"
+    },
+    {
+      "id": "sfx_quench",
+      "category": "audio",
+      "path": "audio/sfx_quench.mp3",
+      "bytes": 13837,
+      "sha256": "cf4889a529246de818d742adcfaa31b9baf4814a2914633f70a6315c94d410ba",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_quench.mp3"
+    },
+    {
+      "id": "sfx_coin",
+      "category": "audio",
+      "path": "audio/sfx_coin.mp3",
+      "bytes": 8508,
+      "sha256": "461c207d340499b5c83bdb41be3843036c3de2390e6d6e6c89a0ffc010359698",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_coin.mp3"
+    },
+    {
+      "id": "sfx_ware_in",
+      "category": "audio",
+      "path": "audio/sfx_ware_in.mp3",
+      "bytes": 7881,
+      "sha256": "9704a8f8697423f3cd1f855e857d7435b42f9eb274cf369171404aed8a61bfff",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_ware_in.mp3"
+    },
+    {
+      "id": "sfx_fail",
+      "category": "audio",
+      "path": "audio/sfx_fail.mp3",
+      "bytes": 12583,
+      "sha256": "538bc6c7e5b78a2eb4690930ddab3dac5bee9c4c62cba019bed3e69b4ee51098",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_fail.mp3"
+    },
+    {
+      "id": "sfx_ui_click",
+      "category": "audio",
+      "path": "audio/sfx_ui_click.mp3",
+      "bytes": 3179,
+      "sha256": "36614233cab8a58f9fdbd5d53c9ed8c65bc5f3082a7c1d4d1eec6ac264018442",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_ui_click.mp3"
+    },
+    {
+      "id": "sfx_bell",
+      "category": "audio",
+      "path": "audio/sfx_bell.mp3",
+      "bytes": 15405,
+      "sha256": "8f46e1d430024c9849bc3f3f527564897b4b362c33fd89b753a7dccf9555cb6f",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/sfx_bell.mp3"
+    },
+    {
+      "id": "bgm_furnace_loop",
+      "category": "audio",
+      "path": "audio/bgm_furnace_loop.mp3",
+      "bytes": 145181,
+      "sha256": "584e729a62947780d444d56d70ac0a591666e260960f8528c40478bac23d06dc",
+      "source": "assets-source/furnace-fire/assets/p0/audio/mp3/bgm_furnace_loop.mp3"
+    },
+    {
+      "id": "bg_boss",
+      "category": "backgrounds",
+      "path": "backgrounds/bg_boss.jpg",
+      "bytes": 23226,
+      "sha256": "1c16cf3036b9006e4709b206035602c04a2e908ee8a13e4ecc76a311e11ed67e",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/bg_boss.jpg"
+    },
+    {
+      "id": "bg_gameplay",
+      "category": "backgrounds",
+      "path": "backgrounds/bg_gameplay.jpg",
+      "bytes": 33581,
+      "sha256": "0352942a7c3cbcb7a081580b250f17b15f3ba80395380bea63ab19bcb63d5deb",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/bg_gameplay.jpg"
+    },
+    {
+      "id": "bg_shop",
+      "category": "backgrounds",
+      "path": "backgrounds/bg_shop.jpg",
+      "bytes": 35915,
+      "sha256": "4247ba188875d45e97db39e5c3e9b175203d90a1f00cfdb5c0e33424efbaf2f8",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/bg_shop.jpg"
+    },
+    {
+      "id": "loc_banjianlu",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_banjianlu.jpg",
+      "bytes": 7049,
+      "sha256": "970c5ee01f7761c86c2b85b8628a11f95a39172440a6fe9aec001f6f853c8f81",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_banjianlu.jpg"
+    },
+    {
+      "id": "loc_dengshijie",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_dengshijie.jpg",
+      "bytes": 9638,
+      "sha256": "4ec819a3c051edb961a8f89e5222b273cf754ab8d99c6a5a6c0c768379d5d938",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_dengshijie.jpg"
+    },
+    {
+      "id": "loc_feijizhong",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_feijizhong.jpg",
+      "bytes": 7684,
+      "sha256": "cc232ebed1a91204efacb2cdeef2b2a81c716dc765160e9f1bff519c2ebb6dc2",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_feijizhong.jpg"
+    },
+    {
+      "id": "loc_gongsuo",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_gongsuo.jpg",
+      "bytes": 11369,
+      "sha256": "151cf801eae8b8899772947a82cf4eaa2b34b106712b5fcd0a44535e580c0970",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_gongsuo.jpg"
+    },
+    {
+      "id": "loc_tanshi",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_tanshi.jpg",
+      "bytes": 10145,
+      "sha256": "7cae6ae6b86c709ec22e0310e5bf1f3af42e72999a5834e1599cfb07205366e6",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_tanshi.jpg"
+    },
+    {
+      "id": "loc_zanzuo",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_zanzuo.jpg",
+      "bytes": 8826,
+      "sha256": "f1194a2081b9c4f3289baffb2ba2770054e164e519300666d5247a327669b7b7",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_zanzuo.jpg"
+    },
+    {
+      "id": "loc_zhonglou",
+      "category": "backgrounds",
+      "path": "backgrounds/loc_zhonglou.jpg",
+      "bytes": 8069,
+      "sha256": "02acde975930508cde6c641f51e7fada43ba87ac4b79fdf2d9aef1dca155abfa",
+      "source": "assets-source/furnace-fire/assets/p0/backgrounds/jpg/loc_zhonglou.jpg"
+    },
+    {
+      "id": "NotoSansSC-Subset-Regular.otf",
+      "category": "fonts",
+      "path": "fonts/NotoSansSC-Subset-Regular.otf",
+      "bytes": 227912,
+      "sha256": "bf1721d5ffa8250d968e93ce685038e90cef1b1ba14fa5ce01480641b90c6c38",
+      "source": "assets-source/furnace-fire/assets/p0/fonts/NotoSansSC-Subset-Regular.otf"
+    },
+    {
+      "id": "NotoSerifSC-Subset-Bold.otf",
+      "category": "fonts",
+      "path": "fonts/NotoSerifSC-Subset-Bold.otf",
+      "bytes": 86192,
+      "sha256": "b17cb62430c528aaf2a10a12bf0a0e1d3d37905e26279b4eb4b75652501e6390",
+      "source": "assets-source/furnace-fire/assets/p0/fonts/NotoSerifSC-Subset-Bold.otf"
+    }
+  ]
+}

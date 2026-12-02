@@ -9,7 +9,9 @@ export interface StoragePort {
 
 /** Synchronous, fire-and-forget by contract. Adapters record unavailable API diagnostics. */
 export interface AudioPort {
+  /** Must no-op after setBgmEnabled(false), even if a caller forgets the master sound setting. */
   playSfx(id: string): void;
+  /** Runtime uses this as the master sound setting: false suppresses SFX and BGM, true restores BGM. */
   setBgmEnabled(enabled: boolean): void;
 }
 

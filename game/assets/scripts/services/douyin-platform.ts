@@ -1,4 +1,5 @@
 import { deserialize, serialize, type SaveData } from "../core/save";
+import { P0_AUDIO_PATHS } from "../data/audio-paths";
 import type {
   AudioPort,
   HapticPattern,
@@ -29,7 +30,34 @@ type WebAudioContextLike = UnknownRecord & {
   };
 };
 
+type InnerAudioContextLike = UnknownRecord & {
+  src?: string;
+  loop?: boolean;
+  volume?: number;
+  autoplay?: boolean;
+  play?: () => unknown;
+  pause?: () => unknown;
+  stop?: () => unknown;
+  destroy?: () => unknown;
+  onError?: (callback: (error: unknown) => void) => void;
+};
+
 const STORAGE_KEY = "furnace-fire-save-v1";
+const AUDIO_ASSET_ROOT = "assets/main/resources/p0/audio/";
+const BGM_ASSET_ID = "bgm_furnace_loop";
+const SFX_ASSET_IDS = new Map<string, string>([
+  ["paddle-hit", "sfx_catch"],
+  ["brick-hit", "sfx_hammer"],
+  ["brick-break", "sfx_brick_break"],
+  ["drop-pickup", "sfx_coin"],
+  ["overdrive", "sfx_bell"],
+  ["overdrive-end", "sfx_quench"],
+  ["combo", "sfx_coin"],
+  ["ball-lost", "sfx_fail"],
+  ["round-clear", "sfx_ware_in"],
+  ["round-fail", "sfx_fail"],
+  ["ui-click", "sfx_ui_click"],
+]);
 
 export type DouyinShareResult = "shared" | "cancelled" | "failed" | "unsupported";
 export interface DouyinSharePayload { title: string; query?: string }
@@ -55,7 +83,7 @@ function resolveApi(scope: unknown): UnknownRecord | null {
   const tt = asRecord(root.tt);
   if (tt) return tt;
   const game = asRecord(root.game);
-  if (game && ["getStorageSync", "setStorageSync", "onShow", "onHide", "createWebAudioContext", "vibrateShort", "getWindowInfo", "getSystemInfoSync"].some((key) => typeof game[key] === "function")) {
+  if (game && ["getStorageSync", "setStorageSync", "onShow", "onHide", "createInnerAudioContext", "createWebAudioContext", "vibrateShort", "getWindowInfo", "getSystemInfoSync"].some((key) => typeof game[key] === "function")) {
     return game;
   }
   return null;
@@ -122,6 +150,16 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     },
   };
 
+  let soundEnabled = true;
+  let bgmEnabled = false;
+  let audioHidden = false;
+  let bgmContext: InnerAudioContextLike | null = null;
+  let bgmPlaying = false;
+  let bgmFailed = false;
+  const sfxContexts = new Map<string, InnerAudioContextLike>();
+  const failedSfxAssets = new Set<string>();
+  const sfxFallbackIds = new Map<string, string>();
+
   let webAudio: WebAudioContextLike | null = null;
   const getWebAudio = (operation: string): WebAudioContextLike => {
     if (webAudio) return webAudio;
@@ -146,37 +184,158 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     oscillator.start?.();
     oscillator.stop?.(start + duration + 0.01);
   };
+  const synthesizeSfx = (id: string): void => {
+    if (id === "paddle-hit") tone(300, 0.05, "square");
+    else if (id === "brick-hit") tone(420, 0.035, "triangle");
+    else if (id === "brick-break") tone(520, 0.06, "square");
+    else if (id === "drop-pickup") {
+      tone(740, 0.08, "sine");
+      tone(980, 0.1, "sine", 0.06);
+    } else if (id === "overdrive") {
+      tone(330, 0.12, "sawtooth");
+      tone(440, 0.12, "sawtooth", 0.08);
+      tone(660, 0.18, "sawtooth", 0.16);
+    } else if (id === "overdrive-end") {
+      tone(440, 0.12, "triangle");
+      tone(220, 0.18, "triangle", 0.08);
+    } else if (id === "combo") {
+      tone(880, 0.07, "square");
+      tone(1174, 0.09, "square", 0.06);
+    } else if (id === "ball-lost") tone(180, 0.16, "sawtooth");
+    else if (id === "round-clear") {
+      tone(660, 0.12, "sine");
+      tone(880, 0.16, "sine", 0.1);
+    } else if (id === "round-fail") tone(220, 0.18, "triangle");
+    else if (id === "ui-click") tone(660, 0.04, "sine");
+    else tone(440, 0.05, "sine");
+  };
+  const destroyInnerAudio = (context: InnerAudioContextLike | null): void => {
+    if (!context) return;
+    try {
+      context.destroy?.();
+    } catch {
+      // Destruction is best-effort during fallback and lifecycle cleanup.
+    }
+  };
+  const createInnerAudio = (operation: string, assetId: string, loop: boolean): InnerAudioContextLike | null => {
+    if (!api || typeof api.createInnerAudioContext !== "function") return null;
+    const factory = api.createInnerAudioContext as () => InnerAudioContextLike;
+    const context = callApi(operation, () => factory()) as InnerAudioContextLike | null;
+    if (!context || typeof context.play !== "function") {
+      destroyInnerAudio(context);
+      throw new Error(operation + ": Inner Audio API is incomplete.");
+    }
+    context.src = P0_AUDIO_PATHS[assetId] ?? (AUDIO_ASSET_ROOT + assetId + ".mp3");
+    context.loop = loop;
+    context.autoplay = false;
+    if (typeof context.volume === "number") context.volume = loop ? 0.35 : 0.8;
+    return context;
+  };
+  const failSfxAsset = (assetId: string, fallbackId: string, context: InnerAudioContextLike | null): void => {
+    if (failedSfxAssets.has(assetId)) return;
+    const id = sfxFallbackIds.get(assetId) ?? fallbackId;
+    failedSfxAssets.add(assetId);
+    sfxContexts.delete(assetId);
+    sfxFallbackIds.delete(assetId);
+    destroyInnerAudio(context);
+    report("audio.playSfx", "Inner Audio failed for " + assetId + "; using Web Audio fallback.");
+    if (!soundEnabled || audioHidden) return;
+    try {
+      synthesizeSfx(id);
+    } catch (error) {
+      report("audio.playSfx", error instanceof Error ? error.message : String(error));
+    }
+  };
+  const getSfxContext = (assetId: string, fallbackId: string): InnerAudioContextLike | null => {
+    const cached = sfxContexts.get(assetId);
+    if (cached) return cached;
+    const context = createInnerAudio("audio.playSfx", assetId, false);
+    if (!context) return null;
+    sfxContexts.set(assetId, context);
+    context.onError?.(() => failSfxAsset(assetId, fallbackId, context));
+    return context;
+  };
+  const stopAllSfx = (): void => {
+    for (const context of sfxContexts.values()) {
+      try {
+        if (typeof context.stop === "function") context.stop();
+        else context.pause?.();
+      } catch {
+        // Stopping a stale platform context must not break lifecycle callbacks.
+      }
+    }
+  };
+  const stopBgm = (): void => {
+    bgmPlaying = false;
+    if (!bgmContext) return;
+    try {
+      if (typeof bgmContext.stop === "function") bgmContext.stop();
+      else bgmContext.pause?.();
+    } catch (error) {
+      report("audio.setBgmEnabled", error instanceof Error ? error.message : String(error));
+    }
+  };
+  const startBgm = (): void => {
+    if (!soundEnabled || !bgmEnabled || audioHidden || bgmFailed || bgmPlaying) return;
+    if (!bgmContext) {
+      try {
+        const context = createInnerAudio("audio.setBgmEnabled", BGM_ASSET_ID, true);
+        if (!context) return;
+        bgmContext = context;
+        context.onError?.(() => {
+          if (bgmFailed) return;
+          bgmFailed = true;
+          bgmPlaying = false;
+          report("audio.setBgmEnabled", "Inner Audio failed for " + BGM_ASSET_ID + "; BGM disabled.");
+        });
+      } catch (error) {
+        bgmFailed = true;
+        report("audio.setBgmEnabled", error instanceof Error ? error.message : String(error));
+        return;
+      }
+    }
+    try {
+      bgmContext.play?.();
+      bgmPlaying = true;
+    } catch (error) {
+      bgmFailed = true;
+      bgmPlaying = false;
+      report("audio.setBgmEnabled", error instanceof Error ? error.message : String(error));
+    }
+  };
   const audio: AudioPort = {
     playSfx(id: string): void {
+      if (!soundEnabled) return;
+      const assetId = SFX_ASSET_IDS.get(id);
+      if (assetId && !failedSfxAssets.has(assetId)) {
+        try {
+          const context = getSfxContext(assetId, id);
+          if (context) {
+            sfxFallbackIds.set(assetId, id);
+            if (typeof context.stop === "function") context.stop();
+            context.play?.();
+            return;
+          }
+        } catch (error) {
+          failSfxAsset(assetId, id, sfxContexts.get(assetId) ?? null);
+          return;
+        }
+      }
       try {
-        if (id === "paddle-hit") tone(300, 0.05, "square");
-        else if (id === "brick-hit") tone(420, 0.035, "triangle");
-        else if (id === "brick-break") tone(520, 0.06, "square");
-        else if (id === "drop-pickup") {
-          tone(740, 0.08, "sine");
-          tone(980, 0.1, "sine", 0.06);
-        } else if (id === "overdrive") {
-          tone(330, 0.12, "sawtooth");
-          tone(440, 0.12, "sawtooth", 0.08);
-          tone(660, 0.18, "sawtooth", 0.16);
-        } else if (id === "overdrive-end") {
-          tone(440, 0.12, "triangle");
-          tone(220, 0.18, "triangle", 0.08);
-        } else if (id === "combo") {
-          tone(880, 0.07, "square");
-          tone(1174, 0.09, "square", 0.06);
-        } else if (id === "ball-lost") tone(180, 0.16, "sawtooth");
-        else if (id === "round-clear") {
-          tone(660, 0.12, "sine");
-          tone(880, 0.16, "sine", 0.1);
-        } else if (id === "round-fail") tone(220, 0.18, "triangle");
-        else tone(440, 0.05, "sine");
+        synthesizeSfx(id);
       } catch (error) {
         report("audio.playSfx", error instanceof Error ? error.message : String(error));
       }
     },
-    setBgmEnabled(_enabled: boolean): void {
-      // MVP uses short synthesized cues only; BGM is intentionally deferred.
+    setBgmEnabled(enabled: boolean): void {
+      soundEnabled = enabled;
+      bgmEnabled = enabled;
+      if (!enabled) {
+        stopBgm();
+        stopAllSfx();
+        return;
+      }
+      startBgm();
     },
   };
 
@@ -197,6 +356,8 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
         const onShow = requireMethod("lifecycle.onShow", "onShow");
         const unsubscribe = callApi("lifecycle.onShow", () => onShow(() => {
           windowInfoCache = null;
+          audioHidden = false;
+          startBgm();
           callback();
         }));
         if (typeof unsubscribe === "function") return unsubscribe as () => void;
@@ -211,7 +372,12 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     onHide(callback: () => void): () => void {
       try {
         const onHide = requireMethod("lifecycle.onHide", "onHide");
-        const unsubscribe = callApi("lifecycle.onHide", () => onHide(callback));
+        const unsubscribe = callApi("lifecycle.onHide", () => onHide(() => {
+          audioHidden = true;
+          stopBgm();
+          stopAllSfx();
+          callback();
+        }));
         if (typeof unsubscribe === "function") return unsubscribe as () => void;
         const offHide = api && typeof api.offHide === "function" ? api.offHide.bind(api) as () => unknown : null;
         if (!offHide) throw new Error("lifecycle.onHide: API returned no unsubscribe and offHide is unavailable.");

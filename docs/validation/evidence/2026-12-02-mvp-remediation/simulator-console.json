@@ -15,18 +15,18 @@
       "level": "verbose",
       "line": 1,
       "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
-      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210791)\n    at ve (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210188)",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210791)\n    at ve (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210188)",
       "type": "log",
-      "url": "blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f"
+      "url": "blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b"
     },
     {
       "column": 0,
       "level": "verbose",
       "line": 1,
       "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
-      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210791)\n    at ve (blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f:1:210188)",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210791)\n    at ve (blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b:1:210188)",
       "type": "log",
-      "url": "blob:http://127.0.0.1:7044/291234cf-0019-40b8-b160-43c64e46610f"
+      "url": "blob:http://127.0.0.1:7044/b910780f-4708-4fd5-a761-e75eb9e6f45b"
     },
     {
       "column": 83,
@@ -41,10 +41,19 @@
       "column": 652703,
       "level": "info",
       "line": 1,
-      "messageText": "LoadScene db://assets/main.scene: 15.344970703125 ms",
+      "messageText": "LoadScene db://assets/main.scene: 18.743896484375 ms",
       "stackTrace": "    at eval (cocos-js/cc.js:1:652703)",
       "type": "timeEnd",
       "url": "cocos-js/cc.js"
+    },
+    {
+      "column": 55,
+      "level": "info",
+      "line": 1796,
+      "messageText": "[FurnaceFire] P0 assets ready; failures=0",
+      "stackTrace": "    at eval (assets/main/index.js:1796:55)\n    at r (src/chunks/bundle.js:9:44)\n    at u (src/chunks/bundle.js:84:44)",
+      "type": "log",
+      "url": "assets/main/index.js"
     }
   ]
 }
