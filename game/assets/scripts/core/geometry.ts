@@ -35,6 +35,29 @@ export function circleRectOverlap(cx: number, cy: number, radius: number, rect: 
   return dx * dx + dy * dy <= radius * radius;
 }
 
+/**
+ * Conservative scalar broadphase for a swept circle. The segment AABB is
+ * expanded by the radius, so a false result guarantees the exact sweep cannot
+ * hit the rectangle. Inputs are expected to be finite with a non-negative radius.
+ */
+export function sweptCircleRectAabbOverlap(
+  prevX: number,
+  prevY: number,
+  currentX: number,
+  currentY: number,
+  radius: number,
+  rectX: number,
+  rectY: number,
+  rectWidth: number,
+  rectHeight: number,
+): boolean {
+  const minX = (prevX < currentX ? prevX : currentX) - radius;
+  const maxX = (prevX < currentX ? currentX : prevX) + radius;
+  const minY = (prevY < currentY ? prevY : currentY) - radius;
+  const maxY = (prevY < currentY ? currentY : prevY) + radius;
+  return minX <= rectX + rectWidth && maxX >= rectX && minY <= rectY + rectHeight && maxY >= rectY;
+}
+
 /** Resolve a current overlap using the nearest outward rectangle normal. */
 export function circleRectContact(cx: number, cy: number, radius: number, rect: RectLike): CircleRectHit | null {
   if (!circleRectOverlap(cx, cy, radius, rect)) return null;

@@ -12,7 +12,7 @@ import {
 import { BOSS_INTRO_SECONDS, CORE_SHIELD_COUNT, getRarityConfig, isV05Order } from "./content";
 import { LAYOUTS } from "../data/content";
 import { canTransition, transitionState, type GameState } from "./state-machine";
-import { circleRectOverlap, reflectVelocity, sweepCircleRect, type RectLike } from "./geometry";
+import { circleRectOverlap, reflectVelocity, sweepCircleRect, sweptCircleRectAabbOverlap, type RectLike } from "./geometry";
 import { createSeededRandom } from "./random";
 
 export const FIXED_DT = 1 / 60;
@@ -33,9 +33,9 @@ const BASE_CARD_IDS = ["add-coal", "change-water", "seal-furnace"] as const;
 const VALID_CARD_IDS = new Set<string>(["add-coal", "change-water", "seal-furnace", "ask-help"]);
 const WORLD_LEFT = -360;
 const WORLD_RIGHT = 360;
-const WORLD_BOTTOM = -640;
-const WORLD_TOP = 640;
-const PADDLE_Y = -535;
+const WORLD_BOTTOM = -420;
+const WORLD_TOP = 370;
+const PADDLE_Y = -370;
 const PADDLE_HEIGHT = 24;
 const BALL_RADIUS = 14;
 const BASE_BALL_SPEED = 620;
@@ -176,6 +176,7 @@ interface Ball {
   splitCooldown: number;
   coreCooldown: number;
   reboundCooldown: number;
+  contactBricks: Set<Brick>;
 }
 
 interface Drop {
@@ -210,7 +211,6 @@ export class RoundSimulation {
   private balls: Ball[] = [];
   private drops: Drop[] = [];
   private events: GameEvent[] = [];
-  private contactKeys = new Set<string>();
   private nextBrickId = 0;
   private nextBallId = 1;
   private nextDropId = 1;
@@ -525,8 +525,10 @@ export class RoundSimulation {
     this.bossSpawnWaves = 0;
     this.bossSpawnTimer = 0;
     this.bossCore = null;
-    this.contactKeys.clear();
-    for (const ball of this.balls) ball.active = false;
+    for (const ball of this.balls) {
+      ball.active = false;
+      ball.contactBricks.clear();
+    }
     for (const drop of this.drops) drop.active = false;
     for (const brick of this.bricks) brick.alive = false;
     this.buildBricks();
@@ -558,7 +560,10 @@ export class RoundSimulation {
     this.revealDelayMs = 0;
     this.bossPhase = 0;
     this.accumulator = 0;
-    for (const ball of this.balls) ball.active = false;
+    for (const ball of this.balls) {
+      ball.active = false;
+      ball.contactBricks.clear();
+    }
     for (const drop of this.drops) drop.active = false;
     for (const brick of this.bricks) brick.alive = false;
   }
@@ -625,27 +630,34 @@ export class RoundSimulation {
   private buildV05Bricks(): void {
     if (!isV05Order(this.order)) return;
     const config = getRarityConfig(this.order.rarity);
-    const cols = 15;
-    const rows = 32;
-    const width = 44;
-    const height = 24;
-    const gapX = 4;
-    const gapY = 4;
+    const cols = 20;
+    const rows = 25;
+    const width = 30;
+    const height = 22;
+    const gapX = 3;
+    const gapY = 2;
     const startX = -((cols - 1) * (width + gapX)) / 2;
-    const startY = 540;
+    const startY = 280;
     const key = (col: number, row: number) => `${col}:${row}`;
     const blocked = new Set<string>();
-    for (let row = 14; row <= 16; row++) {
-      for (let col = 6; col <= 8; col++) blocked.add(key(col, row));
+    const coreRow = 7;
+    const coreTopRow = coreRow - 2;
+    const coreBottomRow = coreRow + 1;
+    const coreLeftCol = cols / 2 - 2;
+    const coreRightCol = cols / 2 + 1;
+    for (let row = coreTopRow; row <= coreBottomRow; row++) {
+      for (let col = coreLeftCol; col <= coreRightCol; col++) blocked.add(key(col, row));
     }
     if (this.order.goal.type === "boss") {
-      for (let row = 10; row <= 11; row++) {
-        for (let col = 4; col <= 9; col++) blocked.add(key(col, row));
+      for (let row = coreTopRow - 3; row <= coreTopRow - 2; row++) {
+        for (let col = coreLeftCol - 1; col <= coreRightCol + 1; col++) blocked.add(key(col, row));
       }
     }
     const nearCoreBumpers: Array<[number, number]> = [
-      [5, 13], [9, 13], [5, 17], [9, 17],
-      [4, 14], [10, 14], [4, 16], [10, 16],
+      [coreLeftCol - 1, coreTopRow - 1], [coreRightCol + 1, coreTopRow - 1],
+      [coreLeftCol - 1, coreBottomRow + 1], [coreRightCol + 1, coreBottomRow + 1],
+      [coreLeftCol - 2, coreTopRow], [coreRightCol + 2, coreTopRow],
+      [coreLeftCol - 2, coreBottomRow], [coreRightCol + 2, coreBottomRow],
     ];
     for (const [col, row] of nearCoreBumpers) blocked.add(key(col, row));
     const free: Array<{ col: number; row: number; x: number; y: number }> = [];
@@ -663,13 +675,17 @@ export class RoundSimulation {
       return cells;
     };
     const preferred = free.filter(({ col, row }) => {
-      if (this.layoutId === "gate") return !(col === 7 && row < 12);
+      if (this.layoutId === "gate") return !((col === cols / 2 - 1 || col === cols / 2) && row < coreTopRow);
       if (this.layoutId === "spiral") return (row + col) % 9 !== 0;
       return true;
     });
     const preferredKeys = new Set(preferred.map(({ col, row }) => key(col, row)));
     const ordered = [...shuffle(preferred), ...shuffle(free.filter(({ col, row }) => !preferredKeys.has(key(col, row))))];
-    const entryGaps = new Set([[7, 13], [7, 17], [5, 15], [9, 15]].map(([col, row]) => key(col, row)));
+    const entryGaps = new Set([
+      [cols / 2 - 1, coreTopRow - 1], [cols / 2, coreTopRow - 1],
+      [cols / 2 - 1, coreBottomRow + 1], [cols / 2, coreBottomRow + 1],
+      [coreLeftCol - 1, coreRow], [coreRightCol + 1, coreRow],
+    ].map(([col, row]) => key(col, row)));
     const bumperCandidates = ordered.filter(({ col, row }) => !entryGaps.has(key(col, row)));
     for (const [col, row] of nearCoreBumpers) {
       this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), "rebound", 1, true, width, height);
@@ -705,7 +721,7 @@ export class RoundSimulation {
     if (this.order.goal.type === "boss") {
       for (let row = 0; row < 2; row++) {
         for (let col = 0; col < 6; col++) {
-          this.placeBrick(startX + (col + 4) * (width + gapX), startY - (row + 10) * (height + gapY), "shield", 1, true, width, height);
+          this.placeBrick(startX + (col + coreLeftCol - 1) * (width + gapX), startY - (row + coreTopRow - 3) * (height + gapY), "shield", 1, true, width, height);
         }
       }
     }
@@ -817,6 +833,7 @@ export class RoundSimulation {
     const ball = this.balls.find((candidate) => !candidate.active);
     if (ball) {
       ball.active = true;
+      ball.contactBricks.clear();
     } else {
       const created: Ball = {
         id: this.nextBallId++,
@@ -831,6 +848,7 @@ export class RoundSimulation {
         splitCooldown: 0,
         coreCooldown: 0,
         reboundCooldown: 0,
+        contactBricks: new Set<Brick>(),
       };
       this.balls.push(created);
       created.active = false;
@@ -943,7 +961,7 @@ export class RoundSimulation {
       if (this.bossSpawnTimer <= 0 && this.bossSpawnWaves < 2) this.spawnBossShields();
     }
 
-    this.contactKeys.clear();
+    for (const ball of this.balls) ball.contactBricks.clear();
     this.updatePhysics(dt);
     if (this._state !== "Playing" && this._state !== "Boss") return;
     this.updateDrops(dt);
@@ -1039,13 +1057,19 @@ export class RoundSimulation {
   }
 
   private collideBricks(ball: Ball): void {
+    const prev = { x: ball.prevX, y: ball.prevY };
+    const rect: RectLike = { x: 0, y: 0, width: 0, height: 0 };
     if (this.overdriveActive) {
       for (const brick of this.bricks) {
         if (!brick.alive || (this.overdriveHitCooldowns.get(brick.id) ?? 0) > 0) continue;
         if (brick.type === "rebound" && ball.reboundCooldown > 0) continue;
         if (brick.type === "core" && isV05Order(this.order) && ball.coreCooldown > 0) continue;
-        const rect = { x: brick.x - brick.width / 2, y: brick.y - brick.height / 2, width: brick.width, height: brick.height };
-        const hit = sweepCircleRect({ x: ball.prevX, y: ball.prevY }, ball, ball.radius, rect);
+        rect.x = brick.x - brick.width / 2;
+        rect.y = brick.y - brick.height / 2;
+        rect.width = brick.width;
+        rect.height = brick.height;
+        if (!sweptCircleRectAabbOverlap(prev.x, prev.y, ball.x, ball.y, ball.radius, rect.x, rect.y, rect.width, rect.height)) continue;
+        const hit = sweepCircleRect(prev, ball, ball.radius, rect);
         if (!hit || ball.vx * hit.nx + ball.vy * hit.ny >= 0) continue;
         const shieldedCore = brick.type === "core" && isV05Order(this.order) && this.order.goal.type === "boss" && this.shieldsRemaining() > 0;
         if (brick.type === "rebound" || shieldedCore) {
@@ -1070,33 +1094,48 @@ export class RoundSimulation {
       }
       return;
     }
-    let earliest: { brick: Brick; time: number; x: number; y: number; nx: number; ny: number; penetration: number } | null = null;
+    let earliestBrick: Brick | null = null;
+    let earliestTime = Infinity;
+    let earliestX = 0;
+    let earliestY = 0;
+    let earliestNx = 0;
+    let earliestNy = 0;
+    let earliestPenetration = 0;
     for (const brick of this.bricks) {
       if (!brick.alive) continue;
       if (brick.type === "rebound" && ball.reboundCooldown > 0) continue;
       if (brick.type === "core" && isV05Order(this.order) && ball.coreCooldown > 0) continue;
-      const key = `${ball.id}:${brick.id}`;
-      if (this.contactKeys.has(key)) continue;
-      const rect = { x: brick.x - brick.width / 2, y: brick.y - brick.height / 2, width: brick.width, height: brick.height };
-      const hit = sweepCircleRect({ x: ball.prevX, y: ball.prevY }, ball, ball.radius, rect);
+      if (ball.contactBricks.has(brick)) continue;
+      rect.x = brick.x - brick.width / 2;
+      rect.y = brick.y - brick.height / 2;
+      rect.width = brick.width;
+      rect.height = brick.height;
+      if (!sweptCircleRectAabbOverlap(prev.x, prev.y, ball.x, ball.y, ball.radius, rect.x, rect.y, rect.width, rect.height)) continue;
+      const hit = sweepCircleRect(prev, ball, ball.radius, rect);
       if (!hit) continue;
-      if (!earliest || hit.time < earliest.time || (hit.time === earliest.time && brick.id < earliest.brick.id)) {
-        earliest = { brick, ...hit };
+      if (!earliestBrick || hit.time < earliestTime || (hit.time === earliestTime && brick.id < earliestBrick.id)) {
+        earliestBrick = brick;
+        earliestTime = hit.time;
+        earliestX = hit.x;
+        earliestY = hit.y;
+        earliestNx = hit.nx;
+        earliestNy = hit.ny;
+        earliestPenetration = hit.penetration;
       }
     }
-    if (!earliest) return;
-    const { brick } = earliest;
-    ball.x = earliest.x + earliest.nx * (earliest.penetration + 0.01);
-    ball.y = earliest.y + earliest.ny * (earliest.penetration + 0.01);
-    const dot = ball.vx * earliest.nx + ball.vy * earliest.ny;
-    this.contactKeys.add(`${ball.id}:${brick.id}`);
+    if (!earliestBrick) return;
+    const brick = earliestBrick;
+    ball.x = earliestX + earliestNx * (earliestPenetration + 0.01);
+    ball.y = earliestY + earliestNy * (earliestPenetration + 0.01);
+    const dot = ball.vx * earliestNx + ball.vy * earliestNy;
+    ball.contactBricks.add(brick);
     if (brick.type === "rebound") {
       ball.reboundCooldown = REBOUND_HIT_COOLDOWN_SECONDS;
       this.events.push({ type: "BUMPER_HIT", x: brick.x, y: brick.y });
     }
     if (brick.type === "core" && isV05Order(this.order)) ball.coreCooldown = CORE_HIT_COOLDOWN_SECONDS;
     if (dot < 0) {
-      const reflected = reflectVelocity(ball.vx, ball.vy, earliest.nx, earliest.ny);
+      const reflected = reflectVelocity(ball.vx, ball.vy, earliestNx, earliestNy);
       ball.vx = reflected.vx;
       ball.vy = reflected.vy;
       this.damageBrick(brick);

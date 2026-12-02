@@ -1,0 +1,133 @@
+✔ corrupt JSON falls back to an initial save with an explainable diagnostic (2.5754ms)
+✔ v1 migration is additive and preserves historical progress (0.9084ms)
+✔ future and invalid root schemas restore initial data with diagnostics (0.4202ms)
+✔ duplicate roundId is idempotent for coins, codex and ledger (14.0218ms)
+✔ different rounds accumulate rewards and failed deliveries still add codex progress (0.6849ms)
+✔ roundLedger retains only the latest 200 entries after 1000 rounds (478.3414ms)
+✔ sanitize caps an oversized roundLedger to the latest 200 entries (1.0202ms)
+✔ round results use codex id and record best elapsed time (0.3004ms)
+✔ sanitize cleans NaN, negative and malformed values while retaining valid fields (0.5101ms)
+✔ serialize omits diagnostics and deserialize restores a clean save (0.3756ms)
+✔ content validation checks duplicate ids, versions, finite numbers and references (0.9637ms)
+✔ content validation supports optional references and rejects negative configured minima (0.3928ms)
+✔ content validation consumes one-shot iterable reference ids only once (0.2415ms)
+✔ local platform uses memory by default and supports save/load/clear (0.6632ms)
+✔ local platform can inject localStorage and exposes controllable fake services (0.6053ms)
+✔ local lifecycle listeners fire and unbind independently (0.3464ms)
+✔ missing Douyin API safely degrades with explicit storage errors and diagnostics (2.2363ms)
+✔ daily order selection locks and pending settlement survives restart before checkout (1.1828ms)
+✔ checkout is idempotent across repeated clicks and restart (0.5336ms)
+✔ failed rounds pay coarse half price and record only scorch progress (0.3492ms)
+✔ a clear result without a defeated core is normalized to failed half-price settlement (0.3423ms)
+✔ codex set rewards require the specified successful rarity thresholds (2.2571ms)
+✔ skin selection is locked by set rewards and changes presentation only (0.9421ms)
+✔ sanitize validates v0.5 daily, pending settlement and skin fields (0.2524ms)
+✔ v2 to v4 migration is additive, preserves old fields and does not mutate input (0.3061ms)
+✔ initial and deserialized saves always contain campaign and v0.5 daily progress (0.2109ms)
+✔ sanitize cleans campaign index, ids and boolean with diagnostics (0.3122ms)
+✔ campaign advances only on clear with advanceCampaign and never moves backwards (0.5748ms)
+✔ campaign supports omitted orderIndex without inventing progress (0.4821ms)
+✔ all five P0 clears complete the chapter exactly once (1.3091ms)
+✔ three cleared lamp codex entries automatically unlock shangyuan-lamps once (0.5197ms)
+✔ fails alone do not unlock the lamp bond (0.9867ms)
+✔ purchaseTool deducts coins and unlocks one tool without mutating input (0.1602ms)
+✔ purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically (0.11ms)
+✔ purchaseTool rejects invalid ids and prices with explicit TypeError (0.5329ms)
+✔ Douyin adapter writes and reads storage and unbinds lifecycle listeners (1.1104ms)
+(node:24484) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ grade thresholds match v0.4 contract (2.708ms)
+✔ successful clear with no bonuses is at least good (0.548ms)
+✔ failure produces coarse grade and half price (1.1513ms)
+✔ orders, tools and cards have unique ids (0.4377ms)
+✔ seeded random is deterministic (0.4675ms)
+✔ geometry helpers detect circle-rect overlap (0.4308ms)
+(node:20844) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ content rows are versioned and model re-exports the same arrays (2.0805ms)
+✔ ask-help is the versioned fourth fixed bond card (2.2063ms)
+✔ high metrics still lock failed delivery to coarse before half pricing (0.5447ms)
+✔ NaN and invalid numeric inputs degrade to finite coarse settlement (0.6677ms)
+✔ quality ratios clamp and grade multipliers remain deterministic (0.9971ms)
+✔ v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges (0.8595ms)
+✔ swept collision reports contact normal and separates current overlap (0.8429ms)
+(node:2740) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+R06 5订单×5炉具矩阵（clear 时为毫秒用时）：
+┌─────────┬─────────────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────┐
+│ (index) │ order               │ 无炉具        │ 分光锤        │ 错金錾        │ 官模          │ 风箱          │
+├─────────┼─────────────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
+│ 0       │ 'manual-light-hook' │ '39900ms/3火' │ '30433ms/3火' │ '38700ms/3火' │ '79950ms/3火' │ '48483ms/3火' │
+│ 1       │ 'light-rack'        │ '17317ms/3火' │ '22567ms/3火' │ '39667ms/3火' │ '35950ms/3火' │ '35417ms/3火' │
+│ 2       │ 'shade-holder'      │ '37833ms/3火' │ '29317ms/3火' │ '30833ms/3火' │ '41150ms/3火' │ '42983ms/3火' │
+│ 3       │ 'plowshare'         │ '32700ms/3火' │ '32333ms/3火' │ '18867ms/3火' │ '40617ms/3火' │ '44367ms/3火' │
+│ 4       │ 'small-bronze-bell' │ '26033ms/3火' │ '36433ms/3火' │ '26033ms/3火' │ '28333ms/3火' │ '38417ms/3火' │
+└─────────┴─────────────────────┴───────────────┴───────────────┴───────────────┴───────────────┴───────────────┘
+✔ swept AABB broadphase never rejects an exact circle-rectangle sweep (7.2778ms)
+✔ mythic six-ball overdrive stays deterministic through the broadphase (57.9664ms)
+✔ RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps (1.1946ms)
+✔ 90 seconds freezes score; 120 seconds fails with coarse half-price settlement (19.661ms)
+✔ Choice pauses physics and clock for three seconds then defaults to the first card (26.233ms)
+✔ all three card effects apply and only Choice accepts a card (3.7678ms)
+✔ bond fourth card appears and applies one ball plus combo window at ten percent speed cost (1.1338ms)
+✔ extra card ids are deduplicated against the base three and each other (0.7628ms)
+✔ boss snapshot keeps phase one through shields and switches to phase two when the core is revealed (1.624ms)
+✔ 2HP brick takes one hit per fixed tick across physics substeps (0.6948ms)
+✔ same seed and same commands produce identical snapshots, render state and events (20.9164ms)
+✔ four tools change the intended rule and tradeoff (1.0554ms)
+✔ gold chisel keeps normal bricks at one hit but suppresses their drops (0.3922ms)
+✔ rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six (0.4211ms)
+✔ render state and snapshot are read-only copies and illegal commands do not change state (0.6656ms)
+✔ boss flow exposes BossIntro and Boss and core destruction clears the round (0.3976ms)
+✔ Boss timeout clock crosses Playing, Choice, and BossIntro (1.0422ms)
+✔ center-tracking paddle policy still clears light-hook within 120 seconds (36.2974ms)
+✔ all orders including the procedural variant and Boss are winnable within 120 seconds (75.6271ms)
+✔ five orders by five furnace tools stay winnable and split-hammer is not universally dominant (204.8939ms)
+✔ losing one of multiple balls only removes that ball (0.3265ms)
+✔ last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds (1.1972ms)
+✔ respawn wait pauses during Choice and BossIntro (0.7893ms)
+✔ respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately (0.3239ms)
+✔ shield consumes only on last-ball fire loss and expires after twelve seconds (16.1399ms)
+✔ sixth consecutive breakable brick guarantees a drop and eye always drops (0.399ms)
+✔ drop capacity skips new drops without replacing existing ones (0.136ms)
+✔ drops expire after ten seconds and Choice pauses their lifetime (4.8124ms)
+✔ timed buffs refresh without stacking and pause during Choice and BossIntro (4.5224ms)
+✔ snapshot exposes independent active buff copies and reset clears them (0.4895ms)
+✔ overdrive snapshot starts empty and resets between rounds (0.4708ms)
+✔ destroying each brick type adds its specified heat (0.8923ms)
+✔ full heat triggers eight-second overdrive and zeroes heat until it ends (4.5025ms)
+✔ overdrive moves balls fifteen percent faster and pauses during Choice (0.6614ms)
+✔ overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds (0.6017ms)
+✔ one overdrive sweep can penetrate multiple bricks without changing direction (0.3002ms)
+✔ overdrive doubles break score and random drop rate (0.4751ms)
+✔ center paddle hit adds six heat and emits perfect feedback (0.8841ms)
+✔ center paddle hits alternate direction and never rebound below 70 px/s horizontally (0.3607ms)
+✔ ten seconds without a brick break nudges every active ball angle while preserving speed (0.3586ms)
+✔ expanded events expose coordinates types HP and combo milestones (0.4691ms)
+✔ normal orders expand to forty to fifty bricks while preserving layouts and Boss (0.5071ms)
+✔ v0.5 daily offers are deterministic, unique and advance with the game day (0.5087ms)
+✔ v0.5 rarity rows have exact brick, bumper, core and reward scaling (5.7518ms)
+✔ v0.5 compact grid keeps the requested bounds and core-relative blockers (2.1766ms)
+✔ v0.5 core victory allows remaining bricks and reports coreDefeated (1.0335ms)
+✔ v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball (1.0079ms)
+✔ v0.5 Choice waits for a click at half core HP and never auto-selects (1.5637ms)
+✔ v0.5 small bell keeps twelve shields before the core can be damaged (1.3764ms)
+✔ v0.5 core contact cooldown prevents duplicate damage across nearby ticks (2.3891ms)
+(node:27700) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 983.7902

@@ -55,6 +55,14 @@ const SET_DEFS: ReadonlyArray<{ id: SetId; name: string; description: string; re
   { id: "buxi", name: "不熄炉心", description: "五件器物达到史诗", reward: "炼器核心特效·不熄炉心" },
 ];
 
+const MAX_SFX_PER_FRAME = 4;
+
+function sfxPriority(id: string): number {
+  if (id === "overdrive" || id === "overdrive-end" || id === "round-clear" || id === "round-fail" || id === "ball-lost" || id === "core-break") return 3;
+  if (id === "paddle-hit" || id === "core-hit" || id === "drop-pickup" || id === "combo") return 2;
+  return 1;
+}
+
 export type RuntimeScreen =
   | "DailyOrders"
   | "Guide"
@@ -143,6 +151,9 @@ export class GrayboxGame extends Component {
   private hidden = false;
   private automationPaused = false;
   private unsubscribeLifecycle: Array<() => void> = [];
+  private pendingSfx = new Set<string>();
+  private audioFrameSfxIds = new Set<string>();
+  private audioFrameSfxCount = 0;
 
   onLoad(): void {
     this.platform = typeof (globalThis as any).tt !== "undefined" ? createDouyinPlatform() : createLocalPlatform();
@@ -165,6 +176,7 @@ export class GrayboxGame extends Component {
   }
 
   update(dt: number): void {
+    this.beginAudioFrame();
     if (this.automationPaused || this.hidden) return;
     this.grayboxView.tick(dt);
     if (!this.simulation || this.screen !== "Round") return;
@@ -570,8 +582,28 @@ export class GrayboxGame extends Component {
     }
   }
 
+  private beginAudioFrame(): void {
+    this.pendingSfx.clear();
+    this.audioFrameSfxIds.clear();
+    this.audioFrameSfxCount = 0;
+  }
+
   private playSfx(id: string): void {
-    if (this.saveData.settings.sound) this.platform.audio.playSfx(id);
+    if (!this.saveData.settings.sound || this.audioFrameSfxIds.has(id)) return;
+    this.pendingSfx.add(id);
+  }
+
+  private flushSfx(): void {
+    if (this.pendingSfx.size === 0) return;
+    const ids = Array.from(this.pendingSfx).sort((a, b) => sfxPriority(b) - sfxPriority(a));
+    this.pendingSfx.clear();
+    for (const id of ids) {
+      if (this.audioFrameSfxCount >= MAX_SFX_PER_FRAME) break;
+      if (this.audioFrameSfxIds.has(id)) continue;
+      this.audioFrameSfxIds.add(id);
+      this.audioFrameSfxCount += 1;
+      this.platform.audio.playSfx(id);
+    }
   }
 
   private processEvents(): void {
@@ -581,6 +613,7 @@ export class GrayboxGame extends Component {
       this.grayboxView.handleEvent(event);
       this.handleEvent(event);
     }
+    this.flushSfx();
   }
 
   private handleEvent(event: GameEvent): void {
@@ -727,6 +760,7 @@ export class GrayboxGame extends Component {
         if (!this.simulation || !Number.isFinite(seconds) || seconds <= 0) return this.simulation?.snapshot ?? null;
         const steps = Math.ceil(Math.min(seconds, 600) * 60);
         for (let i = 0; i < steps; i++) {
+          this.beginAudioFrame();
           const snapshot = this.simulation.snapshot;
           if (snapshot.state === "Choice") {
             if (!autoChoose) break;

@@ -188,6 +188,19 @@ export const V05_RESOURCE_PATHS: Readonly<Record<string, string>> = Object.freez
 const V05_ANIMATION_FRAME_MAP: Record<string, readonly string[]> = {};
 for (const group of Object.keys(V05_FRAME_FILES)) V05_ANIMATION_FRAME_MAP[group] = Object.freeze(V05_FRAME_FILES[group].map((_file, index) => "v05." + group + "." + index));
 export const V05_ANIMATION_FRAMES: Readonly<Record<string, readonly string[]>> = Object.freeze(V05_ANIMATION_FRAME_MAP);
+export const V05_SHEET_RECTS: Readonly<Record<string, readonly (readonly [number, number, number, number])[]>> = Object.freeze({
+  A01: [[0,0,128,128],[128,0,128,128],[256,0,128,128],[384,0,128,128],[0,128,128,128],[128,128,128,128],[256,128,128,128],[384,128,128,128]],
+  A02: [[0,0,256,128],[256,0,256,128],[512,0,256,128],[768,0,256,128],[0,128,256,128],[256,128,256,128],[512,128,256,128],[768,128,256,128]],
+  A03: [[0,0,256,128],[256,0,256,128],[512,0,256,128]],
+  A04: [[0,0,96,48]],
+  A05: [[0,0,96,56],[96,0,96,56],[192,0,96,56]],
+  A06: [[0,0,96,48]],
+  A07: [[0,0,96,56],[96,0,96,56],[192,0,96,56],[288,0,96,56]],
+  A08: [[0,0,96,48],[96,0,96,48],[192,0,96,48],[288,0,96,48]],
+  A09: [[0,0,256,256],[256,0,256,256],[512,0,256,256],[768,0,256,256],[0,256,256,256],[256,256,256,256],[512,256,256,256],[768,256,256,256],[0,512,256,256],[256,512,256,256],[512,512,256,256],[768,512,256,256]],
+  A10: [[0,0,128,128],[128,0,128,128],[256,0,128,128],[384,0,128,128],[512,0,128,128],[640,0,128,128]],
+  A11: [[0,0,256,256],[256,0,256,256],[512,0,256,256],[768,0,256,256],[1024,0,256,256]],
+});
 export const V05_FRAME_MS: Readonly<Record<string, number>> = Object.freeze({ A01: 128, A02: 120, A03: 120, A04: 120, A05: 140, A06: 120, A07: 140, A08: 140, A09: 140, A10: 140, A11: 140, B01: 100, B02: 160, B03: 120, B04: 90, B05: 90, B06: 100, B07: 120 });
 export const V05_FALLBACK_SPRITES: Readonly<Record<string, P0ResourceId>> = Object.freeze({
   "v05.bg.daily": "bg_shop", "v05.bg.battle": "bg_gameplay", "v05.bg.shop": "bg_shop", "v05.bg.town": "bg_shop",

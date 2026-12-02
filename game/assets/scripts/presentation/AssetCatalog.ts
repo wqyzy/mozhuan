@@ -1,4 +1,4 @@
-import { assetManager, Font, SpriteFrame, Texture2D, type Asset, type Constructor } from "cc";
+import { assetManager, Font, Rect, Size, SpriteFrame, Texture2D, type Asset, type Constructor } from "cc";
 
 interface AssetBundleLike {
   load<T extends Asset>(path: string, type: Constructor<T>, onProgress: (completed: number, total: number) => void, onComplete: (error: Error | null, data: T | null) => void): void;
@@ -9,6 +9,7 @@ import {
   V05_ANIMATION_FRAMES,
   V05_FALLBACK_SPRITES,
   V05_RESOURCE_PATHS,
+  V05_SHEET_RECTS,
   type P0ResourceId,
 } from "../data/asset-manifest";
 
@@ -94,11 +95,28 @@ export class AssetCatalog {
     if (!activeBundle) return;
     const jobs: Array<Promise<void>> = [];
     for (const id of Object.keys(V05_RESOURCE_PATHS)) {
+      if (/^v05\.[AB]\d+\.\d+$/.test(id)) continue;
       const path = prefix + V05_RESOURCE_PATHS[id].replace(/^v0\.5\//, "");
       if (id === "v05.font.body" || id === "v05.font.title") jobs.push(loadResource<Font>(activeBundle, path, Font).then((font) => this.storeFont(id, font)));
       else jobs.push(loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => frame ? this.storeSprite(id, frame) : loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((asset) => this.storeSprite(id, this.toSpriteFrame(asset)))));
     }
     for (let index = 0; index < jobs.length; index += 24) await Promise.all(jobs.slice(index, index + 24));
+    this.buildSheetFrames();
+  }
+
+  private buildSheetFrames(): void {
+    for (const group of Object.keys(V05_SHEET_RECTS)) {
+      const sheet = this.sprites.get("v05.sheet." + group);
+      if (!sheet || !sheet.texture) continue;
+      const rects = V05_SHEET_RECTS[group];
+      rects.forEach((rect, index) => {
+        const frame = new SpriteFrame();
+        frame.texture = sheet.texture;
+        frame.rect = new Rect(rect[0], rect[1], rect[2], rect[3]);
+        frame.originalSize = new Size(rect[2], rect[3]);
+        this.sprites.set("v05." + group + "." + index, frame);
+      });
+    }
   }
 
   private storeSprite(id: string, frame: SpriteFrame | null): void {

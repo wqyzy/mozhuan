@@ -105,6 +105,7 @@ interface SpriteCache {
 const BRICK_GROUPS: Readonly<Record<GrayboxRenderBrick["type"], string>> = {
   normal: "A04", heavy: "A05", rule: "A06", eye: "A07", rebound: "A08", shield: "A10", core: "A09",
 };
+const BRICK_RENDER_ORDER: ReadonlyArray<GrayboxRenderBrick["type"]> = ["normal", "heavy", "rule", "eye", "rebound", "shield"];
 
 interface PressableButton {
   node: Node;
@@ -233,6 +234,12 @@ function clamp01(value: number): number {
   return Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
 }
 
+function animationPhase(id: string, periodMs: number): number {
+  let hash = 0;
+  for (let index = 0; index < id.length; index++) hash = (hash * 31 + id.charCodeAt(index)) | 0;
+  return Math.abs(hash) % Math.max(1, periodMs);
+}
+
 function withAlpha(color: Color, alpha: number): Color {
   return new Color(color.r, color.g, color.b, Math.round(clamp01(alpha) * 255));
 }
@@ -253,6 +260,7 @@ export class GrayboxView {
   private readonly backgroundSprite: Sprite;
   private readonly bossBackdropSprite: Sprite;
   private readonly brickSprites = new Map<string, Sprite>();
+  private readonly brickBuckets: Record<GrayboxRenderBrick["type"], GrayboxRenderBrick[]> = { normal: [], heavy: [], rule: [], eye: [], rebound: [], shield: [], core: [] };
   private readonly ballSprites = new Map<string | number, Sprite>();
   private readonly dropSprites = new Map<string | number, Sprite>();
   private readonly spriteCache = new WeakMap<Sprite, SpriteCache>();
@@ -293,9 +301,11 @@ export class GrayboxView {
   private visualTime = 0;
   private safeArea = { left: 0, top: 0, right: 0, bottom: 0 };
   private renderSamples: number[] = [];
+  private frameSamples: number[] = [];
   private lastRenderMs = 0;
   private performanceMode = false;
   private hudTextCache: string[] = [];
+  private lastHudUpdateTime = -1;
 
   constructor(root: Node, onCommand: (command: ViewCommand) => void, loadBundle?: (name: string) => Promise<void>) {
     this.root = root;
@@ -315,6 +325,7 @@ export class GrayboxView {
     this.backgroundNode.parent = this.world;
     this.backgroundSprite = this.makeAssetSprite("v05.bg.shop", this.backgroundNode, 0, 0, 720, 1280);
     this.bossBackdropSprite = this.makeAssetSprite("boss_bell", this.backgroundNode, 0, 120, 300, 300);
+    this.bossBackdropSprite.color = new Color(255, 255, 255, 90);
 
     const graphicsNode = new Node("GameGraphics");
     graphicsNode.parent = this.world;
@@ -357,6 +368,26 @@ export class GrayboxView {
     sprite.spriteFrame = this.assets.getSprite(id);
     sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
     return sprite;
+  }
+
+  private makePanel(parent: Node, x: number, y: number, width: number, height: number, alpha = 250): Graphics {
+    const node = new Node("PaperPanel");
+    node.parent = parent;
+    node.setPosition(x, y, 0);
+    node.addComponent(UITransform).contentSize = new Size(width, height);
+    const g = node.addComponent(Graphics);
+    g.fillColor = new Color(255, 251, 241, alpha);
+    g.roundRect(-width / 2, -height / 2, width, height, 24);
+    g.fill();
+    g.strokeColor = new Color(190, 149, 104, 255);
+    g.lineWidth = 3;
+    g.roundRect(-width / 2, -height / 2, width, height, 24);
+    g.stroke();
+    g.strokeColor = new Color(225, 198, 158, 255);
+    g.lineWidth = 1;
+    g.roundRect(-width / 2 + 10, -height / 2 + 10, width - 20, height - 20, 18);
+    g.stroke();
+    return g;
   }
 
   private setAssetSprite(sprite: Sprite | null, id: string | null | undefined, x: number, y: number, width: number, height: number, alpha = 1): boolean {
@@ -481,33 +512,33 @@ export class GrayboxView {
         this.ballSquashMs = 80;
         this.paddleFlash = 0.16;
         this.emitParticles(event.x, event.y, event.perfect ? 12 : 6, event.perfect ? COLOR_HOT : COLOR_ACCENT, false, 140);
-        if (event.perfect) this.spawnFloater(MVP_TEXT["sys.fx.perfect"], event.x, event.y + 38, COLOR_ACCENT, 25);
+        if (event.perfect) this.spawnFloater(MVP_TEXT["sys.fx.perfect"], 0, -455, COLOR_ACCENT, 25);
         break;
       case "DROP_PICKED_UP":
         this.emitParticles(event.x, event.y, 14, DROP_STYLE[event.dropType].color, false, 160);
-        this.spawnFloater(formatText(MVP_TEXT["sys.fx.pickup"], { name: resolveText(DROP_STYLE[event.dropType].textId) }), event.x, event.y + 24, DROP_STYLE[event.dropType].color, 24);
+        this.spawnFloater(formatText(MVP_TEXT["sys.fx.pickup"], { name: resolveText(DROP_STYLE[event.dropType].textId) }), 0, -455, DROP_STYLE[event.dropType].color, 24);
         break;
       case "OVERDRIVE_START":
         this.overdriveActive = true;
         this.trails.clear();
         this.emitParticles(0, -300, 50, COLOR_HOT, false, 420);
         this.addShake(0.32, 8);
-        this.spawnFloater(MVP_TEXT["sys.fx.overdriveStart"], 0, 110, COLOR_RED, 30);
+        this.spawnFloater(MVP_TEXT["sys.fx.overdriveStart"], 0, -455, COLOR_RED, 30);
         break;
       case "OVERDRIVE_END":
         this.overdriveActive = false;
         this.addShake(0.12, 2.5);
-        this.spawnFloater(MVP_TEXT["sys.fx.overdriveEnd"], 0, 110, COLOR_MUTED, 24);
+        this.spawnFloater(MVP_TEXT["sys.fx.overdriveEnd"], 0, -455, COLOR_MUTED, 24);
         break;
       case "COMBO_MILESTONE":
-        if (event.combo > 0) this.spawnFloater(formatText(MVP_TEXT["sys.fx.combo"], { combo: event.combo }), 0, -300, COLOR_ACCENT, 30);
+        if (event.combo > 0) this.spawnFloater(formatText(MVP_TEXT["sys.fx.combo"], { combo: event.combo }), 0, -455, COLOR_ACCENT, 30);
         break;
       case "STATE_CHANGED":
         if (event.state === "RoundStart" || event.state === "Boss" || event.state === "BossIntro") {
           this.trails.clear();
           this.addShake(0.14, event.state === "Boss" ? 5 : 2.5);
-          if (event.state === "RoundStart") this.spawnFloater(MVP_TEXT["sys.fx.roundStart"], 0, 100, COLOR_ACCENT, 28);
-          if (event.state === "Boss") this.spawnFloater(MVP_TEXT["sys.fx.bossPhase"], 0, 110, COLOR_RED, 28);
+          if (event.state === "RoundStart") this.spawnFloater(MVP_TEXT["sys.fx.roundStart"], 0, -455, COLOR_ACCENT, 28);
+          if (event.state === "Boss") this.spawnFloater(MVP_TEXT["sys.fx.bossPhase"], 0, -455, COLOR_RED, 28);
         }
         if (event.state === "OrderSelect" || event.state === "RoundEnd" || event.state === "Settlement") this.resetFeedback();
         break;
@@ -533,15 +564,26 @@ export class GrayboxView {
   /** Advances purely visual timers. dt is seconds, clamped for lifecycle stalls. */
   tick(dt: number): void {
     if (!Number.isFinite(dt) || dt <= 0) return;
+    if (this.mode === "round") {
+      this.frameSamples.push(dt);
+      if (this.frameSamples.length > 120) this.frameSamples.shift();
+      if (!this.performanceMode && this.frameSamples.length >= 120) {
+        let total = 0;
+        for (const sample of this.frameSamples) total += sample;
+        if (total / this.frameSamples.length > 1 / 35) this.performanceMode = true;
+      }
+    }
     const step = Math.min(dt, 0.05);
     if (this.hitStopFrames > 0) { this.hitStopFrames--; return; }
     this.ballSquashMs = Math.max(0, this.ballSquashMs - step * 1000);
     this.finisherMs = Math.max(0, this.finisherMs - step * 1000);
     this.visualTime += step * (this.finisherMs > 0 ? 0.25 : 1);
+    let activeParticles = 0;
     for (const particle of this.particles) {
       if (!particle.active) continue;
       particle.life -= step;
       if (particle.life <= 0) { particle.active = false; continue; }
+      if (this.performanceMode && ++activeParticles > 48) { particle.active = false; continue; }
       particle.x += particle.vx * step;
       particle.y += particle.vy * step;
       particle.vy -= 260 * step;
@@ -582,16 +624,16 @@ export class GrayboxView {
     this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 0, 500, 24, COLOR_MUTED);
     orders.slice(0, 3).forEach((offer, index) => {
       const selected = offer.id === this.selectedDailyOrderId;
-      const y = 365 - index * 172;
+      const y = 360 - index * 180;
       const tier = RARITY_TIERS[offer.rarity];
       const text = formatText(MVP_TEXT["sys.daily.offer"], {
         rarity: RARITY_NAMES[offer.rarity], ware: offer.ware, customer: offer.customerName,
         price: offer.basePrice, bricks: offer.brickCount, core: offer.coreHp,
       });
-      this.makeButton(text, 0, y, 640, 154, () => {
+      this.makeButton(text, 0, y, 640, 170, () => {
         this.selectedDailyOrderId = offer.id;
         this.command({ type: "SELECT_DAILY_ORDER", orderId: offer.orderId, offerId: offer.id });
-      }, false, 21, false, V05_ORDER_ASSETS[offer.orderId] ?? P0_ORDER_ASSETS[offer.orderId], selected ? "v05.ui.order.selected" : "v05.ui.order.normal");
+      }, false, 24, false, V05_ORDER_ASSETS[offer.orderId] ?? P0_ORDER_ASSETS[offer.orderId], selected ? "v05.ui.order.selected" : "v05.ui.order.normal");
       this.makeAssetSprite("v05.ui.tier." + tier, this.uiRoot, 275, y + 48, 54, 54);
     });
     const selected = orders.find((offer) => offer.id === this.selectedDailyOrderId);
@@ -627,14 +669,17 @@ export class GrayboxView {
     );
     this.makeButton(MVP_TEXT["sys.shop.codex"], 0, 355, 460, 78, () => this.command({ type: "SHOW_CODEX" }));
     this.makeButton(MVP_TEXT["sys.shop.next"], 0, 255, 460, 82, () => this.command({ type: "OPEN_ORDERS" }), true);
-    this.makeLabel(MVP_TEXT["sys.shop.tools"], 0, 178, 24, COLOR_MUTED);
+    this.makePanel(this.uiRoot, 0, -100, 620, 520);
+    this.makeLabel(MVP_TEXT["sys.shop.tools"], 0, 120, 26, COLOR_ACCENT);
     tools.forEach((tool, index) => {
       const owned = unlockedToolIds.indexOf(tool.id) >= 0;
       const affordable = coins >= tool.price;
       const text = owned
-        ? formatText(MVP_TEXT["sys.shop.toolOwned"], { name: tool.name })
-        : formatText(MVP_TEXT["sys.shop.toolEntry"], { name: tool.name, price: tool.price, description: tool.description });
-      this.makeButton(text, 0, 78 - index * 112, 620, 98, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 21, owned || !affordable, V05_TOOL_ASSETS[tool.id]);
+        ? tool.name + " · 已置办"
+        : affordable
+          ? tool.name + " · " + tool.price + " 炉钱\n" + tool.description
+          : tool.name + " · " + tool.price + " 炉钱\n炉钱不足";
+      this.makeButton(text, 0, 45 - index * 115, 570, 100, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 20, owned || !affordable, V05_TOOL_ASSETS[tool.id]);
     });
     this.makeButton(MVP_TEXT["sys.shop.settings"], 0, -480, 460, 88, () => this.command({ type: "SHOW_SETTINGS" }), false, 24, false, "icon_settings");
     if (notice) this.showNotice(notice);
@@ -707,8 +752,12 @@ export class GrayboxView {
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.ware"], { ware: order.name }), 0, 275, 27);
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.base"], { price: order.basePrice }), 0, 225, 24, COLOR_MUTED);
     this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: orderText(order, "goal") }), 0, 160, 22, COLOR_TEXT, 650, 82);
-    this.makeButton(MVP_TEXT["sys.order.intro.confirm"], 0, 25, 460, 86, () => this.command({ type: "CONFIRM_ORDER" }), true);
-    this.makeButton(MVP_TEXT["sys.order.intro.back"], 0, -100, 420, 88, () => this.command({ type: "OPEN_ORDERS" }));
+    this.makeLabel(RARITY_NAMES[order.rarity ?? "normal"] + "订单", 0, 105, 21, COLOR_ACCENT);
+    this.makePanel(this.uiRoot, 0, -110, 560, 250);
+    this.makeLabel("交货规则", 0, -10, 24, COLOR_ACCENT);
+    this.makeLabel("击破炼器核心即可交差\n料砖可以不清，回弹砖不可击碎\n失败按粗品半价结算", 0, -105, 22, COLOR_TEXT, 520, 120);
+    this.makeButton(MVP_TEXT["sys.order.intro.confirm"], 0, -300, 460, 96, () => this.command({ type: "CONFIRM_ORDER" }), true);
+    this.makeButton(MVP_TEXT["sys.order.intro.back"], 0, -420, 420, 96, () => this.command({ type: "OPEN_ORDERS" }));
   }
 
   showToolSelect(order: OrderDefinition, tools: FurnaceToolDefinition[]): void {
@@ -726,9 +775,14 @@ export class GrayboxView {
       });
       this.makeButton(text, 0, 310 - index * 132, 620, 116, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), false, 21, false, V05_TOOL_ASSETS[tool.id]);
     });
-    const noneY = tools.length > 0 ? 310 - tools.length * 132 : 300;
-    this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 460, 82, () => this.command({ type: "SELECT_TOOL" }), true);
-    this.makeButton(MVP_TEXT["sys.tool.back"], 0, noneY - 140, 420, 88, () => this.command({ type: "OPEN_ORDERS" }));
+    const noneY = tools.length > 0 ? 310 - tools.length * 132 : -250;
+    if (tools.length === 0) {
+      this.makePanel(this.uiRoot, 0, -40, 560, 360);
+      this.makeAssetSprite(V05_ORDER_ASSETS[order.id] ?? P0_ORDER_ASSETS[order.id], this.uiRoot, 0, 55, 190, 190);
+      this.makeLabel("空手开工也能打\n击破核心即可交差\n炉具可在铺子用炉钱解锁", 0, -105, 23, COLOR_TEXT, 520, 130);
+    }
+    this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 460, 96, () => this.command({ type: "SELECT_TOOL" }), true);
+    this.makeButton(MVP_TEXT["sys.tool.back"], 0, noneY - 125, 420, 96, () => this.command({ type: "OPEN_ORDERS" }));
   }
 
   showLayoutSelect(order: OrderDefinition): void {
@@ -757,7 +811,7 @@ export class GrayboxView {
     this.clearUI();
     this.mode = "choice";
     this.currentBackgroundId = "v05.bg.shop";
-    this.makeAssetSprite("v05.ui.card", this.uiRoot, 0, 35, 650, 930);
+    this.makePanel(this.uiRoot, 0, 0, 680, 1100);
     this.drawBackground();
     this.makeLabel(cards.length >= 4 ? MVP_TEXT["sys.choice.titleFour"] : MVP_TEXT["sys.choice.title"], 0, 520, 36, COLOR_ACCENT);
     this.makeLabel(MVP_TEXT["line.in.card.hint"], 0, 460, 23, COLOR_MUTED);
@@ -807,10 +861,12 @@ export class GrayboxView {
     this.drawWareGlyph(order.id, 0, 335, 100);
     this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -235, 150, 120, 120);
     this.makeLabel(formatText(MVP_TEXT["sys.result.reasons"], { reasons: result.reasons.join("｜") }), 0, 285, 19, COLOR_MUTED, 650, 130);
+    const legacyOrderId = order.id.replace(/-(normal|fine|rare|epic|mythic)$/, "");
     const epilogueId = result.result === "fail"
-      ? "line.in.order." + order.id + ".aftermath"
-      : "line.in.order." + order.id + ".delivery." + result.grade;
-    this.makeLabel(resolveText(epilogueId), 0, 150, 23, COLOR_TEXT, 650, 82);
+      ? "line.in.order." + legacyOrderId + ".aftermath"
+      : "line.in.order." + legacyOrderId + ".delivery." + result.grade;
+    const epilogue = resolveText(epilogueId);
+    this.makeLabel(epilogue === epilogueId ? (result.result === "fail" ? "炉火暂歇，明日再接着打。" : "器物交付，炉火继续。") : epilogue, 0, 150, 23, COLOR_TEXT, 650, 82);
     if (details.campaignAdvanced) this.makeLabel(MVP_TEXT["sys.result.campaignAdvanced"], 0, 55, 21, COLOR_ACCENT);
     else if (details.chapterCompleted) this.makeLabel(MVP_TEXT["sys.result.chapterComplete"], 0, 55, 21, COLOR_ACCENT);
     else this.makeLabel(MVP_TEXT["sys.result.codexRecorded"], 0, 55, 19, COLOR_MUTED);
@@ -855,15 +911,15 @@ export class GrayboxView {
       const ware = entry.wareId ? V05_ORDER_ASSETS[entry.wareId] ?? P0_ORDER_ASSETS[entry.wareId] : undefined;
       this.makeButton(entry.highestRarity ? RARITY_NAMES[entry.highestRarity] : "?", -244 + col * 122, 365 - row * 104, 110, 96, () => undefined, false, 16, true, ware, "v05.ui.codex." + state);
     });
-    this.makeLabel(MVP_TEXT["sys.codex.sets"], 0, -185, 25, COLOR_ACCENT);
+    this.makeLabel(MVP_TEXT["sys.codex.sets"], 0, -150, 25, COLOR_ACCENT);
     sets.slice(0, 3).forEach((set, index) => {
-      const y = -265 - index * 92;
+      const y = -220 - index * 85;
       this.makeButton(formatText(MVP_TEXT["sys.codex.setEntry"], { name: set.name, reward: set.reward }), 0, y, 620, 84, () => {
         if (set.unlocked && SET_SKIN_IDS[set.id]) this.command({ type: "SELECT_SKIN", skinId: SET_SKIN_IDS[set.id] });
       }, set.unlocked, 19, !set.unlocked, index === 0 ? "v05.set.shangyuan" : index === 1 ? "v05.set.liujin" : "v05.set.buxi", "v05.ui.tool." + (set.unlocked ? "selected" : "locked"));
     });
-    this.makeLabel(formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(selectedSkin) }), 0, -535, 19, COLOR_MUTED);
-    this.makeButton(MVP_TEXT["sys.codex.back"], 0, -590, 420, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true, 23, false, "v05.ui.icon.back");
+    this.makeLabel(formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(selectedSkin) }), 0, -450, 19, COLOR_MUTED);
+    this.makeButton(MVP_TEXT["sys.codex.back"], 0, -535, 420, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true, 23, false, "v05.ui.icon.back");
   }
 
   showError(message: string): void {
@@ -906,15 +962,20 @@ export class GrayboxView {
     this.updateTrails(renderState.balls);
     this.drawTrails();
     const seenBricks = new Set<string>();
+    for (const type of BRICK_RENDER_ORDER) this.brickBuckets[type].length = 0;
     for (const brick of renderState.bricks) {
       if (!brick.alive || brick.type === "core") continue;
       seenBricks.add(brick.id);
-      this.drawV05Brick(brick, snapshot);
+      this.brickBuckets[brick.type].push(brick);
     }
     for (const bumper of renderState.bumpers ?? []) {
       if (!bumper.alive || seenBricks.has(bumper.id)) continue;
       seenBricks.add(bumper.id);
-      this.drawV05Brick(bumper, snapshot);
+      this.brickBuckets[bumper.type].push(bumper);
+    }
+    for (const type of BRICK_RENDER_ORDER) {
+      const bucket = this.brickBuckets[type];
+      for (let index = 0; index < bucket.length; index++) this.drawV05Brick(bucket[index], snapshot);
     }
     this.pruneDynamicSprites(this.brickSprites, seenBricks);
     this.drawV05Core(renderState.core ?? renderState.bricks.find((brick) => brick.alive && brick.type === "core") ?? null, v);
@@ -938,7 +999,10 @@ export class GrayboxView {
     }
     this.pruneDynamicSprites(this.dropSprites, seenDrops);
     this.drawHudBars(snapshot);
-    this.updateHud(snapshot);
+    if (this.visualTime - this.lastHudUpdateTime >= 0.1) {
+      this.lastHudUpdateTime = this.visualTime;
+      this.updateHud(snapshot);
+    }
     if (this.shakeTime <= 0) this.graphicsNode.setPosition(0, 0, 0);
     this.lastRenderMs = Date.now() - renderStart;
     this.renderSamples.push(this.lastRenderMs);
@@ -974,9 +1038,9 @@ export class GrayboxView {
     const sprite = this.dynamicAnimationSprite(this.brickSprites, brick.id, group);
     let frame = 0;
     if (brick.type === "heavy") frame = brick.hp < brick.maxHp ? (brick.hp <= 1 ? 2 : 1) : 0;
-    else if (brick.type === "eye") frame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A07) % 4;
-    else if (brick.type === "rebound") frame = Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A08) % 3;
-    else if (brick.type === "shield") frame = brick.hp < brick.maxHp ? 3 + Math.min(2, brick.maxHp - brick.hp) : Math.floor(this.visualTime * 1000 / V05_FRAME_MS.A10) % 3;
+    else if (brick.type === "eye") frame = Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A07)) / V05_FRAME_MS.A07) % 4;
+    else if (brick.type === "rebound") frame = Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A08)) / V05_FRAME_MS.A08) % 3;
+    else if (brick.type === "shield") frame = brick.hp < brick.maxHp ? 3 + Math.min(2, brick.maxHp - brick.hp) : Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A10)) / V05_FRAME_MS.A10) % 3;
     const flash = this.brickFlashes.get(brick.id) ?? 0;
     if (this.setAnimationSprite(sprite, group, frame, brick.x, brick.y, brick.width, brick.height, this.brickRevealAlpha(snapshot))) {
       if (sprite && flash > 0) this.setSpriteTint(sprite, new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot))));
@@ -1002,7 +1066,7 @@ export class GrayboxView {
     if (index < 0) { if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = false; return; }
     if (!this.wareBlueprintSprite && this.assets.getAnimationFrames("A11").length > 0) this.wareBlueprintSprite = this.makeAssetSprite("v05.A11.0", this.graphicsNode, 0, 0, 1, 1);
     if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = true;
-    this.setAnimationSprite(this.wareBlueprintSprite, "A11", index, 0, 330, 150, 150, 0.16);
+    this.setAnimationSprite(this.wareBlueprintSprite, "A11", index, 0, 330, 150, 150, 0.1);
   }
 
   private dynamicAnimationSprite<K extends string | number>(map: Map<K, Sprite>, key: K, group: string): Sprite | null {
@@ -1224,49 +1288,43 @@ export class GrayboxView {
   private drawHudBars(snapshot: SimulationSnapshot): void {
     const g = this.graphics;
     const heat = clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100);
-    g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 518, 360, 12, 6); g.fill();
+    g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 462, 360, 9, 5); g.fill();
     if (heat > 0) {
-      g.fillColor = this.overdriveActive ? COLOR_RED : COLOR_HEAT; g.roundRect(-180, 518, Math.max(12, 360 * heat), 12, 6); g.fill();
-      g.fillColor = withAlpha(COLOR_HOT, 0.75); g.roundRect(-176, 522, Math.max(6, 352 * heat), 3, 2); g.fill();
+      g.fillColor = this.overdriveActive ? COLOR_RED : COLOR_HEAT; g.roundRect(-180, 462, Math.max(12, 360 * heat), 9, 5); g.fill();
+      g.fillColor = withAlpha(COLOR_HOT, 0.75); g.roundRect(-176, 465, Math.max(6, 352 * heat), 3, 2); g.fill();
     }
     const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number };
     const progress = v.coreMaxHp ? clamp01(1 - (v.coreHp ?? 0) / v.coreMaxHp) : clamp01(snapshot.progress);
     if (this.progressSprite) {
       const width = Math.max(0, 360 * progress);
-      this.setAssetSprite(this.progressSprite, "v05.ui.coreProgress", -180 + width / 2, 408.5, width, 9);
+      this.setAssetSprite(this.progressSprite, "v05.ui.coreProgress", -180 + width / 2, 425, width, 8);
       this.progressSprite.node.active = width > 0;
     }
-    g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 404, 360, 9, 5); g.fill();
+    g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 425, 360, 8, 4); g.fill();
     if (progress > 0) {
-      g.fillColor = COLOR_TEAL; g.roundRect(-180, 404, Math.max(9, 360 * progress), 9, 5); g.fill();
+      g.fillColor = COLOR_TEAL; g.roundRect(-180, 425, Math.max(9, 360 * progress), 8, 4); g.fill();
     }
-    const legendWidth = 610 / BRICK_LEGEND.length;
-    BRICK_LEGEND.forEach((entry, index) => {
-      const x = -305 + index * legendWidth;
-      g.fillColor = entry.color; g.roundRect(x, -383, 14, 14, 4); g.fill();
-      g.fillColor = withAlpha(COLOR_HOT, 0.75); g.fillRect(x + 2, -381, 10, 3);
-    });
 
   }
 
   private ensureHud(snapshot: SimulationSnapshot): void {
     if (this.hudLabels.length >= 9) return;
-    this.makeAssetSprite("v05.ui.panel", this.uiRoot, 0, 548, 660, 122);
-    this.makeAssetSprite("v05.ui.icon.fire", this.uiRoot, -245, 490, 30, 30);
-    this.makeAssetSprite("v05.ui.icon.coin", this.uiRoot, -245, 590, 30, 30);
-    this.progressSprite = this.makeAssetSprite("v05.ui.coreProgress", this.graphicsNode, 0, 408.5, 1, 9);
+    this.makePanel(this.uiRoot, 0, 495, 660, 150);
+    this.makePanel(this.uiRoot, 0, -505, 660, 150);
+    this.progressSprite = this.makeAssetSprite("v05.ui.coreProgress", this.graphicsNode, 0, 425, 1, 8);
     this.hudLabels = [
-      this.makeLabel("", 0, 590, 28, COLOR_ACCENT),
-      this.makeLabel("", 0, 555, 21, COLOR_MUTED),
-      this.hudHeatLabel = this.makeLabel("", 0, 490, 21, COLOR_HEAT),
-      this.makeLabel("", 0, 458, 24),
-      this.makeLabel("", 0, 426, 21, COLOR_TEAL),
-      this.makeLabel(MVP_TEXT["sys.round.legend"], 0, -365, 18, COLOR_MUTED),
-      this.makeLabel("", 0, -414, 21, COLOR_MUTED),
-      this.hudBuffLabel = this.makeLabel("", 0, -458, 20, COLOR_MUTED, 650, 54),
-      this.makeLabel("", 0, -505, 20, COLOR_MUTED, 650, 60),
+      this.makeLabel("", 0, 545, 26, COLOR_ACCENT),
+      this.makeLabel("", 0, 510, 22, COLOR_TEXT),
+      this.hudHeatLabel = this.makeLabel("", 0, 478, 20, COLOR_HEAT),
+      this.makeLabel("", 0, 448, 18, COLOR_MUTED),
+      this.makeLabel("", 0, -455, 22, COLOR_TEXT),
+      this.makeLabel(MVP_TEXT["sys.round.legend"], 0, -490, 16, COLOR_MUTED),
+      this.makeLabel("", 0, -520, 17, COLOR_MUTED),
+      this.hudBuffLabel = this.makeLabel("", 0, -548, 18, COLOR_MUTED, 650, 30),
+      this.makeLabel("", 0, -570, 16, COLOR_MUTED, 650, 28),
     ];
     this.updateHud(snapshot);
+    this.lastHudUpdateTime = this.visualTime;
   }
 
   private setHudText(index: number, text: string): void {
@@ -1280,15 +1338,16 @@ export class GrayboxView {
     const maxHp = this.bossMaxHp(snapshot);
     this.setHudText(0, formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" }));
     const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number; skinId?: string };
-    this.setHudText(1, v.coreMaxHp
+    this.setHudText(1, (v.coreMaxHp
       ? formatText(MVP_TEXT["sys.round.core"], { hp: v.coreHp ?? 0, max: v.coreMaxHp })
-      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft)));
+      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft)))
+      + " · " + formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining }));
     this.setHudText(2, snapshot.overdriveActive
       ? formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
       : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) }));
     this.setHudText(3, formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) }) + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : ""));
-    this.setHudText(4, formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining }));
-    this.setHudText(6, formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }) + (v.skinId ? " · " + formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : ""));
+    this.setHudText(4, formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }));
+    this.setHudText(6, v.skinId ? formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : "");
     const buffs: string[] = [];
     if (snapshot.activeBuffs.slowRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.slow"], { seconds: Math.ceil(snapshot.activeBuffs.slowRemainingMs / 1000) }));
     if (snapshot.activeBuffs.wideRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.wide"], { seconds: Math.ceil(snapshot.activeBuffs.wideRemainingMs / 1000) }));
@@ -1308,7 +1367,7 @@ export class GrayboxView {
     this.clearUI();
     this.mode = "screen";
     this.currentBackgroundId = backgroundId;
-    this.makeAssetSprite("v05.ui.panel", this.uiRoot, 0, 0, 660, 1140);
+    this.makePanel(this.uiRoot, 0, 0, 680, 1200);
     this.drawBackground();
   }
 
@@ -1318,6 +1377,7 @@ export class GrayboxView {
     this.hudLabels = [];
     this.hudTextCache = [];
     this.renderSamples = [];
+    this.frameSamples = [];
     this.lastRenderMs = 0;
     this.hudHeatLabel = null;
     this.hudBuffLabel = null;
@@ -1356,7 +1416,11 @@ export class GrayboxView {
     if (this.bossBackdropSprite.spriteFrame !== bossFrame) this.bossBackdropSprite.spriteFrame = bossFrame;
     const bossActive = backgroundActive && this.currentBackgroundId === "v05.bg.battle";
     if (this.bossBackdropSprite.node.active !== bossActive) this.bossBackdropSprite.node.active = bossActive;
-    if (background) return;
+    if (background) {
+      g.fillColor = new Color(255, 251, 241, 58);
+      g.fillRect(-360, -640, 720, 1280);
+      return;
+    }
     g.fillColor = COLOR_BG;
     g.fillRect(-360, -640, 720, 1280);
     g.fillColor = COLOR_TOP;
@@ -1563,18 +1627,8 @@ export class GrayboxView {
     const g = button.node.getComponent(Graphics);
     if (!g) return;
     const { width, height, disabled, accent, pressed, sprite } = button;
-    const stateId = this.buttonStateId(button.backgroundId, pressed, disabled);
-    const frame = this.assets.getSprite(stateId);
-    if (sprite) {
-      sprite.spriteFrame = frame;
-      sprite.node.active = Boolean(frame);
-      sprite.color = disabled ? new Color(190, 180, 160) : pressed ? new Color(205, 188, 158) : new Color(255, 255, 255);
-    }
+    if (sprite) sprite.node.active = false;
     g.clear();
-    if (frame) {
-      button.label.node.setPosition(button.label.node.position.x, pressed ? -2 : 0, 0);
-      return;
-    }
     g.fillColor = new Color(92, 57, 31, pressed ? 65 : 35);
     g.roundRect(-width / 2 + 3, -height / 2 - 5, width, height, 17); g.fill();
     g.fillColor = disabled ? COLOR_DISABLED : pressed ? accent ? new Color(145, 45, 35) : new Color(231, 205, 170) : accent ? COLOR_RED : COLOR_BUTTON;

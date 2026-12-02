@@ -13,17 +13,18 @@ import type {
 } from "./platform-port";
 
 type UnknownRecord = Record<string, unknown>;
+type WebAudioOscillatorLike = UnknownRecord & {
+  frequency?: { setValueAtTime?: (value: number, time: number) => void };
+  type?: string;
+  connect?: (target: unknown) => void;
+  start?: () => void;
+  stop?: (when?: number) => void;
+};
 type WebAudioContextLike = UnknownRecord & {
   destination?: unknown;
   currentTime?: number;
   resume?: () => unknown;
-  createOscillator?: () => UnknownRecord & {
-    frequency?: { setValueAtTime?: (value: number, time: number) => void };
-    type?: string;
-    connect?: (target: unknown) => void;
-    start?: () => void;
-    stop?: (when?: number) => void;
-  };
+  createOscillator?: () => WebAudioOscillatorLike;
   createGain?: () => UnknownRecord & {
     gain?: { setValueAtTime?: (value: number, time: number) => void; exponentialRampToValueAtTime?: (value: number, time: number) => void };
     connect?: (target: unknown) => void;
@@ -45,6 +46,7 @@ type InnerAudioContextLike = UnknownRecord & {
 const STORAGE_KEY = "furnace-fire-save-v1";
 const AUDIO_ASSET_ROOT = "assets/main/resources/p0/audio/";
 const BGM_ASSET_ID = "F10";
+const SFX_THROTTLE_MS = 40;
 const SFX_ASSET_IDS = new Map<string, string>([
   ["paddle-hit", "F01"],
   ["brick-hit", "F01"],
@@ -166,6 +168,8 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
   const sfxContexts = new Map<string, InnerAudioContextLike>();
   const failedSfxAssets = new Set<string>();
   const sfxFallbackIds = new Map<string, string>();
+  const sfxLastPlayedAt = new Map<string, number>();
+  const webAudioSfxVoices = new Map<string, WebAudioOscillatorLike[]>();
 
   let webAudio: WebAudioContextLike | null = null;
   const getWebAudio = (operation: string): WebAudioContextLike => {
@@ -175,11 +179,24 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     webAudio = callApi(operation, () => factory()) as WebAudioContextLike;
     return webAudio;
   };
-  const tone = (frequency: number, duration: number, type: OscillatorType, delay = 0): void => {
+  const stopWebAudioSfx = (id: string): void => {
+    const voice = webAudioSfxVoices.get(id);
+    if (!voice) return;
+    webAudioSfxVoices.delete(id);
+    for (const oscillator of voice) {
+      try {
+        oscillator.stop?.();
+      } catch {
+        // A finished oscillator may already be stopped.
+      }
+    }
+  };
+  const tone = (frequency: number, duration: number, type: OscillatorType, delay = 0, voice?: WebAudioOscillatorLike[]): void => {
     const context = getWebAudio("audio.playSfx");
     if (!context.createOscillator || !context.createGain || !context.destination) throw new Error("audio.playSfx: Web Audio API is incomplete.");
     const start = (context.currentTime ?? 0) + delay;
     const oscillator = context.createOscillator();
+    voice?.push(oscillator);
     const gain = context.createGain();
     oscillator.type = type;
     oscillator.frequency?.setValueAtTime?.(frequency, start);
@@ -192,45 +209,51 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     oscillator.stop?.(start + duration + 0.01);
   };
   const synthesizeSfx = (id: string): void => {
-    if (id === "paddle-hit") tone(300, 0.05, "square");
-    else if (id === "brick-hit" || id === "eye-brick-hit") tone(420, 0.035, "triangle");
-    else if (id === "brick-break") tone(520, 0.06, "square");
+    stopWebAudioSfx(id);
+    const voice: WebAudioOscillatorLike[] = [];
+    webAudioSfxVoices.set(id, voice);
+    const playTone = (frequency: number, duration: number, type: OscillatorType, delay = 0): void => {
+      tone(frequency, duration, type, delay, voice);
+    };
+    if (id === "paddle-hit") playTone(300, 0.05, "square");
+    else if (id === "brick-hit" || id === "eye-brick-hit") playTone(420, 0.035, "triangle");
+    else if (id === "brick-break") playTone(520, 0.06, "square");
     else if (id === "heavy-brick-hit" || id === "heavy-brick-break") {
-      tone(140, 0.12, "triangle");
-      tone(90, 0.16, "sine", 0.04);
+      playTone(140, 0.12, "triangle");
+      playTone(90, 0.16, "sine", 0.04);
     } else if (id === "eye-brick-break") {
-      tone(740, 0.08, "sine");
-      tone(1174, 0.16, "sine", 0.05);
+      playTone(740, 0.08, "sine");
+      playTone(1174, 0.16, "sine", 0.05);
     } else if (id === "bounce-brick-hit") {
-      tone(520, 0.08, "square");
-      tone(260, 0.12, "triangle", 0.04);
+      playTone(520, 0.08, "square");
+      playTone(260, 0.12, "triangle", 0.04);
     } else if (id === "core-hit") {
-      tone(196, 0.22, "sine");
-      tone(392, 0.18, "sine", 0.03);
+      playTone(196, 0.22, "sine");
+      playTone(392, 0.18, "sine", 0.03);
     } else if (id === "core-break") {
-      tone(196, 0.36, "sine");
-      tone(392, 0.3, "sine", 0.05);
-      tone(784, 0.24, "sine", 0.12);
+      playTone(196, 0.36, "sine");
+      playTone(392, 0.3, "sine", 0.05);
+      playTone(784, 0.24, "sine", 0.12);
     } else if (id === "drop-pickup") {
-      tone(740, 0.08, "sine");
-      tone(980, 0.1, "sine", 0.06);
+      playTone(740, 0.08, "sine");
+      playTone(980, 0.1, "sine", 0.06);
     } else if (id === "overdrive") {
-      tone(330, 0.12, "sawtooth");
-      tone(440, 0.12, "sawtooth", 0.08);
-      tone(660, 0.18, "sawtooth", 0.16);
+      playTone(330, 0.12, "sawtooth");
+      playTone(440, 0.12, "sawtooth", 0.08);
+      playTone(660, 0.18, "sawtooth", 0.16);
     } else if (id === "overdrive-end") {
-      tone(440, 0.12, "triangle");
-      tone(220, 0.18, "triangle", 0.08);
+      playTone(440, 0.12, "triangle");
+      playTone(220, 0.18, "triangle", 0.08);
     } else if (id === "combo") {
-      tone(880, 0.07, "square");
-      tone(1174, 0.09, "square", 0.06);
-    } else if (id === "ball-lost") tone(180, 0.16, "sawtooth");
+      playTone(880, 0.07, "square");
+      playTone(1174, 0.09, "square", 0.06);
+    } else if (id === "ball-lost") playTone(180, 0.16, "sawtooth");
     else if (id === "round-clear") {
-      tone(660, 0.12, "sine");
-      tone(880, 0.16, "sine", 0.1);
-    } else if (id === "round-fail") tone(220, 0.18, "triangle");
-    else if (id === "ui-click") tone(660, 0.04, "sine");
-    else tone(440, 0.05, "sine");
+      playTone(660, 0.12, "sine");
+      playTone(880, 0.16, "sine", 0.1);
+    } else if (id === "round-fail") playTone(220, 0.18, "triangle");
+    else if (id === "ui-click") playTone(660, 0.04, "sine");
+    else playTone(440, 0.05, "sine");
   };
   const destroyInnerAudio = (context: InnerAudioContextLike | null): void => {
     if (!context) return;
@@ -279,6 +302,8 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     return context;
   };
   const stopAllSfx = (): void => {
+    for (const id of Array.from(webAudioSfxVoices.keys())) stopWebAudioSfx(id);
+    sfxLastPlayedAt.clear();
     for (const context of sfxContexts.values()) {
       try {
         if (typeof context.stop === "function") context.stop();
@@ -329,6 +354,11 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
   const audio: AudioPort = {
     playSfx(id: string): void {
       if (!soundEnabled) return;
+      const now = Date.now();
+      const lastPlayedAt = sfxLastPlayedAt.get(id);
+      if (lastPlayedAt !== undefined && now - lastPlayedAt < SFX_THROTTLE_MS) return;
+      sfxLastPlayedAt.set(id, now);
+      stopWebAudioSfx(id);
       const assetId = SFX_ASSET_IDS.get(id);
       if (assetId && !failedSfxAssets.has(assetId)) {
         try {
@@ -336,6 +366,7 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
           if (context) {
             sfxFallbackIds.set(assetId, id);
             if (typeof context.stop === "function") context.stop();
+            else context.pause?.();
             context.play?.();
             return;
           }
