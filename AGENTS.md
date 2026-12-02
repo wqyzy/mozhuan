@@ -83,7 +83,7 @@
 
 工具调用纪律：长中文文本编辑优先使用单次 edit/write，避免在 run_code 参数的 JSON 字符串中嵌套大量双引号、反斜杠和换行；工具参数解析失败时整批不会执行，必须先检查文件实际状态，确认无副作用后再重试，禁止盲目重复原调用。
 
-禁止在 run_code 内用手工反斜杠层层转义 edit/write 的 old_string/new_string；含引号、反斜杠或换行的文本优先使用单引号 JS 字符串、String.raw 或 Node fs 精确替换，禁止把多层转义字符串直接塞进 JSON 参数。
+工具参数中的 Windows 路径统一使用正斜杠（例如 D:/project/file），禁止手写反斜杠转义。run_code 的 code 字段内禁止嵌套多层双引号转义；edit/write 的 old_string/new_string 优先使用单引号 JS 字符串、String.raw 或 Node fs 精确替换。一旦出现 JSON 参数解析失败，立即停止重试，先核对实际文件状态，再用简化参数重新调用。
 
 ## 7. 工程与质量门禁
 
