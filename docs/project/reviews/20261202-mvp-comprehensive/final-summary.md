@@ -13,12 +13,12 @@ tags: [review, summary, mvp, release-candidate]
 ## 当前基线
 
 - 分支：feature/mvp-framework
-- 提交：11a3e31
-- Release：v0.1.0-rc.3
-- 主包：1,882,289 字节
-- 主 JS SHA-256：A90F26B20649711685A2A991550B52158CC2219A692748103EEC3EC9EE9CC697
-- 归档 SHA-256：0B3B41D8374C8F53F0C62E52C543C59D7C2731A9A0888D889D6568AD7E119884
-- 预览：https://t.zijieimg.com/i4RURNj4/
+- 提交：b62e332
+- Release：v0.1.0-rc.4
+- 主包：3,864,326 字节
+- 主 JS SHA-256：85297CDF968755654D18D6A171FECE62AA4E365BEA84876C85A8EE207329AF80
+- 归档 SHA-256：3B3A3E72D0A9F3F5CC0F2341918A6D3460D8A3203DEA771147BE17608C55433D
+- 预览：https://t.zijieimg.com/i4RPqkUW/
 
 ## 评审闭环
 
@@ -30,6 +30,7 @@ tags: [review, summary, mvp, release-candidate]
 6. 终评复核：发现剔除脚本导致 Release 语法损坏。
 7. 第三轮整改：修复尾逗号、增加 node --check、BOM-free 配置、重建 rc.3。
 8. rc.3 独立复核：82/82 测试、11/11 JS 语法、静态自动化标记 0、ZIP 逐文件 SHA 一致、真实 QuickStart 截图通过。
+9. P0 素材接入：81 个源文件、2 张明亮派生背景、2 个 TTF 引擎副本、10 个 MP3；60/60 运行时资源加载成功。
 
 ## 已关闭
 
@@ -44,6 +45,7 @@ tags: [review, summary, mvp, release-candidate]
 - R15 四档质量文案
 - R17 账本上限
 - R18 active 契约同步
+- R11 P0 美术、音频、字体接入（真机表现待验）
 
 ## 部分关闭
 
@@ -54,11 +56,11 @@ tags: [review, summary, mvp, release-candidate]
 ## 剩余阻塞
 
 - R03/P0：iOS/Android 真机、30 分钟稳定性、20 次前后台切换、离线、音频中断、触控、安全区、性能与崩溃记录。
-- R11/P1：正式美术、音频、字体仍为 placeholder；当前只能定位为灰盒内测包。
+- R11：P0 素材已接入；真机解码、帧率、音频中断与内存表现仍待验证。
 
 ## 下一步
 
 1. 用户使用预览二维码完成真机检查单。
-2. 素材生成完成后接入首屏、战斗、Boss、结算四条视觉链路。
+2. 真机确认首屏、战斗、Boss、结算四条视觉链路与本地音频。
 3. 进行 5 人盲测与分享动机验证。
 4. 复评通过后再决定是否进入正式发布候选。

@@ -29,6 +29,9 @@ tags: [validation, assets, p0, cocos, release]
 | Release AppID | tt92ade4100cde33e202 |
 | Release 自动化 API | undefined；静态标记缺席 |
 | Release JS 语法 | 通过 |
+| 归档 | builds/v0.1.0-rc.4/bytedance-mini-game.zip |
+| 归档 SHA-256 | 3B3A3E72D0A9F3F5CC0F2341918A6D3460D8A3203DEA771147BE17608C55433D |
+| 预览 | https://t.zijieimg.com/i4RPqkUW/ |
 
 ## 3. 模拟器验证
 
