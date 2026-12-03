@@ -70,6 +70,8 @@ export const MVP_TEXT = {
   "sys.tool.select": "开工前选 1 件炉具",
   "sys.tool.none": "不带炉具",
   "sys.tool.back": "换张订单",
+  "sys.tool.emptyBody": "空手也能打，击破核心即可交差",
+  "sys.tool.emptyHint": "炉具可在铺子用炉钱解锁",
   "sys.tool.entry": "{name}\n得：{benefit}\n失：{cost}",
   "tool.split-hammer.benefit": "每 2.5 秒碰挡板分裂 1 个余火球，最多 4 球",
   "tool.split-hammer.cost": "球速 -50%；挡板宽度 -50%",
@@ -87,7 +89,9 @@ export const MVP_TEXT = {
   "sys.layout.back": "换件炉具",
 
   "sys.round.launch": "点击屏幕可提前发球",
+  "sys.round.controlsHint": "拖动火钳接珠 · 点击提前发球",
   "sys.round.hud": "第 {n} 炉 · {score} 分 · {combo} 连击",
+  "sys.round.scoreCombo": "{score} 分 · {combo} 连击",
   "sys.round.progress": "清砖 {progress}% · 余 {remaining} 块",
   "sys.round.softTimeout": "已过软时限 · 停止加分 · 须在硬时限前完成",
   "sys.round.time": "{seconds} 秒",

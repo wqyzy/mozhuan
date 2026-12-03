@@ -4,3 +4,4 @@
 
 - [前期资料治理验收记录](<2026-11-29-documentation-governance-validation.md>)：作者归属、官方规则、来源清单、哈希、链接和独立复核结果。
 - [MVP 垂直切片验证记录](<2026-12-01-mvp-vertical-slice-validation.md>)：39 项测试、Cocos 构建、抖音模拟器、真实坐标点击、成功/失败路径与包体证据。
+- [v0.5 快速卡顿修复与 60% 砖阵布局验证](<2026-12-03-v05-quick-fix-validation.md>)：100 项测试、Release 构建、抖音模拟器截图、砖块下沿 59.84% 与真机预览。

@@ -737,3 +737,36 @@ test("Douyin adapter writes and reads storage and unbinds lifecycle listeners", 
   assert.deepEqual(platform.safeArea.getWindowInfo(), { width: 720, height: 1280, pixelRatio: 3 });
   assert.deepEqual(platform.getDiagnostics(), []);
 });
+
+test("Douyin collision sfx use a bounded two-voice pool and seek instead of stop-play churn", () => {
+  const contexts = [];
+  const tt = {
+    createInnerAudioContext: () => {
+      const context = {
+        src: "",
+        loop: false,
+        autoplay: false,
+        volume: 1,
+        playCalls: 0,
+        stopCalls: 0,
+        seekCalls: [],
+        play() { this.playCalls += 1; },
+        stop() { this.stopCalls += 1; },
+        seek(position) { this.seekCalls.push(position); },
+        destroy() {},
+        onError() {},
+      };
+      contexts.push(context);
+      return context;
+    },
+  };
+  const platform = createDouyinPlatform({ tt });
+  platform.audio.playSfx("paddle-hit");
+  platform.audio.playSfx("brick-hit");
+  assert.equal(contexts.length, 2);
+  assert.deepEqual(contexts.map((context) => context.seekCalls), [[0], [0]]);
+  assert.deepEqual(contexts.map((context) => context.playCalls), [1, 1]);
+  assert.deepEqual(contexts.map((context) => context.stopCalls), [0, 0]);
+  platform.audio.setBgmEnabled(false);
+  assert.deepEqual(contexts.map((context) => context.stopCalls), [1, 1]);
+});

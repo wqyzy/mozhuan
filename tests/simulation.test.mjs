@@ -10,6 +10,7 @@ import {
   SPLIT_HAMMER_COOLDOWN_SECONDS,
   SPLIT_HAMMER_MAX_BALLS,
   STAGNATION_TIMEOUT_MS,
+  V05_GRID_LAYOUT,
 } from "../game/assets/scripts/core/simulation.ts";
 
 function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds, skinId) {
@@ -1238,16 +1239,17 @@ test("v0.5 compact grid keeps the requested bounds and core-relative blockers", 
   const simulation = startRound(order, undefined, undefined, "v05-geometry");
   const render = simulation.getRenderState();
   const gridBricks = render.bricks.filter((brick) => brick.type !== "core");
-  assert.ok(gridBricks.every((brick) => brick.width === 30 && brick.height === 22));
+  assert.ok(gridBricks.every((brick) => brick.width === V05_GRID_LAYOUT.width && brick.height === V05_GRID_LAYOUT.height));
   const xs = [...new Set(gridBricks.map((brick) => brick.x))].sort((a, b) => a - b);
   const ys = [...new Set(gridBricks.map((brick) => brick.y))].sort((a, b) => b - a);
-  assert.deepEqual(xs, Array.from({ length: 20 }, (_, col) => -313.5 + col * 33));
-  assert.deepEqual(ys, Array.from({ length: 25 }, (_, row) => 280 - row * 24));
-  assert.equal(Math.min(...ys) - 11, -307);
+  assert.deepEqual(xs, Array.from({ length: V05_GRID_LAYOUT.cols }, (_, col) => -325.5 + col * 31));
+  assert.deepEqual(ys, Array.from({ length: V05_GRID_LAYOUT.rows }, (_, row) => V05_GRID_LAYOUT.startY - row * 20));
+  assert.equal(Math.min(...ys) - V05_GRID_LAYOUT.height / 2, V05_GRID_LAYOUT.bottomY);
+  assert.ok(V05_GRID_LAYOUT.bottomScreenRatio <= 0.6);
   assert.equal(render.paddleY, -370);
   assert.equal(render.core.x, 0);
   assert.equal(render.core.y, 120);
-  for (const [x, y] of [[-82.5, 184], [82.5, 184], [-82.5, 64], [82.5, 64], [-115.5, 160], [115.5, 160], [-115.5, 88], [115.5, 88]]) {
+  for (const [x, y] of [[-77.5, 183], [77.5, 183], [-77.5, 63], [77.5, 63], [-108.5, 163], [108.5, 163], [-108.5, 83], [108.5, 83]]) {
     assert.ok(render.bumpers.some((brick) => Math.abs(brick.x - x) < 0.01 && Math.abs(brick.y - y) < 0.01));
   }
 
@@ -1255,8 +1257,8 @@ test("v0.5 compact grid keeps the requested bounds and core-relative blockers", 
   const boss = startRound(bossOrder, undefined, undefined, "v05-boss-geometry");
   const shields = boss.getRenderState().bricks.filter((brick) => brick.type === "shield");
   assert.equal(shields.length, 12);
-  assert.deepEqual([...new Set(shields.map((brick) => brick.x))].sort((a, b) => a - b), [-82.5, -49.5, -16.5, 16.5, 49.5, 82.5]);
-  assert.deepEqual([...new Set(shields.map((brick) => brick.y))].sort((a, b) => a - b), [208, 232]);
+  assert.deepEqual([...new Set(shields.map((brick) => brick.x))].sort((a, b) => a - b), [-77.5, -46.5, -15.5, 15.5, 46.5, 77.5]);
+  assert.deepEqual([...new Set(shields.map((brick) => brick.y))].sort((a, b) => a - b), [203, 223]);
 });
 
 test("v0.5 core victory allows remaining bricks and reports coreDefeated", () => {

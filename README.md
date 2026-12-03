@@ -26,6 +26,8 @@
 - [ ] 提交材料与最终打包
 
 > 2026-12-02 进展：白热超载体验升级、R01–R18 评审整改、终评剩余项加固与 P0 素材接入已完成，v0.1.0-rc.4 已归档。开发与文件管理约定见 [MVP 开发记录](<docs/engineering/mvp-implementation-log.md>)；证据见 [体验升级验证记录](<docs/validation/2026-12-02-mvp-experience-upgrade-validation.md>) 与 [评审整改验证记录](<docs/validation/2026-12-02-mvp-remediation-validation.md>)。
+>
+> 2026-12-03 进展：完成快速卡顿修复与布局收紧，砖块下沿限制为屏高 59.84%，战斗 HUD 压缩为顶部 4 行；100/100 测试、Release 构建与抖音模拟器截图通过。真机预览：https://t.zijieimg.com/i4R7DEnC/ ；证据见 [快速修复验证记录](<docs/validation/2026-12-03-v05-quick-fix-validation.md>)。
 
 ## AI 第一次会话先读
 

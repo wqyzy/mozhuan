@@ -39,6 +39,7 @@ type InnerAudioContextLike = UnknownRecord & {
   play?: () => unknown;
   pause?: () => unknown;
   stop?: () => unknown;
+  seek?: (position: number) => unknown;
   destroy?: () => unknown;
   onError?: (callback: (error: unknown) => void) => void;
 };
@@ -47,6 +48,7 @@ const STORAGE_KEY = "furnace-fire-save-v1";
 const AUDIO_ASSET_ROOT = "assets/main/resources/p0/audio/";
 const BGM_ASSET_ID = "F10";
 const SFX_THROTTLE_MS = 40;
+const SFX_VOICES_PER_ASSET = 2;
 const SFX_ASSET_IDS = new Map<string, string>([
   ["paddle-hit", "F01"],
   ["brick-hit", "F01"],
@@ -165,7 +167,8 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
   let bgmContext: InnerAudioContextLike | null = null;
   let bgmPlaying = false;
   let bgmFailed = false;
-  const sfxContexts = new Map<string, InnerAudioContextLike>();
+  const sfxContexts = new Map<string, InnerAudioContextLike[]>();
+  const sfxNextVoiceIndex = new Map<string, number>();
   const failedSfxAssets = new Set<string>();
   const sfxFallbackIds = new Map<string, string>();
   const sfxLastPlayedAt = new Map<string, number>();
@@ -281,9 +284,12 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     if (failedSfxAssets.has(assetId)) return;
     const id = sfxFallbackIds.get(assetId) ?? fallbackId;
     failedSfxAssets.add(assetId);
+    const pool = sfxContexts.get(assetId) ?? [];
     sfxContexts.delete(assetId);
+    sfxNextVoiceIndex.delete(assetId);
     sfxFallbackIds.delete(assetId);
-    destroyInnerAudio(context);
+    for (const voice of pool) destroyInnerAudio(voice);
+    if (context && !pool.includes(context)) destroyInnerAudio(context);
     report("audio.playSfx", "Inner Audio failed for " + assetId + "; using Web Audio fallback.");
     if (!soundEnabled || audioHidden) return;
     try {
@@ -293,23 +299,35 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     }
   };
   const getSfxContext = (assetId: string, fallbackId: string): InnerAudioContextLike | null => {
-    const cached = sfxContexts.get(assetId);
-    if (cached) return cached;
-    const context = createInnerAudio("audio.playSfx", assetId, false);
-    if (!context) return null;
-    sfxContexts.set(assetId, context);
-    context.onError?.(() => failSfxAsset(assetId, fallbackId, context));
+    let pool = sfxContexts.get(assetId);
+    if (!pool) {
+      pool = [];
+      sfxContexts.set(assetId, pool);
+    }
+    if (pool.length < SFX_VOICES_PER_ASSET) {
+      const context = createInnerAudio("audio.playSfx", assetId, false);
+      if (!context) return null;
+      context.onError?.(() => failSfxAsset(assetId, fallbackId, context));
+      pool.push(context);
+      sfxNextVoiceIndex.set(assetId, pool.length % SFX_VOICES_PER_ASSET);
+      return context;
+    }
+    const index = sfxNextVoiceIndex.get(assetId) ?? 0;
+    const context = pool[index % pool.length];
+    sfxNextVoiceIndex.set(assetId, (index + 1) % pool.length);
     return context;
   };
   const stopAllSfx = (): void => {
     for (const id of Array.from(webAudioSfxVoices.keys())) stopWebAudioSfx(id);
     sfxLastPlayedAt.clear();
-    for (const context of sfxContexts.values()) {
-      try {
-        if (typeof context.stop === "function") context.stop();
-        else context.pause?.();
-      } catch {
-        // Stopping a stale platform context must not break lifecycle callbacks.
+    for (const pool of sfxContexts.values()) {
+      for (const context of pool) {
+        try {
+          if (typeof context.stop === "function") context.stop();
+          else context.pause?.();
+        } catch {
+          // Stopping a stale platform context must not break lifecycle callbacks.
+        }
       }
     }
   };
@@ -365,13 +383,14 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
           const context = getSfxContext(assetId, id);
           if (context) {
             sfxFallbackIds.set(assetId, id);
-            if (typeof context.stop === "function") context.stop();
+            if (typeof context.seek === "function") context.seek(0);
+            else if (typeof context.stop === "function") context.stop();
             else context.pause?.();
             context.play?.();
             return;
           }
         } catch (error) {
-          failSfxAsset(assetId, id, sfxContexts.get(assetId) ?? null);
+          failSfxAsset(assetId, id, null);
           return;
         }
       }

@@ -193,6 +193,9 @@ const MAX_PARTICLES = 160;
 const MAX_FLOATERS = 10;
 const MAX_TRAIL_SEGMENTS = 6;
 const MIN_BUTTON_HEIGHT = 96;
+const HIT_STOP_COOLDOWN_MS = 90;
+const PERF_SAMPLE_TARGET = 45;
+const BRICK_SPRITE_POOL_SIZE = 480;
 const BRICK_LEGEND: Array<{ label: string; color: Color }> = [
   { label: "料砖", color: BRICK_COLORS.normal.body },
   { label: "夹灰器坯", color: BRICK_COLORS.heavy.body },
@@ -260,24 +263,28 @@ export class GrayboxView {
   private readonly backgroundSprite: Sprite;
   private readonly bossBackdropSprite: Sprite;
   private readonly brickSprites = new Map<string, Sprite>();
+  private readonly brickSpritePool: Sprite[] = [];
   private readonly brickBuckets: Record<GrayboxRenderBrick["type"], GrayboxRenderBrick[]> = { normal: [], heavy: [], rule: [], eye: [], rebound: [], shield: [], core: [] };
   private readonly ballSprites = new Map<string | number, Sprite>();
   private readonly dropSprites = new Map<string | number, Sprite>();
   private readonly spriteCache = new WeakMap<Sprite, SpriteCache>();
+  private readonly seenBricks = new Set<string>();
+  private readonly seenBalls = new Set<string | number>();
+  private readonly seenDrops = new Set<string | number>();
+  private readonly seenTrailIds = new Set<string | number>();
+  private readonly tmpColor = new Color();
   private paddleSprite: Sprite | null = null;
-  private progressSprite: Sprite | null = null;
   private currentBackgroundId: string = "v05.bg.shop";
   private selectedDailyOrderId = "";
   private reducedEffects = false;
   private hitStopFrames = 0;
+  private hitStopRenderPending = false;
+  private lastHitStopAtMs = -Infinity;
   private finisherMs = 0;
   private finisherTriggered = false;
   private lastPaddleX = 0;
   private ballSquashMs = 0;
-  private lastSnapshot: SimulationSnapshot | null = null;
-  private lastRenderState: GrayboxRenderState | null = null;
   private coreSprite: Sprite | null = null;
-  private wareBlueprintSprite: Sprite | null = null;
   private hudLabels: Label[] = [];
   private bossIntroLabels: Label[] = [];
   private choiceCountdown: Label | null = null;
@@ -295,8 +302,7 @@ export class GrayboxView {
   private shakeStrength = 0;
   private overdriveActive = false;
   private lastBossPhase = 0;
-  private hudHeatLabel: Label | null = null;
-  private hudBuffLabel: Label | null = null;
+  private hudHintLabel: Label | null = null;
   private buttons = new Map<Node, PressableButton>();
   private visualTime = 0;
   private safeArea = { left: 0, top: 0, right: 0, bottom: 0 };
@@ -351,9 +357,18 @@ export class GrayboxView {
     await this.assets.loadAll();
     this.bindAssetSprites(this.world);
     this.applyAssetFonts(this.world);
+    this.prepareBrickSpritePool();
     for (const button of this.buttons.values()) this.paintButton(button);
     this.drawBackground();
     console.log("[FurnaceFire] P0 assets ready; failures=" + this.assets.getFailureCount());
+  }
+
+  private prepareBrickSpritePool(): void {
+    while (this.brickSpritePool.length < BRICK_SPRITE_POOL_SIZE) {
+      const sprite = this.makeAssetSprite("v05.A04.0", this.graphicsNode, 0, 0, 1, 1);
+      sprite.node.active = false;
+      this.brickSpritePool.push(sprite);
+    }
   }
 
   private makeAssetSprite(id: string | null | undefined, parent: Node, x: number, y: number, width: number, height: number, alpha = 1): Sprite {
@@ -432,6 +447,11 @@ export class GrayboxView {
   }
 
   setReducedEffects(enabled: boolean): void { this.reducedEffects = Boolean(enabled); }
+
+  /** Hit-stop freezes presentation only; the simulation keeps advancing. */
+  shouldSkipRoundRender(): boolean {
+    return this.hitStopFrames > 0 && !this.hitStopRenderPending;
+  }
 
   private animationSprite(group: string): Sprite | null {
     if (this.assets.getAnimationFrames(group).length === 0) return null;
@@ -554,7 +574,12 @@ export class GrayboxView {
   }
 
   private triggerHitStop(): void {
-    this.hitStopFrames = this.reducedEffects ? 1 : this.performanceMode ? 2 : 4;
+    if (this.overdriveActive) return;
+    const now = Date.now();
+    if (now - this.lastHitStopAtMs < HIT_STOP_COOLDOWN_MS) return;
+    this.lastHitStopAtMs = now;
+    this.hitStopFrames = this.reducedEffects || this.performanceMode ? 1 : 2;
+    this.hitStopRenderPending = true;
   }
 
   private effectScale(): number {
@@ -567,10 +592,10 @@ export class GrayboxView {
     if (this.mode === "round") {
       this.frameSamples.push(dt);
       if (this.frameSamples.length > 120) this.frameSamples.shift();
-      if (!this.performanceMode && this.frameSamples.length >= 120) {
+      if (!this.performanceMode && this.frameSamples.length >= PERF_SAMPLE_TARGET) {
         let total = 0;
         for (const sample of this.frameSamples) total += sample;
-        if (total / this.frameSamples.length > 1 / 35) this.performanceMode = true;
+        if (total / this.frameSamples.length > 1 / 38) this.performanceMode = true;
       }
     }
     const step = Math.min(dt, 0.05);
@@ -775,14 +800,15 @@ export class GrayboxView {
       });
       this.makeButton(text, 0, 310 - index * 132, 620, 116, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), false, 21, false, V05_TOOL_ASSETS[tool.id]);
     });
-    const noneY = tools.length > 0 ? 310 - tools.length * 132 : -250;
+    const noneY = tools.length > 0 ? 310 - tools.length * 132 : -80;
     if (tools.length === 0) {
-      this.makePanel(this.uiRoot, 0, -40, 560, 360);
-      this.makeAssetSprite(V05_ORDER_ASSETS[order.id] ?? P0_ORDER_ASSETS[order.id], this.uiRoot, 0, 55, 190, 190);
-      this.makeLabel("空手开工也能打\n击破核心即可交差\n炉具可在铺子用炉钱解锁", 0, -105, 23, COLOR_TEXT, 520, 130);
+      this.makePanel(this.uiRoot, 0, 180, 560, 320);
+      this.makeAssetSprite(V05_ORDER_ASSETS[order.id] ?? P0_ORDER_ASSETS[order.id], this.uiRoot, 0, 255, 140, 140);
+      this.makeLabel(MVP_TEXT["sys.tool.emptyBody"], 0, 150, 23, COLOR_TEXT, 520, 54);
+      this.makeLabel(MVP_TEXT["sys.tool.emptyHint"], 0, -300, 18, COLOR_MUTED);
     }
-    this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 460, 96, () => this.command({ type: "SELECT_TOOL" }), true);
-    this.makeButton(MVP_TEXT["sys.tool.back"], 0, noneY - 125, 420, 96, () => this.command({ type: "OPEN_ORDERS" }));
+    this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 540, 96, () => this.command({ type: "SELECT_TOOL" }), true);
+    this.makeButton(MVP_TEXT["sys.tool.back"], 0, noneY - 125, 540, 96, () => this.command({ type: "OPEN_ORDERS" }));
   }
 
   showLayoutSelect(order: OrderDefinition): void {
@@ -929,14 +955,11 @@ export class GrayboxView {
   }
 
   render(snapshot: SimulationSnapshot, renderState: GrayboxRenderState): void {
-    const renderStart = Date.now();
-    if (this.hitStopFrames > 0 && this.lastSnapshot && this.lastRenderState) {
-      snapshot = this.lastSnapshot;
-      renderState = this.lastRenderState;
-    } else {
-      this.lastSnapshot = snapshot;
-      this.lastRenderState = renderState;
+    if (this.hitStopFrames > 0) {
+      if (!this.hitStopRenderPending) return;
+      this.hitStopRenderPending = false;
     }
+    const renderStart = Date.now();
     const v = snapshot as SimulationSnapshot & {
       rarity?: DailyOrderView["rarity"]; skinId?: string; coreHp?: number; coreMaxHp?: number;
       coreDefeated?: boolean; bumpers?: number; shieldsRemaining?: number;
@@ -948,9 +971,9 @@ export class GrayboxView {
     }
     const g = this.graphics;
     this.currentBackgroundId = "v05.bg.battle";
-    this.drawBackground();
     this.overdriveActive = Boolean(snapshot.overdriveActive);
     const phase = this.bossPhase(snapshot);
+    this.drawBackground(phase > 0);
     if (this.bossMaxHp(snapshot) > 0 && phase > 0 && phase !== this.lastBossPhase) {
       if (this.lastBossPhase > 0) {
         this.addShake(0.16, 4);
@@ -958,10 +981,10 @@ export class GrayboxView {
       }
       this.lastBossPhase = phase;
     }
-    this.drawWareBlueprint(snapshot.orderId);
     this.updateTrails(renderState.balls);
     this.drawTrails();
-    const seenBricks = new Set<string>();
+    const seenBricks = this.seenBricks;
+    seenBricks.clear();
     for (const type of BRICK_RENDER_ORDER) this.brickBuckets[type].length = 0;
     for (const brick of renderState.bricks) {
       if (!brick.alive || brick.type === "core") continue;
@@ -977,11 +1000,12 @@ export class GrayboxView {
       const bucket = this.brickBuckets[type];
       for (let index = 0; index < bucket.length; index++) this.drawV05Brick(bucket[index], snapshot);
     }
-    this.pruneDynamicSprites(this.brickSprites, seenBricks);
-    this.drawV05Core(renderState.core ?? renderState.bricks.find((brick) => brick.alive && brick.type === "core") ?? null, v);
+    this.pruneDynamicSprites(this.brickSprites, seenBricks, this.brickSpritePool);
+    this.drawV05Core(renderState.core ?? null, v);
     this.drawParticles();
     this.drawPaddle(renderState, snapshot.activeBuffs.shieldCharges, v.skinId);
-    const seenBalls = new Set<string | number>();
+    const seenBalls = this.seenBalls;
+    seenBalls.clear();
     for (const ball of renderState.balls) {
       seenBalls.add(ball.id);
       const sprite = this.dynamicAnimationSprite(this.ballSprites, ball.id, "A01");
@@ -990,7 +1014,8 @@ export class GrayboxView {
       if (!this.setAnimationSprite(sprite, "A01", frame, ball.x, ball.y, ball.radius * 3.2, ball.radius * 3.2)) this.drawBall(ball.x, ball.y, ball.radius, this.overdriveActive);
     }
     this.pruneDynamicSprites(this.ballSprites, seenBalls);
-    const seenDrops = new Set<string | number>();
+    const seenDrops = this.seenDrops;
+    seenDrops.clear();
     for (const drop of renderState.drops) {
       seenDrops.add(drop.id);
       const id = P0_DROP_ASSETS[drop.type];
@@ -1007,14 +1032,14 @@ export class GrayboxView {
     this.lastRenderMs = Date.now() - renderStart;
     this.renderSamples.push(this.lastRenderMs);
     if (this.renderSamples.length > 120) this.renderSamples.shift();
-    if (!this.performanceMode && this.renderSamples.length >= 120) {
+    if (!this.performanceMode && this.renderSamples.length >= PERF_SAMPLE_TARGET) {
       let total = 0;
       for (const sample of this.renderSamples) total += sample;
-      if (total / this.renderSamples.length > 20) this.performanceMode = true;
+      if (total / this.renderSamples.length > 18) this.performanceMode = true;
     }
   }
 
-  getPerformanceStats(): { lastRenderMs: number; avgRenderMs: number; maxRenderMs: number; performanceMode: boolean; brickSprites: number; activeParticles: number; trailSegments: number } {
+  getPerformanceStats(): { lastRenderMs: number; avgRenderMs: number; maxRenderMs: number; performanceMode: boolean; brickSprites: number; brickSpritePool: number; activeParticles: number; trailSegments: number } {
     let total = 0;
     let max = 0;
     for (const sample of this.renderSamples) { total += sample; if (sample > max) max = sample; }
@@ -1028,6 +1053,7 @@ export class GrayboxView {
       maxRenderMs: max,
       performanceMode: this.performanceMode,
       brickSprites: this.brickSprites.size,
+      brickSpritePool: this.brickSpritePool.length,
       activeParticles,
       trailSegments,
     };
@@ -1035,18 +1061,19 @@ export class GrayboxView {
 
   private drawV05Brick(brick: GrayboxRenderBrick, snapshot: SimulationSnapshot): void {
     const group = BRICK_GROUPS[brick.type];
-    const sprite = this.dynamicAnimationSprite(this.brickSprites, brick.id, group);
+    const sprite = this.dynamicAnimationSprite(this.brickSprites, brick.id, group, this.brickSpritePool);
     let frame = 0;
     if (brick.type === "heavy") frame = brick.hp < brick.maxHp ? (brick.hp <= 1 ? 2 : 1) : 0;
     else if (brick.type === "eye") frame = Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A07)) / V05_FRAME_MS.A07) % 4;
     else if (brick.type === "rebound") frame = Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A08)) / V05_FRAME_MS.A08) % 3;
     else if (brick.type === "shield") frame = brick.hp < brick.maxHp ? 3 + Math.min(2, brick.maxHp - brick.hp) : Math.floor((this.visualTime * 1000 + animationPhase(brick.id, V05_FRAME_MS.A10)) / V05_FRAME_MS.A10) % 3;
     const flash = this.brickFlashes.get(brick.id) ?? 0;
-    if (this.setAnimationSprite(sprite, group, frame, brick.x, brick.y, brick.width, brick.height, this.brickRevealAlpha(snapshot))) {
-      if (sprite && flash > 0) this.setSpriteTint(sprite, new Color(255, 245, 205, Math.round(255 * this.brickRevealAlpha(snapshot))));
+    const revealAlpha = this.brickRevealAlpha(snapshot);
+    if (this.setAnimationSprite(sprite, group, frame, brick.x, brick.y, brick.width, brick.height, revealAlpha)) {
+      if (sprite && flash > 0) this.setSpriteTint(sprite, this.tmpColor.set(255, 245, 205, Math.round(255 * revealAlpha)));
       return;
     }
-    this.drawBrick(brick, this.brickRevealAlpha(snapshot));
+    this.drawBrick(brick, revealAlpha);
   }
 
   private drawV05Core(core: GrayboxRenderBrick | null, snapshot: { coreHp?: number; coreMaxHp?: number; coreDefeated?: boolean }): void {
@@ -1061,19 +1088,12 @@ export class GrayboxView {
     if (!this.setAnimationSprite(this.coreSprite, "A09", frame, core.x, core.y, core.width, core.height)) this.drawBrick(core, 1);
   }
 
-  private drawWareBlueprint(orderId: string | null): void {
-    const index = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"].indexOf(orderId ?? "");
-    if (index < 0) { if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = false; return; }
-    if (!this.wareBlueprintSprite && this.assets.getAnimationFrames("A11").length > 0) this.wareBlueprintSprite = this.makeAssetSprite("v05.A11.0", this.graphicsNode, 0, 0, 1, 1);
-    if (this.wareBlueprintSprite) this.wareBlueprintSprite.node.active = true;
-    this.setAnimationSprite(this.wareBlueprintSprite, "A11", index, 0, 330, 150, 150, 0.1);
-  }
-
-  private dynamicAnimationSprite<K extends string | number>(map: Map<K, Sprite>, key: K, group: string): Sprite | null {
+  private dynamicAnimationSprite<K extends string | number>(map: Map<K, Sprite>, key: K, group: string, pool?: Sprite[]): Sprite | null {
     if (this.assets.getAnimationFrames(group).length === 0) return null;
     const existing = map.get(key);
     if (existing) return existing;
-    const sprite = this.makeAssetSprite("v05." + group + ".0", this.graphicsNode, 0, 0, 1, 1);
+    const sprite = pool && pool.length > 0 ? pool.pop()! : this.makeAssetSprite("v05." + group + ".0", this.graphicsNode, 0, 0, 1, 1);
+    sprite.node.active = true;
     map.set(key, sprite);
     return sprite;
   }
@@ -1087,10 +1107,15 @@ export class GrayboxView {
     return sprite;
   }
 
-  private pruneDynamicSprites<K extends string | number>(map: Map<K, Sprite>, seen: Set<K>): void {
+  private pruneDynamicSprites<K extends string | number>(map: Map<K, Sprite>, seen: Set<K>, pool?: Sprite[]): void {
     for (const [key, sprite] of map) {
       if (seen.has(key)) continue;
-      sprite.node.removeFromParent();
+      if (pool) {
+        sprite.node.active = false;
+        pool.push(sprite);
+      } else {
+        sprite.node.removeFromParent();
+      }
       map.delete(key);
     }
   }
@@ -1236,7 +1261,8 @@ export class GrayboxView {
   }
 
   private updateTrails(balls: GrayboxRenderBall[]): void {
-    const seen = new Set<string | number>();
+    const seen = this.seenTrailIds;
+    seen.clear();
     for (const ball of balls) {
       seen.add(ball.id);
       const points = this.trails.get(ball.id) ?? [];
@@ -1247,7 +1273,9 @@ export class GrayboxView {
       }
       this.trails.set(ball.id, points);
     }
-    for (const id of Array.from(this.trails.keys())) if (!seen.has(id)) this.trails.delete(id);
+    for (const id of this.trails.keys()) {
+      if (!seen.has(id)) this.trails.delete(id);
+    }
   }
 
   private drawTrails(): void {
@@ -1256,7 +1284,9 @@ export class GrayboxView {
       const start = this.reducedEffects || this.performanceMode ? Math.max(1, points.length - 3) : 1;
       for (let i = start; i < points.length; i++) {
         const alpha = Math.round((i / points.length) * (this.overdriveActive ? 155 : 90));
-        g.strokeColor = this.overdriveActive ? new Color(255, 250, 224, alpha) : new Color(245, 158, 54, alpha);
+        if (this.overdriveActive) this.tmpColor.set(255, 250, 224, alpha);
+        else this.tmpColor.set(245, 158, 54, alpha);
+        g.strokeColor = this.tmpColor;
         g.lineWidth = 2 + (i / points.length) * 7;
         g.moveTo(points[i - 1].x, points[i - 1].y); g.lineTo(points[i].x, points[i].y); g.stroke();
       }
@@ -1268,7 +1298,8 @@ export class GrayboxView {
     for (const particle of this.particles) {
       if (!particle.active) continue;
       const alpha = Math.round(255 * clamp01(particle.life / particle.maxLife));
-      g.fillColor = withAlpha(particle.color, alpha / 255);
+      this.tmpColor.set(particle.color.r, particle.color.g, particle.color.b, alpha);
+      g.fillColor = this.tmpColor;
       if (particle.shard) {
         const angle = particle.rotation * Math.PI / 180;
         const cos = Math.cos(angle); const sin = Math.sin(angle);
@@ -1295,11 +1326,6 @@ export class GrayboxView {
     }
     const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number };
     const progress = v.coreMaxHp ? clamp01(1 - (v.coreHp ?? 0) / v.coreMaxHp) : clamp01(snapshot.progress);
-    if (this.progressSprite) {
-      const width = Math.max(0, 360 * progress);
-      this.setAssetSprite(this.progressSprite, "v05.ui.coreProgress", -180 + width / 2, 425, width, 8);
-      this.progressSprite.node.active = width > 0;
-    }
     g.fillColor = new Color(232, 211, 178); g.roundRect(-180, 425, 360, 8, 4); g.fill();
     if (progress > 0) {
       g.fillColor = COLOR_TEAL; g.roundRect(-180, 425, Math.max(9, 360 * progress), 8, 4); g.fill();
@@ -1308,21 +1334,15 @@ export class GrayboxView {
   }
 
   private ensureHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length >= 9) return;
+    if (this.hudLabels.length >= 4) return;
     this.makePanel(this.uiRoot, 0, 495, 660, 150);
-    this.makePanel(this.uiRoot, 0, -505, 660, 150);
-    this.progressSprite = this.makeAssetSprite("v05.ui.coreProgress", this.graphicsNode, 0, 425, 1, 8);
     this.hudLabels = [
       this.makeLabel("", 0, 545, 26, COLOR_ACCENT),
       this.makeLabel("", 0, 510, 22, COLOR_TEXT),
-      this.hudHeatLabel = this.makeLabel("", 0, 478, 20, COLOR_HEAT),
+      this.makeLabel("", 0, 478, 20, COLOR_HEAT),
       this.makeLabel("", 0, 448, 18, COLOR_MUTED),
-      this.makeLabel("", 0, -455, 22, COLOR_TEXT),
-      this.makeLabel(MVP_TEXT["sys.round.legend"], 0, -490, 16, COLOR_MUTED),
-      this.makeLabel("", 0, -520, 17, COLOR_MUTED),
-      this.hudBuffLabel = this.makeLabel("", 0, -548, 18, COLOR_MUTED, 650, 30),
-      this.makeLabel("", 0, -570, 16, COLOR_MUTED, 650, 28),
     ];
+    this.hudHintLabel = this.makeLabel(MVP_TEXT["sys.round.controlsHint"], 0, -500, 20, COLOR_MUTED);
     this.updateHud(snapshot);
     this.lastHudUpdateTime = this.visualTime;
   }
@@ -1334,29 +1354,21 @@ export class GrayboxView {
   }
 
   private updateHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length < 9) return;
-    const maxHp = this.bossMaxHp(snapshot);
+    if (this.hudLabels.length < 4) return;
     this.setHudText(0, formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" }));
-    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number; skinId?: string };
-    this.setHudText(1, (v.coreMaxHp
+    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number };
+    this.setHudText(1, v.coreMaxHp
       ? formatText(MVP_TEXT["sys.round.core"], { hp: v.coreHp ?? 0, max: v.coreMaxHp })
-      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft)))
-      + " · " + formatText(MVP_TEXT["sys.round.bricks"], { remaining: snapshot.bricksRemaining }));
+      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft)));
     this.setHudText(2, snapshot.overdriveActive
       ? formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
       : formatText(MVP_TEXT["sys.hud.heat"], { heat: Math.round(clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100) * 100) }));
-    this.setHudText(3, formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) }) + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : ""));
-    this.setHudText(4, formatText(MVP_TEXT["sys.round.hud"], { n: this.hudRoundNumber, score: snapshot.score, combo: snapshot.combo }));
-    this.setHudText(6, v.skinId ? formatText(MVP_TEXT["sys.round.skin"], { skin: skinName(v.skinId) }) : "");
-    const buffs: string[] = [];
-    if (snapshot.activeBuffs.slowRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.slow"], { seconds: Math.ceil(snapshot.activeBuffs.slowRemainingMs / 1000) }));
-    if (snapshot.activeBuffs.wideRemainingMs > 0) buffs.push(formatText(MVP_TEXT["sys.buff.wide"], { seconds: Math.ceil(snapshot.activeBuffs.wideRemainingMs / 1000) }));
-    if (snapshot.activeBuffs.shieldRemainingMs > 0 || snapshot.activeBuffs.shieldCharges > 0) buffs.push(formatText(MVP_TEXT["sys.buff.shield"], { seconds: Math.ceil(snapshot.activeBuffs.shieldRemainingMs / 1000), charges: snapshot.activeBuffs.shieldCharges }));
-    this.setHudText(7, buffs.join(" · "));
-    const revealDelay = snapshot.revealDelayMs;
-    this.setHudText(8, revealDelay > 0
-      ? formatText(MVP_TEXT["sys.round.reveal"], { seconds: Math.max(1, Math.ceil(revealDelay / 1000)) })
-      : snapshot.softTimeoutReached ? MVP_TEXT["sys.round.softTimeout"] : MVP_TEXT["sys.round.launch"]);
+    const status = formatText(MVP_TEXT["sys.round.scoreCombo"], { score: snapshot.score, combo: snapshot.combo })
+      + " · " + formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) });
+    this.setHudText(3, status + ((v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : ""));
+    if (this.hudHintLabel) {
+      this.hudHintLabel.node.active = snapshot.state === "RoundStart" || (snapshot.state === "Playing" && snapshot.elapsedMs < 1500);
+    }
   }
 
   private bossPhase(snapshot: SimulationSnapshot): number { return snapshot.bossPhase ?? 0; }
@@ -1379,8 +1391,7 @@ export class GrayboxView {
     this.renderSamples = [];
     this.frameSamples = [];
     this.lastRenderMs = 0;
-    this.hudHeatLabel = null;
-    this.hudBuffLabel = null;
+    this.hudHintLabel = null;
     this.bossIntroLabels = [];
     this.choiceCountdown = null;
     this.activePointerId = null;
@@ -1390,22 +1401,22 @@ export class GrayboxView {
   }
 
   private clearDynamicSprites(): void {
-    for (const sprite of this.brickSprites.values()) sprite.node.removeFromParent();
+    for (const sprite of this.brickSprites.values()) {
+      sprite.node.active = false;
+      this.brickSpritePool.push(sprite);
+    }
     for (const sprite of this.ballSprites.values()) sprite.node.removeFromParent();
     for (const sprite of this.dropSprites.values()) sprite.node.removeFromParent();
     this.brickSprites.clear();
     this.ballSprites.clear();
     this.dropSprites.clear();
     if (this.paddleSprite) this.paddleSprite.node.removeFromParent();
-    if (this.progressSprite) this.progressSprite.node.removeFromParent();
     this.paddleSprite = null;
-    this.progressSprite = null;
     this.coreSprite = null;
-    this.wareBlueprintSprite = null;
     this.finisherTriggered = false;
   }
 
-  private drawBackground(): void {
+  private drawBackground(showBoss = false): void {
     const g = this.graphics;
     g.clear();
     const background = this.assets.getSprite(this.currentBackgroundId);
@@ -1414,7 +1425,7 @@ export class GrayboxView {
     if (this.backgroundSprite.node.active !== backgroundActive) this.backgroundSprite.node.active = backgroundActive;
     const bossFrame = this.assets.getSprite("boss_bell");
     if (this.bossBackdropSprite.spriteFrame !== bossFrame) this.bossBackdropSprite.spriteFrame = bossFrame;
-    const bossActive = backgroundActive && this.currentBackgroundId === "v05.bg.battle";
+    const bossActive = backgroundActive && showBoss;
     if (this.bossBackdropSprite.node.active !== bossActive) this.bossBackdropSprite.node.active = bossActive;
     if (background) {
       g.fillColor = new Color(255, 251, 241, 58);
@@ -1474,6 +1485,9 @@ export class GrayboxView {
     this.paddleFlash = 0;
     this.overdriveActive = false;
     this.lastBossPhase = 0;
+    this.hitStopFrames = 0;
+    this.hitStopRenderPending = false;
+    this.lastHitStopAtMs = -Infinity;
     this.shakeTime = 0;
     this.shakeDuration = 0;
     this.shakeStrength = 0;

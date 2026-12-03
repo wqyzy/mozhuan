@@ -45,6 +45,23 @@ export const OVERDRIVE_SPEED_MULTIPLIER = 1.15;
 const OVERDRIVE_PENETRATION_COOLDOWN_SECONDS = 0.35;
 const PERFECT_PADDLE_RATIO = 0.25;
 
+/**
+ * v0.5 combat grid. The lower edge is -126 in the 720x1280 Y-up world,
+ * which is 59.84% of screen height and therefore satisfies the 60% hard cap.
+ */
+export const V05_GRID_LAYOUT = Object.freeze({
+  cols: 22,
+  rows: 23,
+  width: 28,
+  height: 18,
+  gapX: 3,
+  gapY: 2,
+  startY: 323,
+  topY: 332,
+  bottomY: -126,
+  bottomScreenRatio: 0.5984375,
+});
+
 export interface SimulationSnapshot {
   state: GameState;
   orderId: string | null;
@@ -630,19 +647,13 @@ export class RoundSimulation {
   private buildV05Bricks(): void {
     if (!isV05Order(this.order)) return;
     const config = getRarityConfig(this.order.rarity);
-    const cols = 20;
-    const rows = 25;
-    const width = 30;
-    const height = 22;
-    const gapX = 3;
-    const gapY = 2;
+    const { cols, rows, width, height, gapX, gapY, startY } = V05_GRID_LAYOUT;
     const startX = -((cols - 1) * (width + gapX)) / 2;
-    const startY = 280;
     const key = (col: number, row: number) => `${col}:${row}`;
     const blocked = new Set<string>();
-    const coreRow = 7;
+    const coreRow = 10;
     const coreTopRow = coreRow - 2;
-    const coreBottomRow = coreRow + 1;
+    const coreBottomRow = coreRow + 2;
     const coreLeftCol = cols / 2 - 2;
     const coreRightCol = cols / 2 + 1;
     for (let row = coreTopRow; row <= coreBottomRow; row++) {

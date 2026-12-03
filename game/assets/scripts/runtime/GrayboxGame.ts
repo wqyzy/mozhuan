@@ -155,6 +155,7 @@ export class GrayboxGame extends Component {
   private pendingSfx = new Set<string>();
   private audioFrameSfxIds = new Set<string>();
   private audioFrameSfxCount = 0;
+  private overdriveActive = false;
 
   onLoad(): void {
     this.platform = typeof (globalThis as any).tt !== "undefined" ? createDouyinPlatform() : createLocalPlatform();
@@ -184,6 +185,7 @@ export class GrayboxGame extends Component {
     this.simulation.advance(dt);
     this.processEvents();
     const snapshot = this.simulation.snapshot;
+    if (this.grayboxView.shouldSkipRoundRender()) return;
     if (snapshot.state === "BossIntro") this.grayboxView.showBossIntro(snapshot, this.getRenderState());
     else if (snapshot.state === "RoundStart" || snapshot.state === "Playing" || snapshot.state === "Boss") {
       this.grayboxView.showRound(snapshot, this.getRenderState(), this.roundNumber);
@@ -264,6 +266,7 @@ export class GrayboxGame extends Component {
     this.settledRoundId = null;
     this.selectedToolId = null;
     this.selectedDailyOfferId = selectedOfferId;
+    this.overdriveActive = false;
     this.screen = "DailyOrders";
     this.refreshSafeArea();
     this.grayboxView.showDailyOrders(this.dailyOrderViews(), this.saveData.dayNumber, this.saveData.coins, selectedOfferId ?? "");
@@ -352,6 +355,7 @@ export class GrayboxGame extends Component {
     this.currentRoundId = null;
     this.settledRoundId = null;
     this.selectedToolId = null;
+    this.overdriveActive = false;
     this.screen = "Shop";
     this.refreshSafeArea();
     this.grayboxView.showShop(this.saveData.coins, this.saveData.campaign, this.saveData.unlockedToolIds, TOOLS, this.shopNotice);
@@ -528,6 +532,7 @@ export class GrayboxGame extends Component {
     this.roundNumber += 1;
     this.currentRoundId = Date.now() + "-" + this.roundNumber;
     this.settledRoundId = null;
+    this.overdriveActive = false;
     this.simulation = new RoundSimulation({
       order,
       toolId: this.selectedToolId ?? undefined,
@@ -591,6 +596,7 @@ export class GrayboxGame extends Component {
 
   private playSfx(id: string): void {
     if (!this.saveData.settings.sound || this.audioFrameSfxIds.has(id)) return;
+    if (this.overdriveActive && (id === "brick-hit" || id === "heavy-brick-hit" || id === "eye-brick-hit" || id === "bounce-brick-hit")) return;
     this.pendingSfx.add(id);
   }
 
@@ -645,8 +651,8 @@ export class GrayboxGame extends Component {
     if (event.type === "CORE_HIT") { this.playSfx("core-hit"); return; }
     if (event.type === "BUMPER_HIT") { this.playSfx("bounce-brick-hit"); return; }
     if (event.type === "DROP_PICKED_UP") { this.playSfx("drop-pickup"); return; }
-    if (event.type === "OVERDRIVE_START") { this.playSfx("overdrive"); return; }
-    if (event.type === "OVERDRIVE_END") { this.playSfx("overdrive-end"); return; }
+    if (event.type === "OVERDRIVE_START") { this.overdriveActive = true; this.playSfx("overdrive"); return; }
+    if (event.type === "OVERDRIVE_END") { this.overdriveActive = false; this.playSfx("overdrive-end"); return; }
     if (event.type === "COMBO_MILESTONE") { this.playSfx("combo"); return; }
     if (event.type === "BRICK_DESTROYED") {
       const id = event.brickType === "heavy" ? "heavy-brick-break" : event.brickType === "eye" ? "eye-brick-break" : "brick-break";
@@ -664,6 +670,7 @@ export class GrayboxGame extends Component {
   private settleRound(result: QualityResult): void {
     if (!this.currentOrder || !this.currentRoundId || this.settledRoundId === this.currentRoundId || !result) return;
     this.settledRoundId = this.currentRoundId;
+    this.overdriveActive = false;
     const before = this.saveData;
     const rarity = this.currentOrder.rarity ?? "normal";
     this.saveData = queueSettlement(before, {
@@ -728,7 +735,8 @@ export class GrayboxGame extends Component {
   }
 
   private exposeAutomation(): void {
-    if (typeof CC_DEBUG === "undefined" || !CC_DEBUG) return;
+    // Built Debug packages do not always define CC_DEBUG; Release builds remove this API in post-processing.
+    if (typeof CC_DEBUG !== "undefined" && !CC_DEBUG) return;
     const api: FurnaceFireAutomationApi = {
       getScreen: () => this.screen,
       getState: () => this.simulation?.snapshot ?? null,

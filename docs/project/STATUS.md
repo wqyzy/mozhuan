@@ -3,7 +3,7 @@ title: 项目当前状态
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-03
 source: 项目会话收尾对账与 furnace-fire 基线收口
 tags: [status, handoff, current, furnace-fire]
 ---
@@ -53,7 +53,7 @@ tags: [status, handoff, current, furnace-fire]
 
 ## Git 检查点
 
-- MVP 分支：`feature/mvp-framework`，最新提交 `b62e332`，Release 归档 `v0.1.0-rc.4`，已推送 origin。
+- MVP 分支：`feature/mvp-framework`，最新提交 `365dbc3`（快速卡顿修复与 60% 砖阵布局），Release 归档 `v0.1.0-rc.4`，已推送 origin。
 - 基线提交：`80d5316 feat: establish furnace-fire executable baseline`
 - 记录提交：`29aba3a docs: record GitHub remote and successful push`
 - 标签：`baseline-2026-12-01`、`furnace-fire-baseline-v0.1`
@@ -65,7 +65,7 @@ tags: [status, handoff, current, furnace-fire]
 - v0.4 核心默认值已确认，基线已转 active。
 - v0.5 灰盒自动门禁、全流程探针与真实运行截图已通过；Asset Bundle 分包完成，Release 主包 1.95MB、总包 6.66MB，资源加载 failures=0。
 - 真机矩阵、稳定性、盲测与正式发布归档未完成。
-- 用户反馈白热超载卡顿与排版问题；已完成碰撞粗筛、共享纹理切帧、精灵/HUD/动画缓存、音频节流、自动性能档、紧凑砖阵与全页框体重构，99/99 测试通过，等待真机复测。
+- 用户反馈白热超载卡顿与排版问题；2026-12-03 已完成快速修复：顿帧冷却、白热关闭顿帧、砖块对象池、HUD 4 行、炉具空状态、双语音音效池与 22×23 砖阵。砖块下沿设计值 59.84%，100/100 测试与 Release 构建通过，真机复测待完成。证据见 [快速修复验证记录](../validation/2026-12-03-v05-quick-fix-validation.md)。
 - 每日三单选择已修复：点击卡片不再提前锁定，三张订单均可进入游戏；新预览已生成。
 - TRAE 参赛证据链尚未开始。
 - 私有 Git 远程、D 盘第二份备份与每日自动备份已建立；完整恢复演练待首个可玩版本后。

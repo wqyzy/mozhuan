@@ -600,6 +600,15 @@ tags: [decision, log]
 - 三张订单均通过 selected → OrderIntro → ToolSelect → Round 回归；99/99 测试通过。
 - 新预览：https://t.zijieimg.com/i4RWyh1w/
 
+## 2026-12-03：快速卡顿修复与砖阵 60% 硬上限
+
+- 用户批准快速修复，并要求砖块下沿最高不超过屏高 60%。
+- 性能：顿帧增加 90ms 冷却、普通 2 帧/低端 1 帧、白热关闭顿帧；冻结帧跳过整场重绘；砖块 Sprite 启动期预建 480 个并复用；复用 Seen Set/临时 Color；音效改为双语音池与 seek 重播。
+- 布局：砖阵改为 22×23、单砖 28×18，下沿设计值 59.84%；HUD 压缩为顶部 4 行，移除底部说明栏、图例、外观与常驻发球提示；无炉具页改紧凑空状态。
+- 验证：100/100 测试、TypeScript、架构、Cocos 兼容、Debug/Release 构建与 Release 门禁通过；抖音模拟器实际截图覆盖每日、接单、炉具、战斗、Boss、结算、设置、铺子与图鉴。
+- 真机预览：https://t.zijieimg.com/i4R7DEnC/ ；真机 FPS、v05 素材加载与 30 分钟稳定性仍待复测。
+- 证据：[快速修复验证记录](<../validation/2026-12-03-v05-quick-fix-validation.md>)。
+
 
 
 
