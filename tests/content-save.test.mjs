@@ -367,7 +367,9 @@ test("daily order selection locks and pending settlement survives restart before
   let save = setDailyOffers(createInitialSaveData(), v05DailyOffers);
   save = selectDailyOrder(save, v05DailyOffers[0].orderId);
   assert.equal(save.selectedDailyOrder, v05DailyOffers[0].orderId);
-  assert.throws(() => selectDailyOrder(save, v05DailyOffers[1].orderId), /already locked/);
+  save = selectDailyOrder(save, v05DailyOffers[1].orderId);
+  assert.equal(save.selectedDailyOrder, v05DailyOffers[1].orderId, "selection can change before a round starts");
+  save = selectDailyOrder(save, v05DailyOffers[0].orderId);
 
   save = queueSettlement(save, {
     roundId: "daily-round-1",
@@ -379,6 +381,7 @@ test("daily order selection locks and pending settlement survives restart before
   });
   assert.equal(save.coins, 0, "queueing must not pay before checkout");
   assert.equal(save.pendingSettlement.roundId, "daily-round-1");
+  assert.throws(() => selectDailyOrder(save, v05DailyOffers[1].orderId), /settlement is pending|already locked/);
 
   const restored = deserialize(serialize(save));
   assert.deepEqual(restored.pendingSettlement, save.pendingSettlement);

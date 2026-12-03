@@ -64,3 +64,11 @@ tags: [validation, performance, layout, v0.5, cocos]
 - [图鉴](<evidence/2026-12-02-v05-redesign/codex.png>)
 - [玩法说明](<evidence/2026-12-02-v05-redesign/guide.png>)
 - [真机预览二维码](<evidence/2026-12-02-v05-redesign/preview-qr.png>)（https://t.zijieimg.com/i4RpVdja/）
+
+## 6. 每日三单选择修复
+
+- 原因：首次点击订单卡就持久化并锁定 selectedDailyOrder，导致第二、第三张卡片无法再选。
+- 修复：卡片点击只做临时选择，真正开局时才持久化；pendingSettlement 存在时保持锁定。
+- 回归：三张订单卡均完成 selected → OrderIntro → ToolSelect → Round，状态订单 ID 一致。
+- 新预览：https://t.zijieimg.com/i4RWyh1w/
+- [每日三单修复版二维码](<evidence/2026-12-02-v05-redesign/preview-qr-daily-fix.png>)

@@ -592,6 +592,14 @@ tags: [decision, log]
 - Release 主包 1,957,914 字节，总包 6,662,403 字节；已生成真机预览二维码，等待用户复测。
 - 证据：[卡顿与排版重构记录](<../validation/2026-12-02-v05-performance-layout-redesign.md>)。
 
+## 2026-12-03：每日三单选择修复
+
+- 用户反馈只有第一张订单能进入游戏。
+- 根因：首次点击订单卡即持久化 selectedDailyOrder 并锁定，后续卡片无法选择。
+- 修复：卡片点击只做临时选择，开局时才持久化；pendingSettlement 存在时保持锁定。
+- 三张订单均通过 selected → OrderIntro → ToolSelect → Round 回归；99/99 测试通过。
+- 新预览：https://t.zijieimg.com/i4RWyh1w/
+
 
 
 

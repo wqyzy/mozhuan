@@ -87,6 +87,7 @@ export interface FurnaceFireAutomationApi {
   checkout(): void;
   selectSkin(skinId: string): boolean;
   showGuide(): void;
+  openDailyOrders(): void;
   selectOrder(orderId: string): boolean;
   confirmOrder(): boolean;
   selectTool(toolId?: string): boolean;
@@ -273,7 +274,6 @@ export class GrayboxGame extends Component {
     const offer = this.saveData.dailyOffers.find((item) => item.orderId === orderId);
     const order = getV05OrderById(orderId);
     if (!offer || !order) return false;
-    this.saveData = selectDailyOrder(this.saveData, orderId);
     this.selectedDailyOfferId = offerId || orderId;
     this.currentOrder = order;
     this.grayboxView.showDailyOrders(this.dailyOrderViews(), this.saveData.dayNumber, this.saveData.coins, this.selectedDailyOfferId);
@@ -284,7 +284,7 @@ export class GrayboxGame extends Component {
 
   private confirmDailyOrder(orderId: string, offerId = orderId): boolean {
     if (!this.initialized || this.screen !== "DailyOrders" || !this.currentOrder) return false;
-    if (this.saveData.selectedDailyOrder !== orderId || this.selectedDailyOfferId !== (offerId || orderId)) return false;
+    if (this.selectedDailyOfferId !== (offerId || orderId)) return false;
     this.screen = "OrderIntro";
     this.grayboxView.showOrderIntro(this.currentOrder, Math.max(0, V05_ORDERS.indexOf(this.currentOrder)));
     this.tapHaptics("light");
@@ -524,6 +524,7 @@ export class GrayboxGame extends Component {
   private startSelectedRound(layoutId: string): void {
     if (!this.currentOrder) return;
     const order = this.currentOrder;
+    this.saveData = selectDailyOrder(this.saveData, order.id);
     this.roundNumber += 1;
     this.currentRoundId = Date.now() + "-" + this.roundNumber;
     this.settledRoundId = null;
@@ -740,6 +741,7 @@ export class GrayboxGame extends Component {
       checkout: () => this.checkout(),
       selectSkin: (skinId) => this.chooseSkin(skinId),
       showGuide: () => this.showGuide(),
+      openDailyOrders: () => this.showDailyOrders(""),
       selectOrder: (orderId) => this.selectOrder(orderId),
       confirmOrder: () => this.confirmOrder(),
       selectTool: (toolId) => this.selectTool(toolId),

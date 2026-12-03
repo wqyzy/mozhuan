@@ -793,7 +793,7 @@ export function selectDailyOrder(save: SaveData, orderId: string): SaveData {
   if (next.pendingSettlement) throw new TypeError("Cannot select another order while a settlement is pending.");
   const offer = next.dailyOffers.find((entry) => entry.orderId === orderId);
   if (!offer) throw new TypeError("Selected order is not in today's offers.");
-  if (next.selectedDailyOrder && next.selectedDailyOrder !== orderId) throw new TypeError("Today's order is already locked.");
+  if (next.selectedDailyOrder && next.selectedDailyOrder !== orderId && next.pendingSettlement) throw new TypeError("Today's order is already locked.");
   next.selectedDailyOrder = orderId;
   return next;
 }
