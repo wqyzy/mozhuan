@@ -1417,6 +1417,14 @@ tags: [decision, log]
 - 待确认提案：将 `#D97836` 替换为 `SEMANTIC_COLOR["action.primary"]`（`#B9532B`），或由用户指定新的合法色并登记进规格锁定表。**AI 未擅自修改该代码，等待用户选择。**
 - 边界：本决策只建立标准与闸门，不改变任何游戏视觉；`check-ui-spec.mjs` 当前 FAIL 属预期结果，待用户裁决后处理。
 
+## 2026-12-11：建立 MVP 本地归档提交
+
+- 背景：用户确认 MVP 尚未开发完成，但应先建立可回退的 Git 归档点。
+- 决策：分两次提交正式代码、素材、测试、文档、证据和现有构建记录；不推送远端。
+- 提交：`ca2141b feat: archive scene orders, visual system, and asset integration`（3,012 文件）；`574cf03 build: archive existing release candidate artifacts and manifests`（7,941 文件）。
+- 验证：162/162 自动测试、MVP validator、架构与 Cocos 兼容检查通过；密钥扫描无异常。
+- 边界：rc.19–rc.27 仍为不完整构建记录，v0.6-scene-orders 版本包仍缺失；研究临时目录、工作台缓存和一次性修复脚本未提交。
+
 
 
 
