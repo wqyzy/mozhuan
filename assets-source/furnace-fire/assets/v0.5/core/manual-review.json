@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-02T10:02:28.821Z",
+  "reviewer": "lead (AI visual inspection)",
+  "result": "pass",
+  "revision": "v2-brass-bounce-bar",
+  "artifacts": [
+    {
+      "path": "contact-sheet.png",
+      "sha256": "8b0f61e8c654180beb8aa87f18029f025ef2139ab577e20c3bff9ffe32da34b9",
+      "review": "full-size brass bar and decoration inspection"
+    },
+    {
+      "path": "contact-sheet-48px.png",
+      "sha256": "67471ff920fd7cb62766309e88cf6f47d56a1757d3ef48fc5b947c12a7d77cb6",
+      "review": "48px silhouette and skin distinction inspection"
+    },
+    {
+      "path": "contact-sheet-grayscale.png",
+      "sha256": "5a6c9ea6809a335d7697807dfde649ec7d7df3c5d71649e7d2db9686de56380a",
+      "review": "grayscale contrast and bounce-line inspection"
+    }
+  ],
+  "observations": [
+    "A02 改为单条黄铜弹球面；所有装饰与支架位于碰撞线上方之外，8 帧保持同一碰撞边。",
+    "A03 三套皮肤共用同一黄铜条轮廓，仅下方装饰颜色与纹样不同：余火纹、流金、不熄炉心。",
+    "碰撞说明写入 A02/collision.json 与 A03/collision.json；装饰不参与碰撞。",
+    "48px 与灰度接触表检查通过；黄铜条在密集场景中仍应保持明确横向轮廓。",
+    "旧版 U 形火钳已保留在 core/legacy-v1/，不进入当前交付压缩包。"
+  ],
+  "limitations": [
+    "本检查为 AI 对素材接触表的视觉检查，不等同于 Cocos 实机碰撞验收。",
+    "接入时需按 collision.json 设置碰撞体，并在真机确认反弹角度与视觉对齐。"
+  ]
+}

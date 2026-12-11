@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "B02",
+  "name": "烟雾粒子",
+  "seed": 20261204,
+  "nativeSize": [
+    64,
+    64
+  ],
+  "frameSize": [
+    128,
+    128
+  ],
+  "columns": 4,
+  "rows": 1,
+  "frameCount": 4,
+  "sheet": "B02/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "暖灰烟",
+      "durationMs": 0,
+      "file": "B02/frames/frame_00_暖灰烟.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "seed": 20261204
+    },
+    {
+      "index": 1,
+      "label": "灰褐烟",
+      "durationMs": 0,
+      "file": "B02/frames/frame_01_灰褐烟.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "seed": 20262213
+    },
+    {
+      "index": 2,
+      "label": "暖金烟",
+      "durationMs": 0,
+      "file": "B02/frames/frame_02_暖金烟.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "seed": 20263222
+    },
+    {
+      "index": 3,
+      "label": "稀烟",
+      "durationMs": 0,
+      "file": "B02/frames/frame_03_稀烟.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "seed": 20264231
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

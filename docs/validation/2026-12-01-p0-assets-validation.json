@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-01",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "categories": {
+    "gameplay": {
+      "count": 15,
+      "bytes": 347395,
+      "missing": []
+    },
+    "ui": {
+      "count": 22,
+      "bytes": 148413,
+      "missing": []
+    },
+    "content": {
+      "count": 22,
+      "bytes": 429701,
+      "missing": []
+    },
+    "audio": {
+      "count": 10,
+      "bytes": 1020315,
+      "missing": []
+    },
+    "backgrounds": {
+      "count": 10,
+      "bytes": 8327729,
+      "missing": []
+    },
+    "fonts": {
+      "count": 2,
+      "bytes": 314104
+    }
+  },
+  "totalBytes": 10587657
+}

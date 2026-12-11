@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "seed": 20261203005,
+  "model": "sensenova-u1.6-lite",
+  "aspectRatio": "9:16",
+  "imageSize": "2k",
+  "nativeGrid": [
+    360,
+    640
+  ],
+  "paletteColors": 96,
+  "upscale": "nearest 2x",
+  "outputSize": [
+    720,
+    1280
+  ],
+  "promptFile": "assets-source\\furnace-fire\\assets\\mvp-formal-20261203\\prompts\\art-005-shop.txt",
+  "negativePromptFile": null,
+  "rawImageInput": null,
+  "assets": [
+    {
+      "path": "source\\raw-raster.png",
+      "bytes": 4760739,
+      "sha256": "2bd16cc9caaaacb077c2faaf649a7724c0b3406ed49151f2e6b3f62ff4bba0e4",
+      "dimensions": {
+        "width": 1536,
+        "height": 2752
+      }
+    },
+    {
+      "path": "source\\native-pixel.png",
+      "bytes": 206013,
+      "sha256": "99282ac88050fd20f9636d5124f6c9c0690f93383f1f1110ee15ae69e3571ff4",
+      "dimensions": {
+        "width": 360,
+        "height": 640
+      }
+    },
+    {
+      "path": "exports\\scene.png",
+      "bytes": 249765,
+      "sha256": "8db7086f3aa9a973846eed655a5b62e19e81eae12dc6f6d8d1cfde18b50f6128",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "path": "exports\\scene.jpg",
+      "bytes": 299242,
+      "sha256": "e3d7204be6b091ad3423a523d133891dd320931823acdfa30039ceb9d1825675",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "path": "previews\\pipeline-preview.png",
+      "bytes": 440438,
+      "sha256": "3853cc2284e8bfad8ff5f2701d250d390c4614644437b6bc802f67e308b704bf",
+      "dimensions": {
+        "width": 1160,
+        "height": 560
+      }
+    }
+  ]
+}

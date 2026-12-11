@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+<title id="title">火星落物</title><desc id="desc">四向暖橙火星晶与细碎铁屑；原创程序绘制。</desc>
+<defs><linearGradient id="shard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6D8"/><stop offset=".28" stop-color="#FFE2A3"/><stop offset=".58" stop-color="#F2A33A"/><stop offset="1" stop-color="#9A3E20"/></linearGradient><radialGradient id="glow"><stop stop-color="#F2A33A" stop-opacity=".4"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></radialGradient></defs>
+<circle cx="32" cy="32" r="29" fill="url(#glow)"/>
+<path d="M32 4 38 25 55 18 42 32 60 39 38 39 32 60 27 39 5 42 23 32 9 20 27 26Z" fill="#2A1810" stroke="#7C4324" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="m32 11 4 15 11-6-8 11 13 6-15-1-4 15-3-15-14 3 11-8-9-8 12 4Z" fill="url(#shard)"/>
+<path d="m32 20 2 10 8 2-8 2-2 10-2-10-8-2 8-2Z" fill="#FFF9E8"/>
+<path d="m49 8 3 4-3 4-3-4ZM10 46l3 4-3 4-3-4Z" fill="#E0B878" opacity=".8"/>
+<circle cx="51" cy="49" r="2" fill="#F2A33A"/><circle cx="13" cy="15" r="1.6" fill="#FFE2A3"/>
+</svg>

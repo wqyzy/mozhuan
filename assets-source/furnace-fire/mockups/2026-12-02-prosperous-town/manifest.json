@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "asset_id": "prosperous_pastoral_town",
+  "style": "bright ancient Chinese prosperous pastoral pixel art",
+  "outputSize": [
+    3240,
+    4320
+  ],
+  "nativeGrid": [
+    540,
+    720
+  ],
+  "paletteColors": 96,
+  "upscale": "nearest 6x",
+  "generation": {
+    "tool": "sn-image-base / sn-image-generate",
+    "model": "sensenova-u1.6-lite",
+    "mainSeed": 20261202,
+    "kitSeed": 20261203,
+    "aspectRatio": "3:4",
+    "imageSize": "2k"
+  },
+  "assets": [
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\town-prosperous-native.png",
+      "bytes": 632866,
+      "sha256": "05d8e8daf235c376c0653aaa9dafbe2653ecb6db928cf47a2d196036c0d0f113",
+      "dimensions": {
+        "width": 540,
+        "height": 720
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\town-kit-native.png",
+      "bytes": 508360,
+      "sha256": "ef504cefe9f947f39d692f09b74acf9c3fec0c3d70443aca8944dba0c8f36b6a",
+      "dimensions": {
+        "width": 540,
+        "height": 720
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\exports\\town-prosperous.png",
+      "bytes": 1012442,
+      "sha256": "ec08c222d7ec02fffbc0f0b4b43482975aa424c8b6efa6562463f9b67eeb408f",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\exports\\town-prosperous.jpg",
+      "bytes": 4679701,
+      "sha256": "c4e208931507781cd47999f9bbe28b5e53c13df12ee5fde5dace598211ae652d",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\exports\\town-kit.png",
+      "bytes": 850293,
+      "sha256": "cf35c8392c630aa6250159c62cb750702d4fb91aa493549f63cd768c0bb81f71",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\exports\\town-kit.jpg",
+      "bytes": 3174995,
+      "sha256": "0c07a021f29dd899a6543b8ebf1fd43af4d303d8594133c92626e1712ae0cdef",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\previews\\town-overview.png",
+      "bytes": 1382817,
+      "sha256": "bed9281adacefe9e7a006cff177aa0a9c403f0625dd719e6bdc28b3965dc054b",
+      "dimensions": {
+        "width": 2000,
+        "height": 1500
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\generated-main-raster.png",
+      "bytes": 6921735,
+      "sha256": "317eaff92d092cb70fe37520cc3caea1226c90570dd716e972616cb4018cd87f",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\generated-kit-raster.png",
+      "bytes": 5964003,
+      "sha256": "551fbba429f4fad5bac0990cd5152b4c29ef9877b8c46959ff8536805d29888b",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\prompt-main-en.txt",
+      "bytes": 1825,
+      "sha256": "d65e660daa146cfc4daabca801d1a39f571b889543b255ec7917e6a133e1cb85"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\prompt-kit-en.txt",
+      "bytes": 1192,
+      "sha256": "998fdede20fcbd9fa1347dde502cfd1b2755bd16d66e38132fbe987b3861e401"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-prosperous-town\\source\\negative-en.txt",
+      "bytes": 367,
+      "sha256": "fa3f02fc69ce2a1505c25a54ecf3f78f3111f38f956684e7c64eb7eba4017587"
+    }
+  ],
+  "promptFiles": {
+    "main": "assets-source/furnace-fire/mockups/2026-12-02-prosperous-town/source/prompt-main-en.txt",
+    "kit": "assets-source/furnace-fire/mockups/2026-12-02-prosperous-town/source/prompt-kit-en.txt",
+    "negative": "assets-source/furnace-fire/mockups/2026-12-02-prosperous-town/source/negative-en.txt"
+  }
+}

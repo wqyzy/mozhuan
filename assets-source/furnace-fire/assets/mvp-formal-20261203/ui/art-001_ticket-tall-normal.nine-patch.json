@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ART-001",
+  "state": "normal",
+  "image": "art-001_ticket-tall-normal.png",
+  "width": 560,
+  "height": 250,
+  "stretch": [
+    64,
+    24,
+    492,
+    218
+  ],
+  "content": [
+    78,
+    36,
+    476,
+    206
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

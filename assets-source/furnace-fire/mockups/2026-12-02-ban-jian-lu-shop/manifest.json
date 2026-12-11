@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "asset_id": "ban_jian_lu_shop",
+  "style": "bright ancient Chinese prosperous pastoral pixel art",
+  "outputSize": [
+    3240,
+    4320
+  ],
+  "nativeGrid": [
+    540,
+    720
+  ],
+  "paletteColors": 96,
+  "upscale": "nearest 6x",
+  "generation": {
+    "tool": "sn-image-base / sn-image-generate",
+    "model": "sensenova-u1.6-lite",
+    "surroundSeed": 20261204,
+    "facadeSeed": 20261205,
+    "aspectRatio": "3:4",
+    "imageSize": "2k"
+  },
+  "assets": [
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\shop-surround-native.png",
+      "bytes": 521224,
+      "sha256": "549c21d97b252b2e7107cd5e9ee79686b6bcd99125bc3825153a077fb1a261f9",
+      "dimensions": {
+        "width": 540,
+        "height": 720
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\shop-facade-native.png",
+      "bytes": 292755,
+      "sha256": "aa0910ba4e9b57ead06045fa62c8c3b66e742580b67f79b310005d1aa4560619",
+      "dimensions": {
+        "width": 540,
+        "height": 720
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-surround.png",
+      "bytes": 893566,
+      "sha256": "4e39dacdae1b1b8f8d08bfe285e315e2a4a849ae59a0ccb7564aad7c8c981e40",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-surround.jpg",
+      "bytes": 4080152,
+      "sha256": "9eb3154a8792c971db55b7e09530bc6f8cd4a1f366cef23a81d2afa66014f086",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-facade.png",
+      "bytes": 554826,
+      "sha256": "5f9bf108dde282e9c0de7305a4bd4e8a5a0bc48c208c0f4e2d02dc95877108a9",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-facade.jpg",
+      "bytes": 2649266,
+      "sha256": "269621b7816252be472863421799b78378cba447d9a4b8ff821cf568a61670ca",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\previews\\shop-overview.png",
+      "bytes": 1029399,
+      "sha256": "bc7c019bd7e09fe5a23cd32f33837248477d7ee455f83e0aebcbf1c9662b789f",
+      "dimensions": {
+        "width": 2000,
+        "height": 1500
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\generated-surround-raster.png",
+      "bytes": 6209035,
+      "sha256": "862b0e67cd1f3f4353cc9cd71c85eec1cb66b658bebc308e6d709fb0ba61d5a9",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\generated-surround-clean.png",
+      "bytes": 6469122,
+      "sha256": "63a64bcfdd4abc66e003f83528b09dc9db67ba7a5a8dc56bce3f9ba5954be5c9",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\generated-facade-raster.png",
+      "bytes": 5186276,
+      "sha256": "78289a449daec481eebba4f0b3ceb096529a9f1e97c6c6f4134ecfca832cfb84",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\prompt-surround-en.txt",
+      "bytes": 1270,
+      "sha256": "460edac1fd2ae026cdf7a46801d565e87ba377e5277591d0cada82bf379b601a"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\prompt-facade-en.txt",
+      "bytes": 1255,
+      "sha256": "2eb237a2a7969a8816e64144fb81b67340dd256f73692b5532349ce25b70224e"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\negative-en.txt",
+      "bytes": 399,
+      "sha256": "98d790e7966a84bc3cda5346918a79ef5d062016bd5c3c22c2270ecf2217183c"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\generated-surround-consistent-raster.png",
+      "bytes": 6272272,
+      "sha256": "39797ee2441e3a88204450938379010a875c0e42fc84f11228e75d8867d73db0",
+      "dimensions": {
+        "width": 1792,
+        "height": 2400
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\source\\shop-surround-consistent-native.png",
+      "bytes": 511546,
+      "sha256": "4664976e24ee647940a704cda0aece3f3524f5198ae9a8eb3853757c24f0b6ae",
+      "dimensions": {
+        "width": 540,
+        "height": 720
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-surround-consistent.png",
+      "bytes": 872032,
+      "sha256": "14fe192e1407a14b33084fc9a99a0bf77572f975f858d0fe119d800c8740a111",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\exports\\shop-surround-consistent.jpg",
+      "bytes": 4085346,
+      "sha256": "35b0e0f12f528552f1b655f9927ec877bd5066643159281dcf740293c6d2dc68",
+      "dimensions": {
+        "width": 3240,
+        "height": 4320
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\previews\\shop-consistency-compare.png",
+      "bytes": 1013685,
+      "sha256": "ccc1d8a62afb3ab7daa77ed571dd2ecc73da20a077f5fc0b2a7ff95122890618",
+      "dimensions": {
+        "width": 2000,
+        "height": 1500
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-ban-jian-lu-shop\\previews\\shop-overview-v2.png",
+      "bytes": 1014237,
+      "sha256": "92afc0dfaf24943bc039c0a453d6841618bcf0fe73aeb0e420fd6c1d3554b0b6",
+      "dimensions": {
+        "width": 2000,
+        "height": 1500
+      }
+    }
+  ],
+  "postprocess": {
+    "signCleanup": "Surround image signboard lettering was covered with an original blank wooden furnace-emblem signboard before pixel quantization."
+  },
+  "revisions": {
+    "surroundConsistency": {
+      "method": "sn-image-edit",
+      "source": "generated-surround-clean.png",
+      "reference": "generated-facade-raster.png",
+      "promptFile": "_temp/ban-jian-lu-shop/consistency-edit-prompt.txt",
+      "output": "exports/shop-surround-consistent.png"
+    }
+  }
+}

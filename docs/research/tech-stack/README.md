@@ -7,3 +7,4 @@
 ## 当前文档
 
 - 2026-11-29-ai-learning-stack-by-trae.md：以 Cocos/Phaser/Godot/官方小游戏栈为主的 AI 学习体系（项目内部 AI 综合，证据等级 C）
+- [2026-12-01-code-generated-game-asset-prompts.md](<2026-12-01-code-generated-game-asset-prompts.md>)：GitHub/X 纯代码游戏素材、模块化城镇与提示词参考（B/C/D）

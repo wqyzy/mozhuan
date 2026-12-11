@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "archive": {
+    "path": "builds/asset-packages/furnace-fire-v05-assets-2026-12-02.zip",
+    "bytes": 27999391,
+    "sha256": "2c28c14472d734247f779c89025f427e1515b4b3e21e6f38159bd1a1be040221"
+  },
+  "overview": "previews/v05-asset-overview.png"
+}

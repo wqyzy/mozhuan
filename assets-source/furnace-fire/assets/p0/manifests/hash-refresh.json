@@ -1,0 +1,636 @@
+{
+  "refreshed": 69,
+  "changes": [
+    {
+      "category": "gameplay",
+      "id": "brick_normal",
+      "before": "2138b1efb5469f1dd0417ffbc4a553dd99ab252311b185f303531311382d8757",
+      "after": {
+        "svg": "b7755631920040360f40e0d2ed8a1d34118bb7b12adbf1e2da4a4386b4656e0b",
+        "png": "2138b1efb5469f1dd0417ffbc4a553dd99ab252311b185f303531311382d8757"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "brick_heavy",
+      "before": "f0146ca18ec9631bc4378741e6917d543bd33417768a762a86d7ee992a6c9a3e",
+      "after": {
+        "svg": "5ee8afb78d1a22af6e25d672059756f15208f44ccd03e750ef0da00959fea003",
+        "png": "f0146ca18ec9631bc4378741e6917d543bd33417768a762a86d7ee992a6c9a3e"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "brick_rule",
+      "before": "93075bdc8cf0397aea5cb6df8c8f1b196a8dfa630320203716e5d39dda8cb78f",
+      "after": {
+        "svg": "c82505ed933b34851594b9897362376a62acdabc2ea060e85a39be7ff2610948",
+        "png": "93075bdc8cf0397aea5cb6df8c8f1b196a8dfa630320203716e5d39dda8cb78f"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "brick_eye",
+      "before": "33bcccb68d70a722e5979b92a7398d17d0b95f84a80ae1f334d76b78eb7c7ee5",
+      "after": {
+        "svg": "3379bc95ff9fdd43532921115c57433c0f224bec74bf0da05659deb6b9ef7bed",
+        "png": "33bcccb68d70a722e5979b92a7398d17d0b95f84a80ae1f334d76b78eb7c7ee5"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "paddle_old_tongs",
+      "before": "9dd1a3db08c7d378b28b2a4460b6d47006726b80eab2667a4eaa24e2cde0a660",
+      "after": {
+        "svg": "f403c17af9b102954a3aaf8c4046f215a1e234ef3a41067f033441699d445014",
+        "png": "9dd1a3db08c7d378b28b2a4460b6d47006726b80eab2667a4eaa24e2cde0a660"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "ball_ember",
+      "before": "4c5e8195a66ae73bd448b8ae109404422474f1c48a7f290ed66e20bf367ebc03",
+      "after": {
+        "svg": "b2f7c2baec7f1b18f15164354a0defbc795d3e23a7501308dc3904f74205b9a5",
+        "png": "4c5e8195a66ae73bd448b8ae109404422474f1c48a7f290ed66e20bf367ebc03"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "drop_spark",
+      "before": "c7cd529864ece35f8ec3ccfb574b7fae18c22e82c5dd7416b7eb1762743e52c7",
+      "after": {
+        "svg": "e4d4e6c76f1720a66e190a0691b3c8a652bc965628e6c34dc92fc50f148f5f54",
+        "png": "c7cd529864ece35f8ec3ccfb574b7fae18c22e82c5dd7416b7eb1762743e52c7"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "drop_water",
+      "before": "6fe414775e11e6af2eedc0f732f316fa3febfe9fa5e13d7fcd268ac40f8ebb1d",
+      "after": {
+        "svg": "3fa545de17810958f3b2899b10f2e8da7918e76fb80c74d5f01cbd0cdaa9bf6f",
+        "png": "6fe414775e11e6af2eedc0f732f316fa3febfe9fa5e13d7fcd268ac40f8ebb1d"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "drop_charcoal",
+      "before": "3683c500bb8a987eefbc944d4a2dbf65bdb2865d69a11330c11330d955278a87",
+      "after": {
+        "svg": "8243b3a6486f8f07b771a23bd28dae86afc0e3be627e4f0c0318d3a0a1074133",
+        "png": "3683c500bb8a987eefbc944d4a2dbf65bdb2865d69a11330c11330d955278a87"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "drop_tongs",
+      "before": "05fa0dfc8d7fb214d09b2ecd693dc97e7d6e40f5aae91ad7918bfe590a91fa5b",
+      "after": {
+        "svg": "79eb0e702fc2b6fb9e98dad201de54272eec71aa63a143e4a4318ce3a6cec526",
+        "png": "05fa0dfc8d7fb214d09b2ecd693dc97e7d6e40f5aae91ad7918bfe590a91fa5b"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "boss_bell",
+      "before": "69a1c901fb2fc2dd8209dea7219947d7614e4c405abee0e84673302d0e48cf7b",
+      "after": {
+        "svg": "b086cf51bffe9d2ce895af8b19e9aa88ae73f1907eaf4c28eb538ccde005d0de",
+        "png": "69a1c901fb2fc2dd8209dea7219947d7614e4c405abee0e84673302d0e48cf7b"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "boss_shield",
+      "before": "a8ab5f2acc44a1969b0d4676461c7ae6a42415c305945fbc4586eaa1c65240a5",
+      "after": {
+        "svg": "319a37c34a011de99f392cb5f866fbc607fef746ac73bed7c194b70326e4db8a",
+        "png": "a8ab5f2acc44a1969b0d4676461c7ae6a42415c305945fbc4586eaa1c65240a5"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "boss_core",
+      "before": "b904e08e22a8810686e7f53f8fea8f3e07c7a3b3f39a46441ce3faa11e13bc4b",
+      "after": {
+        "svg": "1c74db67568de4f9872ae131e88259bddfce0b96911e01ff0dd232e5767a558d",
+        "png": "b904e08e22a8810686e7f53f8fea8f3e07c7a3b3f39a46441ce3faa11e13bc4b"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "particle_spark",
+      "before": "3e33943a03fb274c186a12568fc3d2ef65e934b245fbb77a1e6fcc007cb62f23",
+      "after": {
+        "svg": "21829cea7a34d5412446d333f89f88249eb45110e6ce3138d61472691b5edc0b",
+        "png": "3e33943a03fb274c186a12568fc3d2ef65e934b245fbb77a1e6fcc007cb62f23"
+      }
+    },
+    {
+      "category": "gameplay",
+      "id": "particle_smoke",
+      "before": "a248e3438a8778a4c123ad5236e3ee29680c68a38db27fbe62597316df516e0c",
+      "after": {
+        "svg": "57087e618391b1acbf2da445468293a576eeaba11e20407d761f85bb6af7d1a7",
+        "png": "a248e3438a8778a4c123ad5236e3ee29680c68a38db27fbe62597316df516e0c"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "panel_frame",
+      "before": "9d3d59b31de6a0fab73ad5c8a5096b889bb0989ae355734e4a95f56f2d01fe70",
+      "after": {
+        "svg": "ace1a15d7ba02dab6e82002ce75299d6a319dcf0784b9ff09e1c0c229d4f8d55",
+        "png": "9d3d59b31de6a0fab73ad5c8a5096b889bb0989ae355734e4a95f56f2d01fe70"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "button_primary",
+      "before": "b3daafb9d1ea4163fb1aeca97e83a2dcd7a69c8907edea4d58fba2a8b3d44c29",
+      "after": {
+        "svg": "ddd87147f849d3ead6e2425adc8a4907e7579061b6ae6529e629a7bab209fbec",
+        "png": "b3daafb9d1ea4163fb1aeca97e83a2dcd7a69c8907edea4d58fba2a8b3d44c29"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "button_secondary",
+      "before": "7799be63aac89fa03559b426634ec4d62349bef7768d161326ff036b153dd142",
+      "after": {
+        "svg": "317e394ea9263b69a3e801e607933c9180c3b8184ab07fd21afd0a7151c1c52e",
+        "png": "7799be63aac89fa03559b426634ec4d62349bef7768d161326ff036b153dd142"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "hud_frame",
+      "before": "ce9949ce938c67a8e99f8adbda85a0e38871deeb8797d47d5f845b5aa7d52b29",
+      "after": {
+        "svg": "c4de2b07fd9528c28535a5990e8d9b7d10d2087aa24b3b0ede3849a7319911e4",
+        "png": "ce9949ce938c67a8e99f8adbda85a0e38871deeb8797d47d5f845b5aa7d52b29"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "tab_orders",
+      "before": "3288da5f0326bf76b1c54b7b43f1cc3dbaa0e633c90118af91ccf9caf235c957",
+      "after": {
+        "svg": "b179d5ba642f62a2dd643a1f87114c95ed1a7b4e22fea0dcfa2d5f080e087ec1",
+        "png": "3288da5f0326bf76b1c54b7b43f1cc3dbaa0e633c90118af91ccf9caf235c957"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "tab_tools",
+      "before": "50b9da49a9aac425a39905d75459bb76d09cd840fae6eb5fa7cf0334e7e1ae51",
+      "after": {
+        "svg": "0257002a61377641fedda82aa29e749798edcabed11c2586004adcc4ed77024d",
+        "png": "50b9da49a9aac425a39905d75459bb76d09cd840fae6eb5fa7cf0334e7e1ae51"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "tab_forge",
+      "before": "ff2f2aaa0d5768fd60d27914a252009771b5c760bba5d3631eb58ec7bb6dcef6",
+      "after": {
+        "svg": "97cda5801000cceae9f00ae3c93f3755119baf4cef0bd6080b7218262b2ba6ca",
+        "png": "ff2f2aaa0d5768fd60d27914a252009771b5c760bba5d3631eb58ec7bb6dcef6"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "tab_codex",
+      "before": "1327ca9e76105791bb0be854a82733e4c5fc58edaeb9ad2b5bd509fee5ae6a02",
+      "after": {
+        "svg": "5c36a3fc4b61c87c775b0afc417837929d42b3b5481528418ca43fc161294686",
+        "png": "1327ca9e76105791bb0be854a82733e4c5fc58edaeb9ad2b5bd509fee5ae6a02"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "icon_fire",
+      "before": "4b5f6910e57bcfd1e56a1903914de167fb27481014c39c17a07876d4ba15e66f",
+      "after": {
+        "svg": "3ac1302edca2d7b6cf8ffd6f8ee0c417a6f56330823ec8c089773a4c6605ad73",
+        "png": "4b5f6910e57bcfd1e56a1903914de167fb27481014c39c17a07876d4ba15e66f"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "icon_coin",
+      "before": "383cd00dfd372dce18077a410193dbd5ebf3d0fce1dca938873fe48cb58d7b20",
+      "after": {
+        "svg": "1f8361ee3900f26602f2380e8f320f2bd1953cd18c0ef6ed761e3ba6238123e5",
+        "png": "383cd00dfd372dce18077a410193dbd5ebf3d0fce1dca938873fe48cb58d7b20"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "icon_settings",
+      "before": "622d776ffc830fd185f0c2b66fff9d14367397a9f56ee0b91af962e1532e2e75",
+      "after": {
+        "svg": "98cbdbd901dfd1ef162fa8501e903e4c73cdb20bee62ddaa9fc424045d395fc0",
+        "png": "622d776ffc830fd185f0c2b66fff9d14367397a9f56ee0b91af962e1532e2e75"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "lantern_on",
+      "before": "017a036895b8929774c3e59c0e8d8227b5516ceb90f9119d96721cf210d65b09",
+      "after": {
+        "svg": "090cfc7babe9e75ce54e42831ed1419a1f67d5b0cf1d1bac1efb9c3f07e2dae9",
+        "png": "017a036895b8929774c3e59c0e8d8227b5516ceb90f9119d96721cf210d65b09"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "lantern_off",
+      "before": "d3e5903276f39ee9425286a3f252707279cf81660958952ff543d6d256dcb4d6",
+      "after": {
+        "svg": "495035c823297bf4a2817f3d0765a5b3a3052f84ce63b2a3ad8258089621608b",
+        "png": "d3e5903276f39ee9425286a3f252707279cf81660958952ff543d6d256dcb4d6"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "grade_coarse",
+      "before": "3945b0515acd3059872d1775ec1930df5bdaaebbea9d256e28458f1280908dd6",
+      "after": {
+        "svg": "6f3e6e847016b61d00990538e1c9050affda8fb99f4842da4d8178d932ee846c",
+        "png": "3945b0515acd3059872d1775ec1930df5bdaaebbea9d256e28458f1280908dd6"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "grade_good",
+      "before": "e4c92c16ded7b9595e2080cf677a06a8395e998962719e057a1fef6b14ce63f0",
+      "after": {
+        "svg": "4fdb59f9f983723e28ca9394303f9685c5361d5e90f7ab9ecbf4f114fad36cf3",
+        "png": "e4c92c16ded7b9595e2080cf677a06a8395e998962719e057a1fef6b14ce63f0"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "grade_fine",
+      "before": "fc45544ac887bacae3efe1d827ab0d316a13175e9df0cc58159a68bd311fe756",
+      "after": {
+        "svg": "72ff50c896ae761e8695b99ba6d709afc4aaf0173c7044978512da5605419725",
+        "png": "fc45544ac887bacae3efe1d827ab0d316a13175e9df0cc58159a68bd311fe756"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "grade_divine",
+      "before": "3a0ded6086ae4a089da0e4af5bae0133e4658da6d9cda5b5a614a7769dfa9e75",
+      "after": {
+        "svg": "5ffe284d5232685e8f14f94314a6b4001743e3495ee91a4ddf9964a12ae1a86a",
+        "png": "3a0ded6086ae4a089da0e4af5bae0133e4658da6d9cda5b5a614a7769dfa9e75"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "progress_fill",
+      "before": "a280cdf29199e3020cf1e4a7815d85184ba6fa4f5e2e179454358df8593d62c9",
+      "after": {
+        "svg": "1cdf7578ce66402a4f091ba620ebe9c4bf35dc49d18b93c56fc7d20933ef423d",
+        "png": "a280cdf29199e3020cf1e4a7815d85184ba6fa4f5e2e179454358df8593d62c9"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "bond_shangyuan",
+      "before": "4b8de9e52cf12384fb65cf2f6ddb8fe64927d7bd2c8cbd5fdc9096bfbdc2bd82",
+      "after": {
+        "svg": "e313cb2755a8054130b55df9c1861d91ff9434e56a3ddddf9b040a98efc3df47",
+        "png": "4b8de9e52cf12384fb65cf2f6ddb8fe64927d7bd2c8cbd5fdc9096bfbdc2bd82"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "fire_mark_full",
+      "before": "a4cfd6345e57979b9332c6750a8d7bcc3d7e8dc8c142d221f60353e0d226146f",
+      "after": {
+        "svg": "fb452748c358cd88f621d045dfa8bd564801597444e07e862e26ad803bd4e9b0",
+        "png": "a4cfd6345e57979b9332c6750a8d7bcc3d7e8dc8c142d221f60353e0d226146f"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "fire_mark_shallow",
+      "before": "f5be793ba6ed965bf0e3b858c44ba83a07ae0ba039366994650fe0e46b9f14df",
+      "after": {
+        "svg": "3070e5dcefe19286aa1dc26735da53fcb6b9ed71db97fbfb24dd45e7dde14f2e",
+        "png": "f5be793ba6ed965bf0e3b858c44ba83a07ae0ba039366994650fe0e46b9f14df"
+      }
+    },
+    {
+      "category": "ui",
+      "id": "scroll_page",
+      "before": "9a9cd93d99ad9a911909ca2fd49e6835ae047446480aca47cfbca0a62d94c58b",
+      "after": {
+        "svg": "7664d40d0f8092e2d33ab0bcb3b53d9acc83b6ac9f03febf3774cee27da35747",
+        "png": "9a9cd93d99ad9a911909ca2fd49e6835ae047446480aca47cfbca0a62d94c58b"
+      }
+    },
+    {
+      "category": "content",
+      "id": "fenguangchui",
+      "before": "8eb367514e9ebb6a2d702cb0814f5d0fb845038c6a6fb444bad0d1202edd9dc2",
+      "after": {
+        "svg": "e9044cc4999e822d45d0ca5d1d38b54954b7e2a7b201c7782edffffbce931f70",
+        "png": "8eb367514e9ebb6a2d702cb0814f5d0fb845038c6a6fb444bad0d1202edd9dc2"
+      }
+    },
+    {
+      "category": "content",
+      "id": "cuojinzhan",
+      "before": "8232355db38b9d9ff86800a8af1048c74403a7d92dca50f5db5308184a7004be",
+      "after": {
+        "svg": "74830b3179d7deff5f386e6d4349af93320f3dfd95714a19c539e3330ad8b12d",
+        "png": "8232355db38b9d9ff86800a8af1048c74403a7d92dca50f5db5308184a7004be"
+      }
+    },
+    {
+      "category": "content",
+      "id": "guanmo",
+      "before": "46e0d9ddc1c6e619991c89b8ad7589e2a0d87bd12a325b15489814fbb17edbc8",
+      "after": {
+        "svg": "9eb8d49fbc2389b4e0bb49095cc0e554747129a0b5cd48a05f3bcc7748bec48c",
+        "png": "46e0d9ddc1c6e619991c89b8ad7589e2a0d87bd12a325b15489814fbb17edbc8"
+      }
+    },
+    {
+      "category": "content",
+      "id": "fengxiang",
+      "before": "510d9504474b41f20a5c2b68bc9c8bbe5ac3b9a04ea8ad438f7e6f544aba5f81",
+      "after": {
+        "svg": "40529727f3ffb5d7e36b3f04177739463b3027885e9fe71f0aaad2ea1456b363",
+        "png": "510d9504474b41f20a5c2b68bc9c8bbe5ac3b9a04ea8ad438f7e6f544aba5f81"
+      }
+    },
+    {
+      "category": "content",
+      "id": "tiantan",
+      "before": "512d2cf7a5e9da8db8a71b9993a55edc3794b9777156028a8718e0f22009432a",
+      "after": {
+        "svg": "1be8bc7b39b068cc176483a8ef0d258b8d86283752b00b17cf8012b14dbcffff",
+        "png": "512d2cf7a5e9da8db8a71b9993a55edc3794b9777156028a8718e0f22009432a"
+      }
+    },
+    {
+      "category": "content",
+      "id": "huanshui",
+      "before": "199eb3f282030eea1d3172ab0c5e677c27dd46a6cf3dba46eba1f4c5d9a14486",
+      "after": {
+        "svg": "10a45b140f8fc9b9f09cdfeb38ed37707902f8c944d9645998f695436fc67a44",
+        "png": "199eb3f282030eea1d3172ab0c5e677c27dd46a6cf3dba46eba1f4c5d9a14486"
+      }
+    },
+    {
+      "category": "content",
+      "id": "fenglu",
+      "before": "77ad099082177c225da4d406933896d1abb8b7f779ff0d9610536d10074f5f40",
+      "after": {
+        "svg": "b99c766ac26dad0cda227e86d2b8508152f218f881b3cb4491d2e9292f5e6134",
+        "png": "77ad099082177c225da4d406933896d1abb8b7f779ff0d9610536d10074f5f40"
+      }
+    },
+    {
+      "category": "content",
+      "id": "qingbangshou",
+      "before": "f56bb367dea3085e94d49a493552c9272b109e5d4db2370197986bc65c7a3885",
+      "after": {
+        "svg": "46022d3e0dcf2b4449caf14042e34a53b3ebcdfac5e6d2c20af92a6395b9e07b",
+        "png": "f56bb367dea3085e94d49a493552c9272b109e5d4db2370197986bc65c7a3885"
+      }
+    },
+    {
+      "category": "content",
+      "id": "denggou",
+      "before": "ac8aa55bc1870528b259022dd07e35bf2655bfadf8f0b26f0569437ba7dd40dc",
+      "after": {
+        "svg": "57c510aee980a70d8181def2fd8eae7dc7320da0b192533acaadc32bb22fb61a",
+        "png": "ac8aa55bc1870528b259022dd07e35bf2655bfadf8f0b26f0569437ba7dd40dc"
+      }
+    },
+    {
+      "category": "content",
+      "id": "dengjia",
+      "before": "30efa93ebf40ef4e963ccb52c36496a160a5a474c9ced32f601c4514482bb606",
+      "after": {
+        "svg": "e01eb733ce0b848d1ca539029b15058c836ef7f8fec354da3fc2cba5e622661f",
+        "png": "30efa93ebf40ef4e963ccb52c36496a160a5a474c9ced32f601c4514482bb606"
+      }
+    },
+    {
+      "category": "content",
+      "id": "dengzhaotuo",
+      "before": "7dcfe2ebbfe98df8ef7b2aca7990b39cd9084c987bf85e60fc8e103babbdd796",
+      "after": {
+        "svg": "654bd5ec23130908f4d66aedbb50c3ec48ead07f4d60ed5b01ca4008e80c28db",
+        "png": "7dcfe2ebbfe98df8ef7b2aca7990b39cd9084c987bf85e60fc8e103babbdd796"
+      }
+    },
+    {
+      "category": "content",
+      "id": "lihua",
+      "before": "923803c1cc2e9c387ead7490253dc0441cf2a1fbc37ebbd3c3ee5f8df6c55760",
+      "after": {
+        "svg": "c4a9f9083f8b1f62feaafee2a76d6f63250b19745b5b03c6b15ebc235344c957",
+        "png": "923803c1cc2e9c387ead7490253dc0441cf2a1fbc37ebbd3c3ee5f8df6c55760"
+      }
+    },
+    {
+      "category": "content",
+      "id": "xiaotongzhong",
+      "before": "23d6b1b964b10af8f391250e067e220c86ffc4d16dcde85cd03ee404c6d70541",
+      "after": {
+        "svg": "e7f4c844a0f2bd9219f2c5d59533382a9bc45134d34ae2b014a1dda65d87745e",
+        "png": "23d6b1b964b10af8f391250e067e220c86ffc4d16dcde85cd03ee404c6d70541"
+      }
+    },
+    {
+      "category": "content",
+      "id": "cui",
+      "before": "6114cb2dfdad639600a954af00a63bd7b4f6988b182e57ce43bcdba17ee692b6",
+      "after": {
+        "svg": "8c9221ec3c03a9e8386a24b0f9313a919f87432081895fb434bab405cf77aeee",
+        "png": "6114cb2dfdad639600a954af00a63bd7b4f6988b182e57ce43bcdba17ee692b6"
+      }
+    },
+    {
+      "category": "content",
+      "id": "alu",
+      "before": "d96e1d5b2bdad949c460fb9db33abe9d3a12c104a5ccb94ec13208135190af0d",
+      "after": {
+        "svg": "202e8a57e3a40b678abc526b9457e0b97821652101b431351f00068eb75ae5d6",
+        "png": "d96e1d5b2bdad949c460fb9db33abe9d3a12c104a5ccb94ec13208135190af0d"
+      }
+    },
+    {
+      "category": "content",
+      "id": "tongbo",
+      "before": "62a7d07b2f3e55ee265f73d245eaefb402bea37d434fce3448f7251f88aba8ef",
+      "after": {
+        "svg": "622c47a2c24970bff5a94338ce2be2b911d467a41c1dc0cb223d5a433c974f41",
+        "png": "62a7d07b2f3e55ee265f73d245eaefb402bea37d434fce3448f7251f88aba8ef"
+      }
+    },
+    {
+      "category": "content",
+      "id": "zhishi",
+      "before": "ca262ccdc240ebfce1de7db642ee1f473cc57d1b5494a39951daa28c7f733fd6",
+      "after": {
+        "svg": "80f35297f01c7add416db50deb2a7a7d5f0593715db10b60cd139f7361ea62f3",
+        "png": "ca262ccdc240ebfce1de7db642ee1f473cc57d1b5494a39951daa28c7f733fd6"
+      }
+    },
+    {
+      "category": "content",
+      "id": "npc_ajin",
+      "before": "871e2b130834052ea3f81070ef88ca3b5e06783d0975669799e292481265b352",
+      "after": {
+        "svg": "f3ce061312d239678b294a7c2fb10b1d74b7993fdc34168d717c17dd4b7a6ca7",
+        "png": "871e2b130834052ea3f81070ef88ca3b5e06783d0975669799e292481265b352"
+      }
+    },
+    {
+      "category": "content",
+      "id": "npc_xinbo",
+      "before": "4ccaa9c9eb509c0b445f505ecd9b4c2a9e88b6898acfc421839d844d8755ec7c",
+      "after": {
+        "svg": "7780623eefdd97a726a1c9a59d843ae54eb947f0a1507d8bb9b0a07b1edd1a28",
+        "png": "4ccaa9c9eb509c0b445f505ecd9b4c2a9e88b6898acfc421839d844d8755ec7c"
+      }
+    },
+    {
+      "category": "content",
+      "id": "npc_louxiazi",
+      "before": "0d9c382428c3ec81be8a10be9a9d6102770bcbe3aa886ffbe1d8a52cbd4f89a8",
+      "after": {
+        "svg": "ae8bbc025a677c70d9c5f2ae353fc339fb7a480c0c68be74201fb12d61f537fc",
+        "png": "0d9c382428c3ec81be8a10be9a9d6102770bcbe3aa886ffbe1d8a52cbd4f89a8"
+      }
+    },
+    {
+      "category": "content",
+      "id": "npc_heisan",
+      "before": "9a14985802929efc03e98fab15d20ceb762d2ba54762b0fff3193a12dfe67c2e",
+      "after": {
+        "svg": "7918ffefb69078200a546008b75e60bcefbd5c53e5ce4685aa12e928cfbc708d",
+        "png": "9a14985802929efc03e98fab15d20ceb762d2ba54762b0fff3193a12dfe67c2e"
+      }
+    },
+    {
+      "category": "content",
+      "id": "npc_zhupopo",
+      "before": "8e36df51b21be30c1f4217922a0e96f14f8ff3312d87239ccaad3c92428617b8",
+      "after": {
+        "svg": "aedcc369c19cfb58116a8413cfa62a45e97f60eeff61ecebda7c02435836f70e",
+        "png": "8e36df51b21be30c1f4217922a0e96f14f8ff3312d87239ccaad3c92428617b8"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "bg_boss",
+      "before": "a5452f44d73a35a47d88205b6342d57caa5e408bbb87ac52696899cd34251370",
+      "after": {
+        "svg": "f1cfa1b779d08197dc470082a11c53aa19ebbd0b09b1ac631c3896fe73208fb5",
+        "png": "a5452f44d73a35a47d88205b6342d57caa5e408bbb87ac52696899cd34251370",
+        "jpg": "1c16cf3036b9006e4709b206035602c04a2e908ee8a13e4ecc76a311e11ed67e"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "bg_gameplay",
+      "before": "c136fcd2e4ede4925d2b03918863c9a3086ee9bdafb1cad5cd083d1969f04f89",
+      "after": {
+        "svg": "301798845f8575ec64a2d5b1c832bda8636c84afd3d565287407799daf59172b",
+        "png": "c136fcd2e4ede4925d2b03918863c9a3086ee9bdafb1cad5cd083d1969f04f89",
+        "jpg": "0352942a7c3cbcb7a081580b250f17b15f3ba80395380bea63ab19bcb63d5deb"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "bg_shop",
+      "before": "7c85a9f495d23c0453b7aaec7e149d6d997c211efdc5037e6917fe5a70ccf455",
+      "after": {
+        "svg": "fc38c714b880c10bf32510f47123b02652e5698c942235aa2c263d1836b54419",
+        "png": "7c85a9f495d23c0453b7aaec7e149d6d997c211efdc5037e6917fe5a70ccf455",
+        "jpg": "4247ba188875d45e97db39e5c3e9b175203d90a1f00cfdb5c0e33424efbaf2f8"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_banjianlu",
+      "before": "beb7616b5fe4a56c45f78430410f43395a0e42f7892b9ec5c31dc0c1ccdfd583",
+      "after": {
+        "svg": "a351cca869f014ed352f8cd48710053f70d2cdd98a95c2571c21f3e2910f93df",
+        "png": "beb7616b5fe4a56c45f78430410f43395a0e42f7892b9ec5c31dc0c1ccdfd583",
+        "jpg": "970c5ee01f7761c86c2b85b8628a11f95a39172440a6fe9aec001f6f853c8f81"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_dengshijie",
+      "before": "e7d973a756735eee2686c840f2664970dfcd3e75f9a7be57454fe5e22faf7924",
+      "after": {
+        "svg": "603e943cf6b0bece3640350d6f81d14d9fc51a0c61f1175c23f95442dd218fe0",
+        "png": "e7d973a756735eee2686c840f2664970dfcd3e75f9a7be57454fe5e22faf7924",
+        "jpg": "4ec819a3c051edb961a8f89e5222b273cf754ab8d99c6a5a6c0c768379d5d938"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_feijizhong",
+      "before": "10f53e3061e9b263d719fabe425dffd95df6ddc2c7dc504b17fe7a2a8ca930a3",
+      "after": {
+        "svg": "c3c1384a2e3d73e2b58a88ed4ec9561dd9a421be726390d48b52d18eb71b442e",
+        "png": "10f53e3061e9b263d719fabe425dffd95df6ddc2c7dc504b17fe7a2a8ca930a3",
+        "jpg": "cc232ebed1a91204efacb2cdeef2b2a81c716dc765160e9f1bff519c2ebb6dc2"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_gongsuo",
+      "before": "798d6d1f2afac1f36c050326616c57a9e88e85743e7dca6af05cd048d27aeaa0",
+      "after": {
+        "svg": "2e006a487266445fa364b94a675efac4c93a897e7714b62fe61ca515c8cf29af",
+        "png": "798d6d1f2afac1f36c050326616c57a9e88e85743e7dca6af05cd048d27aeaa0",
+        "jpg": "151cf801eae8b8899772947a82cf4eaa2b34b106712b5fcd0a44535e580c0970"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_tanshi",
+      "before": "7bbda6d044514ea8e12e8cfbc6f973916e44c08639252086d81142dcb511d6b9",
+      "after": {
+        "svg": "3ce59afcb46fa3d33d85d9bf0a29b3721997bea392dde8a6e656be23f6a238db",
+        "png": "7bbda6d044514ea8e12e8cfbc6f973916e44c08639252086d81142dcb511d6b9",
+        "jpg": "7cae6ae6b86c709ec22e0310e5bf1f3af42e72999a5834e1599cfb07205366e6"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_zanzuo",
+      "before": "facfc6743e802163caeeefb0384591a66a83062f34ce65ed7db543ec38131879",
+      "after": {
+        "svg": "1245463a66981d8ad3cfdedbcb1e9bfe30a1049b77685871a0cb523d8761aa18",
+        "png": "facfc6743e802163caeeefb0384591a66a83062f34ce65ed7db543ec38131879",
+        "jpg": "f1194a2081b9c4f3289baffb2ba2770054e164e519300666d5247a327669b7b7"
+      }
+    },
+    {
+      "category": "backgrounds",
+      "id": "loc_zhonglou",
+      "before": "9c3d47eabaa19741e83bf57be4289e5e3943b158af1e1b41e7bbfe4c1f8c42be",
+      "after": {
+        "svg": "bbf3fb700c6a5145c7912332396af94540b5c7ff5d6c5713a5874b78170f3ff4",
+        "png": "9c3d47eabaa19741e83bf57be4289e5e3943b158af1e1b41e7bbfe4c1f8c42be",
+        "jpg": "02acde975930508cde6c641f51e7fada43ba87ac4b79fdf2d9aef1dca155abfa"
+      }
+    }
+  ]
+}

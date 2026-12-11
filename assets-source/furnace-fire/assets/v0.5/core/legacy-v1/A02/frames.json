@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "A02",
+  "name": "老火钳动画",
+  "seed": 20261204,
+  "nativeSize": [
+    128,
+    64
+  ],
+  "frameSize": [
+    256,
+    128
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "sheet": "A02/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "待机_A",
+      "durationMs": 120,
+      "file": "A02/frames/frame_00_待机_A.png",
+      "rect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "seed": 20261204
+    },
+    {
+      "index": 1,
+      "label": "待机_B",
+      "durationMs": 120,
+      "file": "A02/frames/frame_01_待机_B.png",
+      "rect": [
+        256,
+        0,
+        256,
+        128
+      ],
+      "seed": 20262213
+    },
+    {
+      "index": 2,
+      "label": "左移",
+      "durationMs": 120,
+      "file": "A02/frames/frame_02_左移.png",
+      "rect": [
+        512,
+        0,
+        256,
+        128
+      ],
+      "seed": 20263222
+    },
+    {
+      "index": 3,
+      "label": "右移",
+      "durationMs": 120,
+      "file": "A02/frames/frame_03_右移.png",
+      "rect": [
+        768,
+        0,
+        256,
+        128
+      ],
+      "seed": 20264231
+    },
+    {
+      "index": 4,
+      "label": "命中回弹",
+      "durationMs": 120,
+      "file": "A02/frames/frame_04_命中回弹.png",
+      "rect": [
+        0,
+        128,
+        256,
+        128
+      ],
+      "seed": 20265240
+    },
+    {
+      "index": 5,
+      "label": "护盾",
+      "durationMs": 120,
+      "file": "A02/frames/frame_05_护盾.png",
+      "rect": [
+        256,
+        128,
+        256,
+        128
+      ],
+      "seed": 20266249
+    },
+    {
+      "index": 6,
+      "label": "白热",
+      "durationMs": 120,
+      "file": "A02/frames/frame_06_白热.png",
+      "rect": [
+        512,
+        128,
+        256,
+        128
+      ],
+      "seed": 20267258
+    },
+    {
+      "index": 7,
+      "label": "回稳",
+      "durationMs": 120,
+      "file": "A02/frames/frame_07_回稳.png",
+      "rect": [
+        768,
+        128,
+        256,
+        128
+      ],
+      "seed": 20268267
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

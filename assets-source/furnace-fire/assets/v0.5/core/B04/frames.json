@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "B04",
+  "name": "余火珠拖尾段",
+  "seed": 20261206,
+  "nativeSize": [
+    64,
+    16
+  ],
+  "frameSize": [
+    128,
+    32
+  ],
+  "columns": 1,
+  "rows": 1,
+  "frameCount": 1,
+  "sheet": "B04/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "普通拖尾",
+      "durationMs": 0,
+      "file": "B04/frames/frame_00_普通拖尾.png",
+      "rect": [
+        0,
+        0,
+        128,
+        32
+      ],
+      "seed": 20261206
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

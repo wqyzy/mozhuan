@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "name": "炉城·明亮田园像素风",
+  "version": "1.0.0",
+  "seedBase": 20261202,
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+  "palette": {
+    "sky": [
+      "#F3E6C8",
+      "#E9C99B"
+    ],
+    "snow": [
+      "#F2F2FD",
+      "#E6E5F3",
+      "#C4C7E6"
+    ],
+    "water": [
+      "#47ABA9",
+      "#5AB6B3",
+      "#4E8E8D"
+    ],
+    "grass": [
+      "#A0B951",
+      "#60AB63",
+      "#76B46D"
+    ],
+    "mountains": [
+      "#A8C0B0",
+      "#8FAE9C",
+      "#83A88F"
+    ],
+    "walls": [
+      "#EEE3C8",
+      "#DFE7C7"
+    ],
+    "roofs": [
+      "#4A4A45",
+      "#4E8E8D",
+      "#669A89"
+    ],
+    "stone": [
+      "#677069",
+      "#8F9A87"
+    ],
+    "timber": [
+      "#7A5236",
+      "#8A6244"
+    ],
+    "lantern": [
+      "#C46B4E",
+      "#D97836"
+    ],
+    "furnace": [
+      "#F2A33A",
+      "#FFE2A3"
+    ],
+    "outline": [
+      "#383846"
+    ],
+    "paper": [
+      "#FFF4DD",
+      "#FFF7D6"
+    ],
+    "brass": [
+      "#D9A66C",
+      "#F2C66D"
+    ],
+    "clay": [
+      "#B94E3B"
+    ],
+    "jade": [
+      "#2F9E8F"
+    ],
+    "iron": [
+      "#454B4D"
+    ],
+    "plum": [
+      "#6B4E71"
+    ]
+  },
+  "pixelRules": {
+    "render": "先低分辨率像素绘制，再最近邻放大；禁止抗锯齿、模糊、矢量渐变",
+    "outline": "深色粗描边，统一左上光源",
+    "animation": "同一轮廓，状态只改变材质发光、裂纹、挤压或亮度",
+    "transparency": "精灵图 RGBA 透明底；背景不透明",
+    "colorLimit": "单张精灵建议不超过 64 色，背景 96 色",
+    "text": "资产内不生成文字、UI、水印、边框"
+  },
+  "composition": {
+    "view": "slightly elevated 2.5D",
+    "brightness": "bright-first; no large black areas or heavy vignette",
+    "backgroundNative": [
+      540,
+      960
+    ],
+    "backgroundEngine": [
+      720,
+      1280
+    ],
+    "sceneReviewExport": "nearest 2x from native unless request states otherwise"
+  },
+  "outputRoot": "assets-source/furnace-fire/assets/v0.5",
+  "sourceRequest": "D:/ccproject/douyin-minigame-competition-mvp/docs/design/asset-requests/v0.5-asset-request.json",
+  "styleGuide": "docs/design/2026-12-02-furnace-city-pixel-style-guide.md"
+}

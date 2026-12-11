@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img">
+<defs>
+  <linearGradient id="ironV" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4A4A45"/><stop offset=".18" stop-color="#2B2D2C"/><stop offset=".62" stop-color="#171817"/><stop offset="1" stop-color="#0D0F10"/></linearGradient>
+  <linearGradient id="ironH" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#111312"/><stop offset=".22" stop-color="#3B3C38"/><stop offset=".5" stop-color="#222422"/><stop offset=".8" stop-color="#343531"/><stop offset="1" stop-color="#0D0F10"/></linearGradient>
+  <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F0CF8D"/><stop offset=".28" stop-color="#B7894E"/><stop offset=".62" stop-color="#76512E"/><stop offset="1" stop-color="#D0A15F"/></linearGradient>
+  <linearGradient id="copperV" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#A85C35"/><stop offset=".24" stop-color="#8B4D2B"/><stop offset=".58" stop-color="#5B2F1D"/><stop offset="1" stop-color="#3B2117"/></linearGradient>
+  <linearGradient id="charcoalV" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343632"/><stop offset=".32" stop-color="#222421"/><stop offset=".72" stop-color="#171817"/><stop offset="1" stop-color="#0D0F10"/></linearGradient>
+  <linearGradient id="emberH" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7E3D1F"/><stop offset=".38" stop-color="#D9782F"/><stop offset=".78" stop-color="#F2A33A"/><stop offset="1" stop-color="#FFE2A3"/></linearGradient>
+  <radialGradient id="flame" cx=".42" cy=".28" r=".78"><stop stop-color="#FFF4CF"/><stop offset=".28" stop-color="#FFD08A"/><stop offset=".62" stop-color="#F2A33A"/><stop offset="1" stop-color="#B84E24"/></radialGradient>
+  <radialGradient id="rivet" cx=".34" cy=".26" r=".75"><stop stop-color="#F3D69B"/><stop offset=".3" stop-color="#B7894E"/><stop offset=".72" stop-color="#5B3D22"/><stop offset="1" stop-color="#21160E"/></radialGradient>
+  <radialGradient id="lanternGlow" cx=".5" cy=".52" r=".58"><stop stop-color="#FFF4CF"/><stop offset=".32" stop-color="#FFE2A3"/><stop offset=".68" stop-color="#F2A33A"/><stop offset="1" stop-color="#8C3F24"/></radialGradient>
+  <pattern id="scratch" width="19" height="15" patternUnits="userSpaceOnUse"><path d="M2 4h8M11 11h6" stroke="#EEE2C8" stroke-width=".55" opacity=".08"/><path d="M5 12h3" stroke="#000" stroke-width=".7" opacity=".22"/></pattern>
+  <pattern id="hammer" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.2" fill="#EEE2C8" opacity=".035"/><circle cx="9" cy="9" r="1.5" fill="#000" opacity=".12"/></pattern>
+  <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".72"/></filter>
+  <filter id="iconShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="1" stdDeviation=".65" flood-color="#000" flood-opacity=".85"/></filter>
+  <filter id="warmGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+  <path fill-rule="evenodd" d="M10 1H246L255 10V246L246 255H10L1 246V10Z M32 32H224V224H32Z" fill="url(#ironV)" stroke="#050606" stroke-width="3"/>
+  <path d="M11 4H245L252 11V245L245 252H11L4 245V11Z" fill="none" stroke="url(#brassV)" stroke-width="2"/>
+  <path d="M32 32H224V224H32Z" fill="none" stroke="#B7894E" stroke-width="1.6" opacity=".82"/>
+  <path d="M38 38H218V218H38Z" fill="none" stroke="#E0B878" stroke-width=".65" opacity=".28"/>
+  <path d="M4 12H32V4H12L4 12Z M224 4H244L252 12V32H224Z M252 224V244L244 252H224V224Z M32 252H12L4 244V224H32Z" fill="url(#ironH)" stroke="#6F5535" stroke-width="1"/>
+  <path d="M12 12H28M12 12V28 M228 12H244M244 12V28 M12 228V244H28 M228 244H244V228" fill="none" stroke="#E0B878" stroke-width="1" opacity=".48"/>
+  <path d="M40 9H216M40 247H216M9 40V216M247 40V216" stroke="#E0B878" stroke-width=".8" opacity=".32"/>
+  <g fill="url(#rivet)" stroke="#21160E" stroke-width="1"><circle cx="15" cy="15" r="4.2"/><circle cx="241" cy="15" r="4.2"/><circle cx="15" cy="241" r="4.2"/><circle cx="241" cy="241" r="4.2"/></g>
+  <g fill="#21160E"><circle cx="15" cy="15" r="1.2"/><circle cx="241" cy="15" r="1.2"/><circle cx="15" cy="241" r="1.2"/><circle cx="241" cy="241" r="1.2"/></g>
+
+</svg>

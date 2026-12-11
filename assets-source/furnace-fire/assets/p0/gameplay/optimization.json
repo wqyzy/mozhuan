@@ -1,0 +1,142 @@
+{
+  "originalBytes": 320766,
+  "optimizedBytes": 201954,
+  "atlasBytes": 237965,
+  "items": [
+    {
+      "id": "ball_ember",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\ball_ember.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\ball_ember.png",
+      "originalBytes": 7287,
+      "optimizedBytes": 5662,
+      "width": 68,
+      "height": 68
+    },
+    {
+      "id": "boss_bell",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\boss_bell.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\boss_bell.png",
+      "originalBytes": 152239,
+      "optimizedBytes": 101998,
+      "width": 500,
+      "height": 660
+    },
+    {
+      "id": "boss_core",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\boss_core.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\boss_core.png",
+      "originalBytes": 23880,
+      "optimizedBytes": 17467,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "boss_shield",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\boss_shield.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\boss_shield.png",
+      "originalBytes": 6935,
+      "optimizedBytes": 3861,
+      "width": 148,
+      "height": 88
+    },
+    {
+      "id": "brick_eye",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\brick_eye.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\brick_eye.png",
+      "originalBytes": 12010,
+      "optimizedBytes": 7218,
+      "width": 144,
+      "height": 88
+    },
+    {
+      "id": "brick_heavy",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\brick_heavy.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\brick_heavy.png",
+      "originalBytes": 3403,
+      "optimizedBytes": 2313,
+      "width": 144,
+      "height": 88
+    },
+    {
+      "id": "brick_normal",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\brick_normal.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\brick_normal.png",
+      "originalBytes": 6751,
+      "optimizedBytes": 3286,
+      "width": 144,
+      "height": 88
+    },
+    {
+      "id": "brick_rule",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\brick_rule.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\brick_rule.png",
+      "originalBytes": 5887,
+      "optimizedBytes": 2695,
+      "width": 144,
+      "height": 88
+    },
+    {
+      "id": "drop_charcoal",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\drop_charcoal.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\drop_charcoal.png",
+      "originalBytes": 12445,
+      "optimizedBytes": 7061,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "drop_spark",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\drop_spark.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\drop_spark.png",
+      "originalBytes": 23338,
+      "optimizedBytes": 15547,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "drop_tongs",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\drop_tongs.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\drop_tongs.png",
+      "originalBytes": 6045,
+      "optimizedBytes": 3934,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "drop_water",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\drop_water.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\drop_water.png",
+      "originalBytes": 10295,
+      "optimizedBytes": 6635,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "paddle_old_tongs",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\paddle_old_tongs.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\paddle_old_tongs.png",
+      "originalBytes": 27411,
+      "optimizedBytes": 12881,
+      "width": 448,
+      "height": 176
+    },
+    {
+      "id": "particle_smoke",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\particle_smoke.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\particle_smoke.png",
+      "originalBytes": 20716,
+      "optimizedBytes": 9920,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "id": "particle_spark",
+      "original": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\particle_spark.png",
+      "optimized": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\optimized\\particle_spark.png",
+      "originalBytes": 2124,
+      "optimizedBytes": 1476,
+      "width": 32,
+      "height": 32
+    }
+  ]
+}

@@ -3,7 +3,7 @@ title: 游戏设计与剧情总索引
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-03
 source: 项目内部设计与剧情版本管理
 tags: [design, story, index, versioning, furnace-fire]
 ---
@@ -71,6 +71,16 @@ tags: [design, story, index, versioning, furnace-fire]
 - [《炉火不熄》世界观与设定集](<2026-11-30-furnace-fire-worldbuilding.md>)
 - [《炉火不熄》文本资产规格](<2026-11-30-furnace-fire-text-assets-spec.md>)
 - [《炉火不熄》文本资产卷一](<2026-11-30-furnace-fire-text-assets-vol1.md>)
+- [《炉火不熄》文本资产卷二（P0 成品与扩展素材）](<2026-12-01-furnace-fire-text-assets-vol2.md>)
+- [《炉火不熄》P0 素材批量交付](<2026-12-01-p0-asset-batch-delivery.md>)
+- [《炉火不熄》v0.5 像素素材批量交付](<2026-12-02-v05-asset-batch-delivery.md>)
+- [MVP 正式像素素材批次规格](<2026-12-03-mvp-formal-asset-batch-spec.md>)
+- [《炉火不熄》MVP 正式像素素材批量交付](<2026-12-03-mvp-formal-asset-batch-delivery.md>)
+- [雪地石路场景像素生图提示词与制作方案](<2026-12-02-pixel-snow-scene-prompt.md>)
+- [《炉火不熄》明亮繁华田园城镇生图提示词](<2026-12-02-prosperous-town-prompt.md>)
+- [《炉火不熄》半间炉店铺周边与门面提示词](<2026-12-02-ban-jian-lu-shop-prompts.md>)
+- [炉城·明亮田园像素风素材复用规范](<2026-12-02-furnace-city-pixel-style-guide.md>)
+- [文本资产 JSON 与事件映射](../../game/content/text-assets/text-assets.zh-CN.json)
 - [游戏设计主入口](<game-design-document.md>)
 
 ## 分析文档

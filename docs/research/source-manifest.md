@@ -3,7 +3,7 @@ title: 项目资料与来源清单
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-03
 source: 项目前期资料盘点与官方来源核验
 tags: [research, source, manifest, provenance]
 ---
@@ -89,6 +89,8 @@ tags: [research, source, manifest, provenance]
 | D038 | docs/project/2026-12-01-q4-closure.md | GitHub、D 盘备份与恢复演练 | A/C | Q4 治理闭环报告 |
 | D039 | docs/project/developer-onboarding.md | AGENTS、STATUS、任务板与工程契约 | C | 开发者上手与每日工作流 |
 | D040 | docs/project/parallel-development-and-sync.md | AGENTS、版本管理、协作规范与自动化现状 | C | 多窗口并行与同步规范 |
+| D041 | docs/research/tech-stack/2026-12-01-code-generated-game-asset-prompts.md | S021–S039、项目 C 方向视觉规范 | B/C/D | 纯代码游戏素材、模块化城镇、提示词与 create-game-assets 工作流参考 |
+| D042 | docs/design/2026-12-03-mvp-formal-asset-batch-delivery.md | MVP 待补充素材清单、炉城像素风规范、生成脚本与验收结果 | A/C | MVP 正式像素素材批次来源、许可、哈希与验收入口 |
 
 ## 5. 研究状态与冷存登记
 
@@ -140,3 +142,39 @@ tags: [research, source, manifest, provenance]
 | S018 | Reddit r/BallzTheGame 玩家帖 | https://www.reddit.com/r/BallzTheGame/comments/gskpep/im_completely_obsessed_with_this_game/ | 社区（public-web 摘录） | C | "放松、不用全神贯注、看数字下降" |
 | S019 | Reddit r/MobileGaming 玩家帖 | https://www.reddit.com/r/MobileGaming/comments/1ocf6os/been_casually_playing_bricks_n_balls_for_about_12/ | 社区（public-web 摘录） | C | 卡关数周、排行榜 36 年、删除 |
 | S020 | B站打砖块相关视频（多条） | https://www.bilibili.com/video/BV1hB4y1M7va/ 等 | 社区（标题/简介） | C | 压力、Boss、11 分钟通关、解压、反怀旧 |
+
+## 9. 2026-12-01 纯代码游戏素材提示词调研新增来源
+
+> 本节只登记本轮实际读取的仓库、文档和公开帖文。社交帖文效果与性能数字为作者自述，未在本项目复现。
+
+| ID | 来源 | URL | 类型 | 证据等级 | 用于 |
+|---|---|---|---|---|---|
+| S021 | xihoo/procedural-game-art | https://github.com/xihoo/procedural-game-art | GitHub Skill/文档（1624f696） | B | 纯代码美术工作流、2D 绘制、视觉诊断 |
+| S022 | nitzangames/procedural-game-art | https://github.com/nitzangames/procedural-game-art | GitHub Skill/文档（20484e0） | B | art grammar、语义场景、确定性、conformance |
+| S023 | iamnbutler/world-kit | https://github.com/iamnbutler/world-kit | GitHub 源码/文档（4c582885） | B | 模块化城镇、quiet budget、相机与可见性、单部件提示词 |
+| S024 | hxtnv/citygen | https://github.com/hxtnv/citygen | GitHub 源码/文档（4a3391d） | B | 街道网络、街区、地块、建筑朝向、数据与渲染分离 |
+| S025 | scenario-labs/skills | https://github.com/scenario-labs/skills | GitHub Skill/文档（0a105d2） | B | 游戏素材、横版场景、纹理、一致性、refine loop、quality gate |
+| S026 | kbraiden/pixelmaker-godot-plugin | https://github.com/kbraiden/pixelmaker-godot-plugin | GitHub 源码/文档（453cfd9） | B | sprite/background/texture 最小提示词模板 |
+| S027 | watabou/TownGeneratorOS | https://github.com/watabou/TownGeneratorOS | GitHub 源码/文档（7fbc87a） | B | 中世纪城镇布局参考；GPL 边界 |
+| S028 | BigBlueCeiling/GameBackgroundGenerator | https://github.com/BigBlueCeiling/GameBackgroundGenerator | GitHub README（c88f673） | D | 仅确认项目方向，未发现可核对提示词 |
+| S029 | X：零素材等距世界 | https://x.com/zer0point_eth/status/2118636210474119276 | X 公开帖文 | C/D | zero-engine/pure JS 场景提示词方向 |
+| S030 | X：万圣节像素场景提示词 | https://x.com/zer0point_eth/status/2116832762912973220 | X 公开帖文 | C/D | 冷暖对比、天气、粒子、循环与画幅 |
+| S031 | X：三层视差背景提示词 | https://x.com/majidmanzarpour/status/1906896281286422654 | X 公开帖文 | C | 前中后景分层、透明、同宽与接缝处理 |
+| S032 | X：规则书 + 评审循环 | https://x.com/rewind02/status/2124835573646995461 | X 公开帖文 | C/D | 禁止外部资产、程序化材质、每轮一个具体修复 |
+| S033 | X：有效提示词存 JSON | https://x.com/rewind02/status/2113934403478999211 | X 公开帖文 | C | 固定模板 + 单一变量，避免风格漂移 |
+| S034 | X：程序化像素场景 | https://x.com/dedene/status/2127007847229583658 | X 公开帖文 | C/D | 算法树木、轨迹回填、合成音频 |
+| S035 | X：citygen 城镇生成 | https://x.com/hxtnv44/status/2125687731535622460 | X 公开帖文 | B/C | 已核对仓库的程序化城镇方法 |
+| S036 | X：3D 素材提示词示例 | https://x.com/TimJayas/status/2073250825858892241 | X 公开帖文 | C/D | primitive + SDF/shader + JSON 参数化 |
+
+## 10. 2026-12-01 风格参考（只作参考，不作为素材）
+
+> 用户提供的参考图与链接只用于提取抽象配色、轮廓和体块关系；项目未复制其房屋、角色、Logo、地形或任何素材，正式素材仍由项目内 SVG/代码原创生成。
+
+| ID | 来源 | URL / 原始文件 | 类型 | 证据等级 | 用于 |
+|---|---|---|---|---|---|
+| S037 | 用户提供的 Tiny Swords 风格参考图 | 会话附件 `image.png`（用户上传，930×1298 PNG，SHA-256 `ba3a25dc079660cfc7b3f6f991b10c4606a9afa12f0eeb6608d74132241a3363`） | 用户提供图片 | D | 配色、轮廓、房屋体块与细节密度参考 |
+| S038 | itch.io 合集队列链接 | https://itch.io/queue/c/7751693/jspn1102s-collection?position=26 | 第三方商店页 | D | 确认参考风格出处；不下载、不植入其素材 |
+| S039 | gamedev-skills/awesome-gamedev-agent-skills | https://github.com/gamedev-skills/awesome-gamedev-agent-skills | GitHub 技能仓库/文档 | B | create-game-assets 工作流、manifest、栅格 QA、接触表与来源记录；不是纯代码素材生成器 |
+| S040 | ZSeven-W/dsh-game-studio | https://github.com/ZSeven-W/dsh-game-studio | GitHub 项目/文档 | B | 代码绘制占位、AI 图像候选、资产槽、透明/取景检查、ASSETS.json、版本与自动试玩；不是纯代码素材生成器 |
+| S041 | 用户提供的雪景像素素材三图 | 会话附件 `scaled_1000116396.jpg`、`scaled_1000116397.jpg`、`scaled_1000116398.jpg` | 用户提供图片 | D | 像素画、模块化精灵表与制作流程参考；带第三方水印，不复制、不商用 |
+| S042 | SpriteCook 官网、文档与价格页 | https://www.spritecook.ai/agents 、https://www.spritecook.ai/pricing | 产品官网/文档 | B | 像素角色、动画、Tileset、UI kit、MCP/API、价格与商业使用条款 |

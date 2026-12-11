@@ -21,6 +21,9 @@
 - [三项目总结](<competitor/2026-11-29-three-opensource-projects-summary.md>)：前序深度研究的决策用总结。
 - [三项目完整报告](<competitor/2026-11-29-three-opensource-projects-full-report.md>)：字节一致的外部审计归档。
 - [AI 学习栈](<tech-stack/2026-11-29-ai-learning-stack-by-trae.md>)：项目内部技术学习方法。
+- [纯代码游戏素材与场景提示词调研](<tech-stack/2026-12-01-code-generated-game-asset-prompts.md>)：GitHub/X 项目、提示词结构与大城镇背景改进路线。
+- [雪景像素城镇素材制作方式分析](<tech-stack/2026-12-01-pixel-asset-production-analysis.md>)：判断参考图更像 AI 辅助/人工像素资产，还是纯代码生成。
+- [SpriteCook 项目可用性分析](<tech-stack/2026-12-02-spritecook-review.md>)：像素角色/动画/Tileset 工具对《炉火不熄》的实际价值与接入建议。
 - [平台技术差距](<platform/2026-11-29-douyin-minigame-technical-gaps.md>)：抖音平台门槛与开源项目适配差距。
 - [AI 游戏开发生态调研](<2026-11-29-ai-game-dev-ecosystem-research-by-wb-hy4-flash.md>)：工具、社区和合规线索。
 - [AI 全流程开发调研总结](<2026-11-29-trae-ai-game-development-research-summary-QD-hungerG.md>)：AI 工作方法与案例总结。

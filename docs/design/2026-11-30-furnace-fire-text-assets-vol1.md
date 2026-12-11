@@ -14,6 +14,8 @@ tags: [content, text-assets, dialogue, item-lore, order-story, codex, vol1]
 > **局内只有 §1.2 的 12 条**，无任何对白；其余全部 `outside_round`，玩家主动点开才出现，不进 90 秒操作。
 > 数值一律用占位符 `{price}` `{n}` `{grade}` `{ware}`，不硬编码。
 > 本卷约 300 条，为 `draft`，不改动任何版本包。
+>
+> **2026-12-01 范围说明**：本卷是素材池，包含 6 炉具、6 卡、6 落物与 30 位顾客。当前正式 P0 只取其中 **4 炉具、3 卡、4 落物**；以 [卷二](<2026-12-01-furnace-fire-text-assets-vol2.md>) 与 [game-design v0.4](<game-design/versions/v0.4/core-contract.md>) 为准，超出部分统一视为 P1/P2 候选。
 
 ---
 

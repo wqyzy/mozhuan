@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-02T10:01:54.913847+00:00",
+  "result": "pass",
+  "itemCount": 18,
+  "frameCount": 77,
+  "checkedFiles": 118,
+  "checks": [
+    "id-set",
+    "file-exists",
+    "byte-count",
+    "sha256",
+    "RGBA",
+    "dimensions",
+    "non-empty-alpha",
+    "palette<=64",
+    "A11-alpha-8-18%",
+    "A11-canonical-labels",
+    "deprecated-unreferenced",
+    "paddle-collision-line",
+    "B07-transparent-interior",
+    "sheet-frame-pixel-match"
+  ],
+  "errors": [],
+  "manualReviewArtifacts": [
+    "contact-sheet-48px.png",
+    "contact-sheet-grayscale.png"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "nativeDimensions": [
+    540,
+    720
+  ],
+  "exportDimensions": [
+    3240,
+    4320
+  ],
+  "nativeColors": 96,
+  "nearestNeighbor": true,
+  "manifestHashCheck": true,
+  "visualReview": {
+    "sameShopDesign": true,
+    "surroundingsPreserved": true,
+    "bright": true,
+    "pixelStyle": true,
+    "noTextOrWatermark": true
+  }
+}

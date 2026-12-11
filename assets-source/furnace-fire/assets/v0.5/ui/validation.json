@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "errors": [],
+  "idCount": 9,
+  "fileCount": 67,
+  "textContrastPlaceholders": {
+    "paper_text": 10.56,
+    "primary_text": 7.17,
+    "secondary_text": 10.72,
+    "jade_band_text": 6.41,
+    "clay_band_text": 4.56
+  },
+  "iconReview": {
+    "native": [
+      64,
+      64
+    ],
+    "legibilityCheck": [
+      32,
+      32
+    ],
+    "method": "nearest-neighbor downsample contact-sheet"
+  },
+  "threeCardLayout": {
+    "cardDesignSize": [
+      620,
+      112
+    ],
+    "previewSize": [
+      620,
+      112
+    ],
+    "gap": 16,
+    "totalHeight": 368,
+    "crowding": "pass"
+  },
+  "buttonMinHeight": 112,
+  "pressOffset": [
+    0,
+    0
+  ]
+}

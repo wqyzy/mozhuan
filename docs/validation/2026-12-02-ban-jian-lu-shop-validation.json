@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "file": "source/shop-surround-native.png",
+      "dimensions": [
+        540,
+        720
+      ],
+      "colors": 96
+    },
+    {
+      "file": "source/shop-facade-native.png",
+      "dimensions": [
+        540,
+        720
+      ],
+      "colors": 96
+    },
+    {
+      "file": "exports/shop-surround.png",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/shop-facade.png",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/shop-surround.jpg",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/shop-facade.jpg",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    }
+  ],
+  "visualReview": {
+    "bright": true,
+    "sameTownStyle": true,
+    "ancientChinese": true,
+    "pixelStyle": true,
+    "shopSurroundReadable": true,
+    "furnaceFacadeReadable": true,
+    "noTextOrWatermark": true
+  },
+  "limitations": [
+    "not imported into Cocos",
+    "3240x4320 is review resolution, not final package budget"
+  ]
+}

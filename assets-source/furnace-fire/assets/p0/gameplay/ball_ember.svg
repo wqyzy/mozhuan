@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" role="img" aria-labelledby="title desc">
+<title id="title">余火走珠</title><desc id="desc">暖橙炉火走珠，米白高光与暗红铁缘；原创程序绘制。</desc>
+<defs><radialGradient id="ball" cx=".33" cy=".25" r=".78"><stop stop-color="#FFFBE8"/><stop offset=".12" stop-color="#FFE2A3"/><stop offset=".3" stop-color="#FFAB54"/><stop offset=".58" stop-color="#C85C26"/><stop offset=".82" stop-color="#5B2415"/><stop offset="1" stop-color="#25130D"/></radialGradient><radialGradient id="aura"><stop stop-color="#F2A33A" stop-opacity=".34"/><stop offset=".6" stop-color="#F2A33A" stop-opacity=".1"/><stop offset="1" stop-color="#F2A33A" stop-opacity="0"/></radialGradient></defs>
+<circle cx="17" cy="17" r="16.5" fill="url(#aura)"/>
+<circle cx="17" cy="17" r="12.8" fill="url(#ball)" stroke="#5B2415" stroke-width="1"/>
+<path d="M7.4 20.5A11.5 11.5 0 0 0 24 27" fill="none" stroke="#E47835" stroke-width="1" opacity=".7"/>
+<ellipse cx="12.6" cy="10.7" rx="3.3" ry="2.2" transform="rotate(-32 12.6 10.7)" fill="#FFFDF0" opacity=".92"/>
+<path d="M21 21q3-3 4-6M11 23q2 2 4 2" fill="none" stroke="#FFD08D" stroke-width=".8" opacity=".5"/>
+</svg>

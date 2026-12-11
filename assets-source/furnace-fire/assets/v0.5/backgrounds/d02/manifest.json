@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "seed": 20261203,
+  "model": "sensenova-u1.6-lite",
+  "aspectRatio": "9:16",
+  "imageSize": "2k",
+  "nativeGrid": [
+    540,
+    960
+  ],
+  "paletteColors": 96,
+  "upscale": "nearest 1x",
+  "outputSize": [
+    540,
+    960
+  ],
+  "promptFile": "assets-source\\furnace-fire\\assets\\v0.5\\backgrounds\\_generation\\d02-prompt.txt",
+  "negativePromptFile": "assets-source\\furnace-fire\\assets\\v0.5\\backgrounds\\_generation\\negative.txt",
+  "rawImageInput": null,
+  "assets": [
+    {
+      "path": "source\\raw-raster.png",
+      "bytes": 4406969,
+      "sha256": "9ffaab12f5182f6f5573ab85f5c2454aa53ecdeee1dee2fd276c2b37689b077f",
+      "dimensions": {
+        "width": 1536,
+        "height": 2752
+      }
+    },
+    {
+      "path": "source\\native-pixel.png",
+      "bytes": 251528,
+      "sha256": "d58a7936befc1d3ac44216219125d79a56f8bc4af5d743cfc506052cbb01dedf",
+      "dimensions": {
+        "width": 540,
+        "height": 960
+      }
+    },
+    {
+      "path": "exports\\scene.png",
+      "bytes": 251528,
+      "sha256": "d58a7936befc1d3ac44216219125d79a56f8bc4af5d743cfc506052cbb01dedf",
+      "dimensions": {
+        "width": 540,
+        "height": 960
+      }
+    },
+    {
+      "path": "exports\\scene.jpg",
+      "bytes": 152490,
+      "sha256": "53934c057c95ba02b5f36e93b38b17bd0313954eda8c862c75b734d175d14f41",
+      "dimensions": {
+        "width": 540,
+        "height": 960
+      }
+    },
+    {
+      "path": "previews\\pipeline-preview.png",
+      "bytes": 358425,
+      "sha256": "da4b931a8d98106b24010d2b2a0e30e46c35ee45c05f857c81bd6707ff7528fe",
+      "dimensions": {
+        "width": 1160,
+        "height": 560
+      }
+    }
+  ]
+}

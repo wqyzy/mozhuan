@@ -1,0 +1,1584 @@
+{
+  "schemaVersion": 1,
+  "project": "furnace-fire",
+  "designVersion": "v0.5",
+  "style": "炉城·明亮田园像素风",
+  "generatedAt": "2026-12-02T10:01:53.380378+00:00",
+  "generator": "scripts/generate-v05-core-assets.py",
+  "seedBase": 20261202,
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+  "sourceRequest": "D:\\ccproject\\douyin-minigame-competition-mvp\\docs\\design\\asset-requests\\v0.5-asset-request.json",
+  "styleTokens": "assets-source/furnace-fire/assets/v0.5/style-tokens.json",
+  "items": [
+    {
+      "id": "A01",
+      "name": "余火珠动画",
+      "files": [
+        {
+          "path": "A01/sprite-sheet.png",
+          "dimensions": [
+            512,
+            256
+          ],
+          "bytes": 5316,
+          "sha256": "424101baea15c5420508b167bfbfb790a2aa053101e3ce3e7a79b8e41fe1a896"
+        },
+        {
+          "path": "A01/frames.json",
+          "dimensions": null,
+          "bytes": 2312,
+          "sha256": "763e3367f8facc8c4530da039bf0bfe98e4d07f408d697254d3fda0beccd1cef"
+        },
+        {
+          "path": "A01/frames/frame_00_待机_A.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 913,
+          "sha256": "6f4ef91fab9b62a11f5a2bb8af2ce4709df273670cad2a2dd5abb769724dc177"
+        },
+        {
+          "path": "A01/frames/frame_01_待机_B.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 925,
+          "sha256": "c89df46ed00078caa6291dc256b8c88e18e55ae9f30d46b6587383e0e6dd5a4d"
+        },
+        {
+          "path": "A01/frames/frame_02_移动_A.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 960,
+          "sha256": "933193e8aaddb43a3cb4ad5194da5010f57d40a1337e052acb2bcf83360b1328"
+        },
+        {
+          "path": "A01/frames/frame_03_移动_B.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 960,
+          "sha256": "269486c8853881824d52d0368ca6cd627bd96a8b277a65e065033c4b6f3baf87"
+        },
+        {
+          "path": "A01/frames/frame_04_挤压.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 929,
+          "sha256": "3b4fa3c90b4fe2c7d2bfedf5140ae71cffb65f5defbb0cb662f7de22934f1f47"
+        },
+        {
+          "path": "A01/frames/frame_05_命中.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 1344,
+          "sha256": "518077eec7b0be46b9a0e6eff384c22b0588ff5017d4f88e1a827c386ae7edfb"
+        },
+        {
+          "path": "A01/frames/frame_06_白热.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 1012,
+          "sha256": "e869ab18747762ae64d5d3d38b3ab0660a4c25ae41dff4187183ba1a20f576bd"
+        },
+        {
+          "path": "A01/frames/frame_07_消失.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 1022,
+          "sha256": "7c8afcec106f57ec17496ede2c9b86fe84f4607049f0e22081367768af052c8a"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          128,
+          128
+        ],
+        "native": [
+          64,
+          64
+        ],
+        "sheet": [
+          512,
+          256
+        ]
+      },
+      "bytes": 15693,
+      "sha256": "9555f3abd8629dbc1af69719343e7879aa5dd6bc45b0db0a76713e655c889f02",
+      "seed": 20261203,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 8,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A02",
+      "name": "老火钳动画",
+      "files": [
+        {
+          "path": "A02/sprite-sheet.png",
+          "dimensions": [
+            1024,
+            256
+          ],
+          "bytes": 3022,
+          "sha256": "ab053610f43ceb268deca7c65de2c1a1720fc2e20184e51357bd8e95eb48c7b8"
+        },
+        {
+          "path": "A02/frames.json",
+          "dimensions": null,
+          "bytes": 2317,
+          "sha256": "92c23517e2f932645671640ecaba55fcedabf23768230feb2b3b898d8b37d5cf"
+        },
+        {
+          "path": "A02/frames/frame_00_待机_A.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 619,
+          "sha256": "4f1de6d2d231357c0960768733e8bd14b40dbc2b139093bf76929d375e5a68bf"
+        },
+        {
+          "path": "A02/frames/frame_01_待机_B.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 649,
+          "sha256": "52fddfa1c192e4d36874cb9469e9dd0247743f4e1293828234edbf4638181177"
+        },
+        {
+          "path": "A02/frames/frame_02_左移.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 650,
+          "sha256": "23865a35b6a932fe29bbb97d8a87f259911bfb1d13ed1059b9b543cab6ef10a1"
+        },
+        {
+          "path": "A02/frames/frame_03_右移.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 660,
+          "sha256": "ea74bc9764ef0cad18543dc3c74c6c59a013f8c631b31646f23c7ce0f9260d32"
+        },
+        {
+          "path": "A02/frames/frame_04_命中回弹.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 703,
+          "sha256": "455b1f951091cb17dc7faa68813de4c5c6ed523a7106dea71f07b9e793993aab"
+        },
+        {
+          "path": "A02/frames/frame_05_护盾.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 768,
+          "sha256": "13eeea0d9c043298e09a0e27d2ee3f8ad782dbb388bc72fd14545d5a9bc48fa9"
+        },
+        {
+          "path": "A02/frames/frame_06_白热.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 652,
+          "sha256": "d3f979c80ec3b88baa37eb2db564cb70bd9c51dff0850f59de7ec019f2c0a074"
+        },
+        {
+          "path": "A02/frames/frame_07_回稳.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 660,
+          "sha256": "d2d713b41c14c1a9b5cdc9ba856bf1c746196fa2dbae1f5990766948995413d4"
+        },
+        {
+          "path": "A02/collision.json",
+          "dimensions": null,
+          "bytes": 332,
+          "sha256": "ef5803b098b0733d0b350c7c357e0d65d326ba3bb0420d4bc2d7ca7e623b8e29"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          128
+        ],
+        "native": [
+          128,
+          64
+        ],
+        "sheet": [
+          1024,
+          256
+        ]
+      },
+      "bytes": 11032,
+      "sha256": "396c667b6c6b92ac737147be0cb5c68b50a76bf76e36dd214f321bfdfd41a98e",
+      "seed": 20261204,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 8,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A03",
+      "name": "老火钳皮肤×3",
+      "files": [
+        {
+          "path": "A03/sprite-sheet.png",
+          "dimensions": [
+            768,
+            128
+          ],
+          "bytes": 1484,
+          "sha256": "dc9bffba8019e093aec4c0c884fc0c257196bb73f17a97cccc285b4ede1c8cc3"
+        },
+        {
+          "path": "A03/frames.json",
+          "dimensions": null,
+          "bytes": 1111,
+          "sha256": "d39c589db55e1ada49a90fd83c86b501271dfb962538d587bdb917fb32f603bb"
+        },
+        {
+          "path": "A03/frames/frame_00_余火纹.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 677,
+          "sha256": "3793d6052d7cc782382970721ecaaaaac2777c2e7b8b4bd784b5196d581d26d4"
+        },
+        {
+          "path": "A03/frames/frame_01_流金.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 686,
+          "sha256": "8acd7983bf6b1c7312d5c614e825e73511730588f6654876016b06f8514c74ca"
+        },
+        {
+          "path": "A03/frames/frame_02_不熄炉心.png",
+          "dimensions": [
+            256,
+            128
+          ],
+          "bytes": 750,
+          "sha256": "48502048800dc1f3a40dfdfda7d993cee45884b2094d3a80151d797b883352ed"
+        },
+        {
+          "path": "A03/collision.json",
+          "dimensions": null,
+          "bytes": 332,
+          "sha256": "ef5803b098b0733d0b350c7c357e0d65d326ba3bb0420d4bc2d7ca7e623b8e29"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          128
+        ],
+        "native": [
+          128,
+          64
+        ],
+        "sheet": [
+          768,
+          128
+        ]
+      },
+      "bytes": 5040,
+      "sha256": "5f1c26f0ba5b58d480a99ac8148dd6b95093dd95622df947fcf890870d92456e",
+      "seed": 20261205,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 3,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A04",
+      "name": "料砖",
+      "files": [
+        {
+          "path": "A04/sprite-sheet.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 501,
+          "sha256": "260993c99987460d255deacfffe39f29695ca409afe4a1854f9b3a0d5e6c1d1f"
+        },
+        {
+          "path": "A04/frames.json",
+          "dimensions": null,
+          "bytes": 602,
+          "sha256": "15c0745e0894c894b0cc4bd753952fc02f5a61c0d1d2ac200c5ac9156a4b4943"
+        },
+        {
+          "path": "A04/frames/frame_00_料砖.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 501,
+          "sha256": "260993c99987460d255deacfffe39f29695ca409afe4a1854f9b3a0d5e6c1d1f"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          96,
+          48
+        ],
+        "native": [
+          48,
+          24
+        ],
+        "sheet": [
+          96,
+          48
+        ]
+      },
+      "bytes": 1604,
+      "sha256": "3f540437a9c93c31426ff48a45ee2ace49960a9b2622b440bec0c42b455ec2c6",
+      "seed": 20261206,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 1,
+      "priority": "P0",
+      "relatedAssets": [
+        "B03/frames/frame_00_料砖砂砾.png"
+      ],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A05",
+      "name": "夹灰器坯",
+      "files": [
+        {
+          "path": "A05/sprite-sheet.png",
+          "dimensions": [
+            288,
+            56
+          ],
+          "bytes": 916,
+          "sha256": "6e1046a7ab09aa39e44b5dec40e15bf152ea930b01036e432cb6fe5f4cb1e5fd"
+        },
+        {
+          "path": "A05/frames.json",
+          "dimensions": null,
+          "bytes": 1085,
+          "sha256": "1dde9fbc9f44ebe5c43e5b28d978f8485643ce958d33889c95fb669b0417291c"
+        },
+        {
+          "path": "A05/frames/frame_00_完整.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 395,
+          "sha256": "818888c6cba79ecef75a6dcfaf243573703985f40918d84a60fde78cbf9d322d"
+        },
+        {
+          "path": "A05/frames/frame_01_裂纹_1.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 504,
+          "sha256": "b6e7c8967b71830ee9eb4133a48d2be70af075933848d65faeae6ac31bc2918d"
+        },
+        {
+          "path": "A05/frames/frame_02_裂纹_2.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 630,
+          "sha256": "da88cdd13922d5d0c60075332716b9697a22e42e9883ab249a0084cfedf2494a"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          96,
+          56
+        ],
+        "native": [
+          48,
+          28
+        ],
+        "sheet": [
+          288,
+          56
+        ]
+      },
+      "bytes": 3530,
+      "sha256": "d1caaeae903ead833d433e0d2b65fef896ccfa698d943b656cf9a8d99afd9362",
+      "seed": 20261207,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 3,
+      "priority": "P0",
+      "relatedAssets": [
+        "B03/frames/frame_01_夹灰块状.png"
+      ],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A06",
+      "name": "官模砖",
+      "files": [
+        {
+          "path": "A06/sprite-sheet.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 417,
+          "sha256": "26b19554b874a6c269ce021c32671bafb07db98f1835943df418d125aeff63b1"
+        },
+        {
+          "path": "A06/frames.json",
+          "dimensions": null,
+          "bytes": 611,
+          "sha256": "29359f40ac8453762224e078a1fb85fa91c765b9f4e48753bfab2b20a9c3afb2"
+        },
+        {
+          "path": "A06/frames/frame_00_官模砖.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 417,
+          "sha256": "26b19554b874a6c269ce021c32671bafb07db98f1835943df418d125aeff63b1"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          96,
+          48
+        ],
+        "native": [
+          48,
+          24
+        ],
+        "sheet": [
+          96,
+          48
+        ]
+      },
+      "bytes": 1445,
+      "sha256": "a74650d81d61e40501f4eb4566a43f3809f30695d268bdec103bcc739c80a266",
+      "seed": 20261208,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 1,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A07",
+      "name": "火眼器坯",
+      "files": [
+        {
+          "path": "A07/sprite-sheet.png",
+          "dimensions": [
+            384,
+            56
+          ],
+          "bytes": 1508,
+          "sha256": "242bab4023ad8105c8f330afe47dec39c56bdcee8374dc69914c0d2c7e1b1594"
+        },
+        {
+          "path": "A07/frames.json",
+          "dimensions": null,
+          "bytes": 1314,
+          "sha256": "63c6b72600d0c3ea1ed31044908212aa4da1007d5870ae920233057cdb726aa9"
+        },
+        {
+          "path": "A07/frames/frame_00_微光.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 657,
+          "sha256": "f69fe4adccdcd491f321e2ad47372c0aa9aafbb4e5f33d9326793c47ed348121"
+        },
+        {
+          "path": "A07/frames/frame_01_亮.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 657,
+          "sha256": "826cff14a7943c1d93d9ab9d44e4b671571eab2959cb4db83a97cacf10c10984"
+        },
+        {
+          "path": "A07/frames/frame_02_脉冲.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 655,
+          "sha256": "5947d66a3347fb8e755d0531942408751f6e12dcc3cc94171f52f042fdedffe6"
+        },
+        {
+          "path": "A07/frames/frame_03_高亮.png",
+          "dimensions": [
+            96,
+            56
+          ],
+          "bytes": 657,
+          "sha256": "be2944d4eaa153e9ca7e8ef205db08221f66238ac113151425856a1543659b6e"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          96,
+          56
+        ],
+        "native": [
+          48,
+          28
+        ],
+        "sheet": [
+          384,
+          56
+        ]
+      },
+      "bytes": 5448,
+      "sha256": "e95748a2955c3679a43627a4422a5f5e782fa65db858958ef75dd6e15fba8c72",
+      "seed": 20261209,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 4,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A08",
+      "name": "回弹砖",
+      "files": [
+        {
+          "path": "A08/sprite-sheet.png",
+          "dimensions": [
+            384,
+            48
+          ],
+          "bytes": 1063,
+          "sha256": "1a7186c9d553660d7a2f1e0a01b3bdb79aaca5b602a30a2a5582c0a4992f92de"
+        },
+        {
+          "path": "A08/frames.json",
+          "dimensions": null,
+          "bytes": 1329,
+          "sha256": "235923b8809c5198938d9351ec650c223bfa62e62cde8380fe9cdb2aa1b9b816"
+        },
+        {
+          "path": "A08/frames/frame_00_待机_A.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 521,
+          "sha256": "1dc171bcec18efbdf75e229ffc75f9f3f71fa94c6c2c237e1dcce34522e224a1"
+        },
+        {
+          "path": "A08/frames/frame_01_待机_B.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 527,
+          "sha256": "c8485aad1a4ebc544de6262ad5863268684177918c994d02b24983fa04c14e4a"
+        },
+        {
+          "path": "A08/frames/frame_02_待机_C.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 573,
+          "sha256": "ea9cf52f4070e29a095a37491cb97a8944d7098ac1c02b115f828fadf4341ffc"
+        },
+        {
+          "path": "A08/frames/frame_03_命中.png",
+          "dimensions": [
+            96,
+            48
+          ],
+          "bytes": 613,
+          "sha256": "5d4227b806416cce0b627245088c9fcf62d1cebc4f735a21fbef67bb79841019"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          96,
+          48
+        ],
+        "native": [
+          48,
+          24
+        ],
+        "sheet": [
+          384,
+          48
+        ]
+      },
+      "bytes": 4626,
+      "sha256": "35e4a539ef03ae2d16d6762809b84644a73695db4411e9f75cfd59db89e75eeb",
+      "seed": 20261210,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 4,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A09",
+      "name": "炼器核心动画",
+      "files": [
+        {
+          "path": "A09/sprite-sheet.png",
+          "dimensions": [
+            1024,
+            768
+          ],
+          "bytes": 25471,
+          "sha256": "91d27d067d88527293ca419bf2580e6e286c3a833780048250745f7de73e98ab"
+        },
+        {
+          "path": "A09/frames.json",
+          "dimensions": null,
+          "bytes": 3302,
+          "sha256": "1e987c96ddc14daa1ef49765091b72cb41e45419022bc969a4f245c51d299ae3"
+        },
+        {
+          "path": "A09/frames/frame_00_呼吸_A.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2342,
+          "sha256": "27bfda9d23462d2aff128b4a000799d584eab5fe58f07263aa8c95f95d097a8e"
+        },
+        {
+          "path": "A09/frames/frame_01_呼吸_B.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2404,
+          "sha256": "b52c48e4f64f529a6cdd5118ae650fb83baa2497352fdf10c1ec84ac45766ef2"
+        },
+        {
+          "path": "A09/frames/frame_02_呼吸_C.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2399,
+          "sha256": "626abed1a7361d2c77ddaec683547b7af127d1ac5736b7eaf954f99b9507d8da"
+        },
+        {
+          "path": "A09/frames/frame_03_呼吸_D.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2314,
+          "sha256": "1784f1396b4fbaff640079c06e7e736769e170433cadda1e7e3599c433c21c0c"
+        },
+        {
+          "path": "A09/frames/frame_04_受击.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 3151,
+          "sha256": "948840481fa5de8aae13ebb239dd8e4c090af5277c36babf50264c7a56e23b79"
+        },
+        {
+          "path": "A09/frames/frame_05_半血_A.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2402,
+          "sha256": "c0c078c731e135593f3b6393a95eabe6e0d69631e429f0cb08bca1f5f9858bf7"
+        },
+        {
+          "path": "A09/frames/frame_06_半血_B.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2442,
+          "sha256": "1e9d2019dcfd0144bbff49ab071b1e5189713bf902951734d6af08d08e281182"
+        },
+        {
+          "path": "A09/frames/frame_07_半血_C.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2387,
+          "sha256": "bb226fd5e463d420fdfbf9aec01aef7a918c8d80a79ae1a94dbdf0642e908dde"
+        },
+        {
+          "path": "A09/frames/frame_08_残血_A.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2524,
+          "sha256": "e149642fdbb6a284972410aaf51a66912bff21c2cf99ea9375caf7eedb35fca7"
+        },
+        {
+          "path": "A09/frames/frame_09_残血_B.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2619,
+          "sha256": "283501d26fb0a78a2b8f7f584c547eae81b8aff23f04ed3efe66699dcca9cfc2"
+        },
+        {
+          "path": "A09/frames/frame_10_收光.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2294,
+          "sha256": "88bb793b11edd2a33f865866fa027ff14eb294f120dd9d4291d0121a10a0c65b"
+        },
+        {
+          "path": "A09/frames/frame_11_爆闪.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2676,
+          "sha256": "76394c46b2d9ba3a88a98d5cdf5773183780229264c48988bdc5421840f34c3a"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          256
+        ],
+        "native": [
+          128,
+          128
+        ],
+        "sheet": [
+          1024,
+          768
+        ]
+      },
+      "bytes": 58727,
+      "sha256": "f150d7c353a41a5dadf3fbd42627b451dab03071ffa07501a2eeffa725e0b19b",
+      "seed": 20261211,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 12,
+      "priority": "P0",
+      "relatedAssets": [
+        "B03/frames/frame_02_核心金片.png"
+      ],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A10",
+      "name": "Boss护盾",
+      "files": [
+        {
+          "path": "A10/sprite-sheet.png",
+          "dimensions": [
+            768,
+            128
+          ],
+          "bytes": 3746,
+          "sha256": "6371d03fb12054451a102788e4687faef646b72e09cfc76a919da044b5d0c735"
+        },
+        {
+          "path": "A10/frames.json",
+          "dimensions": null,
+          "bytes": 1831,
+          "sha256": "84b88791e405de26e82058a584042734cd2846ed72fc21b5c0396687545ecb0c"
+        },
+        {
+          "path": "A10/frames/frame_00_完整_A.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 840,
+          "sha256": "d82da6ced47e62370703002f2d3847e6faf84ea02948640550baaaaea990b7ba"
+        },
+        {
+          "path": "A10/frames/frame_01_完整_B.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 843,
+          "sha256": "1d676c79e376e0442c424f7727bf2760cfa538d36788b7bcf7a136f8e5e37cd9"
+        },
+        {
+          "path": "A10/frames/frame_02_完整_C.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 843,
+          "sha256": "50130368c912efdd0f50d078f9fec2024dcf9c9161e29b85c138905db585a6f1"
+        },
+        {
+          "path": "A10/frames/frame_03_接缝开裂.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 1008,
+          "sha256": "1047a2807e1640af8d0e6c0bcb15e2dc6f90d3e35e8b10f7f9cac226edf91162"
+        },
+        {
+          "path": "A10/frames/frame_04_破盾.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 1219,
+          "sha256": "f19d2cb35d3c1026d6c6bbcadb56ac1dede763059912f199bd67b7809e9b924e"
+        },
+        {
+          "path": "A10/frames/frame_05_消散.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 903,
+          "sha256": "352ab0499b1d25840b48d6ba4d9821af0d629e9972ebe606e7c8f5f5d2f25581"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          128,
+          128
+        ],
+        "native": [
+          64,
+          64
+        ],
+        "sheet": [
+          768,
+          128
+        ]
+      },
+      "bytes": 11233,
+      "sha256": "d5b874261cb41d6b2d882f5b46d03978165046c31f2c13076fd08998a333556b",
+      "seed": 20261212,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 6,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "A11",
+      "name": "器物器坯/蓝图×5",
+      "files": [
+        {
+          "path": "A11/sprite-sheet.png",
+          "dimensions": [
+            1280,
+            256
+          ],
+          "bytes": 3755,
+          "sha256": "49a46dcd1a852c53e46ca79cd25e0e28e17da4667ea70948cf2202a65eb9de87"
+        },
+        {
+          "path": "A11/frames.json",
+          "dimensions": null,
+          "bytes": 1645,
+          "sha256": "ec5b9d712b7986c28bc669d798286fd5ec3daa739c7ec36be3e00a6354373632"
+        },
+        {
+          "path": "A11/frames/frame_00_灯钩器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 975,
+          "sha256": "cf8ddc45b607809dc44793268226674521b01d607bb66f62a7aa87d13dee3b4f"
+        },
+        {
+          "path": "A11/frames/frame_01_灯架器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 783,
+          "sha256": "f8fa68fbe342e7320b070b1522e2dad41777abb86cc52c9f4645398826efb863"
+        },
+        {
+          "path": "A11/frames/frame_02_灯罩托器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 940,
+          "sha256": "096d3281558673df6dbf53a862ed7a35bb2d67b0261ccee901dbaf71529c0f44"
+        },
+        {
+          "path": "A11/frames/frame_03_犁铧器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1271,
+          "sha256": "306e9717e41dccb8fdcdb901bf0c08bd4861bcd330f9abdf207e52c40d1692ca"
+        },
+        {
+          "path": "A11/frames/frame_04_小铜钟器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 889,
+          "sha256": "e38f84881d83b6bd6089f87b1334cb211dbeb40767f1ae2e7d0ecb0aa86b78b7"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          256
+        ],
+        "native": [
+          128,
+          128
+        ],
+        "sheet": [
+          1280,
+          256
+        ]
+      },
+      "bytes": 10258,
+      "sha256": "db7bcc31a52ffc62f18594ed974ebdf3c86e2de27a8df82b8c8711d254fb0e1b",
+      "seed": 20261213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 5,
+      "priority": "P1",
+      "relatedAssets": [],
+      "deprecatedFiles": [
+        {
+          "path": "A11/frames/frame_00_挂钩器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 975,
+          "sha256": "cf8ddc45b607809dc44793268226674521b01d607bb66f62a7aa87d13dee3b4f",
+          "status": "deprecated",
+          "referenced": false,
+          "reason": "旧名称“挂钩器坯”，已由“灯钩器坯”替代"
+        },
+        {
+          "path": "A11/frames/frame_02_灯笼器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 992,
+          "sha256": "c5275059059de73daf9821e70194b9f1b3b0dc1a2cd2474b116836353e124cac",
+          "status": "deprecated",
+          "referenced": false,
+          "reason": "旧名称“灯笼器坯”，已由“灯罩托器坯”替代"
+        },
+        {
+          "path": "A11/frames/frame_03_花瓶器坯.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 869,
+          "sha256": "57d24cb3e7f6d698f07e6b0ab64837aed8ba373000311913acaaa06629de7140",
+          "status": "deprecated",
+          "referenced": false,
+          "reason": "错误器形“花瓶”，已由“犁铧器坯”替代"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "火花粒子",
+      "files": [
+        {
+          "path": "B01/sprite-sheet.png",
+          "dimensions": [
+            256,
+            64
+          ],
+          "bytes": 847,
+          "sha256": "ff6985fad6ecf7117530cfaba17acac2b21c4191fdb371fa3b34fcd41337d38d"
+        },
+        {
+          "path": "B01/frames.json",
+          "dimensions": null,
+          "bytes": 1336,
+          "sha256": "4470e1fbd19667afde4565fb4cafd4c506ea16b7b2b2fe6be645a55e977d3628"
+        },
+        {
+          "path": "B01/frames/frame_00_星火.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 313,
+          "sha256": "fb4f166e7518e7e30b41eaafeb2f2a9ba325feb01d8c773919264145c59270c7"
+        },
+        {
+          "path": "B01/frames/frame_01_金屑.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 286,
+          "sha256": "bccf361fa8f8508c4ceb7d084dd5c6aee6692ad57a25eb1582ea2a45426a0a0f"
+        },
+        {
+          "path": "B01/frames/frame_02_十字火星.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 213,
+          "sha256": "bbfb5b6af0840964ff19443d31d22d8b0c4b080cf0b3e1b05f34ece355bf6b99"
+        },
+        {
+          "path": "B01/frames/frame_03_白热火星.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 341,
+          "sha256": "9ce02665651981ad49271e4926ac87e47ab121ecc903cc50de27a8296adf2361"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          64,
+          64
+        ],
+        "native": [
+          32,
+          32
+        ],
+        "sheet": [
+          256,
+          64
+        ]
+      },
+      "bytes": 3336,
+      "sha256": "39bce355dc661fe217cd5ac3b055f74ddccb74039115d6383a494cbadf85928e",
+      "seed": 20261203,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 4,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B02",
+      "name": "烟雾粒子",
+      "files": [
+        {
+          "path": "B02/sprite-sheet.png",
+          "dimensions": [
+            512,
+            128
+          ],
+          "bytes": 3076,
+          "sha256": "b79a80861de20c9a8eb378cf496cbb72f01cd9a701ffcc60cffd0cc725f2fc64"
+        },
+        {
+          "path": "B02/frames.json",
+          "dimensions": null,
+          "bytes": 1341,
+          "sha256": "073a31189cd46d93b9153e99e38a65eb1e256884f99a701bd599d3e26643c875"
+        },
+        {
+          "path": "B02/frames/frame_00_暖灰烟.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 965,
+          "sha256": "1ff16a069581ef4c607facd00f35eba02ab13446d872b8f27300550aabc142b5"
+        },
+        {
+          "path": "B02/frames/frame_01_灰褐烟.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 969,
+          "sha256": "1b16aa2d6cfb478ccc894919b35faa0f4ada1c7f7750ca01e2c46baf74553f01"
+        },
+        {
+          "path": "B02/frames/frame_02_暖金烟.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 939,
+          "sha256": "fe39f9d4799c76e269702b91f03582e1cf0a244131e3d50747a6192c0572f55b"
+        },
+        {
+          "path": "B02/frames/frame_03_稀烟.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "bytes": 928,
+          "sha256": "0d82dda3c1b781043259af4b61a3620fb0f05ad49bbb5e1768f4f69885c562ac"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          128,
+          128
+        ],
+        "native": [
+          64,
+          64
+        ],
+        "sheet": [
+          512,
+          128
+        ]
+      },
+      "bytes": 8218,
+      "sha256": "15c9a01114c1ca3ae7a9a4edd8937e6e7c3bcdaca1ce1571acb359babf7ed0b0",
+      "seed": 20261204,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 4,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B03",
+      "name": "材质碎片×3",
+      "files": [
+        {
+          "path": "B03/sprite-sheet.png",
+          "dimensions": [
+            96,
+            32
+          ],
+          "bytes": 486,
+          "sha256": "5a721cc985f665638a9899ee7dfc586e301833ae5beeb9231504864db1eb6c23"
+        },
+        {
+          "path": "B03/frames.json",
+          "dimensions": null,
+          "bytes": 1115,
+          "sha256": "a5eb29055e52313fb57b4ae233d67b92c21ab21dbaa779ae6162a299afea6dc0"
+        },
+        {
+          "path": "B03/frames/frame_00_料砖砂砾.png",
+          "dimensions": [
+            32,
+            32
+          ],
+          "bytes": 194,
+          "sha256": "d7508f19cc3ee2b37ed3c0b30c95472ff2d1c46d150cb23544befd5f8bfb9865"
+        },
+        {
+          "path": "B03/frames/frame_01_夹灰块状.png",
+          "dimensions": [
+            32,
+            32
+          ],
+          "bytes": 223,
+          "sha256": "4d46545d708dc056f40f6c32ef2649caf376d1777ede74239bc97edc2d108c6b"
+        },
+        {
+          "path": "B03/frames/frame_02_核心金片.png",
+          "dimensions": [
+            32,
+            32
+          ],
+          "bytes": 234,
+          "sha256": "bed628aa511f6c42f69d991abe945e5e1297760ccaf649e1d1823aac4b86b919"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          32,
+          32
+        ],
+        "native": [
+          16,
+          16
+        ],
+        "sheet": [
+          96,
+          32
+        ]
+      },
+      "bytes": 2252,
+      "sha256": "8e0686dfb55aa9a3e4e3342315e0ec420636fe225b09e68d1cc3501aadb5d8b8",
+      "seed": 20261205,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 3,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B04",
+      "name": "余火珠拖尾段",
+      "files": [
+        {
+          "path": "B04/sprite-sheet.png",
+          "dimensions": [
+            128,
+            32
+          ],
+          "bytes": 327,
+          "sha256": "21171462355697b674c1b4a8ff7ac12ec1bee39a9620d55f668dc7760aea6776"
+        },
+        {
+          "path": "B04/frames.json",
+          "dimensions": null,
+          "bytes": 628,
+          "sha256": "90b5415b271ceaf9250b649c03021ecb3a993bb28bbf3f07cab676cba2a85a74"
+        },
+        {
+          "path": "B04/frames/frame_00_普通拖尾.png",
+          "dimensions": [
+            128,
+            32
+          ],
+          "bytes": 327,
+          "sha256": "21171462355697b674c1b4a8ff7ac12ec1bee39a9620d55f668dc7760aea6776"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          128,
+          32
+        ],
+        "native": [
+          64,
+          16
+        ],
+        "sheet": [
+          128,
+          32
+        ]
+      },
+      "bytes": 1282,
+      "sha256": "5b598356bcfd17c51d7f5be4fc8aff65cb3697f670aa84f199faa6cec31b8956",
+      "seed": 20261206,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 1,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B05",
+      "name": "命中闪白",
+      "files": [
+        {
+          "path": "B05/sprite-sheet.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2429,
+          "sha256": "6b92034cfbc6707a6a6b09bf134f5795e4bd7cc3155d9e92f54b79921642db2c"
+        },
+        {
+          "path": "B05/frames.json",
+          "dimensions": null,
+          "bytes": 626,
+          "sha256": "650b7aae22c6799fd64f63778eb4c6517aac9e4bbd8f8a7820c1d12f23329974"
+        },
+        {
+          "path": "B05/frames/frame_00_命中星芒.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2429,
+          "sha256": "6b92034cfbc6707a6a6b09bf134f5795e4bd7cc3155d9e92f54b79921642db2c"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          256
+        ],
+        "native": [
+          128,
+          128
+        ],
+        "sheet": [
+          256,
+          256
+        ]
+      },
+      "bytes": 5484,
+      "sha256": "bb1b041f38a840ab4d536ff55bea0d71287ff62992550ff4f94e8db974905143",
+      "seed": 20261207,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 1,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B06",
+      "name": "终结慢镜特效",
+      "files": [
+        {
+          "path": "B06/sprite-sheet.png",
+          "dimensions": [
+            2048,
+            1024
+          ],
+          "bytes": 24250,
+          "sha256": "d96411e1333c4ce66609b22bfe44a2dc81f97f92d3e4c667f7079d7c6b560391"
+        },
+        {
+          "path": "B06/frames.json",
+          "dimensions": null,
+          "bytes": 2431,
+          "sha256": "b51d20ff25417d1332cce264a27acd647f41b3cb9facd6915df04afcc7153a89"
+        },
+        {
+          "path": "B06/frames/frame_00_炉纹环收拢_A.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 3252,
+          "sha256": "7f5d4b5efe6db77963e47dbc147230b5dcd65181086e9a652f8a0bab547091b6"
+        },
+        {
+          "path": "B06/frames/frame_01_炉纹环收拢_B.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 2989,
+          "sha256": "635bdd1f5a49b73ff94f3a524bea089ef1c8ecd4b5d4bbcd68694e472bdf4800"
+        },
+        {
+          "path": "B06/frames/frame_02_炉纹环收拢_C.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 2573,
+          "sha256": "f382120c3e5bdd5d5edda55800b010695657593f4388c0e765a0a96ed364ae08"
+        },
+        {
+          "path": "B06/frames/frame_03_收光.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 1600,
+          "sha256": "7c6409e7fdf02069e05b7f25e2ac1937ef621cd14fba876a808ff185a3469db9"
+        },
+        {
+          "path": "B06/frames/frame_04_白热爆闪.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 3548,
+          "sha256": "24f139a20ea2b4973cec8e4bd04eebf54b13cbbd09507cfac48ca22206e650f6"
+        },
+        {
+          "path": "B06/frames/frame_05_碎片悬停_A.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 2735,
+          "sha256": "5789528e5496e382abca931acf15bfa483581940b209d2efee6a380fe1b8e8b2"
+        },
+        {
+          "path": "B06/frames/frame_06_碎片悬停_B.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 2728,
+          "sha256": "1f01d1673af7469cbc35029c946314779c186cb333d6826bb8ca1f9da513934c"
+        },
+        {
+          "path": "B06/frames/frame_07_碎片悬停_C.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "bytes": 2861,
+          "sha256": "47f26961b4621de5a90fb08df602232fb72769b286f1f8d7ff64492275f9c8cf"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          512,
+          512
+        ],
+        "native": [
+          128,
+          128
+        ],
+        "sheet": [
+          2048,
+          1024
+        ]
+      },
+      "bytes": 48967,
+      "sha256": "d236352eb2d4515160d4ece3f67bb9a66461a5536d6e488b8a8876ac52f968dd",
+      "seed": 20261208,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 8,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    },
+    {
+      "id": "B07",
+      "name": "白热超载光效",
+      "files": [
+        {
+          "path": "B07/sprite-sheet.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2025,
+          "sha256": "6aa7a2d8c52d8f0eb8c7b9675562ee27cec0d41203e239f65951e56d8a325b46"
+        },
+        {
+          "path": "B07/frames.json",
+          "dimensions": null,
+          "bytes": 638,
+          "sha256": "2ea3d42e6b2e6fce4db1826ca17e821bcf8288d41dbf24458c0a74473c3a88e5"
+        },
+        {
+          "path": "B07/frames/frame_00_超载暖光环.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 2025,
+          "sha256": "6aa7a2d8c52d8f0eb8c7b9675562ee27cec0d41203e239f65951e56d8a325b46"
+        }
+      ],
+      "dimensions": {
+        "frame": [
+          256,
+          256
+        ],
+        "native": [
+          128,
+          128
+        ],
+        "sheet": [
+          256,
+          256
+        ]
+      },
+      "bytes": 4688,
+      "sha256": "ee4c0bccf85a908542e6635c85c0151a491333ea913b14cf4086513be42e1a23",
+      "seed": 20261209,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "frameCount": 1,
+      "priority": "P0",
+      "relatedAssets": [],
+      "deprecatedFiles": []
+    }
+  ],
+  "contactSheets": [
+    {
+      "path": "contact-sheet.png",
+      "dimensions": [
+        992,
+        1360
+      ],
+      "bytes": 71450,
+      "sha256": "8b0f61e8c654180beb8aa87f18029f025ef2139ab577e20c3bff9ffe32da34b9"
+    },
+    {
+      "path": "contact-sheet-48px.png",
+      "dimensions": [
+        660,
+        608
+      ],
+      "bytes": 43774,
+      "sha256": "67471ff920fd7cb62766309e88cf6f47d56a1757d3ef48fc5b947c12a7d77cb6"
+    },
+    {
+      "path": "contact-sheet-grayscale.png",
+      "dimensions": [
+        660,
+        608
+      ],
+      "bytes": 38704,
+      "sha256": "5a6c9ea6809a335d7697807dfde649ec7d7df3c5d71649e7d2db9686de56380a"
+    }
+  ]
+}

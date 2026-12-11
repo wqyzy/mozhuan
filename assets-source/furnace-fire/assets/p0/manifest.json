@@ -1,0 +1,2052 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01",
+  "baseline": {
+    "story": "furnace-fire v0.1",
+    "gameDesign": "game-design v0.4",
+    "visualDirection": "C"
+  },
+  "assetCount": 81,
+  "totalBytes": 10153968,
+  "categories": {
+    "gameplay": {
+      "count": 15,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\gameplay\\manifest.json"
+    },
+    "ui": {
+      "count": 22,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\ui\\manifest.json"
+    },
+    "content": {
+      "count": 22,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\content\\manifest.json"
+    },
+    "audio": {
+      "count": 10,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\audio\\manifest.json"
+    },
+    "backgrounds": {
+      "count": 10,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\manifest.json"
+    },
+    "fonts": {
+      "count": 2,
+      "manifest": "assets-source\\furnace-fire\\assets\\p0\\fonts\\font-subset-manifest.json"
+    }
+  },
+  "assets": [
+    {
+      "id": "brick_normal",
+      "name": "普通铁砖",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/brick_normal.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/brick_normal.png"
+      },
+      "sha256": {
+        "svg": "b7755631920040360f40e0d2ed8a1d34118bb7b12adbf1e2da4a4386b4656e0b",
+        "png": "2138b1efb5469f1dd0417ffbc4a553dd99ab252311b185f303531311382d8757"
+      },
+      "width": 72,
+      "height": 44,
+      "png_width": 144,
+      "png_height": 88,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 6751,
+      "category": "gameplay"
+    },
+    {
+      "id": "brick_heavy",
+      "name": "加固铁砖",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/brick_heavy.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/brick_heavy.png"
+      },
+      "sha256": {
+        "svg": "5ee8afb78d1a22af6e25d672059756f15208f44ccd03e750ef0da00959fea003",
+        "png": "f0146ca18ec9631bc4378741e6917d543bd33417768a762a86d7ee992a6c9a3e"
+      },
+      "width": 72,
+      "height": 44,
+      "png_width": 144,
+      "png_height": 88,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 3403,
+      "category": "gameplay"
+    },
+    {
+      "id": "brick_rule",
+      "name": "官模铁砖",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/brick_rule.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/brick_rule.png"
+      },
+      "sha256": {
+        "svg": "c82505ed933b34851594b9897362376a62acdabc2ea060e85a39be7ff2610948",
+        "png": "93075bdc8cf0397aea5cb6df8c8f1b196a8dfa630320203716e5d39dda8cb78f"
+      },
+      "width": 72,
+      "height": 44,
+      "png_width": 144,
+      "png_height": 88,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 5887,
+      "category": "gameplay"
+    },
+    {
+      "id": "brick_eye",
+      "name": "炉眼铁砖",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/brick_eye.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/brick_eye.png"
+      },
+      "sha256": {
+        "svg": "3379bc95ff9fdd43532921115c57433c0f224bec74bf0da05659deb6b9ef7bed",
+        "png": "33bcccb68d70a722e5979b92a7398d17d0b95f84a80ae1f334d76b78eb7c7ee5"
+      },
+      "width": 72,
+      "height": 44,
+      "png_width": 144,
+      "png_height": 88,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 12010,
+      "category": "gameplay"
+    },
+    {
+      "id": "paddle_old_tongs",
+      "name": "老钳挡板",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/paddle_old_tongs.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/paddle_old_tongs.png"
+      },
+      "sha256": {
+        "svg": "f403c17af9b102954a3aaf8c4046f215a1e234ef3a41067f033441699d445014",
+        "png": "9dd1a3db08c7d378b28b2a4460b6d47006726b80eab2667a4eaa24e2cde0a660"
+      },
+      "width": 224,
+      "height": 88,
+      "png_width": 448,
+      "png_height": 176,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 27411,
+      "category": "gameplay"
+    },
+    {
+      "id": "ball_ember",
+      "name": "余火走珠",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/ball_ember.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/ball_ember.png"
+      },
+      "sha256": {
+        "svg": "b2f7c2baec7f1b18f15164354a0defbc795d3e23a7501308dc3904f74205b9a5",
+        "png": "4c5e8195a66ae73bd448b8ae109404422474f1c48a7f290ed66e20bf367ebc03"
+      },
+      "width": 34,
+      "height": 34,
+      "png_width": 68,
+      "png_height": 68,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 7287,
+      "category": "gameplay"
+    },
+    {
+      "id": "drop_spark",
+      "name": "火星落物",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/drop_spark.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/drop_spark.png"
+      },
+      "sha256": {
+        "svg": "e4d4e6c76f1720a66e190a0691b3c8a652bc965628e6c34dc92fc50f148f5f54",
+        "png": "c7cd529864ece35f8ec3ccfb574b7fae18c22e82c5dd7416b7eb1762743e52c7"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 23338,
+      "category": "gameplay"
+    },
+    {
+      "id": "drop_water",
+      "name": "淬水落物",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/drop_water.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/drop_water.png"
+      },
+      "sha256": {
+        "svg": "3fa545de17810958f3b2899b10f2e8da7918e76fb80c74d5f01cbd0cdaa9bf6f",
+        "png": "6fe414775e11e6af2eedc0f732f316fa3febfe9fa5e13d7fcd268ac40f8ebb1d"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 10295,
+      "category": "gameplay"
+    },
+    {
+      "id": "drop_charcoal",
+      "name": "赤炭落物",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/drop_charcoal.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/drop_charcoal.png"
+      },
+      "sha256": {
+        "svg": "8243b3a6486f8f07b771a23bd28dae86afc0e3be627e4f0c0318d3a0a1074133",
+        "png": "3683c500bb8a987eefbc944d4a2dbf65bdb2865d69a11330c11330d955278a87"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 12445,
+      "category": "gameplay"
+    },
+    {
+      "id": "drop_tongs",
+      "name": "老钳落物",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/drop_tongs.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/drop_tongs.png"
+      },
+      "sha256": {
+        "svg": "79eb0e702fc2b6fb9e98dad201de54272eec71aa63a143e4a4318ce3a6cec526",
+        "png": "05fa0dfc8d7fb214d09b2ecd693dc97e7d6e40f5aae91ad7918bfe590a91fa5b"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 6045,
+      "category": "gameplay"
+    },
+    {
+      "id": "boss_bell",
+      "name": "錾刻铜钟",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/boss_bell.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/boss_bell.png"
+      },
+      "sha256": {
+        "svg": "b086cf51bffe9d2ce895af8b19e9aa88ae73f1907eaf4c28eb538ccde005d0de",
+        "png": "69a1c901fb2fc2dd8209dea7219947d7614e4c405abee0e84673302d0e48cf7b"
+      },
+      "width": 250,
+      "height": 330,
+      "png_width": 500,
+      "png_height": 660,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 152239,
+      "category": "gameplay"
+    },
+    {
+      "id": "boss_shield",
+      "name": "钟楼护盾牌",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/boss_shield.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/boss_shield.png"
+      },
+      "sha256": {
+        "svg": "319a37c34a011de99f392cb5f866fbc607fef746ac73bed7c194b70326e4db8a",
+        "png": "a8ab5f2acc44a1969b0d4676461c7ae6a42415c305945fbc4586eaa1c65240a5"
+      },
+      "width": 74,
+      "height": 44,
+      "png_width": 148,
+      "png_height": 88,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 6935,
+      "category": "gameplay"
+    },
+    {
+      "id": "boss_core",
+      "name": "钟心",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/boss_core.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/boss_core.png"
+      },
+      "sha256": {
+        "svg": "1c74db67568de4f9872ae131e88259bddfce0b96911e01ff0dd232e5767a558d",
+        "png": "b904e08e22a8810686e7f53f8fea8f3e07c7a3b3f39a46441ce3faa11e13bc4b"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 23880,
+      "category": "gameplay"
+    },
+    {
+      "id": "particle_spark",
+      "name": "火星粒子",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/particle_spark.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/particle_spark.png"
+      },
+      "sha256": {
+        "svg": "21829cea7a34d5412446d333f89f88249eb45110e6ce3138d61472691b5edc0b",
+        "png": "3e33943a03fb274c186a12568fc3d2ef65e934b245fbb77a1e6fcc007cb62f23"
+      },
+      "width": 16,
+      "height": 16,
+      "png_width": 32,
+      "png_height": 32,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 2124,
+      "category": "gameplay"
+    },
+    {
+      "id": "particle_smoke",
+      "name": "白汽粒子",
+      "kind": "gameplay",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/gameplay/particle_smoke.svg",
+        "png": "assets-source/furnace-fire/assets/p0/gameplay/particle_smoke.png"
+      },
+      "sha256": {
+        "svg": "57087e618391b1acbf2da445468293a576eeaba11e20407d761f85bb6af7d1a7",
+        "png": "a248e3438a8778a4c123ad5236e3ee29680c68a38db27fbe62597316df516e0c"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "SVG + transparent RGBA PNG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 20716,
+      "category": "gameplay"
+    },
+    {
+      "id": "panel_frame",
+      "name": "黑铁黄铜九宫格面板框",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/panel_frame.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/panel_frame.png"
+      },
+      "sha256": {
+        "svg": "ace1a15d7ba02dab6e82002ce75299d6a319dcf0784b9ff09e1c0c229d4f8d55",
+        "png": "9d3d59b31de6a0fab73ad5c8a5096b889bb0989ae355734e4a95f56f2d01fe70"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 9108,
+      "category": "ui"
+    },
+    {
+      "id": "button_primary",
+      "name": "铜褐渐变主按钮",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/button_primary.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/button_primary.png"
+      },
+      "sha256": {
+        "svg": "ddd87147f849d3ead6e2425adc8a4907e7579061b6ae6529e629a7bab209fbec",
+        "png": "b3daafb9d1ea4163fb1aeca97e83a2dcd7a69c8907edea4d58fba2a8b3d44c29"
+      },
+      "width": 256,
+      "height": 112,
+      "png_width": 512,
+      "png_height": 224,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 6805,
+      "category": "ui"
+    },
+    {
+      "id": "button_secondary",
+      "name": "炭黑黄铜次按钮",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/button_secondary.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/button_secondary.png"
+      },
+      "sha256": {
+        "svg": "317e394ea9263b69a3e801e607933c9180c3b8184ab07fd21afd0a7151c1c52e",
+        "png": "7799be63aac89fa03559b426634ec4d62349bef7768d161326ff036b153dd142"
+      },
+      "width": 256,
+      "height": 112,
+      "png_width": 512,
+      "png_height": 224,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 6680,
+      "category": "ui"
+    },
+    {
+      "id": "hud_frame",
+      "name": "局内顶部黑铁 HUD 底框",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/hud_frame.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/hud_frame.png"
+      },
+      "sha256": {
+        "svg": "c4de2b07fd9528c28535a5990e8d9b7d10d2087aa24b3b0ede3849a7319911e4",
+        "png": "ce9949ce938c67a8e99f8adbda85a0e38871deeb8797d47d5f845b5aa7d52b29"
+      },
+      "width": 720,
+      "height": 180,
+      "png_width": 1440,
+      "png_height": 360,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 8125,
+      "category": "ui"
+    },
+    {
+      "id": "tab_orders",
+      "name": "接单页签",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/tab_orders.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/tab_orders.png"
+      },
+      "sha256": {
+        "svg": "b179d5ba642f62a2dd643a1f87114c95ed1a7b4e22fea0dcfa2d5f080e087ec1",
+        "png": "3288da5f0326bf76b1c54b7b43f1cc3dbaa0e633c90118af91ccf9caf235c957"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 4947,
+      "category": "ui"
+    },
+    {
+      "id": "tab_tools",
+      "name": "炉具页签",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/tab_tools.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/tab_tools.png"
+      },
+      "sha256": {
+        "svg": "0257002a61377641fedda82aa29e749798edcabed11c2586004adcc4ed77024d",
+        "png": "50b9da49a9aac425a39905d75459bb76d09cd840fae6eb5fa7cf0334e7e1ae51"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 4912,
+      "category": "ui"
+    },
+    {
+      "id": "tab_forge",
+      "name": "錾作页签",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/tab_forge.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/tab_forge.png"
+      },
+      "sha256": {
+        "svg": "97cda5801000cceae9f00ae3c93f3755119baf4cef0bd6080b7218262b2ba6ca",
+        "png": "ff2f2aaa0d5768fd60d27914a252009771b5c760bba5d3631eb58ec7bb6dcef6"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 4943,
+      "category": "ui"
+    },
+    {
+      "id": "tab_codex",
+      "name": "图鉴页签",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/tab_codex.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/tab_codex.png"
+      },
+      "sha256": {
+        "svg": "5c36a3fc4b61c87c775b0afc417837929d42b3b5481528418ca43fc161294686",
+        "png": "1327ca9e76105791bb0be854a82733e4c5fc58edaeb9ad2b5bd509fee5ae6a02"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 4984,
+      "category": "ui"
+    },
+    {
+      "id": "icon_fire",
+      "name": "余火火焰图标",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/icon_fire.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/icon_fire.png"
+      },
+      "sha256": {
+        "svg": "3ac1302edca2d7b6cf8ffd6f8ee0c417a6f56330823ec8c089773a4c6605ad73",
+        "png": "4b5f6910e57bcfd1e56a1903914de167fb27481014c39c17a07876d4ba15e66f"
+      },
+      "width": 28,
+      "height": 32,
+      "png_width": 56,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 5536,
+      "category": "ui"
+    },
+    {
+      "id": "icon_coin",
+      "name": "炉钱方孔铜钱",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/icon_coin.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/icon_coin.png"
+      },
+      "sha256": {
+        "svg": "1f8361ee3900f26602f2380e8f320f2bd1953cd18c0ef6ed761e3ba6238123e5",
+        "png": "383cd00dfd372dce18077a410193dbd5ebf3d0fce1dca938873fe48cb58d7b20"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 5777,
+      "category": "ui"
+    },
+    {
+      "id": "icon_settings",
+      "name": "设置齿轮图标",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/icon_settings.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/icon_settings.png"
+      },
+      "sha256": {
+        "svg": "98cbdbd901dfd1ef162fa8501e903e4c73cdb20bee62ddaa9fc424045d395fc0",
+        "png": "622d776ffc830fd185f0c2b66fff9d14367397a9f56ee0b91af962e1532e2e75"
+      },
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 6326,
+      "category": "ui"
+    },
+    {
+      "id": "lantern_on",
+      "name": "九坊灯点亮状态",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/lantern_on.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/lantern_on.png"
+      },
+      "sha256": {
+        "svg": "090cfc7babe9e75ce54e42831ed1419a1f67d5b0cf1d1bac1efb9c3f07e2dae9",
+        "png": "017a036895b8929774c3e59c0e8d8227b5516ceb90f9119d96721cf210d65b09"
+      },
+      "width": 24,
+      "height": 32,
+      "png_width": 48,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 5916,
+      "category": "ui"
+    },
+    {
+      "id": "lantern_off",
+      "name": "九坊灯未点亮状态",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/lantern_off.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/lantern_off.png"
+      },
+      "sha256": {
+        "svg": "495035c823297bf4a2817f3d0765a5b3a3052f84ce63b2a3ad8258089621608b",
+        "png": "d3e5903276f39ee9425286a3f252707279cf81660958952ff543d6d256dcb4d6"
+      },
+      "width": 24,
+      "height": 32,
+      "png_width": 48,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 5393,
+      "category": "ui"
+    },
+    {
+      "id": "grade_coarse",
+      "name": "粗品铁印",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/grade_coarse.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/grade_coarse.png"
+      },
+      "sha256": {
+        "svg": "6f3e6e847016b61d00990538e1c9050affda8fb99f4842da4d8178d932ee846c",
+        "png": "3945b0515acd3059872d1775ec1930df5bdaaebbea9d256e28458f1280908dd6"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 6546,
+      "category": "ui"
+    },
+    {
+      "id": "grade_good",
+      "name": "良品铜牌印",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/grade_good.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/grade_good.png"
+      },
+      "sha256": {
+        "svg": "4fdb59f9f983723e28ca9394303f9685c5361d5e90f7ab9ecbf4f114fad36cf3",
+        "png": "e4c92c16ded7b9595e2080cf677a06a8395e998962719e057a1fef6b14ce63f0"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 7135,
+      "category": "ui"
+    },
+    {
+      "id": "grade_fine",
+      "name": "精品錾花牌印",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/grade_fine.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/grade_fine.png"
+      },
+      "sha256": {
+        "svg": "72ff50c896ae761e8695b99ba6d709afc4aaf0173c7044978512da5605419725",
+        "png": "fc45544ac887bacae3efe1d827ab0d316a13175e9df0cc58159a68bd311fe756"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 7201,
+      "category": "ui"
+    },
+    {
+      "id": "grade_divine",
+      "name": "神品炉火印",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/grade_divine.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/grade_divine.png"
+      },
+      "sha256": {
+        "svg": "5ffe284d5232685e8f14f94314a6b4001743e3495ee91a4ddf9964a12ae1a86a",
+        "png": "3a0ded6086ae4a089da0e4af5bae0133e4658da6d9cda5b5a614a7769dfa9e75"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 8509,
+      "category": "ui"
+    },
+    {
+      "id": "progress_fill",
+      "name": "炉火进度填充",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/progress_fill.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/progress_fill.png"
+      },
+      "sha256": {
+        "svg": "1cdf7578ce66402a4f091ba620ebe9c4bf35dc49d18b93c56fc7d20933ef423d",
+        "png": "a280cdf29199e3020cf1e4a7815d85184ba6fa4f5e2e179454358df8593d62c9"
+      },
+      "width": 32,
+      "height": 8,
+      "png_width": 64,
+      "png_height": 16,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 4809,
+      "category": "ui"
+    },
+    {
+      "id": "bond_shangyuan",
+      "name": "上元灯器印",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.png"
+      },
+      "sha256": {
+        "svg": "e313cb2755a8054130b55df9c1861d91ff9434e56a3ddddf9b040a98efc3df47",
+        "png": "4b8de9e52cf12384fb65cf2f6ddb8fe64927d7bd2c8cbd5fdc9096bfbdc2bd82"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 11919,
+      "category": "ui"
+    },
+    {
+      "id": "fire_mark_full",
+      "name": "完整炉火纹",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.png"
+      },
+      "sha256": {
+        "svg": "fb452748c358cd88f621d045dfa8bd564801597444e07e862e26ad803bd4e9b0",
+        "png": "a4cfd6345e57979b9332c6750a8d7bcc3d7e8dc8c142d221f60353e0d226146f"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 7855,
+      "category": "ui"
+    },
+    {
+      "id": "fire_mark_shallow",
+      "name": "浅炉火纹",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.png"
+      },
+      "sha256": {
+        "svg": "3070e5dcefe19286aa1dc26735da53fcb6b9ed71db97fbfb24dd45e7dde14f2e",
+        "png": "f5be793ba6ed965bf0e3b858c44ba83a07ae0ba039366994650fe0e46b9f14df"
+      },
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 6187,
+      "category": "ui"
+    },
+    {
+      "id": "scroll_page",
+      "name": "炉谱页底框",
+      "kind": "ui",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/ui/scroll_page.svg",
+        "png": "assets-source/furnace-fire/assets/p0/ui/scroll_page.png"
+      },
+      "sha256": {
+        "svg": "7664d40d0f8092e2d33ab0bcb3b53d9acc83b6ac9f03febf3774cee27da35747",
+        "png": "9a9cd93d99ad9a911909ca2fd49e6835ae047446480aca47cfbca0a62d94c58b"
+      },
+      "width": 256,
+      "height": 320,
+      "png_width": 512,
+      "png_height": 640,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "bytes": 8800,
+      "category": "ui"
+    },
+    {
+      "id": "fenguangchui",
+      "name": "分光锤",
+      "kind": "tool",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/tools/fenguangchui.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/tools/fenguangchui.png"
+      },
+      "sha256": {
+        "svg": "e9044cc4999e822d45d0ca5d1d38b54954b7e2a7b201c7782edffffbce931f70",
+        "png": "8eb367514e9ebb6a2d702cb0814f5d0fb845038c6a6fb444bad0d1202edd9dc2"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 17082,
+      "category": "content"
+    },
+    {
+      "id": "cuojinzhan",
+      "name": "错金錾",
+      "kind": "tool",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/tools/cuojinzhan.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/tools/cuojinzhan.png"
+      },
+      "sha256": {
+        "svg": "74830b3179d7deff5f386e6d4349af93320f3dfd95714a19c539e3330ad8b12d",
+        "png": "8232355db38b9d9ff86800a8af1048c74403a7d92dca50f5db5308184a7004be"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 13739,
+      "category": "content"
+    },
+    {
+      "id": "guanmo",
+      "name": "官模",
+      "kind": "tool",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/tools/guanmo.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/tools/guanmo.png"
+      },
+      "sha256": {
+        "svg": "9eb8d49fbc2389b4e0bb49095cc0e554747129a0b5cd48a05f3bcc7748bec48c",
+        "png": "46e0d9ddc1c6e619991c89b8ad7589e2a0d87bd12a325b15489814fbb17edbc8"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 10411,
+      "category": "content"
+    },
+    {
+      "id": "fengxiang",
+      "name": "风箱",
+      "kind": "tool",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/tools/fengxiang.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/tools/fengxiang.png"
+      },
+      "sha256": {
+        "svg": "40529727f3ffb5d7e36b3f04177739463b3027885e9fe71f0aaad2ea1456b363",
+        "png": "510d9504474b41f20a5c2b68bc9c8bbe5ac3b9a04ea8ad438f7e6f544aba5f81"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 12016,
+      "category": "content"
+    },
+    {
+      "id": "tiantan",
+      "name": "添一把炭",
+      "kind": "process",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/cards/tiantan.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/cards/tiantan.png"
+      },
+      "sha256": {
+        "svg": "1be8bc7b39b068cc176483a8ef0d258b8d86283752b00b17cf8012b14dbcffff",
+        "png": "512d2cf7a5e9da8db8a71b9993a55edc3794b9777156028a8718e0f22009432a"
+      },
+      "width": 128,
+      "height": 160,
+      "png_width": 256,
+      "png_height": 320,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 14559,
+      "category": "content"
+    },
+    {
+      "id": "huanshui",
+      "name": "换一勺水",
+      "kind": "process",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/cards/huanshui.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/cards/huanshui.png"
+      },
+      "sha256": {
+        "svg": "10a45b140f8fc9b9f09cdfeb38ed37707902f8c944d9645998f695436fc67a44",
+        "png": "199eb3f282030eea1d3172ab0c5e677c27dd46a6cf3dba46eba1f4c5d9a14486"
+      },
+      "width": 128,
+      "height": 160,
+      "png_width": 256,
+      "png_height": 320,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 15611,
+      "category": "content"
+    },
+    {
+      "id": "fenglu",
+      "name": "封这一炉",
+      "kind": "process",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/cards/fenglu.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/cards/fenglu.png"
+      },
+      "sha256": {
+        "svg": "b99c766ac26dad0cda227e86d2b8508152f218f881b3cb4491d2e9292f5e6134",
+        "png": "77ad099082177c225da4d406933896d1abb8b7f779ff0d9610536d10074f5f40"
+      },
+      "width": 128,
+      "height": 160,
+      "png_width": 256,
+      "png_height": 320,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 17267,
+      "category": "content"
+    },
+    {
+      "id": "qingbangshou",
+      "name": "请帮手",
+      "kind": "process",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/cards/qingbangshou.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/cards/qingbangshou.png"
+      },
+      "sha256": {
+        "svg": "46022d3e0dcf2b4449caf14042e34a53b3ebcdfac5e6d2c20af92a6395b9e07b",
+        "png": "f56bb367dea3085e94d49a493552c9272b109e5d4db2370197986bc65c7a3885"
+      },
+      "width": 128,
+      "height": 160,
+      "png_width": 256,
+      "png_height": 320,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 14861,
+      "category": "content"
+    },
+    {
+      "id": "denggou",
+      "name": "灯钩",
+      "kind": "ware",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/wares/denggou.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/wares/denggou.png"
+      },
+      "sha256": {
+        "svg": "57c510aee980a70d8181def2fd8eae7dc7320da0b192533acaadc32bb22fb61a",
+        "png": "ac8aa55bc1870528b259022dd07e35bf2655bfadf8f0b26f0569437ba7dd40dc"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 23220,
+      "category": "content"
+    },
+    {
+      "id": "dengjia",
+      "name": "灯架",
+      "kind": "ware",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/wares/dengjia.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/wares/dengjia.png"
+      },
+      "sha256": {
+        "svg": "e01eb733ce0b848d1ca539029b15058c836ef7f8fec354da3fc2cba5e622661f",
+        "png": "30efa93ebf40ef4e963ccb52c36496a160a5a474c9ced32f601c4514482bb606"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 20113,
+      "category": "content"
+    },
+    {
+      "id": "dengzhaotuo",
+      "name": "灯罩托",
+      "kind": "ware",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/wares/dengzhaotuo.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/wares/dengzhaotuo.png"
+      },
+      "sha256": {
+        "svg": "654bd5ec23130908f4d66aedbb50c3ec48ead07f4d60ed5b01ca4008e80c28db",
+        "png": "7dcfe2ebbfe98df8ef7b2aca7990b39cd9084c987bf85e60fc8e103babbdd796"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 25219,
+      "category": "content"
+    },
+    {
+      "id": "lihua",
+      "name": "犁铧",
+      "kind": "ware",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/wares/lihua.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/wares/lihua.png"
+      },
+      "sha256": {
+        "svg": "c4a9f9083f8b1f62feaafee2a76d6f63250b19745b5b03c6b15ebc235344c957",
+        "png": "923803c1cc2e9c387ead7490253dc0441cf2a1fbc37ebbd3c3ee5f8df6c55760"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 22806,
+      "category": "content"
+    },
+    {
+      "id": "xiaotongzhong",
+      "name": "小铜钟",
+      "kind": "ware",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/wares/xiaotongzhong.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/wares/xiaotongzhong.png"
+      },
+      "sha256": {
+        "svg": "e7f4c844a0f2bd9219f2c5d59533382a9bc45134d34ae2b014a1dda65d87745e",
+        "png": "23d6b1b964b10af8f391250e067e220c86ffc4d16dcde85cd03ee404c6d70541"
+      },
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 29112,
+      "category": "content"
+    },
+    {
+      "id": "cui",
+      "name": "崔婶",
+      "kind": "portrait",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/cui.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/cui.png"
+      },
+      "sha256": {
+        "svg": "8c9221ec3c03a9e8386a24b0f9313a919f87432081895fb434bab405cf77aeee",
+        "png": "6114cb2dfdad639600a954af00a63bd7b4f6988b182e57ce43bcdba17ee692b6"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 20896,
+      "category": "content"
+    },
+    {
+      "id": "alu",
+      "name": "阿萝",
+      "kind": "portrait",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/alu.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/alu.png"
+      },
+      "sha256": {
+        "svg": "202e8a57e3a40b678abc526b9457e0b97821652101b431351f00068eb75ae5d6",
+        "png": "d96e1d5b2bdad949c460fb9db33abe9d3a12c104a5ccb94ec13208135190af0d"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 22680,
+      "category": "content"
+    },
+    {
+      "id": "tongbo",
+      "name": "佟伯",
+      "kind": "portrait",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/tongbo.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/tongbo.png"
+      },
+      "sha256": {
+        "svg": "622c47a2c24970bff5a94338ce2be2b911d467a41c1dc0cb223d5a433c974f41",
+        "png": "62a7d07b2f3e55ee265f73d245eaefb402bea37d434fce3448f7251f88aba8ef"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 20504,
+      "category": "content"
+    },
+    {
+      "id": "zhishi",
+      "name": "钟楼执事",
+      "kind": "portrait",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/zhishi.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/zhishi.png"
+      },
+      "sha256": {
+        "svg": "80f35297f01c7add416db50deb2a7a7d5f0593715db10b60cd139f7361ea62f3",
+        "png": "ca262ccdc240ebfce1de7db642ee1f473cc57d1b5494a39951daa28c7f733fd6"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project artwork; historical style-test references removed during 2026-12-02 cleanup.",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 21785,
+      "category": "content"
+    },
+    {
+      "id": "npc_ajin",
+      "name": "陶阿烬",
+      "kind": "npc",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/npc_ajin.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/npc_ajin.png"
+      },
+      "sha256": {
+        "svg": "f3ce061312d239678b294a7c2fb10b1d74b7993fdc34168d717c17dd4b7a6ca7",
+        "png": "871e2b130834052ea3f81070ef88ca3b5e06783d0975669799e292481265b352"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project vector artwork generated for task-3 NPC extension; no external image assets",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 22287,
+      "category": "content"
+    },
+    {
+      "id": "npc_xinbo",
+      "name": "辛伯",
+      "kind": "npc",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/npc_xinbo.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/npc_xinbo.png"
+      },
+      "sha256": {
+        "svg": "7780623eefdd97a726a1c9a59d843ae54eb947f0a1507d8bb9b0a07b1edd1a28",
+        "png": "4ccaa9c9eb509c0b445f505ecd9b4c2a9e88b6898acfc421839d844d8755ec7c"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project vector artwork generated for task-3 NPC extension; no external image assets",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 22568,
+      "category": "content"
+    },
+    {
+      "id": "npc_louxiazi",
+      "name": "娄瞎子",
+      "kind": "npc",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/npc_louxiazi.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/npc_louxiazi.png"
+      },
+      "sha256": {
+        "svg": "ae8bbc025a677c70d9c5f2ae353fc339fb7a480c0c68be74201fb12d61f537fc",
+        "png": "0d9c382428c3ec81be8a10be9a9d6102770bcbe3aa886ffbe1d8a52cbd4f89a8"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project vector artwork generated for task-3 NPC extension; no external image assets",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 21315,
+      "category": "content"
+    },
+    {
+      "id": "npc_heisan",
+      "name": "黑三",
+      "kind": "npc",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/npc_heisan.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/npc_heisan.png"
+      },
+      "sha256": {
+        "svg": "7918ffefb69078200a546008b75e60bcefbd5c53e5ce4685aa12e928cfbc708d",
+        "png": "9a14985802929efc03e98fab15d20ceb762d2ba54762b0fff3193a12dfe67c2e"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project vector artwork generated for task-3 NPC extension; no external image assets",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 19751,
+      "category": "content"
+    },
+    {
+      "id": "npc_zhupopo",
+      "name": "祝婆婆",
+      "kind": "npc",
+      "files": {
+        "svg": "assets-source/furnace-fire/assets/p0/content/customers/npc_zhupopo.svg",
+        "png": "assets-source/furnace-fire/assets/p0/content/customers/npc_zhupopo.png"
+      },
+      "sha256": {
+        "svg": "aedcc369c19cfb58116a8413cfa62a45e97f60eeff61ecebda7c02435836f70e",
+        "png": "8e36df51b21be30c1f4217922a0e96f14f8ff3312d87239ccaad3c92428617b8"
+      },
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "SVG + transparent PNG",
+      "source": "Original in-project vector artwork generated for task-3 NPC extension; no external image assets",
+      "license": "Original project artwork; no third-party IP or external image assets",
+      "status": "ready",
+      "bytes": 21899,
+      "category": "content"
+    },
+    {
+      "id": "sfx_hammer",
+      "name": "锤击铁器",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_hammer.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_hammer.mp3"
+      },
+      "sha256": {
+        "audio": "556bd1fb3780bd14cb052e0504ae241ca0c19974ad3dc3258b626d61c07ea325"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 21212,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_brick_break",
+      "name": "青砖碎裂",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_brick_break.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_brick_break.mp3"
+      },
+      "sha256": {
+        "audio": "3eb3a4caa85954acfcc8a378488bdf76ad999b6d647d229e52a08c9b2219bdfb"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 31796,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_catch",
+      "name": "老钳接珠",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_catch.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_catch.mp3"
+      },
+      "sha256": {
+        "audio": "53f929f804818374464ca53d26920b67f28b6ef547861aa60e2f0a4e77168294"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 10628,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_quench",
+      "name": "淬火白汽",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_quench.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_quench.mp3"
+      },
+      "sha256": {
+        "audio": "3202bc71a1c25df406f01b105c2aff9b8aedcded9af029c03794a478017c3304"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 46348,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_coin",
+      "name": "炉钱相碰",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_coin.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_coin.mp3"
+      },
+      "sha256": {
+        "audio": "0f34413638c4f00d1b84ea30abf41a97cad4e110e87967b775db7d15087d6065"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 27386,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_ware_in",
+      "name": "器物入库",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_ware_in.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_ware_in.mp3"
+      },
+      "sha256": {
+        "audio": "fa79df3238bd6b0e22e6f4197ccbdefde3cfdd984b23050de34d3e8e504cdffe"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 24300,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_fail",
+      "name": "炉火低压",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_fail.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_fail.mp3"
+      },
+      "sha256": {
+        "audio": "bb30d44d672a86ef65efa6c7784aa7e2e20836a09dcdf0242dce209c6d1f1f93"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 41940,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_ui_click",
+      "name": "界面轻触",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_ui_click.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_ui_click.mp3"
+      },
+      "sha256": {
+        "audio": "48614954f75b978f7db7212c9a4b4b083cd7091532b6f27f7e651d2698be5ec5"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 7100,
+      "category": "audio"
+    },
+    {
+      "id": "sfx_bell",
+      "name": "小铜钟鸣",
+      "kind": "sfx",
+      "files": {
+        "audio": "sfx_bell.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\sfx_bell.mp3"
+      },
+      "sha256": {
+        "audio": "c7eb9d6b24f90e412cfaa777f652b8f737b59c4c11bea60a9891721d078bad1c"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 52964,
+      "category": "audio"
+    },
+    {
+      "id": "bgm_furnace_loop",
+      "name": "炉铺循环乐",
+      "kind": "bgm",
+      "files": {
+        "audio": "bgm_furnace_loop.wav",
+        "mp3": "assets-source\\furnace-fire\\assets\\p0\\audio\\mp3\\bgm_furnace_loop.mp3"
+      },
+      "sha256": {
+        "audio": "ac305ddab74ea2ab3b8f892989e2906a9fb87f2789d1776e43ad710b1436086d"
+      },
+      "width": null,
+      "height": null,
+      "png_width": null,
+      "png_height": null,
+      "format": "wav",
+      "source": "Project-original deterministic procedural synthesis in generate_audio.py; no external samples",
+      "license": "project-original",
+      "status": "ready",
+      "bytes": 529244,
+      "category": "audio"
+    },
+    {
+      "id": "bg_boss",
+      "name": "bg_boss",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\bg_boss.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\bg_boss.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\bg_boss.jpg"
+      },
+      "sha256": {
+        "svg": "f1cfa1b779d08197dc470082a11c53aa19ebbd0b09b1ac631c3896fe73208fb5",
+        "png": "a5452f44d73a35a47d88205b6342d57caa5e408bbb87ac52696899cd34251370",
+        "jpg": "1c16cf3036b9006e4709b206035602c04a2e908ee8a13e4ecc76a311e11ed67e"
+      },
+      "width": 720,
+      "height": 1280,
+      "png_width": 1440,
+      "png_height": 2560,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 1704049,
+      "category": "backgrounds"
+    },
+    {
+      "id": "bg_gameplay",
+      "name": "bg_gameplay",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\bg_gameplay.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\bg_gameplay.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\bg_gameplay.jpg"
+      },
+      "sha256": {
+        "svg": "301798845f8575ec64a2d5b1c832bda8636c84afd3d565287407799daf59172b",
+        "png": "c136fcd2e4ede4925d2b03918863c9a3086ee9bdafb1cad5cd083d1969f04f89",
+        "jpg": "0352942a7c3cbcb7a081580b250f17b15f3ba80395380bea63ab19bcb63d5deb"
+      },
+      "width": 720,
+      "height": 1280,
+      "png_width": 1440,
+      "png_height": 2560,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 1997067,
+      "category": "backgrounds"
+    },
+    {
+      "id": "bg_shop",
+      "name": "bg_shop",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\bg_shop.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\bg_shop.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\bg_shop.jpg"
+      },
+      "sha256": {
+        "svg": "fc38c714b880c10bf32510f47123b02652e5698c942235aa2c263d1836b54419",
+        "png": "7c85a9f495d23c0453b7aaec7e149d6d997c211efdc5037e6917fe5a70ccf455",
+        "jpg": "4247ba188875d45e97db39e5c3e9b175203d90a1f00cfdb5c0e33424efbaf2f8"
+      },
+      "width": 720,
+      "height": 1280,
+      "png_width": 1440,
+      "png_height": 2560,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 1752522,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_banjianlu",
+      "name": "loc_banjianlu",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_banjianlu.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_banjianlu.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_banjianlu.jpg"
+      },
+      "sha256": {
+        "svg": "a351cca869f014ed352f8cd48710053f70d2cdd98a95c2571c21f3e2910f93df",
+        "png": "beb7616b5fe4a56c45f78430410f43395a0e42f7892b9ec5c31dc0c1ccdfd583",
+        "jpg": "970c5ee01f7761c86c2b85b8628a11f95a39172440a6fe9aec001f6f853c8f81"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 381106,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_dengshijie",
+      "name": "loc_dengshijie",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_dengshijie.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_dengshijie.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_dengshijie.jpg"
+      },
+      "sha256": {
+        "svg": "603e943cf6b0bece3640350d6f81d14d9fc51a0c61f1175c23f95442dd218fe0",
+        "png": "e7d973a756735eee2686c840f2664970dfcd3e75f9a7be57454fe5e22faf7924",
+        "jpg": "4ec819a3c051edb961a8f89e5222b273cf754ab8d99c6a5a6c0c768379d5d938"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 398341,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_feijizhong",
+      "name": "loc_feijizhong",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_feijizhong.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_feijizhong.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_feijizhong.jpg"
+      },
+      "sha256": {
+        "svg": "c3c1384a2e3d73e2b58a88ed4ec9561dd9a421be726390d48b52d18eb71b442e",
+        "png": "10f53e3061e9b263d719fabe425dffd95df6ddc2c7dc504b17fe7a2a8ca930a3",
+        "jpg": "cc232ebed1a91204efacb2cdeef2b2a81c716dc765160e9f1bff519c2ebb6dc2"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 385732,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_gongsuo",
+      "name": "loc_gongsuo",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_gongsuo.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_gongsuo.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_gongsuo.jpg"
+      },
+      "sha256": {
+        "svg": "2e006a487266445fa364b94a675efac4c93a897e7714b62fe61ca515c8cf29af",
+        "png": "798d6d1f2afac1f36c050326616c57a9e88e85743e7dca6af05cd048d27aeaa0",
+        "jpg": "151cf801eae8b8899772947a82cf4eaa2b34b106712b5fcd0a44535e580c0970"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 402782,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_tanshi",
+      "name": "loc_tanshi",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_tanshi.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_tanshi.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_tanshi.jpg"
+      },
+      "sha256": {
+        "svg": "3ce59afcb46fa3d33d85d9bf0a29b3721997bea392dde8a6e656be23f6a238db",
+        "png": "7bbda6d044514ea8e12e8cfbc6f973916e44c08639252086d81142dcb511d6b9",
+        "jpg": "7cae6ae6b86c709ec22e0310e5bf1f3af42e72999a5834e1599cfb07205366e6"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 378275,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_zanzuo",
+      "name": "loc_zanzuo",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_zanzuo.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_zanzuo.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_zanzuo.jpg"
+      },
+      "sha256": {
+        "svg": "1245463a66981d8ad3cfdedbcb1e9bfe30a1049b77685871a0cb523d8761aa18",
+        "png": "facfc6743e802163caeeefb0384591a66a83062f34ce65ed7db543ec38131879",
+        "jpg": "f1194a2081b9c4f3289baffb2ba2770054e164e519300666d5247a327669b7b7"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 339380,
+      "category": "backgrounds"
+    },
+    {
+      "id": "loc_zhonglou",
+      "name": "loc_zhonglou",
+      "kind": "backgrounds",
+      "files": {
+        "svg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\source\\loc_zhonglou.svg",
+        "png": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\png\\loc_zhonglou.png",
+        "jpg": "assets-source\\furnace-fire\\assets\\p0\\backgrounds\\jpg\\loc_zhonglou.jpg"
+      },
+      "sha256": {
+        "svg": "bbf3fb700c6a5145c7912332396af94540b5c7ff5d6c5713a5874b78170f3ff4",
+        "png": "9c3d47eabaa19741e83bf57be4289e5e3943b158af1e1b41e7bbfe4c1f8c42be",
+        "jpg": "02acde975930508cde6c641f51e7fada43ba87ac4b79fdf2d9aef1dca155abfa"
+      },
+      "width": 512,
+      "height": 320,
+      "png_width": 1024,
+      "png_height": 640,
+      "format": "SVG + PNG + JPG",
+      "source": "project-original-procedural-svg",
+      "license": "LicenseRef-FurnaceFire-Original",
+      "status": "ready",
+      "bytes": 408812,
+      "category": "backgrounds"
+    },
+    {
+      "id": "NotoSansSC-Subset-Regular.otf",
+      "name": "Noto Sans SC",
+      "files": {
+        "font": "assets-source\\furnace-fire\\assets\\p0\\fonts\\NotoSansSC-Subset-Regular.otf",
+        "license": "assets-source\\furnace-fire\\assets\\p0\\fonts\\LICENSE-NotoSansCJK.txt"
+      },
+      "sha256": {
+        "font": "bf1721d5ffa8250d968e93ce685038e90cef1b1ba14fa5ce01480641b90c6c38"
+      },
+      "bytes": 227912,
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+      "license": "SIL Open Font License 1.1",
+      "status": "ready",
+      "category": "fonts"
+    },
+    {
+      "id": "NotoSerifSC-Subset-Bold.otf",
+      "name": "Noto Serif SC",
+      "files": {
+        "font": "assets-source\\furnace-fire\\assets\\p0\\fonts\\NotoSerifSC-Subset-Bold.otf",
+        "license": "assets-source\\furnace-fire\\assets\\p0\\fonts\\LICENSE-NotoSerifCJK.txt"
+      },
+      "sha256": {
+        "font": "b17cb62430c528aaf2a10a12bf0a0e1d3d37905e26279b4eb4b75652501e6390"
+      },
+      "bytes": 86192,
+      "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf",
+      "license": "SIL Open Font License 1.1",
+      "status": "ready",
+      "category": "fonts"
+    }
+  ]
+}

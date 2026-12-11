@@ -1,0 +1,1706 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01",
+  "baseline": {
+    "story": "furnace-fire v0.1",
+    "gameDesign": "game-design v0.4",
+    "visualDirection": "C"
+  },
+  "summary": {
+    "p0Items": 64,
+    "p1Deferred": 105,
+    "assetCount": 81
+  },
+  "items": [
+    {
+      "tier": "P0",
+      "category": "order",
+      "contentId": "order.denggou.01",
+      "name": "line.out.cui.order.01",
+      "required": true,
+      "assetPath": "content/wares/denggou.png + content/customers/cui.png",
+      "status": "ready",
+      "note": "订单画面由器物、顾客、UI 与文本共同组成"
+    },
+    {
+      "tier": "P0",
+      "category": "order",
+      "contentId": "order.dengjia.01",
+      "name": "line.out.alu.order.01",
+      "required": true,
+      "assetPath": "content/wares/dengjia.png + content/customers/alu.png",
+      "status": "ready",
+      "note": "订单画面由器物、顾客、UI 与文本共同组成"
+    },
+    {
+      "tier": "P0",
+      "category": "order",
+      "contentId": "order.dengzhaotuo.01",
+      "name": "line.out.cui.order.04",
+      "required": true,
+      "assetPath": "content/wares/dengzhaotuo.png + content/customers/cui.png",
+      "status": "ready",
+      "note": "订单画面由器物、顾客、UI 与文本共同组成"
+    },
+    {
+      "tier": "P0",
+      "category": "order",
+      "contentId": "order.lihua.01",
+      "name": "line.out.tong.order.01",
+      "required": true,
+      "assetPath": "content/wares/lihua.png + content/customers/tongbo.png",
+      "status": "ready",
+      "note": "订单画面由器物、顾客、UI 与文本共同组成"
+    },
+    {
+      "tier": "P0",
+      "category": "order",
+      "contentId": "order.xiaotongzhong.01",
+      "name": "line.out.zhishi.order.01",
+      "required": true,
+      "assetPath": "content/wares/xiaotongzhong.png + content/customers/zhishi.png",
+      "status": "ready",
+      "note": "订单画面由器物、顾客、UI 与文本共同组成"
+    },
+    {
+      "tier": "P0",
+      "category": "ware",
+      "contentId": "codex.ware.denggou",
+      "name": "灯钩",
+      "required": true,
+      "assetPath": "content/wares/denggou.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "ware",
+      "contentId": "codex.ware.dengjia",
+      "name": "灯架",
+      "required": true,
+      "assetPath": "content/wares/dengjia.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "ware",
+      "contentId": "codex.ware.dengzhaotuo",
+      "name": "灯罩托",
+      "required": true,
+      "assetPath": "content/wares/dengzhaotuo.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "ware",
+      "contentId": "codex.ware.lihua",
+      "name": "犁铧",
+      "required": true,
+      "assetPath": "content/wares/lihua.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "ware",
+      "contentId": "codex.ware.xiaotongzhong",
+      "name": "小铜钟",
+      "required": true,
+      "assetPath": "content/wares/xiaotongzhong.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.yanling",
+      "name": "檐铃",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.menhuan",
+      "name": "门环",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.tuoling",
+      "name": "驼铃",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.shoujing",
+      "name": "手镜",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.hehuanjing",
+      "name": "合欢镜",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.zhaoguijing",
+      "name": "照柜镜",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.lian",
+      "name": "镰",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.zhagou",
+      "name": "闸钩",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.guisuo",
+      "name": "柜锁",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.shuxiangsuo",
+      "name": "书箱锁",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.chesuo",
+      "name": "车锁",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.dian",
+      "name": "点",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.qing",
+      "name": "磬",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.caijian",
+      "name": "裁剪",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.qijian",
+      "name": "脐剪",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.huajian",
+      "name": "花剪",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.chenggou",
+      "name": "秤钩",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.chengxing",
+      "name": "秤星",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.dachenggou",
+      "name": "大秤钩",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.maogou",
+      "name": "锚钩",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.lanhuan",
+      "name": "缆环",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "ware",
+      "contentId": "codex.ware.chadiao",
+      "name": "茶吊",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "tool",
+      "contentId": "item.furnace.fenguangchui",
+      "name": "分光锤",
+      "required": true,
+      "assetPath": "content/tools/fenguangchui.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "tool",
+      "contentId": "item.furnace.cuojinzhan",
+      "name": "错金錾",
+      "required": true,
+      "assetPath": "content/tools/cuojinzhan.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "tool",
+      "contentId": "item.furnace.guanmo",
+      "name": "官模",
+      "required": true,
+      "assetPath": "content/tools/guanmo.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "tool",
+      "contentId": "item.furnace.fengxiang",
+      "name": "风箱",
+      "required": true,
+      "assetPath": "content/tools/fengxiang.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "drop",
+      "contentId": "item.drop.huoxing",
+      "name": "火星",
+      "required": true,
+      "assetPath": "gameplay/drop_spark.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "drop",
+      "contentId": "item.drop.cuishui",
+      "name": "淬水",
+      "required": true,
+      "assetPath": "gameplay/drop_water.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "drop",
+      "contentId": "item.drop.tanping",
+      "name": "炭屏",
+      "required": true,
+      "assetPath": "gameplay/drop_charcoal.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "drop",
+      "contentId": "item.drop.changqian",
+      "name": "长钳",
+      "required": true,
+      "assetPath": "gameplay/drop_tongs.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "card",
+      "contentId": "card.tiantan",
+      "name": "添一把炭",
+      "required": true,
+      "assetPath": "content/cards/tiantan.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "card",
+      "contentId": "card.huanshui",
+      "name": "换一勺水",
+      "required": true,
+      "assetPath": "content/cards/huanshui.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "card",
+      "contentId": "card.fenglu",
+      "name": "封这一炉",
+      "required": true,
+      "assetPath": "content/cards/fenglu.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "card",
+      "contentId": "card.qingbangshou",
+      "name": "请帮手",
+      "required": true,
+      "assetPath": "content/cards/qingbangshou.png",
+      "status": "ready",
+      "note": "上元灯器触发第四张候选卡"
+    },
+    {
+      "tier": "P0",
+      "category": "bond",
+      "contentId": "bond.shangyuan_dengqi",
+      "name": "上元灯器",
+      "required": true,
+      "assetPath": "ui/bond_shangyuan.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.banjianlu",
+      "name": "半间炉",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_banjianlu.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.gongsuo",
+      "name": "炉行公所",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_gongsuo.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.zanzuo",
+      "name": "錾作",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_zanzuo.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.tanshi",
+      "name": "炭市",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_tanshi.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.feijizhong",
+      "name": "废器冢",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_feijizhong.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.dengshijie",
+      "name": "灯市街",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_dengshijie.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "location",
+      "contentId": "loc.zhonglou",
+      "name": "钟楼",
+      "required": true,
+      "assetPath": "backgrounds/jpg/loc_zhonglou.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.ajin.bio",
+      "name": "陶阿烬",
+      "required": true,
+      "assetPath": "content/customers/npc_ajin.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.cui.bio",
+      "name": "崔婶",
+      "required": true,
+      "assetPath": "content/customers/cui.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.xinbo.bio",
+      "name": "辛伯",
+      "required": true,
+      "assetPath": "content/customers/npc_xinbo.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.louxiazi.bio",
+      "name": "娄瞎子",
+      "required": true,
+      "assetPath": "content/customers/npc_louxiazi.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.heisan.bio",
+      "name": "黑三",
+      "required": true,
+      "assetPath": "content/customers/npc_heisan.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "npc",
+      "contentId": "npc.zhupopo.bio",
+      "name": "祝婆婆",
+      "required": true,
+      "assetPath": "content/customers/npc_zhupopo.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "customer",
+      "contentId": "cust.cui.bio",
+      "name": "崔婶",
+      "required": true,
+      "assetPath": "content/customers/cui.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "customer",
+      "contentId": "cust.alu.bio",
+      "name": "阿萝",
+      "required": true,
+      "assetPath": "content/customers/alu.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "customer",
+      "contentId": "cust.tongbo.bio",
+      "name": "佟伯",
+      "required": true,
+      "assetPath": "content/customers/tongbo.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "customer",
+      "contentId": "cust.zhishi.bio",
+      "name": "钟楼执事",
+      "required": true,
+      "assetPath": "content/customers/zhishi.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.menhuan.01",
+      "name": "order.menhuan.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.tuoling.01",
+      "name": "order.tuoling.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.shoujing.01",
+      "name": "order.shoujing.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.hehuanjing.01",
+      "name": "order.hehuanjing.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.lian.01",
+      "name": "order.lian.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.guisuo.01",
+      "name": "order.guisuo.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.caijian.01",
+      "name": "order.caijian.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.chenggou.01",
+      "name": "order.chenggou.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.maogou.01",
+      "name": "order.maogou.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.fest.shangyuan.01",
+      "name": "order.fest.shangyuan.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.fest.suimo.01",
+      "name": "order.fest.suimo.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.yanling.01",
+      "name": "order.yanling.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.zhaoguijing.01",
+      "name": "order.zhaoguijing.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.zhagou.01",
+      "name": "order.zhagou.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.shuxiangsuo.01",
+      "name": "order.shuxiangsuo.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.chesuo.01",
+      "name": "order.chesuo.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.dian.01",
+      "name": "order.dian.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.qing.01",
+      "name": "order.qing.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.qijian.01",
+      "name": "order.qijian.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.huajian.01",
+      "name": "order.huajian.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.chengxing.01",
+      "name": "order.chengxing.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.dachenggou.01",
+      "name": "order.dachenggou.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.lanhuan.01",
+      "name": "order.lanhuan.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.chadiao.01",
+      "name": "order.chadiao.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.fest.kailu.01",
+      "name": "order.fest.kailu.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.fest.qiushu.01",
+      "name": "order.fest.qiushu.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.guild.ding.01",
+      "name": "order.guild.ding.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "order",
+      "contentId": "order.total.muzhuzuo.01",
+      "name": "order.total.muzhuzuo.01",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "tool",
+      "contentId": "item.furnace.cuishuishao",
+      "name": "淬水勺",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "tool",
+      "contentId": "item.furnace.shuangerqian",
+      "name": "双耳钳",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "drop",
+      "contentId": "item.drop.songtan",
+      "name": "松炭",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "drop",
+      "contentId": "item.drop.yinhuorong",
+      "name": "引火绒",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "card",
+      "contentId": "card.qingbangshou",
+      "name": "请帮手",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "card",
+      "contentId": "card.gaizhanfa",
+      "name": "改道錾痕",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "card",
+      "contentId": "card.qianghuo",
+      "name": "抢一炉火",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "bond",
+      "contentId": "bond.kaimen",
+      "name": "门户三件",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "bond",
+      "contentId": "bond.qiucheng",
+      "name": "秋社农器",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "bond",
+      "contentId": "bond.suizhong",
+      "name": "岁末钟鼎",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.zonglutai",
+      "name": "总炉台",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.huopaiju",
+      "name": "火牌局",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.cuichi",
+      "name": "淬池",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.chapeng",
+      "name": "渡口茶棚",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.canpuge",
+      "name": "残谱阁",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.zhupailang",
+      "name": "珠牌廊",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "location",
+      "contentId": "loc.fenlu",
+      "name": "九坊分炉",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "set",
+      "contentId": "codex.set.shangyuan",
+      "name": "上元灯器",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "set",
+      "contentId": "codex.set.suimo",
+      "name": "岁末钟鼎",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "set",
+      "contentId": "codex.set.kailu",
+      "name": "门户三件",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "set",
+      "contentId": "codex.set.qiushu",
+      "name": "秋社农器",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "guildWare",
+      "contentId": "codex.guild.ding",
+      "name": "镇炉鼎",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "guildWare",
+      "contentId": "codex.total.muzhuzuo",
+      "name": "母珠座",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "npc",
+      "contentId": "npc.laoqiao.bio",
+      "name": "陶老锔",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "npc",
+      "contentId": "npc.shaoxiaolu.bio",
+      "name": "邵小炉",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "npc",
+      "contentId": "npc.jixunjian.bio",
+      "name": "纪巡检",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "npc",
+      "contentId": "npc.laozu.bio",
+      "name": "无名老卒",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "npc",
+      "contentId": "npc.liuxiansheng.bio",
+      "name": "柳先生",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.kan.bio",
+      "name": "老阚",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.shaofu.bio",
+      "name": "邵家新妇",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.dingjiu.bio",
+      "name": "丁九",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.miaozhu.bio",
+      "name": "庙祝",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.suer.bio",
+      "name": "苏二",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.jianv.bio",
+      "name": "嫁女之家",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.chouduan.bio",
+      "name": "绸缎庄掌柜",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.tongxiaozi.bio",
+      "name": "佟家小子",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.kanshui.bio",
+      "name": "看水的",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.chaofeng.bio",
+      "name": "当铺朝奉",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.sishu.bio",
+      "name": "私塾先生",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.zoubiao.bio",
+      "name": "走镖的",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.gengfang.bio",
+      "name": "更房老值",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.zhike.bio",
+      "name": "寺里知客",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.caifeng.bio",
+      "name": "裁缝娘子",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.wenpo.bio",
+      "name": "稳婆",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.zhizha.bio",
+      "name": "纸扎铺",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.mihang.bio",
+      "name": "米行账房",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.yanpu.bio",
+      "name": "盐铺老板",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.chengshou.bio",
+      "name": "渡口秤手",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.laoguan.bio",
+      "name": "船家老关",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.liuxiansheng.bio",
+      "name": "柳先生",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.yizu.bio",
+      "name": "驿卒",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.sanke.bio",
+      "name": "散客",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.jixunjian.bio",
+      "name": "纪巡检",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.xinbo.bio",
+      "name": "辛伯",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P1",
+      "category": "customer",
+      "contentId": "cust.zhupopo.bio",
+      "name": "祝婆婆",
+      "required": false,
+      "assetPath": "deferred",
+      "status": "deferred",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "brick_normal",
+      "name": "普通杂质砖",
+      "required": true,
+      "assetPath": "gameplay/brick_normal.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "brick_heavy",
+      "name": "夹灰砖",
+      "required": true,
+      "assetPath": "gameplay/brick_heavy.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "brick_rule",
+      "name": "官模砖",
+      "required": true,
+      "assetPath": "gameplay/brick_rule.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "brick_eye",
+      "name": "火眼砖",
+      "required": true,
+      "assetPath": "gameplay/brick_eye.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "paddle_old_tongs",
+      "name": "老钳挡板",
+      "required": true,
+      "assetPath": "gameplay/paddle_old_tongs.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "ball_ember",
+      "name": "走珠",
+      "required": true,
+      "assetPath": "gameplay/ball_ember.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "boss_bell",
+      "name": "小铜钟 Boss",
+      "required": true,
+      "assetPath": "gameplay/boss_bell.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "boss_shield",
+      "name": "Boss 护盾",
+      "required": true,
+      "assetPath": "gameplay/boss_shield.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "boss_core",
+      "name": "Boss 钟心",
+      "required": true,
+      "assetPath": "gameplay/boss_core.png",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "bg_shop",
+      "name": "半间炉背景",
+      "required": true,
+      "assetPath": "backgrounds/jpg/bg_shop.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "bg_gameplay",
+      "name": "炉内背景",
+      "required": true,
+      "assetPath": "backgrounds/jpg/bg_gameplay.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "scene",
+      "contentId": "bg_boss",
+      "name": "钟楼背景",
+      "required": true,
+      "assetPath": "backgrounds/jpg/bg_boss.jpg",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_hammer",
+      "name": "锤击铁器",
+      "required": true,
+      "assetPath": "audio/sfx_hammer.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_brick_break",
+      "name": "青砖碎裂",
+      "required": true,
+      "assetPath": "audio/sfx_brick_break.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_catch",
+      "name": "老钳接珠",
+      "required": true,
+      "assetPath": "audio/sfx_catch.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_quench",
+      "name": "淬火白汽",
+      "required": true,
+      "assetPath": "audio/sfx_quench.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_coin",
+      "name": "炉钱相碰",
+      "required": true,
+      "assetPath": "audio/sfx_coin.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_ware_in",
+      "name": "器物入库",
+      "required": true,
+      "assetPath": "audio/sfx_ware_in.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_fail",
+      "name": "炉火低压",
+      "required": true,
+      "assetPath": "audio/sfx_fail.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_ui_click",
+      "name": "界面轻触",
+      "required": true,
+      "assetPath": "audio/sfx_ui_click.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "sfx_bell",
+      "name": "小铜钟鸣",
+      "required": true,
+      "assetPath": "audio/sfx_bell.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "audio",
+      "contentId": "bgm_furnace_loop",
+      "name": "炉铺循环乐",
+      "required": true,
+      "assetPath": "audio/bgm_furnace_loop.wav",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "font",
+      "contentId": "NotoSansSC-Subset-Regular.otf",
+      "name": "Noto Sans SC",
+      "required": true,
+      "assetPath": "fonts/NotoSansSC-Subset-Regular.otf",
+      "status": "ready",
+      "note": ""
+    },
+    {
+      "tier": "P0",
+      "category": "font",
+      "contentId": "NotoSerifSC-Subset-Bold.otf",
+      "name": "Noto Serif SC",
+      "required": true,
+      "assetPath": "fonts/NotoSerifSC-Subset-Bold.otf",
+      "status": "ready",
+      "note": ""
+    }
+  ]
+}

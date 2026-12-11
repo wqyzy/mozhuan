@@ -1,0 +1,978 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "v0.5",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "styleName": "炉城·明亮田园像素风",
+  "generator": "scripts/generate-v05-ui-assets.py",
+  "method": "Pillow deterministic pixel drawing; no paid generation",
+  "seedBase": 20261202,
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+  "items": [
+    {
+      "id": "C01",
+      "name": "明亮信息面板",
+      "files": [
+        {
+          "file": "c01.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 16705,
+          "sha256": "4d0d504e0199d1184ba1508ebaf5e75bdcd3d44baeae8dec0ebf1913c0955309"
+        },
+        {
+          "file": "c01.nine-patch.json",
+          "dimensions": null,
+          "bytes": 332,
+          "sha256": "cb7c1a49fb1c24f895d28b1f4513dc1d7c09b2a3676b0fb3daf8c81ba9896b2a"
+        }
+      ],
+      "dimensions": [
+        [
+          720,
+          1280
+        ],
+        null
+      ],
+      "bytes": 17037,
+      "seed": 20261201,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C02",
+      "name": "主/次/幽灵按钮",
+      "files": [
+        {
+          "file": "c02-disabled.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 1527,
+          "sha256": "fbf73fac82788d2bcbbb88e1e9ac70af79ef5917195ffab23c203da7573a6942"
+        },
+        {
+          "file": "c02-ghost-disabled.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 1600,
+          "sha256": "cb8ba65aa7dc67744de179a68ac949bd58b78acefe33b93b5c33b59cf1c09216"
+        },
+        {
+          "file": "c02-ghost-normal.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 675,
+          "sha256": "c8e3cc7d569d0a8d7d023983215dfb35501fa701823572f9f896803665eaa939"
+        },
+        {
+          "file": "c02-ghost-pressed.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 677,
+          "sha256": "e081994bf6a5d93e2ed8cda1c7f2ad7f892e6f55d5c75584e2aea3cafb651576"
+        },
+        {
+          "file": "c02-normal.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 632,
+          "sha256": "02471586284808ec209247ecb158c6458b1afb51bb4cd7af1e3bde8ddb3e117e"
+        },
+        {
+          "file": "c02-pressed.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 639,
+          "sha256": "0452265819e121d93e636596a9ac8a4b4b6d07b47054ece257973cdfe626cea7"
+        },
+        {
+          "file": "c02-primary-disabled.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 1527,
+          "sha256": "fbf73fac82788d2bcbbb88e1e9ac70af79ef5917195ffab23c203da7573a6942"
+        },
+        {
+          "file": "c02-primary-normal.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 632,
+          "sha256": "02471586284808ec209247ecb158c6458b1afb51bb4cd7af1e3bde8ddb3e117e"
+        },
+        {
+          "file": "c02-primary-pressed.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 639,
+          "sha256": "0452265819e121d93e636596a9ac8a4b4b6d07b47054ece257973cdfe626cea7"
+        },
+        {
+          "file": "c02-secondary-disabled.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 1396,
+          "sha256": "5f3544021bcd60093b9402bebac8d10f21d96615afe2af117f3548ea43ca0e94"
+        },
+        {
+          "file": "c02-secondary-normal.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 590,
+          "sha256": "c120a41fb8d9acb4565a1f5deede3499bc4039635e4717ea2c31f0a906c59f3f"
+        },
+        {
+          "file": "c02-secondary-pressed.png",
+          "dimensions": [
+            360,
+            112
+          ],
+          "bytes": 591,
+          "sha256": "715a1469e2a04294c202a2029b454e22e0a5f7648815a497aad4346726860b0d"
+        },
+        {
+          "file": "c02-disabled.nine-patch.json",
+          "dimensions": null,
+          "bytes": 360,
+          "sha256": "b0482e48f12dec38f3d9ba7078f05a726a2227e79a6598bb68c733c80621a577"
+        },
+        {
+          "file": "c02-ghost-disabled.nine-patch.json",
+          "dimensions": null,
+          "bytes": 336,
+          "sha256": "4d92cce8ca1a32eae9c5bb5f2db3bb0c087a2638d59f2dc5c6fb21ef87e5fc2d"
+        },
+        {
+          "file": "c02-ghost-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 332,
+          "sha256": "1a9bc1240ab759492acb26f20df3e81313d982774d7adb14abf7a5dd0cbb2711"
+        },
+        {
+          "file": "c02-ghost-pressed.nine-patch.json",
+          "dimensions": null,
+          "bytes": 334,
+          "sha256": "ad395d03371a17548d13f4ba3a60481bc98077f98d14b223c80ba2e2d0962500"
+        },
+        {
+          "file": "c02-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 356,
+          "sha256": "36b791582a82b8847b188f91756fae4c9270964d3c7aa49b71c14909fd650d1e"
+        },
+        {
+          "file": "c02-pressed.nine-patch.json",
+          "dimensions": null,
+          "bytes": 358,
+          "sha256": "c2c1d763fb0239d7752272224a8076f520201aa218806c866561f1233a406034"
+        },
+        {
+          "file": "c02-primary-disabled.nine-patch.json",
+          "dimensions": null,
+          "bytes": 368,
+          "sha256": "3991949253b36e9bfda2bbd4a8892249e7b6587b6ea94e453e4e4c6b722dc99e"
+        },
+        {
+          "file": "c02-primary-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 364,
+          "sha256": "c9122e0e99564d6194b4202d6ef6ceb71d7506b43d82662acfc4c24d2438139d"
+        },
+        {
+          "file": "c02-primary-pressed.nine-patch.json",
+          "dimensions": null,
+          "bytes": 366,
+          "sha256": "af0e90fe6943be8ff8da407ab4f9f636f7a1290a6ea62582922f684a0f0f04b6"
+        },
+        {
+          "file": "c02-secondary-disabled.nine-patch.json",
+          "dimensions": null,
+          "bytes": 344,
+          "sha256": "5357fe3d9de4711f1c8803e2b7048f79181a1bb48377b0f42679e108525be368"
+        },
+        {
+          "file": "c02-secondary-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 340,
+          "sha256": "23831a7b32ce118d30c0caea6f8801b80854f0a8a4a047ddd121f0220b0cda84"
+        },
+        {
+          "file": "c02-secondary-pressed.nine-patch.json",
+          "dimensions": null,
+          "bytes": 342,
+          "sha256": "f104effc245a476035844f140d92546698114e320d58445674da962836ac14cd"
+        }
+      ],
+      "dimensions": [
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        [
+          360,
+          112
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bytes": 15325,
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C03",
+      "name": "战斗HUD框",
+      "files": [
+        {
+          "file": "c03.png",
+          "dimensions": [
+            720,
+            180
+          ],
+          "bytes": 1170,
+          "sha256": "fbb9a56ee2c688787edc25b75f453d9be4d1c66697bff97d3a0ec9e91c01a723"
+        },
+        {
+          "file": "c03.nine-patch.json",
+          "dimensions": null,
+          "bytes": 329,
+          "sha256": "3eddcea78dba45e46c443322ba593994a33e8ea5b41e1e3608efcd56acd2d5ab"
+        }
+      ],
+      "dimensions": [
+        [
+          720,
+          180
+        ],
+        null
+      ],
+      "bytes": 1499,
+      "seed": 20261204,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C04",
+      "name": "核心进度条",
+      "files": [
+        {
+          "file": "c04-core-progress.png",
+          "dimensions": [
+            512,
+            16
+          ],
+          "bytes": 300,
+          "sha256": "bfe4660ca36858a430ba008d5184014578e7af3d85e8647f5b42f6d422a8c975"
+        },
+        {
+          "file": "c05-core-progress.png",
+          "dimensions": [
+            512,
+            16
+          ],
+          "bytes": 300,
+          "sha256": "bfe4660ca36858a430ba008d5184014578e7af3d85e8647f5b42f6d422a8c975"
+        }
+      ],
+      "dimensions": [
+        [
+          512,
+          16
+        ],
+        [
+          512,
+          16
+        ]
+      ],
+      "bytes": 600,
+      "seed": 20261205,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C05",
+      "name": "五级订单标签",
+      "files": [
+        {
+          "file": "c05-order-tier-1.png",
+          "dimensions": [
+            128,
+            64
+          ],
+          "bytes": 279,
+          "sha256": "05adc0ded57a92f4a3e9947a78cd408e8b00373382fbef4430d07e13487b3cdb"
+        },
+        {
+          "file": "c05-order-tier-2.png",
+          "dimensions": [
+            128,
+            64
+          ],
+          "bytes": 310,
+          "sha256": "cd8dedd0427afb19447798657bf60b6699ea43de656bae84e34d32b2a992013d"
+        },
+        {
+          "file": "c05-order-tier-3.png",
+          "dimensions": [
+            128,
+            64
+          ],
+          "bytes": 390,
+          "sha256": "057ea378359f82be9022c5225ae96ca479265a32b842f71212fcbabda06d0897"
+        },
+        {
+          "file": "c05-order-tier-4.png",
+          "dimensions": [
+            128,
+            64
+          ],
+          "bytes": 404,
+          "sha256": "39ba18606bc2c1fd8a0ff8caa04fb756a7714a057699807c7528164b193b59af"
+        },
+        {
+          "file": "c05-order-tier-5.png",
+          "dimensions": [
+            128,
+            64
+          ],
+          "bytes": 397,
+          "sha256": "1ef3cba186b3fd1661b8e84561d9458295de1a7585e47060b39b92b3e7b565ff"
+        }
+      ],
+      "dimensions": [
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "bytes": 1780,
+      "seed": 20261206,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C06",
+      "name": "功能图标",
+      "files": [
+        {
+          "file": "c06-icon-fire.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 407,
+          "sha256": "43abddf4dd5dd9288f1c0a770852cfb86c5044c74943a48cad78d99298914dbd"
+        },
+        {
+          "file": "c06-icon-coin.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 373,
+          "sha256": "2349856f07c0b458d10175a3d5a21ab0664cdc7e0efaee2a2663b6c79e259e1b"
+        },
+        {
+          "file": "c06-icon-settings.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 334,
+          "sha256": "f6450bb3de2767a1dfb5e1b2eadfc7efc59064c30dc9dc36005a4a52c64e4115"
+        },
+        {
+          "file": "c06-icon-codex.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 246,
+          "sha256": "bba00e31e883b913e857fc35fb087a392b0fd8b651e2bf142be81a73789b1d17"
+        },
+        {
+          "file": "c06-icon-furnace.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 315,
+          "sha256": "f68c6ab5ce08b9632ae832bb7348982ea8f646f01d8be9f11dfa47e398dbf029"
+        },
+        {
+          "file": "c06-icon-share.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 340,
+          "sha256": "f14c48980febf2e10d9726a9822d06c23203699693c9bc06b167d37d67d82712"
+        },
+        {
+          "file": "c06-icon-back.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 322,
+          "sha256": "883aa8cb7d82343c75b7938c9ccf51eabdad2a982bbfe70bf7ccb93eb666ed1b"
+        },
+        {
+          "file": "c06-icon-calendar.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 256,
+          "sha256": "b018786429da106cc99f8b68dc6dcbd41ca711946a8ad029e1711516f7e521f9"
+        }
+      ],
+      "dimensions": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "bytes": 2593,
+      "seed": 20261210,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C07",
+      "name": "订单卡框",
+      "files": [
+        {
+          "file": "c07-locked.png",
+          "dimensions": [
+            620,
+            112
+          ],
+          "bytes": 664,
+          "sha256": "c10e0a35a5745287c4bc93709a0f4eca5992d8d19e5095b304875c6290fe983f"
+        },
+        {
+          "file": "c07-normal.png",
+          "dimensions": [
+            620,
+            112
+          ],
+          "bytes": 670,
+          "sha256": "86570227c08a8f9a8f25c83d66d15b6b1658a1cd9bbebade048286c8b89a6342"
+        },
+        {
+          "file": "c07-selected.png",
+          "dimensions": [
+            620,
+            112
+          ],
+          "bytes": 803,
+          "sha256": "37cea327206b262241ac650da749bf0c8d9cd04a78c0222884ea9811060ce8f0"
+        },
+        {
+          "file": "c07-locked.nine-patch.json",
+          "dimensions": null,
+          "bytes": 356,
+          "sha256": "d2d2ddc76767d096cc3fd9e7ba96a716e7aa93e3c892272568efdb5aeabcf438"
+        },
+        {
+          "file": "c07-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 356,
+          "sha256": "c837c233598f4e8d1b6f654d3227b726c45a5445971d2e838197376d1849bc08"
+        },
+        {
+          "file": "c07-selected.nine-patch.json",
+          "dimensions": null,
+          "bytes": 360,
+          "sha256": "7db2b6570c46e0e45535aa127e3a53468bcf525e6693d97bac62e03be1440144"
+        }
+      ],
+      "dimensions": [
+        [
+          620,
+          112
+        ],
+        [
+          620,
+          112
+        ],
+        [
+          620,
+          112
+        ],
+        null,
+        null,
+        null
+      ],
+      "bytes": 3209,
+      "seed": 20261220,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C08",
+      "name": "改炉卡框",
+      "files": [
+        {
+          "file": "c08-locked.png",
+          "dimensions": [
+            620,
+            150
+          ],
+          "bytes": 780,
+          "sha256": "c1fea837d853688fe3ada309d820c683e9b7a99c9b81e68bdb170269f6e11c43"
+        },
+        {
+          "file": "c08-normal.png",
+          "dimensions": [
+            620,
+            150
+          ],
+          "bytes": 905,
+          "sha256": "247224b57b0d75f7606f3014dc71ca2828758291ce7c279ff983aabf26e719bb"
+        },
+        {
+          "file": "c08-selected.png",
+          "dimensions": [
+            620,
+            150
+          ],
+          "bytes": 1099,
+          "sha256": "ebded864b32551ac333180bf1cfb75c90615c530e5c0b42fa13ef47bb0ce569c"
+        },
+        {
+          "file": "c08-locked.nine-patch.json",
+          "dimensions": null,
+          "bytes": 358,
+          "sha256": "e5627833ef415953ebd989130acd6707d0e6058e7a10bb01d9dacc1aea87dd1c"
+        },
+        {
+          "file": "c08-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 358,
+          "sha256": "96562df7b6c0530ea9dc7eedfa95e5074ec1975d0626bfa142a6306fe07fa413"
+        },
+        {
+          "file": "c08-selected.nine-patch.json",
+          "dimensions": null,
+          "bytes": 362,
+          "sha256": "729c4185d4c1f9c52c2f90d8023719bb8d080dac5cb9f6fee8eeeaedba49e7a5"
+        }
+      ],
+      "dimensions": [
+        [
+          620,
+          150
+        ],
+        [
+          620,
+          150
+        ],
+        [
+          620,
+          150
+        ],
+        null,
+        null,
+        null
+      ],
+      "bytes": 3862,
+      "seed": 20261220,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    },
+    {
+      "id": "C09",
+      "name": "图鉴格/套装卡",
+      "files": [
+        {
+          "file": "c09-codex-discovered.png",
+          "dimensions": [
+            112,
+            112
+          ],
+          "bytes": 538,
+          "sha256": "01bb9e6c603c13ca1b3a917bf3aa885385cfd89595574b2610944547a2cdd738"
+        },
+        {
+          "file": "c09-codex-locked.png",
+          "dimensions": [
+            112,
+            112
+          ],
+          "bytes": 445,
+          "sha256": "048ba6075dc58c5da53dbd0ce1740eaac64d57dc173d51ef4be5c367c15f2ec0"
+        },
+        {
+          "file": "c09-codex-mythic.png",
+          "dimensions": [
+            112,
+            112
+          ],
+          "bytes": 989,
+          "sha256": "ae2ee729363f9d17d9b76340ccc1bdf78ad79c1cd7e60b61e61bcf33a630a73a"
+        },
+        {
+          "file": "c09-mythic.png",
+          "dimensions": [
+            620,
+            160
+          ],
+          "bytes": 1035,
+          "sha256": "f11566ec0309642d5e0200219f1be968acd5593885479575db4e925fe40eb0c0"
+        },
+        {
+          "file": "c09-normal.png",
+          "dimensions": [
+            620,
+            160
+          ],
+          "bytes": 899,
+          "sha256": "40da89f90907bd7fed0953dc951b9e99b90c4b481698557cb0432006807d6baf"
+        },
+        {
+          "file": "c09-selected.png",
+          "dimensions": [
+            620,
+            160
+          ],
+          "bytes": 1037,
+          "sha256": "7a0f503a76017b388e39e874c13fb2b18cb4125a84c892c34cbde36d7d56117d"
+        },
+        {
+          "file": "c09-codex-discovered.nine-patch.json",
+          "dimensions": null,
+          "bytes": 315,
+          "sha256": "10d23c35a7f9da90270a0b5dc38a12d254a0941bee46a2a8976ad95ac4868c7d"
+        },
+        {
+          "file": "c09-codex-locked.nine-patch.json",
+          "dimensions": null,
+          "bytes": 307,
+          "sha256": "23b6b1b2a12a5f1de2f4de32fd69f9c75686c8f28c86c60003993ef26dcebde7"
+        },
+        {
+          "file": "c09-codex-mythic.nine-patch.json",
+          "dimensions": null,
+          "bytes": 307,
+          "sha256": "a085e9ccbfeaf0362dee6961d75226be5af31ba0ddea76d9381c61ec3d518d11"
+        },
+        {
+          "file": "c09-mythic.nine-patch.json",
+          "dimensions": null,
+          "bytes": 358,
+          "sha256": "48c586f98f09aa1aa28eb52cb88d2d4f80381283662dac57e0db3344bc39ad41"
+        },
+        {
+          "file": "c09-normal.nine-patch.json",
+          "dimensions": null,
+          "bytes": 358,
+          "sha256": "8abbd79438a88316c77a83fadf7b3beda49c928509ee99112860cb92c00115d2"
+        },
+        {
+          "file": "c09-selected.nine-patch.json",
+          "dimensions": null,
+          "bytes": 362,
+          "sha256": "e038734a194257b7fb1180720b9f9f053f59f62917e81dda2b9727bb60792cb2"
+        }
+      ],
+      "dimensions": [
+        [
+          112,
+          112
+        ],
+        [
+          112,
+          112
+        ],
+        [
+          112,
+          112
+        ],
+        [
+          620,
+          160
+        ],
+        [
+          620,
+          160
+        ],
+        [
+          620,
+          160
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bytes": 6950,
+      "seed": 20261230,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1"
+    }
+  ],
+  "ninePatches": {
+    "C01": {
+      "image": "c01.png",
+      "metadata": "c01.nine-patch.json",
+      "states": []
+    },
+    "C02": {
+      "states": [
+        {
+          "state": "normal",
+          "image": "c02-primary-normal.png",
+          "metadata": "c02-primary-normal.nine-patch.json"
+        },
+        {
+          "state": "pressed",
+          "image": "c02-primary-pressed.png",
+          "metadata": "c02-primary-pressed.nine-patch.json"
+        },
+        {
+          "state": "disabled",
+          "image": "c02-primary-disabled.png",
+          "metadata": "c02-primary-disabled.nine-patch.json"
+        },
+        {
+          "state": "secondary-normal",
+          "image": "c02-secondary-normal.png",
+          "metadata": "c02-secondary-normal.nine-patch.json"
+        },
+        {
+          "state": "secondary-pressed",
+          "image": "c02-secondary-pressed.png",
+          "metadata": "c02-secondary-pressed.nine-patch.json"
+        },
+        {
+          "state": "secondary-disabled",
+          "image": "c02-secondary-disabled.png",
+          "metadata": "c02-secondary-disabled.nine-patch.json"
+        },
+        {
+          "state": "ghost-normal",
+          "image": "c02-ghost-normal.png",
+          "metadata": "c02-ghost-normal.nine-patch.json"
+        },
+        {
+          "state": "ghost-pressed",
+          "image": "c02-ghost-pressed.png",
+          "metadata": "c02-ghost-pressed.nine-patch.json"
+        },
+        {
+          "state": "ghost-disabled",
+          "image": "c02-ghost-disabled.png",
+          "metadata": "c02-ghost-disabled.nine-patch.json"
+        }
+      ]
+    },
+    "C03": {
+      "image": "c03.png",
+      "metadata": "c03.nine-patch.json",
+      "states": []
+    },
+    "C07": {
+      "states": [
+        {
+          "state": "normal",
+          "image": "c07-normal.png",
+          "metadata": "c07-normal.nine-patch.json"
+        },
+        {
+          "state": "selected",
+          "image": "c07-selected.png",
+          "metadata": "c07-selected.nine-patch.json"
+        },
+        {
+          "state": "locked",
+          "image": "c07-locked.png",
+          "metadata": "c07-locked.nine-patch.json"
+        }
+      ]
+    },
+    "C08": {
+      "states": [
+        {
+          "state": "normal",
+          "image": "c08-normal.png",
+          "metadata": "c08-normal.nine-patch.json"
+        },
+        {
+          "state": "selected",
+          "image": "c08-selected.png",
+          "metadata": "c08-selected.nine-patch.json"
+        },
+        {
+          "state": "locked",
+          "image": "c08-locked.png",
+          "metadata": "c08-locked.nine-patch.json"
+        }
+      ]
+    },
+    "C09": {
+      "states": [
+        {
+          "state": "locked",
+          "image": "c09-codex-locked.png",
+          "metadata": "c09-codex-locked.nine-patch.json"
+        },
+        {
+          "state": "discovered",
+          "image": "c09-codex-discovered.png",
+          "metadata": "c09-codex-discovered.nine-patch.json"
+        },
+        {
+          "state": "mythic",
+          "image": "c09-codex-mythic.png",
+          "metadata": "c09-codex-mythic.nine-patch.json"
+        },
+        {
+          "state": "normal",
+          "image": "c09-normal.png",
+          "metadata": "c09-normal.nine-patch.json"
+        },
+        {
+          "state": "selected",
+          "image": "c09-selected.png",
+          "metadata": "c09-selected.nine-patch.json"
+        },
+        {
+          "state": "mythic",
+          "image": "c09-mythic.png",
+          "metadata": "c09-mythic.nine-patch.json"
+        }
+      ]
+    }
+  },
+  "states": "states.json",
+  "contactSheet": "contact-sheet.png",
+  "validation": "validation.json",
+  "aliases": {
+    "c02-normal": "C02 primary normal",
+    "c02-pressed": "C02 primary pressed",
+    "c02-disabled": "C02 primary disabled",
+    "c05-core-progress.png": "C04 core progress compatibility alias"
+  }
+}

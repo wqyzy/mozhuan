@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "asset_id": "pixel_snow_scene_sample",
+  "style": "16-bit/32-bit Chinese pixel art",
+  "reference": "user-provided second snow scene image",
+  "method": "reference-guided raster generation + 360x480 native grid + 64-color palette + nearest-neighbor upscale",
+  "seed": 20261202,
+  "assets": [
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\source\\pixel-snow-scene-native.png",
+      "bytes": 172273,
+      "sha256": "21a233cb3880dcd95f019af083856815699f9f5b35e28a5c497ab2c46553ee3b",
+      "dimensions": {
+        "width": 360,
+        "height": 480
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\exports\\pixel-snow-scene.png",
+      "bytes": 226233,
+      "sha256": "606c8c172a9f156bc74129fde93c543b464de3535e8ab2a3a76cae7c0127efa8",
+      "dimensions": {
+        "width": 1080,
+        "height": 1440
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\exports\\pixel-snow-scene.jpg",
+      "bytes": 576908,
+      "sha256": "b14a211fd92bcef7b8f61d050fa9a6c198c4b5ed2bd3ae494c45eb60b009932a",
+      "dimensions": {
+        "width": 1080,
+        "height": 1440
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\exports\\pixel-snow-scene-thumbnail.png",
+      "bytes": 172273,
+      "sha256": "21a233cb3880dcd95f019af083856815699f9f5b35e28a5c497ab2c46553ee3b",
+      "dimensions": {
+        "width": 360,
+        "height": 480
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\previews\\reference-vs-generated.png",
+      "bytes": 1521370,
+      "sha256": "43c4a864c43b9a78c187c8cc7bbdf05d3b9e8d6d7a27527e5eef38f77e7ee4a6",
+      "dimensions": {
+        "width": 1560,
+        "height": 1120
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\source\\generated-raster.png",
+      "bytes": 5741099,
+      "sha256": "03dde04b71d7e40b990d40266af2a496441db69daa6f3552d42bd27dda05e18c",
+      "dimensions": {
+        "width": 1760,
+        "height": 2368
+      }
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\source\\prompt-en.txt",
+      "bytes": 1438,
+      "sha256": "12a2534d13de9f1a0cd13a7ea2e9ded79a5fc15035c0c7b53f02a7fe8a060b71"
+    },
+    {
+      "path": "assets-source\\furnace-fire\\mockups\\2026-12-02-pixel-snow-scene\\source\\negative-en.txt",
+      "bytes": 356,
+      "sha256": "0a979644202a05d19ff1329c8e19fe5de889ba9bc5c7ddf233709c855121d1a9"
+    }
+  ],
+  "generation": {
+    "tool": "sn-image-base / sn-image-generate",
+    "model": "sensenova-u1.6-lite",
+    "seed": 20261202,
+    "aspectRatio": "3:4",
+    "imageSize": "2k",
+    "reference": "user-provided second snow scene image",
+    "promptFile": "assets-source/furnace-fire/mockups/2026-12-02-pixel-snow-scene/source/prompt-en.txt",
+    "negativePromptFile": "assets-source/furnace-fire/mockups/2026-12-02-pixel-snow-scene/source/negative-en.txt",
+    "note": "sn-image-imitate caption rewrite step failed due remote disconnect; direct raster generation used the already extracted detailed prompt."
+  }
+}

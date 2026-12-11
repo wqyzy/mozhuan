@@ -1,0 +1,208 @@
+{
+  "task_id": "task-1",
+  "status": "pass_with_budget_warning",
+  "checked_at": "2026-12-01T07:25:30.830276+00:00",
+  "counts": {
+    "assets": 15,
+    "svg": 15,
+    "png_assets": 15,
+    "manifest": 1,
+    "validation": 1,
+    "preview": 1,
+    "written_files": 33
+  },
+  "summary": {
+    "required_assets": 15,
+    "produced_assets": 15,
+    "missing_assets": [],
+    "all_png_2x": true,
+    "all_png_rgba": true,
+    "all_corners_transparent": true,
+    "external_asset_references": 0
+  },
+  "png_total_bytes": 320766,
+  "gameplay_png_budget_target_bytes": 150000,
+  "budget_pass": false,
+  "budget_warning": "独立 2x PNG 总量超过玩法图集 150KB 目标；保留画质，待引擎图集/压缩阶段复核。",
+  "checks": [
+    {
+      "id": "brick_normal",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "2138b1efb5469f1dd0417ffbc4a553dd99ab252311b185f303531311382d8757"
+    },
+    {
+      "id": "brick_heavy",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "f0146ca18ec9631bc4378741e6917d543bd33417768a762a86d7ee992a6c9a3e"
+    },
+    {
+      "id": "brick_rule",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "93075bdc8cf0397aea5cb6df8c8f1b196a8dfa630320203716e5d39dda8cb78f"
+    },
+    {
+      "id": "brick_eye",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "33bcccb68d70a722e5979b92a7398d17d0b95f84a80ae1f334d76b78eb7c7ee5"
+    },
+    {
+      "id": "paddle_old_tongs",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "9dd1a3db08c7d378b28b2a4460b6d47006726b80eab2667a4eaa24e2cde0a660"
+    },
+    {
+      "id": "ball_ember",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "4c5e8195a66ae73bd448b8ae109404422474f1c48a7f290ed66e20bf367ebc03"
+    },
+    {
+      "id": "drop_spark",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "c7cd529864ece35f8ec3ccfb574b7fae18c22e82c5dd7416b7eb1762743e52c7"
+    },
+    {
+      "id": "drop_water",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "6fe414775e11e6af2eedc0f732f316fa3febfe9fa5e13d7fcd268ac40f8ebb1d"
+    },
+    {
+      "id": "drop_charcoal",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "3683c500bb8a987eefbc944d4a2dbf65bdb2865d69a11330c11330d955278a87"
+    },
+    {
+      "id": "drop_tongs",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "05fa0dfc8d7fb214d09b2ecd693dc97e7d6e40f5aae91ad7918bfe590a91fa5b"
+    },
+    {
+      "id": "boss_bell",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "69a1c901fb2fc2dd8209dea7219947d7614e4c405abee0e84673302d0e48cf7b"
+    },
+    {
+      "id": "boss_shield",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "a8ab5f2acc44a1969b0d4676461c7ae6a42415c305945fbc4586eaa1c65240a5"
+    },
+    {
+      "id": "boss_core",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "b904e08e22a8810686e7f53f8fea8f3e07c7a3b3f39a46441ce3faa11e13bc4b"
+    },
+    {
+      "id": "particle_spark",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "3e33943a03fb274c186a12568fc3d2ef65e934b245fbb77a1e6fcc007cb62f23"
+    },
+    {
+      "id": "particle_smoke",
+      "svg_dimensions": "pass",
+      "png_dimensions_2x": "pass",
+      "rgba_and_transparent_corner": "pass",
+      "nonempty_alpha": "pass",
+      "no_external_asset_reference": "pass",
+      "png_sha256": "a248e3438a8778a4c123ad5236e3ee29680c68a38db27fbe62597316df516e0c"
+    }
+  ],
+  "evidence": {
+    "manifest": "assets-source/furnace-fire/assets/p0/gameplay/manifest.json",
+    "manifest_sha256": "eda838a9755f1a9aaeec680df31fe087757a956b41d59edda29f801feab65c43",
+    "visual_review": "assets-source/furnace-fire/assets/p0/gameplay/gameplay-preview.png",
+    "visual_review_sha256": "85ba586797b5f5fb94c48a707074a47cd796e9c559ea5ae6338e1343cc687a13"
+  },
+  "written_files": [
+    "assets-source/furnace-fire/assets/p0/gameplay/ball_ember.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/ball_ember.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_bell.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_bell.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_core.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_core.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_shield.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/boss_shield.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_eye.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_eye.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_heavy.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_heavy.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_normal.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_normal.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_rule.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/brick_rule.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_charcoal.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_charcoal.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_spark.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_spark.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_tongs.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_tongs.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_water.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/drop_water.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/gameplay-preview.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/manifest.json",
+    "assets-source/furnace-fire/assets/p0/gameplay/paddle_old_tongs.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/paddle_old_tongs.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/particle_smoke.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/particle_smoke.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/particle_spark.png",
+    "assets-source/furnace-fire/assets/p0/gameplay/particle_spark.svg",
+    "assets-source/furnace-fire/assets/p0/gameplay/validation.json"
+  ],
+  "obstacles": [
+    "2 倍全分辨率独立 PNG 未打图集，当前总量高于 150KB 玩法图集目标；不阻塞源素材交付，但需在导入阶段复核包体。"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "B07",
+  "name": "白热超载光效",
+  "seed": 20261209,
+  "nativeSize": [
+    128,
+    128
+  ],
+  "frameSize": [
+    256,
+    256
+  ],
+  "columns": 1,
+  "rows": 1,
+  "frameCount": 1,
+  "sheet": "B07/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "超载暖光环",
+      "durationMs": 0,
+      "file": "B07/frames/frame_00_超载暖光环.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "seed": 20261209
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

@@ -74,7 +74,7 @@ $requiredFiles = @(
   'assets-source/licenses.md','builds/README.md','scripts/validate-workspace.ps1'
 )
 $allowedRootFiles = @('AGENTS.md','README.md','CLAUDE.md','GEMINI.md','.gitignore')
-$allowedRootDirs = @('.workbuddy','.trae','docs','deep-research-reports','game',$nativeProject,'assets-source','builds','scripts','tests','tools','_temp','_archive')
+$allowedRootDirs = @('.agents','.workbuddy','.trae','docs','deep-research-reports','game',$nativeProject,'assets-source','builds','scripts','tests','tools','_temp','_archive')
 
 foreach ($dir in $requiredDirs) {
   if (-not (Test-Path -LiteralPath (Join-Path $root $dir) -PathType Container)) {
@@ -93,6 +93,10 @@ Get-ChildItem -LiteralPath $root -File | ForEach-Object {
   }
 }
 Get-ChildItem -LiteralPath $root -Directory | ForEach-Object {
+  if ($_.Name -eq 'log') {
+    $nonLogFiles = @(Get-ChildItem -LiteralPath $_.FullName -File | Where-Object { $_.Extension -ne '.log' })
+    if ($nonLogFiles.Count -eq 0) { return }
+  }
   if ($_.Name -notin $allowedRootDirs) {
     $errors.Add("Unexpected root directory: $($_.Name)")
   }

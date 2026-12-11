@@ -1,0 +1,7 @@
+High-quality 16-bit / 32-bit Chinese indie game pixel art background, vertical 3:4 composition, slightly elevated 2.5D top-down view.
+
+A winding S-shaped stone path runs from the bottom center toward the upper middle of the frame. Large irregular blue-gray flagstones, dark grout shadows, patches of snow, subtle height changes along the path edges. Rocky cliffs, snowdrifts, plum trees, pine trees and low shrubs frame both sides. Stone steps and a wooden fence at the bottom emphasize entrance and depth. Keep the middle ground open and breathable; concentrate detail around the edges.
+
+A gnarled plum tree on the left with dark brown branches, deep red and vermilion blossoms, snow resting on upper branches. Dark green pines, low shrubs, blue-gray rocks. A small distant Chinese tavern silhouette with white walls, dark gray tiled roof and dark timber framing. Wooden fence, stone lantern, wooden barrel and stone steps as subtle props. Consistent light direction, outline weight and pixel scale.
+
+Palette: blue-gray, warm white, pale lavender-gray snow; deep green pine; brown wood; dark red plum blossoms; small warm orange lantern accents. Bright and clear, dark tones only in grout, branches and eaves, no large black areas. Crisp pixel edges, limited color palette, hand-crafted pixel clusters, no anti-aliasing, no blur, no vector gradients, nearest-neighbor upscale look. No characters, no text, no watermark, no UI, no border.

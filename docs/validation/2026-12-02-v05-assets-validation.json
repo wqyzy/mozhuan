@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "checkedAt": "2026-12-02",
+  "style": "炉城·明亮田园像素风",
+  "totals": {
+    "items": 45,
+    "units": 95,
+    "p0Items": 44,
+    "p0Units": 90
+  },
+  "manifestEntries": 45,
+  "checkedFiles": 260,
+  "errors": [],
+  "warnings": [],
+  "items": [
+    {
+      "id": "A01",
+      "name": "余火珠动画",
+      "priority": "P0",
+      "ok": true,
+      "files": 10,
+      "checks": []
+    },
+    {
+      "id": "A02",
+      "name": "老火钳动画",
+      "priority": "P0",
+      "ok": true,
+      "files": 11,
+      "checks": []
+    },
+    {
+      "id": "A03",
+      "name": "老火钳皮肤×3",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "A04",
+      "name": "料砖",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "A05",
+      "name": "夹灰器坯",
+      "priority": "P0",
+      "ok": true,
+      "files": 5,
+      "checks": []
+    },
+    {
+      "id": "A06",
+      "name": "官模砖",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "A07",
+      "name": "火眼器坯",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "A08",
+      "name": "回弹砖",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "A09",
+      "name": "炼器核心动画",
+      "priority": "P0",
+      "ok": true,
+      "files": 14,
+      "checks": []
+    },
+    {
+      "id": "A10",
+      "name": "Boss护盾",
+      "priority": "P0",
+      "ok": true,
+      "files": 8,
+      "checks": []
+    },
+    {
+      "id": "A11",
+      "name": "器物器坯/蓝图×5",
+      "priority": "P1",
+      "ok": true,
+      "files": 7,
+      "checks": []
+    },
+    {
+      "id": "B01",
+      "name": "火花粒子",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "B02",
+      "name": "烟雾粒子",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "B03",
+      "name": "材质碎片×3",
+      "priority": "P0",
+      "ok": true,
+      "files": 5,
+      "checks": []
+    },
+    {
+      "id": "B04",
+      "name": "余火珠拖尾段",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "B05",
+      "name": "命中闪白",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "B06",
+      "name": "终结慢镜特效",
+      "priority": "P0",
+      "ok": true,
+      "files": 10,
+      "checks": []
+    },
+    {
+      "id": "B07",
+      "name": "白热超载光效",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "C01",
+      "name": "明亮信息面板",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "C02",
+      "name": "主/次/幽灵按钮",
+      "priority": "P0",
+      "ok": true,
+      "files": 24,
+      "checks": []
+    },
+    {
+      "id": "C03",
+      "name": "战斗HUD框",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "C04",
+      "name": "核心进度条",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "C05",
+      "name": "五级订单标签",
+      "priority": "P0",
+      "ok": true,
+      "files": 5,
+      "checks": []
+    },
+    {
+      "id": "C06",
+      "name": "功能图标",
+      "priority": "P0",
+      "ok": true,
+      "files": 8,
+      "checks": []
+    },
+    {
+      "id": "C07",
+      "name": "订单卡框/选中态",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "C08",
+      "name": "改炉卡框/选中态",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "C09",
+      "name": "图鉴格/套装卡",
+      "priority": "P0",
+      "ok": true,
+      "files": 12,
+      "checks": []
+    },
+    {
+      "id": "D01",
+      "name": "明亮战斗背景",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "D02",
+      "name": "Boss核心背景",
+      "priority": "P0",
+      "ok": true,
+      "files": 3,
+      "checks": []
+    },
+    {
+      "id": "D03",
+      "name": "店铺/城镇背景",
+      "priority": "P0",
+      "ok": true,
+      "files": 6,
+      "checks": []
+    },
+    {
+      "id": "E01",
+      "name": "器物图标×5",
+      "priority": "P0",
+      "ok": true,
+      "files": 10,
+      "checks": []
+    },
+    {
+      "id": "E02",
+      "name": "顾客头像×8",
+      "priority": "P0",
+      "ok": true,
+      "files": 16,
+      "checks": []
+    },
+    {
+      "id": "E03",
+      "name": "炉具图标×4",
+      "priority": "P0",
+      "ok": true,
+      "files": 8,
+      "checks": []
+    },
+    {
+      "id": "E04",
+      "name": "改炉卡图标×4",
+      "priority": "P0",
+      "ok": true,
+      "files": 8,
+      "checks": []
+    },
+    {
+      "id": "F01",
+      "name": "碰撞/锤击音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F02",
+      "name": "料砖破碎音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F03",
+      "name": "夹灰开裂音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F04",
+      "name": "火眼爆点音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F05",
+      "name": "回弹金属音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F06",
+      "name": "核心受击音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F07",
+      "name": "核心击破音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F08",
+      "name": "白热超载音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F09",
+      "name": "UI点击音",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "F10",
+      "name": "战斗BGM",
+      "priority": "P0",
+      "ok": true,
+      "files": 2,
+      "checks": []
+    },
+    {
+      "id": "G01",
+      "name": "字体子集更新",
+      "priority": "P0",
+      "ok": true,
+      "files": 4,
+      "checks": []
+    }
+  ]
+}

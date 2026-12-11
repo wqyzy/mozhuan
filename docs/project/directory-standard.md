@@ -3,7 +3,7 @@ title: 目录与文件归属规范
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-11
 source: 项目内部
 tags: [directory, standard]
 ---
@@ -15,7 +15,7 @@ tags: [directory, standard]
 只允许以下全局文件和功能目录：
 
 - 文件：AGENTS.md、README.md、CLAUDE.md、GEMINI.md、.gitignore
-- 目录：.workbuddy/、.trae/、docs/、deep-research-reports/、game/、魔砖/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/
+- 目录：.agents/、.workbuddy/、.trae/、docs/、deep-research-reports/、game/、魔砖/、assets-source/、builds/、scripts/、tests/、tools/、_temp/、_archive/、log/
 
 ## 外部工作树
 
@@ -28,6 +28,8 @@ tags: [directory, standard]
 | 目录 | 存放内容 | 禁止存放 |
 |---|---|---|
 | docs/project | 比赛、流程、技术栈、路线、决策、风险、项目评审 | 原始大文件、构建产物 |
+| .agents | 已登记的工具工作树与隔离开发目录 | 未登记工作树、正式交付物 |
+| log | 运行日志与诊断输出 | 正式验收证据、提交材料 |
 | docs/project/reviews | 项目级评审计划、独立审查与裁决 | 临时截图、未归档草稿 |
 | docs/design | GDD、玩法、关卡、经济、UI/UX | 未授权素材、临时截图 |
 | docs/design/game-design | 核心玩法与体验的版本包 | 具体剧情文本 |

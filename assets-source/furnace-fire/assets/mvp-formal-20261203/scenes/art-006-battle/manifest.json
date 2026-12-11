@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "seed": 20261203006,
+  "model": "sensenova-u1.6-lite",
+  "aspectRatio": "9:16",
+  "imageSize": "2k",
+  "nativeGrid": [
+    360,
+    640
+  ],
+  "paletteColors": 96,
+  "upscale": "nearest 2x",
+  "outputSize": [
+    720,
+    1280
+  ],
+  "promptFile": "assets-source\\furnace-fire\\assets\\mvp-formal-20261203\\prompts\\art-006-battle.txt",
+  "negativePromptFile": null,
+  "rawImageInput": null,
+  "assets": [
+    {
+      "path": "source\\raw-raster.png",
+      "bytes": 4485130,
+      "sha256": "d19c6efc2861bcb331bafea9b5174f50d0c4ffc1c09d3baeb03deb26179bbe30",
+      "dimensions": {
+        "width": 1536,
+        "height": 2752
+      }
+    },
+    {
+      "path": "source\\native-pixel.png",
+      "bytes": 148651,
+      "sha256": "687135804698501893108ed990173996991fadafd440aa3b333bb0b7fe97c8a1",
+      "dimensions": {
+        "width": 360,
+        "height": 640
+      }
+    },
+    {
+      "path": "exports\\scene.png",
+      "bytes": 185380,
+      "sha256": "1150e2b6f6a50a019c710e20f2aec262e15bd98e9f1d8c235c862c872afb2db7",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "path": "exports\\scene.jpg",
+      "bytes": 231450,
+      "sha256": "47af3124f7f9d6cfb10f308a051d3e07d27e12f4b3886cd8a785f17f26d8b8c6",
+      "dimensions": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "path": "previews\\pipeline-preview.png",
+      "bytes": 343608,
+      "sha256": "830dc7c332baa14dd9e5a8074731f4a6584abf48a4302e7110d0b69ff5d0e86a",
+      "dimensions": {
+        "width": 1160,
+        "height": 560
+      }
+    }
+  ]
+}

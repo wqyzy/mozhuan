@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "B06",
+  "name": "终结慢镜特效",
+  "seed": 20261208,
+  "nativeSize": [
+    128,
+    128
+  ],
+  "frameSize": [
+    512,
+    512
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "sheet": "B06/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "炉纹环收拢_A",
+      "durationMs": 100,
+      "file": "B06/frames/frame_00_炉纹环收拢_A.png",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "seed": 20261208
+    },
+    {
+      "index": 1,
+      "label": "炉纹环收拢_B",
+      "durationMs": 100,
+      "file": "B06/frames/frame_01_炉纹环收拢_B.png",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "seed": 20262217
+    },
+    {
+      "index": 2,
+      "label": "炉纹环收拢_C",
+      "durationMs": 100,
+      "file": "B06/frames/frame_02_炉纹环收拢_C.png",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "seed": 20263226
+    },
+    {
+      "index": 3,
+      "label": "收光",
+      "durationMs": 100,
+      "file": "B06/frames/frame_03_收光.png",
+      "rect": [
+        1536,
+        0,
+        512,
+        512
+      ],
+      "seed": 20264235
+    },
+    {
+      "index": 4,
+      "label": "白热爆闪",
+      "durationMs": 100,
+      "file": "B06/frames/frame_04_白热爆闪.png",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "seed": 20265244
+    },
+    {
+      "index": 5,
+      "label": "碎片悬停_A",
+      "durationMs": 100,
+      "file": "B06/frames/frame_05_碎片悬停_A.png",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "seed": 20266253
+    },
+    {
+      "index": 6,
+      "label": "碎片悬停_B",
+      "durationMs": 100,
+      "file": "B06/frames/frame_06_碎片悬停_B.png",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "seed": 20267262
+    },
+    {
+      "index": 7,
+      "label": "碎片悬停_C",
+      "durationMs": 100,
+      "file": "B06/frames/frame_07_碎片悬停_C.png",
+      "rect": [
+        1536,
+        512,
+        512,
+        512
+      ],
+      "seed": 20268271
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

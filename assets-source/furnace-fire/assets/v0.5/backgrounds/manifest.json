@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "version": "v0.5",
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+  "sourceRequest": "D:/ccproject/douyin-minigame-competition-mvp/docs/design/asset-requests/v0.5-asset-request.json",
+  "styleTokens": "style-tokens.json",
+  "items": [
+    {
+      "id": "D01",
+      "name": "明亮战斗工坊",
+      "files": [
+        {
+          "file": "d01-native.png",
+          "dimensions": [
+            540,
+            960
+          ],
+          "bytes": 381893,
+          "sha256": "087e687f194e9d278166add8f737c3916f4e070c88b3821f4d83859b3fc29d5d"
+        },
+        {
+          "file": "d01-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 428285,
+          "sha256": "6c958c229c0003c091e106f058a824eaaa2a4dbfa7a5e0af97e2e2b6abaa0c16"
+        },
+        {
+          "file": "d01-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 487038,
+          "sha256": "ba364ac296941940826bef3eced5bb8cba99d80ea3de9127e46424c3ac548463"
+        }
+      ],
+      "dimensions": {
+        "native": [
+          540,
+          960
+        ],
+        "engine": [
+          720,
+          1280
+        ]
+      },
+      "bytes": 1297216,
+      "sha256": "5ffda8fcfcc6ecf8c10dbc64703b46eb303431c31e6d975f0ad8c0f5c581e4f6",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "provenance": {
+        "method": "sensenova-u1.6-lite + 96-color pixel normalization",
+        "source": "d01/source/native-pixel.png",
+        "seed": 20261202,
+        "model": "sensenova-u1.6-lite",
+        "generationSucceeded": true
+      }
+    },
+    {
+      "id": "D02",
+      "name": "炉心大厅",
+      "files": [
+        {
+          "file": "d02-native.png",
+          "dimensions": [
+            540,
+            960
+          ],
+          "bytes": 251528,
+          "sha256": "d58a7936befc1d3ac44216219125d79a56f8bc4af5d743cfc506052cbb01dedf"
+        },
+        {
+          "file": "d02-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 285190,
+          "sha256": "097054abd13166b994386308502a3fe079a51b1c3e249f6bd98d28c1ccee60f8"
+        },
+        {
+          "file": "d02-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 346216,
+          "sha256": "24ca089f244e2920cbe2688d7e48614e773915af32d3b7215f79495bb773b9f0"
+        }
+      ],
+      "dimensions": {
+        "native": [
+          540,
+          960
+        ],
+        "engine": [
+          720,
+          1280
+        ]
+      },
+      "bytes": 882934,
+      "sha256": "5dc9f482ec3725fa4285df4dfb409ae9e08eba5cf98e0ceadc9947ec27fb244d",
+      "seed": 20261203,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "provenance": {
+        "method": "sensenova-u1.6-lite + 96-color pixel normalization",
+        "source": "d02/source/native-pixel.png",
+        "seed": 20261203,
+        "model": "sensenova-u1.6-lite",
+        "generationSucceeded": true
+      }
+    },
+    {
+      "id": "D03",
+      "name": "店铺/城镇背景（2张）",
+      "files": [
+        {
+          "file": "d03-shop-native.png",
+          "dimensions": [
+            540,
+            960
+          ],
+          "bytes": 678909,
+          "sha256": "75b8758cec857856e1600ef0d37e3caa514a2ff733d2cf4a9538488c3bd447ce"
+        },
+        {
+          "file": "d03-shop-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 754457,
+          "sha256": "08481ea5a6e8319538ae94f4be695c970518398eb58feab6f6aa16807a735e52"
+        },
+        {
+          "file": "d03-shop-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 761061,
+          "sha256": "eaaf04bc3644b16357d377b6c4ba8d99c8dd2ab300117d03af2c0d9229f6ab3b"
+        },
+        {
+          "file": "d03-town-native.png",
+          "dimensions": [
+            540,
+            960
+          ],
+          "bytes": 797474,
+          "sha256": "4cf84c7f4ed0f068a26fa94af419dc826e8201d2bfce2bbf6b1606f287b0c0c2"
+        },
+        {
+          "file": "d03-town-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 871995,
+          "sha256": "0b718f972043ea06075c7f0ce03509c0b1ab05f9270d873d88dbd75c05572787"
+        },
+        {
+          "file": "d03-town-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "bytes": 756513,
+          "sha256": "04a793915837b61dbbb110e41afe7c154d4d1eac7b9fdcaba316f98b964956c6"
+        }
+      ],
+      "dimensions": {
+        "native": [
+          540,
+          960
+        ],
+        "engine": [
+          720,
+          1280
+        ]
+      },
+      "bytes": 4620409,
+      "sha256": "abb31d8cb7a3850f65a8a9232c90f843ef2e5e6f0a164588d18da1a9301929ed",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "provenance": {
+        "d03-shop": {
+          "method": "MVP worktree JPEG resampled to 540x960 and quantized to 96 colors",
+          "source": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\resources\\p0\\backgrounds\\bg_shop_bright.jpg",
+          "sourceSha256": "50082e19e6fbad5a47b1d567ed304a1b03bf32ab4be44e5014c4be724196338e",
+          "seed": 20261204,
+          "styleReview": "bright ancient Chinese pastoral pixel town/shop; palette compatible"
+        },
+        "d03-town": {
+          "method": "MVP worktree JPEG resampled to 540x960 and quantized to 96 colors",
+          "source": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\resources\\p0\\backgrounds\\bg_town_bright.jpg",
+          "sourceSha256": "2e8c48c3cc92a5cee0cfee9c8fb4696a5f86c5da59301866b7afde357239e860",
+          "seed": 20261202,
+          "styleReview": "bright ancient Chinese pastoral pixel town/shop; palette compatible"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "d01",
+        "nativeSize": [
+          540,
+          960
+        ],
+        "engineSize": [
+          720,
+          1280
+        ],
+        "colors": 96,
+        "meanBrightness": 168.11,
+        "opaque": true,
+        "nearestExport": true,
+        "centerStdDev": 6.22,
+        "centerLowNoise": true,
+        "pass": true
+      },
+      {
+        "id": "d02",
+        "nativeSize": [
+          540,
+          960
+        ],
+        "engineSize": [
+          720,
+          1280
+        ],
+        "colors": 96,
+        "meanBrightness": 176.25,
+        "opaque": true,
+        "nearestExport": true,
+        "centerStdDev": 0.46,
+        "centerLowNoise": true,
+        "pass": true
+      },
+      {
+        "id": "d03-shop",
+        "nativeSize": [
+          540,
+          960
+        ],
+        "engineSize": [
+          720,
+          1280
+        ],
+        "colors": 96,
+        "meanBrightness": 108.83,
+        "opaque": true,
+        "nearestExport": true,
+        "centerStdDev": 58.86,
+        "centerLowNoise": true,
+        "pass": true
+      },
+      {
+        "id": "d03-town",
+        "nativeSize": [
+          540,
+          960
+        ],
+        "engineSize": [
+          720,
+          1280
+        ],
+        "colors": 96,
+        "meanBrightness": 139.41,
+        "opaque": true,
+        "nearestExport": true,
+        "centerStdDev": 52.97,
+        "centerLowNoise": true,
+        "pass": true
+      }
+    ]
+  },
+  "provenance": {
+    "d01": {
+      "method": "sensenova-u1.6-lite + 96-color pixel normalization",
+      "source": "d01/source/native-pixel.png",
+      "seed": 20261202,
+      "model": "sensenova-u1.6-lite",
+      "generationSucceeded": true
+    },
+    "d02": {
+      "method": "sensenova-u1.6-lite + 96-color pixel normalization",
+      "source": "d02/source/native-pixel.png",
+      "seed": 20261203,
+      "model": "sensenova-u1.6-lite",
+      "generationSucceeded": true
+    }
+  },
+  "contactSheet": "contact-sheet.png",
+  "reviewSizes": [
+    270,
+    180
+  ],
+  "generationNotes": [
+    "D02 initial parallel request returned HTTP 429; sequential retry succeeded."
+  ],
+  "manualVisualReview": {
+    "pass": true,
+    "evidence": "contact-sheet.png",
+    "checks": [
+      "bright-first",
+      "D01/D02 central playfield low-noise",
+      "edge furnace/lantern/garden framing",
+      "D03 style compatible"
+    ]
+  }
+}

@@ -1,0 +1,722 @@
+<!doctype html><meta charset="utf-8"><title>C P0 content review</title><style>body{margin:0;background:#151918;color:#EEE2C8;font:14px sans-serif;display:grid;grid-template-columns:repeat(6,180px);gap:14px;padding:20px}figure{margin:0;text-align:center}figure div{height:210px;display:flex;align-items:center;justify-content:center;background:#242B29;border:1px solid #675338}svg{max-width:160px;max-height:190px}figcaption{margin-top:6px}</style><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)" transform="rotate(-34 64 64)">
+ <path d="M60 47h13l-2 66q-4 8-9 0z" fill="url(#wood)" stroke="#201711" stroke-width="1.5"/>
+ <path d="M64 53l1 57M69 55l-1 51" stroke="#B0875C" stroke-width="1" opacity=".38"/>
+ <path d="M55 72h20v5H55zM56 94h18v4H56z" fill="#2B2D2C" stroke="#8B724D" stroke-width="1"/>
+ <path d="M26 24h71q7 0 7 7v19q0 6-6 6H26q-6 0-6-6V31q0-7 6-7z" fill="url(#iron)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M22 31h7v24h-7zM97 31h7v24h-7z" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="1.5"/>
+ <path d="M30 28h60" stroke="#A7A18A" stroke-width="1.6" opacity=".6"/>
+ <path d="M31 55h56" stroke="#070A09" stroke-width="2"/>
+ <circle cx="34" cy="41" r="3" fill="url(#brass)"/><circle cx="92" cy="41" r="3" fill="url(#brass)"/>
+ <path d="M40 35h15M72 47h14" stroke="#C1B99D" stroke-width=".8" opacity=".35"/>
+</g>
+</svg>
+</div><figcaption>fenguangchui · 分光锤</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)" transform="rotate(31 64 64)">
+ <path d="M59 44h11l-1 66q-4 8-9 0z" fill="url(#wood)" stroke="#241810" stroke-width="1.5"/>
+ <path d="M61 55h7M60.5 65h8M61 75h7M61.5 85h6M62 95h5" stroke="#B78D5B" stroke-width="1" opacity=".55"/>
+ <path d="M56 40h18v13H56z" fill="url(#brass)" stroke="#4B321E" stroke-width="1.3"/>
+ <path d="M59 43h12M59 49h12" stroke="#F0D49B" stroke-width=".8" opacity=".7"/>
+ <path d="M61 40V15h6v25z" fill="url(#iron)" stroke="#111514" stroke-width="1.2"/>
+ <path d="M61.5 16h5v4h-5z" fill="url(#brass)"/>
+ <path d="M64 19v17" stroke="#D7AD70" stroke-width="1.1"/>
+ <path d="M72 47l6-13-8-3" fill="none" stroke="#8E6B42" stroke-width="2"/>
+ <path d="M80 17l6 7-9 18-6-7z" fill="url(#iron2)" stroke="#141817" stroke-width="1.2"/>
+ <path d="M74 25l7 4" stroke="#C39557" stroke-width="1"/>
+</g>
+</svg>
+</div><figcaption>cuojinzhan · 错金錾</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M20 37l50-14 40 14-49 17z" fill="#4E5C55" stroke="#161D1A" stroke-width="1.6"/>
+ <path d="M20 37l41 17v57L20 91z" fill="url(#brick)" stroke="#18211E" stroke-width="1.7"/>
+ <path d="M61 54l49-17v54l-49 20z" fill="#26332F" stroke="#131B19" stroke-width="1.7"/>
+ <path d="M30 53l20 8v25l-20-8z" fill="#121A18" stroke="#7E7259" stroke-width="2"/>
+ <path d="M35 59l10 4v12l-10-4z" fill="#090E0D"/>
+ <path d="M70 65l28-10v21l-28 11z" fill="#121A18" stroke="#7E7259" stroke-width="2"/>
+ <path d="M76 69l16-6v8l-16 6z" fill="#090E0D"/>
+ <path d="M24 43l33 14M65 59l41-15" stroke="#758078" opacity=".4"/>
+ <path d="M43 22l18-5 18 5-17 6z" fill="url(#brass)" stroke="#5A3D24" stroke-width="1"/>
+ <path d="M47 21l11 3 7-3" fill="none" stroke="#F2D59C" stroke-width="1"/>
+ <circle cx="27" cy="82" r="2" fill="url(#brass)"/><circle cx="98" cy="82" r="2" fill="url(#brass)"/>
+ <path d="M21 91l39 17 50-20" fill="none" stroke="#111816" stroke-width="2"/>
+</g>
+</svg>
+</div><figcaption>guanmo · 官模</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)" transform="translate(-5 0) scale(.96 1)">
+ <path d="M27 47l50-13 28 14-52 17z" fill="#705238" stroke="#241911" stroke-width="1.7"/>
+ <path d="M27 47l26 18v42L27 87z" fill="url(#wood)" stroke="#241911" stroke-width="1.7"/>
+ <path d="M53 65l52-17v42L53 107z" fill="#3A2A20" stroke="#1D130E" stroke-width="1.7"/>
+ <path d="M30 53l18 12M29 60l18 12M28 68l18 12M28 76l18 12" stroke="#9B714A" opacity=".28"/>
+ <path d="M61 71l38-12v21L61 93z" fill="#181B19" stroke="#9D784D" stroke-width="2"/>
+ <path d="M67 74l25-8M67 80l25-8M67 86l25-8" stroke="#6F573D" stroke-width="1"/>
+ <path d="M105 48l15-6 4 9-16 7z" fill="url(#iron)" stroke="#111514" stroke-width="1.3"/>
+ <path d="M119 43q11 1 7 8l-7 1z" fill="#5C5B50" stroke="#1A1D1B" stroke-width="1"/>
+ <path d="M37 42l15-4 7 6-16 5z" fill="url(#iron2)" stroke="#121615" stroke-width="1.2"/>
+ <path d="M39 38L24 18" stroke="#6B4D32" stroke-width="5" stroke-linecap="round"/>
+ <path d="M22 18l-5-8 12 1z" fill="url(#wood)" stroke="#2A1B11" stroke-width="1"/>
+ <path d="M57 55l45-14" stroke="#BA9162" opacity=".45"/>
+ <circle cx="59" cy="100" r="2" fill="url(#brass)"/>
+</g>
+</svg>
+</div><figcaption>fengxiang · 风箱</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <ellipse cx="64" cy="131" rx="42" ry="8" fill="#0D0F10" opacity=".65"/>
+ <path d="M28 100l11-22 20 5 10-18 20 12-3 24 15 12-25 14H43z" fill="#171817" stroke="#383B36" stroke-width="2"/>
+ <path d="M42 92l13-14 15 11-8 16zM68 83l15 7-4 17-15-5z" fill="#2B2D2C" stroke="#56574C" stroke-width="1.3"/>
+ <path d="M50 94l8-8M73 91l7 3M38 107l12 6M83 113l8-8" stroke="#A84A3A" stroke-width="2" opacity=".65"/>
+ <path d="M47 83q-8-13 2-20-2 8 4 9-2-13 7-18-3 12 3 16 1-8 8-9-6 9-2 17 4-5 9-3-8 8-18 8z" fill="url(#ember)"/>
+ <path d="M89 56L57 113M81 50l17 9M72 65l16 9" stroke="url(#iron)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M91 55l8 4M82 69l8 4" stroke="#B6AA8B" stroke-width="1.2" opacity=".55"/>
+ <path d="M89 112l6 7" stroke="url(#wood)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="35" cy="53" r="2" fill="#F2A33A"/><circle cx="99" cy="34" r="1.6" fill="#FFE2A3"/><circle cx="31" cy="73" r="1.2" fill="#F2A33A"/>
+</g>
+</svg>
+</div><figcaption>tiantan · 添一把炭</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M35 42q28-18 55 0l-8 42q-20 15-39 0z" fill="url(#iron2)" stroke="#101413" stroke-width="2"/>
+ <path d="M38 45q25-14 49 0" fill="none" stroke="#9A9683" stroke-width="1.4" opacity=".55"/>
+ <path d="M62 40l3-20" stroke="url(#wood)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M67 22l13 2" stroke="#8B6A46" stroke-width="2"/>
+ <path d="M42 77q-8 22 5 35" fill="none" stroke="url(#iron)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M47 110q15 14 32-2" fill="none" stroke="url(#brass)" stroke-width="4"/>
+ <path d="M55 78q8-6 17 0l-2 15q-6 8-13 0z" fill="url(#water)" stroke="#D5EFEB" stroke-width="1"/>
+ <path d="M72 82q10 13 4 26-7 9-15 1 8-2 8-9-1-8 3-18z" fill="url(#water)" opacity=".95"/>
+ <path d="M86 111q6 9 1 17" fill="none" stroke="url(#water)" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="64" cy="137" rx="33" ry="6" fill="#9CC7C9" opacity=".16"/>
+ <circle cx="81" cy="61" r="2" fill="#9CC7C9"/><circle cx="31" cy="105" r="1.5" fill="#9CC7C9"/>
+</g>
+</svg>
+</div><figcaption>huanshui · 换一勺水</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <ellipse cx="64" cy="137" rx="41" ry="7" fill="#0D0F10" opacity=".6"/>
+ <path d="M24 95l44-17 37 17-38 20z" fill="#4B4336" stroke="#171817" stroke-width="1.5"/>
+ <path d="M24 95l43 20v17l-43-20z" fill="#2B2D2C" stroke="#121615" stroke-width="1.5"/>
+ <path d="M67 115l38-20v17l-38 20z" fill="#1C211F" stroke="#111514" stroke-width="1.5"/>
+ <path d="M35 84l34-13 27 12-33 16z" fill="#6D5A43" stroke="#2B2118" stroke-width="1.5"/>
+ <path d="M39 82l29-11 22 10-28 12z" fill="#8A7152"/>
+ <path d="M50 73l17-6 14 6-17 7z" fill="#A88B63"/>
+ <path d="M31 69l23-8M75 63l21 7M41 92l17 8M78 99l16-8" stroke="#171817" stroke-width="3" stroke-linecap="round"/>
+ <path d="M37 55q-4-8 3-12-1 6 4 6 0-9 8-11-3 8 2 12 5-4 8 0-6 6-15 5z" fill="url(#water)" opacity=".8"/>
+ <path d="M64 46q-5-10 3-15-1 7 5 8 1-11 10-13-4 10 3 15 7-5 10 1-8 7-18 4z" fill="#D5E7DF" opacity=".42" filter="url(#soft)"/>
+ <path d="M27 107l34 15M76 113l21-11" stroke="#B7894E" stroke-width="1.2" opacity=".55"/>
+</g>
+</svg>
+</div><figcaption>fenglu · 封这一炉</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)" transform="translate(0 -10)">
+ <path d="M18 86q12-24 34-22l15 11-7 27-29 5z" fill="#3A2A20" stroke="#17120E" stroke-width="1.7"/>
+ <path d="M24 83l21-11 13 8-7 16-22 4z" fill="#A87A58"/>
+ <path d="M46 76q11-6 18 2l-3 17q-11 7-18-2z" fill="#C69670"/>
+ <path d="M62 78l19-15" stroke="#C69670" stroke-width="10" stroke-linecap="round"/>
+ <path d="M78 65l9-9" stroke="#E0B878" stroke-width="2" opacity=".5"/>
+ <path d="M105 88q-10-25-31-25l-16 10 6 28 30 7z" fill="#2A3532" stroke="#111816" stroke-width="1.7"/>
+ <path d="M98 85l-19-12-14 9 6 17 23 5z" fill="#9C755C"/>
+ <path d="M79 77q-10-6-18 1l3 18q11 7 18-1z" fill="#BB8D69"/>
+ <path d="M63 77L44 61" stroke="#BB8D69" stroke-width="10" stroke-linecap="round"/>
+ <path d="M46 62l-9-8" stroke="#D9B07E" stroke-width="2" opacity=".5"/>
+ <path d="M47 58L76 110M80 58L50 111" stroke="url(#iron)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M43 57l9 5M75 55l9 5" stroke="#A8A18A" stroke-width="1.4"/>
+ <path d="M62 98l7-13 8 13" fill="url(#brass)" stroke="#6D4827" stroke-width="1.2"/>
+ <path d="M56 116q10 6 19-1" fill="none" stroke="#B7894E" stroke-width="1.2" opacity=".5"/>
+</g>
+</svg>
+</div><figcaption>qingbangshou · 请帮手</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M114 30h27v52c0 25 18 37 44 37 30 0 47 18 47 42 0 31-25 51-59 51-31 0-52-17-59-43" fill="none" stroke="#0B0E0D" stroke-width="22" stroke-linecap="round"/>
+ <path d="M114 30h27v52c0 25 18 37 44 37 30 0 47 18 47 42 0 31-25 51-59 51-31 0-52-17-59-43" fill="none" stroke="url(#iron)" stroke-width="17" stroke-linecap="round"/>
+ <path d="M120 36h14v49c0 30 21 42 48 42 24 0 37 14 37 33 0 23-18 39-46 39" fill="none" stroke="#A9A28C" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>
+ <path d="M93 211h54q6 0 6 6v9q0 6-6 6H93q-6 0-6-6v-9q0-6 6-6z" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M96 216h46" stroke="#B8AD91" stroke-width="1.6" opacity=".45"/>
+ <path d="M110 48h35v12h-35z" fill="url(#brass)" stroke="#49321E" stroke-width="1.5"/>
+ <path d="M115 52h25" stroke="#F0D49B" stroke-width="1.2" opacity=".7"/>
+ <circle cx="125" cy="71" r="3" fill="url(#brass)"/>
+ <path d="M173 142q16 4 20 16" fill="none" stroke="#5B5C52" stroke-width="2"/>
+</g>
+</svg>
+</div><figcaption>denggou · 灯钩</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M118 27h20v166h-20z" fill="url(#iron)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M123 34v147" stroke="#A8A08A" stroke-width="1.8" opacity=".45"/>
+ <path d="M66 196q59-17 124 0l17 16H49z" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="2.4"/>
+ <path d="M63 202q55-12 118 0" fill="none" stroke="#A69D86" stroke-width="1.8" opacity=".45"/>
+ <path d="M73 211h110" stroke="#070A09" stroke-width="2"/>
+ <path d="M126 62h69q8 0 8 8v8q0 7-7 7h-70z" fill="url(#iron)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M191 67q33 0 33 22t-33 22" fill="none" stroke="url(#iron)" stroke-width="8"/>
+ <path d="M195 70q24 1 24 19t-24 19" fill="none" stroke="#A69D86" stroke-width="1.4" opacity=".55"/>
+ <path d="M60 110h66q8 0 8 8v7q0 7-7 7H60z" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M62 94q-27 0-27 24t27 24" fill="none" stroke="url(#iron)" stroke-width="8"/>
+ <path d="M59 98q-20 1-20 20t20 20" fill="none" stroke="#A69D86" stroke-width="1.3" opacity=".5"/>
+ <circle cx="128" cy="52" r="9" fill="url(#brass)" stroke="#49321E" stroke-width="1.4"/>
+ <path d="M119 190h18v12h-18z" fill="url(#brass)" stroke="#49321E" stroke-width="1.2"/>
+</g>
+</svg>
+</div><figcaption>dengjia · 灯架</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <ellipse cx="128" cy="91" rx="85" ry="32" fill="none" stroke="#0B0E0D" stroke-width="17"/>
+ <ellipse cx="128" cy="91" rx="85" ry="32" fill="none" stroke="url(#iron)" stroke-width="12"/>
+ <path d="M53 80q8-28 75-28t75 28" fill="none" stroke="#B3AC95" stroke-width="2" opacity=".5"/>
+ <path d="M60 108l-11 74M196 108l11 74" stroke="#0B0E0D" stroke-width="12" stroke-linecap="round"/>
+ <path d="M60 108l-11 74M196 108l11 74" stroke="url(#iron)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M61 112l-9 61M195 112l9 61" stroke="#AAA28A" stroke-width="1.3" opacity=".45"/>
+ <path d="M49 180q-2 16 12 19h20q9-4 5-14M207 180q2 16-12 19h-20q-9-4-5-14" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M105 59h46v15h-46z" fill="url(#brass)" stroke="#4B331E" stroke-width="1.5"/>
+ <path d="M115 64h26" stroke="#F0D49B" stroke-width="1.3" opacity=".75"/>
+ <path d="M128 46V31" stroke="url(#iron)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="128" cy="28" r="7" fill="url(#brass)" stroke="#4B331E" stroke-width="1.2"/>
+ <path d="M96 99l10 26M160 99l-10 26" stroke="#5D5E54" stroke-width="2"/>
+</g>
+</svg>
+</div><figcaption>dengzhaotuo · 灯罩托</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M54 65l112-20 39 42-21 76-100 37-49-56z" fill="url(#iron)" stroke="#0B0E0D" stroke-width="3"/>
+ <path d="M54 65l74 17 77-37-39 42-21 76-100 37z" fill="#454740" opacity=".58"/>
+ <path d="M54 65q20 45 91 57 36 6 60 41-57 42-151 37-29-61 0-135z" fill="#2B2D2C" stroke="#101413" stroke-width="2"/>
+ <path d="M35 200q49 29 149-32" fill="none" stroke="#B3AC95" stroke-width="3" opacity=".7"/>
+ <path d="M52 70q49 11 113-20" fill="none" stroke="#C3BBA3" stroke-width="2" opacity=".55"/>
+ <path d="M71 96q33 18 80 7" fill="none" stroke="#111615" stroke-width="2"/>
+ <path d="M103 123q24 5 43-1" fill="none" stroke="#111615" stroke-width="2"/>
+ <path d="M115 52l35 19-15 28-34-17z" fill="url(#iron2)" stroke="#0B0E0D" stroke-width="2"/>
+ <path d="M123 60l18 10-8 14-18-9z" fill="#121716" stroke="#8D7B5B" stroke-width="1.5"/>
+ <circle cx="75" cy="157" r="5" fill="url(#brass)" stroke="#4B331E" stroke-width="1.2"/>
+ <path d="M90 180l20 7M139 174l18-7" stroke="#7F7C6C" stroke-width="1.4" opacity=".5"/>
+</g>
+</svg>
+</div><figcaption>lihua · 犁铧</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><defs>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs>
+<g filter="url(#shadow)">
+ <path d="M117 32q11-13 22 0v17h-22z" fill="url(#brass)" stroke="#4E341E" stroke-width="2"/>
+ <path d="M106 48h44v11h-44z" fill="url(#brass)" stroke="#4E341E" stroke-width="1.5"/>
+ <path d="M73 93q6-42 55-42t55 42l24 82q-36 30-158 0z" fill="url(#copper)" stroke="#322116" stroke-width="3"/>
+ <path d="M82 92q5-33 46-33t46 33" fill="none" stroke="#F0C58A" stroke-width="2" opacity=".5"/>
+ <path d="M73 134q55 24 110 0M67 156q61 27 122 0M65 174q63 28 126 0" fill="none" stroke="#5F3925" stroke-width="2"/>
+ <path d="M64 168q64 29 128 0l13 23q-37 26-77 26t-77-26z" fill="url(#brass)" stroke="#422C1B" stroke-width="2"/>
+ <path d="M78 187q50 19 100 0" fill="none" stroke="#F0D49B" stroke-width="1.7" opacity=".65"/>
+ <path d="M114 209h28v10h-28z" fill="#6F4828" stroke="#322116" stroke-width="1.5"/>
+ <circle cx="128" cy="222" r="9" fill="url(#brass)" stroke="#4E341E" stroke-width="1.5"/>
+ <path d="M103 82q10 10 8 25M153 82q-10 10-8 25" fill="none" stroke="#E3B87C" stroke-width="1.5" opacity=".45"/>
+ <path d="M96 122q8-12 18-15M160 122q-8-12-18-15" fill="none" stroke="#4A8B7C" stroke-width="3" opacity=".45"/>
+ <circle cx="101" cy="145" r="3" fill="#5E917F" opacity=".6"/><circle cx="155" cy="151" r="2" fill="#5E917F" opacity=".5"/>
+</g>
+</svg>
+</div><figcaption>xiaotongzhong · 小铜钟</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#33403A" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#3A2A20" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#6E4C35" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#C89B77"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#8D6049" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#C89B77" stroke="#2A211A" stroke-width="1.2"/>
+ <path d="M38 52q-8-24 7-32 15-12 37-3 18 8 8 35l-5-17q-16 7-33-3-9 9-9 23z" fill="#292721"/>
+ <path d="M43 50q4-16 18-17" fill="none" stroke="#C9B18A" stroke-width="1.2" opacity=".35"/>
+ <path d="M40 58q-7-4-6 5 1 8 8 6M88 58q7-4 6 5-1 8-8 6" fill="#C89B77" stroke="#2A211A" stroke-width="1"/>
+ 
+ <path d="M45 55q7-4 14 0M71 55q7-4 14 0" fill="none" stroke="#3C2C22" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M49 59q3 3 6 0M73 59q3 3 6 0" fill="none" stroke="#241B17" stroke-width="1.4"/>
+ <path d="M64 59l-3 11h5" fill="none" stroke="#8B5E47" stroke-width="1.2"/>
+ <path d="M55 76q9 5 18-1" fill="none" stroke="#7B3F37" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M43 72l5 2M81 72l-5 2M48 82l5 1M76 82l-5 1" stroke="#A96F58" stroke-width="1" opacity=".6"/>
+ <path d="M39 36q4-17 25-18 23 0 27 18-17-6-27-3-12-2-25 3z" fill="#292721"/>
+ <circle cx="39" cy="70" r="2.2" fill="#B7894E"/><circle cx="89" cy="70" r="2.2" fill="#B7894E"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>cui · 崔婶</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#273839" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#2A3532" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#7C5B3D" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#D4AA88"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#9A7057" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#D4AA88" stroke="#2A211A" stroke-width="1.2"/>
+ <path d="M38 52q-8-24 7-32 15-12 37-3 18 8 8 35l-5-17q-16 7-33-3-9 9-9 23z" fill="#24201E"/>
+ <path d="M43 50q4-16 18-17" fill="none" stroke="#C9B18A" stroke-width="1.2" opacity=".35"/>
+ <path d="M40 58q-7-4-6 5 1 8 8 6M88 58q7-4 6 5-1 8-8 6" fill="#D4AA88" stroke="#2A211A" stroke-width="1"/>
+ 
+ <path d="M45 55q7-5 14-1M71 54q7-4 14 1" fill="none" stroke="#382820" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M49 60q3 4 7 0M73 60q3 4 7 0" fill="none" stroke="#251B17" stroke-width="1.4"/>
+ <path d="M64 60l-2 10h4" fill="none" stroke="#A27358" stroke-width="1.1"/>
+ <path d="M55 77q9 5 18-1-2 7-9 7t-9-6z" fill="#8E4A42"/>
+ <path d="M44 44q9-6 17-2M71 42q8-4 15 2" fill="none" stroke="#24201E" stroke-width="1.8"/>
+ <path d="M38 51q-5 23 2 35-9-5-7-18-1-10 5-17M90 51q5 23-2 35 9-5 7-18 1-10-5-17" fill="#24201E"/>
+ <circle cx="87" cy="82" r="2.3" fill="#B7894E"/>
+ <path d="M61 25q-12-11-22-4 7 1 11 8M67 25q12-11 22-4-7 1-11 8" fill="#24201E"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>alu · 阿萝</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#34352E" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#2B2D2C" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#4A4A45" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#B98D6A"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#7E5943" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#B98D6A" stroke="#2A211A" stroke-width="1.2"/>
+ <path d="M38 52q-8-24 7-32 15-12 37-3 18 8 8 35l-5-17q-16 7-33-3-9 9-9 23z" fill="#57564C"/>
+ <path d="M43 50q4-16 18-17" fill="none" stroke="#C9B18A" stroke-width="1.2" opacity=".35"/>
+ <path d="M40 58q-7-4-6 5 1 8 8 6M88 58q7-4 6 5-1 8-8 6" fill="#B98D6A" stroke="#2A211A" stroke-width="1"/>
+ 
+ <path d="M44 54q8-5 16-1M72 53q8-4 16 1" fill="none" stroke="#61594A" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M49 60q3 3 7 0M74 60q3 3 7 0" fill="none" stroke="#211A16" stroke-width="1.5"/>
+ <path d="M64 60l-3 11h6" fill="none" stroke="#815B45" stroke-width="1.3"/>
+ <path d="M54 77q10 3 20-1" fill="none" stroke="#5A3B31" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M44 71l5 6M84 71l-5 6" stroke="#98694E" stroke-width="1"/>
+ <path d="M39 42q5-24 25-24t25 24l-4 11q-11-11-21-11t-21 11z" fill="#57564C"/>
+ <path d="M48 87l16 10 16-10-3 18H51z" fill="#8E8874" opacity=".75"/>
+ <path d="M43 76q7 3 12-1M85 76q-7 3-12-1" fill="none" stroke="#C6B99A" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M54 83q10 4 20 0" fill="none" stroke="#C6B99A" stroke-width="2"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>tongbo · 佟伯</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#263334" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#202B2D" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#3B4A49" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#C49A79"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#886048" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#C49A79" stroke="#2A211A" stroke-width="1.2"/>
+ <path d="M38 52q-8-24 7-32 15-12 37-3 18 8 8 35l-5-17q-16 7-33-3-9 9-9 23z" fill="#1C2221"/>
+ <path d="M43 50q4-16 18-17" fill="none" stroke="#C9B18A" stroke-width="1.2" opacity=".35"/>
+ <path d="M40 58q-7-4-6 5 1 8 8 6M88 58q7-4 6 5-1 8-8 6" fill="#C49A79" stroke="#2A211A" stroke-width="1"/>
+ 
+ <path d="M44 55q8-4 16 0M72 55q8-4 16 0" fill="none" stroke="#2D2720" stroke-width="1.7"/>
+ <path d="M49 60q3 3 7 0M73 60q3 3 7 0" fill="none" stroke="#211A16" stroke-width="1.4"/>
+ <path d="M64 60l-3 11h6" fill="none" stroke="#8A604B" stroke-width="1.2"/>
+ <path d="M56 77q8 2 16 0" fill="none" stroke="#694239" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M37 43q0-25 27-25t27 25l-5-12q-17-8-22-8t-22 8z" fill="#1C2221"/>
+ <path d="M39 31h50v10H39z" fill="#202B2D" stroke="#B7894E" stroke-width="1.2"/>
+ <path d="M58 20h12v13H58z" fill="#202B2D" stroke="#B7894E" stroke-width="1.2"/>
+ <path d="M63 23h2v6h-2z" fill="#B7894E"/>
+ <path d="M44 91l20 20 20-20 8 10-18 28H54L36 101z" fill="#253638" stroke="#111817" stroke-width="1.5"/>
+ <path d="M64 112v17" stroke="#B7894E" stroke-width="1.4"/>
+ <circle cx="64" cy="113" r="3" fill="url(#brass)"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>zhishi · 钟楼执事</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#3A332A" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#3A2A20" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#8A5C3B" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#C69A77"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#8B6049" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#C69A77" stroke="#2A211A" stroke-width="1.2"/>
+ 
+ <path d="M38 49q-2-24 18-30 25-7 34 16l-3 20-5-17q-17 4-30-5-6 8-8 20z" fill="#241D19"/>
+ <circle cx="65" cy="15" r="11" fill="#241D19"/><path d="M57 15q8-7 17 0" fill="none" stroke="#8A5C3B" stroke-width="2"/>
+ <path d="M44 54q7-4 14 0M70 54q7-4 14 0" fill="none" stroke="#3A281F" stroke-width="1.5"/>
+ <path d="M49 60q3 3 6 0M73 60q3 3 6 0" fill="none" stroke="#241B17" stroke-width="1.4"/>
+ <path d="M64 60l-3 11h6" fill="none" stroke="#8A5E47" stroke-width="1.2"/>
+ <path d="M55 77q9 4 18-1" fill="none" stroke="#7B3F37" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M78 46l5 12" stroke="#4B4740" stroke-width="3" opacity=".6"/>
+ <path d="M43 103l21 12 21-12-7 35H50z" fill="#9B7B58" opacity=".65"/>
+ <path d="M51 110h26M50 119h28" stroke="#5E4935" stroke-width="1"/>
+ <circle cx="39" cy="70" r="2" fill="#B7894E"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>npc_ajin · 陶阿烬</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#303C36" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#2A3532" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#596052" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#B98E6B"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#7E5A43" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#B98E6B" stroke="#2A211A" stroke-width="1.2"/>
+ 
+ <path d="M38 48q0-26 26-27t26 27l-4 13q-13-11-22-11t-22 11z" fill="#8B887A"/>
+ <path d="M43 49q6-15 19-16" fill="none" stroke="#C7BFA6" stroke-width="1.2" opacity=".6"/>
+ <path d="M44 56q8-5 16-1M72 55q8-4 16 1" fill="none" stroke="#6F6756" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M49 61q3 3 7 0M74 61q3 3 7 0" fill="none" stroke="#211A16" stroke-width="1.5"/>
+ <path d="M64 61l-3 11h6" fill="none" stroke="#805A45" stroke-width="1.3"/>
+ <path d="M54 78q10 3 20-1" fill="none" stroke="#5A3B31" stroke-width="1.7"/>
+ <path d="M43 72l6 6M85 72l-6 6" stroke="#98694E" stroke-width="1.1"/>
+ <path d="M46 85l18 13 18-13-5 23H51z" fill="#D0C4A5" opacity=".8"/>
+ <path d="M48 91l16 10 16-10" fill="none" stroke="#5C6657" stroke-width="2"/>
+ <path d="M38 42q5-21 25-22 22 0 27 22-17-7-27-6-12-1-25 6z" fill="#5B6657"/>
+ <path d="M39 33h50" stroke="#B7894E" stroke-width="2"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>npc_xinbo · 辛伯</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#303234" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#282D2D" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#4A4640" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#B08A6A"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#755341" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#B08A6A" stroke="#2A211A" stroke-width="1.2"/>
+ 
+ <path d="M38 48q0-25 26-26t26 26l-4 14q-12-10-22-10t-22 10z" fill="#9B988C"/>
+ <path d="M38 51q26-7 52 0v10q-26 8-52 0z" fill="#4A4640" stroke="#201E1B" stroke-width="1.2"/>
+ <path d="M43 55q21-4 42 0" fill="none" stroke="#9A8C73" stroke-width="1" opacity=".55"/>
+ <path d="M64 59l-3 11h6" fill="none" stroke="#77513E" stroke-width="1.3"/>
+ <path d="M54 78q10 2 20-1" fill="none" stroke="#563B31" stroke-width="1.7"/>
+ <path d="M44 72l6 3M84 72l-6 3M46 82l6 1M78 82l-6 1" stroke="#8E634B" stroke-width="1.1"/>
+ <path d="M49 84l15 11 15-11-4 24H53z" fill="#B5AA90" opacity=".7"/>
+ <path d="M55 90l9 8 9-8" fill="none" stroke="#4A4640" stroke-width="2"/>
+ <path d="M38 40q4-18 24-20 20 0 28 20-18-6-28-5-12-1-24 5z" fill="#4A4640"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>npc_louxiazi · 娄瞎子</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#332E28" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#242928" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#4A4238" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#A97C59"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#704A36" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#A97C59" stroke="#2A211A" stroke-width="1.2"/>
+ 
+ <path d="M37 47q0-26 27-27t27 27v13q-12-13-27-13T37 60z" fill="#1D201E"/>
+ <path d="M43 55q8-4 16 0M71 55q8-4 16 0" fill="none" stroke="#2D251F" stroke-width="1.9"/>
+ <path d="M49 61q3 3 7 0M73 61q3 3 7 0" fill="none" stroke="#1E1814" stroke-width="1.5"/>
+ <path d="M64 60l-3 11h6" fill="none" stroke="#704A36" stroke-width="1.3"/>
+ <path d="M53 78q11 3 22-1" fill="none" stroke="#4F342B" stroke-width="1.8"/>
+ <path d="M43 71l6 6M85 71l-6 6" stroke="#845A42" stroke-width="1.1"/>
+ <path d="M40 91q24 12 48 0l8 13-12 29H44l-12-29z" fill="#393A34"/>
+ <path d="M46 95l18 18 18-18" fill="none" stroke="#6F6655" stroke-width="2.2"/>
+ <path d="M38 39q5-20 26-21 21 0 27 21-17-6-27-5-11-1-26 5z" fill="#1D201E"/>
+ <path d="M41 33h46" stroke="#4A4238" stroke-width="3"/>
+ <path d="M76 45l6 10" stroke="#322F2A" stroke-width="3" opacity=".7"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>npc_heisan · 黑三</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img"><defs><clipPath id="portraitClip"><circle cx="64" cy="64" r="61"/></clipPath>
+ <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6B6A60"/><stop offset=".28" stop-color="#353734"/><stop offset=".68" stop-color="#171A19"/><stop offset="1" stop-color="#484940"/></linearGradient>
+ <linearGradient id="iron2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55564F"/><stop offset=".45" stop-color="#242725"/><stop offset="1" stop-color="#101313"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D49B"/><stop offset=".22" stop-color="#C89A59"/><stop offset=".56" stop-color="#8A5E32"/><stop offset=".8" stop-color="#D5A868"/><stop offset="1" stop-color="#6F4828"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D99A64"/><stop offset=".3" stop-color="#A35F38"/><stop offset=".72" stop-color="#643824"/><stop offset="1" stop-color="#BD7A49"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A6342"/><stop offset=".35" stop-color="#5A402B"/><stop offset=".75" stop-color="#332219"/><stop offset="1" stop-color="#6B4930"/></linearGradient>
+ <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52615A"/><stop offset=".45" stop-color="#33413D"/><stop offset="1" stop-color="#1B2422"/></linearGradient>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#A84A3A"/></linearGradient>
+ <radialGradient id="ember" cx=".38" cy=".3"><stop stop-color="#FFF2C8"/><stop offset=".35" stop-color="#F2A33A"/><stop offset="1" stop-color="#8E3A22"/></radialGradient>
+ <radialGradient id="patina" cx=".35" cy=".3"><stop stop-color="#87A8A0"/><stop offset=".5" stop-color="#456861"/><stop offset="1" stop-color="#213B38"/></radialGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D9F0EC"/><stop offset=".4" stop-color="#9CC7C9"/><stop offset="1" stop-color="#477D82"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#050606" flood-opacity=".65"/></filter>
+ <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".45" fill="#EEE2C8" opacity=".13"/><circle cx="7" cy="6" r=".35" fill="#050606" opacity=".25"/></pattern>
+ </defs><g clip-path="url(#portraitClip)">
+ <circle cx="64" cy="64" r="61" fill="#38382F" stroke="#B7894E" stroke-width="2.5"/>
+ <circle cx="64" cy="64" r="55" fill="none" stroke="#E0B878" stroke-width=".8" opacity=".48"/>
+ <path d="M12 124q10-34 52-34t52 34v15H12z" fill="#2E3530" stroke="#121615" stroke-width="1.5"/>
+ <path d="M46 89l18 22 18-22 12 8-13 39H47L34 97z" fill="#77664D" stroke="#191D1A" stroke-width="1.4"/>
+ <path d="M56 79h16v20q-8 10-16 0z" fill="#BE9573"/>
+ <path d="M56 83q8 7 16 0v7q-8 8-16 0z" fill="#876148" opacity=".65"/>
+ <path d="M38 45q0-26 26-26t26 26v20q-5 25-26 25T38 65z" fill="#BE9573" stroke="#2A211A" stroke-width="1.2"/>
+ 
+ <path d="M38 49q-2-24 18-30 25-7 34 16l-3 20-5-17q-17 4-30-5-6 8-8 20z" fill="#C1BCAA"/>
+ <circle cx="66" cy="15" r="11" fill="#C1BCAA"/><path d="M58 15q8-6 17 0" fill="none" stroke="#77664D" stroke-width="2"/>
+ <path d="M44 55q7-4 14 0M70 55q7-4 14 0" fill="none" stroke="#5D5042" stroke-width="1.5"/>
+ <path d="M49 61q3 3 6 0M73 61q3 3 6 0" fill="none" stroke="#241B17" stroke-width="1.4"/>
+ <path d="M64 61l-3 10h6" fill="none" stroke="#8A5E47" stroke-width="1.2"/>
+ <path d="M55 77q9 4 18-1" fill="none" stroke="#7B3F37" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M43 72l5 2M81 72l-5 2M48 83l5 1M76 83l-5 1" stroke="#A96F58" stroke-width="1" opacity=".7"/>
+ <path d="M43 102l21 14 21-14-9 36H52z" fill="#9D8B6A" opacity=".72"/>
+ <path d="M51 110h26M50 119h28" stroke="#5E513D" stroke-width="1.2"/>
+ <circle cx="39" cy="70" r="2" fill="#B7894E"/>
+
+ <path d="M38 113l26 16 26-16M64 129v20" fill="none" stroke="#E0B878" stroke-width="1.1" opacity=".55"/>
+ <circle cx="64" cy="64" r="60" fill="url(#grain)" opacity=".5"/>
+ </g></svg>
+</div><figcaption>npc_zhupopo · 祝婆婆</figcaption></figure>

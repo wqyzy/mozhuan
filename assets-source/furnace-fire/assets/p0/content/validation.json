@@ -1,0 +1,443 @@
+{
+  "task_id": "task-3",
+  "status": "pass",
+  "counts": {
+    "assets": 22,
+    "svg": 22,
+    "png": 22,
+    "tools": 4,
+    "cards": 4,
+    "wares": 5,
+    "customers": 4,
+    "npcs": 5,
+    "png_bytes": 342602
+  },
+  "checks": [
+    {
+      "id": "fenguangchui",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        12,
+        19,
+        203,
+        223
+      ],
+      "png_bytes": 13626
+    },
+    {
+      "id": "cuojinzhan",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        66,
+        39,
+        209,
+        225
+      ],
+      "png_bytes": 10307
+    },
+    {
+      "id": "guanmo",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        34,
+        33,
+        226,
+        233
+      ],
+      "png_bytes": 6835
+    },
+    {
+      "id": "fengxiang",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        21,
+        18,
+        238,
+        225
+      ],
+      "png_bytes": 8281
+    },
+    {
+      "id": "tiantan",
+      "status": "pass",
+      "dimensions": [
+        256,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        44,
+        64,
+        212,
+        287
+      ],
+      "png_bytes": 10995
+    },
+    {
+      "id": "huanshui",
+      "status": "pass",
+      "dimensions": [
+        256,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        59,
+        32,
+        194,
+        286
+      ],
+      "png_bytes": 11997
+    },
+    {
+      "id": "fenglu",
+      "status": "pass",
+      "dimensions": [
+        256,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        42,
+        45,
+        216,
+        296
+      ],
+      "png_bytes": 13668
+    },
+    {
+      "id": "qingbangshou",
+      "status": "pass",
+      "dimensions": [
+        256,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        32,
+        86,
+        214,
+        219
+      ],
+      "png_bytes": 11105
+    },
+    {
+      "id": "denggou",
+      "status": "pass",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        168,
+        38,
+        490,
+        476
+      ],
+      "png_bytes": 19613
+    },
+    {
+      "id": "dengjia",
+      "status": "pass",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        58,
+        52,
+        460,
+        437
+      ],
+      "png_bytes": 16325
+    },
+    {
+      "id": "dengzhaotuo",
+      "status": "pass",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        65,
+        40,
+        447,
+        410
+      ],
+      "png_bytes": 21479
+    },
+    {
+      "id": "lihua",
+      "status": "pass",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        64,
+        86,
+        416,
+        430
+      ],
+      "png_bytes": 19176
+    },
+    {
+      "id": "xiaotongzhong",
+      "status": "pass",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        92,
+        49,
+        420,
+        473
+      ],
+      "png_bytes": 25251
+    },
+    {
+      "id": "cui",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 16447
+    },
+    {
+      "id": "alu",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 18228
+    },
+    {
+      "id": "tongbo",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 15923
+    },
+    {
+      "id": "zhishi",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 17139
+    },
+    {
+      "id": "npc_ajin",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 17964
+    },
+    {
+      "id": "npc_xinbo",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 18191
+    },
+    {
+      "id": "npc_louxiazi",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 17089
+    },
+    {
+      "id": "npc_heisan",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 15420
+    },
+    {
+      "id": "npc_zhupopo",
+      "status": "pass",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "bbox": [
+        6,
+        6,
+        250,
+        250
+      ],
+      "png_bytes": 17543
+    }
+  ],
+  "errors": [],
+  "manual_visual_review": {
+    "reviewer": "content-assets",
+    "result": "pass",
+    "notes": "22 项均经透明底总览抽检；炉具为工具轮廓；卡面无文字；器物可辨；9 个人物均为原创架空圆形徽章头像。",
+    "evidence": "assets-source/furnace-fire/assets/p0/content/_contact-sheet.png",
+    "sha256": "837dc7641da7a3f98d6cf2fbf3ebb637ea287a46d53ed4449333168d8fcc9efc"
+  }
+}

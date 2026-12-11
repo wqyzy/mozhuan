@@ -1,0 +1,967 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "version": "v0.5",
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+  "sourceRequest": "D:/ccproject/douyin-minigame-competition-mvp/docs/design/asset-requests/v0.5-asset-request.json",
+  "styleTokens": "style-tokens.json",
+  "items": [
+    {
+      "id": "E01",
+      "name": "器物图标×5",
+      "files": [
+        {
+          "file": "wares/denggou-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 466,
+          "sha256": "6f993b063d2b4dd4cdbbfa1d77b05023eb2fd51b836a34382fdafbeab02e9362"
+        },
+        {
+          "file": "wares/denggou.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 945,
+          "sha256": "6fe91adafd94e28bf35bb494488f2abe1e85abfb7728a1c40bff00cd91a254e7"
+        },
+        {
+          "file": "wares/dengjia-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 369,
+          "sha256": "ede621237d8da3b01128b03aed7f4a958ff09dc4e7cd9569c2bbf1adc889abff"
+        },
+        {
+          "file": "wares/dengjia.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 908,
+          "sha256": "16405e0735b44938e901ea6ad01e571101554929a6e4aee6658c4558167a7040"
+        },
+        {
+          "file": "wares/dengzhaotuo-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 505,
+          "sha256": "c05de81d4086fc02a362dd58325b4331b6aa2e229bfb531860cc9855abdf4db7"
+        },
+        {
+          "file": "wares/dengzhaotuo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 997,
+          "sha256": "7f3b2c59b338ddf418a16e02fe84858c02bec3f73d602c6dff06d29ab2f16195"
+        },
+        {
+          "file": "wares/lihua-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 546,
+          "sha256": "a3cb429465c71dc20d2b7669e98f215f4a481fcc27f389e527eeda163543f4bf"
+        },
+        {
+          "file": "wares/lihua.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1084,
+          "sha256": "952aeed1fc73ef078f609d97e27c2094157d29754281239aaaa88fd48fee1bc2"
+        },
+        {
+          "file": "wares/xiaotongzhong-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 459,
+          "sha256": "9274be35d56365a457253bf7cc82f9d7ef8973549801637be6f55c410aeada72"
+        },
+        {
+          "file": "wares/xiaotongzhong.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1001,
+          "sha256": "0780aafd3fe3a9a33f478a0eb488f2a483dbeb248a9a6b64fe1b5e5e66371ebb"
+        }
+      ],
+      "dimensions": {
+        "sprite": [
+          256,
+          256
+        ],
+        "native": [
+          64,
+          64
+        ]
+      },
+      "bytes": 7280,
+      "sha256": "fd3c942309aacb5ce0d943f52c0269399bfbba7730c488a602c6a2ed1105e3ee",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "source": "deterministic Pillow pixel drawing",
+      "pixelRules": {
+        "outline": "3-4 source px dark outline",
+        "light": "upper-left",
+        "transparent": true,
+        "scale": "nearest 4x"
+      }
+    },
+    {
+      "id": "E02",
+      "name": "顾客头像×8",
+      "files": [
+        {
+          "file": "customers/cui-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 760,
+          "sha256": "476ae43c0746683c54f9ad58947e756044031717fc2acd48ef44286c0d5c02a2"
+        },
+        {
+          "file": "customers/cui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1424,
+          "sha256": "346fd33d985c99f059b1f43600db31bbd4e262577037bf9329aa7dc747c3b325"
+        },
+        {
+          "file": "customers/alu-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 829,
+          "sha256": "c858f5f9c2973ee8b94e9d15788af9137bdc447fdb8a32a879fb91b28d35b6d4"
+        },
+        {
+          "file": "customers/alu.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1461,
+          "sha256": "5cfa8d124d5b37d83a8d42fb74dacd0e66966aea974a474969f4a43055a1a2b6"
+        },
+        {
+          "file": "customers/laokan-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 739,
+          "sha256": "267070c2ade239ef66b6baa9e72e252043b70db82a6b695ee9bfbe1889175c0a"
+        },
+        {
+          "file": "customers/laokan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1362,
+          "sha256": "6843c344dfd2fbe26a1082922b4f9b7d12f59aaa73011084574263f443a7ded6"
+        },
+        {
+          "file": "customers/dingjiu-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 808,
+          "sha256": "d73960a53defa96f2203082c7085dd581ba4bb1a528d690a66a3f9bf15d1f6ce"
+        },
+        {
+          "file": "customers/dingjiu.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1447,
+          "sha256": "e775e83bcccd2ba0861f0480d604ce8b3b4c386d5fd9a404924a066909ab8159"
+        },
+        {
+          "file": "customers/suer-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 804,
+          "sha256": "fe059b789799cf15015adf3e43f937c86e5885d9a4c17daa29118ae31327a94f"
+        },
+        {
+          "file": "customers/suer.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1471,
+          "sha256": "59178e8af9c0288a245c07701d878daec7bc2c848a4fcfb416a08737a54128bd"
+        },
+        {
+          "file": "customers/tongbo-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 830,
+          "sha256": "1a114ed223d2904b60fb2235b15087a4a4f30e7d4b0999e6ecbabf715c628048"
+        },
+        {
+          "file": "customers/tongbo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1523,
+          "sha256": "fa6941203982af8821a2054cc3cc71eeb9eb9ef6ac50f8d1db639a0850c4ab33"
+        },
+        {
+          "file": "customers/liuxianzi-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 833,
+          "sha256": "c2e5ffd9195046ee38e605005892e50b5ff1aa4c38e249f95d443bb0a78673a6"
+        },
+        {
+          "file": "customers/liuxianzi.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1519,
+          "sha256": "558941f4a6664e05cda21c173cd3071cec4dd198fe853bb5c89d0f4560d5f66c"
+        },
+        {
+          "file": "customers/laoguan-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 823,
+          "sha256": "edd133270d63e4c9b592835703af13e1904911ccadf3bbc4b3a4c9b6136a6b5c"
+        },
+        {
+          "file": "customers/laoguan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1470,
+          "sha256": "81c190f8a8b109f04495a6090939ed2157556d4d4185a7ee62878dfeabe1da31"
+        }
+      ],
+      "dimensions": {
+        "sprite": [
+          256,
+          256
+        ],
+        "native": [
+          64,
+          64
+        ]
+      },
+      "bytes": 18103,
+      "sha256": "4cd0550ceec87a3ae669877b342b31399e62a6c23c5598dc44a41beacc4ba70d",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "source": "deterministic Pillow pixel drawing",
+      "pixelRules": {
+        "outline": "3-4 source px dark outline",
+        "light": "upper-left",
+        "transparent": true,
+        "scale": "nearest 4x"
+      }
+    },
+    {
+      "id": "E03",
+      "name": "炉具图标×4",
+      "files": [
+        {
+          "file": "tools/fengxiang-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 552,
+          "sha256": "14eddaea32b0bcd4cdb2d08f7ab3d71f58f67f4641c9d01def43692ca48732ff"
+        },
+        {
+          "file": "tools/fengxiang.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1076,
+          "sha256": "ddde512f942060d4c1579bcef5c5759fb49c6ef651b3fffb11475c4bfd50e2cf"
+        },
+        {
+          "file": "tools/cuojinzhan-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 526,
+          "sha256": "07293ff3d4eeca2f43ce8b37f7743879b12a44a009c3426b5c48e0de9c26569f"
+        },
+        {
+          "file": "tools/cuojinzhan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1000,
+          "sha256": "4a65b0a02e6837625efd82fccb019f29e592305f9d5f49bd20cac3fa6695fa82"
+        },
+        {
+          "file": "tools/guanmo-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 540,
+          "sha256": "b1e94fa2b0331afa8cdd82507061ac0c2410a3298bb7ab7fdf581fcad5b2c63a"
+        },
+        {
+          "file": "tools/guanmo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1049,
+          "sha256": "4f55e8d3983980d64fe79ae4536fad714cc0d6b85092ff640044fb565589f7a5"
+        },
+        {
+          "file": "tools/fenguangchui-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 523,
+          "sha256": "aff6eb7d3466b9c29bf0223c242397f41b7da96cbb810cb1d73474b4796216f3"
+        },
+        {
+          "file": "tools/fenguangchui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1027,
+          "sha256": "7a79e08b55e8095fce0e964fd770faff34de2e97ee49228988d431949cb69d74"
+        }
+      ],
+      "dimensions": {
+        "sprite": [
+          256,
+          256
+        ],
+        "native": [
+          64,
+          64
+        ]
+      },
+      "bytes": 6293,
+      "sha256": "51df6c3de329baf55f0d73383bb8b4b0923b6e8021c957b874d3f135dcb0f63e",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "source": "deterministic Pillow pixel drawing",
+      "pixelRules": {
+        "outline": "3-4 source px dark outline",
+        "light": "upper-left",
+        "transparent": true,
+        "scale": "nearest 4x"
+      }
+    },
+    {
+      "id": "E04",
+      "name": "改炉卡图标×4",
+      "files": [
+        {
+          "file": "cards/tiantan-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 528,
+          "sha256": "1c622691b9595c8e8849a32a84e62521f2be48972f85b72129b216cc4740c0d7"
+        },
+        {
+          "file": "cards/tiantan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1043,
+          "sha256": "9c33eb3ae96e2f964c49e034b6936cbd394999db01f6aefc8a62a07424669b86"
+        },
+        {
+          "file": "cards/huanshui-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 621,
+          "sha256": "29809a6e45b7c3c252413ea593b7306d661846b8c4b268174b581331eb388208"
+        },
+        {
+          "file": "cards/huanshui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1139,
+          "sha256": "27811af41bfba4c51ab2982586fff1bc430ad9562bf7f6ad04a143e9de8f95ac"
+        },
+        {
+          "file": "cards/fenglu-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 396,
+          "sha256": "e2bb4680c5422773a08dd1aa00ad9f34b83bda0e28df46e72cd30b2dcb8b0e03"
+        },
+        {
+          "file": "cards/fenglu.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 900,
+          "sha256": "012086d3d337e3f6ef42a61a603834b544ca08bf298416528ed5a8ecb29c6f80"
+        },
+        {
+          "file": "cards/qingbangshou-64.png",
+          "dimensions": [
+            64,
+            64
+          ],
+          "bytes": 606,
+          "sha256": "28e2fca9744fd0224f9280d4661fdbe7ff51a6c38db1ae427d3e4bf67c3b058d"
+        },
+        {
+          "file": "cards/qingbangshou.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "bytes": 1151,
+          "sha256": "01317473ad03da3a08bb1de7f302f44ac9bcc3ab91e86853896ffb57c437ffe0"
+        }
+      ],
+      "dimensions": {
+        "sprite": [
+          256,
+          256
+        ],
+        "native": [
+          64,
+          64
+        ]
+      },
+      "bytes": 6384,
+      "sha256": "c3a932a47b1f651330e23971d71b24a86e6037a1fd554fd02f7135af0fd9a1f7",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；字体保留 Noto SIL OFL 1.1",
+      "sha256Scope": "aggregate of file sha256 values in listed order",
+      "source": "deterministic Pillow pixel drawing",
+      "pixelRules": {
+        "outline": "3-4 source px dark outline",
+        "light": "upper-left",
+        "transparent": true,
+        "scale": "nearest 4x"
+      }
+    }
+  ],
+  "validation": {
+    "pass": true,
+    "checks": [
+      {
+        "id": "E01/denggou",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          9,
+          7,
+          50,
+          52
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E01/dengjia",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          13,
+          7,
+          52,
+          60
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E01/dengzhaotuo",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          10,
+          25,
+          55,
+          62
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E01/lihua",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          12,
+          14,
+          55,
+          57
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E01/xiaotongzhong",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          9,
+          8,
+          56,
+          61
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/cui",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 9,
+        "alphaBounds": [
+          6,
+          1,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/alu",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 9,
+        "alphaBounds": [
+          6,
+          8,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/laokan",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 9,
+        "alphaBounds": [
+          6,
+          7,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/dingjiu",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 10,
+        "alphaBounds": [
+          6,
+          8,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/suer",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 11,
+        "alphaBounds": [
+          6,
+          1,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/tongbo",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 11,
+        "alphaBounds": [
+          6,
+          3,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/liuxianzi",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 10,
+        "alphaBounds": [
+          6,
+          1,
+          60,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E02/laoguan",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 10,
+        "alphaBounds": [
+          6,
+          8,
+          59,
+          64
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E03/fengxiang",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          3,
+          9,
+          58,
+          55
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E03/cuojinzhan",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          8,
+          12,
+          53,
+          57
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E03/guanmo",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 7,
+        "alphaBounds": [
+          7,
+          10,
+          57,
+          57
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E03/fenguangchui",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 8,
+        "alphaBounds": [
+          9,
+          7,
+          61,
+          55
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E04/tiantan",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 6,
+        "alphaBounds": [
+          11,
+          14,
+          53,
+          57
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E04/huanshui",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 7,
+        "alphaBounds": [
+          17,
+          11,
+          56,
+          63
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E04/fenglu",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 8,
+        "alphaBounds": [
+          7,
+          8,
+          58,
+          56
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      },
+      {
+        "id": "E04/qingbangshou",
+        "nativeSize": [
+          64,
+          64
+        ],
+        "spriteSize": [
+          256,
+          256
+        ],
+        "colors": 5,
+        "alphaBounds": [
+          7,
+          19,
+          58,
+          59
+        ],
+        "transparentCorner": true,
+        "nearest4x": true,
+        "pass": true
+      }
+    ]
+  },
+  "contactSheet": "contact-sheet.png",
+  "reviewSizes": [
+    96,
+    64
+  ],
+  "manualVisualReview": {
+    "pass": true,
+    "evidence": "contact-sheet.png",
+    "checks": [
+      "64px distinguishable",
+      "96px distinguishable",
+      "transparent background",
+      "thick outline",
+      "upper-left light"
+    ]
+  }
+}

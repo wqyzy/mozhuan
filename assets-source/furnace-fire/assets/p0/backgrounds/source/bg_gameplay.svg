@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171716"/><stop offset=".58" stop-color="#101212"/><stop offset="1" stop-color="#080a0a"/></linearGradient>
+  <radialGradient id="warm" cx=".5" cy=".62" r=".55"><stop stop-color="#ff9b45" stop-opacity=".34"/><stop offset=".45" stop-color="#a95b2c" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a3323"/><stop offset=".45" stop-color="#2c2018"/><stop offset="1" stop-color="#17110d"/></linearGradient>
+  <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8b47a"/><stop offset=".22" stop-color="#7e6b50"/><stop offset=".55" stop-color="#2b2d2b"/><stop offset="1" stop-color="#111312"/></linearGradient>
+  <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b4a46"/><stop offset="1" stop-color="#1c2825"/></linearGradient>
+  <pattern id="bricks" width="124" height="72" patternUnits="userSpaceOnUse"><rect width="124" height="72" fill="url(#brick)"/><path d="M0 0h124M0 36h124M62 0v36M0 36v36M124 36v36" stroke="#0d1513" stroke-width="4" opacity=".55"/></pattern>
+  <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".12"/></pattern>
+  
+</defs>
+
+<rect width="720" height="1280" fill="url(#bg)"/>
+<rect width="720" height="960" fill="url(#bricks)" opacity=".34"/>
+<ellipse cx="360" cy="600" rx="430" ry="420" fill="url(#warm)"/>
+<path d="M110 920V430C110 196 610 196 610 430v490" fill="none" stroke="#211a14" stroke-width="54"/>
+<path d="M110 920V430C110 196 610 196 610 430v490" fill="none" stroke="#0c0a08" stroke-width="10"/>
+<path d="M150 920V440C150 245 570 245 570 440v480" fill="none" stroke="#6b4a31" stroke-width="3" opacity=".35"/>
+<rect x="0" y="1080" width="720" height="200" fill="url(#wood)"/>
+<rect x="0" y="1080" width="720" height="9" fill="#5a402b"/>
+<g opacity=".18" fill="#000"><path d="M0 920l180-90v90zM540 920l180-90v90z"/></g>
+
+<rect width="720" height="1280" fill="url(#grain)" opacity=".28" style="mix-blend-mode:overlay"/>
+</svg>

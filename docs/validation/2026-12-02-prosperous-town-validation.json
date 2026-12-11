@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": [
+    {
+      "file": "source/town-prosperous-native.png",
+      "dimensions": [
+        540,
+        720
+      ],
+      "colors": 96
+    },
+    {
+      "file": "source/town-kit-native.png",
+      "dimensions": [
+        540,
+        720
+      ],
+      "colors": 96
+    },
+    {
+      "file": "exports/town-prosperous.png",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/town-kit.png",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/town-prosperous.jpg",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    },
+    {
+      "file": "exports/town-kit.jpg",
+      "dimensions": [
+        3240,
+        4320
+      ]
+    }
+  ],
+  "visualReview": {
+    "bright": true,
+    "prosperous": true,
+    "pastoral": true,
+    "ancientChinese": true,
+    "pixelStyle": true,
+    "noTextOrWatermark": true
+  },
+  "limitations": [
+    "not imported into Cocos",
+    "module sheet still needs slicing and anchor normalization",
+    "3240x4320 is review resolution, not final package budget"
+  ]
+}

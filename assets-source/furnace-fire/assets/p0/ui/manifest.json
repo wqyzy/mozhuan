@@ -1,0 +1,808 @@
+{
+  "task_id": "task-2",
+  "status": "complete",
+  "design_direction": "C · 写实工笔铁器",
+  "generated_date": "2026-12-01",
+  "counts": {
+    "assets": 22,
+    "svg": 22,
+    "png": 22,
+    "files": 45,
+    "supplementary_assets": 4
+  },
+  "source_references": [
+    "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+  ],
+  "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+  "checks": {
+    "svg_dimensions": "pass: 22/22 match design dimensions",
+    "png_dimensions": "pass: 22/22 are exactly 2x SVG dimensions",
+    "transparency": "pass: all non-background assets contain transparency; panel and scroll centers alpha=0",
+    "text": "pass: no SVG text elements or CJK glyphs in 22/22 assets",
+    "external_assets": "pass: no image hrefs, data images, imports, third-party IP, or external source material in 22/22 assets",
+    "hashes": "pass: SHA-256 recorded for all 44 SVG/PNG files",
+    "png_optimization": "pass: indexed 256-color PNG with preserved alpha; total 64583 bytes, below 180KB UI target",
+    "budget": {
+      "ui_png_target_bytes": 184320,
+      "ui_png_actual_bytes": 64583,
+      "within_target": true,
+      "svg_source_bytes": 83830
+    }
+  },
+  "assets": [
+    {
+      "id": "panel_frame",
+      "name": "黑铁黄铜九宫格面板框",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/panel_frame.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/panel_frame.png",
+      "width": 256,
+      "height": 256,
+      "png_width": 512,
+      "png_height": 512,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "ace1a15d7ba02dab6e82002ce75299d6a319dcf0784b9ff09e1c0c229d4f8d55",
+        "png": "9d3d59b31de6a0fab73ad5c8a5096b889bb0989ae355734e4a95f56f2d01fe70"
+      },
+      "bytes": {
+        "svg": 4418,
+        "png": 4690
+      },
+      "background": false,
+      "notes": "九宫格切片建议 32px；中心透明",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "ace1a15d7ba02dab6e82002ce75299d6a319dcf0784b9ff09e1c0c229d4f8d55"
+    },
+    {
+      "id": "button_primary",
+      "name": "铜褐渐变主按钮",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/button_primary.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/button_primary.png",
+      "width": 256,
+      "height": 112,
+      "png_width": 512,
+      "png_height": 224,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "ddd87147f849d3ead6e2425adc8a4907e7579061b6ae6529e629a7bab209fbec",
+        "png": "b3daafb9d1ea4163fb1aeca97e83a2dcd7a69c8907edea4d58fba2a8b3d44c29"
+      },
+      "bytes": {
+        "svg": 3931,
+        "png": 2874
+      },
+      "background": false,
+      "notes": "文字由引擎渲染",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "ddd87147f849d3ead6e2425adc8a4907e7579061b6ae6529e629a7bab209fbec"
+    },
+    {
+      "id": "button_secondary",
+      "name": "炭黑黄铜次按钮",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/button_secondary.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/button_secondary.png",
+      "width": 256,
+      "height": 112,
+      "png_width": 512,
+      "png_height": 224,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "317e394ea9263b69a3e801e607933c9180c3b8184ab07fd21afd0a7151c1c52e",
+        "png": "7799be63aac89fa03559b426634ec4d62349bef7768d161326ff036b153dd142"
+      },
+      "bytes": {
+        "svg": 3933,
+        "png": 2747
+      },
+      "background": false,
+      "notes": "文字由引擎渲染",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "317e394ea9263b69a3e801e607933c9180c3b8184ab07fd21afd0a7151c1c52e"
+    },
+    {
+      "id": "hud_frame",
+      "name": "局内顶部黑铁 HUD 底框",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/hud_frame.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/hud_frame.png",
+      "width": 720,
+      "height": 180,
+      "png_width": 1440,
+      "png_height": 360,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "c4de2b07fd9528c28535a5990e8d9b7d10d2087aa24b3b0ede3849a7319911e4",
+        "png": "ce9949ce938c67a8e99f8adbda85a0e38871deeb8797d47d5f845b5aa7d52b29"
+      },
+      "bytes": {
+        "svg": 4092,
+        "png": 4033
+      },
+      "background": true,
+      "notes": "仅底框，不含文字或图标；背景类",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "c4de2b07fd9528c28535a5990e8d9b7d10d2087aa24b3b0ede3849a7319911e4"
+    },
+    {
+      "id": "tab_orders",
+      "name": "接单页签",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/tab_orders.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/tab_orders.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "b179d5ba642f62a2dd643a1f87114c95ed1a7b4e22fea0dcfa2d5f080e087ec1",
+        "png": "3288da5f0326bf76b1c54b7b43f1cc3dbaa0e633c90118af91ccf9caf235c957"
+      },
+      "bytes": {
+        "svg": 3468,
+        "png": 1479
+      },
+      "background": false,
+      "notes": "米白线性符号",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "b179d5ba642f62a2dd643a1f87114c95ed1a7b4e22fea0dcfa2d5f080e087ec1"
+    },
+    {
+      "id": "tab_tools",
+      "name": "炉具页签",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/tab_tools.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/tab_tools.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "0257002a61377641fedda82aa29e749798edcabed11c2586004adcc4ed77024d",
+        "png": "50b9da49a9aac425a39905d75459bb76d09cd840fae6eb5fa7cf0334e7e1ae51"
+      },
+      "bytes": {
+        "svg": 3413,
+        "png": 1499
+      },
+      "background": false,
+      "notes": "米白线性符号",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "0257002a61377641fedda82aa29e749798edcabed11c2586004adcc4ed77024d"
+    },
+    {
+      "id": "tab_forge",
+      "name": "錾作页签",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/tab_forge.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/tab_forge.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "97cda5801000cceae9f00ae3c93f3755119baf4cef0bd6080b7218262b2ba6ca",
+        "png": "ff2f2aaa0d5768fd60d27914a252009771b5c760bba5d3631eb58ec7bb6dcef6"
+      },
+      "bytes": {
+        "svg": 3414,
+        "png": 1529
+      },
+      "background": false,
+      "notes": "米白线性符号",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "97cda5801000cceae9f00ae3c93f3755119baf4cef0bd6080b7218262b2ba6ca"
+    },
+    {
+      "id": "tab_codex",
+      "name": "图鉴页签",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/tab_codex.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/tab_codex.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "5c36a3fc4b61c87c775b0afc417837929d42b3b5481528418ca43fc161294686",
+        "png": "1327ca9e76105791bb0be854a82733e4c5fc58edaeb9ad2b5bd509fee5ae6a02"
+      },
+      "bytes": {
+        "svg": 3444,
+        "png": 1540
+      },
+      "background": false,
+      "notes": "米白线性符号",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "5c36a3fc4b61c87c775b0afc417837929d42b3b5481528418ca43fc161294686"
+    },
+    {
+      "id": "icon_fire",
+      "name": "余火火焰图标",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/icon_fire.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/icon_fire.png",
+      "width": 28,
+      "height": 32,
+      "png_width": 56,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "3ac1302edca2d7b6cf8ffd6f8ee0c417a6f56330823ec8c089773a4c6605ad73",
+        "png": "4b5f6910e57bcfd1e56a1903914de167fb27481014c39c17a07876d4ba15e66f"
+      },
+      "bytes": {
+        "svg": 3656,
+        "png": 1880
+      },
+      "background": false,
+      "notes": "炉火渐变",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "3ac1302edca2d7b6cf8ffd6f8ee0c417a6f56330823ec8c089773a4c6605ad73"
+    },
+    {
+      "id": "icon_coin",
+      "name": "炉钱方孔铜钱",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/icon_coin.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/icon_coin.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "1f8361ee3900f26602f2380e8f320f2bd1953cd18c0ef6ed761e3ba6238123e5",
+        "png": "383cd00dfd372dce18077a410193dbd5ebf3d0fce1dca938873fe48cb58d7b20"
+      },
+      "bytes": {
+        "svg": 3708,
+        "png": 2069
+      },
+      "background": false,
+      "notes": "黄铜方孔钱",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "1f8361ee3900f26602f2380e8f320f2bd1953cd18c0ef6ed761e3ba6238123e5"
+    },
+    {
+      "id": "icon_settings",
+      "name": "设置齿轮图标",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/icon_settings.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/icon_settings.png",
+      "width": 32,
+      "height": 32,
+      "png_width": 64,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "98cbdbd901dfd1ef162fa8501e903e4c73cdb20bee62ddaa9fc424045d395fc0",
+        "png": "622d776ffc830fd185f0c2b66fff9d14367397a9f56ee0b91af962e1532e2e75"
+      },
+      "bytes": {
+        "svg": 4246,
+        "png": 2080
+      },
+      "background": false,
+      "notes": "黄铜齿轮",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "98cbdbd901dfd1ef162fa8501e903e4c73cdb20bee62ddaa9fc424045d395fc0"
+    },
+    {
+      "id": "lantern_on",
+      "name": "九坊灯点亮状态",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/lantern_on.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/lantern_on.png",
+      "width": 24,
+      "height": 32,
+      "png_width": 48,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "090cfc7babe9e75ce54e42831ed1419a1f67d5b0cf1d1bac1efb9c3f07e2dae9",
+        "png": "017a036895b8929774c3e59c0e8d8227b5516ceb90f9119d96721cf210d65b09"
+      },
+      "bytes": {
+        "svg": 3855,
+        "png": 2061
+      },
+      "background": false,
+      "notes": "暖色发光",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "090cfc7babe9e75ce54e42831ed1419a1f67d5b0cf1d1bac1efb9c3f07e2dae9"
+    },
+    {
+      "id": "lantern_off",
+      "name": "九坊灯未点亮状态",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/lantern_off.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/lantern_off.png",
+      "width": 24,
+      "height": 32,
+      "png_width": 48,
+      "png_height": 64,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "495035c823297bf4a2817f3d0765a5b3a3052f84ce63b2a3ad8258089621608b",
+        "png": "d3e5903276f39ee9425286a3f252707279cf81660958952ff543d6d256dcb4d6"
+      },
+      "bytes": {
+        "svg": 3830,
+        "png": 1563
+      },
+      "background": false,
+      "notes": "暗色不发光",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "495035c823297bf4a2817f3d0765a5b3a3052f84ce63b2a3ad8258089621608b"
+    },
+    {
+      "id": "grade_coarse",
+      "name": "粗品铁印",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/grade_coarse.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/grade_coarse.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "6f3e6e847016b61d00990538e1c9050affda8fb99f4842da4d8178d932ee846c",
+        "png": "3945b0515acd3059872d1775ec1930df5bdaaebbea9d256e28458f1280908dd6"
+      },
+      "bytes": {
+        "svg": 4460,
+        "png": 2086
+      },
+      "background": false,
+      "notes": "单道刻痕",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "6f3e6e847016b61d00990538e1c9050affda8fb99f4842da4d8178d932ee846c"
+    },
+    {
+      "id": "grade_good",
+      "name": "良品铜牌印",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/grade_good.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/grade_good.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "4fdb59f9f983723e28ca9394303f9685c5361d5e90f7ab9ecbf4f114fad36cf3",
+        "png": "e4c92c16ded7b9595e2080cf677a06a8395e998962719e057a1fef6b14ce63f0"
+      },
+      "bytes": {
+        "svg": 4396,
+        "png": 2739
+      },
+      "background": false,
+      "notes": "双道刻痕",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "4fdb59f9f983723e28ca9394303f9685c5361d5e90f7ab9ecbf4f114fad36cf3"
+    },
+    {
+      "id": "grade_fine",
+      "name": "精品錾花牌印",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/grade_fine.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/grade_fine.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "72ff50c896ae761e8695b99ba6d709afc4aaf0173c7044978512da5605419725",
+        "png": "fc45544ac887bacae3efe1d827ab0d316a13175e9df0cc58159a68bd311fe756"
+      },
+      "bytes": {
+        "svg": 4474,
+        "png": 2727
+      },
+      "background": false,
+      "notes": "三枚錾花",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "72ff50c896ae761e8695b99ba6d709afc4aaf0173c7044978512da5605419725"
+    },
+    {
+      "id": "grade_divine",
+      "name": "神品炉火印",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/grade_divine.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/grade_divine.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "5ffe284d5232685e8f14f94314a6b4001743e3495ee91a4ddf9964a12ae1a86a",
+        "png": "3a0ded6086ae4a089da0e4af5bae0133e4658da6d9cda5b5a614a7769dfa9e75"
+      },
+      "bytes": {
+        "svg": 4796,
+        "png": 3713
+      },
+      "background": false,
+      "notes": "炉火纹",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "5ffe284d5232685e8f14f94314a6b4001743e3495ee91a4ddf9964a12ae1a86a"
+    },
+    {
+      "id": "progress_fill",
+      "name": "炉火进度填充",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/progress_fill.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/progress_fill.png",
+      "width": 32,
+      "height": 8,
+      "png_width": 64,
+      "png_height": 16,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "1cdf7578ce66402a4f091ba620ebe9c4bf35dc49d18b93c56fc7d20933ef423d",
+        "png": "a280cdf29199e3020cf1e4a7815d85184ba6fa4f5e2e179454358df8593d62c9"
+      },
+      "bytes": {
+        "svg": 3542,
+        "png": 1267
+      },
+      "background": true,
+      "notes": "不透明填充条",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "1cdf7578ce66402a4f091ba620ebe9c4bf35dc49d18b93c56fc7d20933ef423d"
+    },
+    {
+      "id": "bond_shangyuan",
+      "name": "上元灯器印",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.png",
+      "width": 128,
+      "height": 128,
+      "png_width": 256,
+      "png_height": 256,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "e313cb2755a8054130b55df9c1861d91ff9434e56a3ddddf9b040a98efc3df47",
+        "png": "4b8de9e52cf12384fb65cf2f6ddb8fe64927d7bd2c8cbd5fdc9096bfbdc2bd82"
+      },
+      "bytes": {
+        "svg": 3489,
+        "png": 8430
+      },
+      "background": false,
+      "notes": "上元灯器主题羁绊印；灯笼与灯钩组合，无文字",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "e313cb2755a8054130b55df9c1861d91ff9434e56a3ddddf9b040a98efc3df47"
+    },
+    {
+      "id": "fire_mark_full",
+      "name": "完整炉火纹",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "fb452748c358cd88f621d045dfa8bd564801597444e07e862e26ad803bd4e9b0",
+        "png": "a4cfd6345e57979b9332c6750a8d7bcc3d7e8dc8c142d221f60353e0d226146f"
+      },
+      "bytes": {
+        "svg": 2871,
+        "png": 4984
+      },
+      "background": false,
+      "notes": "完整火纹标记，无文字",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "fb452748c358cd88f621d045dfa8bd564801597444e07e862e26ad803bd4e9b0"
+    },
+    {
+      "id": "fire_mark_shallow",
+      "name": "浅炉火纹",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.png",
+      "width": 64,
+      "height": 64,
+      "png_width": 128,
+      "png_height": 128,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "3070e5dcefe19286aa1dc26735da53fcb6b9ed71db97fbfb24dd45e7dde14f2e",
+        "png": "f5be793ba6ed965bf0e3b858c44ba83a07ae0ba039366994650fe0e46b9f14df"
+      },
+      "bytes": {
+        "svg": 2746,
+        "png": 3441
+      },
+      "background": false,
+      "notes": "浅纹/半透明火记，无文字",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "3070e5dcefe19286aa1dc26735da53fcb6b9ed71db97fbfb24dd45e7dde14f2e"
+    },
+    {
+      "id": "scroll_page",
+      "name": "炉谱页底框",
+      "svg": "assets-source/furnace-fire/assets/p0/ui/scroll_page.svg",
+      "png": "assets-source/furnace-fire/assets/p0/ui/scroll_page.png",
+      "width": 256,
+      "height": 320,
+      "png_width": 512,
+      "png_height": 640,
+      "format": "svg+png",
+      "source": {
+        "type": "original-project-vector",
+        "references": [
+          "docs/design/2026-12-01-p0-asset-batch-delivery.md"
+        ],
+        "external_assets": false,
+        "generator": "Original SVG authored in-project for task-2; PNG rendered locally with Chromium/Playwright"
+      },
+      "license": "Project-original artwork; no third-party IP or external assets; permitted for use in douyin-minigame-competition",
+      "status": "complete",
+      "sha256": {
+        "svg": "7664d40d0f8092e2d33ab0bcb3b53d9acc83b6ac9f03febf3774cee27da35747",
+        "png": "9a9cd93d99ad9a911909ca2fd49e6835ae047446480aca47cfbca0a62d94c58b"
+      },
+      "bytes": {
+        "svg": 3648,
+        "png": 5152
+      },
+      "background": false,
+      "notes": "竖向炉谱页框；中心透明，文字由引擎渲染",
+      "png_color_mode": "indexed-256-with-alpha",
+      "svg_sha256": "7664d40d0f8092e2d33ab0bcb3b53d9acc83b6ac9f03febf3774cee27da35747"
+    }
+  ],
+  "written_files": [
+    "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.png",
+    "assets-source/furnace-fire/assets/p0/ui/bond_shangyuan.svg",
+    "assets-source/furnace-fire/assets/p0/ui/button_primary.png",
+    "assets-source/furnace-fire/assets/p0/ui/button_primary.svg",
+    "assets-source/furnace-fire/assets/p0/ui/button_secondary.png",
+    "assets-source/furnace-fire/assets/p0/ui/button_secondary.svg",
+    "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.png",
+    "assets-source/furnace-fire/assets/p0/ui/fire_mark_full.svg",
+    "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.png",
+    "assets-source/furnace-fire/assets/p0/ui/fire_mark_shallow.svg",
+    "assets-source/furnace-fire/assets/p0/ui/grade_coarse.png",
+    "assets-source/furnace-fire/assets/p0/ui/grade_coarse.svg",
+    "assets-source/furnace-fire/assets/p0/ui/grade_divine.png",
+    "assets-source/furnace-fire/assets/p0/ui/grade_divine.svg",
+    "assets-source/furnace-fire/assets/p0/ui/grade_fine.png",
+    "assets-source/furnace-fire/assets/p0/ui/grade_fine.svg",
+    "assets-source/furnace-fire/assets/p0/ui/grade_good.png",
+    "assets-source/furnace-fire/assets/p0/ui/grade_good.svg",
+    "assets-source/furnace-fire/assets/p0/ui/hud_frame.png",
+    "assets-source/furnace-fire/assets/p0/ui/hud_frame.svg",
+    "assets-source/furnace-fire/assets/p0/ui/icon_coin.png",
+    "assets-source/furnace-fire/assets/p0/ui/icon_coin.svg",
+    "assets-source/furnace-fire/assets/p0/ui/icon_fire.png",
+    "assets-source/furnace-fire/assets/p0/ui/icon_fire.svg",
+    "assets-source/furnace-fire/assets/p0/ui/icon_settings.png",
+    "assets-source/furnace-fire/assets/p0/ui/icon_settings.svg",
+    "assets-source/furnace-fire/assets/p0/ui/lantern_off.png",
+    "assets-source/furnace-fire/assets/p0/ui/lantern_off.svg",
+    "assets-source/furnace-fire/assets/p0/ui/lantern_on.png",
+    "assets-source/furnace-fire/assets/p0/ui/lantern_on.svg",
+    "assets-source/furnace-fire/assets/p0/ui/manifest.json",
+    "assets-source/furnace-fire/assets/p0/ui/panel_frame.png",
+    "assets-source/furnace-fire/assets/p0/ui/panel_frame.svg",
+    "assets-source/furnace-fire/assets/p0/ui/progress_fill.png",
+    "assets-source/furnace-fire/assets/p0/ui/progress_fill.svg",
+    "assets-source/furnace-fire/assets/p0/ui/scroll_page.png",
+    "assets-source/furnace-fire/assets/p0/ui/scroll_page.svg",
+    "assets-source/furnace-fire/assets/p0/ui/tab_codex.png",
+    "assets-source/furnace-fire/assets/p0/ui/tab_codex.svg",
+    "assets-source/furnace-fire/assets/p0/ui/tab_forge.png",
+    "assets-source/furnace-fire/assets/p0/ui/tab_forge.svg",
+    "assets-source/furnace-fire/assets/p0/ui/tab_orders.png",
+    "assets-source/furnace-fire/assets/p0/ui/tab_orders.svg",
+    "assets-source/furnace-fire/assets/p0/ui/tab_tools.png",
+    "assets-source/furnace-fire/assets/p0/ui/tab_tools.svg"
+  ],
+  "supplementary_request": "Lead reconciliation: add bond and codex visuals"
+}

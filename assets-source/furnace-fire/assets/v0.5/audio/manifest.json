@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "v0.5",
+  "generatedAt": "2026-12-02T09:06:23.108207+00:00",
+  "generator": "scripts/generate-v05-audio-fonts.py",
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；无外部采样",
+  "sampleRate": 44100,
+  "channels": 1,
+  "items": [
+    {
+      "id": "F01",
+      "name": "碰撞_金属短击_木柄闷响",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.25,
+      "maxDurationSeconds": 0.25,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F01_碰撞_金属短击_木柄闷响.wav",
+        "bytes": 22094,
+        "sha256": "43621614c4c147a3d47d3c640485bc495cb9731996da18d29eeba897c6817f1d",
+        "peak": 0.11
+      },
+      "mp3": {
+        "file": "v05_F01_碰撞_金属短击_木柄闷响.mp3",
+        "bytes": 7567,
+        "sha256": "7df729cfe70693f5ed18da04f484ce20dcc53e95e8fd4219e86cba96b4b42739",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.25,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F02",
+      "name": "料砖_砂砾爆裂",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.35,
+      "maxDurationSeconds": 0.35,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F02_料砖_砂砾爆裂.wav",
+        "bytes": 30914,
+        "sha256": "1beb02135b5118324169d10cbad7a484d14d1f13650c0b8d7ff188b3c3446a38",
+        "peak": 0.42
+      },
+      "mp3": {
+        "file": "v05_F02_料砖_砂砾爆裂.mp3",
+        "bytes": 10075,
+        "sha256": "4f669714c967f851b76ffd68d2dc3c6e985cb2f2fce846238e22bfa978f224f2",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.35,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F03",
+      "name": "夹灰_低频灰石开裂",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.4,
+      "maxDurationSeconds": 0.4,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F03_夹灰_低频灰石开裂.wav",
+        "bytes": 35324,
+        "sha256": "287ff59ae54b023c6fc7bac4a2cd07e4aa4506db5ac96c599f2d6f7e7673d304",
+        "peak": 0.46
+      },
+      "mp3": {
+        "file": "v05_F03_夹灰_低频灰石开裂.mp3",
+        "bytes": 11329,
+        "sha256": "393bc105f70b4acd0f771c35b2381f515c6f9c44e7f6c3cc3b25369f13d43c1f",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.4,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F04",
+      "name": "火眼_吸气明亮爆点",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.3,
+      "maxDurationSeconds": 0.3,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F04_火眼_吸气明亮爆点.wav",
+        "bytes": 26504,
+        "sha256": "e16c4dce9231ed6e59cbbb5f1123ac65f5699e65fccc769fa89b1784ea7bdb11",
+        "peak": 0.43
+      },
+      "mp3": {
+        "file": "v05_F04_火眼_吸气明亮爆点.mp3",
+        "bytes": 8821,
+        "sha256": "484ace9d164cec78f4817a13631547cfc58010d5d8e455410aab6adca8840787",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.3,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F05",
+      "name": "回弹_弹簧金属嗡鸣",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.3,
+      "maxDurationSeconds": 0.3,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F05_回弹_弹簧金属嗡鸣.wav",
+        "bytes": 26504,
+        "sha256": "4b2d5e0c5f30d8e6cb6c14afa043209b4ca810052cd4a5128d1519dd9a264c44",
+        "peak": 0.34
+      },
+      "mp3": {
+        "file": "v05_F05_回弹_弹簧金属嗡鸣.mp3",
+        "bytes": 8821,
+        "sha256": "02a14f66fadbd87e499f821d442aac872868ad69f0c89e67914bdf6d97ffd6cc",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.3,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F06",
+      "name": "核心受击_铜钟共振",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.35,
+      "maxDurationSeconds": 0.35,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F06_核心受击_铜钟共振.wav",
+        "bytes": 30914,
+        "sha256": "7260e70542212b003dd7023b862cfbb341734addf4263de803cd7d2365bcd148",
+        "peak": 0.4564835952692087
+      },
+      "mp3": {
+        "file": "v05_F06_核心受击_铜钟共振.mp3",
+        "bytes": 10075,
+        "sha256": "23e1b2ed8a3009fe0273aea83943e03cc5054b45bbb3fea5640594155e23888b",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.35,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F07",
+      "name": "核心击破_铜钟炉火",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.8,
+      "maxDurationSeconds": 0.8,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F07_核心击破_铜钟炉火.wav",
+        "bytes": 70604,
+        "sha256": "952cd49aef54bdbb375314eaf0be46a5cf7e8d8971ec3176c8d3ec3a390ca55f",
+        "peak": 0.62
+      },
+      "mp3": {
+        "file": "v05_F07_核心击破_铜钟炉火.mp3",
+        "bytes": 20733,
+        "sha256": "58f3830928ee273e57fa39a4b28d0b93672e2d3c7368b30903818fc0d8035ee6",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.8,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F08",
+      "name": "白热超载_炉火上升",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.8,
+      "maxDurationSeconds": 0.8,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F08_白热超载_炉火上升.wav",
+        "bytes": 70604,
+        "sha256": "d8a53ec463a40c2c43b0dfdde448b46aa35b1e5eb0556ffc33d1815326bf62fb",
+        "peak": 0.32
+      },
+      "mp3": {
+        "file": "v05_F08_白热超载_炉火上升.mp3",
+        "bytes": 20733,
+        "sha256": "a9b27c869864e275350d0bd2548b66b97a7bce501deae5fe67f3848ac8d6576c",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.8,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F09",
+      "name": "UI_轻木击纸张",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 0.12,
+      "maxDurationSeconds": 0.12,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F09_UI_轻木击纸张.wav",
+        "bytes": 10628,
+        "sha256": "a797e0a00c1a72ee768e89477e9aedfb1672d98f90aa41cdee71448cd35a79b5",
+        "peak": 0.24
+      },
+      "mp3": {
+        "file": "v05_F09_UI_轻木击纸张.mp3",
+        "bytes": 4432,
+        "sha256": "007496c8dccdfb86ce4115dad8dcff416d56bd0ac0eb566b52717f3076ee26dd",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 0.12,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    },
+    {
+      "id": "F10",
+      "name": "战斗BGM_轻打击古风五声",
+      "seed": 20261202,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；程序化合成，无外部采样",
+      "durationSeconds": 40.0,
+      "maxDurationSeconds": 60.0,
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitDepth": 16,
+      "wav": {
+        "file": "v05_F10_战斗BGM_轻打击古风五声.wav",
+        "bytes": 3528044,
+        "sha256": "0ef0527679788342214c75c7b3b95dab868a72e83d9e7bc789fd05cd350e8f78",
+        "peak": 0.24000000000000002
+      },
+      "mp3": {
+        "file": "v05_F10_战斗BGM_轻打击古风五声.mp3",
+        "bytes": 961768,
+        "sha256": "5256f5a15b838eb95d19ca49b5d73e7b7491565473b997422e34c994925818db",
+        "codec": "mp3",
+        "sampleRate": 44100,
+        "channels": 1,
+        "durationSeconds": 40.0,
+        "bitrate": 192000,
+        "gaplessMetadata": "Xing/LAME encoder delay and padding"
+      }
+    }
+  ],
+  "mixValidation": {
+    "sameFrameSixBallsPlusBgmPeak": 0.7217559396269351,
+    "clippedSamples": 0,
+    "headroom": 0.2782440603730649,
+    "note": "F01 deliberately low-level; raise voice bus, not individual peaks."
+  },
+  "bgmLoopValidation": {
+    "loopDurationSeconds": 40.0,
+    "wavBoundarySampleStep": 0.004871532125599538,
+    "wavLoopNeighborRms": 0.0017485381991700385,
+    "mp3DecodedCorrelation": 0.9999999046480605,
+    "method": "Circular event placement; periodic oscillators; no edge fade; Xing gapless metadata"
+  },
+  "playbackNotes": [
+    "BGM uses Xing/LAME gapless metadata; engine must honor MP3 encoder delay/padding.",
+    "Use a shared SFX bus with limiter; F09 is intentionally quiet and must obey mute setting.",
+    "F07 contains intentional 65 ms silence before final decay for slow-motion layering."
+  ]
+}

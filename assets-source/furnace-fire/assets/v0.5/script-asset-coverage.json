@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "v0.5",
+  "totals": {
+    "items": 45,
+    "units": 95,
+    "p0Items": 44,
+    "p0Units": 90,
+    "manifestItems": 45,
+    "files": 260,
+    "bytes": 13484415
+  },
+  "items": [
+    {
+      "id": "A01",
+      "name": "余火珠动画",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 10
+    },
+    {
+      "id": "A02",
+      "name": "老火钳动画",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 11
+    },
+    {
+      "id": "A03",
+      "name": "老火钳皮肤×3",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 6
+    },
+    {
+      "id": "A04",
+      "name": "料砖",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 3
+    },
+    {
+      "id": "A05",
+      "name": "夹灰器坯",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 5
+    },
+    {
+      "id": "A06",
+      "name": "官模砖",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 3
+    },
+    {
+      "id": "A07",
+      "name": "火眼器坯",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 6
+    },
+    {
+      "id": "A08",
+      "name": "回弹砖",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 6
+    },
+    {
+      "id": "A09",
+      "name": "炼器核心动画",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 14
+    },
+    {
+      "id": "A10",
+      "name": "Boss护盾",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 8
+    },
+    {
+      "id": "A11",
+      "name": "器物器坯/蓝图×5",
+      "priority": "P1",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 7
+    },
+    {
+      "id": "B01",
+      "name": "火花粒子",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 6
+    },
+    {
+      "id": "B02",
+      "name": "烟雾粒子",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 6
+    },
+    {
+      "id": "B03",
+      "name": "材质碎片×3",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 5
+    },
+    {
+      "id": "B04",
+      "name": "余火珠拖尾段",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 3
+    },
+    {
+      "id": "B05",
+      "name": "命中闪白",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 3
+    },
+    {
+      "id": "B06",
+      "name": "终结慢镜特效",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 10
+    },
+    {
+      "id": "B07",
+      "name": "白热超载光效",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "core",
+      "fileCount": 3
+    },
+    {
+      "id": "C01",
+      "name": "明亮信息面板",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 2
+    },
+    {
+      "id": "C02",
+      "name": "主/次/幽灵按钮",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 24
+    },
+    {
+      "id": "C03",
+      "name": "战斗HUD框",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 2
+    },
+    {
+      "id": "C04",
+      "name": "核心进度条",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 2
+    },
+    {
+      "id": "C05",
+      "name": "五级订单标签",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 5
+    },
+    {
+      "id": "C06",
+      "name": "功能图标",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 8
+    },
+    {
+      "id": "C07",
+      "name": "订单卡框/选中态",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 6
+    },
+    {
+      "id": "C08",
+      "name": "改炉卡框/选中态",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 6
+    },
+    {
+      "id": "C09",
+      "name": "图鉴格/套装卡",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "ui",
+      "fileCount": 12
+    },
+    {
+      "id": "D01",
+      "name": "明亮战斗背景",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "backgrounds",
+      "fileCount": 3
+    },
+    {
+      "id": "D02",
+      "name": "Boss核心背景",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "backgrounds",
+      "fileCount": 3
+    },
+    {
+      "id": "D03",
+      "name": "店铺/城镇背景",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "backgrounds",
+      "fileCount": 6
+    },
+    {
+      "id": "E01",
+      "name": "器物图标×5",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "content",
+      "fileCount": 10
+    },
+    {
+      "id": "E02",
+      "name": "顾客头像×8",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "content",
+      "fileCount": 16
+    },
+    {
+      "id": "E03",
+      "name": "炉具图标×4",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "content",
+      "fileCount": 8
+    },
+    {
+      "id": "E04",
+      "name": "改炉卡图标×4",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "content",
+      "fileCount": 8
+    },
+    {
+      "id": "F01",
+      "name": "碰撞/锤击音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F02",
+      "name": "料砖破碎音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F03",
+      "name": "夹灰开裂音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F04",
+      "name": "火眼爆点音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F05",
+      "name": "回弹金属音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F06",
+      "name": "核心受击音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F07",
+      "name": "核心击破音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F08",
+      "name": "白热超载音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F09",
+      "name": "UI点击音",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "F10",
+      "name": "战斗BGM",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "audio",
+      "fileCount": 2
+    },
+    {
+      "id": "G01",
+      "name": "字体子集更新",
+      "priority": "P0",
+      "status": "ready",
+      "outputDir": "fonts",
+      "fileCount": 4
+    }
+  ]
+}
