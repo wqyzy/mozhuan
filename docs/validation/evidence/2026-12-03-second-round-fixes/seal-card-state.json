@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.chooseCard(String.fromCharCode(115,101,97,108,45,102,117,114,110,97,99,101));a.setPaused(true);return JSON.stringify({state:a.getState().state,after:a.getRenderState().paddleWidth,buffs:a.getState().activeBuffs});})() success",
+    "returnValue": "{\"state\":\"Playing\",\"after\":192,\"buffs\":{\"slowRemainingMs\":0,\"wideRemainingMs\":0,\"shieldRemainingMs\":0,\"shieldCharges\":0}}"
+  }
+}

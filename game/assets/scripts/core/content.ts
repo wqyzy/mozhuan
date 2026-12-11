@@ -17,11 +17,11 @@ export interface RarityConfig {
 }
 
 export const RARITY_CONFIG: Record<OrderRarity, RarityConfig> = {
-  normal: { label: "普通", brickCount: 260, bumperCount: 18, coreMaxHp: 20, basePrice: 12, timeLimitSoft: 120, timeLimitHard: 180, weight: 45 },
-  fine: { label: "精良", brickCount: 300, bumperCount: 22, coreMaxHp: 25, basePrice: 20, timeLimitSoft: 130, timeLimitHard: 190, weight: 30 },
-  rare: { label: "稀有", brickCount: 340, bumperCount: 26, coreMaxHp: 30, basePrice: 32, timeLimitSoft: 140, timeLimitHard: 200, weight: 18 },
-  epic: { label: "史诗", brickCount: 380, bumperCount: 30, coreMaxHp: 36, basePrice: 50, timeLimitSoft: 150, timeLimitHard: 210, weight: 6 },
-  mythic: { label: "神话", brickCount: 420, bumperCount: 34, coreMaxHp: 42, basePrice: 80, timeLimitSoft: 160, timeLimitHard: 220, weight: 1 },
+  normal: { label: "普通", brickCount: 260, bumperCount: 9, coreMaxHp: 20, basePrice: 12, timeLimitSoft: 120, timeLimitHard: 180, weight: 45 },
+  fine: { label: "精良", brickCount: 300, bumperCount: 11, coreMaxHp: 25, basePrice: 20, timeLimitSoft: 130, timeLimitHard: 190, weight: 30 },
+  rare: { label: "稀有", brickCount: 340, bumperCount: 13, coreMaxHp: 30, basePrice: 32, timeLimitSoft: 140, timeLimitHard: 200, weight: 18 },
+  epic: { label: "史诗", brickCount: 380, bumperCount: 15, coreMaxHp: 36, basePrice: 50, timeLimitSoft: 150, timeLimitHard: 210, weight: 6 },
+  mythic: { label: "神话", brickCount: 420, bumperCount: 17, coreMaxHp: 42, basePrice: 80, timeLimitSoft: 160, timeLimitHard: 220, weight: 6 },
 };
 
 export const RARITY_ORDER: OrderRarity[] = ["normal", "fine", "rare", "epic", "mythic"];
@@ -118,6 +118,13 @@ export function generateDailyOffers(dayNumber: number, localDate: string): Daily
       const replacement = normalPool[Math.floor(random() * normalPool.length)];
       const lowestIndex = offers.findIndex((offer) => offer.rarity === "rare");
       offers[lowestIndex >= 0 ? lowestIndex : offers.length - 1] = { orderId: replacement.id, rarity: "normal" };
+    }
+  }
+  if (safeDay % 5 === 0 && !offers.some((offer) => offer.rarity === "mythic")) {
+    const mythicPool = V05_ORDERS.filter((order) => order.rarity === "mythic" && !offers.some((offer) => offer.orderId === order.id));
+    if (mythicPool.length > 0) {
+      const replacement = mythicPool[Math.floor(random() * mythicPool.length)];
+      offers[offers.length - 1] = { orderId: replacement.id, rarity: "mythic" };
     }
   }
   return offers;

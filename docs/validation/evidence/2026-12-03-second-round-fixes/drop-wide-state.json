@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108),undefined,String.fromCharCode(119,97,108,108));a.simulate(8,true,false,false);a.spawnDrop(String.fromCharCode(119,105,100,101));a.simulate(1.2,false,false,true);a.setPaused(true);return JSON.stringify({drops:a.getRenderState().drops,state:a.getState().state});})() success",
+    "returnValue": "{\"drops\":[{\"id\":3,\"x\":63,\"y\":-106.5,\"type\":\"shield\"},{\"id\":2,\"x\":31,\"y\":-220.5,\"type\":\"wide\"}],\"state\":\"Playing\"}"
+  }
+}

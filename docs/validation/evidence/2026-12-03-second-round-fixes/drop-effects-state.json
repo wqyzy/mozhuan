@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108),undefined,String.fromCharCode(119,97,108,108));a.simulate(3,false,false,false);a.applyDrop(String.fromCharCode(109,117,108,116,105));a.applyDrop(String.fromCharCode(115,108,111,119));a.applyDrop(String.fromCharCode(119,105,100,101));a.applyDrop(String.fromCharCode(115,104,105,101,108,100));return JSON.stringify({balls:a.getState().balls,buffs:a.getState().activeBuffs,paddleWidth:a.getRenderState().paddleWidth});})() success",
+    "returnValue": "{\"balls\":2,\"buffs\":{\"slowRemainingMs\":8000,\"wideRemainingMs\":10000,\"shieldRemainingMs\":12000,\"shieldCharges\":1},\"paddleWidth\":192}"
+  }
+}

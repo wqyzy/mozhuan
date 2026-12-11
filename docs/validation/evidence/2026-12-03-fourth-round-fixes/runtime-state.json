@@ -1,0 +1,24 @@
+{
+  "source": "抖音 IDE QA 运行时探针与 13 张截图",
+  "client": "DeepSeek",
+  "window_id": 4,
+  "viewport": { "width": 393, "height": 852, "scale": 2 },
+  "observed": [
+    { "step": "resetSave", "screen": "Intro", "introSeen": false },
+    { "step": "click continue 1", "screen": "Intro", "scene": "shop" },
+    { "step": "click continue 2", "screen": "Intro", "scene": "battle" },
+    { "step": "click start", "screen": "Storefront", "introSeen": true },
+    { "step": "tap storefront hotspot", "screen": "Shop" },
+    { "step": "tap continue orders", "screen": "DailyOrders" },
+    { "step": "select and confirm order", "screen": "OrderIntro" },
+    { "step": "confirm order", "screen": "ToolSelect" },
+    { "step": "select no tool", "screen": "Round", "state": "Playing" }
+  ],
+  "battle_visual": {
+    "background": "v05.bg.battle -> d02-720x1280",
+    "ball_radius": 9,
+    "ball_halo": true,
+    "brick_backing": true,
+    "edge_vignette": true
+  }
+}

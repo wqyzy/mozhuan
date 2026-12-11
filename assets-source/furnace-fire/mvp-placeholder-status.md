@@ -3,7 +3,7 @@ title: MVP 素材占位与替换状态
 status: active
 owner: AI
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-03
 source: 用户素材生成会话 session-f4c35204-792f-49e2-b6d8-ffc600b81a41 与 MVP 开发需求
 tags: [assets, placeholder, mvp, furnace-fire]
 ---
@@ -12,9 +12,10 @@ tags: [assets, placeholder, mvp, furnace-fire]
 
 ## 当前状态
 
-- 用户正在生成 C · 写实工笔铁器方向素材，会话 ID：session-f4c35204-792f-49e2-b6d8-ffc600b81a41。
-- 截至 2026-12-01，本 MVP 工作树尚未收到可导入的图片、字体或音频文件。
-- MVP 运行继续使用代码绘制占位和 Web Audio 合成短音，不阻塞流程开发。
+- 2026-12-03：主项目已完成“炉城·明亮田园像素风”MVP 正式素材批次，并同步同哈希副本到本工作树 `assets-source/furnace-fire/assets/mvp-formal-20261203/`。
+- 批次包含 92 个逻辑单位、103 个登记文件、94 个引擎候选文件；专项验收 0 错误、0 警告。
+- 当前 Cocos 工程仍使用既有 v0.5 素材；正式批次尚未导入，不修改场景、Prefab、动画或 `.meta`。
+- 接入顺序仍按下方契约执行，导入后重新跑包体、构建、抖音编译和真机帧率门禁。
 
 ## 替换契约
 

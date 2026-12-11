@@ -1,0 +1,12 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js ({automation:Boolean(globalThis.__furnaceFireAutomation__),audit:Boolean(globalThis.__furnaceFireAudit__),ttAutomation:Boolean(tt.__furnaceFireAutomation__)}) success",
+    "returnValue": {
+      "automation": false,
+      "audit": false,
+      "ttAutomation": false
+    }
+  }
+}

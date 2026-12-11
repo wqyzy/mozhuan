@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "batch": "B06",
+  "title": "进度、计时与提示条",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B06-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "mode": "ui",
+  "sizes": [
+    "32h",
+    "64h",
+    "128h"
+  ],
+  "paletteColors": 96,
+  "filterMode": "nearest",
+  "backgroundRemoval": "edge flood fill with calibrated source boxes",
+  "contactSheet": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/contact-sheet.png",
+  "sourceCellReview": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/source-cell-review.png",
+  "assets": [
+    {
+      "id": "v05.ui.hud.heat",
+      "label": "炉热条",
+      "slug": "hud-heat",
+      "sourceIndex": 1,
+      "sourceBox": [
+        44,
+        338,
+        457,
+        600
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-heat-128h.png",
+      "dimensions": [
+        202,
+        128
+      ],
+      "suggestedIntegration": "战斗炉热/超载蓄热条",
+      "note": "暖铜分段填充。",
+      "fallback": "progress_fill"
+    },
+    {
+      "id": "v05.ui.hud.core-hp",
+      "label": "核心HP条",
+      "slug": "hud-core-hp",
+      "sourceIndex": 2,
+      "sourceBox": [
+        588,
+        336,
+        956,
+        601
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-core-hp-128h.png",
+      "dimensions": [
+        177,
+        128
+      ],
+      "suggestedIntegration": "核心/Boss HP条",
+      "note": "青绿分段填充。",
+      "fallback": "progress_fill"
+    },
+    {
+      "id": "v05.ui.hud.scene-progress",
+      "label": "场景进度点",
+      "slug": "hud-scene-progress",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1068,
+        425,
+        1469,
+        492
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-scene-progress-128h.png",
+      "dimensions": [
+        766,
+        128
+      ],
+      "suggestedIntegration": "场景轮播/订单进度点",
+      "note": "7个圆点，运行时按进度着色。",
+      "fallback": "progress_fill"
+    },
+    {
+      "id": "v05.ui.hud.chest-threshold",
+      "label": "宝箱阈值分段条",
+      "slug": "hud-chest-threshold",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1510,
+        330,
+        1968,
+        607
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-chest-threshold-128h.png",
+      "dimensions": [
+        212,
+        128
+      ],
+      "suggestedIntegration": "等级宝箱阈值",
+      "note": "暖铜分段条。",
+      "fallback": "progress_fill"
+    },
+    {
+      "id": "v05.ui.hud.combo",
+      "label": "连击计数器框",
+      "slug": "hud-combo",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2051,
+        318,
+        2417,
+        614
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-combo-128h.png",
+      "dimensions": [
+        158,
+        128
+      ],
+      "suggestedIntegration": "连击数字底框",
+      "note": "无数值文字，运行时填充。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.hud.timer",
+      "label": "计时器框",
+      "slug": "hud-timer",
+      "sourceIndex": 6,
+      "sourceBox": [
+        72,
+        1002,
+        457,
+        1371
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-timer-128h.png",
+      "dimensions": [
+        134,
+        128
+      ],
+      "suggestedIntegration": "计时数字底框",
+      "note": "无数值文字，运行时填充。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.hud.shield",
+      "label": "护盾层数框",
+      "slug": "hud-shield",
+      "sourceIndex": 7,
+      "sourceBox": [
+        618,
+        913,
+        956,
+        1435
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-shield-128h.png",
+      "dimensions": [
+        83,
+        128
+      ],
+      "suggestedIntegration": "护盾层数/格数",
+      "note": "样张为2×3层格，按可见层格映射。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.hud.overdrive",
+      "label": "超载倒计时环",
+      "slug": "hud-overdrive",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1092,
+        980,
+        1438,
+        1388
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-overdrive-128h.png",
+      "dimensions": [
+        109,
+        128
+      ],
+      "suggestedIntegration": "超载倒计时",
+      "note": "青绿/暖铜环形。",
+      "fallback": "progress_fill"
+    },
+    {
+      "id": "v05.ui.hud.notification",
+      "label": "通知/飘字框",
+      "slug": "hud-notification",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1516,
+        1029,
+        1973,
+        1350
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-notification-128h.png",
+      "dimensions": [
+        182,
+        128
+      ],
+      "suggestedIntegration": "战斗通知、飘字底框",
+      "note": "深青空槽。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.hud.tutorial",
+      "label": "新手提示条",
+      "slug": "hud-tutorial",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2015,
+        1046,
+        2455,
+        1341
+      ],
+      "primary": "game/assets/v05/formal/b06/hud-tutorial-128h.png",
+      "dimensions": [
+        191,
+        128
+      ],
+      "suggestedIntegration": "短引导提示条",
+      "note": "左侧浅色图标区，右侧深青文字区。",
+      "fallback": "panel_frame"
+    }
+  ],
+  "files": [
+    {
+      "id": "v05.ui.hud.heat",
+      "label": "炉热条",
+      "slug": "hud-heat",
+      "sourceIndex": 1,
+      "sourceBox": [
+        44,
+        338,
+        457,
+        600
+      ],
+      "sizeLabel": "32h",
+      "width": 50,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-heat-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-heat-32h.png",
+      "bytes": 1295,
+      "sha256": "9292fdf3b0373a972c9be1b1cc56bd834b1ce19b73ab57aa4faa4fe78128d57d",
+      "suggestedIntegration": "战斗炉热/超载蓄热条",
+      "note": "暖铜分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.heat",
+      "label": "炉热条",
+      "slug": "hud-heat",
+      "sourceIndex": 1,
+      "sourceBox": [
+        44,
+        338,
+        457,
+        600
+      ],
+      "sizeLabel": "64h",
+      "width": 101,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-heat-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-heat-64h.png",
+      "bytes": 3165,
+      "sha256": "accfeeb1b2066f6c356f7d7fb446745e5b4c3117f5b298c1c300d67076f48069",
+      "suggestedIntegration": "战斗炉热/超载蓄热条",
+      "note": "暖铜分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.heat",
+      "label": "炉热条",
+      "slug": "hud-heat",
+      "sourceIndex": 1,
+      "sourceBox": [
+        44,
+        338,
+        457,
+        600
+      ],
+      "sizeLabel": "128h",
+      "width": 202,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-heat-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-heat-128h.png",
+      "bytes": 8910,
+      "sha256": "2b41c076b6c106f926362a94d0a61a838e8e530fdae2502145b8ae39fc458474",
+      "suggestedIntegration": "战斗炉热/超载蓄热条",
+      "note": "暖铜分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.core-hp",
+      "label": "核心HP条",
+      "slug": "hud-core-hp",
+      "sourceIndex": 2,
+      "sourceBox": [
+        588,
+        336,
+        956,
+        601
+      ],
+      "sizeLabel": "32h",
+      "width": 44,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-core-hp-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-core-hp-32h.png",
+      "bytes": 1120,
+      "sha256": "dd5f3ede0df158b8f99af9d6adb4e520af6b1cfd13f37a578372cd4bb2b3ef3b",
+      "suggestedIntegration": "核心/Boss HP条",
+      "note": "青绿分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.core-hp",
+      "label": "核心HP条",
+      "slug": "hud-core-hp",
+      "sourceIndex": 2,
+      "sourceBox": [
+        588,
+        336,
+        956,
+        601
+      ],
+      "sizeLabel": "64h",
+      "width": 88,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-core-hp-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-core-hp-64h.png",
+      "bytes": 2693,
+      "sha256": "41b471e9e080b5456d48c4550657a20e151a0eeed2a9028cb4e0bd5df07f8feb",
+      "suggestedIntegration": "核心/Boss HP条",
+      "note": "青绿分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.core-hp",
+      "label": "核心HP条",
+      "slug": "hud-core-hp",
+      "sourceIndex": 2,
+      "sourceBox": [
+        588,
+        336,
+        956,
+        601
+      ],
+      "sizeLabel": "128h",
+      "width": 177,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-core-hp-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-core-hp-128h.png",
+      "bytes": 7704,
+      "sha256": "246176228388f6b3a72432a5ddb774f78fda631ed32987b3430668771ef47f0a",
+      "suggestedIntegration": "核心/Boss HP条",
+      "note": "青绿分段填充。"
+    },
+    {
+      "id": "v05.ui.hud.scene-progress",
+      "label": "场景进度点",
+      "slug": "hud-scene-progress",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1068,
+        425,
+        1469,
+        492
+      ],
+      "sizeLabel": "32h",
+      "width": 192,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-scene-progress-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-scene-progress-32h.png",
+      "bytes": 4751,
+      "sha256": "0bfa3d0f747ac9796211dbdd528fa0c961fac550c131d5cb10cfd1f38501c3b5",
+      "suggestedIntegration": "场景轮播/订单进度点",
+      "note": "7个圆点，运行时按进度着色。"
+    },
+    {
+      "id": "v05.ui.hud.scene-progress",
+      "label": "场景进度点",
+      "slug": "hud-scene-progress",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1068,
+        425,
+        1469,
+        492
+      ],
+      "sizeLabel": "64h",
+      "width": 383,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-scene-progress-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-scene-progress-64h.png",
+      "bytes": 12747,
+      "sha256": "e96bd2f89d817659bfe219a3ee482cd9c940cda160553d079b4cf9f2410c7089",
+      "suggestedIntegration": "场景轮播/订单进度点",
+      "note": "7个圆点，运行时按进度着色。"
+    },
+    {
+      "id": "v05.ui.hud.scene-progress",
+      "label": "场景进度点",
+      "slug": "hud-scene-progress",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1068,
+        425,
+        1469,
+        492
+      ],
+      "sizeLabel": "128h",
+      "width": 766,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-scene-progress-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-scene-progress-128h.png",
+      "bytes": 17390,
+      "sha256": "b3b50f2c8cabbd1c65dcac6640ceae6205889a5ca0943f0cfd634bae5015713f",
+      "suggestedIntegration": "场景轮播/订单进度点",
+      "note": "7个圆点，运行时按进度着色。"
+    },
+    {
+      "id": "v05.ui.hud.chest-threshold",
+      "label": "宝箱阈值分段条",
+      "slug": "hud-chest-threshold",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1510,
+        330,
+        1968,
+        607
+      ],
+      "sizeLabel": "32h",
+      "width": 53,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-chest-threshold-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-chest-threshold-32h.png",
+      "bytes": 1594,
+      "sha256": "ee62ccc633fda03bd7a607704a220e973e6a186f7a8ea59f146fd1c3fbc4297f",
+      "suggestedIntegration": "等级宝箱阈值",
+      "note": "暖铜分段条。"
+    },
+    {
+      "id": "v05.ui.hud.chest-threshold",
+      "label": "宝箱阈值分段条",
+      "slug": "hud-chest-threshold",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1510,
+        330,
+        1968,
+        607
+      ],
+      "sizeLabel": "64h",
+      "width": 106,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-chest-threshold-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-chest-threshold-64h.png",
+      "bytes": 4468,
+      "sha256": "5ec3fd561a380126246f3a98db7ec7d4661164ec763f467d251bc3a0d6ceebc8",
+      "suggestedIntegration": "等级宝箱阈值",
+      "note": "暖铜分段条。"
+    },
+    {
+      "id": "v05.ui.hud.chest-threshold",
+      "label": "宝箱阈值分段条",
+      "slug": "hud-chest-threshold",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1510,
+        330,
+        1968,
+        607
+      ],
+      "sizeLabel": "128h",
+      "width": 212,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-chest-threshold-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-chest-threshold-128h.png",
+      "bytes": 11991,
+      "sha256": "e8d81627ec06c7e7c1bd34537981a22451b5da0d6a959a9f1d886d04f762df8e",
+      "suggestedIntegration": "等级宝箱阈值",
+      "note": "暖铜分段条。"
+    },
+    {
+      "id": "v05.ui.hud.combo",
+      "label": "连击计数器框",
+      "slug": "hud-combo",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2051,
+        318,
+        2417,
+        614
+      ],
+      "sizeLabel": "32h",
+      "width": 40,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-combo-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-combo-32h.png",
+      "bytes": 1026,
+      "sha256": "0ad2a70ff580971b530325bd1b6684e57e61090a71fa00f92f1e972284d01068",
+      "suggestedIntegration": "连击数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.combo",
+      "label": "连击计数器框",
+      "slug": "hud-combo",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2051,
+        318,
+        2417,
+        614
+      ],
+      "sizeLabel": "64h",
+      "width": 79,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-combo-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-combo-64h.png",
+      "bytes": 2810,
+      "sha256": "a4ce522062ebc8af5f7da7198af8716c089e5cbbf9205b51d82a6e030b9c757b",
+      "suggestedIntegration": "连击数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.combo",
+      "label": "连击计数器框",
+      "slug": "hud-combo",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2051,
+        318,
+        2417,
+        614
+      ],
+      "sizeLabel": "128h",
+      "width": 158,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-combo-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-combo-128h.png",
+      "bytes": 8325,
+      "sha256": "4fa33f9ce865750e8936010ad58668c0da0533380e7ccf9e0dbaa08da954bb98",
+      "suggestedIntegration": "连击数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.timer",
+      "label": "计时器框",
+      "slug": "hud-timer",
+      "sourceIndex": 6,
+      "sourceBox": [
+        72,
+        1002,
+        457,
+        1371
+      ],
+      "sizeLabel": "32h",
+      "width": 33,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-timer-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-timer-32h.png",
+      "bytes": 972,
+      "sha256": "d16be9a83ffac97732c57adf734e63d888f367a8db76f078e34a730913b92cc3",
+      "suggestedIntegration": "计时数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.timer",
+      "label": "计时器框",
+      "slug": "hud-timer",
+      "sourceIndex": 6,
+      "sourceBox": [
+        72,
+        1002,
+        457,
+        1371
+      ],
+      "sizeLabel": "64h",
+      "width": 67,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-timer-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-timer-64h.png",
+      "bytes": 2319,
+      "sha256": "95740fcc1b1a374b7495e43b63270bcd2f71d6ce5f128422fdf03569dceea1b9",
+      "suggestedIntegration": "计时数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.timer",
+      "label": "计时器框",
+      "slug": "hud-timer",
+      "sourceIndex": 6,
+      "sourceBox": [
+        72,
+        1002,
+        457,
+        1371
+      ],
+      "sizeLabel": "128h",
+      "width": 134,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-timer-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-timer-128h.png",
+      "bytes": 6633,
+      "sha256": "5a5a7d2da09209b9d079811dd21a49aadf3ff862cde34d695fa8418ffaf33695",
+      "suggestedIntegration": "计时数字底框",
+      "note": "无数值文字，运行时填充。"
+    },
+    {
+      "id": "v05.ui.hud.shield",
+      "label": "护盾层数框",
+      "slug": "hud-shield",
+      "sourceIndex": 7,
+      "sourceBox": [
+        618,
+        913,
+        956,
+        1435
+      ],
+      "sizeLabel": "32h",
+      "width": 21,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-shield-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-shield-32h.png",
+      "bytes": 832,
+      "sha256": "7209f6b50be9baf7947b19e587b0c34f945ebe41aaf1d1ce714f8fc79c3141b7",
+      "suggestedIntegration": "护盾层数/格数",
+      "note": "样张为2×3层格，按可见层格映射。"
+    },
+    {
+      "id": "v05.ui.hud.shield",
+      "label": "护盾层数框",
+      "slug": "hud-shield",
+      "sourceIndex": 7,
+      "sourceBox": [
+        618,
+        913,
+        956,
+        1435
+      ],
+      "sizeLabel": "64h",
+      "width": 41,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-shield-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-shield-64h.png",
+      "bytes": 1906,
+      "sha256": "95badc7b4c0179939ba42acca73345294dd17c597fa387e4e10c2572d12dfcd8",
+      "suggestedIntegration": "护盾层数/格数",
+      "note": "样张为2×3层格，按可见层格映射。"
+    },
+    {
+      "id": "v05.ui.hud.shield",
+      "label": "护盾层数框",
+      "slug": "hud-shield",
+      "sourceIndex": 7,
+      "sourceBox": [
+        618,
+        913,
+        956,
+        1435
+      ],
+      "sizeLabel": "128h",
+      "width": 83,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-shield-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-shield-128h.png",
+      "bytes": 5352,
+      "sha256": "c484dc11ad9deb089b94776902babc65194939d829a8dd2a7ddf4c953ebfa7a3",
+      "suggestedIntegration": "护盾层数/格数",
+      "note": "样张为2×3层格，按可见层格映射。"
+    },
+    {
+      "id": "v05.ui.hud.overdrive",
+      "label": "超载倒计时环",
+      "slug": "hud-overdrive",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1092,
+        980,
+        1438,
+        1388
+      ],
+      "sizeLabel": "32h",
+      "width": 27,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-overdrive-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-overdrive-32h.png",
+      "bytes": 1238,
+      "sha256": "e79b09eb49a558ecc669754f86a9b9bdb6fe2376db6fb42804db3260ea9bb8a8",
+      "suggestedIntegration": "超载倒计时",
+      "note": "青绿/暖铜环形。"
+    },
+    {
+      "id": "v05.ui.hud.overdrive",
+      "label": "超载倒计时环",
+      "slug": "hud-overdrive",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1092,
+        980,
+        1438,
+        1388
+      ],
+      "sizeLabel": "64h",
+      "width": 54,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-overdrive-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-overdrive-64h.png",
+      "bytes": 3419,
+      "sha256": "d983ed7932d4596bcbf9872263d53595210b0da588ab4d8faf406dd3e27d40ef",
+      "suggestedIntegration": "超载倒计时",
+      "note": "青绿/暖铜环形。"
+    },
+    {
+      "id": "v05.ui.hud.overdrive",
+      "label": "超载倒计时环",
+      "slug": "hud-overdrive",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1092,
+        980,
+        1438,
+        1388
+      ],
+      "sizeLabel": "128h",
+      "width": 109,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-overdrive-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-overdrive-128h.png",
+      "bytes": 9242,
+      "sha256": "31dd0f5fb3fcf5d363ab9d927b3b0114e5b020b1608108d5c8f4eb8d02106342",
+      "suggestedIntegration": "超载倒计时",
+      "note": "青绿/暖铜环形。"
+    },
+    {
+      "id": "v05.ui.hud.notification",
+      "label": "通知/飘字框",
+      "slug": "hud-notification",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1516,
+        1029,
+        1973,
+        1350
+      ],
+      "sizeLabel": "32h",
+      "width": 46,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-notification-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-notification-32h.png",
+      "bytes": 1056,
+      "sha256": "a8f7dfd0e02730dfd23c6535da9caa883e0916da6169a9437bc3fe795b9d7da3",
+      "suggestedIntegration": "战斗通知、飘字底框",
+      "note": "深青空槽。"
+    },
+    {
+      "id": "v05.ui.hud.notification",
+      "label": "通知/飘字框",
+      "slug": "hud-notification",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1516,
+        1029,
+        1973,
+        1350
+      ],
+      "sizeLabel": "64h",
+      "width": 91,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-notification-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-notification-64h.png",
+      "bytes": 2509,
+      "sha256": "45284c1d3ba2bbb246a78d172a4853d135b0c62015e2798eae822bf4989572e3",
+      "suggestedIntegration": "战斗通知、飘字底框",
+      "note": "深青空槽。"
+    },
+    {
+      "id": "v05.ui.hud.notification",
+      "label": "通知/飘字框",
+      "slug": "hud-notification",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1516,
+        1029,
+        1973,
+        1350
+      ],
+      "sizeLabel": "128h",
+      "width": 182,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-notification-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-notification-128h.png",
+      "bytes": 7148,
+      "sha256": "a9e3fbe870d841c6a4d5fd8b33bf58b5d95088878df7b2a7ea3c1d1b13bd0188",
+      "suggestedIntegration": "战斗通知、飘字底框",
+      "note": "深青空槽。"
+    },
+    {
+      "id": "v05.ui.hud.tutorial",
+      "label": "新手提示条",
+      "slug": "hud-tutorial",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2015,
+        1046,
+        2455,
+        1341
+      ],
+      "sizeLabel": "32h",
+      "width": 48,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-tutorial-32h.png",
+      "game": "game/assets/v05/formal/b06/hud-tutorial-32h.png",
+      "bytes": 1178,
+      "sha256": "31a02c3ba6a8dd20d0e5f4adb4be8f4d4827f25e1106066c78cb0dc3ec66e813",
+      "suggestedIntegration": "短引导提示条",
+      "note": "左侧浅色图标区，右侧深青文字区。"
+    },
+    {
+      "id": "v05.ui.hud.tutorial",
+      "label": "新手提示条",
+      "slug": "hud-tutorial",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2015,
+        1046,
+        2455,
+        1341
+      ],
+      "sizeLabel": "64h",
+      "width": 95,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-tutorial-64h.png",
+      "game": "game/assets/v05/formal/b06/hud-tutorial-64h.png",
+      "bytes": 3010,
+      "sha256": "68b129e4625e389751e619ab2f1da49c95720bde760c3ff56eaf00f161ee013f",
+      "suggestedIntegration": "短引导提示条",
+      "note": "左侧浅色图标区，右侧深青文字区。"
+    },
+    {
+      "id": "v05.ui.hud.tutorial",
+      "label": "新手提示条",
+      "slug": "hud-tutorial",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2015,
+        1046,
+        2455,
+        1341
+      ],
+      "sizeLabel": "128h",
+      "width": 191,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/hud-tutorial-128h.png",
+      "game": "game/assets/v05/formal/b06/hud-tutorial-128h.png",
+      "bytes": 8440,
+      "sha256": "f06725bb804fa0590e8f1090ea935ed227a81209a996ef6ed5d58bc7ea4aefe5",
+      "suggestedIntegration": "短引导提示条",
+      "note": "左侧浅色图标区，右侧深青文字区。"
+    }
+  ]
+}

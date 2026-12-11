@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "runtimeContext": {
+    "projectPath": "D:/ccproject/douyin-minigame-competition-mvp/game/build/bytedance-mini-game",
+    "projectType": "microgame",
+    "releaseWindowId": 3,
+    "debugWindowId": 4,
+    "compileActions": ["simulator-compile", "simulator-refresh"],
+    "runtimeAnchor": "SceneHub clean save; battle start; fail settlement",
+    "stateProbe": "tt.getStorageSync('furnace-fire-save-v1')",
+    "consoleProbe": "miniapp-get-console-messages"
+  },
+  "release": {
+    "automationExposed": false,
+    "screenshots": [
+      "release-initial.png",
+      "release-scene-orders.png",
+      "release-order-intro.png",
+      "release-tool-select.png",
+      "release-battle.png",
+      "release-battle-retry-3.png"
+    ],
+    "result": "Release loaded, navigation and fail settlement rendered; automation API absent as expected."
+  },
+  "debug": {
+    "automationExposed": false,
+    "note": "The Debug bundle contains the API source, but the IDE QA execution context could not observe globalThis/window/tt.__furnaceFireAutomation__. Storage was used as the business-state probe instead.",
+    "screenshots": [
+      "debug-scene-hub-clean.png",
+      "debug-scene-orders-clean.png",
+      "debug-order-intro-clean.png",
+      "debug-tool-select-clean.png",
+      "debug-battle-immediate.png",
+      "debug-fail-settlement-clean.png"
+    ],
+    "stateProbes": [
+      {
+        "stage": "clean-seed",
+        "coins": 0,
+        "currentSceneId": "lantern-street",
+        "unlockedSceneIds": ["lantern-street"],
+        "completedOrderIds": []
+      },
+      {
+        "stage": "after-fail",
+        "coins": 0,
+        "codex": {},
+        "roundLedger": {},
+        "currentSceneId": "lantern-street",
+        "unlockedSceneIds": ["lantern-street"],
+        "completedOrderIds": []
+      }
+    ],
+    "result": "SceneHub → SceneOrders → OrderIntro → ToolSelect → Round → FailSettlement completed via real coordinate taps. Failed round did not advance scene, write codex, award coins or write a round ledger entry."
+  },
+  "console": {
+    "messages": 163,
+    "errors": 0,
+    "warnings": 145,
+    "info": 18,
+    "assetFallbackWarnings": true,
+    "p0AssetsReady": "[FurnaceFire] P0 assets ready; failures=0",
+    "note": "Warnings are Cocos shading initialization and v05 asset fallback messages; no error-level messages were emitted."
+  },
+  "previewFix": {
+    "reason": "The IDE window was loading a Debug build with a 4.481MB main package, causing Douyin preview rejection.",
+    "action": "Closed the Debug window, rebuilt bytedance-mini-game Release, stripped automation API, rewrote subpackages and AppID, then regenerated the preview QR.",
+    "mainBytes": 2038208,
+    "totalBytes": 7332368,
+    "automationExposed": false,
+    "previewLink": "https://t.zijieimg.com/i4NSebK7/",
+    "qrCode": "C:/Users/yzywq/AppData/Local/Temp/furnace-fire-rc10-preview-fixed.png",
+    "result": "Package-size gate passed and create-preview-qrcode returned ok."
+  },
+  "conclusion": "Douyin IDE simulator compile, coordinate navigation, screenshots, console and storage-state probe passed for the core scene-order path. The Release preview package-size issue was fixed and a new QR was generated. Real-device, stability and blind-test gates remain separate."
+}

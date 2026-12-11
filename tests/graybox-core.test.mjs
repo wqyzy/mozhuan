@@ -8,7 +8,9 @@ import {
   calculateQuality,
   getOrderById,
   getToolById,
+  V05_ORDERS,
 } from "../game/assets/scripts/core/model.ts";
+import { resolveCodexAssetId, resolveOrderAssetId, V05_RESOURCE_PATHS } from "../game/assets/scripts/data/asset-manifest.ts";
 import { circleRectOverlap, pointInRect } from "../game/assets/scripts/core/geometry.ts";
 import { createSeededRandom } from "../game/assets/scripts/core/random.ts";
 
@@ -47,6 +49,22 @@ test("seeded random is deterministic", () => {
   const a = createSeededRandom("2026-12-01");
   const b = createSeededRandom("2026-12-01");
   for (let i = 0; i < 20; i++) assert.equal(a(), b());
+});
+
+test("v0.5 order and codex asset ids resolve through rarity suffixes", () => {
+  for (const order of V05_ORDERS) {
+    assert.match(resolveOrderAssetId(order.id), /^v05\.ware\./);
+  }
+  assert.equal(resolveOrderAssetId("light-hook-mythic"), "v05.ware.denggou");
+  assert.equal(resolveOrderAssetId("manual-light-hook"), "v05.ware.denggou");
+  assert.equal(resolveCodexAssetId("denggou"), "v05.codex.ware.denggou");
+  assert.equal(resolveCodexAssetId("tongzhong"), "v05.codex.ware.xiaotongzhong");
+});
+
+test("v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct", () => {
+  assert.equal(V05_RESOURCE_PATHS["v05.bg.storefront"], "v0.5/backgrounds/d03-shop-720x1280");
+  assert.equal(V05_RESOURCE_PATHS["v05.bg.shopInterior"], "v0.5/formal/backgrounds/art-006-battle-720x1280");
+  assert.equal(V05_RESOURCE_PATHS["v05.bg.battle"], "v0.5/backgrounds/d02-720x1280");
 });
 
 test("geometry helpers detect circle-rect overlap", () => {

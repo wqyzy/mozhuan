@@ -3,19 +3,26 @@ import assert from "node:assert/strict";
 import { CARDS, ORDERS, RARITY_CONFIG, TOOLS, V05_ORDERS, generateDailyOffers, getV05OrderById } from "../game/assets/scripts/core/model.ts";
 import { sweepCircleRect, sweptCircleRectAabbOverlap } from "../game/assets/scripts/core/geometry.ts";
 import {
+  BALL_RADIUS,
+  BASE_BALL_SPEED,
   FIXED_DT,
   MAX_BALLS,
+  MAX_BALL_SPEED,
+  MIN_BALL_HORIZONTAL_SPEED,
   MIN_PADDLE_HORIZONTAL_SPEED,
+  OVERDRIVE_SPEED_MULTIPLIER,
+  PADDLE_Y,
   RoundSimulation,
   SPLIT_HAMMER_COOLDOWN_SECONDS,
   SPLIT_HAMMER_MAX_BALLS,
   STAGNATION_TIMEOUT_MS,
   V05_GRID_LAYOUT,
+  WORLD_TOP,
 } from "../game/assets/scripts/core/simulation.ts";
 
-function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds, skinId) {
-  const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds, skinId });
-  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId, extraCardIds, skinId });
+function startRound(order = ORDERS[0], toolId, layoutId, seed = "test-seed", extraCardIds, skinId, equipmentItemIds, itemEffectsEnabled) {
+  const simulation = new RoundSimulation({ order, toolId, layoutId, seed, extraCardIds, skinId, equipmentItemIds, itemEffectsEnabled });
+  simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId, extraCardIds, skinId, equipmentItemIds, itemEffectsEnabled });
   if (simulation.state === "LayoutSelect") {
     simulation.handleCommand({ type: "START_ROUND", orderId: order.id, toolId, layoutId: layoutId ?? "wall" });
   }
@@ -192,7 +199,7 @@ test("Choice pauses physics and clock for three seconds then defaults to the fir
   assert.equal(simulation.state, "Playing");
   assert.equal(simulation.snapshot.elapsedMs, elapsed);
   assert.equal(simulation.snapshot.balls, Math.min(MAX_BALLS, ballsBefore + 1));
-  assert.equal(simulation.speedMultiplier, 1.1);
+  assert.equal(simulation.speedMultiplier, 1.05);
 });
 
 test("all three card effects apply and only Choice accepts a card", () => {
@@ -201,7 +208,7 @@ test("all three card effects apply and only Choice accepts a card", () => {
   forceChoice(coal);
   coal.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
   assert.equal(coal.snapshot.balls, 2);
-  assert.equal(coal.speedMultiplier, 1.1);
+  assert.equal(coal.speedMultiplier, 1.05);
 
   const water = startRound();
   launch(water);
@@ -230,11 +237,18 @@ test("all three card effects apply and only Choice accepts a card", () => {
   seal.handleCommand({ type: "CHOOSE_CARD", cardId: "seal-furnace" });
   assert.equal(seal.getRenderState().paddleWidth, 192);
   assert.equal(seal.comboCap, 4);
+  const sealEvents = seal.drainEvents();
+  const playingIndex = sealEvents.findIndex((event) => event.type === "STATE_CHANGED" && event.state === "Playing");
+  const cardIndex = sealEvents.findIndex((event) => event.type === "CARD_APPLIED" && event.cardId === "seal-furnace");
+  assert.ok(playingIndex >= 0 && cardIndex > playingIndex, "round render must reset before card feedback is applied");
+  freezeBall(seal);
+  stepsWithoutStagnation(seal, 600);
+  assert.equal(seal.getRenderState().paddleWidth, 192);
   seal.handleCommand({ type: "CHOOSE_CARD", cardId: "add-coal" });
   assert.equal(seal.snapshot.balls, 1);
 });
 
-test("bond fourth card appears and applies one ball plus combo window at ten percent speed cost", () => {
+test("bond fourth card appears and applies one ball plus combo window at five percent speed cost", () => {
   const simulation = startRound(ORDERS[0], undefined, undefined, "bond-seed", ["ask-help"]);
   launch(simulation);
   const choice = forceChoice(simulation);
@@ -245,7 +259,7 @@ test("bond fourth card appears and applies one ball plus combo window at ten per
   assert.equal(simulation.state, "Playing");
   assert.equal(simulation.snapshot.balls, 2);
   assert.equal(simulation.comboWindow, 4);
-  assert.equal(simulation.speedMultiplier, 1.1);
+  assert.equal(simulation.speedMultiplier, 1.05);
   assert.equal(simulation.getRenderState().paddleWidth, 144);
   assert.match(CARDS.find((card) => card.id === "ask-help").cost, /挡板宽度 -10%/);
 });
@@ -358,17 +372,17 @@ test("four tools change the intended rule and tradeoff", () => {
   const baseline = startRound();
   assert.equal(baseline.getRenderState().paddleWidth, 160);
   launch(baseline);
-  assert.equal(Math.round(Math.hypot(baseline.balls[0].vx, baseline.balls[0].vy)), 620);
+  assert.equal(Math.round(Math.hypot(baseline.balls[0].vx, baseline.balls[0].vy)), BASE_BALL_SPEED);
 
   const split = startRound(ORDERS[0], "split-hammer");
   assert.equal(split.getRenderState().paddleWidth, 80);
   launch(split);
   const splitBall = split.balls.find((ball) => ball.active);
-  assert.equal(Math.round(Math.hypot(splitBall.vx, splitBall.vy)), 310);
+  assert.equal(Math.round(Math.hypot(splitBall.vx, splitBall.vy)), BASE_BALL_SPEED * 0.5);
   splitBall.x = 0;
-  splitBall.y = -354;
+  splitBall.y = -440;
   splitBall.prevX = 0;
-  splitBall.prevY = -354;
+  splitBall.prevY = -440;
   splitBall.vx = 0;
   splitBall.vy = -620;
   split.stepFixed();
@@ -397,7 +411,7 @@ test("four tools change the intended rule and tradeoff", () => {
 
   const bellows = startRound(ORDERS[0], "bellows");
   launch(bellows);
-  assert.equal(Math.round(Math.hypot(bellows.balls[0].vx, bellows.balls[0].vy)), 527);
+  assert.equal(Math.round(Math.hypot(bellows.balls[0].vx, bellows.balls[0].vy)), Math.round(BASE_BALL_SPEED * 0.85));
   assert.equal(bellows.comboWindow, 4);
   assert.equal(bellows.comboCap, 4);
 });
@@ -848,6 +862,37 @@ test("timed buffs refresh without stacking and pause during Choice and BossIntro
   });
 });
 
+test("multi, slow and wide drops apply their real in-round effects", () => {
+  const multi = startRound();
+  launch(multi);
+  multi.applyDrop("multi");
+  assert.equal(multi.snapshot.balls, 2);
+
+  const slow = startRound();
+  launch(slow);
+  const slowBall = activeBall(slow);
+  slowBall.x = 0;
+  slowBall.y = -300;
+  slowBall.prevX = 0;
+  slowBall.prevY = -300;
+  slowBall.vx = 0;
+  slowBall.vy = 500;
+  slow.applyDrop("slow");
+  slow.stepFixed();
+  assert.ok(Math.abs(slowBall.y - (-300 + 500 * 0.7 * FIXED_DT)) < 1e-9);
+  assert.equal(slow.snapshot.activeBuffs.slowRemainingMs, 7983);
+
+  const wide = startRound();
+  launch(wide);
+  freezeBall(wide);
+  wide.applyDrop("wide");
+  assert.equal(wide.getRenderState().paddleWidth, 192);
+  stepsWithoutStagnation(wide, 599);
+  assert.equal(wide.getRenderState().paddleWidth, 192);
+  stepsWithoutStagnation(wide, 1);
+  assert.equal(wide.getRenderState().paddleWidth, 160);
+});
+
 test("snapshot exposes independent active buff copies and reset clears them", () => {
   const simulation = startRound();
   assert.deepEqual(buffSnapshot(simulation), {
@@ -948,7 +993,7 @@ test("full heat triggers eight-second overdrive and zeroes heat until it ends", 
   assert.equal(simulation.drainEvents().filter((event) => event.type === "OVERDRIVE_START").length, 1);
 });
 
-test("overdrive moves balls fifteen percent faster and pauses during Choice", () => {
+test("overdrive moves balls eight percent faster and pauses during Choice", () => {
   const simulation = startRound();
   launch(simulation);
   freezeBall(simulation);
@@ -961,7 +1006,7 @@ test("overdrive moves balls fifteen percent faster and pauses during Choice", ()
   ball.vx = 0;
   ball.vy = 620;
   simulation.stepFixed();
-  assert.ok(Math.abs(ball.y - (-400 + 620 * 1.15 * FIXED_DT)) < 1e-9);
+  assert.ok(Math.abs(ball.y - (-400 + 620 * 1.08 * FIXED_DT)) < 1e-9);
   forceChoice(simulation);
   const remaining = simulation.snapshot.overdriveRemainingMs;
   steps(simulation, 60);
@@ -1054,9 +1099,9 @@ test("center paddle hit adds six heat and emits perfect feedback", () => {
   for (const brick of simulation.bricks) brick.alive = false;
   const ball = simulation.balls.find((candidate) => candidate.active);
   ball.x = 0;
-  ball.y = -365;
+  ball.y = -440;
   ball.prevX = 0;
-  ball.prevY = -365;
+  ball.prevY = -440;
   ball.vx = 0;
   ball.vy = -620;
   simulation.stepFixed();
@@ -1065,16 +1110,16 @@ test("center paddle hit adds six heat and emits perfect feedback", () => {
   assert.ok(event);
   assert.equal(event.perfect, true);
   assert.equal(event.x, 0);
-  assert.equal(event.y, -358);
+  assert.equal(event.y, PADDLE_Y + 12);
 
   const edge = startRound();
   launch(edge);
   for (const brick of edge.bricks) brick.alive = false;
   const edgeBall = edge.balls.find((candidate) => candidate.active);
   edgeBall.x = 50;
-  edgeBall.y = -365;
+  edgeBall.y = -440;
   edgeBall.prevX = 50;
-  edgeBall.prevY = -365;
+  edgeBall.prevY = -440;
   edgeBall.vx = 0;
   edgeBall.vy = -620;
   edge.stepFixed();
@@ -1090,9 +1135,9 @@ test("center paddle hits alternate direction and never rebound below 70 px/s hor
   const directions = [];
   for (let i = 0; i < 4; i++) {
     ball.x = 0;
-    ball.y = -365;
+    ball.y = -440;
     ball.prevX = 0;
-    ball.prevY = -365;
+    ball.prevY = -440;
     ball.vx = 0;
     ball.vy = -620;
     simulation.stepFixed();
@@ -1157,11 +1202,11 @@ test("expanded events expose coordinates types HP and combo milestones", () => {
   simulation.spawnDrop("multi", true);
   const drop = simulation.drops[0];
   drop.x = 0;
-  drop.y = -370;
+  drop.y = PADDLE_Y;
   drop.vy = 0;
   simulation.stepFixed();
   assert.deepEqual(simulation.drainEvents().filter((event) => event.type === "DROP_PICKED_UP"), [
-    { type: "DROP_PICKED_UP", x: 0, y: -370, dropType: "multi" },
+    { type: "DROP_PICKED_UP", x: 0, y: PADDLE_Y, dropType: "multi" },
   ]);
 });
 
@@ -1201,15 +1246,18 @@ test("v0.5 daily offers are deterministic, unique and advance with the game day"
     assert.equal(getV05OrderById(offer.orderId).rarity, offer.rarity);
   }
   assert.notDeepEqual(first, generateDailyOffers(2, "2026-12-02"));
+  const mythicDay = generateDailyOffers(5, "2026-12-02");
+  assert.ok(mythicDay.some((offer) => offer.rarity === "mythic"), "every fifth game day should guarantee a visible mythic offer");
+  assert.equal(RARITY_CONFIG.mythic.weight, 6);
 });
 
 test("v0.5 rarity rows have exact brick, bumper, core and reward scaling", () => {
   const expected = [
-    ["normal", 260, 18, 20, 12],
-    ["fine", 300, 22, 25, 20],
-    ["rare", 340, 26, 30, 32],
-    ["epic", 380, 30, 36, 50],
-    ["mythic", 420, 34, 42, 80],
+    ["normal", 260, 9, 20, 12],
+    ["fine", 300, 11, 25, 20],
+    ["rare", 340, 13, 30, 32],
+    ["epic", 380, 15, 36, 50],
+    ["mythic", 420, 17, 42, 80],
   ];
   for (const [rarity, brickCount, bumperCount, coreMaxHp, basePrice] of expected) {
     const order = V05_ORDERS.find((candidate) => candidate.rarity === rarity && candidate.id.startsWith("light-hook-"));
@@ -1231,25 +1279,70 @@ test("v0.5 rarity rows have exact brick, bumper, core and reward scaling", () =>
       const overlapsY = Math.abs(bumper.y - render.core.y) < (bumper.height + render.core.height) / 2;
       assert.equal(overlapsX && overlapsY, false);
     }
+    const nearCore = render.bumpers.filter((bumper) => Math.hypot(bumper.x - render.core.x, bumper.y - render.core.y) < 180).length;
+    assert.ok(nearCore / render.bumpers.length >= 0.5, `${rarity} should place at least half of rebound bricks near the core`);
   }
+});
+
+test("real-device tuning keeps the ball compact, paddle low and speed bounded", () => {
+  const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-mythic");
+  const simulation = startRound(order, undefined, undefined, "device-tuning");
+  launch(simulation);
+  const render = simulation.getRenderState();
+  assert.equal(render.paddleY, PADDLE_Y);
+  assert.ok(PADDLE_Y < -420);
+  assert.ok(PADDLE_Y - (-640) >= 170);
+  assert.equal(render.balls[0].radius, BALL_RADIUS);
+
+  const ball = simulation.balls.find((candidate) => candidate.active);
+  ball.vx = MAX_BALL_SPEED * 2;
+  ball.vy = MAX_BALL_SPEED * 2;
+  simulation.capBallSpeed(ball);
+  assert.ok(Math.hypot(ball.vx, ball.vy) <= MAX_BALL_SPEED + 1e-9);
+  assert.ok(MAX_BALL_SPEED * OVERDRIVE_SPEED_MULTIPLIER <= 734.4 + 1e-9);
+
+  simulation.clearedBreakable = 1000;
+  simulation.speedMultiplier = 1.05;
+  assert.ok(simulation.currentBaseSpeed() <= MAX_BALL_SPEED);
 });
 
 test("v0.5 compact grid keeps the requested bounds and core-relative blockers", () => {
   const order = V05_ORDERS.find((candidate) => candidate.id === "light-hook-mythic");
   const simulation = startRound(order, undefined, undefined, "v05-geometry");
+  launch(simulation);
   const render = simulation.getRenderState();
   const gridBricks = render.bricks.filter((brick) => brick.type !== "core");
   assert.ok(gridBricks.every((brick) => brick.width === V05_GRID_LAYOUT.width && brick.height === V05_GRID_LAYOUT.height));
+  const startX = -((V05_GRID_LAYOUT.cols - 1) * (V05_GRID_LAYOUT.width + V05_GRID_LAYOUT.gapX)) / 2;
+  const expectedXs = Array.from({ length: V05_GRID_LAYOUT.cols }, (_, col) => startX + col * (V05_GRID_LAYOUT.width + V05_GRID_LAYOUT.gapX));
+  const expectedYs = Array.from({ length: V05_GRID_LAYOUT.rows }, (_, row) => V05_GRID_LAYOUT.startY - row * (V05_GRID_LAYOUT.height + V05_GRID_LAYOUT.gapY));
   const xs = [...new Set(gridBricks.map((brick) => brick.x))].sort((a, b) => a - b);
   const ys = [...new Set(gridBricks.map((brick) => brick.y))].sort((a, b) => b - a);
-  assert.deepEqual(xs, Array.from({ length: V05_GRID_LAYOUT.cols }, (_, col) => -325.5 + col * 31));
-  assert.deepEqual(ys, Array.from({ length: V05_GRID_LAYOUT.rows }, (_, row) => V05_GRID_LAYOUT.startY - row * 20));
+  assert.deepEqual(xs, expectedXs);
+  assert.deepEqual(ys, expectedYs);
   assert.equal(Math.min(...ys) - V05_GRID_LAYOUT.height / 2, V05_GRID_LAYOUT.bottomY);
   assert.ok(V05_GRID_LAYOUT.bottomScreenRatio <= 0.6);
-  assert.equal(render.paddleY, -370);
+  assert.ok(V05_GRID_LAYOUT.topY <= WORLD_TOP - BALL_RADIUS);
+  assert.equal(render.paddleY, PADDLE_Y);
+  assert.equal(render.balls[0].radius, BALL_RADIUS);
+  assert.ok(BALL_RADIUS * 2 <= V05_GRID_LAYOUT.width * 0.75);
   assert.equal(render.core.x, 0);
   assert.equal(render.core.y, 120);
-  for (const [x, y] of [[-77.5, 183], [77.5, 183], [-77.5, 63], [77.5, 63], [-108.5, 163], [108.5, 163], [-108.5, 83], [108.5, 83]]) {
+  const coreRow = 11;
+  const coreTopRow = coreRow - 2;
+  const coreBottomRow = coreRow + 2;
+  const coreLeftCol = V05_GRID_LAYOUT.cols / 2 - 2;
+  const coreRightCol = V05_GRID_LAYOUT.cols / 2 + 1;
+  const bumperCells = [
+    [coreLeftCol - 1, coreTopRow - 1], [coreRightCol + 1, coreTopRow - 1],
+    [coreLeftCol - 1, coreBottomRow + 1], [coreRightCol + 1, coreBottomRow + 1],
+    [coreLeftCol - 2, coreTopRow], [coreRightCol + 2, coreTopRow],
+    [coreLeftCol - 2, coreBottomRow], [coreRightCol + 2, coreBottomRow],
+    [coreLeftCol - 2, coreRow], [coreRightCol + 2, coreRow],
+  ];
+  for (const [col, row] of bumperCells) {
+    const x = startX + col * (V05_GRID_LAYOUT.width + V05_GRID_LAYOUT.gapX);
+    const y = V05_GRID_LAYOUT.startY - row * (V05_GRID_LAYOUT.height + V05_GRID_LAYOUT.gapY);
     assert.ok(render.bumpers.some((brick) => Math.abs(brick.x - x) < 0.01 && Math.abs(brick.y - y) < 0.01));
   }
 
@@ -1257,8 +1350,8 @@ test("v0.5 compact grid keeps the requested bounds and core-relative blockers", 
   const boss = startRound(bossOrder, undefined, undefined, "v05-boss-geometry");
   const shields = boss.getRenderState().bricks.filter((brick) => brick.type === "shield");
   assert.equal(shields.length, 12);
-  assert.deepEqual([...new Set(shields.map((brick) => brick.x))].sort((a, b) => a - b), [-77.5, -46.5, -15.5, 15.5, 46.5, 77.5]);
-  assert.deepEqual([...new Set(shields.map((brick) => brick.y))].sort((a, b) => a - b), [203, 223]);
+  assert.deepEqual([...new Set(shields.map((brick) => brick.x))].sort((a, b) => a - b), Array.from({ length: 6 }, (_, index) => startX + (coreLeftCol - 1 + index) * (V05_GRID_LAYOUT.width + V05_GRID_LAYOUT.gapX)));
+  assert.deepEqual([...new Set(shields.map((brick) => brick.y))].sort((a, b) => a - b), [V05_GRID_LAYOUT.startY - (coreTopRow - 2) * (V05_GRID_LAYOUT.height + V05_GRID_LAYOUT.gapY), V05_GRID_LAYOUT.startY - (coreTopRow - 3) * (V05_GRID_LAYOUT.height + V05_GRID_LAYOUT.gapY)]);
 });
 
 test("v0.5 core victory allows remaining bricks and reports coreDefeated", () => {
@@ -1301,6 +1394,7 @@ test("v0.5 rebound bricks are indestructible, excluded from progress and reflect
   ball.vy = 620;
   simulation.stepFixed();
   assert.ok(ball.vy < 0);
+  assert.ok(Math.abs(ball.vx) >= MIN_BALL_HORIZONTAL_SPEED);
   assert.equal(bumper.alive, true);
   const events = simulation.drainEvents();
   assert.equal(events.some((event) => event.type === "BUMPER_HIT"), true);
@@ -1376,4 +1470,85 @@ test("v0.5 core contact cooldown prevents duplicate damage across nearby ticks",
   steps(simulation, 8);
   hitCore();
   assert.equal(simulation.snapshot.coreHp, 18);
+});
+
+test("starfire ball splits once on the first paddle hit and respects practice mode", () => {
+  const simulation = startRound(ORDERS[0], undefined, undefined, "starfire", undefined, undefined, ["ball-starfire"]);
+  launch(simulation);
+  const ball = activeBall(simulation);
+  const hitPaddle = () => {
+    ball.x = 0;
+    ball.y = -440;
+    ball.prevX = 0;
+    ball.prevY = -440;
+    ball.vx = 0;
+    ball.vy = -620;
+    simulation.collidePaddle(ball);
+  };
+  hitPaddle();
+  assert.equal(simulation.snapshot.balls, 2);
+  hitPaddle();
+  assert.equal(simulation.snapshot.balls, 2);
+  assert.equal(simulation.snapshot.ballItemId, "ball-starfire");
+
+  const practice = startRound(ORDERS[0], undefined, undefined, "starfire-practice", undefined, undefined, ["ball-starfire"], false);
+  launch(practice);
+  const practiceBall = activeBall(practice);
+  practiceBall.x = 0;
+  practiceBall.y = -440;
+  practiceBall.prevX = 0;
+  practiceBall.prevY = -440;
+  practiceBall.vx = 0;
+  practiceBall.vy = -620;
+  practice.collidePaddle(practiceBall);
+  assert.equal(practice.snapshot.balls, 1);
+  assert.equal(practice.snapshot.itemEffectsEnabled, false);
+});
+
+test("hear-fire paddle and echo ball extend only their matching combo windows", () => {
+  const paddle = startRound(ORDERS[0], undefined, undefined, "hear-fire", undefined, undefined, ["paddle-hear-fire"]);
+  launch(paddle);
+  paddle.combo = 1;
+  paddle.comboTimer = 1;
+  const paddleBall = activeBall(paddle);
+  paddleBall.x = 0;
+  paddleBall.y = -440;
+  paddleBall.prevX = 0;
+  paddleBall.prevY = -440;
+  paddleBall.vx = 0;
+  paddleBall.vy = -620;
+  paddle.collidePaddle(paddleBall);
+  assert.equal(paddle.comboTimer, 1.5);
+
+  const echo = startRound(V05_ORDERS[0], undefined, undefined, "echo", undefined, undefined, ["ball-echo"]);
+  launch(echo);
+  echo.combo = 1;
+  echo.comboTimer = 1;
+  const bumper = echo.bricks.find((brick) => brick.alive && brick.type === "rebound");
+  for (const brick of echo.bricks) {
+    if (brick !== bumper && brick.type !== "core") brick.alive = false;
+  }
+  const echoBall = activeBall(echo);
+  echoBall.x = bumper.x;
+  echoBall.y = bumper.y - bumper.height / 2 - echoBall.radius - 1;
+  echoBall.prevX = echoBall.x;
+  echoBall.prevY = echoBall.y;
+  echoBall.vx = 0;
+  echoBall.vy = 620;
+  echo.updatePhysics(1 / 60);
+  assert.equal(echo.comboTimer, 1.5);
+});
+
+test("undying ball shields only the first true fire loss", () => {
+  const simulation = startRound(ORDERS[0], undefined, undefined, "undying", undefined, undefined, ["ball-undying"]);
+  launch(simulation);
+  simulation.combo = 4;
+  simulation.loseBall(activeBall(simulation));
+  assert.equal(simulation.snapshot.fireLeft, 3);
+  assert.equal(simulation.snapshot.combo, 4);
+  assert.equal(simulation.respawnTimer, 0.8);
+  simulation.spawnBall();
+  simulation.loseBall(activeBall(simulation));
+  assert.equal(simulation.snapshot.fireLeft, 2);
+  assert.equal(simulation.snapshot.combo, 3);
 });

@@ -1,6 +1,20 @@
-export const CURRENT_SAVE_SCHEMA_VERSION = 4;
-export const CURRENT_CONTENT_VERSION = "game-design-v0.5";
+import { SCENE_CONTENT_VERSION, SCENES, SCENE_ORDERS, getSceneOrderById } from "../data/scenes";
+import {
+  CHEST_ITEMS,
+  CHEST_QUALITY_WEIGHTS,
+  CHEST_THRESHOLDS,
+  chestItemsByRarity,
+  chestQualityRank,
+  duplicateFragmentValue,
+  exchangeFragmentCost,
+  getChestItem,
+} from "../data/chests";
+
+export const CURRENT_SAVE_SCHEMA_VERSION = 6;
+export const CURRENT_CONTENT_VERSION = SCENE_CONTENT_VERSION;
 export const MAX_ROUND_LEDGER_ENTRIES = 200;
+export const TUTORIAL_HINT_IDS = ["drag", "core", "card", "heavy", "eye", "rebound", "drop"] as const;
+export type TutorialHintId = typeof TUTORIAL_HINT_IDS[number];
 
 export const ORDER_RARITIES = ["normal", "fine", "rare", "epic", "mythic"] as const;
 export type OrderRarity = typeof ORDER_RARITIES[number];
@@ -12,7 +26,37 @@ export const CODEX_ARTIFACT_IDS = [
   "plowshare",
   "small-bronze-bell",
 ] as const;
-export type ArtifactId = typeof CODEX_ARTIFACT_IDS[number];
+
+export const SCENE_CODEX_ARTIFACT_IDS = [
+  "manual-light-hook",
+  "light-rack",
+  "shade-holder",
+  "carry-lantern-ring",
+  "carousel-lamp-rack",
+  "bell-clapper",
+  "qing-striker",
+  "incense-burner",
+  "buddhist-lamp-stand",
+  "small-bronze-bell",
+  "hoe",
+  "sickle",
+  "rake",
+  "sluice-hook",
+  "plowshare",
+  "thread-scissors",
+  "flower-scissors",
+  "hand-mirror",
+  "hairpin-ring",
+  "double-happiness-mirror",
+  "tea-lift",
+  "kettle-hook",
+  "cable-ring",
+  "anchor-chain",
+  "anchor-hook",
+] as const;
+
+export type ArtifactId = typeof CODEX_ARTIFACT_IDS[number] | typeof SCENE_CODEX_ARTIFACT_IDS[number];
+const ALL_CODEX_ARTIFACT_IDS: readonly ArtifactId[] = [...CODEX_ARTIFACT_IDS, ...SCENE_CODEX_ARTIFACT_IDS];
 
 export const SET_IDS = ["shangyuan-lamps", "liujin", "buxi"] as const;
 export type SetId = typeof SET_IDS[number];
@@ -56,6 +100,12 @@ export interface RoundLedgerEntry {
   appliedAt: string;
 }
 
+export interface RecordEquipment {
+  ballItemId: string | null;
+  paddleItemId: string | null;
+  itemEffectsEnabled: boolean;
+}
+
 export interface CampaignProgress {
   currentOrderIndex: number;
   clearedOrderIds: string[];
@@ -65,6 +115,45 @@ export interface CampaignProgress {
 export interface DailyOrderOffer {
   orderId: string;
   rarity: OrderRarity;
+}
+
+export interface SceneOrderProgress {
+  bestScore: number;
+  bestTimeMs: number;
+  clears: number;
+  firstClearAt?: string;
+}
+
+export interface SceneProgress {
+  currentSceneId: string;
+  unlockedSceneIds: string[];
+  completedOrderIds: string[];
+  orders: Record<string, SceneOrderProgress>;
+  completed: boolean;
+}
+
+export interface ChestClaim {
+  sceneId: string;
+  threshold: number;
+  itemId: string;
+  rarity: OrderRarity;
+  claimedAt: string;
+}
+
+export interface ChestPity {
+  sinceEpic: number;
+  sinceMythic: number;
+}
+
+export interface InventoryEntry {
+  itemId: string;
+  rarity: OrderRarity;
+  count: number;
+}
+
+export interface Equipment {
+  ballItemId: string | null;
+  paddleItemId: string | null;
 }
 
 export type SettlementGrade = "coarse" | "good" | "fine" | "divine";
@@ -93,8 +182,8 @@ export interface SaveData {
   codex: Record<string, CodexProgress>;
   bonds: string[];
   campaign: CampaignProgress;
-  records: { bestScore: number; bestTimeMs: number; highestEndless: number };
-  settings: { sound: boolean; haptics: boolean };
+  records: { bestScore: number; bestTimeMs: number; highestEndless: number; equipment: RecordEquipment };
+  settings: { sound: boolean; haptics: boolean; reducedEffects: boolean };
   roundLedger: Record<string, RoundLedgerEntry>;
   dayNumber: number;
   dailyOffers: DailyOrderOffer[];
@@ -103,6 +192,16 @@ export interface SaveData {
   lastCheckoutRoundId: string | null;
   unlockedSetIds: SetId[];
   selectedSkin: SkinId;
+  seenArtifactIds: ArtifactId[];
+  introSeen: boolean;
+  tutorialHintsSeen: TutorialHintId[];
+  sceneProgress: SceneProgress;
+  chestClaims: Record<string, ChestClaim>;
+  chestPity: ChestPity;
+  inventory: Record<string, InventoryEntry>;
+  equipment: Equipment;
+  itemEffectsEnabled: boolean;
+  fragments: number;
   /** Load-time diagnostics only; serialize() deliberately omits them. */
   diagnostics?: SaveDiagnostic[];
 }
@@ -136,6 +235,18 @@ export interface QueueSettlementInput {
   elapsedMs?: number;
   orderIndex?: number;
   advanceCampaign?: boolean;
+}
+
+export interface CompleteSceneOrderInput {
+  roundId: string;
+  orderId: string;
+  artifactId?: ArtifactId;
+  rarity: OrderRarity;
+  grade?: SettlementGrade;
+  score: number;
+  price: number;
+  elapsedMs: number;
+  appliedAt?: string;
 }
 
 type UnknownRecord = Record<string, unknown>;
@@ -191,12 +302,14 @@ function isSkinId(value: unknown): value is SkinId {
   return typeof value === "string" && (SKIN_IDS as readonly string[]).includes(value);
 }
 
-function resolveArtifactId(value: string): ArtifactId | null {
-  if ((CODEX_ARTIFACT_IDS as readonly string[]).includes(value)) return value as ArtifactId;
+export function resolveArtifactId(value: string): ArtifactId | null {
+  if ((ALL_CODEX_ARTIFACT_IDS as readonly string[]).includes(value)) return value as ArtifactId;
+  const sceneOrder = getSceneOrderById(value);
+  if (sceneOrder) return sceneOrder.rewards.codexId as ArtifactId;
   const legacy = LEGACY_CODEX_IDS[value];
   if (legacy) return legacy;
   if (value === "light-hook" || value.startsWith("light-hook-")) return "manual-light-hook";
-  for (const artifactId of CODEX_ARTIFACT_IDS) {
+  for (const artifactId of ALL_CODEX_ARTIFACT_IDS) {
     if (value.startsWith(artifactId + "-")) return artifactId;
   }
   return null;
@@ -235,6 +348,17 @@ const P0_ORDER_IDS = [
   "small-bronze-bell",
 ] as const;
 
+function createInitialSceneProgress(): SceneProgress {
+  const firstSceneId = SCENES[0]?.id ?? "lantern-street";
+  return {
+    currentSceneId: firstSceneId,
+    unlockedSceneIds: [firstSceneId],
+    completedOrderIds: [],
+    orders: {},
+    completed: false,
+  };
+}
+
 export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION): SaveData {
   return {
     schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
@@ -244,8 +368,8 @@ export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION):
     codex: {},
     bonds: [],
     campaign: { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false },
-    records: { bestScore: 0, bestTimeMs: 0, highestEndless: 0 },
-    settings: { sound: true, haptics: true },
+    records: { bestScore: 0, bestTimeMs: 0, highestEndless: 0, equipment: { ballItemId: null, paddleItemId: null, itemEffectsEnabled: true } },
+    settings: { sound: true, haptics: true, reducedEffects: true },
     roundLedger: {},
     dayNumber: 1,
     dailyOffers: [],
@@ -254,6 +378,16 @@ export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION):
     lastCheckoutRoundId: null,
     unlockedSetIds: [],
     selectedSkin: "default",
+    seenArtifactIds: [],
+    introSeen: false,
+    tutorialHintsSeen: [],
+    sceneProgress: createInitialSceneProgress(),
+    chestClaims: {},
+    chestPity: { sinceEpic: 0, sinceMythic: 0 },
+    inventory: {},
+    equipment: { ballItemId: null, paddleItemId: null },
+    itemEffectsEnabled: true,
+    fragments: 0,
   };
 }
 
@@ -285,7 +419,8 @@ function migrateCodexToV4(value: unknown): UnknownRecord {
       defineOwn<unknown>(codex, artifactId, raw);
       continue;
     }
-    const existing = isRecord(codex[artifactId]) ? codex[artifactId] : createEmptyCodexProgress();
+    const existingCandidate = codex[artifactId];
+    const existing = isRecord(existingCandidate) ? existingCandidate : createEmptyCodexProgress();
     const existingRarities = isRecord(existing.rarities) ? existing.rarities : {};
     const normal = isRecord(existingRarities.normal) ? existingRarities.normal : { clears: 0, fails: 0 };
     const clears = typeof raw.clears === "number" && raw.clears >= 0 ? raw.clears : 0;
@@ -345,6 +480,32 @@ export function migrateSaveData(input: unknown): SaveData {
       selectedSkin: typeof migrated.selectedSkin === "string" ? migrated.selectedSkin : initial.selectedSkin,
     };
   }
+  if (migrated.schemaVersion === 4) {
+    const initial = createInitialSaveData();
+    migrated = {
+      ...migrated,
+      schemaVersion: 5,
+      seenArtifactIds: Array.isArray(migrated.seenArtifactIds) ? migrated.seenArtifactIds : initial.seenArtifactIds,
+      introSeen: typeof migrated.introSeen === "boolean" ? migrated.introSeen : initial.introSeen,
+    };
+  }
+  if (migrated.schemaVersion === 5) {
+    const initial = createInitialSaveData();
+    migrated = {
+      ...migrated,
+      schemaVersion: 6,
+      contentVersion: initial.contentVersion,
+      settings: isRecord(migrated.settings) ? { ...initial.settings, ...migrated.settings } : initial.settings,
+      sceneProgress: isRecord(migrated.sceneProgress) ? migrated.sceneProgress : initial.sceneProgress,
+      chestClaims: isRecord(migrated.chestClaims) ? migrated.chestClaims : initial.chestClaims,
+      chestPity: isRecord(migrated.chestPity) ? migrated.chestPity : initial.chestPity,
+      inventory: isRecord(migrated.inventory) ? migrated.inventory : initial.inventory,
+      equipment: isRecord(migrated.equipment) ? migrated.equipment : initial.equipment,
+      itemEffectsEnabled: typeof migrated.itemEffectsEnabled === "boolean" ? migrated.itemEffectsEnabled : initial.itemEffectsEnabled,
+      tutorialHintsSeen: Array.isArray(migrated.tutorialHintsSeen) ? migrated.tutorialHintsSeen : initial.tutorialHintsSeen,
+      fragments: typeof migrated.fragments === "number" ? migrated.fragments : initial.fragments,
+    };
+  }
   if (migrated.schemaVersion === CURRENT_SAVE_SCHEMA_VERSION) {
     return migrated as unknown as SaveData;
   }
@@ -400,6 +561,146 @@ function sanitizeCampaign(value: unknown, errors: SaveDiagnostic[]): CampaignPro
     chapterCompleted: typeof value.chapterCompleted === "boolean"
       ? value.chapterCompleted
       : fallback.chapterCompleted,
+  };
+}
+
+function sanitizeSceneOrderProgress(value: unknown, path: string, errors: SaveDiagnostic[]): SceneOrderProgress {
+  const fallback: SceneOrderProgress = { bestScore: 0, bestTimeMs: 0, clears: 0 };
+  if (!isRecord(value)) {
+    errors.push({ code: "missing-field", path, message: "Expected scene order progress; reset to empty." });
+    return fallback;
+  }
+  const progress: SceneOrderProgress = {
+    bestScore: Math.min(100, sanitizeCount(value.bestScore, path + ".bestScore", errors)),
+    bestTimeMs: sanitizeCount(value.bestTimeMs, path + ".bestTimeMs", errors),
+    clears: sanitizeCount(value.clears, path + ".clears", errors),
+  };
+  if (value.firstClearAt !== undefined) {
+    if (isIsoDate(value.firstClearAt)) progress.firstClearAt = value.firstClearAt;
+    else errors.push({ code: "invalid-value", path: path + ".firstClearAt", message: "Invalid timestamp removed." });
+  }
+  return progress;
+}
+
+function sanitizeSceneProgress(value: unknown, errors: SaveDiagnostic[]): SceneProgress {
+  const fallback = createInitialSceneProgress();
+  if (!isRecord(value)) {
+    errors.push({ code: "missing-field", path: "sceneProgress", message: "Expected scene progress; reset to initial scene." });
+    return fallback;
+  }
+  const validSceneIds = new Set(SCENES.map((scene) => scene.id));
+  const validOrderIds = new Set(SCENE_ORDERS.map((order) => order.id));
+  const currentSceneId = typeof value.currentSceneId === "string" && validSceneIds.has(value.currentSceneId)
+    ? value.currentSceneId
+    : fallback.currentSceneId;
+  const unlocked = sanitizeIdList(value.unlockedSceneIds, "sceneProgress.unlockedSceneIds", errors)
+    .filter((id) => validSceneIds.has(id));
+  if (!unlocked.includes(fallback.currentSceneId)) unlocked.unshift(fallback.currentSceneId);
+  if (!unlocked.includes(currentSceneId)) unlocked.push(currentSceneId);
+  const completedOrderIds = sanitizeIdList(value.completedOrderIds, "sceneProgress.completedOrderIds", errors)
+    .filter((id) => validOrderIds.has(id));
+  const orders: Record<string, SceneOrderProgress> = {};
+  if (isRecord(value.orders)) {
+    for (const [orderId, raw] of Object.entries(value.orders)) {
+      if (!isSafeKey(orderId) || !validOrderIds.has(orderId)) {
+        errors.push({ code: "invalid-reference", path: "sceneProgress.orders." + orderId, message: "Unknown scene order removed." });
+        continue;
+      }
+      defineOwn(orders, orderId, sanitizeSceneOrderProgress(raw, "sceneProgress.orders." + orderId, errors));
+    }
+  }
+  return {
+    currentSceneId,
+    unlockedSceneIds: unlocked,
+    completedOrderIds,
+    orders,
+    completed: typeof value.completed === "boolean" ? value.completed : false,
+  };
+}
+
+function sanitizeChestClaims(value: unknown, errors: SaveDiagnostic[]): Record<string, ChestClaim> {
+  const claims: Record<string, ChestClaim> = {};
+  if (value === undefined) return claims;
+  if (!isRecord(value)) {
+    errors.push({ code: "invalid-value", path: "chestClaims", message: "Expected an object; reset to {}." });
+    return claims;
+  }
+  const validScenes = new Set(SCENES.map((scene) => scene.id));
+  for (const [key, raw] of Object.entries(value)) {
+    const path = "chestClaims." + key;
+    if (!isSafeKey(key) || !isRecord(raw) || typeof raw.sceneId !== "string" || !validScenes.has(raw.sceneId)
+      || !CHEST_THRESHOLDS.includes(raw.threshold as typeof CHEST_THRESHOLDS[number])
+      || typeof raw.itemId !== "string" || !getChestItem(raw.itemId) || !isOrderRarity(raw.rarity)
+      || !isIsoDate(raw.claimedAt)) {
+      errors.push({ code: "invalid-reference", path, message: "Invalid chest claim removed." });
+      continue;
+    }
+    defineOwn(claims, key, {
+      sceneId: raw.sceneId,
+      threshold: raw.threshold as number,
+      itemId: raw.itemId,
+      rarity: raw.rarity,
+      claimedAt: raw.claimedAt,
+    });
+  }
+  return claims;
+}
+
+function sanitizeChestPity(value: unknown, errors: SaveDiagnostic[]): ChestPity {
+  const fallback: ChestPity = { sinceEpic: 0, sinceMythic: 0 };
+  if (value === undefined) return fallback;
+  if (!isRecord(value)) {
+    errors.push({ code: "invalid-value", path: "chestPity", message: "Expected an object; reset to zero." });
+    return fallback;
+  }
+  return {
+    sinceEpic: sanitizeCount(value.sinceEpic, "chestPity.sinceEpic", errors),
+    sinceMythic: sanitizeCount(value.sinceMythic, "chestPity.sinceMythic", errors),
+  };
+}
+
+function sanitizeInventory(value: unknown, errors: SaveDiagnostic[]): Record<string, InventoryEntry> {
+  const inventory: Record<string, InventoryEntry> = {};
+  if (value === undefined) return inventory;
+  if (!isRecord(value)) {
+    errors.push({ code: "invalid-value", path: "inventory", message: "Expected an object; reset to {}." });
+    return inventory;
+  }
+  for (const [itemId, raw] of Object.entries(value)) {
+    const path = "inventory." + itemId;
+    const definition = getChestItem(itemId);
+    if (!isSafeKey(itemId) || !definition || !isRecord(raw) || !isOrderRarity(raw.rarity) || raw.rarity !== definition.rarity) {
+      errors.push({ code: "invalid-reference", path, message: "Invalid inventory entry removed." });
+      continue;
+    }
+    defineOwn(inventory, itemId, {
+      itemId,
+      rarity: raw.rarity,
+      count: sanitizeCount(raw.count, path + ".count", errors),
+    });
+  }
+  return inventory;
+}
+
+function sanitizeEquipment(value: unknown, errors: SaveDiagnostic[]): Equipment {
+  const fallback: Equipment = { ballItemId: null, paddleItemId: null };
+  if (value === undefined) return fallback;
+  if (!isRecord(value)) {
+    errors.push({ code: "invalid-value", path: "equipment", message: "Expected an object; reset to empty." });
+    return fallback;
+  }
+  const validItem = (itemId: unknown, slot: "ball" | "paddle"): string | null => {
+    if (itemId === null || itemId === undefined) return null;
+    const definition = typeof itemId === "string" ? getChestItem(itemId) : undefined;
+    if (!definition || definition.slot !== slot) {
+      errors.push({ code: "invalid-reference", path: "equipment." + slot, message: "Invalid equipped item removed." });
+      return null;
+    }
+    return definition.id;
+  };
+  return {
+    ballItemId: validItem(value.ballItemId, "ball"),
+    paddleItemId: validItem(value.paddleItemId, "paddle"),
   };
 }
 
@@ -476,11 +777,28 @@ function sanitizeRecords(value: unknown, errors: SaveDiagnostic[]): SaveData["re
     errors.push({ code: "missing-field", path: "records", message: "Expected an object; reset to initial records." });
     return fallback;
   }
+  const equipment = sanitizeEquipment(value.equipment, errors);
+  const rawEquipment = isRecord(value.equipment) ? value.equipment : null;
   return {
     bestScore: sanitizeCount(value.bestScore, "records.bestScore", errors),
     bestTimeMs: sanitizeCount(value.bestTimeMs, "records.bestTimeMs", errors),
     highestEndless: sanitizeCount(value.highestEndless, "records.highestEndless", errors),
+    equipment: {
+      ballItemId: equipment.ballItemId,
+      paddleItemId: equipment.paddleItemId,
+      itemEffectsEnabled: rawEquipment?.itemEffectsEnabled !== false,
+    },
   };
+}
+
+function sanitizeTutorialHints(value: unknown, errors: SaveDiagnostic[]): TutorialHintId[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    errors.push({ code: "invalid-value", path: "tutorialHintsSeen", message: "Expected an array; reset to empty." });
+    return [];
+  }
+  const allowed = new Set<string>(TUTORIAL_HINT_IDS);
+  return sanitizeIdList(value, "tutorialHintsSeen", errors).filter((id): id is TutorialHintId => allowed.has(id));
 }
 
 function sanitizeSettings(value: unknown, errors: SaveDiagnostic[]): SaveData["settings"] {
@@ -491,9 +809,11 @@ function sanitizeSettings(value: unknown, errors: SaveDiagnostic[]): SaveData["s
   }
   if (typeof value.sound !== "boolean") errors.push({ code: "invalid-value", path: "settings.sound", message: "Expected boolean; reset to true." });
   if (typeof value.haptics !== "boolean") errors.push({ code: "invalid-value", path: "settings.haptics", message: "Expected boolean; reset to true." });
+  if (typeof value.reducedEffects !== "boolean") errors.push({ code: "invalid-value", path: "settings.reducedEffects", message: "Expected boolean; reset to true." });
   return {
     sound: typeof value.sound === "boolean" ? value.sound : fallback.sound,
     haptics: typeof value.haptics === "boolean" ? value.haptics : fallback.haptics,
+    reducedEffects: typeof value.reducedEffects === "boolean" ? value.reducedEffects : fallback.reducedEffects,
   };
 }
 
@@ -622,6 +942,18 @@ function sanitizePendingSettlement(value: unknown, errors: SaveDiagnostic[]): Pe
   return pending;
 }
 
+function sanitizeArtifactIds(value: unknown, errors: SaveDiagnostic[]): ArtifactId[] {
+  if (value === undefined) return [];
+  const ids = sanitizeIdList(value, "seenArtifactIds", errors);
+  const valid: ArtifactId[] = [];
+  for (const id of ids) {
+    const artifactId = resolveArtifactId(id);
+    if (!artifactId) errors.push({ code: "invalid-reference", path: "seenArtifactIds", message: "Unknown artifact id removed." });
+    else valid.push(artifactId);
+  }
+  return valid;
+}
+
 function sanitizeSetIds(value: unknown, errors: SaveDiagnostic[]): SetId[] {
   if (value === undefined) return [];
   const ids = sanitizeIdList(value, "unlockedSetIds", errors);
@@ -707,6 +1039,20 @@ export function sanitizeSaveData(input: unknown): SaveData {
   const selectedDailyOrder = sanitizeSelectedDailyOrder(migrated.selectedDailyOrder, dailyOffers, errors);
   const pendingSettlement = sanitizePendingSettlement(migrated.pendingSettlement, errors);
   const unlockedSetIds = sanitizeSetIds(migrated.unlockedSetIds, errors);
+  const seenArtifactIds = sanitizeArtifactIds(migrated.seenArtifactIds, errors);
+  for (const key of Object.keys(isRecord(migrated.codex) ? migrated.codex : {})) {
+    const artifactId = resolveArtifactId(key);
+    if (artifactId && !seenArtifactIds.includes(artifactId)) seenArtifactIds.push(artifactId);
+  }
+  for (const offer of dailyOffers) {
+    const artifactId = resolveArtifactId(offer.orderId);
+    if (artifactId && !seenArtifactIds.includes(artifactId)) seenArtifactIds.push(artifactId);
+  }
+  let introSeen = false;
+  if (migrated.introSeen !== undefined) {
+    if (typeof migrated.introSeen === "boolean") introSeen = migrated.introSeen;
+    else errors.push({ code: "invalid-value", path: "introSeen", message: "Expected a boolean; reset to false." });
+  }
   let lastCheckoutRoundId: string | null = null;
   if (migrated.lastCheckoutRoundId !== undefined && migrated.lastCheckoutRoundId !== null) {
     if (typeof migrated.lastCheckoutRoundId === "string" && migrated.lastCheckoutRoundId.length > 0 && isSafeKey(migrated.lastCheckoutRoundId)) lastCheckoutRoundId = migrated.lastCheckoutRoundId;
@@ -730,9 +1076,37 @@ export function sanitizeSaveData(input: unknown): SaveData {
     lastCheckoutRoundId,
     unlockedSetIds,
     selectedSkin: "default",
+    seenArtifactIds,
+    introSeen,
+    tutorialHintsSeen: sanitizeTutorialHints(migrated.tutorialHintsSeen, errors),
+    sceneProgress: sanitizeSceneProgress(migrated.sceneProgress, errors),
+    chestClaims: sanitizeChestClaims(migrated.chestClaims, errors),
+    chestPity: sanitizeChestPity(migrated.chestPity, errors),
+    inventory: sanitizeInventory(migrated.inventory, errors),
+    equipment: sanitizeEquipment(migrated.equipment, errors),
+    itemEffectsEnabled: typeof migrated.itemEffectsEnabled === "boolean" ? migrated.itemEffectsEnabled : true,
+    fragments: sanitizeCount(migrated.fragments, "fragments", errors),
   };
+  if (data.equipment.ballItemId && !data.inventory[data.equipment.ballItemId]) data.equipment.ballItemId = null;
+  if (data.equipment.paddleItemId && !data.inventory[data.equipment.paddleItemId]) data.equipment.paddleItemId = null;
   syncSetRewards(data);
   data.selectedSkin = sanitizeSelectedSkin(migrated.selectedSkin, data.unlockedSetIds, errors);
+  if (schemaVersion === 5 && pendingSettlement) {
+    data.coins = Math.min(data.coins + pendingSettlement.price, Number.MAX_SAFE_INTEGER);
+    defineOwn(data.roundLedger, pendingSettlement.roundId, {
+      orderId: pendingSettlement.orderId,
+      result: pendingSettlement.result,
+      price: pendingSettlement.price,
+      score: pendingSettlement.score,
+      appliedAt: pendingSettlement.appliedAt,
+    });
+    trimRoundLedger(data.roundLedger);
+    recordCodexResult(data, pendingSettlement);
+    applyRecordProgress(data, pendingSettlement);
+    data.pendingSettlement = null;
+    data.lastCheckoutRoundId = pendingSettlement.roundId;
+    syncSetRewards(data);
+  }
   if (errors.length > 0) data.diagnostics = errors;
   return data;
 }
@@ -783,6 +1157,10 @@ export function setDailyOffers(save: SaveData, offers: DailyOrderOffer[]): SaveD
     return next;
   }
   next.dailyOffers = cleanOffers;
+  for (const offer of cleanOffers) {
+    const artifactId = resolveArtifactId(offer.orderId);
+    if (artifactId && !next.seenArtifactIds.includes(artifactId)) next.seenArtifactIds.push(artifactId);
+  }
   return next;
 }
 
@@ -894,6 +1272,11 @@ function applyRecordProgress(save: SaveData, pending: PendingSettlement): void {
     const elapsed = Math.floor(pending.elapsedMs);
     if (save.records.bestTimeMs === 0 || elapsed < save.records.bestTimeMs) save.records.bestTimeMs = elapsed;
   }
+  save.records.equipment = {
+    ballItemId: save.equipment.ballItemId,
+    paddleItemId: save.equipment.paddleItemId,
+    itemEffectsEnabled: save.itemEffectsEnabled,
+  };
 }
 
 export function checkout(save: SaveData, roundId: string): SaveData {
@@ -931,6 +1314,197 @@ export function checkout(save: SaveData, roundId: string): SaveData {
   next.selectedDailyOrder = null;
   next.pendingSettlement = null;
   next.lastCheckoutRoundId = roundId;
+  return next;
+}
+
+export function getSceneOrderProgress(save: SaveData, orderId: string): SceneOrderProgress {
+  return save.sceneProgress.orders[orderId] ?? { bestScore: 0, bestTimeMs: 0, clears: 0 };
+}
+
+export function getSceneTotalScore(save: SaveData, sceneId: string): number {
+  return SCENE_ORDERS
+    .filter((order) => order.sceneId === sceneId)
+    .reduce((total, order) => total + getSceneOrderProgress(save, order.id).bestScore, 0);
+}
+
+export function isSceneUnlocked(save: SaveData, sceneId: string): boolean {
+  return save.sceneProgress.unlockedSceneIds.includes(sceneId);
+}
+
+export function isSceneOrderUnlocked(save: SaveData, orderId: string): boolean {
+  const order = getSceneOrderById(orderId);
+  if (!order || !isSceneUnlocked(save, order.sceneId)) return false;
+  if (order.sceneOrderIndex === 0) return true;
+  const previous = SCENE_ORDERS.find((candidate) => candidate.sceneId === order.sceneId && candidate.sceneOrderIndex === order.sceneOrderIndex - 1);
+  return Boolean(previous && save.sceneProgress.completedOrderIds.includes(previous.id));
+}
+
+export function completeSceneOrder(save: SaveData, input: CompleteSceneOrderInput): SaveData {
+  if (!input || typeof input.roundId !== "string" || input.roundId.length === 0 || !isSafeKey(input.roundId)) {
+    throw new TypeError("completeSceneOrder requires a non-empty safe roundId.");
+  }
+  const order = getSceneOrderById(input.orderId);
+  if (!order) throw new TypeError("completeSceneOrder requires a known scene order.");
+  if (!Number.isFinite(input.score) || !Number.isFinite(input.price) || !Number.isFinite(input.elapsedMs)) {
+    throw new TypeError("completeSceneOrder requires finite score, price and elapsedMs.");
+  }
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (next.lastCheckoutRoundId === input.roundId || Object.prototype.hasOwnProperty.call(next.roundLedger, input.roundId)) return next;
+  if (!isSceneOrderUnlocked(next, order.id)) throw new TypeError("Scene order is locked.");
+  const score = Math.max(0, Math.min(100, Math.floor(input.score)));
+  const price = Math.max(0, Math.floor(input.price));
+  const elapsedMs = Math.max(0, Math.floor(input.elapsedMs));
+  const appliedAt = input.appliedAt && Number.isFinite(Date.parse(input.appliedAt)) ? input.appliedAt : new Date().toISOString();
+  const artifactId = input.artifactId ? resolveArtifactId(input.artifactId) ?? input.artifactId : order.rewards.codexId as ArtifactId;
+  const rarity = input.rarity ?? order.rarity ?? "normal";
+  const grade = input.grade ?? gradeForScore(score);
+  const pending: PendingSettlement = {
+    roundId: input.roundId,
+    orderId: order.id,
+    artifactId,
+    rarity,
+    result: "clear",
+    grade,
+    price,
+    score,
+    coreDefeated: true,
+    appliedAt,
+    elapsedMs,
+  };
+  next.coins = Math.min(next.coins + price, Number.MAX_SAFE_INTEGER);
+  defineOwn(next.roundLedger, input.roundId, {
+    orderId: order.id,
+    result: "clear",
+    price,
+    score,
+    appliedAt,
+  });
+  trimRoundLedger(next.roundLedger);
+  recordCodexResult(next, pending);
+  applyRecordProgress(next, pending);
+  if (!next.seenArtifactIds.includes(artifactId)) next.seenArtifactIds.push(artifactId);
+  const progress = next.sceneProgress.orders[order.id] ?? { bestScore: 0, bestTimeMs: 0, clears: 0 };
+  if (score > progress.bestScore) {
+    progress.bestScore = score;
+    progress.bestTimeMs = elapsedMs;
+  } else if (score === progress.bestScore && (progress.bestTimeMs === 0 || elapsedMs < progress.bestTimeMs)) {
+    progress.bestTimeMs = elapsedMs;
+  }
+  progress.clears += 1;
+  if (!progress.firstClearAt || Date.parse(appliedAt) < Date.parse(progress.firstClearAt)) progress.firstClearAt = appliedAt;
+  defineOwn(next.sceneProgress.orders, order.id, progress);
+  if (!next.sceneProgress.completedOrderIds.includes(order.id)) next.sceneProgress.completedOrderIds.push(order.id);
+  const sceneOrders = SCENE_ORDERS.filter((candidate) => candidate.sceneId === order.sceneId);
+  const sceneCompleted = sceneOrders.every((candidate) => next.sceneProgress.completedOrderIds.includes(candidate.id));
+  if (sceneCompleted) {
+    const sceneIndex = SCENES.findIndex((scene) => scene.id === order.sceneId);
+    const nextScene = SCENES[sceneIndex + 1];
+    if (nextScene && !next.sceneProgress.unlockedSceneIds.includes(nextScene.id)) next.sceneProgress.unlockedSceneIds.push(nextScene.id);
+    if (next.sceneProgress.currentSceneId === order.sceneId) {
+      if (nextScene) {
+        next.sceneProgress.currentSceneId = nextScene.id;
+        next.sceneProgress.completed = false;
+      } else {
+        next.sceneProgress.completed = true;
+      }
+    }
+  }
+  next.lastCheckoutRoundId = input.roundId;
+  syncSetRewards(next);
+  return next;
+}
+
+export function chestClaimKey(sceneId: string, threshold: number): string {
+  return sceneId + ":" + threshold;
+}
+
+function rollChestRarity(roll: number): OrderRarity {
+  const total = ORDER_RARITIES.reduce((sum, rarity) => sum + CHEST_QUALITY_WEIGHTS[rarity], 0);
+  let cursor = Math.max(0, Math.min(0.999999, roll)) * total;
+  for (const rarity of ORDER_RARITIES) {
+    cursor -= CHEST_QUALITY_WEIGHTS[rarity];
+    if (cursor < 0) return rarity;
+  }
+  return "mythic";
+}
+
+export function claimSceneChest(save: SaveData, sceneId: string, threshold: number, qualityRoll: number, itemRoll = qualityRoll): SaveData {
+  if (!SCENES.some((scene) => scene.id === sceneId)) throw new TypeError("Unknown scene.");
+  if (!CHEST_THRESHOLDS.includes(threshold as typeof CHEST_THRESHOLDS[number])) throw new TypeError("Invalid chest threshold.");
+  if (!Number.isFinite(qualityRoll) || !Number.isFinite(itemRoll)) throw new TypeError("Chest rolls must be finite.");
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (!isSceneUnlocked(next, sceneId)) throw new TypeError("Scene is locked.");
+  if (getSceneTotalScore(next, sceneId) < threshold) throw new TypeError("Scene score is below chest threshold.");
+  const key = chestClaimKey(sceneId, threshold);
+  if (next.chestClaims[key]) return next;
+  let rarity = rollChestRarity(qualityRoll);
+  if (next.chestPity.sinceEpic >= 4 && chestQualityRank(rarity) < chestQualityRank("epic")) rarity = "epic";
+  if (next.chestPity.sinceMythic >= 14) rarity = "mythic";
+  next.chestPity.sinceEpic = chestQualityRank(rarity) >= chestQualityRank("epic") ? 0 : next.chestPity.sinceEpic + 1;
+  next.chestPity.sinceMythic = rarity === "mythic" ? 0 : next.chestPity.sinceMythic + 1;
+  const pool = chestItemsByRarity(rarity);
+  const item = pool[Math.min(pool.length - 1, Math.max(0, Math.floor(itemRoll * pool.length)))];
+  if (!item) throw new TypeError("Chest reward pool is empty.");
+  const owned = next.inventory[item.id]?.count ?? 0;
+  if (owned > 0) next.fragments += duplicateFragmentValue(rarity);
+  else defineOwn(next.inventory, item.id, { itemId: item.id, rarity, count: 1 });
+  next.fragments += 3;
+  defineOwn(next.chestClaims, key, {
+    sceneId,
+    threshold,
+    itemId: item.id,
+    rarity,
+    claimedAt: new Date().toISOString(),
+  });
+  return next;
+}
+
+export function markTutorialHint(save: SaveData, hintId: TutorialHintId): SaveData {
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (!next.tutorialHintsSeen.includes(hintId)) next.tutorialHintsSeen.push(hintId);
+  return next;
+}
+
+export function setItemEffectsEnabled(save: SaveData, enabled: boolean): SaveData {
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  next.itemEffectsEnabled = Boolean(enabled);
+  return next;
+}
+
+export function equipChestItem(save: SaveData, itemId: string): SaveData {
+  const item = getChestItem(itemId);
+  if (!item) throw new TypeError("Unknown chest item.");
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if ((next.inventory[itemId]?.count ?? 0) <= 0) throw new TypeError("Item is not owned.");
+  if (item.slot === "ball") next.equipment.ballItemId = itemId;
+  else next.equipment.paddleItemId = itemId;
+  return next;
+}
+
+export function unequipChestItem(save: SaveData, slot: "ball" | "paddle"): SaveData {
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (slot === "ball") next.equipment.ballItemId = null;
+  else next.equipment.paddleItemId = null;
+  return next;
+}
+
+export function exchangeChestItem(save: SaveData, itemId: string): SaveData {
+  const item = getChestItem(itemId);
+  if (!item) throw new TypeError("Unknown chest item.");
+  const cost = exchangeFragmentCost(item.rarity);
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (next.fragments < cost) throw new TypeError("Not enough fragments.");
+  next.fragments -= cost;
+  const existing = next.inventory[itemId];
+  if (existing) existing.count += 1;
+  else defineOwn(next.inventory, itemId, { itemId, rarity: item.rarity, count: 1 });
   return next;
 }
 

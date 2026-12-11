@@ -1,0 +1,52 @@
+[
+  {
+    "dimension": "d1",
+    "pending": 0,
+    "statuses": {
+      "resolved": 2,
+      "partial": 1,
+      "no_data": 0,
+      "out_of_scope": 0
+    }
+  },
+  {
+    "dimension": "d2",
+    "pending": 0,
+    "statuses": {
+      "resolved": 5,
+      "partial": 1,
+      "no_data": 0,
+      "out_of_scope": 0
+    }
+  },
+  {
+    "dimension": "d3",
+    "pending": 0,
+    "statuses": {
+      "resolved": 4,
+      "partial": 0,
+      "no_data": 0,
+      "out_of_scope": 0
+    }
+  },
+  {
+    "dimension": "d4",
+    "pending": 0,
+    "statuses": {
+      "resolved": 3,
+      "partial": 1,
+      "no_data": 0,
+      "out_of_scope": 0
+    }
+  },
+  {
+    "dimension": "d5",
+    "pending": 0,
+    "statuses": {
+      "resolved": 1,
+      "partial": 4,
+      "no_data": 1,
+      "out_of_scope": 0
+    }
+  }
+]

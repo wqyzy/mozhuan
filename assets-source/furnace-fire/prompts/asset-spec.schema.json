@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/furnace-fire/asset-spec.schema.json",
+  "title": "Furnace Fire Asset Spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id", "version", "category", "name", "purpose", "style_ref", "view",
+    "states", "native_size", "export_size", "anchor", "safe_area", "palette_ref",
+    "reference_assets", "prompt_template", "negative_prompt_version", "seed_policy",
+    "generator", "license", "qa", "output"
+  ],
+  "properties": {
+    "asset_id": { "type": "string", "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)+$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "category": { "enum": ["scene", "character", "ware", "ui", "animation", "result-theatre"] },
+    "name": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "story_role": { "type": "string" },
+    "content_refs": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "style_ref": { "const": "furnace-city-bright-pastoral-pixel@1.0.0" },
+    "view": { "enum": ["front", "three-quarter", "side", "top-down", "none"] },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$" }
+    },
+    "native_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "export_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "safe_area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["top", "right", "bottom", "left"],
+      "properties": {
+        "top": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 },
+        "left": { "type": "number", "minimum": 0 }
+      }
+    },
+    "palette_ref": { "const": "furnace-city-bright-pastoral-pixel@1.0.0" },
+    "reference_assets": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "prompt_template": { "type": "string", "minLength": 1 },
+    "negative_prompt_version": { "type": "string", "minLength": 1 },
+    "seed_policy": { "enum": ["fixed", "variant-derived", "human-assigned"] },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "model", "parameters"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "parameters": { "type": "object" }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "fps", "loop"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "integer", "minimum": 1 },
+        "loop": { "type": "boolean" }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "provider_terms", "commercial_use", "competition_use"],
+      "properties": {
+        "status": { "enum": ["pending", "cleared", "restricted"] },
+        "provider_terms": { "type": "string" },
+        "commercial_use": { "enum": ["yes", "no", "unknown"] },
+        "competition_use": { "enum": ["yes", "no", "unknown"] }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["technical", "consistency", "human_review"],
+      "properties": {
+        "technical": { "type": "object" },
+        "consistency": { "type": "object" },
+        "human_review": { "type": "boolean" }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw", "native", "export", "preview", "manifest"],
+      "properties": {
+        "raw": { "type": "string" },
+        "native": { "type": "string" },
+        "export": { "type": "string" },
+        "preview": { "type": "string" },
+        "manifest": { "type": "string" }
+      }
+    }
+  }
+}

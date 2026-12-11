@@ -1,0 +1,683 @@
+{
+  "actions": [
+    {
+      "name": "embroidery-orders",
+      "image": "docs\\validation\\evidence\\2026-12-10-b09-scene-wares\\web\\30-b09-embroidery-orders.png"
+    },
+    {
+      "name": "embroidery-order-intro",
+      "image": "docs\\validation\\evidence\\2026-12-10-b09-scene-wares\\web\\31-b09-embroidery-order-intro.png"
+    },
+    {
+      "name": "ferry-orders",
+      "image": "docs\\validation\\evidence\\2026-12-10-b09-scene-wares\\web\\32-b09-ferry-orders.png"
+    },
+    {
+      "name": "ferry-order-intro",
+      "image": "docs\\validation\\evidence\\2026-12-10-b09-scene-wares\\web\\33-b09-ferry-order-intro.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "save": {
+    "schemaVersion": 6,
+    "contentVersion": "game-design-v0.6-scene-orders",
+    "coins": 210,
+    "unlockedToolIds": [],
+    "codex": {
+      "manual-light-hook": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "normal": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "normal",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "light-rack": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "normal": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "normal",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "shade-holder": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "fine": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "fine",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "carry-lantern-ring": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "fine": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "fine",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "carousel-lamp-rack": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "rare": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "rare",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "bell-clapper": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "fine": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "fine",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "qing-striker": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "fine": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "fine",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "incense-burner": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "rare": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "rare",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "buddhist-lamp-stand": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "rare": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "rare",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "small-bronze-bell": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "epic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "epic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "hoe": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "rare": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "rare",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "sickle": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "rare": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "rare",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "rake": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "epic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "epic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "sluice-hook": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "epic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "epic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "plowshare": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "mythic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "mythic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "thread-scissors": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "epic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "epic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "flower-scissors": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "epic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "epic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "hand-mirror": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "mythic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "mythic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "hairpin-ring": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "mythic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "mythic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "double-happiness-mirror": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "mythic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "mythic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      },
+      "tea-lift": {
+        "clears": 1,
+        "fails": 0,
+        "rarities": {
+          "mythic": {
+            "clears": 1,
+            "fails": 0,
+            "firstClearAt": "2026-12-10T00:00:00.000Z"
+          }
+        },
+        "highestRarity": "mythic",
+        "firstClearAt": "2026-12-10T00:00:00.000Z"
+      }
+    },
+    "bonds": [
+      "shangyuan-lamps"
+    ],
+    "campaign": {
+      "currentOrderIndex": 0,
+      "clearedOrderIds": [],
+      "chapterCompleted": false
+    },
+    "records": {
+      "bestScore": 100,
+      "bestTimeMs": 60000,
+      "highestEndless": 0,
+      "equipment": {
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true
+      }
+    },
+    "settings": {
+      "sound": true,
+      "haptics": true,
+      "reducedEffects": true
+    },
+    "roundLedger": {
+      "b09-lantern-street-0": {
+        "orderId": "scene-lantern-street-1-light-hook",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-lantern-street-1": {
+        "orderId": "scene-lantern-street-2-light-rack",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-lantern-street-2": {
+        "orderId": "scene-lantern-street-3-shade-holder",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-lantern-street-3": {
+        "orderId": "scene-lantern-street-4-carry-lantern-ring",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-lantern-street-4": {
+        "orderId": "scene-lantern-street-5-carousel-lamp-rack",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ancient-temple-0": {
+        "orderId": "scene-ancient-temple-1-bell-clapper",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ancient-temple-1": {
+        "orderId": "scene-ancient-temple-2-qing-striker",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ancient-temple-2": {
+        "orderId": "scene-ancient-temple-3-incense-burner",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ancient-temple-3": {
+        "orderId": "scene-ancient-temple-4-buddhist-lamp-stand",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ancient-temple-4": {
+        "orderId": "scene-ancient-temple-5-small-bronze-bell",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-farmstead-0": {
+        "orderId": "scene-farmstead-1-hoe",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-farmstead-1": {
+        "orderId": "scene-farmstead-2-sickle",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-farmstead-2": {
+        "orderId": "scene-farmstead-3-rake",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-farmstead-3": {
+        "orderId": "scene-farmstead-4-sluice-hook",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-farmstead-4": {
+        "orderId": "scene-farmstead-5-plowshare",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-embroidery-0": {
+        "orderId": "scene-embroidery-workshop-1-thread-scissors",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-embroidery-1": {
+        "orderId": "scene-embroidery-workshop-2-flower-scissors",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-embroidery-2": {
+        "orderId": "scene-embroidery-workshop-3-hand-mirror",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-embroidery-3": {
+        "orderId": "scene-embroidery-workshop-4-hairpin-ring",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-embroidery-4": {
+        "orderId": "scene-embroidery-workshop-5-double-happiness-mirror",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "b09-ferry-unlock": {
+        "orderId": "scene-ferry-crossing-1-tea-lift",
+        "result": "clear",
+        "price": 10,
+        "score": 100,
+        "appliedAt": "2026-12-10T00:00:00.000Z"
+      }
+    },
+    "dayNumber": 1,
+    "dailyOffers": [],
+    "selectedDailyOrder": null,
+    "pendingSettlement": null,
+    "lastCheckoutRoundId": "b09-ferry-unlock",
+    "unlockedSetIds": [
+      "shangyuan-lamps"
+    ],
+    "selectedSkin": "default",
+    "seenArtifactIds": [
+      "manual-light-hook",
+      "light-rack",
+      "shade-holder",
+      "carry-lantern-ring",
+      "carousel-lamp-rack",
+      "bell-clapper",
+      "qing-striker",
+      "incense-burner",
+      "buddhist-lamp-stand",
+      "small-bronze-bell",
+      "hoe",
+      "sickle",
+      "rake",
+      "sluice-hook",
+      "plowshare",
+      "thread-scissors",
+      "flower-scissors",
+      "hand-mirror",
+      "hairpin-ring",
+      "double-happiness-mirror",
+      "tea-lift"
+    ],
+    "introSeen": true,
+    "tutorialHintsSeen": [],
+    "sceneProgress": {
+      "currentSceneId": "ferry-crossing",
+      "unlockedSceneIds": [
+        "lantern-street",
+        "ancient-temple",
+        "farmstead",
+        "embroidery-workshop",
+        "ferry-crossing"
+      ],
+      "completedOrderIds": [
+        "scene-lantern-street-1-light-hook",
+        "scene-lantern-street-2-light-rack",
+        "scene-lantern-street-3-shade-holder",
+        "scene-lantern-street-4-carry-lantern-ring",
+        "scene-lantern-street-5-carousel-lamp-rack",
+        "scene-ancient-temple-1-bell-clapper",
+        "scene-ancient-temple-2-qing-striker",
+        "scene-ancient-temple-3-incense-burner",
+        "scene-ancient-temple-4-buddhist-lamp-stand",
+        "scene-ancient-temple-5-small-bronze-bell",
+        "scene-farmstead-1-hoe",
+        "scene-farmstead-2-sickle",
+        "scene-farmstead-3-rake",
+        "scene-farmstead-4-sluice-hook",
+        "scene-farmstead-5-plowshare",
+        "scene-embroidery-workshop-1-thread-scissors",
+        "scene-embroidery-workshop-2-flower-scissors",
+        "scene-embroidery-workshop-3-hand-mirror",
+        "scene-embroidery-workshop-4-hairpin-ring",
+        "scene-embroidery-workshop-5-double-happiness-mirror",
+        "scene-ferry-crossing-1-tea-lift"
+      ],
+      "orders": {
+        "scene-lantern-street-1-light-hook": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-lantern-street-2-light-rack": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-lantern-street-3-shade-holder": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-lantern-street-4-carry-lantern-ring": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-lantern-street-5-carousel-lamp-rack": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ancient-temple-1-bell-clapper": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ancient-temple-2-qing-striker": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ancient-temple-3-incense-burner": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ancient-temple-4-buddhist-lamp-stand": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ancient-temple-5-small-bronze-bell": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-farmstead-1-hoe": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-farmstead-2-sickle": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-farmstead-3-rake": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-farmstead-4-sluice-hook": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-farmstead-5-plowshare": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-embroidery-workshop-1-thread-scissors": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-embroidery-workshop-2-flower-scissors": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-embroidery-workshop-3-hand-mirror": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-embroidery-workshop-4-hairpin-ring": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-embroidery-workshop-5-double-happiness-mirror": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        },
+        "scene-ferry-crossing-1-tea-lift": {
+          "bestScore": 100,
+          "bestTimeMs": 60000,
+          "clears": 1,
+          "firstClearAt": "2026-12-10T00:00:00.000Z"
+        }
+      },
+      "completed": false
+    },
+    "chestClaims": {},
+    "chestPity": {
+      "sinceEpic": 0,
+      "sinceMythic": 0
+    },
+    "inventory": {},
+    "equipment": {
+      "ballItemId": null,
+      "paddleItemId": null
+    },
+    "itemEffectsEnabled": true,
+    "fragments": 0
+  }
+}

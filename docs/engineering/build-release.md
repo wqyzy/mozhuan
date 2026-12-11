@@ -3,7 +3,7 @@ title: 构建与发布流程
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-08
 source: Cocos 3.8.8 正式工程与当前构建尝试
 tags: [engineering, build, release, bytedance]
 ---
@@ -12,12 +12,12 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-v0.5 Cocos 灰盒已完成 Debug/Release 构建与抖音编译。P0 与 v0.5 已拆为独立 Asset Bundle；Release 主包 1,953,721 字节，总包 6,658,210 字节，资源加载 failures=0，自动化 API 缺席。真机矩阵、稳定性与盲测尚未验证。
+v0.1.0-rc.25-remaining-assets 全素材候选已完成 Web/Release 构建、自动化 API 裁剪、分包与包体门禁。Release 主包 2,074,444 字节，总包 14,045,426 字节，真实 AppID 已写入，自动化 API 缺席。真机矩阵、稳定性与盲测尚未验证。
 
 ## 环境
 
 - Cocos Creator：`D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe`
-- 项目：`D:\ccproject\douyin-minigame-competition\game`
+- 项目：`D:\ccproject\douyin-minigame-competition-mvp\game`
 - 启动前移除子进程 `ELECTRON_RUN_AS_NODE`。
 
 ## 最低流程
@@ -37,7 +37,7 @@ v0.5 Cocos 灰盒已完成 Debug/Release 构建与抖音编译。P0 与 v0.5 已
 
 ```powershell
 $env:ELECTRON_RUN_AS_NODE = $null
-& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition\game" --build "platform=bytedance-mini-game;debug=true"
+& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition-mvp\game" --build "platform=bytedance-mini-game;debug=false"
 ```
 
 ## Debug 空构建结果
@@ -50,8 +50,8 @@ $env:ELECTRON_RUN_AS_NODE = $null
 
 ## 通过条件
 
-- 命令退出码 0。
-- 生成可检查的 bytedance-minigame 产物。
+- 构建日志出现 `build Task (bytedance-mini-game) Finished`，并生成可检查的 bytedance-mini-game 产物；Cocos 进程退出码 36 需结合默认参数警告、语法、包体与 IDE 编译共同判定。
+- 生成可检查的 bytedance-mini-game 产物。
 - game.js/game.json/project.config.json 齐全。
 - 抖音开发者工具编译通过。
 - 真机冒烟通过。

@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "batch": "B18",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B18-batch-sheet.png",
+  "sourceSha256": "cae96d3efde029feac0d6dc2dd693d0f74e7d5ffd1690a2ba8cef6b059b423dc",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge-connected cream flood fill; enclosed object highlights retained",
+  "filtering": "nearest",
+  "labelCleanup": "top 160px excluded from every B18 cell",
+  "mappingCalibration": "Visible-object calibration: B17 lower row is split, echo, shield, trail, undying (not prompt order); B18 matches labels. Disconnected paddle parts and double hit/recover states are kept together.",
+  "files": [
+    {
+      "id": "v05.paddle.wooden-tongs",
+      "label": "默认旧木火钳",
+      "slug": "paddle-wooden-tongs",
+      "category": "基础挡板",
+      "renderRecommendation": "GrayboxView 默认挡板；保留原碰撞矩形",
+      "sourceBox": [
+        70,
+        160,
+        429,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-wooden-tongs-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-wooden-tongs-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-wooden-tongs-32.png.meta",
+      "bytes": 1104
+    },
+    {
+      "id": "v05.paddle.wooden-tongs",
+      "label": "默认旧木火钳",
+      "slug": "paddle-wooden-tongs",
+      "category": "基础挡板",
+      "renderRecommendation": "GrayboxView 默认挡板；保留原碰撞矩形",
+      "sourceBox": [
+        70,
+        160,
+        429,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-wooden-tongs-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-wooden-tongs-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-wooden-tongs-64.png.meta",
+      "bytes": 2969
+    },
+    {
+      "id": "v05.paddle.wooden-tongs",
+      "label": "默认旧木火钳",
+      "slug": "paddle-wooden-tongs",
+      "category": "基础挡板",
+      "renderRecommendation": "GrayboxView 默认挡板；保留原碰撞矩形",
+      "sourceBox": [
+        70,
+        160,
+        429,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-wooden-tongs-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-wooden-tongs-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-wooden-tongs-128.png.meta",
+      "bytes": 7420
+    },
+    {
+      "id": "v05.paddle.ember-rune",
+      "label": "余火纹火钳",
+      "slug": "paddle-ember-rune",
+      "category": "挡板道具·精良",
+      "renderRecommendation": "精良火钳道具战斗挡板",
+      "sourceBox": [
+        569,
+        160,
+        928,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-ember-rune-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-ember-rune-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-ember-rune-32.png.meta",
+      "bytes": 1079
+    },
+    {
+      "id": "v05.paddle.ember-rune",
+      "label": "余火纹火钳",
+      "slug": "paddle-ember-rune",
+      "category": "挡板道具·精良",
+      "renderRecommendation": "精良火钳道具战斗挡板",
+      "sourceBox": [
+        569,
+        160,
+        928,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-ember-rune-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-ember-rune-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-ember-rune-64.png.meta",
+      "bytes": 3169
+    },
+    {
+      "id": "v05.paddle.ember-rune",
+      "label": "余火纹火钳",
+      "slug": "paddle-ember-rune",
+      "category": "挡板道具·精良",
+      "renderRecommendation": "精良火钳道具战斗挡板",
+      "sourceBox": [
+        569,
+        160,
+        928,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-ember-rune-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-ember-rune-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-ember-rune-128.png.meta",
+      "bytes": 8117
+    },
+    {
+      "id": "v05.paddle.fire-listener",
+      "label": "听火火钳",
+      "slug": "paddle-fire-listener",
+      "category": "挡板道具·稀有",
+      "renderRecommendation": "稀有火钳道具战斗挡板；完美命中独立反馈",
+      "sourceBox": [
+        1068,
+        160,
+        1427,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-fire-listener-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-fire-listener-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-fire-listener-32.png.meta",
+      "bytes": 1140
+    },
+    {
+      "id": "v05.paddle.fire-listener",
+      "label": "听火火钳",
+      "slug": "paddle-fire-listener",
+      "category": "挡板道具·稀有",
+      "renderRecommendation": "稀有火钳道具战斗挡板；完美命中独立反馈",
+      "sourceBox": [
+        1068,
+        160,
+        1427,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-fire-listener-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-fire-listener-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-fire-listener-64.png.meta",
+      "bytes": 2949
+    },
+    {
+      "id": "v05.paddle.fire-listener",
+      "label": "听火火钳",
+      "slug": "paddle-fire-listener",
+      "category": "挡板道具·稀有",
+      "renderRecommendation": "稀有火钳道具战斗挡板；完美命中独立反馈",
+      "sourceBox": [
+        1068,
+        160,
+        1427,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-fire-listener-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-fire-listener-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-fire-listener-128.png.meta",
+      "bytes": 7875
+    },
+    {
+      "id": "v05.paddle.skin.ember-rune",
+      "label": "余火纹皮肤",
+      "slug": "paddle-skin-ember-rune",
+      "category": "全局皮肤",
+      "renderRecommendation": "皮肤状态挡板；与精良道具版分开",
+      "sourceBox": [
+        1567,
+        160,
+        1926,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.ember",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-ember-rune-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-ember-rune-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-ember-rune-32.png.meta",
+      "bytes": 950
+    },
+    {
+      "id": "v05.paddle.skin.ember-rune",
+      "label": "余火纹皮肤",
+      "slug": "paddle-skin-ember-rune",
+      "category": "全局皮肤",
+      "renderRecommendation": "皮肤状态挡板；与精良道具版分开",
+      "sourceBox": [
+        1567,
+        160,
+        1926,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.ember",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-ember-rune-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-ember-rune-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-ember-rune-64.png.meta",
+      "bytes": 2658
+    },
+    {
+      "id": "v05.paddle.skin.ember-rune",
+      "label": "余火纹皮肤",
+      "slug": "paddle-skin-ember-rune",
+      "category": "全局皮肤",
+      "renderRecommendation": "皮肤状态挡板；与精良道具版分开",
+      "sourceBox": [
+        1567,
+        160,
+        1926,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.ember",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-ember-rune-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-ember-rune-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-ember-rune-128.png.meta",
+      "bytes": 7446
+    },
+    {
+      "id": "v05.paddle.skin.gold",
+      "label": "流金皮肤",
+      "slug": "paddle-skin-gold",
+      "category": "全局皮肤",
+      "renderRecommendation": "流金皮肤挡板",
+      "sourceBox": [
+        2066,
+        160,
+        2425,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.gold",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-gold-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-gold-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-gold-32.png.meta",
+      "bytes": 1545
+    },
+    {
+      "id": "v05.paddle.skin.gold",
+      "label": "流金皮肤",
+      "slug": "paddle-skin-gold",
+      "category": "全局皮肤",
+      "renderRecommendation": "流金皮肤挡板",
+      "sourceBox": [
+        2066,
+        160,
+        2425,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.gold",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-gold-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-gold-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-gold-64.png.meta",
+      "bytes": 4663
+    },
+    {
+      "id": "v05.paddle.skin.gold",
+      "label": "流金皮肤",
+      "slug": "paddle-skin-gold",
+      "category": "全局皮肤",
+      "renderRecommendation": "流金皮肤挡板",
+      "sourceBox": [
+        2066,
+        160,
+        2425,
+        778
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.gold",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-gold-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-gold-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-gold-128.png.meta",
+      "bytes": 12063
+    },
+    {
+      "id": "v05.paddle.skin.undying-heart",
+      "label": "不熄炉心皮肤",
+      "slug": "paddle-skin-undying-heart",
+      "category": "全局皮肤",
+      "renderRecommendation": "不熄炉心皮肤挡板",
+      "sourceBox": [
+        70,
+        1008,
+        429,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.heart",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-undying-heart-32.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-undying-heart-32.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-undying-heart-32.png.meta",
+      "bytes": 963
+    },
+    {
+      "id": "v05.paddle.skin.undying-heart",
+      "label": "不熄炉心皮肤",
+      "slug": "paddle-skin-undying-heart",
+      "category": "全局皮肤",
+      "renderRecommendation": "不熄炉心皮肤挡板",
+      "sourceBox": [
+        70,
+        1008,
+        429,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.heart",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-undying-heart-64.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-undying-heart-64.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-undying-heart-64.png.meta",
+      "bytes": 2740
+    },
+    {
+      "id": "v05.paddle.skin.undying-heart",
+      "label": "不熄炉心皮肤",
+      "slug": "paddle-skin-undying-heart",
+      "category": "全局皮肤",
+      "renderRecommendation": "不熄炉心皮肤挡板",
+      "sourceBox": [
+        70,
+        1008,
+        429,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.skin.heart",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/paddle-skin-undying-heart-128.png",
+      "game": "game/assets/v05/formal/b18/paddle-skin-undying-heart-128.png",
+      "meta": "game/assets/v05/formal/b18/paddle-skin-undying-heart-128.png.meta",
+      "bytes": 6845
+    },
+    {
+      "id": "v05.fx.paddle-perfect",
+      "label": "完美命中特效",
+      "slug": "fx-paddle-perfect",
+      "category": "特效",
+      "renderRecommendation": "挡板完美命中事件的一次性印章/波纹",
+      "sourceBox": [
+        569,
+        1008,
+        928,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.B05",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-perfect-32.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-perfect-32.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-perfect-32.png.meta",
+      "bytes": 614
+    },
+    {
+      "id": "v05.fx.paddle-perfect",
+      "label": "完美命中特效",
+      "slug": "fx-paddle-perfect",
+      "category": "特效",
+      "renderRecommendation": "挡板完美命中事件的一次性印章/波纹",
+      "sourceBox": [
+        569,
+        1008,
+        928,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.B05",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-perfect-64.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-perfect-64.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-perfect-64.png.meta",
+      "bytes": 2074
+    },
+    {
+      "id": "v05.fx.paddle-perfect",
+      "label": "完美命中特效",
+      "slug": "fx-paddle-perfect",
+      "category": "特效",
+      "renderRecommendation": "挡板完美命中事件的一次性印章/波纹",
+      "sourceBox": [
+        569,
+        1008,
+        928,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.B05",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-perfect-128.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-perfect-128.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-perfect-128.png.meta",
+      "bytes": 5566
+    },
+    {
+      "id": "v05.fx.paddle-shield",
+      "label": "护盾挡板特效",
+      "slug": "fx-paddle-shield",
+      "category": "特效",
+      "renderRecommendation": "挡板护盾状态的环绕层",
+      "sourceBox": [
+        1068,
+        1008,
+        1427,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.brick.shield",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-shield-32.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-shield-32.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-shield-32.png.meta",
+      "bytes": 1092
+    },
+    {
+      "id": "v05.fx.paddle-shield",
+      "label": "护盾挡板特效",
+      "slug": "fx-paddle-shield",
+      "category": "特效",
+      "renderRecommendation": "挡板护盾状态的环绕层",
+      "sourceBox": [
+        1068,
+        1008,
+        1427,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.brick.shield",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-shield-64.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-shield-64.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-shield-64.png.meta",
+      "bytes": 2990
+    },
+    {
+      "id": "v05.fx.paddle-shield",
+      "label": "护盾挡板特效",
+      "slug": "fx-paddle-shield",
+      "category": "特效",
+      "renderRecommendation": "挡板护盾状态的环绕层",
+      "sourceBox": [
+        1068,
+        1008,
+        1427,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.brick.shield",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-shield-128.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-shield-128.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-shield-128.png.meta",
+      "bytes": 8157
+    },
+    {
+      "id": "v05.fx.paddle-wide",
+      "label": "宽板特效",
+      "slug": "fx-paddle-wide",
+      "category": "特效",
+      "renderRecommendation": "宽板状态的延伸边缘层",
+      "sourceBox": [
+        1567,
+        1008,
+        1926,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-wide-32.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-wide-32.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-wide-32.png.meta",
+      "bytes": 581
+    },
+    {
+      "id": "v05.fx.paddle-wide",
+      "label": "宽板特效",
+      "slug": "fx-paddle-wide",
+      "category": "特效",
+      "renderRecommendation": "宽板状态的延伸边缘层",
+      "sourceBox": [
+        1567,
+        1008,
+        1926,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-wide-64.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-wide-64.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-wide-64.png.meta",
+      "bytes": 1710
+    },
+    {
+      "id": "v05.fx.paddle-wide",
+      "label": "宽板特效",
+      "slug": "fx-paddle-wide",
+      "category": "特效",
+      "renderRecommendation": "宽板状态的延伸边缘层",
+      "sourceBox": [
+        1567,
+        1008,
+        1926,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.combat.paddle.tongs",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-wide-128.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-wide-128.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-wide-128.png.meta",
+      "bytes": 4661
+    },
+    {
+      "id": "v05.fx.paddle-hit-recover",
+      "label": "挡板受击与回稳",
+      "slug": "fx-paddle-hit-recover",
+      "category": "动画状态",
+      "renderRecommendation": "受击/回稳双状态静态稿；运行时轮换或缩放",
+      "sourceBox": [
+        2066,
+        1008,
+        2425,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.A02",
+      "size": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-hit-recover-32.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-hit-recover-32.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-hit-recover-32.png.meta",
+      "bytes": 892
+    },
+    {
+      "id": "v05.fx.paddle-hit-recover",
+      "label": "挡板受击与回稳",
+      "slug": "fx-paddle-hit-recover",
+      "category": "动画状态",
+      "renderRecommendation": "受击/回稳双状态静态稿；运行时轮换或缩放",
+      "sourceBox": [
+        2066,
+        1008,
+        2425,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.A02",
+      "size": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-hit-recover-64.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-hit-recover-64.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-hit-recover-64.png.meta",
+      "bytes": 2287
+    },
+    {
+      "id": "v05.fx.paddle-hit-recover",
+      "label": "挡板受击与回稳",
+      "slug": "fx-paddle-hit-recover",
+      "category": "动画状态",
+      "renderRecommendation": "受击/回稳双状态静态稿；运行时轮换或缩放",
+      "sourceBox": [
+        2066,
+        1008,
+        2425,
+        1626
+      ],
+      "cleaning": "B18 Chinese labels excluded by top=160 crop",
+      "fallback": "v05.sheet.A02",
+      "size": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/fx-paddle-hit-recover-128.png",
+      "game": "game/assets/v05/formal/b18/fx-paddle-hit-recover-128.png",
+      "meta": "game/assets/v05/formal/b18/fx-paddle-hit-recover-128.png.meta",
+      "bytes": 6641
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "asset_id": "ware.light-hook.base",
+  "version": 1,
+  "category": "ware",
+  "name": "灯钩",
+  "purpose": "订单、战斗结算与图鉴共用的核心器物标准图",
+  "story_role": "崔上元为孙女订购的灯钩，交付后挂在门边照亮门槛",
+  "content_refs": {
+    "order_id": "light-hook",
+    "codex_id": "denggou",
+    "customer_id": "cui"
+  },
+  "style_ref": "furnace-city-bright-pastoral-pixel@1.0.0",
+  "view": "three-quarter",
+  "states": ["base", "worn", "fire-mark", "in-use"],
+  "native_size": { "width": 256, "height": 256 },
+  "export_size": { "width": 256, "height": 256 },
+  "anchor": { "x": 0.5, "y": 0.8 },
+  "safe_area": { "top": 16, "right": 16, "bottom": 32, "left": 16 },
+  "palette_ref": "furnace-city-bright-pastoral-pixel@1.0.0",
+  "reference_assets": ["style-bible@1.0.0", "scene.shop-reference@approved"],
+  "prompt_template": "templates/ware.md",
+  "negative_prompt_version": "global-v1",
+  "seed_policy": "fixed",
+  "generator": {
+    "provider": "TBD",
+    "model": "TBD",
+    "parameters": {
+      "note": "方向确认前不调用生成工具"
+    }
+  },
+  "license": {
+    "status": "pending",
+    "provider_terms": "TBD",
+    "commercial_use": "unknown",
+    "competition_use": "unknown"
+  },
+  "qa": {
+    "technical": {
+      "require_alpha": true,
+      "max_palette_colors": 96,
+      "require_nearest_neighbor": true
+    },
+    "consistency": {
+      "reference_id": "ware.light-hook.base",
+      "max_palette_delta": 0.15,
+      "max_scale_delta": 0.08
+    },
+    "human_review": true
+  },
+  "output": {
+    "raw": "assets-source/furnace-fire/assets/ware-light-hook/raw/",
+    "native": "assets-source/furnace-fire/assets/ware-light-hook/native/",
+    "export": "assets-source/furnace-fire/assets/ware-light-hook/export/",
+    "preview": "assets-source/furnace-fire/assets/ware-light-hook/previews/",
+    "manifest": "assets-source/furnace-fire/assets/ware-light-hook/manifest.json"
+  }
+}

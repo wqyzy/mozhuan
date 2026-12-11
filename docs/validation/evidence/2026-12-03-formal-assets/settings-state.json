@@ -1,0 +1,10 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js ({screen:tt.__furnaceFireAutomation__.getScreen()}) success",
+    "returnValue": {
+      "screen": "Settings"
+    }
+  }
+}

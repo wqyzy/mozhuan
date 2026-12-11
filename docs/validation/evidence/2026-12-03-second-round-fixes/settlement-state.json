@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108),undefined,String.fromCharCode(119,97,108,108));a.simulate(600,true,true,false);return JSON.stringify({screen:a.getScreen(),state:a.getState().state,result:a.getState().result,grade:a.getState().grade,price:a.getState().price});})() success",
+    "returnValue": "{\"screen\":\"Settlement\",\"state\":\"GradeSettlement\",\"result\":\"clear\",\"grade\":\"divine\",\"price\":36}"
+  }
+}

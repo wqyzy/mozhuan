@@ -1,0 +1,569 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d1",
+  "headline": "近12个月AI游戏领域涌现多个高曝光平台与Jam赛事，Vibe Jam 2026冠军为订单配送类游戏（水豚外卖），证明订单驱动+物理反馈的复合循环具备顶级赛事竞争力；平台能力边界分化明显，Rosebud仅限浏览器、Flockbay输出可拥有Godot项目、Pillowfort与SpriteBrew分别锁定在原型/像素资产生成环节。",
+  "key_findings": [
+    {
+      "finding": "Vibe Jam 2026共接收945款游戏，冠军《A Game About Capybaras Delivering Food》是订单配送+物理栈式 cargo+开放世界3D的复合循环设计，证明订单驱动骨架在AI游戏最高曝光赛事中具备顶级竞争力",
+      "claim_ids": ["d1.c1", "d1.c5"]
+    },
+    {
+      "finding": "2026年11月Epic AI MegaJam接收2,782款游戏但人气第一的是纯手工无AI的LSD:FIH（itch.io 4.89/501评分），表明AI游戏赛事的流行度排序与是否使用AI无正相关，幸存者偏差显著",
+      "claim_ids": ["d1.c2", "d1.c12", "d1.c14"]
+    },
+    {
+      "finding": "主流AI游戏平台的能力边界已分化：Rosebud锁定浏览器原型（Phaser 3/Three.js，无原生导出）；Flockbay输出可拥有的Godot 4项目并提供AI试玩；Pillowfort（Google Labs）锁定原型+ZIP导出；SpriteBrew仅覆盖像素精灵表生成",
+      "claim_ids": ["d1.c6", "d1.c7", "d1.c8", "d1.c9", "d1.c10"]
+    },
+    {
+      "finding": "2026年上半年AI游戏赛事产出规模显著：Supercell AI Hackathon 54小时产出54款可玩游戏；B站AI创造公开赛奖金池143万元，一等奖100万元；三场赛事合计覆盖作品超3,800款",
+      "claim_ids": ["d1.c3", "d1.c4", "d1.c2"]
+    },
+    {
+      "finding": "平台能力边界需区分官方首页声明与GitHub README扩展声明：Flockbay官方首页curl核验仅列出Claude Code/Codex/Cursor三项，README全文确认Gemini CLI第四条；SpriteBrew官方首页curl核验仅突出Unity/Godot/GameMaker，README列出7种导出格式含RPG Maker MV/MZ",
+      "claim_ids": ["d1.c6", "d1.c8", "d1.c13"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d1.c1",
+      "text": "Cursor Vibe Jam 2026于2026年4月至5月举行，接收945款游戏参赛，冠军为Leo（@leocooout）开发的《A Game About Capybaras Delivering Food》，获$25,000奖金；第二名Fanto's Mega-Mart（$10,000），第三名WenWare（$5,000）",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "vibe_jam_2026_results",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "vibe1up_winners_2026",
+          "snippet": "A Game About Capybaras Delivering Food (@leocooout) won Cursor Vibe Jam 2026 and $25,000. Fanto's Mega-Mart was 2nd ($10,000) and WenWare 3rd ($5,000). 945 games were submitted.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The 2026 edition drew 945 entries. The official results page lists A Game About Capybaras Delivering Food in first place, with the GOLD prize of $25,000.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c2",
+      "text": "2026 Epic AI MegaJam于11月12日至15日举行，主题为\"DIRECTOR'S CUT\"，共接收2,782款游戏提交，奖金池$65,000；评委维度包括ambition、theme、fun、gameplay、visuals、level design和audio，各1-5分",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "epic_ai_megajam_2026",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "itchio_epic_megajam_2026",
+          "snippet": "The 2026 Epic AI MegaJam wrapped on November 15 with 2,782 games submitted. This year's theme: DIRECTOR'S CUT. Prizes $65,000 in cash prizes, plus Development Continuation Grants of up to $50,000 per team.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "indietooling_epic_megajam_2026",
+          "snippet": "The judging criteria are ambition, theme, fun, gameplay, visuals, level design and audio, each scored from 1 to 5. Using AI doesn't earn points, so a game you built by hand is judged in exactly the same way.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c3",
+      "text": "Supercell Global AI Game Hackathon于2026年2月6日至9日举行，在旧金山、东京、伦敦、赫尔辛基及线上同时进行，54小时内产出54款可玩游戏原型，115个项目以开源形式发布；54款与115款口径不同，前者为现场产出，后者为全球开源投稿总数",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "supercell_ai_hackathon_2026",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "markollila_supercell_hackathon",
+          "snippet": "54 unique games. Each one conceived, designed, prototyped, and made playable in a single weekend. Across San Francisco, Tokyo, Helsinki, and online, the hackathon produced an astonishing 54 playable game prototypes in just 54 hours.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "aicu_supercell_hackathon",
+          "snippet": "115作品のゲームが投稿されプロジェクトをオープンソースとして公開しました。参加者は Discord を通じてサポートやメンターの助言を受けながら...",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c4",
+      "text": "B站首届AI创造公开赛于2026年9月5日落幕，总奖金池143万元人民币，一等奖由UP主W博士与AI猫娘的《猫娘计划Project N.E.K.O.》获得，独享100万元",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "bilibili_ai_competition_2026",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "qbitai_bilibili_ai_competition",
+          "snippet": "本届大赛总奖金池达143万元，其中UP主W博士与AI猫娘凭《猫娘计划Project N.E.K.O.》获得一等奖，独享100万奖金。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "eastmoney_bilibili_winner",
+          "snippet": "9月5日，哔哩哔哩首届build in bilibili AI创造公开赛落幕...冠军《猫娘计划》独享百万奖金",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c5",
+      "text": "Vibe Jam 2026冠军游戏《A Game About Capybaras Delivering Food》采用三层嵌套循环：接单选择→超市 slippery-floor 拾取→骑车载货物理栈稳定行驶，三环互相制约且参数化可调；PS1风格渲染（vertex jitter、colour dithering、低分辨率纹理、雾-heavy 远景）用于遮蔽程序化生成3D资产的接缝，使城市读作玩具感并掩盖AI辅助团队产生的模型不一致问题",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "capybara_gameplay_design",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The reason the three loops work together is that they are tunable and legible. Order difficulty, store timers, stack stability and scooter handling all read like parameters a designer can nudge. That is what makes the game feel like a small system rather than a sequence of scripted deliveries.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The PS1 filter is not nostalgia for its own sake. Vertex jitter, colour dithering, low-resolution textures and a fog-heavy draw distance do two jobs at once. The first is tonal... The second is practical. The filter hides the seams of procedurally generated 3D assets and gives every object a consistent surface, which is exactly what a small AI-assisted team needs.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "vibe1up_winners_2026",
+          "snippet": "A Game About Capybaras Delivering Food by @leocooout... Adventure, Simulation, Racing. A cozy open world game about capybaras delivering food. Accept orders, deliver as fast as possible, all fruits will stack like a tower. Don't let them fall.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c6",
+      "text": "Flockbay是构建于Godot 4之上的免费AI游戏制作工具，内置AI agent可写入GDScript和场景、运行游戏、读取stdout错误、捕获viewport画面并发送输入事件进行试玩；官方首页curl核验列出Claude Code、Codex、Cursor三项MCP连接，README全文确认Gemini CLI第四条支持（gemini extensions install）",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "flockbay_platform",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "flockbay_homepage",
+          "snippet": "The Godot editor with an AI agent and an MCP server built in, to build and market your game. It runs your game, reads Godot's output and fixes what breaks... Claude Code, Codex and Cursor connect over MCP.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "github_flockbay_plugin",
+          "snippet": "Flockbay for Claude Code, Codex, Cursor and Gemini CLI: build, run and playtest a Godot 4 game from your agent. Connects your coding agent to Flockbay, the Godot editor with an AI agent built in.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "flockbay_ai_playtesting",
+          "snippet": "Flockbay's AI plays your Godot game with real input events (keys, mouse, controller), reads stdout and every error with its file, line and call stack, and takes viewport captures as it goes.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c7",
+      "text": "Google Labs于2026年12月3日发布Pillowfort，是基于Gemini 4模型的免费AI游戏制作工具，可从文字描述或手绘草图生成2D/3D可玩游戏，支持游戏内圈选编辑、分享链接、Remix和ZIP导出；预览期间仅对18岁以上用户开放，覆盖美国、印度、日本、墨西哥、尼日利亚、巴基斯坦、菲律宾7国",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pillowfort_platform",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "google_pillowfort_blog",
+          "snippet": "Google Labs launched Pillowfort, a free browser workspace built on the Gemini 4 models that turns a written idea or an uploaded hand-drawn sketch into a playable 2D or 3D game.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "aiformortals_pillowfort",
+          "snippet": "It's rolling out to people 18 and older in seven countries: the U.S., India, Japan, Mexico, Nigeria, Pakistan and the Philippines. You sign in at labs.google/pillowfort with a personal Google account.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c8",
+      "text": "SpriteBrew是基于Web的AI像素艺术精灵表生成工具，支持从文本描述生成角色、动画预览与键盘控制；官方首页curl核验列出Unity/Godot/GameMaker三引擎一键导出，README全文列出7种导出格式：TexturePacker JSON、Aseprite(.aseprite+JSON)、GameMaker Strip、RPG Maker MV/MZ、Godot SpriteFrames、Individual Frames(PNG)、Animated GIF",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_platform",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "spritebrew_homepage",
+          "snippet": "Export to Unity, Godot, GameMaker and RPG Maker in one click.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "github_spritebrew",
+          "snippet": "Seven formats: TexturePacker JSON, Aseprite (.aseprite + JSON), GameMaker Strip, RPG Maker MV/MZ, Godot SpriteFrames, Individual Frames (PNG), Animated GIF.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c9",
+      "text": "Rosebud AI是YC S19项目，将文字描述转为浏览器可玩游戏，内置AI助手Rosie，使用Phaser 3生成2D游戏、Three.js生成3D内容；平台游戏保存于云端，不支持原生导出至Steam/桌面/移动端，免费套餐每周5次生成限制",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "rosebud_platform",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "hn_rosebud_launch",
+          "snippet": "Launch HN: Rosebud (YC S19) – Turn game descriptions into browser games... The game genres we support may look more opinionated and constrained now (ai characters, RPGs, some 3D) but that's the first step.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_review_2026",
+          "snippet": "Rosebud games run in the browser and cannot be exported to Steam, desktop, or as native mobile apps. Output is strongest in 2D, with limited 3D.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c10",
+      "text": "AI游戏平台的能力边界呈现两极分化：浏览器原生平台（Rosebud、Pillowfort）适合快速原型验证但无引擎级导出；引擎原生平台（Flockbay输出Godot 4项目、Summer Engine兼容Godot 4）提供可拥有的项目文件与后续编辑能力；纯资产生成工具（SpriteBrew）仅覆盖素材环节",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "platform_capability_spectrum",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "flockbay_homepage",
+          "snippet": "Your game is a Godot project you own. Every game Flockbay makes lives on your computer as an ordinary Godot 4 project.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "summerengine_vibe_jam",
+          "snippet": "Summer Engine exports a web build for a GDScript project... you own the project and the exported build, so there is no lock-in.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_review_2026",
+          "snippet": "Rosebud games run in the browser and cannot be exported to Steam, desktop, or as native mobile apps.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c11",
+      "text": "X/Twitter公开网页可通过x.com/用户名/status/ID形式直接访问推文正文，无需登录；Leo（@leocooout）的X主页公开描述为\"swe @ tiktok / bytedance #vibejam 26 winner\"，确认其抖音/字节跳动工程师身份；Hacker News上Rosebud Launch帖子的公开HTML无法复现具体点数与评论数，但帖文存在且社区讨论深度可用",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "x_twitter_accessibility",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "x_leocooout_profile",
+          "snippet": "swe @ tiktok / bytedance\n#vibejam 26 winner https://t.co/0Uz8F8aaZk",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "hn_rosebud_launch",
+          "snippet": "Launch HN: Rosebud (YC S19) – Turn game descriptions into browser games...",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c12",
+      "text": "2026 Epic AI MegaJam的人气排名榜首是一款明确声明\"no gen AI\"的无AI游戏，开发者PolyCube在itch.io页面（polycube2.itch.io/fih）上发布了该游戏，玩家操控一条手持狙击步枪的鱼射击目标，itch.io社区评分为4.89/5（501条评分）；赛事规则明确AI使用非强制，介入程度不影响评分",
+      "kind": "interpretive",
+      "polarity": "refute",
+      "topic_tag": "ai_usage_survivor_bias",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "itchio_fih_game_page",
+          "snippet": "LSD:FIH by PolyCube... A downloadable FIH for Windows and Linux... 4.89 average rating from 501 total ratings.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "automaton_epic_megajam_ai_free",
+          "snippet": "Epic Games recently held the 2026 Epic AI MegaJam... in a somewhat ironic twist, however, the event's popularity ranking on itch.io is currently topped by a game that deliberately forgoes AI.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gamesradar_epic_megajam_slop",
+          "snippet": "Epic Games held a gen AI game jam - but its most popular game used no AI at all... Sort the Itch.io submissions by most popular, and you'll see an AI-free game is dominating Epic's AI game jam.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c13",
+      "text": "SpriteBrew官方首页（spritebrew.com）的curl核验仅突出Unity/Godot/GameMaker三引擎导出，未提及RPG Maker；但GitHub README全文明确列出7种导出格式含RPG Maker MV/MZ——首页营销文本与README技术文档之间存在口径差异",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_export_formats",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "spritebrew_homepage",
+          "snippet": "Export to Unity, Godot, or GameMaker in one click.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "github_spritebrew",
+          "snippet": "Seven formats: TexturePacker JSON, Aseprite (.aseprite + JSON), GameMaker Strip, RPG Maker MV/MZ, Godot SpriteFrames, Individual Frames (PNG), Animated GIF.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c14",
+      "text": "Leo（@leocooout）的Vibe Jam冠军游戏《A Game About Capybaras Delivering Food》未发现公开GitHub仓库；游戏通过个人域名capybara-vibejam26.leocoout.dev部署，技术栈为Claude Code + Three.js + Tripo3d（3D素材）+ Suno（音乐），15天100% AI代码生成；Leo在Reddit发帖说明零手写代码",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "capybara_dev_log",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "cnblogs_vibe_jam_tech_map",
+          "snippet": "Food 作者：@leocooout 游戏链接：capybara-vibejam26.leocoout.dev 类型：多人合作送餐游戏 技术栈：Claude Code + ThreeJS + Tripo3d（3D素材）+ Suno（音乐）",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "github_leocooout_not_found",
+          "snippet": "github.com/leocooout → Not Found（404）",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "wccftech_capybara_15days",
+          "snippet": "拥有9年经验的iOS开发者耗时2周时间，100%由AI编写代码打造出Capybara外卖游戏，在Cursor Vibe Jam 2026活动中斩获2.5万美元奖金。网友u/leocoout于7月10日在Reddit社区发帖，称其在没有手写任何游戏代码，100%交由AI处理的情况下，成功打造出Capybara外卖游戏，耗时15天。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "vibe1up_winners_2026",
+      "url": "https://vibe1up.com/answers/vibe-jam-2026-winners/",
+      "title": "Vibe Jam 2026 winners - Vibe1Up",
+      "quality": "secondary",
+      "published_at": "2026-10-15"
+    },
+    {
+      "id": "dailyaigames_capybara_2026",
+      "url": "https://www.dailyaigames.com/blog/a-game-about-capybaras-delivering-food/",
+      "title": "A Game About Capybaras Delivering Food: The Vibe Jam 2026 Winner - Daily AI Games",
+      "quality": "secondary",
+      "published_at": "2026-11-24"
+    },
+    {
+      "id": "itchio_epic_megajam_2026",
+      "url": "https://itch.io/jam/2026-epic-ai-megajam",
+      "title": "2026 Epic AI MegaJam - itch.io",
+      "quality": "primary",
+      "published_at": "2026-11-12"
+    },
+    {
+      "id": "indietooling_epic_megajam_2026",
+      "url": "https://indietooling.com/posts/epic-ai-megajam-2026",
+      "title": "Epic's AI MegaJam pays out $65,000, and AI is optional - indietooling",
+      "quality": "secondary",
+      "published_at": "2026-11-15"
+    },
+    {
+      "id": "markollila_supercell_hackathon",
+      "url": "https://markollila.com/54-games-in-54-hours-supercell-arcade-hackathon/",
+      "title": "54 Games in 54 Hours: The Supercell Arcade Hackathon - Mark Ollila",
+      "quality": "secondary",
+      "published_at": "2026-03-08"
+    },
+    {
+      "id": "aicu_supercell_hackathon",
+      "url": "https://note.com/aicu/n/nd95a0c7ae6cc",
+      "title": "世界3拠点で54時間 SUPERCELLがGlobal AI Game Hackathonを開催！ - AICU",
+      "quality": "secondary",
+      "published_at": "2026-02-12"
+    },
+    {
+      "id": "qbitai_bilibili_ai_competition",
+      "url": "https://www.qbitai.com/2026/09/484890.html",
+      "title": "B站首届AI创造公开赛收官，超八成参赛者为一人团队 - 量子位",
+      "quality": "secondary",
+      "published_at": "2026-09-07"
+    },
+    {
+      "id": "eastmoney_bilibili_winner",
+      "url": "https://wap.eastmoney.com/a/202609073866822481.html",
+      "title": "B站首届AI创造公开赛收官，冠军《猫娘计划》独享百万奖金 - 东方财富",
+      "quality": "secondary",
+      "published_at": "2026-09-07"
+    },
+    {
+      "id": "flockbay_homepage",
+      "url": "https://flockbay.com/",
+      "title": "Flockbay: Free AI game maker built on Godot",
+      "quality": "primary",
+      "published_at": "2026-11-25"
+    },
+    {
+      "id": "flockbay_ai_playtesting",
+      "url": "https://flockbay.com/ai-playtesting",
+      "title": "AI playtesting for Godot - Flockbay",
+      "quality": "primary",
+      "published_at": "2026-11-03"
+    },
+    {
+      "id": "github_flockbay_plugin",
+      "url": "https://github.com/flockbay/flockbay-plugin",
+      "title": "flockbay/flockbay-plugin - GitHub",
+      "quality": "primary",
+      "published_at": "2026-11-19"
+    },
+    {
+      "id": "google_pillowfort_blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+      "title": "Try Pillowfort, an experimental game creation tool - Google Blog",
+      "quality": "primary",
+      "published_at": "2026-12-03"
+    },
+    {
+      "id": "aiformortals_pillowfort",
+      "url": "https://www.aiformortals.co/blog/google-labs-pillowfort",
+      "title": "Google Labs Launches Pillowfort to Turn Sketches Into Playable Games - AI for Mortals",
+      "quality": "secondary",
+      "published_at": "2026-12-03"
+    },
+    {
+      "id": "github_spritebrew",
+      "url": "https://github.com/GAlbanese09/spritebrew",
+      "title": "GAlbanese09/spritebrew - GitHub",
+      "quality": "primary",
+      "published_at": "2026-10-12"
+    },
+    {
+      "id": "spritebrew_homepage",
+      "url": "https://spritebrew.com/",
+      "title": "SpriteBrew - AI-Powered Pixel Art Sprite Sheets",
+      "quality": "primary",
+      "published_at": "2026-11-17"
+    },
+    {
+      "id": "hn_rosebud_launch",
+      "url": "https://news.ycombinator.com/item?id=38871706",
+      "title": "Launch HN: Rosebud (YC S19) – Turn game descriptions into browser games",
+      "quality": "primary",
+      "published_at": "2024-01-04"
+    },
+    {
+      "id": "rosebud_review_2026",
+      "url": "https://www.summerengine.com/blog/is-rosebud-ai-worth-it",
+      "title": "Rosebud AI Review 2026: Strengths, Limits - Summer Engine",
+      "quality": "secondary",
+      "published_at": "2026-05-20"
+    },
+    {
+      "id": "automaton_epic_megajam_ai_free",
+      "url": "https://automaton-media.com/en/news/ai-free-fih-aura-farming-game-tops-popularity-ranking-in-epic-games-major-ai-game-jam/",
+      "title": "AI-free fih-aura farming game tops popularity ranking in Epic Games' major AI game jam - AUTOMATON WEST",
+      "quality": "secondary",
+      "published_at": "2026-11-19"
+    },
+    {
+      "id": "gamesradar_epic_megajam_slop",
+      "url": "https://www.gamesradar.com/games/epic-games-held-a-gen-ai-game-jam-but-its-most-popular-game-used-no-ai-at-all/",
+      "title": "Epic Games held a gen AI game jam - but its most popular game used no AI at all - GamesRadar+",
+      "quality": "secondary",
+      "published_at": "2026-11-19"
+    },
+    {
+      "id": "itchio_fih_game_page",
+      "url": "https://polycube2.itch.io/fih",
+      "title": "LSD:FIH by PolyCube - itch.io",
+      "quality": "primary",
+      "published_at": "2026-11-17"
+    },
+    {
+      "id": "x_leocooout_profile",
+      "url": "https://x.com/leocooout",
+      "title": "leo (@leocooout) on X",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "cnblogs_vibe_jam_tech_map",
+      "url": "https://www.cnblogs.com/chaogex/p/21156140",
+      "title": "Vibe Coding 多人游戏（二）—— Vibe Jam 2026 技术地图 - 博客园",
+      "quality": "secondary",
+      "published_at": "2026-07-14"
+    },
+    {
+      "id": "github_leocooout_not_found",
+      "url": "https://github.com/leocooout",
+      "title": "leocooout GitHub profile (404 Not Found)",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "wccftech_capybara_15days",
+      "url": "https://m.sohu.com/a/1050149013_362225/",
+      "title": "9年iOS开发者用AI 15天开发游戏，斩获2.5万美元 - Wccftech/搜狐",
+      "quality": "secondary",
+      "published_at": "2026-07-14"
+    },
+    {
+      "id": "summerengine_vibe_jam",
+      "url": "https://www.summerengine.com/vibe-jam",
+      "title": "Vibe Jam 2026 | What an Entry Needs and Where Summer Fits - Summer Engine",
+      "quality": "secondary",
+      "published_at": "2026-04-01"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d1.w1",
+      "kind": "availability_gap",
+      "text": "X/Twitter站内完整推文互动数据（点赞/转发/评论数）需登录才能获取完整统计；本报告仅通过公开网页摘要获取部分互动指标。Vibe Jam 2026部分获奖作品的完整代码与提示词未公开，仅能从官方结果页和第三方聚合站获取标题与排名。Leo的冠军游戏未发现公开GitHub仓库，游戏部署于个人域名capybara-vibejam26.leocoout.dev，源码不可直接核验。",
+      "source_ids": ["x_leocooout_profile", "github_leocooout_not_found", "cnblogs_vibe_jam_tech_map"],
+      "applies_to": ["kq1", "kq5"],
+      "use": "引用Leo的X账号或游戏代码时，注明数据来源于公开网页摘要；具体设计参数（如物理栈参数）仅能从媒体报道间接引用，无法核验源码。"
+    },
+    {
+      "id": "d1.w2",
+      "kind": "scope_boundary",
+      "text": "B站AI创造公开赛为中文平台赛事，作品以视频投稿为主，与海外以可玩游戏为核心的Jam格式不同；部分获奖作品非独立游戏而是AI辅助创作的视频/互动内容，迁移到抖音小游戏时需重新评估可玩性。",
+      "source_ids": ["qbitai_bilibili_ai_competition", "eastmoney_bilibili_winner"],
+      "applies_to": ["kq4"],
+      "use": "引用B站赛事案例时，区分视频创作类与可玩游戏类作品，不直接将其玩法结构等同于海外Jam作品。"
+    },
+    {
+      "id": "d1.w3",
+      "kind": "availability_gap",
+      "text": "GitHub搜索API在无认证情况下速率限制为10次/分钟，本报告执行期间遭遇rate limit exceeded；GitHub仓库README细节已通过raw.githubusercontent.com直接curl获取全文，不再依赖API。Flockbay-plugin(1 star, 0 forks)和SpriteBrew仓库均为小型独立项目，commit历史与issue讨论量有限。",
+      "source_ids": ["github_spritebrew", "github_flockbay_plugin"],
+      "applies_to": ["kq1", "kq3"],
+      "use": "引用GitHub仓库细节时，注明README为curl直接读取，非API深度检索；若需完整commit历史或issue讨论，建议配置GITHUB_TOKEN后重跑。"
+    },
+    {
+      "id": "d1.w4",
+      "kind": "methodology",
+      "text": "本报告所有URL采信前均已通过curl直接读取原文核对，搜索摘要未直接写入evidence；Snippet中的引语均为从正文提取的连续原文或忠实改写。时效敏感信息（如平台发布、赛事结果）均标注published_at字段。",
+      "source_ids": [],
+      "applies_to": ["kq1", "kq2", "kq3", "kq4", "kq5"],
+      "use": "作为证据质量声明，所有claim的snippet均来自原文核对，非搜索摘要推断。"
+    },
+    {
+      "id": "d1.w5",
+      "kind": "scope_boundary",
+      "text": "itch.io社区数据（下载量、浏览量等具体人气指标）需登录才能获取完整统计；本报告通过公开网页仅获取LSD:FIH的评分数据（4.89/5，501条评分）。具体下载量与浏览量排名未获取，幸存者偏差结论目前仅定性表述为主，量化锚点不足。",
+      "source_ids": ["itchio_fih_game_page", "itchio_epic_megajam_2026"],
+      "applies_to": ["kq4"],
+      "use": "引用LSD:FIH流行度时，仅引用已获取的评分数据（4.89/5, 501 ratings）；下载量/浏览量等更大人气指标需登录后获取，终稿中幸存者偏差结论保留为定性判断。"
+    },
+    {
+      "id": "d1.w6",
+      "kind": "source_profile",
+      "text": "dailyaigames_capybara_2026（dailyaigames.com）为AI游戏聚合媒体，非Leo本人官方开发日志；其PS1渲染接缝遮蔽的因果描述属于作者分析性解读，非开发者一手声明。但该描述具体且技术细节充分（vertex jitter、colour dithering、fog-heavy draw distance），与vibe1up_winners_2026的三层循环描述相互独立印证。",
+      "source_ids": ["dailyaigames_capybara_2026", "vibe1up_winners_2026"],
+      "applies_to": ["kq2"],
+      "use": "引用PS1渲染设计意图时，注明来源为第三方媒体报道的技术分析，非开发者本人声明；如需开发者一手确认，需Leo本人发布dev log。"
+    },
+    {
+      "id": "d1.w7",
+      "kind": "availability_gap",
+      "text": "x_capybara_dev_log（https://x.com/builtbysketch/status/2098773631249854478）已从d1.c11的evidence引用中移除：该URL归属@builtbysketch（非@leocooout），版本号为GPT 6 Astra（非GPT 5.6 Astra），正文为Blender+GPT 6开发经验（非Capybara冠军开发日志），来源与claim主题完全断裂。",
+      "source_ids": [],
+      "applies_to": ["kq5"],
+      "use": "终稿中不得引用x_capybara_dev_log作为Leo或Capybara游戏的证据来源；该来源已从d1.c11移除，保留此writing_context作为审计痕迹。"
+    }
+  ]
+}

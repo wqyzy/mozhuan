@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "batch": "B07",
+  "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B07-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill",
+  "mappingNote": "The sheet is not a strict 5x2 grid; the bell is in the second row and the top-right censer is excluded.",
+  "files": [
+    {
+      "id": "v05.b07.ware-denggou",
+      "label": "灯钩",
+      "size": 32,
+      "sourceBox": [
+        110,
+        110,
+        540,
+        820
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-denggou-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-denggou-32.png",
+      "bytes": 870
+    },
+    {
+      "id": "v05.b07.ware-denggou",
+      "label": "灯钩",
+      "size": 64,
+      "sourceBox": [
+        110,
+        110,
+        540,
+        820
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-denggou-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-denggou-64.png",
+      "bytes": 2184
+    },
+    {
+      "id": "v05.b07.ware-denggou",
+      "label": "灯钩",
+      "size": 128,
+      "sourceBox": [
+        110,
+        110,
+        540,
+        820
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-denggou-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-denggou-128.png",
+      "bytes": 6054
+    },
+    {
+      "id": "v05.b07.ware-dengjia",
+      "label": "灯架",
+      "size": 32,
+      "sourceBox": [
+        690,
+        140,
+        1195,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengjia-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengjia-32.png",
+      "bytes": 1294
+    },
+    {
+      "id": "v05.b07.ware-dengjia",
+      "label": "灯架",
+      "size": 64,
+      "sourceBox": [
+        690,
+        140,
+        1195,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengjia-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengjia-64.png",
+      "bytes": 3442
+    },
+    {
+      "id": "v05.b07.ware-dengjia",
+      "label": "灯架",
+      "size": 128,
+      "sourceBox": [
+        690,
+        140,
+        1195,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengjia-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengjia-128.png",
+      "bytes": 9007
+    },
+    {
+      "id": "v05.b07.ware-dengzhaotuo",
+      "label": "灯罩托",
+      "size": 32,
+      "sourceBox": [
+        1300,
+        95,
+        1800,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengzhaotuo-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengzhaotuo-32.png",
+      "bytes": 988
+    },
+    {
+      "id": "v05.b07.ware-dengzhaotuo",
+      "label": "灯罩托",
+      "size": 64,
+      "sourceBox": [
+        1300,
+        95,
+        1800,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengzhaotuo-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengzhaotuo-64.png",
+      "bytes": 2838
+    },
+    {
+      "id": "v05.b07.ware-dengzhaotuo",
+      "label": "灯罩托",
+      "size": 128,
+      "sourceBox": [
+        1300,
+        95,
+        1800,
+        825
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-dengzhaotuo-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-dengzhaotuo-128.png",
+      "bytes": 7670
+    },
+    {
+      "id": "v05.b07.ware-lihua",
+      "label": "犁铧",
+      "size": 32,
+      "sourceBox": [
+        100,
+        950,
+        430,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-lihua-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-lihua-32.png",
+      "bytes": 1006
+    },
+    {
+      "id": "v05.b07.ware-lihua",
+      "label": "犁铧",
+      "size": 64,
+      "sourceBox": [
+        100,
+        950,
+        430,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-lihua-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-lihua-64.png",
+      "bytes": 2810
+    },
+    {
+      "id": "v05.b07.ware-lihua",
+      "label": "犁铧",
+      "size": 128,
+      "sourceBox": [
+        100,
+        950,
+        430,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-lihua-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-lihua-128.png",
+      "bytes": 7634
+    },
+    {
+      "id": "v05.b07.ware-xiaotongzhong",
+      "label": "小铜钟",
+      "size": 32,
+      "sourceBox": [
+        440,
+        980,
+        750,
+        1495
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-xiaotongzhong-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-32.png",
+      "bytes": 918
+    },
+    {
+      "id": "v05.b07.ware-xiaotongzhong",
+      "label": "小铜钟",
+      "size": 64,
+      "sourceBox": [
+        440,
+        980,
+        750,
+        1495
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-xiaotongzhong-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-64.png",
+      "bytes": 2648
+    },
+    {
+      "id": "v05.b07.ware-xiaotongzhong",
+      "label": "小铜钟",
+      "size": 128,
+      "sourceBox": [
+        440,
+        980,
+        750,
+        1495
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\ware-xiaotongzhong-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-128.png",
+      "bytes": 7547
+    },
+    {
+      "id": "v05.b07.tool-fengxiang",
+      "label": "分光锤",
+      "size": 32,
+      "sourceBox": [
+        745,
+        950,
+        1050,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fengxiang-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fengxiang-32.png",
+      "bytes": 714
+    },
+    {
+      "id": "v05.b07.tool-fengxiang",
+      "label": "分光锤",
+      "size": 64,
+      "sourceBox": [
+        745,
+        950,
+        1050,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fengxiang-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fengxiang-64.png",
+      "bytes": 1865
+    },
+    {
+      "id": "v05.b07.tool-fengxiang",
+      "label": "分光锤",
+      "size": 128,
+      "sourceBox": [
+        745,
+        950,
+        1050,
+        1570
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fengxiang-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fengxiang-128.png",
+      "bytes": 5069
+    },
+    {
+      "id": "v05.b07.tool-cuojinzhan",
+      "label": "错金錾",
+      "size": 32,
+      "sourceBox": [
+        1055,
+        935,
+        1350,
+        1580
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-cuojinzhan-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-cuojinzhan-32.png",
+      "bytes": 637
+    },
+    {
+      "id": "v05.b07.tool-cuojinzhan",
+      "label": "错金錾",
+      "size": 64,
+      "sourceBox": [
+        1055,
+        935,
+        1350,
+        1580
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-cuojinzhan-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-cuojinzhan-64.png",
+      "bytes": 1817
+    },
+    {
+      "id": "v05.b07.tool-cuojinzhan",
+      "label": "错金錾",
+      "size": 128,
+      "sourceBox": [
+        1055,
+        935,
+        1350,
+        1580
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-cuojinzhan-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-cuojinzhan-128.png",
+      "bytes": 5169
+    },
+    {
+      "id": "v05.b07.tool-guanmo",
+      "label": "官模",
+      "size": 32,
+      "sourceBox": [
+        1360,
+        995,
+        1705,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-guanmo-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-guanmo-32.png",
+      "bytes": 1064
+    },
+    {
+      "id": "v05.b07.tool-guanmo",
+      "label": "官模",
+      "size": 64,
+      "sourceBox": [
+        1360,
+        995,
+        1705,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-guanmo-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-guanmo-64.png",
+      "bytes": 3069
+    },
+    {
+      "id": "v05.b07.tool-guanmo",
+      "label": "官模",
+      "size": 128,
+      "sourceBox": [
+        1360,
+        995,
+        1705,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-guanmo-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-guanmo-128.png",
+      "bytes": 8269
+    },
+    {
+      "id": "v05.b07.tool-fenguangchui",
+      "label": "风箱",
+      "size": 32,
+      "sourceBox": [
+        1695,
+        955,
+        2060,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fenguangchui-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-32.png",
+      "bytes": 1059
+    },
+    {
+      "id": "v05.b07.tool-fenguangchui",
+      "label": "风箱",
+      "size": 64,
+      "sourceBox": [
+        1695,
+        955,
+        2060,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fenguangchui-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-64.png",
+      "bytes": 2903
+    },
+    {
+      "id": "v05.b07.tool-fenguangchui",
+      "label": "风箱",
+      "size": 128,
+      "sourceBox": [
+        1695,
+        955,
+        2060,
+        1525
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\tool-fenguangchui-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-128.png",
+      "bytes": 8149
+    },
+    {
+      "id": "v05.b07.core-furnace",
+      "label": "炼器核心",
+      "size": 32,
+      "sourceBox": [
+        2035,
+        1010,
+        2465,
+        1490
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\core-furnace-32.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-32.png",
+      "bytes": 1472
+    },
+    {
+      "id": "v05.b07.core-furnace",
+      "label": "炼器核心",
+      "size": 64,
+      "sourceBox": [
+        2035,
+        1010,
+        2465,
+        1490
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\core-furnace-64.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-64.png",
+      "bytes": 4426
+    },
+    {
+      "id": "v05.b07.core-furnace",
+      "label": "炼器核心",
+      "size": 128,
+      "sourceBox": [
+        2035,
+        1010,
+        2465,
+        1490
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b07\\core-furnace-128.png",
+      "game": "game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-128.png",
+      "bytes": 11787
+    }
+  ]
+}

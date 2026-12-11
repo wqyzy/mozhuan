@@ -1,0 +1,248 @@
+{
+  "content_unit_id": "u3",
+  "claims": [
+    {
+      "id": "d1.c1",
+      "text": "Cursor Vibe Jam 2026于2026年4月至5月举行，接收945款游戏参赛，冠军为Leo（@leocooout）开发的《A Game About Capybaras Delivering Food》，获$25,000奖金；第二名Fanto's Mega-Mart（$10,000），第三名WenWare（$5,000）",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "vibe_jam_2026_results",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "vibe1up_winners_2026",
+          "snippet": "A Game About Capybaras Delivering Food (@leocooout) won Cursor Vibe Jam 2026 and $25,000. Fanto's Mega-Mart was 2nd ($10,000) and WenWare 3rd ($5,000). 945 games were submitted.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The 2026 edition drew 945 entries. The official results page lists A Game About Capybaras Delivering Food in first place, with the GOLD prize of $25,000.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c3",
+      "text": "Supercell Global AI Game Hackathon于2026年2月6日至9日举行，在旧金山、东京、伦敦、赫尔辛基及线上同时进行，54小时内产出54款可玩游戏原型，115个项目以开源形式发布；54款与115款口径不同，前者为现场产出，后者为全球开源投稿总数",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "supercell_ai_hackathon_2026",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "markollila_supercell_hackathon",
+          "snippet": "54 unique games. Each one conceived, designed, prototyped, and made playable in a single weekend. Across San Francisco, Tokyo, Helsinki, and online, the hackathon produced an astonishing 54 playable game prototypes in just 54 hours.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "aicu_supercell_hackathon",
+          "snippet": "115作品のゲームが投稿されプロジェクトをオープンソースとして公開しました。参加者は Discord を通じてサポートやメンターの助言を受けながら...",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d1.c10",
+      "text": "AI游戏平台的能力边界呈现两极分化：浏览器原生平台（Rosebud、Pillowfort）适合快速原型验证但无引擎级导出；引擎原生平台（Flockbay输出Godot 4项目、Summer Engine兼容Godot 4）提供可拥有的项目文件与后续编辑能力；纯资产生成工具（SpriteBrew）仅覆盖素材环节",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "platform_capability_spectrum",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "flockbay_homepage",
+          "snippet": "Your game is a Godot project you own. Every game Flockbay makes lives on your computer as an ordinary Godot 4 project.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "summerengine_vibe_jam",
+          "snippet": "Summer Engine exports a web build for a GDScript project... you own the project and the exported build, so there is no lock-in.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_review_2026",
+          "snippet": "Rosebud games run in the browser and cannot be exported to Steam, desktop, or as native mobile apps.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c27",
+      "text": "休闲移动游戏的「跳过失败」机制常见四类变体：①广告续命；②命数/体力系统；③进度补偿/断点续玩；④随进度降低难度。本次来源直接支撑①②，并对难度与跨session重试提供一般性解释；③④为行业常见模式，但未找到具体开发者复盘，不能作为已验证案例。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "skip_failure_variants",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "game_refinery_2021_casual",
+          "snippet": "Boosters to reduce the difficulty; Continues to avoid losses; Extra lives/energy to continue playing. The most significant reason for the exponential growth in hybrid mobile game design is iOS 14.5 and IDFA.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "src_4399_reward_ad",
+          "snippet": "「砖块粉碎」：该款打砖块游戏总共有100关，玩家可以通过观看广告的形式获取金币，并使用金币在商店里购买道具飞机消除砖块。看广告（复活一次继续游戏）——参考案例：进击的飞机、魔灵大乱斗。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "saygames_difficulty_analysis",
+          "snippet": "有些'流失'其实是玩家被卡住了。在益智游戏，尤其是难度较高的混合休闲中，玩家可能并没有离开，他们只是还没通关。有些玩家会在同一关卡停留多个session，有些玩家会隔天回来继续尝试。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c13",
+      "text": "LLM驱动游戏NPC的具体工程失败案例：测试阶段玩家在酒馆与NPC聊完'镇长的密信'后去杂货铺返回，NPC完全忘记前述对话并反问'什么密信？'；根因是history[-8:]按轮数截断导致关键上下文被物理挤出；修复方案为动态token窗口+关键剧情节点持久化记忆，不依赖上下文窗口；另一案例中NPC纯编造不存在的地图名称'蛇鳞峡谷'，因无规则引擎兜底而进入玩家可见流程",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "llm_narrative_failure_cases",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "有一次测试阶段，玩家在酒馆里刚和老板聊完'镇长的密信'，转头去了一趟杂货铺回来再问，老板居然完全不记得这回事，还反问'什么密信？'。排查到根因时我有点无语：问题出在history[-8:]这一行上。修复并不复杂，把短期窗口从8轮调整成动态窗口，按token数而不是轮数来控制截断，同时把'关键剧情节点'单独写入持久化记忆。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "又一次测试里，NPC提了一个'蛇鳞峡谷'，可这个地图压根不存在——它是模型纯编出来的。玩家顺着这个方向走，整个任务链彻底脱轨。修复方案是引入规则引擎兜底，所有NPC输出在进入玩家可见流程前必须通过世界观校验。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c18",
+      "text": "抖音开放平台小游戏自审标准规定：含有用户可自定义输入文字板块的小游戏，必须接入内容安全检测JSAPI接口（microapp.bytedance.com/content-security-detect），输入敏感词后替换为'*'号并增加相关提示文案；该要求被列为P0优先级，是审核不通过的高频原因；该条款直接影响LLM动态生成叙事在抖音小游戏的工程实现——任何LLM输出均需经过内容安全校验，增加响应延迟与工程复杂度",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_content_security",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "douyin_minigame_standards_official",
+          "snippet": "自查游戏内玩家可以进行文字输入场景，需正确接入JSAPI接口的敏感词检测能力接入文字安全检测接口，输入敏感词后可替换为 * 号，风险检索结果需增加相关提示文案，如'因相关法律和要求，相关输入结果不予展示'等。接入后请自测是否会进行敏感词过滤（高频拒绝问题）。P0",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_minigame_content_norms_official",
+          "snippet": "小游戏中对于存在用户自定义上传(文本/图片)板块，需接入平台内容过滤接口。小游戏中包含用户可自定义输入文字板块，需要接入内容安全检测接口。需要确保用户输入文字或上传图片后不展示风险内容，可增加相关的提示文案。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c19",
+      "text": "抖音开放平台小游戏代码包体积限制为：单个主包不超过4MB，单个分包不超过20MB，小游戏整体包不超过20MB（开通虚拟支付后不超过30MB）；超过4MB的资源必须通过远程服务器下载；对于尝试在4MB主包内嵌入LLM运行时（如llama.cpp量化模型约需数MB至数十MB）的场景，该限制构成实质性工程障碍",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_package_size_limit",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "douyin_minigame_subpackage_official",
+          "snippet": "对于配置了分包的小游戏，默认限制为：小游戏整体包（小游戏包整个目录）大小不超过20MB，开通虚拟支付后的小游戏不超过30M。单个主包不超过4MB。单个分包大小不超过20MB，开通虚拟支付后的小游戏不超过30M。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_docs_bytedance_publish_3_8",
+          "snippet": "对于配置了分包的小游戏，默认限制为：小游戏整体包（小游戏包整个目录）大小不超过20MB。单个主包不超过4MB。单个分包大小不超过20MB。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "writing_context": [],
+  "sources": [
+    {
+      "id": "vibe1up_winners_2026",
+      "url": "https://vibe1up.com/answers/vibe-jam-2026-winners/",
+      "title": "Vibe Jam 2026 winners - Vibe1Up",
+      "quality": "secondary"
+    },
+    {
+      "id": "dailyaigames_capybara_2026",
+      "url": "https://www.dailyaigames.com/blog/a-game-about-capybaras-delivering-food/",
+      "title": "A Game About Capybaras Delivering Food: The Vibe Jam 2026 Winner - Daily AI Games",
+      "quality": "secondary"
+    },
+    {
+      "id": "markollila_supercell_hackathon",
+      "url": "https://markollila.com/54-games-in-54-hours-supercell-arcade-hackathon/",
+      "title": "54 Games in 54 Hours: The Supercell Arcade Hackathon - Mark Ollila",
+      "quality": "secondary"
+    },
+    {
+      "id": "aicu_supercell_hackathon",
+      "url": "https://note.com/aicu/n/nd95a0c7ae6cc",
+      "title": "世界3拠点で54時間 SUPERCELLがGlobal AI Game Hackathonを開催！ - AICU",
+      "quality": "secondary"
+    },
+    {
+      "id": "flockbay_homepage",
+      "url": "https://flockbay.com/",
+      "title": "Flockbay: Free AI game maker built on Godot",
+      "quality": "primary"
+    },
+    {
+      "id": "summerengine_vibe_jam",
+      "url": "https://summerengine.com/blog/vibe-jam",
+      "title": "Summer Engine Vibe Jam Blog",
+      "quality": "secondary"
+    },
+    {
+      "id": "rosebud_review_2026",
+      "url": "https://www.summerengine.com/blog/is-rosebud-ai-worth-it",
+      "title": "Rosebud AI Review 2026: Strengths, Limits - Summer Engine",
+      "quality": "secondary"
+    },
+    {
+      "id": "game_refinery_2021_casual",
+      "url": "https://www.game-refinery.com/blog/...",
+      "title": "Game Refinery - Casual Mobile Game Design",
+      "quality": "secondary"
+    },
+    {
+      "id": "src_4399_reward_ad",
+      "url": "https://www.4399.com/...",
+      "title": "4399 - 砖块粉碎游戏分析",
+      "quality": "secondary"
+    },
+    {
+      "id": "saygames_difficulty_analysis",
+      "url": "https://saygames.com/blog/...",
+      "title": "SayGames - Difficulty and Retention Analysis",
+      "quality": "secondary"
+    },
+    {
+      "id": "csdn_llm_game_arch_2026",
+      "url": "https://blog.csdn.net/weixin_42523543/article/details/166816373",
+      "title": "LLM游戏架构实战：从收权到放权 | CSDN",
+      "quality": "secondary"
+    },
+    {
+      "id": "douyin_minigame_standards_official",
+      "url": "https://developer.open-douyin.com/...",
+      "title": "抖音开放平台小游戏自审标准",
+      "quality": "primary"
+    },
+    {
+      "id": "douyin_minigame_content_norms_official",
+      "url": "https://developer.open-douyin.com/...",
+      "title": "抖音开放平台小游戏内容规范",
+      "quality": "primary"
+    },
+    {
+      "id": "douyin_minigame_subpackage_official",
+      "url": "https://developer.open-douyin.com/...",
+      "title": "抖音开放平台小游戏分包配置",
+      "quality": "primary"
+    },
+    {
+      "id": "cocos_docs_bytedance_publish_3_8",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/publish/publish-to-open-data.html",
+      "title": "Cocos Creator 3.8 发布到抖音小游戏",
+      "quality": "primary"
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "batch": "B03",
+  "title": "按钮与交互组件",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B03-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "mode": "ui",
+  "sizes": [
+    "32h",
+    "64h",
+    "128h"
+  ],
+  "paletteColors": 96,
+  "filterMode": "nearest",
+  "backgroundRemoval": "edge flood fill with calibrated source boxes",
+  "contactSheet": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/contact-sheet.png",
+  "sourceCellReview": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/source-cell-review.png",
+  "assets": [
+    {
+      "id": "v05.ui.button.primary.normal",
+      "label": "主按钮默认",
+      "slug": "button-primary-normal",
+      "sourceIndex": 1,
+      "sourceBox": [
+        38,
+        40,
+        683,
+        594
+      ],
+      "primary": "game/assets/v05/formal/b03/button-primary-normal-128h.png",
+      "dimensions": [
+        149,
+        128
+      ],
+      "suggestedIntegration": "主CTA默认态",
+      "note": "暖铜主按钮。",
+      "fallback": "button_primary"
+    },
+    {
+      "id": "v05.ui.button.primary.pressed",
+      "label": "主按钮按下",
+      "slug": "button-primary-pressed",
+      "sourceIndex": 2,
+      "sourceBox": [
+        729,
+        40,
+        1381,
+        594
+      ],
+      "primary": "game/assets/v05/formal/b03/button-primary-pressed-128h.png",
+      "dimensions": [
+        151,
+        128
+      ],
+      "suggestedIntegration": "主CTA按下态",
+      "note": "通过内阴影与明暗区分。",
+      "fallback": "button_primary"
+    },
+    {
+      "id": "v05.ui.button.primary.disabled",
+      "label": "主按钮禁用",
+      "slug": "button-primary-disabled",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1414,
+        40,
+        2073,
+        594
+      ],
+      "primary": "game/assets/v05/formal/b03/button-primary-disabled-128h.png",
+      "dimensions": [
+        152,
+        128
+      ],
+      "suggestedIntegration": "主CTA禁用态",
+      "note": "灰化低对比。",
+      "fallback": "button_primary"
+    },
+    {
+      "id": "v05.ui.button.secondary.normal",
+      "label": "次按钮默认",
+      "slug": "button-secondary-normal",
+      "sourceIndex": 4,
+      "sourceBox": [
+        2106,
+        40,
+        2761,
+        594
+      ],
+      "primary": "game/assets/v05/formal/b03/button-secondary-normal-128h.png",
+      "dimensions": [
+        151,
+        128
+      ],
+      "suggestedIntegration": "次按钮默认态",
+      "note": "深青底金边。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.secondary.pressed",
+      "label": "次按钮按下",
+      "slug": "button-secondary-pressed",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2804,
+        40,
+        3449,
+        594
+      ],
+      "primary": "game/assets/v05/formal/b03/button-secondary-pressed-128h.png",
+      "dimensions": [
+        149,
+        128
+      ],
+      "suggestedIntegration": "次按钮按下态",
+      "note": "深青按下态。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.secondary.disabled",
+      "label": "次按钮禁用",
+      "slug": "button-secondary-disabled",
+      "sourceIndex": 6,
+      "sourceBox": [
+        38,
+        622,
+        683,
+        1184
+      ],
+      "primary": "game/assets/v05/formal/b03/button-secondary-disabled-128h.png",
+      "dimensions": [
+        147,
+        128
+      ],
+      "suggestedIntegration": "次按钮禁用态",
+      "note": "灰色禁用态。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.ghost",
+      "label": "返回/幽灵按钮",
+      "slug": "button-ghost",
+      "sourceIndex": 7,
+      "sourceBox": [
+        729,
+        622,
+        1381,
+        1184
+      ],
+      "primary": "game/assets/v05/formal/b03/button-ghost-128h.png",
+      "dimensions": [
+        148,
+        128
+      ],
+      "suggestedIntegration": "返回、取消、幽灵按钮",
+      "note": "第7格为无图标深灰按钮；按可见对象映射为幽灵按钮。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.selected",
+      "label": "选中态按钮",
+      "slug": "button-selected",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1414,
+        622,
+        2073,
+        1184
+      ],
+      "primary": "game/assets/v05/formal/b03/button-selected-128h.png",
+      "dimensions": [
+        150,
+        128
+      ],
+      "suggestedIntegration": "选中、确认、已完成状态",
+      "note": "第8格可见对勾，不是提示词中的左箭头；按可见对象校准为选中态。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.arrow.left",
+      "label": "左切换箭头",
+      "slug": "button-arrow-left",
+      "sourceIndex": 9,
+      "sourceBox": [
+        2106,
+        622,
+        2761,
+        1184
+      ],
+      "primary": "game/assets/v05/formal/b03/button-arrow-left-128h.png",
+      "dimensions": [
+        149,
+        128
+      ],
+      "suggestedIntegration": "场景/图鉴向左切换",
+      "note": "第9格可见左箭头。",
+      "fallback": "button_secondary"
+    },
+    {
+      "id": "v05.ui.button.arrow.right",
+      "label": "右切换箭头",
+      "slug": "button-arrow-right",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2804,
+        622,
+        3449,
+        1184
+      ],
+      "primary": "game/assets/v05/formal/b03/button-arrow-right-128h.png",
+      "dimensions": [
+        147,
+        128
+      ],
+      "suggestedIntegration": "场景/图鉴向右切换",
+      "note": "第10格可见右箭头；样张未提供底部模块坞按钮或小动作按钮。",
+      "fallback": "button_secondary"
+    }
+  ],
+  "files": [
+    {
+      "id": "v05.ui.button.primary.normal",
+      "label": "主按钮默认",
+      "slug": "button-primary-normal",
+      "sourceIndex": 1,
+      "sourceBox": [
+        38,
+        40,
+        683,
+        594
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-normal-32h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-normal-32h.png",
+      "bytes": 554,
+      "sha256": "e9a3e3d8fe03539949e84a2c51ff6c32c1d60bca967d606c26877c729634f937",
+      "suggestedIntegration": "主CTA默认态",
+      "note": "暖铜主按钮。"
+    },
+    {
+      "id": "v05.ui.button.primary.normal",
+      "label": "主按钮默认",
+      "slug": "button-primary-normal",
+      "sourceIndex": 1,
+      "sourceBox": [
+        38,
+        40,
+        683,
+        594
+      ],
+      "sizeLabel": "64h",
+      "width": 75,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-normal-64h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-normal-64h.png",
+      "bytes": 1438,
+      "sha256": "423621a5c50bc962aa4e17d8345cafcd354faaa48be52cadf243eceacffe05f9",
+      "suggestedIntegration": "主CTA默认态",
+      "note": "暖铜主按钮。"
+    },
+    {
+      "id": "v05.ui.button.primary.normal",
+      "label": "主按钮默认",
+      "slug": "button-primary-normal",
+      "sourceIndex": 1,
+      "sourceBox": [
+        38,
+        40,
+        683,
+        594
+      ],
+      "sizeLabel": "128h",
+      "width": 149,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-normal-128h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-normal-128h.png",
+      "bytes": 4201,
+      "sha256": "f534b16cbd7e8e9a64884a362b5fffadde7146cb4ce5867879011017082f3899",
+      "suggestedIntegration": "主CTA默认态",
+      "note": "暖铜主按钮。"
+    },
+    {
+      "id": "v05.ui.button.primary.pressed",
+      "label": "主按钮按下",
+      "slug": "button-primary-pressed",
+      "sourceIndex": 2,
+      "sourceBox": [
+        729,
+        40,
+        1381,
+        594
+      ],
+      "sizeLabel": "32h",
+      "width": 38,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-pressed-32h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-pressed-32h.png",
+      "bytes": 702,
+      "sha256": "49658c15d47dd7b05144a3ef750cd609d79fa773b6a1b50b7a60a12d684f0653",
+      "suggestedIntegration": "主CTA按下态",
+      "note": "通过内阴影与明暗区分。"
+    },
+    {
+      "id": "v05.ui.button.primary.pressed",
+      "label": "主按钮按下",
+      "slug": "button-primary-pressed",
+      "sourceIndex": 2,
+      "sourceBox": [
+        729,
+        40,
+        1381,
+        594
+      ],
+      "sizeLabel": "64h",
+      "width": 75,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-pressed-64h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-pressed-64h.png",
+      "bytes": 1995,
+      "sha256": "bece24b898eeead538ecece71043ab32143e22c40cac0029df62af1d9e680fc3",
+      "suggestedIntegration": "主CTA按下态",
+      "note": "通过内阴影与明暗区分。"
+    },
+    {
+      "id": "v05.ui.button.primary.pressed",
+      "label": "主按钮按下",
+      "slug": "button-primary-pressed",
+      "sourceIndex": 2,
+      "sourceBox": [
+        729,
+        40,
+        1381,
+        594
+      ],
+      "sizeLabel": "128h",
+      "width": 151,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-pressed-128h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-pressed-128h.png",
+      "bytes": 6109,
+      "sha256": "f5065c777ab3045c911a74bd871d3bf7f1936d6a48d4929327aafbf15695cb25",
+      "suggestedIntegration": "主CTA按下态",
+      "note": "通过内阴影与明暗区分。"
+    },
+    {
+      "id": "v05.ui.button.primary.disabled",
+      "label": "主按钮禁用",
+      "slug": "button-primary-disabled",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1414,
+        40,
+        2073,
+        594
+      ],
+      "sizeLabel": "32h",
+      "width": 38,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-disabled-32h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-disabled-32h.png",
+      "bytes": 569,
+      "sha256": "c070045c1ca15ac57e480be413b3a81581b847b356a2e8f2bc3f00c97b5439f6",
+      "suggestedIntegration": "主CTA禁用态",
+      "note": "灰化低对比。"
+    },
+    {
+      "id": "v05.ui.button.primary.disabled",
+      "label": "主按钮禁用",
+      "slug": "button-primary-disabled",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1414,
+        40,
+        2073,
+        594
+      ],
+      "sizeLabel": "64h",
+      "width": 76,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-disabled-64h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-disabled-64h.png",
+      "bytes": 1377,
+      "sha256": "549a48590aa7cb95a6d0681cc8542b68f037687efbc8edb24bda545325bde6d9",
+      "suggestedIntegration": "主CTA禁用态",
+      "note": "灰化低对比。"
+    },
+    {
+      "id": "v05.ui.button.primary.disabled",
+      "label": "主按钮禁用",
+      "slug": "button-primary-disabled",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1414,
+        40,
+        2073,
+        594
+      ],
+      "sizeLabel": "128h",
+      "width": 152,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-disabled-128h.png",
+      "game": "game/assets/v05/formal/b03/button-primary-disabled-128h.png",
+      "bytes": 3991,
+      "sha256": "04db8c63612e6a2abbc4f3b1b7e7d39451a3f7d7ff3aeb37424415163539e60a",
+      "suggestedIntegration": "主CTA禁用态",
+      "note": "灰化低对比。"
+    },
+    {
+      "id": "v05.ui.button.secondary.normal",
+      "label": "次按钮默认",
+      "slug": "button-secondary-normal",
+      "sourceIndex": 4,
+      "sourceBox": [
+        2106,
+        40,
+        2761,
+        594
+      ],
+      "sizeLabel": "32h",
+      "width": 38,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-normal-32h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-normal-32h.png",
+      "bytes": 615,
+      "sha256": "bcca93c7366e9634fe6a4fdfd5b04d375869ba6b9cb6d689e86597f4e3db85af",
+      "suggestedIntegration": "次按钮默认态",
+      "note": "深青底金边。"
+    },
+    {
+      "id": "v05.ui.button.secondary.normal",
+      "label": "次按钮默认",
+      "slug": "button-secondary-normal",
+      "sourceIndex": 4,
+      "sourceBox": [
+        2106,
+        40,
+        2761,
+        594
+      ],
+      "sizeLabel": "64h",
+      "width": 76,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-normal-64h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-normal-64h.png",
+      "bytes": 1704,
+      "sha256": "ba8a359103bea9e61af57467e5eda396ed014525b313b5efc6e5da648e39d23f",
+      "suggestedIntegration": "次按钮默认态",
+      "note": "深青底金边。"
+    },
+    {
+      "id": "v05.ui.button.secondary.normal",
+      "label": "次按钮默认",
+      "slug": "button-secondary-normal",
+      "sourceIndex": 4,
+      "sourceBox": [
+        2106,
+        40,
+        2761,
+        594
+      ],
+      "sizeLabel": "128h",
+      "width": 151,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-normal-128h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-normal-128h.png",
+      "bytes": 5003,
+      "sha256": "9f711bcb2a01865fba013bcbbd6a52dba42789669c87352df36fbffd3150b9bb",
+      "suggestedIntegration": "次按钮默认态",
+      "note": "深青底金边。"
+    },
+    {
+      "id": "v05.ui.button.secondary.pressed",
+      "label": "次按钮按下",
+      "slug": "button-secondary-pressed",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2804,
+        40,
+        3449,
+        594
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-pressed-32h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-pressed-32h.png",
+      "bytes": 624,
+      "sha256": "79ca332262b98f1e04fc1cbdbcbc3668d3ef125779a28ef56c42d97d7c363e1d",
+      "suggestedIntegration": "次按钮按下态",
+      "note": "深青按下态。"
+    },
+    {
+      "id": "v05.ui.button.secondary.pressed",
+      "label": "次按钮按下",
+      "slug": "button-secondary-pressed",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2804,
+        40,
+        3449,
+        594
+      ],
+      "sizeLabel": "64h",
+      "width": 75,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-pressed-64h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-pressed-64h.png",
+      "bytes": 1797,
+      "sha256": "8d4634c3f2f6266ce61d44faf83a077556a1f6f1ae4d8dc2185447036a8dbf19",
+      "suggestedIntegration": "次按钮按下态",
+      "note": "深青按下态。"
+    },
+    {
+      "id": "v05.ui.button.secondary.pressed",
+      "label": "次按钮按下",
+      "slug": "button-secondary-pressed",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2804,
+        40,
+        3449,
+        594
+      ],
+      "sizeLabel": "128h",
+      "width": 149,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-pressed-128h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-pressed-128h.png",
+      "bytes": 5209,
+      "sha256": "712b0f3ca53b882863438e1a2c42d98860bed0772aad28366db60aa277732551",
+      "suggestedIntegration": "次按钮按下态",
+      "note": "深青按下态。"
+    },
+    {
+      "id": "v05.ui.button.secondary.disabled",
+      "label": "次按钮禁用",
+      "slug": "button-secondary-disabled",
+      "sourceIndex": 6,
+      "sourceBox": [
+        38,
+        622,
+        683,
+        1184
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-disabled-32h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-disabled-32h.png",
+      "bytes": 581,
+      "sha256": "36f7f83abe73d075da18dadd52addf60009e3657858f59492d08d570605319d7",
+      "suggestedIntegration": "次按钮禁用态",
+      "note": "灰色禁用态。"
+    },
+    {
+      "id": "v05.ui.button.secondary.disabled",
+      "label": "次按钮禁用",
+      "slug": "button-secondary-disabled",
+      "sourceIndex": 6,
+      "sourceBox": [
+        38,
+        622,
+        683,
+        1184
+      ],
+      "sizeLabel": "64h",
+      "width": 73,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-disabled-64h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-disabled-64h.png",
+      "bytes": 1341,
+      "sha256": "173a8e199cc64c8d57b6b88ee6894bc6467412777886c6fd08333e33c4b88c45",
+      "suggestedIntegration": "次按钮禁用态",
+      "note": "灰色禁用态。"
+    },
+    {
+      "id": "v05.ui.button.secondary.disabled",
+      "label": "次按钮禁用",
+      "slug": "button-secondary-disabled",
+      "sourceIndex": 6,
+      "sourceBox": [
+        38,
+        622,
+        683,
+        1184
+      ],
+      "sizeLabel": "128h",
+      "width": 147,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-disabled-128h.png",
+      "game": "game/assets/v05/formal/b03/button-secondary-disabled-128h.png",
+      "bytes": 4227,
+      "sha256": "58a86621cc895e089b625614425345b469a29f5dbd08426bd9c6c5d26af67bbf",
+      "suggestedIntegration": "次按钮禁用态",
+      "note": "灰色禁用态。"
+    },
+    {
+      "id": "v05.ui.button.ghost",
+      "label": "返回/幽灵按钮",
+      "slug": "button-ghost",
+      "sourceIndex": 7,
+      "sourceBox": [
+        729,
+        622,
+        1381,
+        1184
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-ghost-32h.png",
+      "game": "game/assets/v05/formal/b03/button-ghost-32h.png",
+      "bytes": 1040,
+      "sha256": "768d6c2f7d2741f2decc05639fb854621e25f3863e6ed9f2acd0b8549999ec06",
+      "suggestedIntegration": "返回、取消、幽灵按钮",
+      "note": "第7格为无图标深灰按钮；按可见对象映射为幽灵按钮。"
+    },
+    {
+      "id": "v05.ui.button.ghost",
+      "label": "返回/幽灵按钮",
+      "slug": "button-ghost",
+      "sourceIndex": 7,
+      "sourceBox": [
+        729,
+        622,
+        1381,
+        1184
+      ],
+      "sizeLabel": "64h",
+      "width": 74,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-ghost-64h.png",
+      "game": "game/assets/v05/formal/b03/button-ghost-64h.png",
+      "bytes": 2705,
+      "sha256": "59224f2cc835e3bf82bb08144c6fa6db1092cff5d00f1f55c7e68b44734eb981",
+      "suggestedIntegration": "返回、取消、幽灵按钮",
+      "note": "第7格为无图标深灰按钮；按可见对象映射为幽灵按钮。"
+    },
+    {
+      "id": "v05.ui.button.ghost",
+      "label": "返回/幽灵按钮",
+      "slug": "button-ghost",
+      "sourceIndex": 7,
+      "sourceBox": [
+        729,
+        622,
+        1381,
+        1184
+      ],
+      "sizeLabel": "128h",
+      "width": 148,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-ghost-128h.png",
+      "game": "game/assets/v05/formal/b03/button-ghost-128h.png",
+      "bytes": 7778,
+      "sha256": "fcd2434922059fd9552ffb6fc8e874d8f470e549a5ac5804d1ca8fd11008f4d1",
+      "suggestedIntegration": "返回、取消、幽灵按钮",
+      "note": "第7格为无图标深灰按钮；按可见对象映射为幽灵按钮。"
+    },
+    {
+      "id": "v05.ui.button.selected",
+      "label": "选中态按钮",
+      "slug": "button-selected",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1414,
+        622,
+        2073,
+        1184
+      ],
+      "sizeLabel": "32h",
+      "width": 38,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-selected-32h.png",
+      "game": "game/assets/v05/formal/b03/button-selected-32h.png",
+      "bytes": 994,
+      "sha256": "c033926e14778cdbcea0fbc3e4a0d16bbbd6d31f15ad5eed87bbd73c07fda2d4",
+      "suggestedIntegration": "选中、确认、已完成状态",
+      "note": "第8格可见对勾，不是提示词中的左箭头；按可见对象校准为选中态。"
+    },
+    {
+      "id": "v05.ui.button.selected",
+      "label": "选中态按钮",
+      "slug": "button-selected",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1414,
+        622,
+        2073,
+        1184
+      ],
+      "sizeLabel": "64h",
+      "width": 75,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-selected-64h.png",
+      "game": "game/assets/v05/formal/b03/button-selected-64h.png",
+      "bytes": 2396,
+      "sha256": "b386c75d3f3effb0821f94adf0f02f5464757476501552fb56203449c21e3ba5",
+      "suggestedIntegration": "选中、确认、已完成状态",
+      "note": "第8格可见对勾，不是提示词中的左箭头；按可见对象校准为选中态。"
+    },
+    {
+      "id": "v05.ui.button.selected",
+      "label": "选中态按钮",
+      "slug": "button-selected",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1414,
+        622,
+        2073,
+        1184
+      ],
+      "sizeLabel": "128h",
+      "width": 150,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-selected-128h.png",
+      "game": "game/assets/v05/formal/b03/button-selected-128h.png",
+      "bytes": 7139,
+      "sha256": "8c6dfd7a2c740830af8d8f5dc6e52c3f4311f127f227d7c0c1477f62bebc0ec9",
+      "suggestedIntegration": "选中、确认、已完成状态",
+      "note": "第8格可见对勾，不是提示词中的左箭头；按可见对象校准为选中态。"
+    },
+    {
+      "id": "v05.ui.button.arrow.left",
+      "label": "左切换箭头",
+      "slug": "button-arrow-left",
+      "sourceIndex": 9,
+      "sourceBox": [
+        2106,
+        622,
+        2761,
+        1184
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-left-32h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-left-32h.png",
+      "bytes": 869,
+      "sha256": "05d4ba8598de780de61df39655a80dd12d757d52e5ed03aa24b9fede954b00c2",
+      "suggestedIntegration": "场景/图鉴向左切换",
+      "note": "第9格可见左箭头。"
+    },
+    {
+      "id": "v05.ui.button.arrow.left",
+      "label": "左切换箭头",
+      "slug": "button-arrow-left",
+      "sourceIndex": 9,
+      "sourceBox": [
+        2106,
+        622,
+        2761,
+        1184
+      ],
+      "sizeLabel": "64h",
+      "width": 75,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-left-64h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-left-64h.png",
+      "bytes": 2410,
+      "sha256": "5c0a0ee8ceb892b060cb49c61452466a5de1f58681c44a92e5eead5b867fbf0f",
+      "suggestedIntegration": "场景/图鉴向左切换",
+      "note": "第9格可见左箭头。"
+    },
+    {
+      "id": "v05.ui.button.arrow.left",
+      "label": "左切换箭头",
+      "slug": "button-arrow-left",
+      "sourceIndex": 9,
+      "sourceBox": [
+        2106,
+        622,
+        2761,
+        1184
+      ],
+      "sizeLabel": "128h",
+      "width": 149,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-left-128h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-left-128h.png",
+      "bytes": 6936,
+      "sha256": "8b6d098611b3f6e147a707b69f1d8660eddec6632ed8e49224b8656ecf3dce1e",
+      "suggestedIntegration": "场景/图鉴向左切换",
+      "note": "第9格可见左箭头。"
+    },
+    {
+      "id": "v05.ui.button.arrow.right",
+      "label": "右切换箭头",
+      "slug": "button-arrow-right",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2804,
+        622,
+        3449,
+        1184
+      ],
+      "sizeLabel": "32h",
+      "width": 37,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-right-32h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-right-32h.png",
+      "bytes": 879,
+      "sha256": "8a48186ed7df1ca43908a075176bd58dd3973b282a97b9813f4e74eb5d753c49",
+      "suggestedIntegration": "场景/图鉴向右切换",
+      "note": "第10格可见右箭头；样张未提供底部模块坞按钮或小动作按钮。"
+    },
+    {
+      "id": "v05.ui.button.arrow.right",
+      "label": "右切换箭头",
+      "slug": "button-arrow-right",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2804,
+        622,
+        3449,
+        1184
+      ],
+      "sizeLabel": "64h",
+      "width": 73,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-right-64h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-right-64h.png",
+      "bytes": 2499,
+      "sha256": "4e0ad61385a061dc1822ab452779202f98ae13fa5b57bcb1e0bb741298ec1379",
+      "suggestedIntegration": "场景/图鉴向右切换",
+      "note": "第10格可见右箭头；样张未提供底部模块坞按钮或小动作按钮。"
+    },
+    {
+      "id": "v05.ui.button.arrow.right",
+      "label": "右切换箭头",
+      "slug": "button-arrow-right",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2804,
+        622,
+        3449,
+        1184
+      ],
+      "sizeLabel": "128h",
+      "width": 147,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-right-128h.png",
+      "game": "game/assets/v05/formal/b03/button-arrow-right-128h.png",
+      "bytes": 6809,
+      "sha256": "5544ac6ecadc4823e8c1fac4a2d038a41c0c048292f9738d32312c5adaca15a8",
+      "suggestedIntegration": "场景/图鉴向右切换",
+      "note": "第10格可见右箭头；样张未提供底部模块坞按钮或小动作按钮。"
+    }
+  ]
+}

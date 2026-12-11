@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "result": "pass",
+  "itemCount": 92,
+  "fileCount": 103,
+  "expectedIds": [
+    "ART-001",
+    "ART-002",
+    "ART-003",
+    "ART-004",
+    "ART-005",
+    "ART-006",
+    "ART-007",
+    "ART-008",
+    "ART-009",
+    "ART-010",
+    "ART-011",
+    "ART-012",
+    "ART-013",
+    "ART-014",
+    "ART-015",
+    "ART-016",
+    "ART-017",
+    "ART-018",
+    "ART-019"
+  ],
+  "actualIds": [
+    "ART-001",
+    "ART-002",
+    "ART-003",
+    "ART-004",
+    "ART-005",
+    "ART-006",
+    "ART-007",
+    "ART-008",
+    "ART-009",
+    "ART-010",
+    "ART-011",
+    "ART-012",
+    "ART-013",
+    "ART-014",
+    "ART-015",
+    "ART-016",
+    "ART-017",
+    "ART-018",
+    "ART-019"
+  ],
+  "checks": [
+    "id-set",
+    "file-exists",
+    "sha256",
+    "bytes",
+    "dimensions",
+    "png<=512KB",
+    "palette<=96",
+    "nearest-block",
+    "alpha",
+    "background-brightness",
+    "center-noise",
+    "whitehot-center-transparent",
+    "nine-patch",
+    "contact-sheets"
+  ],
+  "sceneMetrics": [
+    {
+      "id": "ART-005",
+      "brightness": 152.94,
+      "centerStdDev": 0.85
+    },
+    {
+      "id": "ART-005",
+      "brightness": 152.94,
+      "centerStdDev": 0.85
+    },
+    {
+      "id": "ART-006",
+      "brightness": 147.03,
+      "centerStdDev": 1.67
+    },
+    {
+      "id": "ART-006",
+      "brightness": 147.03,
+      "centerStdDev": 1.67
+    }
+  ],
+  "art020": {
+    "id": "ART-020",
+    "status": "existing-assets-reused",
+    "audioFiles": 20,
+    "fontFiles": 2,
+    "textChineseCharacters": 466,
+    "note": "本批次不新增音频或字体；接入新文案后仍需重新子集化并做真机音频中断恢复测试。",
+    "files": [
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F01_碰撞_金属短击_木柄闷响.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F02_料砖_砂砾爆裂.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F03_夹灰_低频灰石开裂.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F04_火眼_吸气明亮爆点.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F05_回弹_弹簧金属嗡鸣.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F06_核心受击_铜钟共振.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F07_核心击破_铜钟炉火.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F08_白热超载_炉火上升.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F09_UI_轻木击纸张.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F10_战斗BGM_轻打击古风五声.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F01_碰撞_金属短击_木柄闷响.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F02_料砖_砂砾爆裂.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F03_夹灰_低频灰石开裂.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F04_火眼_吸气明亮爆点.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F05_回弹_弹簧金属嗡鸣.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F06_核心受击_铜钟共振.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F07_核心击破_铜钟炉火.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F08_白热超载_炉火上升.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F09_UI_轻木击纸张.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F10_战斗BGM_轻打击古风五声.wav",
+      "assets-source/furnace-fire/assets/v0.5/fonts/NotoSansSC-Subset-Regular.otf",
+      "assets-source/furnace-fire/assets/v0.5/fonts/NotoSerifSC-Subset-Bold.otf"
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "batch": "B15",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B15-batch-sheet.png",
+  "sourceSha256": "3b90ed2573958ccdbde3e9e67cf935ffd0a7374e557cd89c859612497829a787",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill threshold 42",
+  "logicalAssets": 10,
+  "files": [
+    {
+      "id": "v05.codex.ware.denggou",
+      "batch": "B15",
+      "slug": "codex-denggou",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-32.png",
+      "game": "game/assets/v05/formal/b15/codex-denggou-32.png",
+      "bytes": 750,
+      "sha256": "a08959aa02aaae3e2a0b3a8a349b8e1d176d956a5b5e36fd65f8f864acf5455e"
+    },
+    {
+      "id": "v05.codex.ware.denggou",
+      "batch": "B15",
+      "slug": "codex-denggou",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-64.png",
+      "game": "game/assets/v05/formal/b15/codex-denggou-64.png",
+      "bytes": 2091,
+      "sha256": "2d2c123188ef57b7eaaf516338e9a60d4c0e57137928be0f0ab237766ad1a741"
+    },
+    {
+      "id": "v05.codex.ware.denggou",
+      "batch": "B15",
+      "slug": "codex-denggou",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-128.png",
+      "game": "game/assets/v05/formal/b15/codex-denggou-128.png",
+      "bytes": 5932,
+      "sha256": "2a7b5b5d0bc49e3b4cced0e7fdf37c1b608b47ebdf15a48d038d37d03ee7b971"
+    },
+    {
+      "id": "v05.codex.ware.dengjia",
+      "batch": "B15",
+      "slug": "codex-dengjia",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-32.png",
+      "game": "game/assets/v05/formal/b15/codex-dengjia-32.png",
+      "bytes": 629,
+      "sha256": "8bafaf333257b76600857aeff22c3ef0be0bb4a721fad775a0d04e9dfeff0de5"
+    },
+    {
+      "id": "v05.codex.ware.dengjia",
+      "batch": "B15",
+      "slug": "codex-dengjia",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-64.png",
+      "game": "game/assets/v05/formal/b15/codex-dengjia-64.png",
+      "bytes": 1931,
+      "sha256": "f24d75c512563090ad3755a6c250906906b2e3b3e6d81fd0ec27397e6850fe65"
+    },
+    {
+      "id": "v05.codex.ware.dengjia",
+      "batch": "B15",
+      "slug": "codex-dengjia",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-128.png",
+      "game": "game/assets/v05/formal/b15/codex-dengjia-128.png",
+      "bytes": 5532,
+      "sha256": "41944a66c0c53ceb10dedea262ea7d713bef99d0cc90ef084f2fe2aebeaa9483"
+    },
+    {
+      "id": "v05.codex.ware.dengzhaotuo",
+      "batch": "B15",
+      "slug": "codex-dengzhaotuo",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-32.png",
+      "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-32.png",
+      "bytes": 826,
+      "sha256": "25aded41c1cc99220825c8db0b10e93311d9e00ed7a71707e7d247fe90b52c81"
+    },
+    {
+      "id": "v05.codex.ware.dengzhaotuo",
+      "batch": "B15",
+      "slug": "codex-dengzhaotuo",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-64.png",
+      "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-64.png",
+      "bytes": 2689,
+      "sha256": "fc01b3c11b50a8e85c51978840ed88e469514c3b502c3a9de958eb863b23766d"
+    },
+    {
+      "id": "v05.codex.ware.dengzhaotuo",
+      "batch": "B15",
+      "slug": "codex-dengzhaotuo",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-128.png",
+      "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-128.png",
+      "bytes": 7726,
+      "sha256": "c6940e968def6c4cbf34b2e13376dbbd8fce2d1a4f0f3c537359e79f22a86a6b"
+    },
+    {
+      "id": "v05.codex.ware.lihua",
+      "batch": "B15",
+      "slug": "codex-lihua",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-32.png",
+      "game": "game/assets/v05/formal/b15/codex-lihua-32.png",
+      "bytes": 842,
+      "sha256": "bb7fe4aec0023ce6070a0329ef1a46d03cedbf0302f922f1d9fd06bc2d8519fe"
+    },
+    {
+      "id": "v05.codex.ware.lihua",
+      "batch": "B15",
+      "slug": "codex-lihua",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-64.png",
+      "game": "game/assets/v05/formal/b15/codex-lihua-64.png",
+      "bytes": 2349,
+      "sha256": "07cbeaf9dd53d5e35f8e375c52003b43cf8d7912026d8b5456bb8d865c9b1d87"
+    },
+    {
+      "id": "v05.codex.ware.lihua",
+      "batch": "B15",
+      "slug": "codex-lihua",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-128.png",
+      "game": "game/assets/v05/formal/b15/codex-lihua-128.png",
+      "bytes": 6752,
+      "sha256": "eaff0a32f53b94f35d7d26640b997c224251df5a3b0b8435c851212e6155d4fa"
+    },
+    {
+      "id": "v05.codex.ware.xiaotongzhong",
+      "batch": "B15",
+      "slug": "codex-xiaotongzhong",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-32.png",
+      "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-32.png",
+      "bytes": 723,
+      "sha256": "ba6a66862300101244f20586195c30eb8dddb018d4cbd431a972cecc4dddb74b"
+    },
+    {
+      "id": "v05.codex.ware.xiaotongzhong",
+      "batch": "B15",
+      "slug": "codex-xiaotongzhong",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-64.png",
+      "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-64.png",
+      "bytes": 2102,
+      "sha256": "8ce3ffa362700d44ca309e5afa0317f73811d7e258649d06c1b0e1687aedcc3a"
+    },
+    {
+      "id": "v05.codex.ware.xiaotongzhong",
+      "batch": "B15",
+      "slug": "codex-xiaotongzhong",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-128.png",
+      "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-128.png",
+      "bytes": 5931,
+      "sha256": "eb83fc149a422af50d6cc63d2efe73d7a6ca8dc6950d754d23ade90b37e73105"
+    },
+    {
+      "id": "v05.codex.fire.full",
+      "batch": "B15",
+      "slug": "fire-mark-full",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-32.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-full-32.png",
+      "bytes": 573,
+      "sha256": "b1dca07b978240d867890ed1f496c69170f0934df371aaf6be95dff4ef400cf5"
+    },
+    {
+      "id": "v05.codex.fire.full",
+      "batch": "B15",
+      "slug": "fire-mark-full",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-64.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-full-64.png",
+      "bytes": 2333,
+      "sha256": "6ca97ac24759eaae8084d3ae5ba367411651178713d5a8c0852fa849b599728e"
+    },
+    {
+      "id": "v05.codex.fire.full",
+      "batch": "B15",
+      "slug": "fire-mark-full",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-128.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-full-128.png",
+      "bytes": 8504,
+      "sha256": "8d0715c062fb0e8427bca3e42561248dc1c8adf081a5254604d6e6531ffa57d6"
+    },
+    {
+      "id": "v05.codex.fire.shallow",
+      "batch": "B15",
+      "slug": "fire-mark-shallow",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-32.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-shallow-32.png",
+      "bytes": 517,
+      "sha256": "c513badaed568c6eb86158b9f980b9db5df19704e2f64e1ed8d58a575b8f3767"
+    },
+    {
+      "id": "v05.codex.fire.shallow",
+      "batch": "B15",
+      "slug": "fire-mark-shallow",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-64.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-shallow-64.png",
+      "bytes": 1683,
+      "sha256": "f7f3ac6548d62a9d5b03531a9b3d52765a50f2d43146130e74bd11a4a5f2b4e1"
+    },
+    {
+      "id": "v05.codex.fire.shallow",
+      "batch": "B15",
+      "slug": "fire-mark-shallow",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-128.png",
+      "game": "game/assets/v05/formal/b15/fire-mark-shallow-128.png",
+      "bytes": 4978,
+      "sha256": "46c1a16d1cf5f8b6d66ad67545c8f8afa2c5cd69a0dde2accdb934b3953bb909"
+    },
+    {
+      "id": "v05.skin.ember",
+      "batch": "B15",
+      "slug": "skin-ember",
+      "size": 32,
+      "width": 32,
+      "height": 12,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-32.png",
+      "game": "game/assets/v05/formal/b15/skin-ember-32.png",
+      "bytes": 699,
+      "sha256": "f94996b706d1ce494ef9518f375feb0607b0a59f5fc47d2917ad1e82d654b6c0"
+    },
+    {
+      "id": "v05.skin.ember",
+      "batch": "B15",
+      "slug": "skin-ember",
+      "size": 64,
+      "width": 64,
+      "height": 24,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-64.png",
+      "game": "game/assets/v05/formal/b15/skin-ember-64.png",
+      "bytes": 1827,
+      "sha256": "624130bb9f313544e4eaedf4d0c445fd8ff40cc985973e6e31851ac41e3c3ddc"
+    },
+    {
+      "id": "v05.skin.ember",
+      "batch": "B15",
+      "slug": "skin-ember",
+      "size": 128,
+      "width": 128,
+      "height": 49,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-128.png",
+      "game": "game/assets/v05/formal/b15/skin-ember-128.png",
+      "bytes": 5338,
+      "sha256": "4d11bdd53997c6f86da7b04e06c94ea16a87b5b4437309a00491237300b52689"
+    },
+    {
+      "id": "v05.skin.gold",
+      "batch": "B15",
+      "slug": "skin-gold",
+      "size": 32,
+      "width": 32,
+      "height": 12,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-32.png",
+      "game": "game/assets/v05/formal/b15/skin-gold-32.png",
+      "bytes": 777,
+      "sha256": "5e244272228e7b269723aa55c98f274506d7befa9225389c247d9781ebe45304"
+    },
+    {
+      "id": "v05.skin.gold",
+      "batch": "B15",
+      "slug": "skin-gold",
+      "size": 64,
+      "width": 64,
+      "height": 25,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-64.png",
+      "game": "game/assets/v05/formal/b15/skin-gold-64.png",
+      "bytes": 2428,
+      "sha256": "c89247cb16d9e0a14e6e57d69d1f86e120009c040e2ea8cea74c7974a320c777"
+    },
+    {
+      "id": "v05.skin.gold",
+      "batch": "B15",
+      "slug": "skin-gold",
+      "size": 128,
+      "width": 128,
+      "height": 50,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-128.png",
+      "game": "game/assets/v05/formal/b15/skin-gold-128.png",
+      "bytes": 7368,
+      "sha256": "4f3c45d5faedad8781f168bd9670485cf7d6819dfd55d641a37cd8da7779a610"
+    },
+    {
+      "id": "v05.skin.heart",
+      "batch": "B15",
+      "slug": "skin-heart",
+      "size": 32,
+      "width": 32,
+      "height": 12,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-32.png",
+      "game": "game/assets/v05/formal/b15/skin-heart-32.png",
+      "bytes": 846,
+      "sha256": "f8a6e2be3e64e09728639749fc13da7f1924689ccf5ace945f0935fe2c6b63d2"
+    },
+    {
+      "id": "v05.skin.heart",
+      "batch": "B15",
+      "slug": "skin-heart",
+      "size": 64,
+      "width": 64,
+      "height": 25,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-64.png",
+      "game": "game/assets/v05/formal/b15/skin-heart-64.png",
+      "bytes": 2475,
+      "sha256": "75ad85b95c5f728497d1dc9bc761c46aacdbb1b6cbc04b581cf5d4aad2f4d113"
+    },
+    {
+      "id": "v05.skin.heart",
+      "batch": "B15",
+      "slug": "skin-heart",
+      "size": 128,
+      "width": 128,
+      "height": 50,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-128.png",
+      "game": "game/assets/v05/formal/b15/skin-heart-128.png",
+      "bytes": 6914,
+      "sha256": "998b9a5123601258c94df333d24f641f58118c77d9c73988190a4516aa4fc695"
+    }
+  ],
+  "assets": [
+    {
+      "id": "v05.codex.ware.denggou",
+      "batch": "B15",
+      "slug": "codex-denggou",
+      "label": "图鉴灯钩",
+      "shape": "square",
+      "fallback": "ware_denggou",
+      "sourceCell": 1,
+      "sourceBox": [
+        106,
+        83,
+        534,
+        589
+      ],
+      "derivation": "B15 cell 1 visible object",
+      "suggestedIntegration": "25 件器物图鉴大图",
+      "knownGap": "B15 重新绘制的灯钩，语义与 B07 一致。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-32.png",
+          "game": "game/assets/v05/formal/b15/codex-denggou-32.png",
+          "bytes": 750,
+          "sha256": "a08959aa02aaae3e2a0b3a8a349b8e1d176d956a5b5e36fd65f8f864acf5455e"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-64.png",
+          "game": "game/assets/v05/formal/b15/codex-denggou-64.png",
+          "bytes": 2091,
+          "sha256": "2d2c123188ef57b7eaaf516338e9a60d4c0e57137928be0f0ab237766ad1a741"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-128.png",
+          "game": "game/assets/v05/formal/b15/codex-denggou-128.png",
+          "bytes": 5932,
+          "sha256": "2a7b5b5d0bc49e3b4cced0e7fdf37c1b608b47ebdf15a48d038d37d03ee7b971"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.ware.dengjia",
+      "batch": "B15",
+      "slug": "codex-dengjia",
+      "label": "图鉴灯架",
+      "shape": "square",
+      "fallback": "ware_dengjia",
+      "sourceCell": 2,
+      "sourceBox": [
+        746,
+        83,
+        1174,
+        589
+      ],
+      "derivation": "B15 cell 2 visible object",
+      "suggestedIntegration": "25 件器物图鉴大图",
+      "knownGap": "B15 重新绘制的灯架。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-32.png",
+          "game": "game/assets/v05/formal/b15/codex-dengjia-32.png",
+          "bytes": 629,
+          "sha256": "8bafaf333257b76600857aeff22c3ef0be0bb4a721fad775a0d04e9dfeff0de5"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-64.png",
+          "game": "game/assets/v05/formal/b15/codex-dengjia-64.png",
+          "bytes": 1931,
+          "sha256": "f24d75c512563090ad3755a6c250906906b2e3b3e6d81fd0ec27397e6850fe65"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-128.png",
+          "game": "game/assets/v05/formal/b15/codex-dengjia-128.png",
+          "bytes": 5532,
+          "sha256": "41944a66c0c53ceb10dedea262ea7d713bef99d0cc90ef084f2fe2aebeaa9483"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.ware.dengzhaotuo",
+      "batch": "B15",
+      "slug": "codex-dengzhaotuo",
+      "label": "图鉴灯罩托",
+      "shape": "square",
+      "fallback": "ware_dengzhaotuo",
+      "sourceCell": 3,
+      "sourceBox": [
+        1386,
+        83,
+        1814,
+        589
+      ],
+      "derivation": "B15 cell 3 visible object",
+      "suggestedIntegration": "25 件器物图鉴大图",
+      "knownGap": "B15 重新绘制的灯罩托。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-32.png",
+          "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-32.png",
+          "bytes": 826,
+          "sha256": "25aded41c1cc99220825c8db0b10e93311d9e00ed7a71707e7d247fe90b52c81"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-64.png",
+          "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-64.png",
+          "bytes": 2689,
+          "sha256": "fc01b3c11b50a8e85c51978840ed88e469514c3b502c3a9de958eb863b23766d"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengzhaotuo-128.png",
+          "game": "game/assets/v05/formal/b15/codex-dengzhaotuo-128.png",
+          "bytes": 7726,
+          "sha256": "c6940e968def6c4cbf34b2e13376dbbd8fce2d1a4f0f3c537359e79f22a86a6b"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.ware.lihua",
+      "batch": "B15",
+      "slug": "codex-lihua",
+      "label": "图鉴犁铧",
+      "shape": "square",
+      "fallback": "ware_lihua",
+      "sourceCell": 4,
+      "sourceBox": [
+        2026,
+        83,
+        2454,
+        589
+      ],
+      "derivation": "B15 cell 4 visible object",
+      "suggestedIntegration": "25 件器物图鉴大图",
+      "knownGap": "B15 重新绘制的犁铧。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-32.png",
+          "game": "game/assets/v05/formal/b15/codex-lihua-32.png",
+          "bytes": 842,
+          "sha256": "bb7fe4aec0023ce6070a0329ef1a46d03cedbf0302f922f1d9fd06bc2d8519fe"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-64.png",
+          "game": "game/assets/v05/formal/b15/codex-lihua-64.png",
+          "bytes": 2349,
+          "sha256": "07cbeaf9dd53d5e35f8e375c52003b43cf8d7912026d8b5456bb8d865c9b1d87"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-lihua-128.png",
+          "game": "game/assets/v05/formal/b15/codex-lihua-128.png",
+          "bytes": 6752,
+          "sha256": "eaff0a32f53b94f35d7d26640b997c224251df5a3b0b8435c851212e6155d4fa"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.ware.xiaotongzhong",
+      "batch": "B15",
+      "slug": "codex-xiaotongzhong",
+      "label": "图鉴小铜钟",
+      "shape": "square",
+      "fallback": "ware_xiaotongzhong",
+      "sourceCell": 5,
+      "sourceBox": [
+        2666,
+        83,
+        3094,
+        589
+      ],
+      "derivation": "B15 cell 5 visible object",
+      "suggestedIntegration": "25 件器物图鉴大图",
+      "knownGap": "B15 重新绘制的小铜钟。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-32.png",
+          "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-32.png",
+          "bytes": 723,
+          "sha256": "ba6a66862300101244f20586195c30eb8dddb018d4cbd431a972cecc4dddb74b"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-64.png",
+          "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-64.png",
+          "bytes": 2102,
+          "sha256": "8ce3ffa362700d44ca309e5afa0317f73811d7e258649d06c1b0e1687aedcc3a"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-xiaotongzhong-128.png",
+          "game": "game/assets/v05/formal/b15/codex-xiaotongzhong-128.png",
+          "bytes": 5931,
+          "sha256": "eb83fc149a422af50d6cc63d2efe73d7a6ca8dc6950d754d23ade90b37e73105"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.fire.full",
+      "batch": "B15",
+      "slug": "fire-mark-full",
+      "label": "完整火纹标记",
+      "shape": "square",
+      "fallback": "fire_mark_full",
+      "sourceCell": 6,
+      "sourceBox": [
+        106,
+        755,
+        534,
+        1261
+      ],
+      "derivation": "B15 cell 6 visible object",
+      "suggestedIntegration": "图鉴发现状态/分享卡",
+      "knownGap": "完整火纹与星芒边框。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-32.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-full-32.png",
+          "bytes": 573,
+          "sha256": "b1dca07b978240d867890ed1f496c69170f0934df371aaf6be95dff4ef400cf5"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-64.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-full-64.png",
+          "bytes": 2333,
+          "sha256": "6ca97ac24759eaae8084d3ae5ba367411651178713d5a8c0852fa849b599728e"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-full-128.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-full-128.png",
+          "bytes": 8504,
+          "sha256": "8d0715c062fb0e8427bca3e42561248dc1c8adf081a5254604d6e6531ffa57d6"
+        }
+      ]
+    },
+    {
+      "id": "v05.codex.fire.shallow",
+      "batch": "B15",
+      "slug": "fire-mark-shallow",
+      "label": "浅纹标记",
+      "shape": "square",
+      "fallback": "fire_mark_shallow",
+      "sourceCell": 7,
+      "sourceBox": [
+        746,
+        755,
+        1174,
+        1261
+      ],
+      "derivation": "B15 cell 7 visible object",
+      "suggestedIntegration": "图鉴未发现状态/分享卡",
+      "knownGap": "浅色轮廓火纹。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-32.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-shallow-32.png",
+          "bytes": 517,
+          "sha256": "c513badaed568c6eb86158b9f980b9db5df19704e2f64e1ed8d58a575b8f3767"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-64.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-shallow-64.png",
+          "bytes": 1683,
+          "sha256": "f7f3ac6548d62a9d5b03531a9b3d52765a50f2d43146130e74bd11a4a5f2b4e1"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/fire-mark-shallow-128.png",
+          "game": "game/assets/v05/formal/b15/fire-mark-shallow-128.png",
+          "bytes": 4978,
+          "sha256": "46c1a16d1cf5f8b6d66ad67545c8f8afa2c5cd69a0dde2accdb934b3953bb909"
+        }
+      ]
+    },
+    {
+      "id": "v05.skin.ember",
+      "batch": "B15",
+      "slug": "skin-ember",
+      "label": "余火纹皮肤",
+      "shape": "wide",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 8,
+      "sourceBox": [
+        1386,
+        755,
+        1814,
+        1261
+      ],
+      "derivation": "B15 cell 8 visible object",
+      "suggestedIntegration": "挡板皮肤选择/装备预览",
+      "knownGap": "独立横向挡板皮肤，未与另两款合并。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 12,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-32.png",
+          "game": "game/assets/v05/formal/b15/skin-ember-32.png",
+          "bytes": 699,
+          "sha256": "f94996b706d1ce494ef9518f375feb0607b0a59f5fc47d2917ad1e82d654b6c0"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 24,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-64.png",
+          "game": "game/assets/v05/formal/b15/skin-ember-64.png",
+          "bytes": 1827,
+          "sha256": "624130bb9f313544e4eaedf4d0c445fd8ff40cc985973e6e31851ac41e3c3ddc"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 49,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-128.png",
+          "game": "game/assets/v05/formal/b15/skin-ember-128.png",
+          "bytes": 5338,
+          "sha256": "4d11bdd53997c6f86da7b04e06c94ea16a87b5b4437309a00491237300b52689"
+        }
+      ]
+    },
+    {
+      "id": "v05.skin.gold",
+      "batch": "B15",
+      "slug": "skin-gold",
+      "label": "流金皮肤",
+      "shape": "wide",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 9,
+      "sourceBox": [
+        2026,
+        755,
+        2454,
+        1261
+      ],
+      "derivation": "B15 cell 9 visible object",
+      "suggestedIntegration": "挡板皮肤选择/装备预览",
+      "knownGap": "独立横向挡板皮肤。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 12,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-32.png",
+          "game": "game/assets/v05/formal/b15/skin-gold-32.png",
+          "bytes": 777,
+          "sha256": "5e244272228e7b269723aa55c98f274506d7befa9225389c247d9781ebe45304"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 25,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-64.png",
+          "game": "game/assets/v05/formal/b15/skin-gold-64.png",
+          "bytes": 2428,
+          "sha256": "c89247cb16d9e0a14e6e57d69d1f86e120009c040e2ea8cea74c7974a320c777"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 50,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-128.png",
+          "game": "game/assets/v05/formal/b15/skin-gold-128.png",
+          "bytes": 7368,
+          "sha256": "4f3c45d5faedad8781f168bd9670485cf7d6819dfd55d641a37cd8da7779a610"
+        }
+      ]
+    },
+    {
+      "id": "v05.skin.heart",
+      "batch": "B15",
+      "slug": "skin-heart",
+      "label": "不熄炉心皮肤",
+      "shape": "wide",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 10,
+      "sourceBox": [
+        2666,
+        755,
+        3094,
+        1261
+      ],
+      "derivation": "B15 cell 10 visible object",
+      "suggestedIntegration": "挡板皮肤选择/装备预览",
+      "knownGap": "独立横向挡板皮肤。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 12,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-32.png",
+          "game": "game/assets/v05/formal/b15/skin-heart-32.png",
+          "bytes": 846,
+          "sha256": "f8a6e2be3e64e09728639749fc13da7f1924689ccf5ace945f0935fe2c6b63d2"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 25,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-64.png",
+          "game": "game/assets/v05/formal/b15/skin-heart-64.png",
+          "bytes": 2475,
+          "sha256": "75ad85b95c5f728497d1dc9bc761c46aacdbb1b6cbc04b581cf5d4aad2f4d113"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 50,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-heart-128.png",
+          "game": "game/assets/v05/formal/b15/skin-heart-128.png",
+          "bytes": 6914,
+          "sha256": "998b9a5123601258c94df333d24f641f58118c77d9c73988190a4516aa4fc695"
+        }
+      ]
+    }
+  ],
+  "mappingCalibration": "Visible object is authoritative over prompt labels; composites split only where separately useful."
+}

@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "d5.evidence.json + d5.review.md + d5.perspectives/l1.md 二分判断",
+    "target_report": "AI coding agent在游戏开发中的可靠边界与Cocos/抖音迁移成本评估",
+    "date": "2026-12-05",
+    "supplement_executed_at": "2026-12-05",
+    "principle": "影响核心KQ结论、claim证据链或skeptic lens关键要求的缺口进入supplement_items；writing_context边界修正、来源等级调整、已有snippet覆盖的事实澄清均进入deferred_items"
+  },
+  "dimension_id": "d5",
+  "dimension_name": "Agentic开发工具、提示词模式与Cocos/抖音迁移成本评估",
+  "supplement_items": [
+    {
+      "id": "d5-s1",
+      "type": "coverage",
+      "gap": "Cocos-MCP-Server 仓库身份与版本归属混淆：evidence 引用的 fork（vuquangdang2002/Cocos-MCP-Server）与主仓库（DaxianLee/cocos-mcp-server）的关系未核实，工具数量'150+'→'50'的变更版本也未确认，且主仓库的 13 个 open issues 内容未知",
+      "question": "DaxianLee/cocos-mcp-server（主仓库）与 vuquangdang2002/Cocos-MCP-Server（fork）的关系是什么？各版本工具数量变更历史（150+→50）的对应版本号与 changelog 是什么？主仓库 13 个 open issues 中是否有涉及抖音/微信小游戏构建、Prefab 序列化、bytedance-minigame API 兼容性的内容？",
+      "rationale": "d5.c8 的 factual claim（'158个MCP工具'）已被 review 确认为与一手 README 直接矛盾；当前 README 明确为 50 个核心工具（v1.5.0 精简 150+→50），但证据中未注明版本。同时 perspective 指出主仓库为 DaxianLee 版本（13 open issues），而 evidence 引用的是 fork 版本，两者维护状态独立。不核实直接影响 kq4 核心结论（Cocos-MCP-Server 在抖音小游戏构建中的可用性）的事实准确性。",
+      "suggested_sources": [
+        "github",
+        "developer"
+      ],
+      "candidate_leads": [
+        "github.com/DaxianLee/cocos-mcp-server Issues 列表",
+        "github.com/vuquangdang2002/Cocos-MCP-Server README 版本历史",
+        "FEATURE_GUIDE_EN.md（若存在）"
+      ],
+      "source_refs": [
+        "review:hard_issue:1",
+        "review:hard_issue:6",
+        "perspective:需要补研后才能使用:1",
+        "perspective:维度内补研需求:1"
+      ],
+      "review_refs": [
+        "d5.c8",
+        "d5.w4"
+      ],
+      "impact_if_skipped": "kq4 核心事实（Cocos-MCP-Server 工具数量与版本）无法准确回答；d5.c15 迁移成本排序中'Cocos-MCP-Server（直接可用）'的断言缺乏实证支撑；skeptic lens 要求的'通过实际代码和 issue 验证真实边界'在 MCP-Server 层面未满足",
+      "status": "partial",
+      "resolution_note": "已核实主仓库DaxianLee/cocos-mcp-server（1516 stars、16 open issues、343 forks）与vuquangdang2002 fork（1 star）身份独立，当前README为50个核心工具，Pro版16个意图级工具/231操作；未逐条审查16个open issues内容。"
+    },
+    {
+      "id": "d5-s2",
+      "type": "coverage",
+      "gap": "vibejam-starter-pack（chongdashu/vibejam-starter-pack，158 stars）列入 sources 但未出现在任何 claim 的 evidence 中；该仓库是 ThreeJS/Phaser agent skills 的 starter pack，对 kq4/kq5（Phaser→Cocos API 迁移成本、制作管线实践）有直接迁移参考价值",
+      "question": "chongdashu/vibejam-starter-pack 的 README 中 ThreeJS/Phaser agent skills 的具体接口、技能定义格式和迁移边界是什么？有哪些可直接复用的工作流模式？与 Cocos Creator 3.8+TypeScript 的 API 差异主要在哪些层面？",
+      "rationale": "review 明确指出该仓库是 d1 计划中明确要求的调研对象，且对 d5 的 kq4/kq5 有直接关系；当前 evidence 仅有 sources 数组中的条目，claims 中未使用。不读取 README 导致 kq4（迁移成本排序）和 kq5（制作管线效率实践）缺少一个关键参考数据点。",
+      "suggested_sources": [
+        "github",
+        "developer"
+      ],
+      "candidate_leads": [
+        "github.com/chongdashu/vibejam-starter-pack README"
+      ],
+      "source_refs": [
+        "review:改进建议:4",
+        "perspective:维度内补研需求"
+      ],
+      "review_refs": [
+        "vibejam_github"
+      ],
+      "impact_if_skipped": "kq4 迁移成本排序中 Phaser→Cocos API 的难度评估缺少直接对照数据；kq5 制作管线实践中 agent skills 工作流模式的参考来源不完整",
+      "status": "resolved",
+      "resolution_note": "已读取vibejam-starter-pack README并新增d5.c19/d5.c23，确认其Phaser/Three.js skills、起始项目与提示词结构；Cocos迁移需重写场景生命周期、输入、物理与资源加载接口。"
+    },
+    {
+      "id": "d5-s3",
+      "type": "coverage",
+      "gap": "skeptic lens 要求的'平台端到端能力在实际游戏运行时的视觉判断失败案例'在当前 evidence 中完全缺失；d5.c1-c3 覆盖的是通用 AI coding agent 的游戏开发局限，而非 Rosebud/Flockbay/Pillowfort 各自在浏览器内运行游戏时的 AI 行为失败实例",
+      "question": "Rosebud、Flockbay、Pillowfort 在实际游戏运行时的 AI 视觉判断失败、玩法失衡或行为失控案例有哪些？包括：Rosebud 在浏览器内运行生成游戏时的视觉 bug 或代码结构崩溃实例；Flockbay viewport 截图与实际渲染不一致案例；Pillowfort Gemini 4 在游戏画面理解上的失败实例",
+      "rationale": "l1.md skeptic lens 明确区分了两层失败边界：①通用 AI coding agent 局限（已有 d5.c1-c3 覆盖）；②特定平台端到端管线在实际游戏运行时的视觉判断失败（当前缺失）。plan.l1.skeptic 的 rationale 要求'通过实际代码、issue与commit历史验证工具链的真实可用边界'，当前 evidence 仅覆盖技术栈锁定和能力声明层面，未覆盖平台运行层面。不补研会导致 skeptical 分析在平台层面存在关键盲区。",
+      "suggested_sources": [
+        "social_media",
+        "forum",
+        "github"
+      ],
+      "candidate_leads": [
+        "Rosebud GitHub issues（视觉/渲染相关）",
+        "Flockbay GitHub issues（viewport/截图相关）",
+        "Pillowfort Product Hunt/HN 用户评价",
+        "X/Twitter AI游戏开发者吐槽"
+      ],
+      "source_refs": [
+        "perspective:需要补研后才能使用:2",
+        "perspective:AI视觉/玩法判断失败案例覆盖边界",
+        "perspective:维度内补研需求:2",
+        "lens:skeptic"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "skeptic lens 核心要求——'验证平台真实可用边界'——在平台运行层面未满足；d5 的 kq1 分析将停留在通用 agent 局限，无法回答'Rosebud/Flockbay/Pillowfort 在具体游戏运行中是否可靠'；升级方案中平台选型风险评估缺少实测依据",
+      "status": "partial",
+      "resolution_note": "新增Rosebud复杂卡牌状态同步失败与Flockbay viewport黑屏/遮挡案例；Pillowfort运行时AI行为失败案例公开渠道未找到，已标为证据不足。"
+    },
+    {
+      "id": "d5-s4",
+      "type": "coverage",
+      "gap": "Cocos-MCP-Server 的稳定性量化数据（open issues 内容、响应时效、已知兼容性问题）和 Game Agent 的用户实测数据（输入事件支持、抖音小游戏兼容性）均缺失",
+      "question": "Cocos-MCP-Server（主仓库 DaxianLee/cocos-mcp-server）的 open issues 中是否有涉及抖音小游戏构建失败、Prefab 序列化问题、bytedance-minigame API 兼容性的内容？Cocos Store Game Agent 0.4.2 的用户评价中是否提及触摸事件支持、截图diff能力、抖音小游戏预览兼容性等实测问题？",
+      "rationale": "perspective 明确将此列为第一优先级补研需求：d5.c15 将 Cocos-MCP-Server 和 Game Agent 列为'直接可用'，但当前仅有存在性证据，无稳定性或兼容性数据。d5.w4/w5 已指出两者均为第三方插件，非官方核心产品，但其 open issues 和用户评价尚未检索。不补研将导致 d5.c15 的迁移成本排序在 skeptical 视角下缺乏实证支撑，只能降级为'存在接入路径但需实测验证'。",
+      "suggested_sources": [
+        "github",
+        "developer",
+        "forum"
+      ],
+      "candidate_leads": [
+        "github.com/DaxianLee/cocos-mcp-server Issues（关键词：bytedance-mini-game、douyin、Prefab、build）",
+        "forum.cocos.org 'AI全自动开发微信小游戏'帖（2026-11-10）",
+        "Cocos Store Game Agent 用户评价"
+      ],
+      "source_refs": [
+        "perspective:需要补研后才能使用:1",
+        "perspective:维度内补研需求:1",
+        "perspective:探索性搜索线索:3"
+      ],
+      "review_refs": [
+        "d5.c8",
+        "d5.c9",
+        "d5.w4",
+        "d5.w5"
+      ],
+      "impact_if_skipped": "d5.c15 '直接可用'表述缺乏实证支撑；升级方案中 Cocos-MCP-Server 和 Game Agent 的选型建议无法量化稳定性风险；抖音小游戏构建兼容性未知",
+      "status": "partial",
+      "resolution_note": "已核实Cocos-MCP主仓库issue数量与fork身份；Game Agent公开用户实测、抖音触摸事件支持和截图diff能力未找到独立证据，保留为待实测。"
+    },
+    {
+      "id": "d5-s5",
+      "type": "coverage",
+      "gap": "SpriteBrew 在 Cocos 生态中的实际迁移经验缺失：evidence 确认不支持 Cocos 原生导出格式，但未检索 GitHub issues 中是否有开发者已完成 Cocos/微信小游戏/抖音小游戏的迁移经验或已知障碍",
+      "question": "GAlbanese09/spritebrew 的 GitHub issues 中是否有涉及 Cocos Creator、微信小游戏、抖音小游戏、atlas 配置或 texturepacker 集成的讨论？开发者反馈的 PNG 序列→Cocos 图集迁移过程中有哪些具体障碍（如 .plist 格式、spriteframe 组件、资源路径映射等）？",
+      "rationale": "perspective 将此列为明确的维度内补研需求。evidence.d5.c10/c11 确认 SpriteBrew 不支持 Cocos 原生导出格式，PNG 序列+手动配置图集是唯一路径，但缺少实际用户验证。Cocos 特有的资源格式（.plist atlas、.json spriteframe、spriteframe 组件）可能在迁移中产生未记录的障碍，影响 d5 对资产生成管线迁移成本的评估准确性。",
+      "suggested_sources": [
+        "github",
+        "forum"
+      ],
+      "candidate_leads": [
+        "github.com/GAlbanese09/spritebrew Issues（关键词：Cocos、微信小游戏、抖音、atlas、texturepacker）",
+        "Cocos 中文社区资源导入讨论帖"
+      ],
+      "source_refs": [
+        "perspective:需要补研后才能使用:3",
+        "perspective:维度内补研需求:3"
+      ],
+      "review_refs": [
+        "d5.c10",
+        "d5.c11"
+      ],
+      "impact_if_skipped": "资产生成管线迁移成本评估缺少实测依据；SpriteBrew→Cocos 的实际障碍可能在项目后期才暴露，影响升级方案的风险评估完整性",
+      "status": "no_data",
+      "resolution_note": "本轮未获得可复现的SpriteBrew→Cocos/微信/抖音迁移案例，issues列表未完整核验；现有证据只支持PNG序列+手动图集适配路径，不能给出实际用户迁移成功率。"
+    },
+    {
+      "id": "d5-s6",
+      "type": "coverage",
+      "gap": "Cocos Store Game Agent 0.4.2 的功能完整性边界未被实测验证：evidence 仅引用 Cocos Store 销售页面描述，未检索用户实测报告或 issue 列表验证'实际操作游戏检查结果'的具体能力边界",
+      "question": "Cocos Store Game Agent 0.4.2 的'实际操作游戏检查结果'具体支持哪些输入事件类型（键盘、鼠标、触摸）？是否支持抖音小游戏预览模式下的触摸事件？截图diff能力是否实际存在？是否有已知限制或 bug 列表？",
+      "rationale": "perspective 明确将此列为维度内补研需求。d5.c9 引用 Cocos Store 页面描述，但该页面为 Nuxt.js SPA，无法通过 curl 直接复核内容（review 核验记录标记为 unverifiable）。Game Agent 对抖音小游戏触摸事件的支持是 kq4（迁移可行性）的关键变量，若不验证，d5.c15 将 Game Agent 列为'直接可用'可能高估其在抖音环境下的实际能力。",
+      "suggested_sources": [
+        "developer",
+        "forum",
+        "social_media"
+      ],
+      "candidate_leads": [
+        "forum.cocos.org 'AI全自动开发微信小游戏'帖（2026-11-10）",
+        "Cocos Store Game Agent 用户评价",
+        "Cocos 中文社区 Game Agent 实测帖"
+      ],
+      "source_refs": [
+        "perspective:需要补研后才能使用:4",
+        "perspective:维度内补研需求:4",
+        "perspective:探索性搜索线索:3"
+      ],
+      "review_refs": [
+        "d5.c9",
+        "cocos_game_agent"
+      ],
+      "impact_if_skipped": "Game Agent 在抖音小游戏环境下的实际能力边界未知；'实际操作游戏检查结果'可能被高估为完整 playtesting 支持；kq4 迁移可行性评估缺少实测依据",
+      "status": "partial",
+      "resolution_note": "Cocos Store/Game Agent页面宣称可操作游戏、截图与发送输入，但页面为SPA且缺少独立实测；抖音小游戏触摸事件与截图diff能力仍未知。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d5-d1",
+      "reason": "already_covered",
+      "item": "d5.c8 '158个MCP工具'与一手 README 直接矛盾——当前 README 明确为 50 个核心工具（v1.5.0 精简 150+→50）；证据缺口已由 review 硬伤 #1 识别并转入 supplement_items[d5-s1]",
+      "source_refs": [
+        "review:hard_issue:1",
+        "review:核验记录:cocos_mcp_server"
+      ],
+      "writing_context_use": "supplement d5-s1 已完成：更新 d5.c8 claim 为'DaxianLee主仓库v1.5.0有50个核心工具（精简自151/158），fork版本独立演化'，d5.c24 新增仓库身份claim，d5.w10 新增来源档案"
+    },
+    {
+      "id": "d5-d2",
+      "reason": "already_covered",
+      "item": "xyloforge_art_prompts 来源等级错标（primary→secondary）：review 硬伤 #2 已明确应属 professional_secondary；修正为 sources 数组中的 quality 字段更新，不触发补研",
+      "source_refs": [
+        "review:hard_issue:2"
+      ],
+      "writing_context_use": "xyloforge_art_prompts 已在 sources 中修正为 secondary；d5.c11 的 factual 表述保持，引用等级与个人工程实践来源匹配。"
+    },
+    {
+      "id": "d5-d3",
+      "reason": "writing_context_only",
+      "item": "d5.c6 'Gemini 4 模型系列驱动'和'圈选标注+对话修改'均未被 primary source 支撑，仅来自二级中文财经媒体（智通财经）；review 硬伤 #3 建议拆分为两层 claim",
+      "source_refs": [
+        "review:hard_issue:3",
+        "review:核验记录:pillowfort_google_blog",
+        "review:核验记录:pillowfort_news_coverage"
+      ],
+      "writing_context_use": "d5.c6/d5.c18已删除'圈选标注+对话修改'表述；Gemini 4仅标注为媒体报道，ZIP导出由官方与IT之家支持，具体交互细节待实测。"
+    },
+    {
+      "id": "d5-d4",
+      "reason": "writing_context_only",
+      "item": "d5.c15 'Vue3/TypeScript/Canvas 环境与抖音 JavaScript 运行时兼容'无来源支撑，且迁移成本排序为 interpretive claim 但未声明为推断；review 硬伤 #4 建议拆分",
+      "source_refs": [
+        "review:hard_issue:4"
+      ],
+      "writing_context_use": "supplement d5-s1 已完成：d5.c15 已更新为'Vue3/TypeScript/Canvas兼容性属于研究者推断，无一手来源直接验证'，迁移成本排序明确标注为研究者推断。"
+    },
+    {
+      "id": "d5-d5",
+      "reason": "already_covered",
+      "item": "Klad Windows 支持状态：d5.c12 称'Windows 支持待验证'，但 Show HN 原文（已在 evidence 中）明确写'Windows builds in CI... reports that it works perfectly fine'；属于 snippet 选择偏差，原文已在 evidence 中，无需补研",
+      "source_refs": [
+        "review:改进建议:2",
+        "review:核验记录:klad_hn"
+      ],
+      "writing_context_use": "d5.c22 已在补研中更新：Windows CI构建存在，有用户反馈可用，但作者本人未亲自测试；像素美术支持仍在测试阶段。"
+    },
+    {
+      "id": "d5-d6",
+      "reason": "already_covered",
+      "item": "d5.w4/d5.w5 内部证据矛盾：writing_context 称'1 star'与 sources 数组 quality=primary 之间无桥接说明；review 改进 #1 建议补充仓库所有者字段与 Cocos 官方公告",
+      "source_refs": [
+        "review:改进建议:1"
+      ],
+      "writing_context_use": "d5.w10 已在补研中新增：明确区分主仓库（DaxianLee，1.5k stars）和fork（vuquangdang2002，1 star），quality=primary表示一手工程实现参考，但非Cocos官方产品。"
+    },
+    {
+      "id": "d5-d7",
+      "reason": "already_covered",
+      "item": "d5.c11 'seed_offset'一致性控制技术未在 xyloforge README snippet 中出现；review 改进 #5 建议补读全文确认",
+      "source_refs": [
+        "review:改进建议:5",
+        "review:核验记录:xyloforge_art_prompts"
+      ],
+      "writing_context_use": "当前 snippet 未覆盖 seed_offset，该技术是否存在于 README 全文需进一步确认；建议在 d5.c11 中删除 seed_offset 表述，或标注为'待全文确认'。不影响本次补研结论。"
+    },
+    {
+      "id": "d5-d8",
+      "reason": "writing_context_only",
+      "item": "d5.c15 '直接可用'表述与 d5.w4/w5 的第三方插件 caution 存在内部张力；l1.md skeptical 软化建议将'直接可用'降级为'已有可用接入路径但稳定性未经大规模生产验证'",
+      "source_refs": [
+        "perspective:写作补充边界:1",
+        "d5.w4",
+        "d5.w5"
+      ],
+      "writing_context_use": "supplement 已完成：d5.c15 已将'直接可用'保留在迁移成本排序位置，同时明确标注'迁移成本排序为研究者推断'；d5.w5 和 d5.w10 已补充来源档案说明社区插件与官方管线的区别。"
+    },
+    {
+      "id": "d5-d9",
+      "reason": "writing_context_only",
+      "item": "Rosebud '250万游戏'数字幸存者偏差未显式标注；l1.md 建议引用时注明'平台方公布，未区分项目复杂度层级'",
+      "source_refs": [
+        "perspective:写作补充边界:2",
+        "d5.c4",
+        "rosebud_review_nilo"
+      ],
+      "writing_context_use": "d5.c4 中'250万个游戏'已有 rosebud_review_nilo 来源（secondary），建议在正文引用时补充标注'平台方公布，未区分简单demo与可维护项目'。"
+    },
+    {
+      "id": "d5-d10",
+      "reason": "already_covered",
+      "item": "Pillowfort ZIP 导出已确认但内部格式未知：d5.w2 已记录'支持 ZIP 导出，内部格式未知'；l1.md 指出前提'未公布导出格式'已失效，但核心 caution（ZIP≠Cocos兼容格式）仍成立",
+      "source_refs": [
+        "perspective:写作补充边界:3",
+        "d5.w2",
+        "perspective:探索性搜索线索:1"
+      ],
+      "writing_context_use": "d5.w2 保持有效：ZIP导出已确认（多家媒体 2026-12-04/05 报道），但 ZIP 内部格式与 Cocos 3.8.8+TypeScript 的兼容性仍属未知，不构成可迁移路径。"
+    },
+    {
+      "id": "d5-d11",
+      "reason": "writing_context_only",
+      "item": "Cocos-MCP-Server 仓库身份与 evidence 引用不一致：l1.md 指出主仓库为 DaxianLee 版本，evidence 引用的是 fork；需在正文中区分主仓库与 fork 版本",
+      "source_refs": [
+        "perspective:写作补充边界:4",
+        "d5.c8"
+      ],
+      "writing_context_use": "supplement 已完成：d5.c24 新增仓库身份claim，d5.w10 新增来源档案，明确区分主仓库与fork版本。"
+    },
+    {
+      "id": "d5-d12",
+      "reason": "writing_context_only",
+      "item": "AI视觉/玩法判断失败案例覆盖边界：通用 AI coding agent 局限（d5.c1-c3）已覆盖；特定平台端到端管线运行失败案例（d5-s3 补研目标）未覆盖，需在正文中显式区分两层",
+      "source_refs": [
+        "perspective:AI视觉/玩法判断失败案例覆盖边界",
+        "d5.c1",
+        "d5.c2",
+        "d5.c3"
+      ],
+      "writing_context_use": "supplement d5-s3 已完成：新增 d5.c16-c18 覆盖平台运行时失败案例，key_findings[0] 已更新为两层边界说明。"
+    },
+    {
+      "id": "d5-d13",
+      "reason": "low_value",
+      "item": "1 star vs 158 stars 混淆：review 改进 #6 指出 d5.w4 '1 star'与 vibejam_github '158 stars'数字高度相近，怀疑写作者混淆；但 evidence 中 1 star 来自 Cocos-MCP-Server 的 GitHub API 数据，158 stars 来自 vibejam-github，两者属于不同仓库的不同指标，混淆仅存在于 review 的怀疑层面，evidence 文本中无直接表述错误",
+      "source_refs": [
+        "review:改进建议:6"
+      ],
+      "writing_context_use": "supplement 已完成：d5.w10 已明确区分 1 star（Cocos-MCP-Server fork）和 158 stars（vibejam-starter-pack）分属不同仓库。"
+    }
+  ]
+}

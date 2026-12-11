@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ART-001",
+  "state": "normal",
+  "image": "art-001_ticket-wide-normal.png",
+  "width": 640,
+  "height": 170,
+  "stretch": [
+    72,
+    18,
+    560,
+    150
+  ],
+  "content": [
+    84,
+    28,
+    548,
+    138
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

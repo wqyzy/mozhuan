@@ -1,7 +1,10 @@
 import { CARDS, ORDERS, TOOLS } from "../data/content";
+import { SCENE_ORDERS, SCENES, type BuildTag } from "../data/scenes";
 import { V05_ORDERS } from "./content";
 
 export { CARDS, LAYOUTS, ORDERS, TOOLS } from "../data/content";
+export { SCENE_ORDERS, SCENES, SCENE_CONTENT_VERSION, getSceneById, getSceneOrderById, getSceneOrders } from "../data/scenes";
+export type { BuildTag, SceneDefinition, SceneOrderDefinition } from "../data/scenes";
 export {
   BOSS_INTRO_SECONDS,
   CORE_SHIELD_COUNT,
@@ -43,6 +46,15 @@ export interface OrderDefinition {
   bumperCount?: number;
   coreMaxHp?: number;
   skinId?: string;
+  sceneId?: string;
+  sceneOrderIndex?: number;
+  globalIndex?: number;
+  itemId?: string;
+  assetId?: string;
+  buildTag?: BuildTag;
+  requestText?: string;
+  deliveryText?: string;
+  finale?: boolean;
 }
 
 export interface FurnaceToolDefinition {
@@ -99,7 +111,7 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 export function getOrderById(id: string): OrderDefinition | undefined {
-  return [...ORDERS, ...V05_ORDERS].find((order) => order.id === id);
+  return [...ORDERS, ...V05_ORDERS, ...SCENE_ORDERS].find((order) => order.id === id);
 }
 
 export function getToolById(id: string): FurnaceToolDefinition | undefined {

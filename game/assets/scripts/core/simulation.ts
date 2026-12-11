@@ -14,12 +14,14 @@ import { LAYOUTS } from "../data/content";
 import { canTransition, transitionState, type GameState } from "./state-machine";
 import { circleRectOverlap, reflectVelocity, sweepCircleRect, sweptCircleRectAabbOverlap, type RectLike } from "./geometry";
 import { createSeededRandom } from "./random";
+import { getChestItem, type ChestItemDefinition } from "../data/chests";
 
 export const FIXED_DT = 1 / 60;
 export const MAX_BALLS = 6;
 export const SPLIT_HAMMER_MAX_BALLS = 4;
 export const SPLIT_HAMMER_COOLDOWN_SECONDS = 2.5;
 export const MIN_PADDLE_HORIZONTAL_SPEED = 70;
+export const MIN_BALL_HORIZONTAL_SPEED = 90;
 export const STAGNATION_TIMEOUT_MS = 10000;
 export const MAX_DROPS = 2;
 export const DROP_TTL_SECONDS = 10;
@@ -28,38 +30,41 @@ export const CHOICE_DURATION_MS = 3000;
 export const CORE_HIT_COOLDOWN_SECONDS = 0.12;
 export const REBOUND_HIT_COOLDOWN_SECONDS = 0.06;
 export const ROUND_START_DELAY_SECONDS = 2.5;
-const PHYSICS_SUBSTEPS = 2;
+export const BASE_BALL_SPEED = 500;
+export const MAX_BALL_SPEED = 680;
+export const PROGRESS_SPEED_STEP = 0.025;
+export const CARD_SPEED_MULTIPLIER = 1.05;
+const PHYSICS_SUBSTEPS = 3;
 const BASE_CARD_IDS = ["add-coal", "change-water", "seal-furnace"] as const;
 const VALID_CARD_IDS = new Set<string>(["add-coal", "change-water", "seal-furnace", "ask-help"]);
 const WORLD_LEFT = -360;
 const WORLD_RIGHT = 360;
-const WORLD_BOTTOM = -420;
-const WORLD_TOP = 370;
-const PADDLE_Y = -370;
+const WORLD_BOTTOM = -500;
+export const WORLD_TOP = 444;
+export const PADDLE_Y = -455;
 const PADDLE_HEIGHT = 24;
-const BALL_RADIUS = 14;
-const BASE_BALL_SPEED = 620;
-const MAX_BALL_SPEED = 900;
+export const BALL_RADIUS = 12;
 export const OVERDRIVE_DURATION_MS = 8000;
-export const OVERDRIVE_SPEED_MULTIPLIER = 1.15;
+export const OVERDRIVE_SPEED_MULTIPLIER = 1.08;
 const OVERDRIVE_PENETRATION_COOLDOWN_SECONDS = 0.35;
 const PERFECT_PADDLE_RATIO = 0.25;
 
 /**
- * v0.5 combat grid. The lower edge is -126 in the 720x1280 Y-up world,
- * which is 59.84% of screen height and therefore satisfies the 60% hard cap.
+ * v0.5 combat grid. The lower edge is -119 in the 720x1280 Y-up world,
+ * which is 59.30% of screen height and stays below the 60% hard cap.
+ * Bricks are 33x22 so the 24px visual ball reads smaller than a brick.
  */
 export const V05_GRID_LAYOUT = Object.freeze({
-  cols: 22,
+  cols: 20,
   rows: 23,
-  width: 28,
-  height: 18,
-  gapX: 3,
+  width: 33,
+  height: 22,
+  gapX: 1,
   gapY: 2,
-  startY: 323,
-  topY: 332,
-  bottomY: -126,
-  bottomScreenRatio: 0.5984375,
+  startY: 420,
+  topY: 431,
+  bottomY: -119,
+  bottomScreenRatio: 0.593,
 });
 
 export interface SimulationSnapshot {
@@ -70,6 +75,9 @@ export interface SimulationSnapshot {
   layoutId: string | null;
   rarity: OrderRarity | null;
   skinId: string | null;
+  ballItemId: string | null;
+  paddleItemId: string | null;
+  itemEffectsEnabled: boolean;
   fireLeft: number;
   heat: number;
   overdriveRemainingMs: number;
@@ -105,7 +113,7 @@ export interface SimulationSnapshot {
 }
 
 export type GameCommand =
-  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string; extraCardIds?: string[]; skinId?: string }
+  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string; extraCardIds?: string[]; skinId?: string; equipmentItemIds?: string[]; itemEffectsEnabled?: boolean }
   | { type: "MOVE_PADDLE_BY"; deltaX: number }
   | { type: "SET_PADDLE_X"; x: number }
   | { type: "LAUNCH_BALL" }
@@ -125,6 +133,7 @@ export type GameEvent =
   | { type: "COMBO_MILESTONE"; combo: number }
   | { type: "BALL_LOST"; fireLeft: number }
   | { type: "CHOICE_OPEN"; cardIds: string[]; timeoutMs: number }
+  | { type: "CARD_APPLIED"; cardId: string }
   | { type: "ROUND_ENDED"; result: QualityResult }
   | { type: "SAVE_FAILED"; error: string };
 
@@ -275,12 +284,19 @@ export class RoundSimulation {
   private elapsedMs = 0;
   private softTimeoutReached = false;
   private qualityResult: QualityResult | null = null;
+  private ballItem: ChestItemDefinition | null = null;
+  private paddleItem: ChestItemDefinition | null = null;
+  private itemEffectsEnabled = true;
+  private firstPaddleSplitPending = false;
+  private firstFireShieldPending = false;
 
-  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string; extraCardIds?: string[]; skinId?: string }) {
+  constructor(options: { order: OrderDefinition; toolId?: string; layoutId?: string; seed?: string; extraCardIds?: string[]; skinId?: string; equipmentItemIds?: string[]; itemEffectsEnabled?: boolean }) {
     this.order = options.order;
     this.toolId = options.toolId ?? null;
     this.layoutId = options.layoutId ?? null;
     this.skinId = options.skinId ?? null;
+    this.itemEffectsEnabled = options.itemEffectsEnabled !== false;
+    this.setEquipment(options.equipmentItemIds ?? []);
     this.extraCardIds = Array.from(new Set(options.extraCardIds ?? []));
     this.seed = options.seed ?? options.order.seed ?? options.order.id;
     this.random = createSeededRandom(this.seed);
@@ -288,6 +304,17 @@ export class RoundSimulation {
 
   get state(): GameState {
     return this._state;
+  }
+
+  private setEquipment(itemIds: string[]): void {
+    this.ballItem = null;
+    this.paddleItem = null;
+    for (const itemId of itemIds) {
+      const item = getChestItem(itemId);
+      if (!item) continue;
+      if (item.slot === "ball") this.ballItem = item;
+      else this.paddleItem = item;
+    }
   }
 
   get snapshot(): SimulationSnapshot {
@@ -311,6 +338,9 @@ export class RoundSimulation {
       layoutId: this.layoutId,
       rarity: this.order?.rarity ?? null,
       skinId: this.skinId,
+      ballItemId: this.ballItem?.id ?? null,
+      paddleItemId: this.paddleItem?.id ?? null,
+      itemEffectsEnabled: this.itemEffectsEnabled,
       fireLeft: this.fireLeft,
       heat: this.heat,
       overdriveRemainingMs: Math.max(0, Math.round(this.overdriveRemainingMs)),
@@ -471,6 +501,8 @@ export class RoundSimulation {
     this.order = order;
     this.toolId = requestedTool;
     if (command.skinId !== undefined) this.skinId = command.skinId;
+    if (command.equipmentItemIds !== undefined) this.setEquipment(command.equipmentItemIds);
+    if (command.itemEffectsEnabled !== undefined) this.itemEffectsEnabled = command.itemEffectsEnabled;
     this.extraCardIds = Array.from(new Set(command.extraCardIds ?? this.extraCardIds));
 
     if (this._state === "LayoutSelect") {
@@ -535,6 +567,8 @@ export class RoundSimulation {
     this.elapsedMs = 0;
     this.softTimeoutReached = false;
     this.qualityResult = null;
+    this.firstPaddleSplitPending = this.itemEffectsEnabled && this.ballItem?.effectId === "first-split";
+    this.firstFireShieldPending = this.itemEffectsEnabled && this.ballItem?.effectId === "first-fire-shield";
     this.bossIntroStarted = false;
     this.bossIntroTimer = 0;
     this.bossCoreDestroyed = false;
@@ -562,6 +596,8 @@ export class RoundSimulation {
     this.overdriveActive = false;
     this.overdriveHitCooldowns.clear();
     this.qualityResult = null;
+    this.firstPaddleSplitPending = false;
+    this.firstFireShieldPending = false;
     this.elapsedMs = 0;
     this.softTimeoutReached = false;
     this.choiceRemainingMs = 0;
@@ -646,12 +682,18 @@ export class RoundSimulation {
 
   private buildV05Bricks(): void {
     if (!isV05Order(this.order)) return;
-    const config = getRarityConfig(this.order.rarity);
+    const rarityConfig = getRarityConfig(this.order.rarity);
+    const config = {
+      ...rarityConfig,
+      brickCount: this.order.brickCount ?? rarityConfig.brickCount,
+      bumperCount: this.order.bumperCount ?? rarityConfig.bumperCount,
+      coreMaxHp: this.order.coreMaxHp ?? rarityConfig.coreMaxHp,
+    };
     const { cols, rows, width, height, gapX, gapY, startY } = V05_GRID_LAYOUT;
     const startX = -((cols - 1) * (width + gapX)) / 2;
     const key = (col: number, row: number) => `${col}:${row}`;
     const blocked = new Set<string>();
-    const coreRow = 10;
+    const coreRow = 11;
     const coreTopRow = coreRow - 2;
     const coreBottomRow = coreRow + 2;
     const coreLeftCol = cols / 2 - 2;
@@ -669,6 +711,7 @@ export class RoundSimulation {
       [coreLeftCol - 1, coreBottomRow + 1], [coreRightCol + 1, coreBottomRow + 1],
       [coreLeftCol - 2, coreTopRow], [coreRightCol + 2, coreTopRow],
       [coreLeftCol - 2, coreBottomRow], [coreRightCol + 2, coreBottomRow],
+      [coreLeftCol - 2, coreRow], [coreRightCol + 2, coreRow],
     ];
     for (const [col, row] of nearCoreBumpers) blocked.add(key(col, row));
     const free: Array<{ col: number; row: number; x: number; y: number }> = [];
@@ -698,18 +741,20 @@ export class RoundSimulation {
       [coreLeftCol - 1, coreRow], [coreRightCol + 1, coreRow],
     ].map(([col, row]) => key(col, row)));
     const bumperCandidates = ordered.filter(({ col, row }) => !entryGaps.has(key(col, row)));
-    for (const [col, row] of nearCoreBumpers) {
+    const nearCoreCount = Math.min(nearCoreBumpers.length, config.bumperCount);
+    for (let index = 0; index < nearCoreCount; index++) {
+      const [col, row] = nearCoreBumpers[index];
       this.placeBrick(startX + col * (width + gapX), startY - row * (height + gapY), "rebound", 1, true, width, height);
     }
-    const extraBumpers = Math.max(0, config.bumperCount - nearCoreBumpers.length);
-    for (let i = 0; i < extraBumpers && i < bumperCandidates.length; i++) {
-      const cell = bumperCandidates[i];
-      this.placeBrick(cell.x, cell.y, "rebound", 1, true, width, height);
-    }
-    let cursor = extraBumpers;
+    const extraBumpers = Math.max(0, config.bumperCount - nearCoreCount);
+    const extraBumperCells = bumperCandidates.slice(0, extraBumpers);
+    const extraBumperKeys = new Set(extraBumperCells.map(({ col, row }) => key(col, row)));
+    for (const cell of extraBumperCells) this.placeBrick(cell.x, cell.y, "rebound", 1, true, width, height);
+    const normalCells = ordered.filter(({ col, row }) => !extraBumperKeys.has(key(col, row)));
+    let cursor = 0;
     let placed = 0;
-    while (placed < config.brickCount && cursor < ordered.length) {
-      const cell = ordered[cursor++];
+    while (placed < config.brickCount && cursor < normalCells.length) {
+      const cell = normalCells[cursor++];
       const roll = this.random();
       const type: BrickType = roll > 0.93 ? "eye" : roll > 0.55 ? "heavy" : "normal";
       const hp = type === "heavy" && this.toolId !== "gold-chisel" ? 2 : 1;
@@ -883,7 +928,7 @@ export class RoundSimulation {
   }
 
   private currentBaseSpeed(): number {
-    const destructionStep = 1 + Math.floor(this.clearedBreakable / 10) * 0.05;
+    const destructionStep = 1 + Math.floor(this.clearedBreakable / 10) * PROGRESS_SPEED_STEP;
     const toolSpeed = this.toolId === "bellows" ? 0.85 : this.toolId === "split-hammer" ? 0.5 : 1;
     return Math.min(MAX_BALL_SPEED, BASE_BALL_SPEED * toolSpeed * this.speedMultiplier * destructionStep);
   }
@@ -909,6 +954,15 @@ export class RoundSimulation {
       ball.vx *= scale;
       ball.vy *= scale;
     }
+  }
+
+  private avoidVerticalLoop(ball: Ball): void {
+    const speed = Math.hypot(ball.vx, ball.vy);
+    if (Math.abs(ball.vx) >= MIN_BALL_HORIZONTAL_SPEED || speed <= 1e-9) return;
+    const safeSpeed = Math.max(speed, MIN_BALL_HORIZONTAL_SPEED);
+    const direction = ball.vx !== 0 ? Math.sign(ball.vx) : ball.id % 2 === 0 ? 1 : -1;
+    ball.vx = direction * MIN_BALL_HORIZONTAL_SPEED;
+    ball.vy = Math.sign(ball.vy || 1) * Math.sqrt(Math.max(0, safeSpeed * safeSpeed - ball.vx * ball.vx));
   }
 
   private updateActiveTick(dt: number): void {
@@ -1058,7 +1112,14 @@ export class RoundSimulation {
     ball.vy = vy;
     const perfect = Math.abs(offset) <= PERFECT_PADDLE_RATIO;
     this.events.push({ type: "PADDLE_HIT", x: hit.x, y: PADDLE_Y + PADDLE_HEIGHT / 2, perfect });
-    if (perfect) this.addHeat(6);
+    if (perfect) {
+      this.addHeat(6);
+      if (this.itemEffectsEnabled && this.paddleItem?.effectId === "perfect-combo") this.comboTimer += 0.5;
+    }
+    if (this.firstPaddleSplitPending) {
+      this.firstPaddleSplitPending = false;
+      this.spawnBall(ball, -ball.vx, ball.vy);
+    }
     if (this.toolId === "split-hammer" && ball.splitCooldown <= 0 && this.countBalls() < this.ballLimit()) {
       this.spawnBall(ball, -ball.vx, ball.vy);
       for (const activeBall of this.balls) {
@@ -1089,9 +1150,11 @@ export class RoundSimulation {
           const reflected = reflectVelocity(ball.vx, ball.vy, hit.nx, hit.ny);
           ball.vx = reflected.vx;
           ball.vy = reflected.vy;
+          this.avoidVerticalLoop(ball);
         }
         if (brick.type === "rebound") {
           ball.reboundCooldown = REBOUND_HIT_COOLDOWN_SECONDS;
+          if (this.itemEffectsEnabled && this.ballItem?.effectId === "rebound-combo") this.comboTimer += 0.5;
           this.events.push({ type: "BUMPER_HIT", x: brick.x, y: brick.y });
           continue;
         }
@@ -1142,6 +1205,7 @@ export class RoundSimulation {
     ball.contactBricks.add(brick);
     if (brick.type === "rebound") {
       ball.reboundCooldown = REBOUND_HIT_COOLDOWN_SECONDS;
+      if (this.itemEffectsEnabled && this.ballItem?.effectId === "rebound-combo") this.comboTimer += 0.5;
       this.events.push({ type: "BUMPER_HIT", x: brick.x, y: brick.y });
     }
     if (brick.type === "core" && isV05Order(this.order)) ball.coreCooldown = CORE_HIT_COOLDOWN_SECONDS;
@@ -1149,6 +1213,7 @@ export class RoundSimulation {
       const reflected = reflectVelocity(ball.vx, ball.vy, earliestNx, earliestNy);
       ball.vx = reflected.vx;
       ball.vy = reflected.vy;
+      this.avoidVerticalLoop(ball);
       this.damageBrick(brick);
     }
   }
@@ -1228,7 +1293,7 @@ export class RoundSimulation {
     const beforeStep = Math.floor((this.clearedBreakable - 1) / 10);
     const afterStep = Math.floor(this.clearedBreakable / 10);
     if (afterStep > beforeStep) {
-      const factor = (1 + afterStep * 0.05) / (1 + beforeStep * 0.05);
+      const factor = (1 + afterStep * PROGRESS_SPEED_STEP) / (1 + beforeStep * PROGRESS_SPEED_STEP);
       for (const ball of this.balls) {
         if (!ball.active) continue;
         ball.vx *= factor;
@@ -1267,6 +1332,11 @@ export class RoundSimulation {
     if (!ball || !ball.active) return;
     ball.active = false;
     if (this.countBalls() > 0) return;
+    if (this.firstFireShieldPending) {
+      this.firstFireShieldPending = false;
+      this.respawnTimer = RESPAWN_DELAY_SECONDS;
+      return;
+    }
     if (this.shieldCharges > 0) {
       this.shieldCharges = 0;
       this.shieldTimer = 0;
@@ -1366,11 +1436,11 @@ export class RoundSimulation {
 
   private applyCard(cardId: string): void {
     if (cardId === "add-coal" || cardId === "ask-help") {
-      this.speedMultiplier *= 1.1;
+      this.speedMultiplier *= CARD_SPEED_MULTIPLIER;
       for (const ball of this.balls) {
         if (!ball.active) continue;
-        ball.vx *= 1.1;
-        ball.vy *= 1.1;
+        ball.vx *= CARD_SPEED_MULTIPLIER;
+        ball.vy *= CARD_SPEED_MULTIPLIER;
         this.capBallSpeed(ball);
       }
       const source = this.balls.find((ball) => ball.active);
@@ -1391,6 +1461,7 @@ export class RoundSimulation {
     }
     this.choiceRemainingMs = 0;
     this.transitionTo("Playing");
+    this.events.push({ type: "CARD_APPLIED", cardId });
   }
 
   private shieldsRemaining(): number {

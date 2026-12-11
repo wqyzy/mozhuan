@@ -1,0 +1,999 @@
+{
+  "user_confirmations_needed": {
+    "blocking": [],
+    "high_value": [
+      {
+        "id": "q_core_skeleton",
+        "question": "本轮升级是否保留“订单 + 打砖块”作为核心骨架？",
+        "uncertainty_type": "scope",
+        "why_it_matters": "这决定后续研究是优化现有循环，还是把玩法替换、混合或分叉为多个新原型。",
+        "impact_on_plan": "若保留骨架，重点研究订单驱动、核心目标、反馈与视觉系统；若允许换玩法，需要增加机制原型与迁移成本维度。",
+        "options": [
+          {
+            "id": "preserve_core",
+            "label": "保留订单 + 打砖块，重做叙事、反馈与视觉",
+            "planning_implication": "以现有 v0.5 为基线，研究如何提升首爽点、掌控感、跨日目标与整体品质。"
+          },
+          {
+            "id": "hybrid_pivot",
+            "label": "保留订单经营，允许替换或混合战斗机制",
+            "planning_implication": "增加动作、节奏、解压、Roguelike 等替代机制的比较与原型验证。"
+          },
+          {
+            "id": "open_pivot",
+            "label": "不预设核心玩法，按调研结果重新选题",
+            "planning_implication": "先做玩法与题材筛选，再把现有代码和素材视为可复用资产而非约束。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "preserve_core",
+          "rationale": "当前已有可运行工程、正式素材和比赛截止压力，默认先验证现有骨架能否被系统性升级。",
+          "confidence": "medium"
+        }
+      },
+      {
+        "id": "q_decision_horizon",
+        "question": "升级方案的决策优先级是“2026-12-20 比赛提交”还是“比赛后长线产品”？",
+        "uncertainty_type": "time_range",
+        "why_it_matters": "比赛截止仅剩约两周，短周期可交付与长线留存目标会导出不同范围和验收标准。",
+        "impact_on_plan": "比赛优先会强调首屏、录屏记忆点、可提交完成度；长线优先会强调 D1/D7、内容扩展和运营系统。",
+        "options": [
+          {
+            "id": "competition_first",
+            "label": "比赛提交优先",
+            "planning_implication": "以最小可感知升级、真实录屏、视觉一致性和提交门禁为主。"
+          },
+          {
+            "id": "long_term_first",
+            "label": "长线产品优先",
+            "planning_implication": "接受更大重构，优先验证留存、叙事扩展和经济深度。"
+          },
+          {
+            "id": "dual_track",
+            "label": "双轨：比赛版与后续升级版分离",
+            "planning_implication": "研究需同时给出短周期止血方案和后续版本路线，并明确资产复用边界。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "competition_first",
+          "rationale": "项目官方比赛截止为 2026-12-20，默认先保证可提交，再保留后续升级空间。",
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "q_ai_runtime_boundary",
+        "question": "AI 能力是否只用于制作管线，还是允许进入运行时成为玩家可感知功能？",
+        "uncertainty_type": "constraint",
+        "why_it_matters": "运行时 AI NPC、动态剧情或生成内容会改变架构、成本、延迟、隐私、合规和平台包体。",
+        "impact_on_plan": "制作管线 AI 可聚焦素材、代码、测试和提示词；运行时 AI 需新增模型选型、降级、内容安全和真机延迟研究。",
+        "options": [
+          {
+            "id": "production_only",
+            "label": "只用于制作管线",
+            "planning_implication": "研究 AI 资产生成、agent 编码、自动截图/测试、剧情辅助与工作流，不改变游戏运行时架构。"
+          },
+          {
+            "id": "runtime_optional",
+            "label": "允许小规模运行时 AI 作为可选实验",
+            "planning_implication": "增加 AI NPC 或动态台词的受控实验，并设置本地回退和成本上限。"
+          },
+          {
+            "id": "runtime_required",
+            "label": "运行时 AI 是升级核心",
+            "planning_implication": "需要把模型服务、内容安全、延迟、隐私和平台合规列为前置研究维度。"
+          }
+        ],
+        "default_if_unanswered": {
+          "option_id": "production_only",
+          "rationale": "当前项目为本地单机、无后端，且比赛周期短；默认先用 AI 提升生产质量和迭代速度。",
+          "confidence": "high"
+        }
+      }
+    ],
+    "optional": []
+  },
+  "task_interpretation": {
+    "user_goal": "系统调研近 12 个月国内外 AI 生成/辅助游戏项目，审计《炉火不熄》现有玩法、剧情、UI、素材与验证证据，提取可迁移经验，再与用户共同确定整体升级方案，而不是继续逐截图零散修复。",
+    "requested_output_inferred": "report + decision-pack：近期项目与制作方法来源清单、现有 MVP 证据化审计、玩法留存/剧情叙事/视觉系统/AI 工作流多方案比较、升级路线、验收标准与风险清单。",
+    "research_type_inferred": "tech_evaluation",
+    "audience_inferred": "零基础项目主人、主控 Agent 与后续设计/工程执行者；需要事实、项目方宣称、推断和待验证项分开的决策材料。",
+    "time_focus": "current",
+    "explicit_constraints": [
+      "时间窗口为 2025-12 至 2026-12，重点 X 与 GitHub，补充 Product Hunt、Hacker News、YouTube、B站。",
+      "同时审计《炉火不熄》现有玩法、剧情、UI、素材与验证证据。",
+      "X 站内搜索若需登录，先用公开网页；遇阻塞只报告，不代登录。",
+      "研究阶段不生成图片。",
+      "只读访问项目文档与公开网络，不修改游戏代码、正式设计文档或现有素材。"
+    ],
+    "implicit_scope_hints": [
+      "项目主栈为 Cocos Creator 3.8.8 + TypeScript + bytedance-minigame，Web/Phaser/Godot 只能作为方法参考，不能直接视为抖音导出方案。",
+      "当前基线为 game-design v0.5 与 v0.1.0-rc.9；104 项测试、Release、抖音 IDE 编译和逐页模拟器截图已通过，但真机矩阵、稳定性、5 人盲测与合规仍未完成。",
+      "比赛截止为 2026-12-20，未知评分权重保持 TBD，不得把内部判断写成官方标准。",
+      "外部素材必须可授权、可追溯；项目内部 AI 综合文档不能当作独立第三方证据。",
+      "用户不满意的是整体新颖性、留存爽感与品质感，研究需覆盖玩家体验与生产流程，而不只是工具清单。"
+    ]
+  },
+  "context_entities": [
+    {
+      "name": "《炉火不熄》MVP",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "研究主对象；当前已具备可运行工程，但用户对剧情新颖性、留存爽感与整体品质不满意。",
+      "confidence": "high"
+    },
+    {
+      "name": "订单 + 打砖块核心循环",
+      "type": "concept",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "现有玩法的骨架，包含每日三选一、炼器核心、炉具、改炉卡、品质定价与图鉴。",
+      "confidence": "high"
+    },
+    {
+      "name": "炉城/薪城世界观",
+      "type": "concept",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "拥有较完整设定集，但游戏内主要暴露为目标、命名、结果与短订单文案，需研究如何把设定转化为玩家可感知的新颖性。",
+      "confidence": "high"
+    },
+    {
+      "name": "game-design v0.5",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "当前 active 设计基线，规定 260–420 砖、核心 HP、每日三选一、手动改炉与强化打击感。",
+      "confidence": "high"
+    },
+    {
+      "name": "v0.1.0-rc.9 验证证据",
+      "type": "event",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "证明 104 项测试、TypeScript、Release、抖音 IDE 编译与 13 页模拟器回归通过，但不能证明玩家满意度、留存或真机品质。",
+      "confidence": "high"
+    },
+    {
+      "name": "MVP 正式像素素材批次",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "已交付 92 个逻辑单位、103 个登记文件并部分接入，技术验收通过；用户仍认为整体美工粗糙，需区分资产完整性与感知品质。",
+      "confidence": "high"
+    },
+    {
+      "name": "Cocos Creator 3.8.8 + TypeScript",
+      "type": "technology",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "项目主栈，决定哪些 AI 工作流、编辑器集成和资产管线可以直接迁移。",
+      "confidence": "high"
+    },
+    {
+      "name": "抖音小游戏 / bytedance-minigame",
+      "type": "product",
+      "explicit_or_inferred": "explicit",
+      "why_it_matters": "目标平台，涉及包体、真机、安全区、生命周期、音频、隐私、审核与比赛提交门禁。",
+      "confidence": "high"
+    },
+    {
+      "name": "Rosebud AI",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "近一年有代表性的文本到可玩游戏平台，官方文档覆盖浏览器托管、资产生成与 coding agent CLI，适合研究端到端生成与发布流程。",
+      "confidence": "high"
+    },
+    {
+      "name": "Flockbay",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "基于 Godot 的 AI 游戏制作环境，强调 MCP、运行游戏、读取日志、发送输入、截图与逐轮 diff，是 agentic 开发工作流的重要样本。",
+      "confidence": "high"
+    },
+    {
+      "name": "SpriteBrew",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "AI 像素精灵表工具，覆盖生成、切片、动画、像素编辑、预览和多引擎导出，可补充“生成后工程化”经验。",
+      "confidence": "high"
+    },
+    {
+      "name": "VibeGameDev / Vibe Jam Starter Pack",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "提供 Phaser/Three.js 起始项目、agent skills、Playwright 测试、素材提示词与教程，适合研究可复用的 AI 游戏开发骨架。",
+      "confidence": "high"
+    },
+    {
+      "name": "Movie Games",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "AI 互动电影游戏生成器，包含世界观扩写、角色、分支树、好感度、存档与分享，可作为剧情生成与作者控制边界样本。",
+      "confidence": "medium"
+    },
+    {
+      "name": "Supercell Global AI Game Hack",
+      "type": "event",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "2026 年初的 AI 游戏黑客松，产生大量限时原型，可研究 AI-Remake、AI companion 与快速原型的成功/失败模式。",
+      "confidence": "high"
+    },
+    {
+      "name": "Epic AI MegaJam 2026",
+      "type": "event",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "2026 年 11 月的 Unreal/UEFN AI 游戏 Jam，设有视觉、移动端、开发日志与 LLM NPC 类别，提供近期案例与评审维度。",
+      "confidence": "high"
+    },
+    {
+      "name": "B站 AI 创造公开赛",
+      "type": "event",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "国内 AI 小游戏创作与传播样本，补充抖音/中文社区视角和手机端 vibe coding 案例。",
+      "confidence": "medium"
+    },
+    {
+      "name": "Project Genie / Genie 4",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "实时生成式交互环境方向，用于研究世界模型、可编辑世界与游戏引擎边界，但不等于可直接落地的抖音小游戏方案。",
+      "confidence": "high"
+    },
+    {
+      "name": "Pillowfort",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "2026-12-03 发布的 Google Labs 实验性游戏创作画布，强调草图、圈选、标注、对话式修改、试玩与发布，是最新的可视化共创样本。",
+      "confidence": "medium"
+    },
+    {
+      "name": "Meta Horizon Create / Studio",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "2026 年推出的 AI 游戏创作与精细编辑工具，覆盖手机端生成、网页编辑和社交平台分发，代表平台型 UGC 路线。",
+      "confidence": "medium"
+    },
+    {
+      "name": "OpenAI ModRetro Chromatic: Codex Edition",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "把 Codex 生成、模拟器测试、真实掌机与实体卡带串起来，提供“可验证终点”和硬件约束下的 AI 游戏流程样本。",
+      "confidence": "high"
+    },
+    {
+      "name": "Tencent HY-World 2.0",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "开源多模态 3D 世界模型，覆盖世界生成、重建与模拟，可研究 3D 资产/场景管线，但与当前 2D 抖音项目需保持边界。",
+      "confidence": "high"
+    },
+    {
+      "name": "Seele AI",
+      "type": "product",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "国内文本/图像到 2D/3D 游戏平台，宣称整合代码、模型、音频和关卡，适合比较国内平台能力与迁移限制。",
+      "confidence": "medium"
+    },
+    {
+      "name": "AI NPC / character engine",
+      "type": "concept",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "研究动态对话、记忆、工具调用与角色一致性的重要子领域，可判断是否值得作为运行时实验或仅作为制作辅助。",
+      "confidence": "high"
+    },
+    {
+      "name": "GameSpec / agentic coding pipeline",
+      "type": "concept",
+      "explicit_or_inferred": "inferred",
+      "why_it_matters": "多个开源项目用自然语言生成设计规格，再编码、测试、部署；可直接映射到当前项目的需求—设计—实现—验证闭环。",
+      "confidence": "high"
+    }
+  ],
+  "terminology": [
+    {
+      "term": "AI 生成/辅助游戏",
+      "aliases": ["AI-native game", "AI-assisted game", "vibe-coded game"],
+      "note": "可能指完整内容由模型生成、人类用 AI 加速传统开发，或游戏内运行时由 AI 驱动；三者架构与证据标准不同。"
+    },
+    {
+      "term": "Vibe Coding",
+      "aliases": ["vibecoding", "vibe coding"],
+      "note": "没有统一代码占比、人工审查和测试标准；不同 Jam 对“90% AI 代码”等规则的定义也不一致。"
+    },
+    {
+      "term": "爽感",
+      "aliases": ["game feel", "打击感", "满足感"],
+      "note": "可能指操作反馈、视觉爆发、成长收益或情绪释放，需要拆成可观察指标，不能只用“更炫”替代。"
+    },
+    {
+      "term": "留存",
+      "aliases": ["D1", "D7", "repeat intent", "回访"],
+      "note": "可能指次日/7 日回访、单会话时长、连续游玩局数或主观意愿；公开项目很少披露可比数据。"
+    },
+    {
+      "term": "剧情新颖性",
+      "aliases": ["叙事新颖", "premise novelty", "narrative novelty"],
+      "note": "可能指题材前提、角色关系、叙事结构、交互方式或呈现媒介；需区分“设定新鲜”与“玩家感受到新鲜”。"
+    },
+    {
+      "term": "前端",
+      "aliases": ["UI", "UX", "界面", "表现层"],
+      "note": "在游戏项目中常混合指 UI/UX、Cocos 表现层、Web 前端与美术品质，本研究需明确边界。"
+    },
+    {
+      "term": "素材质量",
+      "aliases": ["美术品质", "asset quality", "polish"],
+      "note": "可能指技术规格、风格一致性、细节密度、动画/音频完成度或玩家感知的高级感，不能以文件数量替代。"
+    },
+    {
+      "term": "AI NPC",
+      "aliases": ["dynamic NPC", "LLM character", "智能角色"],
+      "note": "可能只是制作期对话生成，也可能是运行时具备记忆、工具调用和自主行为的角色系统。"
+    },
+    {
+      "term": "GameSpec",
+      "aliases": ["design spec", "game specification"],
+      "note": "通常是自然语言到代码之间的中间设计规格，不等同于可玩游戏，也不保证数值、手感或内容质量。"
+    }
+  ],
+  "subdomain_partitions": {
+    "partition_basis": "by_topic",
+    "subdomains": [
+      {
+        "name": "现有玩法与留存机制审计",
+        "scope_hint": "订单选择、核心目标、砖阵密度、炉具/改炉卡、失败推进、经济与图鉴是否形成首爽点、掌控感和跨日回访。"
+      },
+      {
+        "name": "剧情叙事与世界观新颖性",
+        "scope_hint": "题材前提、角色关系、叙事结构、交互叙事、环境叙事、结果余韵，以及丰富设定如何转化为短局内可感知内容。"
+      },
+      {
+        "name": "UI/UX 与视觉素材系统",
+        "scope_hint": "信息层级、文字密度、布局节奏、色彩/字体/图标系统、像素风格一致性、动效与音频、真机可读性和 perceived polish。"
+      },
+      {
+        "name": "端到端 AI 游戏生成平台",
+        "scope_hint": "Rosebud、Seele、Pillowfort、Meta Horizon 等从提示词/草图到可玩、编辑、混改与分发的流程及平台锁定。"
+      },
+      {
+        "name": "开源 agentic 游戏开发工作流",
+        "scope_hint": "GameSpec、coding agent、MCP、运行/日志/输入/截图、Playwright、版本控制、逐轮 diff 与自动验收。"
+      },
+      {
+        "name": "AI 资产生成与工程化管线",
+        "scope_hint": "精灵表、切片、动画、像素编辑、风格一致性、色板、导出格式、授权与批量生产。"
+      },
+      {
+        "name": "AI NPC、动态叙事与世界模型",
+        "scope_hint": "运行时对话、记忆、角色一致性、作者控制、延迟/成本/内容安全，以及 Genie/HY-World 等世界模型边界。"
+      },
+      {
+        "name": "游戏 Jam、社区案例与传播",
+        "scope_hint": "Vibe Jam、Supercell、Epic、B站等近期活动的作品类型、评审维度、开发日志、录屏记忆点与幸存者偏差。"
+      },
+      {
+        "name": "平台分发、合规与迁移成本",
+        "scope_hint": "Web/Godot/Unreal 经验迁移到 Cocos 3.8.8 + 抖音小游戏的包体、性能、素材授权、隐私、审核与比赛提交约束。"
+      }
+    ]
+  },
+  "knowledge_topology": {
+    "consensus": [
+      {
+        "fact": "近一年 AI 游戏工具的重心正从“一句话生成 Demo”转向“生成—试玩—修改—测试—发布”的可迭代闭环。",
+        "source_hint": "Rosebud 官方开发者文档、Flockbay 文档、VibeGameDev starter pack、Pillowfort 公开发布报道。"
+      },
+      {
+        "fact": "可复用工程骨架、明确规格、自动运行/截图/测试和人工判断仍是近期高质量 AI 游戏工作流的共同要素。",
+        "source_hint": "chongdashu/vibejam-starter-pack、flockbay/flockbay-plugin、GameSpec 类开源项目、Epic AI MegaJam 的 Glass Box 类别。"
+      },
+      {
+        "fact": "素材竞争已从单张生成转向切片、动画、风格一致性、像素编辑和多引擎导出等工程化能力。",
+        "source_hint": "SpriteBrew README、VibeGameDev 的 sprite workflow、Rosebud 资产 CLI。"
+      },
+      {
+        "fact": "游戏 Jam 与社区高曝光案例适合发现创意和流程，但不能直接证明长期留存或商业成功。",
+        "source_hint": "Vibe Jam、Supercell Global AI Game Hack、Epic AI MegaJam、B站 AI 创造公开赛的公开页面与作品展示。"
+      }
+    ],
+    "disputes": [
+      {
+        "issue": "AI 会取代游戏开发者/引擎，还是主要加速人类创作。",
+        "positions_exist": [
+          "平台营销强调一句话生成完整游戏与零门槛创作。",
+          "开源工作流与开发日志强调人类规格、审美、测试、调试和平台适配仍不可替代。"
+        ],
+        "representative_sources": [
+          "Rosebud/Seele/Pillowfort 等平台宣传",
+          "Flockbay、VibeGameDev、Critical YouTube 开发日志"
+        ]
+      },
+      {
+        "issue": "“生成速度”是否等于玩家留存和爽感。",
+        "positions_exist": [
+          "快速原型能降低试错成本，几天内验证多个玩法。",
+          "Demo 的新鲜感不代表重复游玩价值，缺少目标梯度、掌控感和内容深度。"
+        ],
+        "representative_sources": [
+          "AI 游戏平台与 Jam 案例",
+          "《炉火不熄》H14/R31 待验证项、近期批评 AI 游戏的开发视频"
+        ]
+      },
+      {
+        "issue": "剧情应由 LLM 动态生成，还是作者预制骨架 + AI 辅助生产。",
+        "positions_exist": [
+          "动态 NPC/无限叙事提供个性化和重玩价值。",
+          "预制分支更能控制节奏、质量、合规与短局体验，AI 更适合扩写和辅助创作。"
+        ],
+        "representative_sources": [
+          "AI NPC/character engine、Movie Games",
+          "《炉火不熄》当前“故事退到目标+命名+结果”的决策与抖音平台约束"
+        ]
+      },
+      {
+        "issue": "更多砖块、特效和系统是否必然提升爽感。",
+        "positions_exist": [
+          "高密度、强反馈和build变化能制造视觉与数值爆发。",
+          "过量噪声会损害可读性、节奏和舒适度，用户已反馈球速/震屏过强。"
+        ],
+        "representative_sources": [
+          "game-design v0.5 的 260–420 砖与打击感方案",
+          "2026-12-03 真机反馈修复设计与第四轮对比度整改"
+        ]
+      }
+    ],
+    "blanks": [
+      {
+        "blank": "缺少近期 AI 生成游戏的可比 D1/D7、会话时长、失败率和付费/留存数据。",
+        "blank_nature": "proprietary"
+      },
+      {
+        "blank": "X 站内完整搜索、推文正文与互动数据本次公开网页入口未稳定获取，只有通用搜索摘要和链接。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "缺少 AI 游戏平台在 Cocos 3.8.8 + 抖音小游戏上的独立迁移 benchmark。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "《炉火不熄》当前剧情、循环和 UI 是否满足目标玩家尚未经过 5 人盲测或真机玩家访谈。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "正式像素素材在 iOS/Android 真机上的帧率、内存、解码和主观质感表现未知。",
+        "blank_nature": "info_scarce"
+      },
+      {
+        "blank": "各 AI 素材平台生成内容的商业授权、训练来源和比赛参赛资格尚未系统核验。",
+        "blank_nature": "proprietary"
+      },
+      {
+        "blank": "国内 AI 游戏项目大量信息来自媒体转述或项目方宣传，缺少可复现源码/开发日志。",
+        "blank_nature": "language_barrier"
+      }
+    ]
+  },
+  "information_landscape": {
+    "primary_source_categories": [
+      "官方产品文档、博客与发布页",
+      "第一方 GitHub 仓库、README、release 与 commit",
+      "官方游戏 Jam 规则、作品页与评审类别",
+      "平台官方开发/运营/合规文档"
+    ],
+    "secondary_source_categories": [
+      "Product Hunt 产品页与评论",
+      "Hacker News 讨论",
+      "YouTube 教程、开发日志与批评视频",
+      "B站 AI 创作比赛与教程视频",
+      "X 公开帖子、账号与搜索结果摘要",
+      "行业媒体与记者报道"
+    ],
+    "data_source_categories": [
+      "GitHub stars、forks、createdAt、updatedAt 与 issue 状态",
+      "Product Hunt 票数与评论",
+      "YouTube/B站播放、点赞、评论与上传时间",
+      "游戏 Jam 提交数量、奖项与开发日志",
+      "平台官方公布的用户/生成数量（仅作项目方宣称）"
+    ],
+    "expert_or_industry_sources": [
+      "Google Labs / Google DeepMind",
+      "Meta Horizon 团队",
+      "OpenAI / ModRetro",
+      "Tencent Hunyuan",
+      "Supercell、Epic Games、Unity 的 Jam 组织者",
+      "VibeGameDev / Chong-U 等 AI 游戏开发工作流创作者",
+      "Flockbay、Rosebud、Seele、SpriteBrew 等工具团队"
+    ],
+    "weak_or_risky_sources": [
+      "AI 生成的工具排行榜和 SEO listicle",
+      "平台自带博客中的未验证效果/收入宣称",
+      "赞助视频与联盟链接内容",
+      "只有标题/摘要的 X 帖子",
+      "把 stars/播放量当质量或留存的推断",
+      "项目内部同源 AI 衍生文档的互相引用"
+    ],
+    "high_value_urls": [
+      {
+        "url": "https://rosebud.ai/docs/get-started",
+        "category": "official",
+        "why": "确认 Rosebud 的浏览器托管、资产生成、CLI 与 coding agent 工作流的一手入口。"
+      },
+      {
+        "url": "https://flockbay.com/docs/",
+        "category": "official",
+        "why": "确认 Godot + MCP 的运行、日志、输入、截图、diff、回滚与发布流程。"
+      },
+      {
+        "url": "https://www.unrealengine.com/news/2026-epic-ai-megajam",
+        "category": "official",
+        "why": "获取 2026 Epic AI MegaJam 的官方时间、类别、工具与评审维度。"
+      },
+      {
+        "url": "https://vibejam.com/",
+        "category": "official",
+        "why": "获取 2026 Vibe Coding Game Jam 的官方规则与作品入口。"
+      },
+      {
+        "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+        "category": "official",
+        "why": "了解 Genie 4 世界模拟能力与实时交互环境边界。"
+      },
+      {
+        "url": "https://openai.com/zh-Hans-CN/supply/co-lab/chromatic/",
+        "category": "official",
+        "why": "确认 Codex + Chromatic 掌机/卡带的官方产品流程与可用地区。"
+      },
+      {
+        "url": "https://github.com/Tencent-Hunyuan/HY-World-2.0",
+        "category": "official",
+        "why": "查看腾讯开源 3D 世界模型的代码、权重、导出与限制。"
+      },
+      {
+        "url": "https://github.com/chongdashu/vibejam-starter-pack",
+        "category": "forum",
+        "why": "研究可复用的 Phaser/Three.js 起始项目、agent skills、测试与素材提示词。"
+      },
+      {
+        "url": "https://github.com/GAlbanese09/spritebrew",
+        "category": "forum",
+        "why": "研究 AI 精灵表从生成、切片、动画到引擎导出的完整工程化流程。"
+      },
+      {
+        "url": "https://github.com/SublimeCT/movie-games",
+        "category": "forum",
+        "why": "研究 AI 互动电影的分支树、角色、存档、分享与前后端实现。"
+      },
+      {
+        "url": "https://github.com/flockbay/flockbay-plugin",
+        "category": "forum",
+        "why": "查看 coding agent 通过 MCP 构建、运行和试玩 Godot 游戏的具体接口。"
+      },
+      {
+        "url": "https://x.com/Rosebud_AI",
+        "category": "forum",
+        "why": "发现 Rosebud 近期产品发布、作品与创作者案例；本次完整正文获取受限。"
+      },
+      {
+        "url": "https://x.com/levelsio/status/2039777677435908421",
+        "category": "forum",
+        "why": "获取 2026 Vibe Jam 发起人的规则与社区导向；本次完整正文获取受限。"
+      },
+      {
+        "url": "https://www.producthunt.com/products/flockbay",
+        "category": "review",
+        "why": "查看 Product Hunt 上的产品定位、用户反馈与替代品，作为二手评价入口。"
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=43614546",
+        "category": "forum",
+        "why": "阅读 Hacker News 对 AI 游戏编程成本与行业影响的讨论，补充反方观点。"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=QPZCMd5REP8",
+        "category": "review",
+        "why": "查看 2D 游戏 agent skills 教程，研究实际开发流程与提示词组织。"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SgDwclX9ePU",
+        "category": "review",
+        "why": "查看对 AI 游戏“没人想玩”的批评视角，作为争议与幸存者偏差的平衡来源。"
+      },
+      {
+        "url": "https://www.bilibili.com/topic-detail?topic_id=1340873",
+        "category": "forum",
+        "why": "进入 B站 AI 创造公开赛，发现国内手机端 vibe coding 与小游戏案例。"
+      },
+      {
+        "url": "https://www.ithome.com/1/036/690.htm",
+        "category": "news",
+        "why": "获取 2026-12-03 Pillowfort 发布的公开报道线索，后续需回到 Google 官方原文核验。"
+      },
+      {
+        "url": "https://arxiv.org/abs/2504.02515",
+        "category": "academic",
+        "why": "作为生成式交互环境/世界模型研究背景，帮助区分研究原型与可交付游戏工程。"
+      }
+    ],
+    "search_terms": [
+      {
+        "term": "AI game generator 2026",
+        "language": "en",
+        "use_case": "发现近一年端到端生成平台、产品发布与比较文章。"
+      },
+      {
+        "term": "site:github.com AI game agent OR GameSpec OR vibecoding",
+        "language": "en",
+        "use_case": "发现开源 agentic 游戏开发、规格生成和自动测试项目。"
+      },
+      {
+        "term": "AI sprite sheet generator pixel art export",
+        "language": "en",
+        "use_case": "发现素材生成、切片、动画、像素编辑和引擎导出工具。"
+      },
+      {
+        "term": "Godot MCP playtest viewport coding agent",
+        "language": "en",
+        "use_case": "发现运行、日志、输入、截图与自动试玩工作流。"
+      },
+      {
+        "term": "AI NPC memory character engine game",
+        "language": "en",
+        "use_case": "发现动态对话、记忆、角色一致性与作者控制项目。"
+      },
+      {
+        "term": "AI game retention D1 D7 playtest",
+        "language": "en",
+        "use_case": "寻找生成式游戏的真实留存与玩家体验证据。"
+      },
+      {
+        "term": "2026 AI 游戏 生成 平台 国内 海外",
+        "language": "zh-Hans",
+        "use_case": "发现中国平台、媒体报道、产品定位与迁移限制。"
+      },
+      {
+        "term": "AI 生成 游戏 剧情 叙事 新颖性",
+        "language": "zh-Hans",
+        "use_case": "寻找动态叙事、互动剧、世界观生成与作者控制经验。"
+      },
+      {
+        "term": "抖音 AI 小游戏 2026 vibecoding",
+        "language": "zh-Hans",
+        "use_case": "发现抖音生态内的创作比赛、案例与平台约束。"
+      },
+      {
+        "term": "B站 AI 创造公开赛 2026 小游戏",
+        "language": "zh-Hans",
+        "use_case": "补充国内社区案例、教程与传播样本。"
+      },
+      {
+        "term": "Cocos Creator AI agent MCP workflow",
+        "language": "en",
+        "use_case": "判断外部 AI 游戏工作流迁移到 Cocos 3.8.8 的可行性。"
+      },
+      {
+        "term": "AI game asset license commercial use generated",
+        "language": "en",
+        "use_case": "核验生成素材的商业授权、比赛资格与版权风险。"
+      }
+    ],
+    "time_sensitivity": {
+      "rate": "fast_changing",
+      "recommended_window": "2025-12 至 2026-12",
+      "reason": "AI 模型、游戏生成平台、agent/MCP 工具和游戏 Jam 在近一年频繁发布，旧截图、旧规则和旧 stars 容易误导规划。"
+    },
+    "access_barriers": [
+      {
+        "barrier": "login_required",
+        "affected_sources": "X 站内搜索、部分推文正文与互动数据",
+        "workaround_hint": "先使用公开网页搜索摘要和可访问的一手页面；本次公开入口未返回可用正文，未验证登录状态，也不代登录。后续若需完整语料，由用户本人登录后再研究。"
+      },
+      {
+        "barrier": "rate_limited",
+        "affected_sources": "GitHub 未认证 API、code search 与部分高频查询",
+        "workaround_hint": "优先使用仓库元数据、README、release 和 commit；避免把 stars 当质量，必要时由用户提供已登录 CLI 环境。"
+      },
+      {
+        "barrier": "language",
+        "affected_sources": "B站、微信公众号、抖音、国内平台发布与媒体转录",
+        "workaround_hint": "使用公开视频页、字幕、官方账号和多方交叉核验；把项目方宣称与可复现证据分开。"
+      },
+      {
+        "barrier": "geo",
+        "affected_sources": "Project Genie、Pillowfort 等地区受限产品",
+        "workaround_hint": "以官方公告、文档和合格地区公开演示为入口，不绕过地区限制，不把不可访问等同于产品无效。"
+      },
+      {
+        "barrier": "paywall",
+        "affected_sources": "部分行业分析报告、付费课程与商业数据",
+        "workaround_hint": "优先使用官方发布、开源仓库、公开 Jam 页面和作者开发日志；付费内容只作为补充，不进入硬结论。"
+      }
+    ]
+  },
+  "critical_unknowns": [
+    {
+      "unknown": "近期 AI 生成/辅助游戏中，哪些项目有可核验的次日/7 日留存、会话时长或重复游玩数据，而不只是播放量、stars 或 Jam 名次？",
+      "why_it_matters": "用户核心诉求是留存与爽感，缺少真实玩家数据就无法判断哪些经验值得迁移。",
+      "evidence_needed": "开发者公开数据、平台后台截图（脱敏）、可信采访、可复现试玩记录与明确口径的案例研究。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "Rosebud、Flockbay、VibeGameDev 等外部工作流中，哪些具体环节能迁移到 Cocos Creator 3.8.8 + 抖音小游戏，哪些受引擎、包体、平台 API 或资产写入规则限制？",
+      "why_it_matters": "直接照搬 Web/Godot/Unreal 工具可能产生不可用流程或额外重构成本。",
+      "evidence_needed": "Cocos 官方文档、MCP/CLI 能力核验、最小迁移实验、构建与真机结果。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "当前“订单 + 打砖块”循环能否在 10 秒内产生首个爽点，并在 60–90 秒内形成可控的难度与回报曲线？",
+      "why_it_matters": "v0.5 已增加砖数、核心 HP 和反馈，但 H02/H03/H14 与 R31 仍未验证。",
+      "evidence_needed": "5 人以上盲测、录屏计时、首次命中/首胜时间、失败率、主动换炉具与连续游玩局数。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "260–420 块砖、18–34 块回弹砖与 20–42 HP 核心在不同技能和设备上的实际节奏、可读性与通过率如何？",
+      "why_it_matters": "高密度可能制造视觉噪声和低端机压力，也可能稀释核心目标的掌控感。",
+      "evidence_needed": "真机性能测试、固定种子全订单探针、人工试玩、iOS/Android 帧率与内存记录。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "《炉火不熄》的丰富世界观中，玩家实际看到、理解并记住的是哪些内容？当前短文案是否被体验为新颖，还是仅被体验为装饰？",
+      "why_it_matters": "设定集很完整，但游戏内叙事被压缩为目标、命名、结果与订单来由，存在“内容多、感知少”的风险。",
+      "evidence_needed": "首屏/接单/结算盲测提问、叙事结构比较、玩家复述、互动剧与短局游戏案例。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "rc.9 之后仍存在的 UI/美工问题中，哪些是布局与信息层级问题，哪些是风格系统、素材细节、动效音频或真机显示问题？",
+      "why_it_matters": "用户要求整体升级而非逐截图修补，需要先定位系统根因。",
+      "evidence_needed": "逐屏视觉审计、设计系统检查、真机截图、玩家主观评分、字体/色彩/间距/热区规范对照。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "AI 生成的像素素材能否在风格一致性、角色稳定性、动画、商业授权和比赛参赛资格上满足当前项目要求？",
+      "why_it_matters": "技术验收通过不代表授权清晰或玩家感知品质达标。",
+      "evidence_needed": "平台条款、模型/素材来源、许可证明、风格一致性样本、人工盲评与比赛规则核验。",
+      "can_be_resolved_by_research": true,
+      "importance": "high"
+    },
+    {
+      "unknown": "运行时 AI NPC/动态剧情相比作者预制内容，能否在短局抖音小游戏中带来足以覆盖成本、延迟和合规风险的留存提升？",
+      "why_it_matters": "这决定 AI 是制作工具还是产品功能，也决定是否需要后端和内容安全体系。",
+      "evidence_needed": "AI NPC 案例、延迟/成本数据、玩家对照实验、平台规则与隐私审查。",
+      "can_be_resolved_by_research": true,
+      "importance": "medium"
+    },
+    {
+      "unknown": "近期 AI 游戏 Jam 的获奖作品有哪些可复现的共同成功因素，哪些只是评审偏好、传播效应或幸存者偏差？",
+      "why_it_matters": "Jam 作品适合提取创意，但直接模仿冠军不等于获得留存或比赛高分。",
+      "evidence_needed": "完整参赛样本、评审标准、开发日志、源码/素材许可、试玩记录与失败案例分析。",
+      "can_be_resolved_by_research": true,
+      "importance": "medium"
+    }
+  ],
+  "candidate_lenses": [
+    {
+      "lens": "agentic 制作流程工程师",
+      "useful_for": "发现 GameSpec、MCP、自动运行/截图/测试、版本控制和素材管线如何提升迭代速度与可验证性。",
+      "may_miss": "玩家是否觉得好玩、剧情是否新颖、视觉是否有品牌感。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "短局叙事设计师",
+      "useful_for": "分析题材前提、角色关系、交互叙事、环境叙事和结果余韵如何在 60–90 秒内被感知。",
+      "may_miss": "工程实现成本、平台限制和经济系统可持续性。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "UI/UX 与美术指导",
+      "useful_for": "识别信息层级、文字密度、色彩/字体/图标系统、像素一致性、动效音频和 perceived polish 的系统问题。",
+      "may_miss": "玩法留存、数值节奏和跨日运营。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "小游戏留存与运营分析者",
+      "useful_for": "用 D1/D7、会话、失败率、回访动机、分享和比赛评审维度检验方案是否真的可持续。",
+      "may_miss": "创意新颖性、艺术表达和开发工作流细节。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "开源审源与迁移评估者",
+      "useful_for": "判断仓库可复现性、维护状态、许可证、平台锁定和迁移到 Cocos/抖音的真实成本。",
+      "may_miss": "营销热度、玩家情绪和未公开的商业数据。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "游戏 Jam 评委/限时创作者",
+      "useful_for": "发现短周期内的创意钩子、录屏记忆点、开发日志和可提交完成度。",
+      "may_miss": "长期留存、内容深度、真机稳定性和平台资质。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "营销话术与证据审计者",
+      "useful_for": "区分平台宣称、可复现产物与独立证据，识别“一句话生成完整游戏”等宣传中的隐含条件。",
+      "may_miss": "缺乏营销资源但确实有效的低调工具或案例。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "幸存者偏差与失败案例审查者",
+      "useful_for": "主动检查未获奖、弃坑、差评和失败项目，避免把病毒式传播或 Jam 冠军当作普遍路径。",
+      "may_miss": "早期尚未显现价值的创新方向。",
+      "binding_strength": "suggestive"
+    },
+    {
+      "lens": "运行时 AI 边界与平台迁移评估者",
+      "useful_for": "评估 AI NPC/动态剧情的延迟、成本、内容安全、隐私，以及 Web/Godot/Unreal 工作流迁移到 Cocos/抖音的真实成本。",
+      "may_miss": "纯制作管线 AI 带来的效率与质量收益。",
+      "binding_strength": "suggestive"
+    }
+  ],
+  "coverage_boundary": {
+    "adjacent_fields_not_explored": [
+      "中重度 3D/VR/AR 游戏的完整生产管线",
+      "付费游戏、广告变现与完整商业经济系统",
+      "AI 音乐、配音和影视级生成的深水区",
+      "多人联机、服务端、账号与云存档架构",
+      "教育游戏市场的学习效果与合规"
+    ],
+    "opposing_perspectives_not_searched": [
+      "系统性检索反 AI 游戏开发者社区的完整立场",
+      "传统美术/编剧/音频从业者对 AI 资产的版权与劳动价值讨论",
+      "玩家对 AI 生成内容的偏好、信任与付费意愿实验"
+    ],
+    "second_order_effects_not_explored": [
+      "AI 内容供给爆发后的平台同质化、审核与推荐压力",
+      "生成式素材的存储、版本、授权和再训练风险",
+      "玩家知晓内容由 AI 生成后的信任与情感反应",
+      "平台锁定、模型价格与 API 变化对长期维护的影响"
+    ],
+    "alternative_paths_not_explored": [
+      "完全手工重做剧情、UI 与素材",
+      "更换引擎或更换核心玩法",
+      "转向纯文字/互动影游或多人 UGC",
+      "把运行时 LLM NPC 作为核心产品功能",
+      "先参加比赛、赛后另起长线版本"
+    ],
+    "scan_scope": {
+      "zoom_level": "domain",
+      "scanned_angles": [
+        "近 12 个月 AI 游戏生成/辅助平台与产品发布",
+        "GitHub 开源项目、README、agent skills、MCP 与素材工具",
+        "X 公开网页搜索摘要、账号与推文链接",
+        "Product Hunt、Hacker News、YouTube、B站的补充线索",
+        "《炉火不熄》设计、代码、素材台账、运行截图与验证文档"
+      ],
+      "unscanned_angles": [
+        "X 完整站内搜索、正文与互动数据",
+        "抖音站内完整检索与真实玩家评论",
+        "小红书、微博、Discord、Reddit 的系统抽样",
+        "Steam/itch.io 全量 AI 游戏样本",
+        "商业平台内部留存、收入与成本数据",
+        "真实玩家访谈、5 人盲测与真机主观评价"
+      ]
+    },
+    "lists_known_partial": {
+      "entities": {
+        "more_likely_in": [
+          "抖音/小红书/微博/微信公众号",
+          "Steam、itch.io、Discord、Reddit",
+          "GitHub 新仓库与 X 完整时间线",
+          "游戏平台内部案例与未公开项目"
+        ]
+      },
+      "subdomains": {
+        "alternative_partitions_exist": [
+          "按平台/地区划分",
+          "按开发阶段或团队规模划分",
+          "按玩家类型与游戏品类划分",
+          "按商业模式与分发渠道划分"
+        ]
+      },
+      "terminology": {
+        "jargon_pockets_not_covered": [
+          "世界模型、3DGS、PBR 与物理嵌入生成",
+          "MCP、agent harness、context engineering",
+          "UGC、投放、ROI 与平台运营",
+          "互动影游、动态漫画与短剧节奏"
+        ]
+      },
+      "unknowns": {
+        "research_will_surface_more": true
+      },
+      "disputes": {
+        "more_likely_in": [
+          "X 开发者辩论",
+          "Reddit r/gamedev 与 r/aigamedev",
+          "游戏 Jam 评审与开发者日志",
+          "素材授权、劳动价值与版权社区"
+        ]
+      },
+      "risks": {
+        "more_likely_in": [
+          "平台条款与地区准入",
+          "素材许可与训练来源",
+          "未成年人、隐私与 AI 标识",
+          "模型成本、限流与供应商锁定"
+        ]
+      }
+    }
+  },
+  "hypotheses_to_test": [
+    {
+      "claim": "当前循环的主要问题不是内容量不足，而是“可见后果、掌控成长与下一局拉力”不足；继续加剧情文本或砖块未必能提升留存。",
+      "basis": "v0.5 已把砖块提高到 260–420、加入核心、每日三选一、炉具与图鉴，但用户仍不满意；H14 与 R31 明确把横向炉具是否足够列为待验证。",
+      "confidence": "medium",
+      "disconfirming_evidence": "盲测若显示玩家已有强烈连续游玩意愿、主动换炉具和清晰成长感，不满意主要来自题材/美术而非循环，则该假设被削弱。"
+    },
+    {
+      "claim": "统一视觉系统、减少重复面板与文字噪声、强化核心轮廓和反馈，会比单纯增加素材数量更明显提升 perceived polish。",
+      "basis": "正式素材批次已通过技术验收并覆盖 92 个逻辑单位，但用户仍认为粗糙；运行代码仍大量使用通用票券/面板/文本布局，战斗砖阵密集。",
+      "confidence": "medium",
+      "disconfirming_evidence": "若真机与盲测证明当前布局可读、风格一致且低分主要来自题材、角色或像素细节，则该假设不成立。"
+    },
+    {
+      "claim": "更适合本项目的升级是“作者预制叙事骨架 + AI 辅助生产”，而不是让运行时 LLM 自由生成剧情。",
+      "basis": "当前是本地单机、无后端、比赛周期短；AI 工具在素材、代码、测试和辅助写作上证据更成熟，而动态叙事的留存增益、成本与合规证据不足。",
+      "confidence": "medium",
+      "disconfirming_evidence": "若近期案例与对照实验证明 AI NPC/动态剧情显著提升回访，且能在抖音包体、延迟、内容安全和成本约束下稳定运行，则应改向运行时 AI。"
+    }
+  ],
+  "risk_flags": [
+    {
+      "risk": "时效性",
+      "why_it_matters": "AI 模型、平台、agent 工具和 Jam 规则近一年变化很快，旧结论可能直接误导升级选型。",
+      "mitigation": "所有外部结论记录发布/更新/抓取日期与版本；优先回查 2026-11 至 2026-12 的官方原文。",
+      "severity": "high"
+    },
+    {
+      "risk": "来源偏见",
+      "why_it_matters": "平台宣传、赞助视频、Jam 获奖者和 GitHub 高 stars 项目天然偏向成功样本。",
+      "mitigation": "强制搭配开发者日志、源码、失败案例、批评视角和玩家证据；把项目方宣称单列。",
+      "severity": "high"
+    },
+    {
+      "risk": "口径不一致",
+      "why_it_matters": "AI 生成、AI 辅助、vibe coding、留存、爽感和素材质量的定义不统一，容易得出不可比结论。",
+      "mitigation": "在证据包中为每个案例标注生成方式、人工介入、测试方式、平台与指标口径。",
+      "severity": "high"
+    },
+    {
+      "risk": "数据过时",
+      "why_it_matters": "部分工具教程、README 或榜单停留在 2024–2025 年，不能代表当前能力。",
+      "mitigation": "按 created/updated/pushed 日期过滤，优先使用近 12 个月活跃维护的项目和官方文档。",
+      "severity": "medium"
+    },
+    {
+      "risk": "地区差异",
+      "why_it_matters": "X/GitHub/YouTube 的样本偏海外，抖音小游戏在平台能力、审核、设备和分发上具有本地差异。",
+      "mitigation": "海外经验只作为机制/流程假设，必须再用抖音官方文档、国内案例和真机验证。",
+      "severity": "high"
+    },
+    {
+      "risk": "法规不确定",
+      "why_it_matters": "AI 内容标识、素材版权、未成年人、隐私、备案和平台审核规则可能变化。",
+      "mitigation": "以官方现行规则为准，保留许可与来源证明；未明确项标 TBD，提交前做专项合规审查。",
+      "severity": "high"
+    },
+    {
+      "risk": "营销话术",
+      "why_it_matters": "“一句话生成完整游戏”“百万创作者”“几天赚多少钱”等宣称常缺少可复现证据。",
+      "mitigation": "把宣称放入 evidence 的 project_claim，不进入硬结论；要求可玩链接、开发日志或后台证据。",
+      "severity": "high"
+    },
+    {
+      "risk": "缺一手证据",
+      "why_it_matters": "X 完整正文受限，国内项目多靠媒体转述，平台内部留存数据不公开。",
+      "mitigation": "优先官方文档、开源仓库、Jam 页面和作者日志；无法核验处明确 partial/no_data。",
+      "severity": "high"
+    },
+    {
+      "risk": "幸存者偏差",
+      "why_it_matters": "病毒式传播和获奖作品不能代表大多数 AI 游戏项目的质量、完成度或留存。",
+      "mitigation": "主动搜索未获奖、失败、弃坑、差评和批评内容；案例结论限定为“该样本显示”。",
+      "severity": "high"
+    },
+    {
+      "risk": "benchmark不可比",
+      "why_it_matters": "stars、播放量、Product Hunt 票数、Jam 提交量和收入宣称不是同一指标，不能直接排名工具或项目。",
+      "mitigation": "按任务建立统一评分维度：可玩性、迭代成本、素材一致性、测试能力、导出/迁移、授权与真实玩家证据。",
+      "severity": "high"
+    }
+  ]
+}

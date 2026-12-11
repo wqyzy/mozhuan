@@ -3,7 +3,7 @@ title: 项目资料与来源清单
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-06
 source: 项目前期资料盘点与官方来源核验
 tags: [research, source, manifest, provenance]
 ---
@@ -133,3 +133,64 @@ tags: [research, source, manifest, provenance]
 | S018 | Reddit r/BallzTheGame 玩家帖 | https://www.reddit.com/r/BallzTheGame/comments/gskpep/im_completely_obsessed_with_this_game/ | 社区（public-web 摘录） | C | "放松、不用全神贯注、看数字下降" |
 | S019 | Reddit r/MobileGaming 玩家帖 | https://www.reddit.com/r/MobileGaming/comments/1ocf6os/been_casually_playing_bricks_n_balls_for_about_12/ | 社区（public-web 摘录） | C | 卡关数周、排行榜 36 年、删除 |
 | S020 | B站打砖块相关视频（多条） | https://www.bilibili.com/video/BV1hB4y1M7va/ 等 | 社区（标题/简介） | C | 压力、Boss、11 分钟通关、解压、反怀旧 |
+
+## 9. 2026-12-05 《炉火不熄》系统升级研究
+
+> 本轮为 heavy 完整审计，时间窗 2025-12 至 2026-12，重点 X、GitHub，补充 Product Hunt、Hacker News、YouTube、B站。研究阶段未生成图片，未修改游戏代码、正式设计或素材。完整来源记录见 `source-register-draft.md`，结构化证据见五份 `dN.evidence.json`。
+
+### 9.1 研究产物登记
+
+| ID | 产物 | 当前路径 | 日期 | SHA-256 | 证据等级 | 说明 |
+|---|---|---|---|---|---|---|
+| R005 | 完整研究报告 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/report.md | 2026-12-06 | b37561ae76cc278f9e4f5c947a0ba1a040bd3412ce79d46ffb9f73ab85b94698 | B/C | 外部证据综合；45 条编号引用；终稿审查 pass；两条非阻断建议已关闭并补充引用路由/来源透明度说明 |
+| R006 | 升级决策包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/decision-pack.md | 2026-12-06 | bffe43f8ac38af01aa0ea6d2753c5ef5cb780db3d4d2cb40d360dd1cbee0bb3e | C | 项目内部决策建议；已确认操作爽感优先、纪录挑战主轴、品质/速度复合目标、击核/余火/节奏归因、超载/击核峰值判定、保留核心骨架混合版、保留砖块仅稀疏超载、全订单练习重打、三种打法命题、保留炉城强化关系/城市变化、守寺人+小铜钟无暗线样本+结算优先+铜钟特写母题+写实寺院声场+寺院单点变化+轻量接单战斗、A/B/E真实尺寸样张组合+QA阈值+四页范围+现有素材/少量概念图+720×1280/2×导出+QA/5人盲测/用户拍板与完整推荐P0，等待授权实施；超载阶段门槛+热量蓄满+中段/击核阶段、品质50/25/25权重+50/70/85阈值+三条短归因+有效伤害/击核收束、纪录本地存储/榜单+品质优先速度次之+回放校验+固定规则挑战+纪录卡、主页面结构与宝箱P1P2规则为后续候选、12月7—20日每日排期/降级触发/12月12日样张快测/12月15—18日盲测窗口 |
+| R007 | 引用元数据 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/citations.json | 2026-12-05 | 6244466d8c54ffb019df8f6b0e9007ab0e6cb1c16315dc57f70115963fee66ba | B | 45 条去重引用；按 URL 归一化 |
+| R008 | 终稿审查 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/final-review.md | 2026-12-06 | cda5a67e68cc82c6163961d7c83a52693eda3b1c6fd8922cfe5f428016b2636a | C | VERDICT: pass；0 硬伤，2 项非阻断透明度建议已关闭 |
+| R009 | 完整来源登记草案 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/source-register-draft.md | 2026-12-05 | bbc4b607bf9f2a24947c60404e37c990d0129432b1af1c40d5c8652f6523269a | B | 151 条 source 记录；跨维度重复 URL 允许保留，引用渲染按 URL 去重 |
+| R010 | d1 证据包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/sub_reports/d1.evidence.json | 2026-12-05 | 52d4069a2afa7c393efd7f9e20dd64870028183158d0ba5014cd3042817be768 | B | AI 游戏项目与平台 |
+| R011 | d2 证据包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/sub_reports/d2.evidence.json | 2026-12-05 | d16a00f3dafc8eac66113554eb714d3e8be60f558972d82894f4455d58b0bcb6 | B | 爽感、反馈循环与留存 |
+| R012 | d3 证据包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/sub_reports/d3.evidence.json | 2026-12-05 | ea11c2c33b7805efa0dff5b443f8871ece4fc76780c84426f4162bd0dc3eedf9 | B | 叙事设计与 AI 叙事实践 |
+| R013 | d4 证据包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/sub_reports/d4.evidence.json | 2026-12-05 | 9ad640bcb7a60b6510bc9efb4b19ffdd8ea87521c4edffd97eb77a21a2c8aea9 | B | UI、视觉系统与 AI 资产生成 |
+| R014 | d5 证据包 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/sub_reports/d5.evidence.json | 2026-12-06 | db494b69654a4cf6c18d47064b69a56a5fba8e4bd847f97070b5797bbfbb12db | B | Agent 工具链、平台锁定与迁移成本；mikesimb fork README 已明确为二手佐证 |
+| R015 | 系统性升级总实施计划 | docs/plans/2026-12-05-furnace-fire-system-upgrade.md | 2026-12-06 | 946f1f6259124c5b7c302f5473f9cce6cd93b5596773b63aee1ba77c6fe10aa9 | C | 阶段顺序、门禁、降级与回滚；完整P0已授权，12月7—20日每日排期/五条降级触发/12月12日样张快测/12月15—18日盲测窗口已记录；active但按用户要求暂停，恢复口令“继续执行炉火计划” |
+| R016 | 核心爽感灰盒实施计划 | docs/plans/2026-12-05-furnace-fire-core-feel-graybox.md | 2026-12-06 | 453ec8a1b21bcedb19aa6061679b0b467011bd18e7ac884ee5f517095c026e83 | C | 机器人基线、保留砖块、稀缺超载、击核/余火/节奏品质、全订单练习重打与三种打法命题；draft |
+| R017 | 视觉系统与组件实施计划 | docs/plans/2026-12-05-furnace-fire-visual-system.md | 2026-12-06 | 6cbb1df8c6fe3d630d5c73b3c83a39852b2c7dca8c43ce7e0583538f81dcce2f | C | token、组件、文本、模板、截图diff与A/B/E真实尺寸样张组合；draft |
+| R018 | AI素材与提示词生产管线实施计划 | docs/plans/2026-12-05-furnace-fire-asset-pipeline.md | 2026-12-06 | 8b0d4e3af9e901caedc9cf187559f5a4cd5d688e2a5373783921cd7dc0255918 | C | 风格圣经、schema、模板、QA与授权；旧token路径已迁移并验证；draft |
+| R019 | 素材风格圣经 | assets-source/furnace-fire/prompts/style-bible.json | 2026-12-05 | 2c16fc4c81d40022dfd378db4eb14ed871a3e0eb8f00a8ac24ed3bf940adc3d1 | C | 机器可读风格、色板、像素与UI规则；draft |
+| R020 | 资产规格schema | assets-source/furnace-fire/prompts/asset-spec.schema.json | 2026-12-05 | b4291f838ca3444cc7237ccf249c903e18f3501ee16712fead71c2967ed5be10 | C | 单份AI素材资产契约 |
+| R021 | P0/P1素材变体矩阵 | assets-source/furnace-fire/prompts/variant-matrix.json | 2026-12-05 | e260bc05e3162a28cc7b5b1c13e5d8a9fb8ea29e6457a2359600b83a0a5b5c26 | C | 当前P0与赛后P1边界；draft |
+| R022 | 灯钩资产规格示例 | assets-source/furnace-fire/prompts/examples/light-hook.asset.json | 2026-12-05 | 0eb77635e256aa1228178dd080b13690b2fd9a011b24142ebd5ddd7660dc6cd5 | C | schema校验通过；授权pending，未生成图片 |
+| R023 | 后续讨论清单 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/follow-up-discussion-backlog.md | 2026-12-06 | 086cd93dadcde0ac4306447c2ce4047a55608233f1bbc2e1a3206f7eb0a8f212 | C | 主页面结构、等级宝箱P1P2规则、超载阶段门槛+热量蓄满+中段/击核阶段+品质50/25/25权重+50/70/85阈值+三条短归因+有效伤害/击核收束、纪录本地存储/榜单+品质优先速度次之+回放校验+固定规则挑战+纪录卡、小铜钟结算优先+铜钟特写母题+写实寺院声场+寺院单点变化+轻量接单战斗、A/B/E QA阈值+四页范围+现有素材/少量概念图+720×1280/2×导出+QA/5人盲测/用户拍板、完整P0每日排期/降级触发/12月12日样张快测/12月15—18日盲测窗口、外显名暂缓至提交前与其它待讨论项；候选需求，未批准，不进入当前P0 |
+| R024 | MVP正式素材生成脚本兼容修复 | scripts/generate-mvp-formal-assets.py | 2026-12-06 | b11b92578dcd8db21c32e3fd900dd40235cddfa8050206b8cb60ca16c9e9dece | C | 改为读取prompts/style-bible.json；保留旧批次字段/色板兼容映射；py_compile与--verify-only通过，未生成新素材 |
+| R025 | 提示词管线审计复核 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/prompt-pipeline-audit.md | 2026-12-06 | e25edcc878fbb71404c3da4717882c800df996a0447fecb31026ddd9ea608628 | C | 追加2026-12-06复核更新；旧token路径缺口已关闭，保留历史描述 |
+| R026 | 场景订单制器物与场景素材清单 | assets-source/furnace-fire/assets/scene-orders-20261208/manifest.json | 2026-12-08 | 1df68c1254af3c81197fbeda73ba1c93cfea842eb4500b82ff703a4a24b37dc7 | C | 项目原创确定性 Pillow 像素绘制；20 件器物图标 + 5 张场景横幅，25 文件 / 22,948 字节；已同步 Cocos 引擎目录 |
+
+### 9.2 研究状态与冷存登记
+
+| ID | current_path | status | storage_tier | freshness | citable | byte_exact | last_verified_at |
+|---|---|---|---|---|---|---|---|
+| R005 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/report.md | accepted | warm | volatile | true | true | 2026-12-06 |
+| R006 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/decision-pack.md | draft | warm | volatile | true | true | 2026-12-06 |
+| R007 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/citations.json | accepted | warm | volatile | true | true | 2026-12-05 |
+| R008 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/final-review.md | accepted | warm | volatile | true | true | 2026-12-06 |
+| R009 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/source-register-draft.md | accepted | warm | volatile | true | true | 2026-12-05 |
+| R015 | docs/plans/2026-12-05-furnace-fire-system-upgrade.md | active | warm | volatile | true | true | 2026-12-06 |
+| R016 | docs/plans/2026-12-05-furnace-fire-core-feel-graybox.md | draft | warm | volatile | true | true | 2026-12-06 |
+| R017 | docs/plans/2026-12-05-furnace-fire-visual-system.md | draft | warm | volatile | true | true | 2026-12-06 |
+| R018 | docs/plans/2026-12-05-furnace-fire-asset-pipeline.md | draft | warm | volatile | true | true | 2026-12-06 |
+| R019 | assets-source/furnace-fire/prompts/style-bible.json | draft | warm | volatile | true | true | 2026-12-05 |
+| R020 | assets-source/furnace-fire/prompts/asset-spec.schema.json | draft | warm | volatile | true | true | 2026-12-05 |
+| R021 | assets-source/furnace-fire/prompts/variant-matrix.json | draft | warm | volatile | true | true | 2026-12-05 |
+| R022 | assets-source/furnace-fire/prompts/examples/light-hook.asset.json | draft | warm | volatile | true | true | 2026-12-05 |
+| R023 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/follow-up-discussion-backlog.md | draft | warm | volatile | true | true | 2026-12-06 |
+| R024 | scripts/generate-mvp-formal-assets.py | draft | warm | volatile | true | true | 2026-12-06 |
+| R025 | deep-research-reports/2026-12-05-ai-game-upgrade-78b3/prompt-pipeline-audit.md | draft | warm | volatile | true | true | 2026-12-06 |
+
+### 9.3 结论边界
+
+- 114 条 claims、151 条 source 记录；所有 evidence 均为 `supplement` 模式，补研计划 pending 为 0。
+- 五维补研后复审全部 `pass`；终稿 review `pass`。
+- 45 条编号引用，无 orphan citation，无 claim-id 脚注泄漏。
+- 仍缺少可比 D1/D7、Cocos+抖音迁移 benchmark、5 人盲测、真机视觉品质与 AI 素材授权核验。
+- 推荐方案是条件性内部建议，不代表用户已批准，也不代表比赛官方评分。
+- 实施准备阶段新增总计划、三份专项计划、风格圣经、资产schema、变体矩阵与灯钩示例；未生成图片、未修改游戏代码或原始素材。

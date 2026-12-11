@@ -3,7 +3,7 @@ title: 游戏设计与剧情总索引
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-09
 source: 项目内部设计与剧情版本管理
 tags: [design, story, index, versioning, furnace-fire]
 ---
@@ -81,6 +81,18 @@ tags: [design, story, index, versioning, furnace-fire]
 - [《炉火不熄》世界观与设定集](<2026-11-30-furnace-fire-worldbuilding.md>)
 - [《炉火不熄》文本资产规格](<2026-11-30-furnace-fire-text-assets-spec.md>)
 - [《炉火不熄》文本资产卷一](<2026-11-30-furnace-fire-text-assets-vol1.md>)
+- [2026-12-09 视觉系统重构启动计划](<../plans/2026-12-09-visual-system-activation.md>)
+- [2026-12-09 A/B/E 视觉方向样张](<previews/2026-12-09-visual-direction/contact-sheet-all.png>)
+- [2026-12-09 视觉方向评审](<../validation/2026-12-09-visual-direction-review.md>)
+- [2026-12-09 A 方向实施验证](<../validation/2026-12-09-a-direction-implementation-validation.md>)
+- [2026-12-09 整体素材优化清单](<2026-12-09-asset-optimization-checklist.md>)
+- [2026-12-09 逐页素材审计 CSV](<2026-12-09-asset-visual-audit.csv>)
+- [2026-12-09 素材批量生产计划](<2026-12-09-asset-batch-plan.md>)
+- [2026-12-09 16 组素材批量样张总览](<previews/2026-12-09-asset-batches/contact-sheet.png>)
+- [2026-12-09 批量样张审查](<../validation/2026-12-09-asset-batch-sheets-review.md>)
+- [2026-12-09 批量样张审查 CSV](<../validation/2026-12-09-asset-batch-sheets-review.csv>)
+- [2026-12-09 余火球与挡板专项素材清单](<2026-12-09-ball-paddle-asset-supplement.md>)
+- [2026-12-09 B04 图标正式适配验证](<../validation/2026-12-09-b04-icon-pilot-validation.md>)
 - [游戏设计主入口](<game-design-document.md>)
 
 ## 分析文档

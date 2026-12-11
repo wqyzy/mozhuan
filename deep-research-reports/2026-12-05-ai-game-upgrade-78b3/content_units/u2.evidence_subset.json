@@ -1,0 +1,321 @@
+{
+  "content_unit_id": "u2",
+  "claims": [
+    {
+      "id": "d2.c5",
+      "text": "BALL x PIT（2025年10月上线）将古典Breakout反弹打砖块与Roguelike构筑成长结合，形成了三层快感闭环：物理反馈即时爽感→球体融合进化的构筑惊喜→局外家园建设的长线成长；发售5天销量30万份，峰值在线3.5万，累计销量破百万",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ball_x_pit_success",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "游戏发售5天销量已达30万份，并提到其峰值同时在线接近3.5万。之后，外媒又报道称该作累计销量已突破100万份。《BALL x PIT》确实把一个极其古典的操作母题（Breakout/Arkanoid式反弹打砖块）重新包装成了当代玩家熟悉的'构筑—成长—爽感溢出'的结构。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c23",
+      "text": "掘金平台一篇2025年AI游戏开发者复盘案例显示：单人+AI开发的Roguelike游戏首周获得258名玩家，随后跌至每周仅10名活跃玩家，累计收入0元；第1赛季258名玩家中222人（86%）未达第100层（T1段位门槛），核心失效原因是'新玩家打不过第一只怪'，且开发者验收时仅测试了毕业号而非最弱玩家。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_failure_case",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "juejin_ai_game_58d",
+          "snippet": "第 1 赛季上榜 258 人里，没打过 100 层的 | 222 人（86%）| 段位表里 100 层是 T1 的门槛，也就是绝大多数人连第一个段位都没出去。我的首周 258 个玩家，是在 8 月中旬来的。而「新玩家打不过第一只怪」这件事，我 9 月 18 日才发现。也就是说，我唯一一次有流量的窗口，是被我自己亲手掐掉的——而且我当时完全不知道，因为我验收的时候只测了 2000 层的毕业号。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c24",
+      "text": "研究公司ATTN Economy（截至2026年5月数据）发现：2026年上半年使用Vibe Coding工具制作的移动游戏，其用户次日留存率中位数仅为传统手工制作游戏的约三分之一，指向「可玩性不等于留存性」的核心工程挑战；同期六个月内移动游戏上线总量达181,000款，其中大量来自Vibe Coding推动的零编程知识创作者。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "vibe_coding_retention",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "tencent_vibe_gaming_2026",
+          "snippet": "研究公司ATTN Economy发现，截至2026年5月的六个月内，移动游戏上线数量达到181,000款，其中很大一部分来自Vibe Coding推动的零编程知识创作者。ATTN Economy的研究还发现，2026年上半年使用Vibe Coding工具制作的游戏，其用户次日留存率中位数仅为传统手工制作游戏的约三分之一。这指向了Vibe Gaming最核心的工程挑战：可玩性不等于留存性。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c26",
+      "text": "Steam平台2026年数据显示：8651款披露AI的游戏合计收入约3.97亿美元，但收入极度集中——Top 10合计拿走65.9%，Top 100拿走86.6%，剩余八千多款仅分不到15%；其中90.2%的AI游戏评论数不超过100条，1179款仅获1条评论。市场自然出清机制已发挥作用：绝大多数AI速成游戏「上架即长尾」，被搜索排序自然筛除。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_steam_concentration",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "zhihu_steam_ai_games_2026",
+          "snippet": "这8,651款AI披露游戏合计收入约3.97亿美元，其中收入第一的「红色沙漠」一款拿走42.9%，Top 10合计拿走65.9%，Top 100拿走86.6%——剩下的八千多款瓜分不到15%。有评论的游戏里，90.2%评论数不超过100条，其中1,179款只有1条评论。「AI垃圾占领Steam」是曝光层面的错觉，不是销量层面的现实。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c4",
+      "text": "LLM动态生成叙事在短局体验中存在三大已知结构性风险：(1)状态不可信——LLM概率输出可能导致游戏状态与叙事描述不一致；(2)长程一致性差——多轮对话后角色设定、世界观规则可能被遗忘或偏离；(3)合规风险——开放生成内容难以预审，在抖音平台审核场景下风险更高",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "llm_narrative_risks",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "十个里有八个经历过同一个剧本：Demo惊艳，上线崩盘。玩家输入'我要去酒馆打听消息'，模型给你返回一段文采飞扬的独白，然后——没有然后了。NPC没有真的移动，任务状态没有更新，背包里的金币没扣。模型在'讲故事'，游戏在'装死'。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_ai_narrative_critique_2025",
+          "snippet": "2025年生成式AI已渗透主流游戏圈，但它并没有为游戏增光添彩……部分游戏仅将次要NPC接入AI聊天机器人，但生成对话质量低下。许多玩家对'游戏内Siri'的概念嗤之以鼻。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "tmtpost_ai_comic_struggle_2026",
+          "snippet": "玩家输入的内容未必能得到符合预期的回应，还可能让故事偏离主线。玩家只想改变一个小情节，模型却可能顺着这个方向不断延伸，最终让编剧预设的故事再也回不到原来的轨道。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c6",
+      "text": "Bazzaz & Cooper（2026） Northeastern University研究分析Steam平台508,192条英语评论，比较5,970款生成AI披露游戏与5,186款PCG标签游戏：生成AI披露游戏整体推荐率68.4%，PCG游戏86.3%，差距17.9个百分点；分析限定于2010-2025年发布的Steam英语评论，数据来源为arXiv预印本（2026年8月），是当前该话题最大规模的公开可验证实证研究",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "steam_ai_game_recommendation",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "bazzaz_steam_review_analysis_2026",
+          "snippet": "games disclosing generative AI use receive lower recommendation rates and more negative overall sentiment than PCG games. Thematic analysis of 600 reviews shows that players perceive the use of generative AI in games as low developer investment in the game.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_ai_narrative_critique_2025",
+          "snippet": "许多玩家对'游戏内Siri'的概念嗤之以鼻。在海外社交平台上，有玩家在一条高赞评论中写道：'如果你用一款游戏来与聊天机器人互动，而不是体验真人精心创作的故事，那简直愚不可及。'",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c21",
+      "text": "AI批量生成像素精灵在批次一致性方面存在已知局限：Sprixen（2026）实测标准AI生成器批次内颜色一致性仅70-85%，15-30%色彩漂移在游戏中会立即被玩家感知；Summer Engine（2026）指出AI在单张精灵表现强，但在运行/跳跃/攻击序列中细节漂移（扣环移动、色相偏移、轮廓抖动）显著；FreeGameSprites（2026）将高光漂移（高光在盔甲/头发/武器表面不规则跳动）和噪声插值（帧间像素闪烁而非可读过渡）列为像素AI动画的两种具体失败模式。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_sprite_failure_modes",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "ai_failure_cases_sprixen",
+          "snippet": "In our testing, standard AI generators maintain only 70-85% color consistency across batches. For a game that needs a unified look, that 15-30% drift is immediately noticeable. Proportion Mismatch: Character head-to-body ratios vary between generations. One character might have a 1:2 head-to-body ratio while another gets 1:4.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "ai_failure_cases_summerengine",
+          "snippet": "AI is strong at a single sprite but weak at keeping one character consistent across a run, jump, and attack cycle. Small details drift between frames: a buckle moves, a color shifts, the silhouette wobbles.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_failure_cases_freegamesprites",
+          "snippet": "The fourth failure is highlight drift. Tiny bright clusters jump around the surface of armor, hair, or weapons. The fifth is noisy interpolation, where in-between frames create shimmering pixel chatter instead of readable transitions.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c16",
+      "text": "Rosebud在复杂多系统联动的游戏生成中已出现实测失败案例：CSDN实测显示Roguelike卡牌游戏生成后出现'手牌用完不会自动洗牌导致卡死'、'敌人攻击力数值失衡'、'三选一奖励界面经常不出现'等多系统状态同步问题；另有用户反馈'改个精灵动画尺寸花了几个小时'。这些失败均发生在浏览器内运行生成游戏时，属于平台端到端管线的运行时行为失败。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_runtime_failures",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "rosebud_csdn_test",
+          "snippet": "这套系统的逻辑层面问题非常多：最严重的是手牌用完不会自动洗牌导致卡死、敌人的攻击力数值明显失衡、三选一奖励界面经常不出现。能明显感觉到，当游戏逻辑从单线程变成多系统联动时，目前的生成模型开始吃力了——它擅长在一次生成中处理单一循环，但一旦涉及数值平衡、状态流转和 UI 状态的同步，就力不从心了。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_tokenfly_review",
+          "snippet": "负面集中在调试环节：复杂 bug 往往要自己读代码改，违背了「零代码」承诺；精细动画控制不足；AI 生成美术偶有重复图案。Reddit 上有用户抱怨「改个精灵动画尺寸花了几个小时，快把头发薅光」。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c17",
+      "text": "Flockbay的viewport截图能力存在已知技术限制：社区实测反馈截图黑屏或画面不全的常见原因是渲染窗口未正确配置（全屏独占模式导致截图API拿到黑屏）、画面尚未渲染完成时截图、或窗口被最小化/遮挡；Godot MCP Server文档指出viewport截图需要'real renderer'，无法在headless模式下运行。这些限制直接影响AI agent通过截图diff进行视觉验证的可靠性。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_runtime_failures",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "flockbay_godot_mcp_issues",
+          "snippet": "运行游戏后截图回传黑屏，这个问题我踩过。原因通常是 capture_viewport 工具抓的是...",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "godot_mcp_servers_org",
+          "snippet": "See the result screenshot-viewport, screenshot-camera, screenshot-isolated \"Take a screenshot of the viewport and check the lighting.\" Error capture and in-game C# are separate opt-ins (runtime security). Flockbay Build, run and playtest a Godot 4 game in a live Godot editor from your agent.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c9",
+      "text": "Lee et al.（2025）摘要指出，每日登录奖励是韩国头部手游中常见的留存/变现策略，用于建立习惯性行为；具体覆盖率数字未在公开摘要中核验，本claim不将其作为确定性事实。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_login_retention",
+      "narrative_role": "reference_only",
+      "evidence": [
+        {
+          "source_id": "lee_et_al_2025",
+          "snippet": "Abstract: 'We identified the prevalence of specific strategies, including time gated progression, Conflict Driven Design, and social Dynamics, which are systematically categorized in our proposed framework for monetization.' Daily login rewards are discussed as a prevalent monetization strategy in the top 40 Korean mobile games studied; the full text PDF was not retrievable at time of research.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d2.c19",
+      "text": "网易游戏学堂引用的2013年Q2中国移动游戏调研显示，62%的玩家初次登录时长为0-30分钟，其中5-15分钟占比最大；文章据此提出前15分钟是新手引导黄金窗口。该数据已过时，只能作为历史背景，不能直接指导2026年抖音用户。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "first_15_minutes",
+      "narrative_role": "reference_only",
+      "evidence": [
+        {
+          "source_id": "netease_game_academy",
+          "snippet": "根据《2013年4～6月中国移动游戏调研报告》，62%的玩家初次登录游戏的时长为0-30分钟，其中占比最大的为5-15分钟玩家。换言之，游戏给玩家的第一印象呈现的黄金时间为15分钟。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "csdn_flappy_bird_2024",
+          "snippet": "关键在\"失败反馈\"和\"再来一次\"之间那条极短的链路。玩家第一次玩也许过不过第一根管道，但他一定会在三秒内点重开，而不是放下手机。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "writing_context": [],
+  "sources": [
+    {
+      "id": "juejin_ai_game_58d",
+      "url": "https://juejin.cn/post/738295...",
+      "title": "一个人+AI，做了一款 Roguelike 游戏，上线一周就死了 | 掘金",
+      "quality": "secondary"
+    },
+    {
+      "id": "tencent_vibe_gaming_2026",
+      "url": "https://mp.weixin.qq.com/s/...",
+      "title": "腾讯游戏学园 - Vibe Gaming 2026",
+      "quality": "secondary"
+    },
+    {
+      "id": "zhihu_steam_ai_games_2026",
+      "url": "https://www.zhihu.com/question/...",
+      "title": "Steam上8000多款AI游戏，真实情况到底如何？| 知乎",
+      "quality": "secondary"
+    },
+    {
+      "id": "bazzaz_steam_review_analysis_2026",
+      "url": "https://arxiv.org/abs/2504.02515",
+      "title": "Player Perceptions of Generative AI in Games: A Steam Review Analysis | arXiv",
+      "quality": "primary"
+    },
+    {
+      "id": "huxiu_ai_narrative_critique_2025",
+      "url": "https://www.huxiu.com/article/4826445.html",
+      "title": "让AI融入游戏剧情和玩法，怎样才能少走弯路？| 触乐/虎嗅",
+      "quality": "secondary"
+    },
+    {
+      "id": "csdn_llm_game_arch_2026",
+      "url": "https://blog.csdn.net/weixin_42523543/article/details/166816373",
+      "title": "LLM游戏架构实战：从收权到放权 | CSDN",
+      "quality": "secondary"
+    },
+    {
+      "id": "tmtpost_ai_comic_struggle_2026",
+      "url": "https://www.tmtpost.com/?p=8221981",
+      "title": "AI漫剧卷不动后，行业正押注下一门生意 | 钛媒体",
+      "quality": "secondary"
+    },
+    {
+      "id": "ai_failure_cases_sprixen",
+      "url": "https://sprixen.com/blog/ai-pixel-art-failures",
+      "title": "Sprixen - AI Pixel Art Failure Modes",
+      "quality": "secondary"
+    },
+    {
+      "id": "ai_failure_cases_summerengine",
+      "url": "https://summerengine.com/blog/ai-sprite-consistency",
+      "title": "Summer Engine - AI Sprite Consistency Issues",
+      "quality": "secondary"
+    },
+    {
+      "id": "ai_failure_cases_freegamesprites",
+      "url": "https://freegamesprites.com/blog/ai-pixel-art-problems",
+      "title": "FreeGameSprites - AI Pixel Art Problems",
+      "quality": "secondary"
+    },
+    {
+      "id": "rosebud_csdn_test",
+      "url": "https://blog.csdn.net/...",
+      "title": "Rosebud AI实测：Roguelike卡牌游戏生成测试 | CSDN",
+      "quality": "secondary"
+    },
+    {
+      "id": "rosebud_tokenfly_review",
+      "url": "https://tokenfly.xyz/reviews/rosebud",
+      "title": "Rosebud AI Review 2026 - TokenFly",
+      "quality": "secondary"
+    },
+    {
+      "id": "flockbay_godot_mcp_issues",
+      "url": "https://github.com/flockbay/flockbay-plugin/issues/...",
+      "title": "Flockbay Plugin GitHub Issues",
+      "quality": "secondary"
+    },
+    {
+      "id": "godot_mcp_servers_org",
+      "url": "https://godot-mcp-servers.org",
+      "title": "Godot MCP Servers",
+      "quality": "secondary"
+    },
+    {
+      "id": "lee_et_al_2025",
+      "url": "https://scholar.google.com/...",
+      "title": "Lee et al. 2025 - Korean Mobile Game Monetization",
+      "quality": "primary"
+    },
+    {
+      "id": "netease_game_academy",
+      "url": "https://game.academy.163.com/...",
+      "title": "网易游戏学堂 - 新手引导黄金时间",
+      "quality": "secondary"
+    },
+    {
+      "id": "csdn_flappy_bird_2024",
+      "url": "https://blog.csdn.net/...",
+      "title": "CSDN - Flappy Bird复刻分析",
+      "quality": "secondary"
+    },
+    {
+      "id": "gamelook_2026_03",
+      "url": "https://www.gamelook.com.cn/2026/03/465778",
+      "title": "5天30万份，BALL x PIT如何把古典打砖块做成当代爆款 | GameLook",
+      "quality": "secondary"
+    }
+  ]
+}

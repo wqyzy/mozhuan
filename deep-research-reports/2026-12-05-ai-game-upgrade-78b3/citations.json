@@ -1,0 +1,366 @@
+{
+  "schema_version": "2.1",
+  "total_citations": 45,
+  "citations": [
+    {
+      "index": 1,
+      "id": "gamelook_2026_03",
+      "url": "http://www.gamelook.com.cn/2026/03/589340/",
+      "title": "下一个小游戏爆款玩法？两家实力发行商下场“Roguelike打砖块”！",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 2,
+      "id": "dailyaigames_capybara_2026",
+      "url": "https://www.dailyaigames.com/blog/a-game-about-capybaras-delivering-food/",
+      "title": "A Game About Capybaras Delivering Food: The Vibe Jam 2026 Winner - Daily AI Games",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 3,
+      "id": "neodrop_goal_gradient",
+      "url": "https://neodrop.ai/post/G5ZBE8KNBsA",
+      "title": "进度条快满时，你为什么更想点完？(2026) · Neodrop",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 4,
+      "id": "gcores_hades_death_2020",
+      "url": "https://www.gcores.com/articles/208922",
+      "title": "死亡并非惩罚，而是重生 ——《哈迪斯》死亡机制深度解析 | 机核网",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 5,
+      "id": "socratopia_narrative_as_mechanic",
+      "url": "https://www.socratopia.app/library/game-design-compelling-en/chapter-24",
+      "title": "Narrative-as-Mechanic, Hades's Death and Outer Wilds's Knowledge | Socratopia Library",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 6,
+      "id": "spritegen_readme",
+      "url": "https://github.com/aldegad/sprite-gen",
+      "title": "aldegad/sprite-gen: Codex/Claude skill and Python CLI for game-ready sprite atlases",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 7,
+      "id": "spritegen_github_api",
+      "url": "https://api.github.com/repos/aldegad/sprite-gen",
+      "title": "GitHub API: aldegad/sprite-gen (live, queried 2026-12-05)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 8,
+      "id": "mojolabs_juice_article",
+      "url": "https://mojolabs.nz/cheap-ways-to-make-your-game-feel-better-juice-feedback-and-sound",
+      "title": "Cheap Ways to Make Your Game Feel Better: Juice, Feedback and Sound",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 9,
+      "id": "game_juice_checklist",
+      "url": "https://mekaigames.com/devlog/game-feel-juice-checklist",
+      "title": "Game feel and juice: a checklist with before and after numbers",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 10,
+      "id": "envyui_ai_agents_ui",
+      "url": "https://envyui.com/blog/ai-agents-game-ui",
+      "title": "Building game UI with AI coding agents and MCP (EnvyUI, 2026-11-02)",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 11,
+      "id": "ai_game_dev_vibe_coding",
+      "url": "https://ai-game.dev/blog/vibe-coding-games",
+      "title": "Vibe Coding Games Without the Chaos — Git, Tests and a Closed Loop (AI Game Dev, 2026-11-23)",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 12,
+      "id": "daxianlee_main_readme",
+      "url": "https://raw.githubusercontent.com/DaxianLee/cocos-mcp-server/main/README.EN.md",
+      "title": "DaxianLee/cocos-mcp-server README.EN.md",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 13,
+      "id": "daxianlee_main_repo",
+      "url": "https://github.com/DaxianLee/cocos-mcp-server",
+      "title": "DaxianLee/cocos-mcp-server: 活跃主仓库（1516 stars，16 open issues，343 forks）",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 14,
+      "id": "cocos_douyin_docs",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-bytedance-mini-game.html",
+      "title": "发布到抖音小游戏 | Cocos Creator 3.8 官方文档",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 15,
+      "id": "cocos_mcp_server",
+      "url": "https://github.com/vuquangdang2002/Cocos-MCP-Server",
+      "title": "vuquangdang2002/Cocos-MCP-Server: MCP server for Cocos Creator 3.8+",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 16,
+      "id": "tencent_vibe_gaming_2026",
+      "url": "https://cloud.tencent.com/developer/article/2752939",
+      "title": "银河it-Vibe Gaming：从'一句话生成游戏'到'可玩性验证闭环'的工程真相",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 17,
+      "id": "juejin_ai_game_58d",
+      "url": "https://juejin.cn/post/7695671592383971382",
+      "title": "一个人+ AI，58 天：首周258 个玩家，本周10 个，收入0 元",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 18,
+      "id": "zhihu_steam_ai_games_2026",
+      "url": "https://zhuanlan.zhihu.com/p/2096277284869104793",
+      "title": "8200款Demo挤爆Steam新品节：玩家骂的不是AI游戏",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 19,
+      "id": "csdn_llm_game_arch_2026",
+      "url": "https://blog.csdn.net/weixin_42523543/article/details/166816373",
+      "title": "LLM游戏架构实战：从收权到放权，让大模型可控地驱动游戏玩法 | CSDN",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 20,
+      "id": "tmtpost_ai_comic_struggle_2026",
+      "url": "https://www.tmtpost.com/?p=8221981",
+      "title": "AI漫剧卷不动后，行业正押注下一门生意 | 钛媒体",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 21,
+      "id": "bazzaz_steam_review_analysis_2026",
+      "url": "https://arxiv.org/abs/2608.11539",
+      "title": "Player Perceptions of Generative AI in Games: A Steam Review Analysis | Bazzaz & Cooper (arXiv)",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 22,
+      "id": "huxiu_ai_narrative_critique_2025",
+      "url": "https://www.huxiu.com/article/4826445.html",
+      "title": "让AI融入游戏剧情和玩法，怎样才能少走弯路？ | 触乐/虎嗅",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 23,
+      "id": "ai_failure_cases_sprixen",
+      "url": "https://sprixen.com/blog/why-ai-sprites-look-inconsistent",
+      "title": "Why AI Sprites Look Inconsistent (And How Style Lock Fixes It) | Sprixen",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 24,
+      "id": "ai_failure_cases_summerengine",
+      "url": "https://www.summerengine.com/blog/ai-2d-game-asset-generator",
+      "title": "AI 2D Game Asset Generator: What Works in 2026 (Honest Guide) | Summer Engine",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 25,
+      "id": "ai_failure_cases_freegamesprites",
+      "url": "https://freegamesprites.com/en/news/ai-pixel-art-generation-2026-tools-and-workflows",
+      "title": "AI Pixel Art Generation in 2026: Tools, Workflows, and Why Hand-Crafted Still Wins | FreeGameSprites",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 26,
+      "id": "rosebud_csdn_test",
+      "url": "https://blog.csdn.net/weixin_29011993/article/details/164792799",
+      "title": "AI游戏开发平台Rosebud实测：复杂卡牌游戏多系统状态同步失败案例（CSDN，2025）",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 27,
+      "id": "rosebud_tokenfly_review",
+      "url": "https://tokenfly.club/zh/products/rosebud-ai",
+      "title": "Rosebud AI产品评测：用户反馈复杂bug需手动修复（tokenfly.club）",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 28,
+      "id": "flockbay_godot_mcp_issues",
+      "url": "https://blog.csdn.net/weixin_29021195/article/details/165503900",
+      "title": "Godot MCP实战：截图黑屏或画面不全问题分析与解决方案（CSDN，2026）",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 29,
+      "id": "godot_mcp_servers_org",
+      "url": "https://mcpservers.org/servers/ivanmurzak/godot-mcp",
+      "title": "Godot MCP Server (Awesome MCP Servers): viewport截图需要real renderer",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 30,
+      "id": "lee_et_al_2025",
+      "url": "https://arxiv.org/abs/2504.10714",
+      "title": "Playing to Pay: Interplay of Monetization and Retention Strategies in Korean Mobile Gaming",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 31,
+      "id": "netease_game_academy",
+      "url": "https://game.academy.163.com/course/careerArticle?course=113",
+      "title": "如何做好游戏的前十五分钟？情境学习理论了解一下",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 32,
+      "id": "csdn_flappy_bird_2024",
+      "url": "https://blog.csdn.net/weixin_29001327/article/details/168832827",
+      "title": "复刻Flappy Bird核心玩法:重力、碰撞与手感调优的2D游戏开发实践",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 33,
+      "id": "vibe1up_winners_2026",
+      "url": "https://vibe1up.com/answers/vibe-jam-2026-winners/",
+      "title": "Vibe Jam 2026 winners - Vibe1Up",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 34,
+      "id": "game_refinery_2021_casual",
+      "url": "https://www.gamerefinery.com/2021-casual-games-trends/",
+      "title": "How 2021's Biggest Mobile Game Trends Are Showing in Casual Games",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 35,
+      "id": "src_4399_reward_ad",
+      "url": "https://open.4399.cn/docs/#/h5mini/rewardad/case",
+      "title": "激励广告案例 - 4399开放平台",
+      "quality": "tertiary",
+      "aliases": []
+    },
+    {
+      "index": 36,
+      "id": "saygames_difficulty_analysis",
+      "url": "https://www.sjyx.com/lsj/detail/228.html",
+      "title": "全球下载超80亿，SayGames如何用关卡难度撬动混合休闲增长？",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 37,
+      "id": "markollila_supercell_hackathon",
+      "url": "https://markollila.com/54-games-in-54-hours-supercell-arcade-hackathon/",
+      "title": "54 Games in 54 Hours: The Supercell Arcade Hackathon - Mark Ollila",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 38,
+      "id": "aicu_supercell_hackathon",
+      "url": "https://note.com/aicu/n/nd95a0c7ae6cc",
+      "title": "世界3拠点で54時間 SUPERCELLがGlobal AI Game Hackathonを開催！ - AICU",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 39,
+      "id": "rosebud_review_2026",
+      "url": "https://www.summerengine.com/blog/is-rosebud-ai-worth-it",
+      "title": "Rosebud AI Review 2026: Strengths, Limits - Summer Engine",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 40,
+      "id": "flockbay_homepage",
+      "url": "https://flockbay.com/",
+      "title": "Flockbay: Free AI game maker built on Godot",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 41,
+      "id": "summerengine_vibe_jam",
+      "url": "https://www.summerengine.com/vibe-jam",
+      "title": "Vibe Jam 2026 | What an Entry Needs and Where Summer Fits - Summer Engine",
+      "quality": "secondary",
+      "aliases": []
+    },
+    {
+      "index": 42,
+      "id": "douyin_minigame_standards_official",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation/operation-norms-for-mini-game/standards/",
+      "title": "小游戏自审标准 | 抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 43,
+      "id": "douyin_minigame_content_norms_official",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/content-norms-for-mini-game",
+      "title": "小游戏内容规范 | 抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 44,
+      "id": "douyin_minigame_subpackage_official",
+      "url": "https://partner.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction",
+      "title": "代码包·分包加载 | 抖音开放平台",
+      "quality": "primary",
+      "aliases": []
+    },
+    {
+      "index": 45,
+      "id": "cocos_docs_bytedance_publish_3_8",
+      "url": "https://github.com/cocos/cocos-docs/blob/master/versions/3.8/zh/editor/publish/publish-bytedance-mini-game.md",
+      "title": "发布到字节跳动小游戏 | Cocos Creator 3.8 官方文档",
+      "quality": "primary",
+      "aliases": []
+    }
+  ]
+}

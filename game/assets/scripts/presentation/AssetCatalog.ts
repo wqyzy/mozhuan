@@ -140,8 +140,9 @@ export class AssetCatalog {
     return null;
   }
 
-  getSprite(id: string | null | undefined): SpriteFrame | null {
-    if (!id) return null;
+  getSprite(id: string | null | undefined, visited: Set<string> = new Set()): SpriteFrame | null {
+    if (!id || visited.has(id)) return null;
+    visited.add(id);
     if (this.sprites.has(id)) {
       const frame = this.sprites.get(id) ?? null;
       if (frame) return frame;
@@ -152,7 +153,7 @@ export class AssetCatalog {
       if (base) return base;
     }
     const fallback = V05_FALLBACK_SPRITES[id] ?? V05_FALLBACK_SPRITES[baseId];
-    return fallback ? this.sprites.get(fallback) ?? null : null;
+    return fallback ? this.getSprite(fallback, visited) : null;
   }
 
   getAnimationFrames(group: string | null | undefined): SpriteFrame[] {

@@ -1,0 +1,3098 @@
+{
+  "schemaVersion": 1,
+  "project": "furnace-fire",
+  "batch": "mvp-formal-20261203",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "styleName": "炉城·明亮田园像素风",
+  "seedBase": 20261203,
+  "generator": "scripts/generate-mvp-formal-assets.py",
+  "author": "项目内部 AI 协作生成",
+  "license": "项目原创；LicenseRef-FurnaceFire-Original",
+  "sourceRequest": "docs/design/analysis/2026-12-03-mvp-asset-gap-list.md",
+  "spec": "docs/design/2026-12-03-mvp-formal-asset-batch-spec.md",
+  "items": [
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-wide-normal.png",
+          "dimensions": [
+            640,
+            170
+          ],
+          "mode": "RGBA",
+          "bytes": 1600,
+          "sha256": "eaa976d6b050a5cc49b22d61a7dff0d0ebdf3bd9e2f5061fa8799cde8332f963"
+        },
+        {
+          "file": "ui/art-001_ticket-wide-normal.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 377,
+          "sha256": "0b98f767f295b5e55f0e49b846d851d9d795a6a525e28bd68b77eb7309b580a9"
+        }
+      ],
+      "nativeSize": [
+        320,
+        85
+      ],
+      "outputSize": [
+        640,
+        170
+      ],
+      "bytes": 1977,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "normal",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "normal",
+        "image": "art-001_ticket-wide-normal.png",
+        "width": 640,
+        "height": 170,
+        "stretch": [
+          72,
+          18,
+          560,
+          150
+        ],
+        "content": [
+          84,
+          28,
+          548,
+          138
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-wide-selected.png",
+          "dimensions": [
+            640,
+            170
+          ],
+          "mode": "RGBA",
+          "bytes": 1960,
+          "sha256": "c4b1264c3e4330f4e752cf994c8bdffb470ffcfa870734ccc79624e68c22a8ab"
+        },
+        {
+          "file": "ui/art-001_ticket-wide-selected.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 381,
+          "sha256": "a5f047d078e087c937fc95b3a746dc4bfe044cca9561c23e8f7125317fb3b156"
+        }
+      ],
+      "nativeSize": [
+        320,
+        85
+      ],
+      "outputSize": [
+        640,
+        170
+      ],
+      "bytes": 2341,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "selected",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "selected",
+        "image": "art-001_ticket-wide-selected.png",
+        "width": 640,
+        "height": 170,
+        "stretch": [
+          72,
+          18,
+          560,
+          150
+        ],
+        "content": [
+          84,
+          28,
+          548,
+          138
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-wide-locked.png",
+          "dimensions": [
+            640,
+            170
+          ],
+          "mode": "RGBA",
+          "bytes": 1636,
+          "sha256": "221ca5ea9e9227f615d36288e90d1552602557a2211da741d1ac4e8222031950"
+        },
+        {
+          "file": "ui/art-001_ticket-wide-locked.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 377,
+          "sha256": "2b452aef4888afb02222677f9e6ac800affe351f6b44a259dce19ea3c9d53d3c"
+        }
+      ],
+      "nativeSize": [
+        320,
+        85
+      ],
+      "outputSize": [
+        640,
+        170
+      ],
+      "bytes": 2013,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "locked",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "locked",
+        "image": "art-001_ticket-wide-locked.png",
+        "width": 640,
+        "height": 170,
+        "stretch": [
+          72,
+          18,
+          560,
+          150
+        ],
+        "content": [
+          84,
+          28,
+          548,
+          138
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-tall-normal.png",
+          "dimensions": [
+            560,
+            250
+          ],
+          "mode": "RGBA",
+          "bytes": 1977,
+          "sha256": "118ca5d5a35e6655d95271182a55be914b5ce6adcb153e437eb84e5a785168b7"
+        },
+        {
+          "file": "ui/art-001_ticket-tall-normal.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 377,
+          "sha256": "c6446a7a5c90748af260c8460c5e556f96da49752c186ff3bdf9b165bbacabb2"
+        }
+      ],
+      "nativeSize": [
+        280,
+        125
+      ],
+      "outputSize": [
+        560,
+        250
+      ],
+      "bytes": 2354,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "normal",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "normal",
+        "image": "art-001_ticket-tall-normal.png",
+        "width": 560,
+        "height": 250,
+        "stretch": [
+          64,
+          24,
+          492,
+          218
+        ],
+        "content": [
+          78,
+          36,
+          476,
+          206
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-tall-selected.png",
+          "dimensions": [
+            560,
+            250
+          ],
+          "mode": "RGBA",
+          "bytes": 2362,
+          "sha256": "30958feb92c86d6a50465c2c5db8005f929141459d2823e84a60081c74948cb6"
+        },
+        {
+          "file": "ui/art-001_ticket-tall-selected.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 381,
+          "sha256": "bfa3916976c0b88991d9f2c747070bb3dac406921665e547977d1a7bcd8bf782"
+        }
+      ],
+      "nativeSize": [
+        280,
+        125
+      ],
+      "outputSize": [
+        560,
+        250
+      ],
+      "bytes": 2743,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "selected",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "selected",
+        "image": "art-001_ticket-tall-selected.png",
+        "width": 560,
+        "height": 250,
+        "stretch": [
+          64,
+          24,
+          492,
+          218
+        ],
+        "content": [
+          78,
+          36,
+          476,
+          206
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-001",
+      "name": "订单票券整套",
+      "files": [
+        {
+          "file": "ui/art-001_ticket-tall-locked.png",
+          "dimensions": [
+            560,
+            250
+          ],
+          "mode": "RGBA",
+          "bytes": 1999,
+          "sha256": "e96776404a9301f343041dd2755311dbf2be9801d226548c23ec99fa32bf49c3"
+        },
+        {
+          "file": "ui/art-001_ticket-tall-locked.nine-patch.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 377,
+          "sha256": "e5c84477fb4d0884ce92b163d1cb9d46ba18cff30040bc810fd28c988ef5d056"
+        }
+      ],
+      "nativeSize": [
+        280,
+        125
+      ],
+      "outputSize": [
+        560,
+        250
+      ],
+      "bytes": 2376,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "state": "locked",
+      "source": "deterministic Pillow pixel drawing",
+      "ninePatch": {
+        "schemaVersion": 1,
+        "id": "ART-001",
+        "state": "locked",
+        "image": "art-001_ticket-tall-locked.png",
+        "width": 560,
+        "height": 250,
+        "stretch": [
+          64,
+          24,
+          492,
+          218
+        ],
+        "content": [
+          78,
+          36,
+          476,
+          206
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "textureFilter": "nearest",
+        "transparent": true
+      }
+    },
+    {
+      "id": "ART-002",
+      "name": "五档品级纹章",
+      "files": [
+        {
+          "file": "badges/art-002_badge-normal.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGBA",
+          "bytes": 552,
+          "sha256": "7a0e0af369b47b22e5caf7172843ae3f1f5f5af9302afcb14f1f15a1fde3809a"
+        }
+      ],
+      "nativeSize": [
+        64,
+        64
+      ],
+      "outputSize": [
+        128,
+        128
+      ],
+      "bytes": 552,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "tier": 1
+    },
+    {
+      "id": "ART-002",
+      "name": "五档品级纹章",
+      "files": [
+        {
+          "file": "badges/art-002_badge-fine.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGBA",
+          "bytes": 959,
+          "sha256": "2b4ba6aeca74ff8e65bf606c9a90a90e95fa2888b7cc50d8bf89a63ed0687e34"
+        }
+      ],
+      "nativeSize": [
+        64,
+        64
+      ],
+      "outputSize": [
+        128,
+        128
+      ],
+      "bytes": 959,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "tier": 2
+    },
+    {
+      "id": "ART-002",
+      "name": "五档品级纹章",
+      "files": [
+        {
+          "file": "badges/art-002_badge-rare.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGBA",
+          "bytes": 982,
+          "sha256": "2139673e7f905573eafa87140c70294715e6f7a68befe35f3dffd3e3738bda31"
+        }
+      ],
+      "nativeSize": [
+        64,
+        64
+      ],
+      "outputSize": [
+        128,
+        128
+      ],
+      "bytes": 982,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "tier": 3
+    },
+    {
+      "id": "ART-002",
+      "name": "五档品级纹章",
+      "files": [
+        {
+          "file": "badges/art-002_badge-epic.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGBA",
+          "bytes": 1116,
+          "sha256": "6c48c9b9f82ae0fa38e19875052de770a87839ea6c0ab123abc2fcc80f3c6685"
+        }
+      ],
+      "nativeSize": [
+        64,
+        64
+      ],
+      "outputSize": [
+        128,
+        128
+      ],
+      "bytes": 1116,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "tier": 4
+    },
+    {
+      "id": "ART-002",
+      "name": "五档品级纹章",
+      "files": [
+        {
+          "file": "badges/art-002_badge-mythic.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGBA",
+          "bytes": 1591,
+          "sha256": "aa5112d08b41fb62b85fe8717b6da5cee7ed2fb4df03a4372aa707b9074632e2"
+        }
+      ],
+      "nativeSize": [
+        64,
+        64
+      ],
+      "outputSize": [
+        128,
+        128
+      ],
+      "bytes": 1591,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "tier": 5
+    },
+    {
+      "id": "ART-003",
+      "name": "五件器物主视觉",
+      "files": [
+        {
+          "file": "wares/art-003_ware-denggou.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1495,
+          "sha256": "bc39018391e038741294f84c82adbde7acf2bba1774cfe93744bf0a3c6c2c475"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1495,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "灯钩"
+    },
+    {
+      "id": "ART-003",
+      "name": "五件器物主视觉",
+      "files": [
+        {
+          "file": "wares/art-003_ware-dengjia.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1451,
+          "sha256": "dcdabe59911ff0fe02021ec2c1a743295d6c0ccabd109b1ef1709c6d23df40ef"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1451,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "灯架"
+    },
+    {
+      "id": "ART-003",
+      "name": "五件器物主视觉",
+      "files": [
+        {
+          "file": "wares/art-003_ware-dengzhaotuo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1992,
+          "sha256": "f08b928b75c321721ef322cc64cfb3cf1cc95b8a2f85917b356caa5d40610017"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1992,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "灯罩托"
+    },
+    {
+      "id": "ART-003",
+      "name": "五件器物主视觉",
+      "files": [
+        {
+          "file": "wares/art-003_ware-lihua.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1720,
+          "sha256": "c829c8dd865f1aab63e1a8ec5c6a5bc4b322516aaffeb0b663dcb2c365f244b5"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1720,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "犁铧"
+    },
+    {
+      "id": "ART-003",
+      "name": "五件器物主视觉",
+      "files": [
+        {
+          "file": "wares/art-003_ware-xiaotongzhong.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1646,
+          "sha256": "73822c98bc34d0c9efa92d4413c5e1ed682a6e7e777642ad69df1913c807bb0c"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1646,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "小铜钟"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-cui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2381,
+          "sha256": "457dc3617eb225565f192999a5381f924e40d4bea955080152cc78b8b40f4ea8"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2381,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "cui"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-tie.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2249,
+          "sha256": "b21c890b6db14a486fefebdcbfe550c9abb1999e25d98de2ac9b65497d054e1a"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2249,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "tie"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-monastery.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1786,
+          "sha256": "980e7c55fcbb642b32d153e86b6e40c676ed74b5b2aa04b19f469387820195cf"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1786,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "monastery"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-alu.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2023,
+          "sha256": "e1c14210e7a9958338413e8af6139e84f957d8ef7f18a3681610f768686ace1b"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2023,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "alu"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-tongbo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1958,
+          "sha256": "c3f7a7681d7c37d1332d68183e627c1458aa41e2b8c9d2b57915f6e3657897e0"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1958,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "tongbo"
+    },
+    {
+      "id": "ART-004",
+      "name": "P0 顾客头像",
+      "files": [
+        {
+          "file": "customers/art-004_customer-zhishi.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2082,
+          "sha256": "b3c3d70d896c21682beee6a15e4a2639b50a1e35218c8b238a83b33fc451c922"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2082,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "zhishi"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laokan-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1853,
+          "sha256": "706efa6c33aac7a57bba9344c6adad98562b72ba6b6b0ab4ce944757b2ea5ad2"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1853,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laokan",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laokan-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1902,
+          "sha256": "e91fe8bb7729f949a89ce56d386cea25d1f5ddf5b687c99784ecfaa10d929d4b"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1902,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laokan",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laokan-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1924,
+          "sha256": "2366248e0069cfa30120170e28f93dadefe67bc48e52b95d403f0507f8e7d302"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1924,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laokan",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-dingjiu-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1959,
+          "sha256": "dba397fc12dcd0e0fb29d532bc828ab475b6f9e68da9980c448dcc4ffb47fcef"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1959,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "dingjiu",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-dingjiu-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2013,
+          "sha256": "413e828d03ec03687624a4d3197dd463cc9bca833d26b7afa25e09003aae2f2d"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2013,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "dingjiu",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-dingjiu-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2027,
+          "sha256": "17668810f48a6972ea5dc6e2c188f21a943518d7a2cb7fe7108b84277ec18d0e"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2027,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "dingjiu",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-suer-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2021,
+          "sha256": "dc72cd4b86e1bdb6a10df68e40324e3e026fdfb19a1a5add837bcd2f6ca9f3fd"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2021,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "suer",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-suer-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2075,
+          "sha256": "2caa58ad35e11c0cf03a2e0c0a7ff9e5c3d2737fbd0027496a0a1dadd8e7bb10"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2075,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "suer",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-suer-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2090,
+          "sha256": "2ad3448f7c872e592521829d8b221428aa9bbb6f127b6856e851a9ee0044195e"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2090,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "suer",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-liuxianzi-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1981,
+          "sha256": "97e091968b5a1e079af99a591688747a3b6acd0d2a98bdca73e1a12cf9baef33"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1981,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "liuxianzi",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-liuxianzi-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2037,
+          "sha256": "761e525090b0bd461b9d0bd023cf55a0633defbad05bb90e81b860e3558a68e4"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2037,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "liuxianzi",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-liuxianzi-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2051,
+          "sha256": "3dc9433462565ce2c93ea6163e47b2bea32b654b23ca193c3c8609a04f612a0a"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2051,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "liuxianzi",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laoguan-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1848,
+          "sha256": "6b06029c61298a825558f85bd9765ee28246a44216847648c1bb754bd9dc128b"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1848,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laoguan",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laoguan-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1896,
+          "sha256": "849ce4ad0873d08792308fd8d269cc88a38289723c9126b83376f289a1921a5b"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1896,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laoguan",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-laoguan-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1918,
+          "sha256": "16c4132cab7443df7ded2775142a32fc4d79c3274391460b645e9aebb27287f4"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1918,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "laoguan",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-cui-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2381,
+          "sha256": "457dc3617eb225565f192999a5381f924e40d4bea955080152cc78b8b40f4ea8"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2381,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "cui",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-cui-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2439,
+          "sha256": "4ce7e02259576d91fb7e08174655b188d8011d7fb5ad82b6217e0d1b90f2fdba"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2439,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "cui",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-cui-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2435,
+          "sha256": "d8ae61badc1ad12924bde24e9fbf05614d8d5191e420611913d04d94f174b336"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2435,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "cui",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-alu-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2023,
+          "sha256": "e1c14210e7a9958338413e8af6139e84f957d8ef7f18a3681610f768686ace1b"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2023,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "alu",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-alu-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2079,
+          "sha256": "b64e8c26cdc383020287a452546a7f7401eaeec622cd458e5040338336c19029"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2079,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "alu",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-alu-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2092,
+          "sha256": "ebc656440759828ef44db5577f633e3f24ca13d6a51d4b4af20a26ab9da502f2"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2092,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "alu",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-tongbo-neutral.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1958,
+          "sha256": "c3f7a7681d7c37d1332d68183e627c1458aa41e2b8c9d2b57915f6e3657897e0"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1958,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "tongbo",
+      "expression": "neutral"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-tongbo-happy.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2009,
+          "sha256": "b9acaa729eeb3259d9001e3e06f9f3f15337e6e4820d3e64f1dbbbf5c8ed3b27"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2009,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "tongbo",
+      "expression": "happy"
+    },
+    {
+      "id": "ART-017",
+      "name": "额外顾客头像",
+      "files": [
+        {
+          "file": "customers-extra/art-017_customer-tongbo-worried.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 2027,
+          "sha256": "a2dec80b605eb7ae61b24c32d6b08ca16e4b45682f0522f185d20327d9ebffcc"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 2027,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "customerId": "tongbo",
+      "expression": "worried"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-bell-phase1.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3698,
+          "sha256": "1ab5cc049e556de1c0216a5ec9eba03ae567d09ba2135ce37db9bee30fcc343e"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3698,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 1,
+      "layer": "bell"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-core-phase1.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4205,
+          "sha256": "2418a384e8069c7f5328ea0d9890638fd66dac0ea0c49fe07d9e8dbcfd9bf8fb"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4205,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 1,
+      "layer": "core"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-shield-phase1.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4117,
+          "sha256": "c6dde0a8357b3701b5877f54d4a348a0da94e258705b5893ffadab1dcc019dce"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4117,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 1,
+      "layer": "shield"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-bell-phase2.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4390,
+          "sha256": "5b901b86caedda34b30e4c0081813e7a85c52b09c3e1a82f52aea569e0cf28cc"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4390,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 2,
+      "layer": "bell"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-core-phase2.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4478,
+          "sha256": "80f6a5fe08d8102386dd105009a8c07b597aa658c41942e2490de033379baa1f"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4478,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 2,
+      "layer": "core"
+    },
+    {
+      "id": "ART-007",
+      "name": "铜钟 Boss 主视觉",
+      "files": [
+        {
+          "file": "boss/art-007_boss-shield-phase2.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4676,
+          "sha256": "66159bf81e2070145eb9f800f8f6e322773c5433569c985440f91c3a3807ddba"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4676,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "phase": 2,
+      "layer": "shield"
+    },
+    {
+      "id": "ART-008",
+      "name": "四件炉具插图",
+      "files": [
+        {
+          "file": "tools/art-008_tool-fenguangchui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1818,
+          "sha256": "7d08ec742606e33b602fda110d0f9ad3bbb6dd470a3eb0a3fe143a95644e2497"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1818,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "分光锤"
+    },
+    {
+      "id": "ART-008",
+      "name": "四件炉具插图",
+      "files": [
+        {
+          "file": "tools/art-008_tool-cuojinzhan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1704,
+          "sha256": "e65468060e846015361bc8336a4bf40bca653d38d0d48fbbf68f8d2dd3a4bf37"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1704,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "错金錾"
+    },
+    {
+      "id": "ART-008",
+      "name": "四件炉具插图",
+      "files": [
+        {
+          "file": "tools/art-008_tool-guanmo.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1449,
+          "sha256": "63029fc9f06a9fcca12c6428afaa829621affda71d8f4f7bed0ff486d0fc6952"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1449,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "官模"
+    },
+    {
+      "id": "ART-008",
+      "name": "四件炉具插图",
+      "files": [
+        {
+          "file": "tools/art-008_tool-fengxiang.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1669,
+          "sha256": "6beee378b9821f412f8900e63187bf623aed42ba67e734cecfb33bde30f869dd"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1669,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "风箱"
+    },
+    {
+      "id": "ART-009",
+      "name": "四张改炉卡插图",
+      "files": [
+        {
+          "file": "cards/art-009_card-tiantan.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1423,
+          "sha256": "326d06356f2610f80ba768ca2992829057967097572e6fe8f9132d760458ef02"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1423,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "添一把炭"
+    },
+    {
+      "id": "ART-009",
+      "name": "四张改炉卡插图",
+      "files": [
+        {
+          "file": "cards/art-009_card-huanshui.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1605,
+          "sha256": "b06b01f911629dd6b9a9905975349e655034fe1684bd4c458ac3f48d6a7048ca"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1605,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "换一勺水"
+    },
+    {
+      "id": "ART-009",
+      "name": "四张改炉卡插图",
+      "files": [
+        {
+          "file": "cards/art-009_card-fenglu.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1348,
+          "sha256": "b996e89d854831a7bd77bf720b767a9d94df95e5450eb93468b354cdb29f8513"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1348,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "封这一炉"
+    },
+    {
+      "id": "ART-009",
+      "name": "四张改炉卡插图",
+      "files": [
+        {
+          "file": "cards/art-009_card-qingbangshou.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1836,
+          "sha256": "69d662ff7ecb1e038b4c62412b712d976e00c1a6052b93f40e296e3d2b9f3255"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1836,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "请帮手"
+    },
+    {
+      "id": "ART-010",
+      "name": "出炉成功插画",
+      "files": [
+        {
+          "file": "results/art-010_result-success.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4800,
+          "sha256": "a52ad6ef99f31e3248b9370309c746dab0091173568dae94796b7489a4ec56e6"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4800,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing"
+    },
+    {
+      "id": "ART-011",
+      "name": "回炉失败插画",
+      "files": [
+        {
+          "file": "results/art-011_result-fail.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4078,
+          "sha256": "397903682a7ed5f3a149f65bb857f71cd102441bcd61725bb5698e7794cedec5"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4078,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing"
+    },
+    {
+      "id": "ART-012",
+      "name": "玩法说明分步插图",
+      "files": [
+        {
+          "file": "tutorial/art-012_tutorial-drag.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1247,
+          "sha256": "a362977d623fb3b689a13583543c32705308e15226b4761bcb20087aba92dce7"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1247,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "拖钳"
+    },
+    {
+      "id": "ART-012",
+      "name": "玩法说明分步插图",
+      "files": [
+        {
+          "file": "tutorial/art-012_tutorial-core.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1670,
+          "sha256": "1d7400d58b58a2aa683ded9f7a0f3759386e2e83356e82d68481fbcdb83829a1"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1670,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "击核心"
+    },
+    {
+      "id": "ART-012",
+      "name": "玩法说明分步插图",
+      "files": [
+        {
+          "file": "tutorial/art-012_tutorial-cards.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1177,
+          "sha256": "4e280ff55890f14210a1c41393c64061d02e5cac09cc0cddafb295282c9268d2"
+        }
+      ],
+      "nativeSize": [
+        128,
+        128
+      ],
+      "outputSize": [
+        256,
+        256
+      ],
+      "bytes": 1177,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "选卡"
+    },
+    {
+      "id": "ART-013",
+      "name": "官模砖阵缩略图",
+      "files": [
+        {
+          "file": "layouts/art-013_layout-wall.png",
+          "dimensions": [
+            256,
+            160
+          ],
+          "mode": "RGBA",
+          "bytes": 787,
+          "sha256": "6cecfbad6f77a533e52f0930d74afb2f13f0006e6419f2a13c5caec87cedabd5"
+        }
+      ],
+      "nativeSize": [
+        128,
+        80
+      ],
+      "outputSize": [
+        256,
+        160
+      ],
+      "bytes": 787,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "墙"
+    },
+    {
+      "id": "ART-013",
+      "name": "官模砖阵缩略图",
+      "files": [
+        {
+          "file": "layouts/art-013_layout-gate.png",
+          "dimensions": [
+            256,
+            160
+          ],
+          "mode": "RGBA",
+          "bytes": 870,
+          "sha256": "4c830c43f669255e4dcdf8074d81ef81485a48fe946316517d27c79ce8e6c01c"
+        }
+      ],
+      "nativeSize": [
+        128,
+        80
+      ],
+      "outputSize": [
+        256,
+        160
+      ],
+      "bytes": 870,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "门"
+    },
+    {
+      "id": "ART-013",
+      "name": "官模砖阵缩略图",
+      "files": [
+        {
+          "file": "layouts/art-013_layout-spiral.png",
+          "dimensions": [
+            256,
+            160
+          ],
+          "mode": "RGBA",
+          "bytes": 816,
+          "sha256": "630ffc1bff2471ab76a2e238521d5f28658bf3188783bd4aae2e1839144a0d9f"
+        }
+      ],
+      "nativeSize": [
+        128,
+        80
+      ],
+      "outputSize": [
+        256,
+        160
+      ],
+      "bytes": 816,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "旋"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-denggou-ware.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3407,
+          "sha256": "ad5997c22ffcd31bd00734101517e4a3db30d22085f6879b56f83c8627990997"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3407,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "denggou",
+      "layer": "ware"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-denggou-fire-full.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4213,
+          "sha256": "b72ced81f4c9f0827de8fba667d44d8ceb4f2b07dad185758c67316f5b89e5e7"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "denggou",
+      "layer": "fire-full"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-denggou-fire-shallow.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3817,
+          "sha256": "ec261c68523921a7ed0747e78df11d672c2170c5e56b974e93d5552c8689cfa4"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3817,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "denggou",
+      "layer": "fire-shallow"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengjia-ware.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3227,
+          "sha256": "959d3bb0d9365e53af7cb02701d479f6b9bf2d6e97a274bcce8e8b841881fd02"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3227,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengjia",
+      "layer": "ware"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengjia-fire-full.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4213,
+          "sha256": "b72ced81f4c9f0827de8fba667d44d8ceb4f2b07dad185758c67316f5b89e5e7"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengjia",
+      "layer": "fire-full"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengjia-fire-shallow.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3817,
+          "sha256": "ec261c68523921a7ed0747e78df11d672c2170c5e56b974e93d5552c8689cfa4"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3817,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengjia",
+      "layer": "fire-shallow"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengzhaotuo-ware.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3964,
+          "sha256": "89ec42951b1f22875512255210ae1c74d2edd252c8cefd9285b375fc05fe6a8f"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3964,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengzhaotuo",
+      "layer": "ware"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengzhaotuo-fire-full.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4213,
+          "sha256": "b72ced81f4c9f0827de8fba667d44d8ceb4f2b07dad185758c67316f5b89e5e7"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengzhaotuo",
+      "layer": "fire-full"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-dengzhaotuo-fire-shallow.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3817,
+          "sha256": "ec261c68523921a7ed0747e78df11d672c2170c5e56b974e93d5552c8689cfa4"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3817,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "dengzhaotuo",
+      "layer": "fire-shallow"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-lihua-ware.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3911,
+          "sha256": "d37b62a8bb10e37a2d1c2bb060cb846fcc4e361a12a630fd671a94b8c7a9e98c"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3911,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "lihua",
+      "layer": "ware"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-lihua-fire-full.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4213,
+          "sha256": "b72ced81f4c9f0827de8fba667d44d8ceb4f2b07dad185758c67316f5b89e5e7"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "lihua",
+      "layer": "fire-full"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-lihua-fire-shallow.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3817,
+          "sha256": "ec261c68523921a7ed0747e78df11d672c2170c5e56b974e93d5552c8689cfa4"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3817,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "lihua",
+      "layer": "fire-shallow"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-xiaotongzhong-ware.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3611,
+          "sha256": "5dfd0b81ad24c53850c783ebed37e62da8f35be2aa0e1cc66f44d9061a0e078b"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3611,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "xiaotongzhong",
+      "layer": "ware"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-xiaotongzhong-fire-full.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 4213,
+          "sha256": "b72ced81f4c9f0827de8fba667d44d8ceb4f2b07dad185758c67316f5b89e5e7"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 4213,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "xiaotongzhong",
+      "layer": "fire-full"
+    },
+    {
+      "id": "ART-014",
+      "name": "图鉴器物详情大图",
+      "files": [
+        {
+          "file": "codex/art-014_codex-xiaotongzhong-fire-shallow.png",
+          "dimensions": [
+            512,
+            512
+          ],
+          "mode": "RGBA",
+          "bytes": 3817,
+          "sha256": "ec261c68523921a7ed0747e78df11d672c2170c5e56b974e93d5552c8689cfa4"
+        }
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "outputSize": [
+        512,
+        512
+      ],
+      "bytes": 3817,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "artifactId": "xiaotongzhong",
+      "layer": "fire-shallow"
+    },
+    {
+      "id": "ART-015",
+      "name": "分享成绩卡模板",
+      "files": [
+        {
+          "file": "share/art-015_share-template.png",
+          "dimensions": [
+            750,
+            1000
+          ],
+          "mode": "RGBA",
+          "bytes": 9538,
+          "sha256": "7c3eff5424e1201c0f748ce2a8a1a146a35e1d333bb0da7aa29e01db496897af"
+        },
+        {
+          "file": "share/art-015_share-template.layout.json",
+          "dimensions": null,
+          "mode": null,
+          "bytes": 527,
+          "sha256": "f5804aed1485b130b10fa30627b85b0842deea53abe7f6c8bc0630f2ff9a03be"
+        }
+      ],
+      "nativeSize": [
+        375,
+        500
+      ],
+      "outputSize": [
+        750,
+        1000
+      ],
+      "bytes": 10065,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing"
+    },
+    {
+      "id": "ART-016",
+      "name": "白热专属边缘光效",
+      "files": [
+        {
+          "file": "effects/art-016_whitehot-edge.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "mode": "RGBA",
+          "bytes": 33663,
+          "sha256": "c20fea68ace0675d8422af42992abe1acacc52dfc29ebc2ca36023cde78c4824"
+        }
+      ],
+      "nativeSize": [
+        360,
+        640
+      ],
+      "outputSize": [
+        720,
+        1280
+      ],
+      "bytes": 33663,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing"
+    },
+    {
+      "id": "ART-018",
+      "name": "炉具皮肤预览",
+      "files": [
+        {
+          "file": "skins/art-018_skin-ember.png",
+          "dimensions": [
+            512,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1736,
+          "sha256": "a58c35a1b2e94bb75b8069f9202435f880d406880eaf86493b3f26e65b60c5b8"
+        }
+      ],
+      "nativeSize": [
+        256,
+        128
+      ],
+      "outputSize": [
+        512,
+        256
+      ],
+      "bytes": 1736,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "余火纹"
+    },
+    {
+      "id": "ART-018",
+      "name": "炉具皮肤预览",
+      "files": [
+        {
+          "file": "skins/art-018_skin-gold.png",
+          "dimensions": [
+            512,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1568,
+          "sha256": "6bfa4a3c554c5f3ae86cc400c1b41ddb08344e88f86ebe390aef257b4eb3a9e6"
+        }
+      ],
+      "nativeSize": [
+        256,
+        128
+      ],
+      "outputSize": [
+        512,
+        256
+      ],
+      "bytes": 1568,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "流金"
+    },
+    {
+      "id": "ART-018",
+      "name": "炉具皮肤预览",
+      "files": [
+        {
+          "file": "skins/art-018_skin-heart.png",
+          "dimensions": [
+            512,
+            256
+          ],
+          "mode": "RGBA",
+          "bytes": 1731,
+          "sha256": "8b5529267a8c36e98083b90a3ae758a2652df1b798e71cb82f13b86b59906d52"
+        }
+      ],
+      "nativeSize": [
+        256,
+        128
+      ],
+      "outputSize": [
+        512,
+        256
+      ],
+      "bytes": 1731,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "不熄炉心"
+    },
+    {
+      "id": "ART-019",
+      "name": "章节完成横幅",
+      "files": [
+        {
+          "file": "banners/art-019_banner-chapter.png",
+          "dimensions": [
+            720,
+            240
+          ],
+          "mode": "RGBA",
+          "bytes": 2976,
+          "sha256": "1940d450e2862d18dba5bf644df287b7cc29c304cd46af0d2c0d28df25a1f0fd"
+        }
+      ],
+      "nativeSize": [
+        360,
+        120
+      ],
+      "outputSize": [
+        720,
+        240
+      ],
+      "bytes": 2976,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "首章完成"
+    },
+    {
+      "id": "ART-019",
+      "name": "章节完成横幅",
+      "files": [
+        {
+          "file": "banners/art-019_banner-lamps.png",
+          "dimensions": [
+            720,
+            240
+          ],
+          "mode": "RGBA",
+          "bytes": 2858,
+          "sha256": "cd9d71fe28e372dcb377100bdb18dc0e8391fd13b22536b4b657d17007c00a1a"
+        }
+      ],
+      "nativeSize": [
+        360,
+        120
+      ],
+      "outputSize": [
+        720,
+        240
+      ],
+      "bytes": 2858,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "deterministic Pillow pixel drawing",
+      "label": "灯器集齐"
+    },
+    {
+      "id": "ART-005",
+      "name": "铺子场景关键帧",
+      "files": [
+        {
+          "file": "backgrounds/art-005-shop-native.png",
+          "dimensions": [
+            360,
+            640
+          ],
+          "mode": "RGB",
+          "bytes": 203283,
+          "sha256": "286d5bc1d94d1908bbd11a6f01f70d352bba9fc9b6b29104877da15d239c12da"
+        },
+        {
+          "file": "backgrounds/art-005-shop-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "mode": "RGB",
+          "bytes": 246523,
+          "sha256": "10b81851f398d4b32fe807b53f63ce9223ab5a4cc71d40a9f1e504ddb2f43e1e"
+        },
+        {
+          "file": "backgrounds/art-005-shop-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "mode": "RGB",
+          "bytes": 203773,
+          "sha256": "c53c462de1ebbc3e3883f6a04008439b1918bcf1b67857a02d9fad6ad1e50267"
+        }
+      ],
+      "nativeSize": [
+        360,
+        640
+      ],
+      "outputSize": [
+        720,
+        1280
+      ],
+      "bytes": 653579,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "sensenova-u1.6-lite + 96-color pixel normalization + wordless mark cleanup",
+      "provenance": {
+        "method": "sensenova-u1.6-lite + 96-color pixel normalization + wordless mark cleanup",
+        "source": "scenes/art-005-shop/source/native-pixel.png",
+        "seed": 20261203005,
+        "model": "sensenova-u1.6-lite",
+        "generationSucceeded": true,
+        "cleanup": "two pseudo-writing strips replaced with wordless furnace marks; raw retained"
+      }
+    },
+    {
+      "id": "ART-006",
+      "name": "战斗场景关键帧",
+      "files": [
+        {
+          "file": "backgrounds/art-006-battle-native.png",
+          "dimensions": [
+            360,
+            640
+          ],
+          "mode": "RGB",
+          "bytes": 148651,
+          "sha256": "687135804698501893108ed990173996991fadafd440aa3b333bb0b7fe97c8a1"
+        },
+        {
+          "file": "backgrounds/art-006-battle-720x1280.png",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "mode": "RGB",
+          "bytes": 185380,
+          "sha256": "1150e2b6f6a50a019c710e20f2aec262e15bd98e9f1d8c235c862c872afb2db7"
+        },
+        {
+          "file": "backgrounds/art-006-battle-720x1280.jpg",
+          "dimensions": [
+            720,
+            1280
+          ],
+          "mode": "RGB",
+          "bytes": 157769,
+          "sha256": "d24543eff2a99066e8a892c4c7f359d9380b402e03a31c392973c64c8a9aac83"
+        }
+      ],
+      "nativeSize": [
+        360,
+        640
+      ],
+      "outputSize": [
+        720,
+        1280
+      ],
+      "bytes": 491800,
+      "author": "项目内部 AI 协作生成",
+      "license": "项目原创；LicenseRef-FurnaceFire-Original",
+      "source": "sensenova-u1.6-lite + 96-color pixel normalization",
+      "provenance": {
+        "method": "sensenova-u1.6-lite + 96-color pixel normalization",
+        "source": "scenes/art-006-battle/source/native-pixel.png",
+        "seed": 20261203006,
+        "model": "sensenova-u1.6-lite",
+        "generationSucceeded": true
+      }
+    }
+  ],
+  "contactSheets": [
+    "previews/contact-sheet-ui.png",
+    "previews/contact-sheet-content.png",
+    "previews/contact-sheet-customers.png",
+    "previews/contact-sheet-results.png",
+    "previews/contact-sheet-scenes.png",
+    "previews/contact-sheet-sizes.png"
+  ],
+  "contactSheetRecords": [
+    {
+      "file": "previews/contact-sheet-ui.png",
+      "dimensions": [
+        1460,
+        930
+      ],
+      "mode": "RGB",
+      "bytes": 51843,
+      "sha256": "4391a87ff195359361ea0a081a6b1bce52fe218c34c94c37a900d91ea6b2dae5"
+    },
+    {
+      "file": "previews/contact-sheet-content.png",
+      "dimensions": [
+        1460,
+        2330
+      ],
+      "mode": "RGB",
+      "bytes": 141005,
+      "sha256": "5ae580433008645d7b749307e1742fcacceb38dc9e0abeb4f5ad619eb0c61a9e"
+    },
+    {
+      "file": "previews/contact-sheet-customers.png",
+      "dimensions": [
+        1460,
+        1490
+      ],
+      "mode": "RGB",
+      "bytes": 78979,
+      "sha256": "bdbe44f924349b860dc3d1595775420b551a61cf5fe477e8f238ef7dd751e9d8"
+    },
+    {
+      "file": "previews/contact-sheet-results.png",
+      "dimensions": [
+        1460,
+        370
+      ],
+      "mode": "RGB",
+      "bytes": 35161,
+      "sha256": "29892e22c72f4a173de4ca8c5fc0f2adbd16356324e33dff642109be44cd6ba0"
+    },
+    {
+      "file": "previews/contact-sheet-scenes.png",
+      "dimensions": [
+        740,
+        610
+      ],
+      "mode": "RGB",
+      "bytes": 261178,
+      "sha256": "ce4a6d497940e401e8699b7d29c0d7ff80a9d441548f2eebe6ba64db54879209"
+    },
+    {
+      "file": "previews/contact-sheet-sizes.png",
+      "dimensions": [
+        620,
+        4150
+      ],
+      "mode": "RGB",
+      "bytes": 154363,
+      "sha256": "e0f7ff127e9e36fc2cc64da8cde4ccada4272c0cc781226e954c02a2dbf90e65"
+    }
+  ],
+  "art020": {
+    "id": "ART-020",
+    "status": "existing-assets-reused",
+    "audioFiles": 20,
+    "fontFiles": 2,
+    "textChineseCharacters": 466,
+    "note": "本批次不新增音频或字体；接入新文案后仍需重新子集化并做真机音频中断恢复测试。",
+    "files": [
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F01_碰撞_金属短击_木柄闷响.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F02_料砖_砂砾爆裂.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F03_夹灰_低频灰石开裂.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F04_火眼_吸气明亮爆点.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F05_回弹_弹簧金属嗡鸣.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F06_核心受击_铜钟共振.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F07_核心击破_铜钟炉火.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F08_白热超载_炉火上升.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F09_UI_轻木击纸张.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F10_战斗BGM_轻打击古风五声.mp3",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F01_碰撞_金属短击_木柄闷响.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F02_料砖_砂砾爆裂.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F03_夹灰_低频灰石开裂.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F04_火眼_吸气明亮爆点.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F05_回弹_弹簧金属嗡鸣.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F06_核心受击_铜钟共振.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F07_核心击破_铜钟炉火.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F08_白热超载_炉火上升.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F09_UI_轻木击纸张.wav",
+      "assets-source/furnace-fire/assets/v0.5/audio/v05_F10_战斗BGM_轻打击古风五声.wav",
+      "assets-source/furnace-fire/assets/v0.5/fonts/NotoSansSC-Subset-Regular.otf",
+      "assets-source/furnace-fire/assets/v0.5/fonts/NotoSerifSC-Subset-Bold.otf"
+    ]
+  },
+  "validation": "validation.json",
+  "engineReady": "engine-ready-manifest.json"
+}

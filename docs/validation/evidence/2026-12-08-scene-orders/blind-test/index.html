@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>炉火不熄 · 5 人盲测</title>
+  <style>
+    :root { color-scheme: light; --ink: #2c2520; --muted: #6f6255; --paper: #fff8ec; --panel: #fffdf7; --line: #dfcdb2; --accent: #b94e3b; --teal: #2f9e8f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif; }
+    main { width: min(920px, 100%); margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 { margin: 28px 0 12px; font-size: 22px; color: var(--accent); }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 14px 0; box-shadow: 0 8px 24px rgba(74,48,28,.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--ink); font: inherit; }
+    textarea { min-height: 84px; resize: vertical; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 16px; margin-top: 8px; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; }
+    .check input { width: auto; margin-top: 6px; }
+    button { border: 0; border-radius: 12px; padding: 12px 18px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    button.secondary { background: var(--teal); }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .metric { background: #f7ecd9; border-radius: 14px; padding: 14px; }
+    .metric strong { display: block; font-size: 28px; color: var(--accent); }
+    .pass { color: #246b4f; font-weight: 700; }
+    .fail { color: #a33b2f; font-weight: 700; }
+    a { color: var(--teal); }
+    @media (max-width: 520px) { h1 { font-size: 26px; } .card { padding: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>炉火不熄 · 5 人盲测</h1>
+  <p class="muted">版本：v0.1.0-rc.10-scene-orders-final。请使用手机竖屏体验，不要阅读开发文档。</p>
+  <p><a href="https://t.zijieimg.com/i4NSebK7/" target="_blank" rel="noopener">打开真机预览</a></p>
+
+  <div class="card">
+    <strong>测试流程</strong>
+    <ol>
+      <li>完成首次短引导，进入灯市街。</li>
+      <li>选择第 1 单“灯钩”，开炉后至少游玩 90 秒。</li>
+      <li>尝试接住余火球、击破核心；失败后点“立即重打”。</li>
+      <li>回答下方问题。每台设备由一位测试者独立填写。</li>
+    </ol>
+    <p class="muted">通过标准：至少 4/5 能全程追踪余火球；至少 4/5 不眼晕；无人出现明显眩晕或恶心。</p>
+  </div>
+
+  <h2>汇总</h2>
+  <div class="summary" id="summary"></div>
+
+  <div id="forms"></div>
+
+  <div class="card">
+    <button id="export">导出 CSV</button>
+    <button class="secondary" id="clear">清空本机结果</button>
+    <p class="muted">结果只保存在当前浏览器本机，不会上传。导出后请把 CSV 发给项目负责人。</p>
+  </div>
+</main>
+<script>
+  const KEY = "furnace-fire-blind-test-v1";
+  const participants = ["P1", "P2", "P3", "P4", "P5"];
+  const fields = ["device", "track", "strain", "dizzy", "core", "bricks", "failure", "next", "retry", "comfort", "notes"];
+  const state = load();
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderSummary(); }
+  function field(id, label, type = "text", options = []) {
+    const value = state[id]?.[label] || "";
+    if (type === "textarea") return `<label>${label}<textarea data-id="${id}" data-field="${label}">${escapeHtml(value)}</textarea></label>`;
+    if (type === "select") return `<label>${label}<select data-id="${id}" data-field="${label}">${options.map(o => `<option ${value === o ? "selected" : ""}>${o}</option>`).join("")}</select></label>`;
+    return `<label>${label}<input data-id="${id}" data-field="${label}" value="${escapeHtml(value)}"></label>`;
+  }
+  function check(id, label) {
+    return `<label class="check"><input type="checkbox" data-id="${id}" data-field="${label}" ${state[id]?.[label] ? "checked" : ""}><span>${label}</span></label>`;
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function renderForms() {
+    document.getElementById("forms").innerHTML = participants.map(id => `
+      <section class="card">
+        <h2>${id}</h2>
+        <div class="grid">
+          ${field(id, "device", "text")}
+          ${field(id, "strain", "select", ["0", "1", "2", "3", "4", "5"])}
+        </div>
+        <label>眼晕程度：0 = 无，5 = 非常明显</label>
+        <div class="checks">
+          ${check(id, "track")}
+          ${check(id, "dizzy")}
+          ${check(id, "core")}
+          ${check(id, "bricks")}
+          ${check(id, "failure")}
+          ${check(id, "next")}
+          ${check(id, "retry")}
+          ${check(id, "comfort")}
+        </div>
+        ${field(id, "notes", "textarea")}
+      </section>`).join("");
+    document.querySelectorAll("[data-id]").forEach(el => {
+      el.addEventListener("input", () => {
+        const id = el.dataset.id;
+        const name = el.dataset.field;
+        state[id] ||= {};
+        state[id][name] = el.type === "checkbox" ? el.checked : el.value;
+        save();
+      });
+    });
+  }
+  function renderSummary() {
+    const answered = participants.filter(id => state[id] && Object.keys(state[id]).length > 0);
+    const track = answered.filter(id => state[id].track).length;
+    const dizzy = answered.filter(id => state[id].dizzy).length;
+    const strains = answered.map(id => Number(state[id].strain)).filter(Number.isFinite);
+    const avg = strains.length ? (strains.reduce((a,b) => a+b, 0) / strains.length).toFixed(1) : "-";
+    const pass = answered.length === 5 && track >= 4 && dizzy >= 4;
+    document.getElementById("summary").innerHTML = `
+      <div class="metric"><strong>${answered.length}/5</strong>已完成</div>
+      <div class="metric"><strong>${track}/5</strong>能追踪余火球</div>
+      <div class="metric"><strong>${dizzy}/5</strong>不眼晕</div>
+      <div class="metric"><strong>${avg}</strong>平均眼晕程度</div>
+      <div class="metric"><strong class="${pass ? "pass" : "fail"}">${answered.length < 5 ? "待完成" : pass ? "通过" : "未通过"}</strong>舒适度判定</div>`;
+  }
+  document.getElementById("export").addEventListener("click", () => {
+    const header = ["participant", ...fields];
+    const rows = participants.map(id => [id, ...fields.map(name => {
+      const value = state[id]?.[name];
+      if (typeof value === "boolean") return value ? "是" : "否";
+      return value ?? "";
+    })]);
+    const csv = [header, ...rows].map(row => row.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob(["\ufeff" + csv], {type: "text/csv;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "furnace-fire-blind-test.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    if (!confirm("确定清空本机 5 人盲测结果？")) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  });
+  renderForms();
+  renderSummary();
+</script>
+</body>
+</html>

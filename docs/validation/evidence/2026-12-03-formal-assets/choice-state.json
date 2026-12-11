@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.simulate(119,true,false,false);return JSON.stringify({state:a.getState().state,offered:a.getState().offeredCardIds,width:a.getRenderState().paddleWidth});})() success",
+    "returnValue": "{\"state\":\"Choice\",\"offered\":[\"add-coal\",\"change-water\",\"seal-furnace\"],\"width\":192}"
+  }
+}

@@ -1,0 +1,1865 @@
+{
+  "ok": true,
+  "mainFileCount": 127,
+  "copyFileCount": 127,
+  "missingInCopy": [],
+  "extraInCopy": [],
+  "hashMismatches": [],
+  "engineReadyFileCount": 94,
+  "engineReadyBytes": 1046201,
+  "engineErrors": [],
+  "ninePatchPairs": [
+    {
+      "image": "ui/art-001_ticket-wide-normal.png",
+      "json": "ui/art-001_ticket-wide-normal.nine-patch.json",
+      "ok": true
+    },
+    {
+      "image": "ui/art-001_ticket-wide-selected.png",
+      "json": "ui/art-001_ticket-wide-selected.nine-patch.json",
+      "ok": true
+    },
+    {
+      "image": "ui/art-001_ticket-wide-locked.png",
+      "json": "ui/art-001_ticket-wide-locked.nine-patch.json",
+      "ok": true
+    },
+    {
+      "image": "ui/art-001_ticket-tall-normal.png",
+      "json": "ui/art-001_ticket-tall-normal.nine-patch.json",
+      "ok": true
+    },
+    {
+      "image": "ui/art-001_ticket-tall-selected.png",
+      "json": "ui/art-001_ticket-tall-selected.nine-patch.json",
+      "ok": true
+    },
+    {
+      "image": "ui/art-001_ticket-tall-locked.png",
+      "json": "ui/art-001_ticket-tall-locked.nine-patch.json",
+      "ok": true
+    }
+  ],
+  "images": [
+    {
+      "file": "ui/art-001_ticket-wide-normal.png",
+      "dimensions": [
+        640,
+        170
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        2,
+        2,
+        640,
+        168
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui/art-001_ticket-wide-selected.png",
+      "dimensions": [
+        640,
+        170
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        2,
+        2,
+        640,
+        168
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui/art-001_ticket-wide-locked.png",
+      "dimensions": [
+        640,
+        170
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        2,
+        2,
+        640,
+        168
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui/art-001_ticket-tall-normal.png",
+      "dimensions": [
+        560,
+        250
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        2,
+        560,
+        248
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui/art-001_ticket-tall-selected.png",
+      "dimensions": [
+        560,
+        250
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        2,
+        560,
+        248
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui/art-001_ticket-tall-locked.png",
+      "dimensions": [
+        560,
+        250
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        2,
+        560,
+        248
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "badges/art-002_badge-normal.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        18,
+        22,
+        112,
+        112
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "badges/art-002_badge-fine.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        16,
+        10,
+        114,
+        114
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "badges/art-002_badge-rare.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        16,
+        8,
+        114,
+        122
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "badges/art-002_badge-epic.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        6,
+        116,
+        122
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "badges/art-002_badge-mythic.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        6,
+        6,
+        124,
+        124
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "wares/art-003_ware-denggou.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        34,
+        198,
+        226
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "wares/art-003_ware-dengjia.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        48,
+        26,
+        210,
+        240
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "wares/art-003_ware-dengzhaotuo.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        36,
+        10,
+        222,
+        248
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "wares/art-003_ware-lihua.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        32,
+        228,
+        228
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "wares/art-003_ware-xiaotongzhong.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        6,
+        226,
+        248
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-cui.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        8,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-tie.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        0,
+        256,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-monastery.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-alu.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-tongbo.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers/art-004_customer-zhishi.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        6,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laokan-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laokan-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laokan-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-dingjiu-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-dingjiu-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-dingjiu-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-suer-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-suer-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-suer-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-liuxianzi-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        2,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-liuxianzi-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        2,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-liuxianzi-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        2,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laoguan-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laoguan-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-laoguan-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        32,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-cui-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        8,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-cui-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        8,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-cui-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        8,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-alu-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-alu-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-alu-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        14,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-tongbo-neutral.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-tongbo-happy.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "customers-extra/art-017_customer-tongbo-worried.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        18,
+        246,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-bell-phase1.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        66,
+        8,
+        446,
+        506
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-core-phase1.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        128,
+        132,
+        384,
+        384
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-shield-phase1.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        26,
+        474,
+        488
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-bell-phase2.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        66,
+        8,
+        446,
+        506
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-core-phase2.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        102,
+        102,
+        412,
+        412
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "boss/art-007_boss-shield-phase2.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        26,
+        474,
+        488
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tools/art-008_tool-fenguangchui.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        50,
+        24,
+        250,
+        218
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tools/art-008_tool-cuojinzhan.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        38,
+        20,
+        254,
+        220
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tools/art-008_tool-guanmo.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        24,
+        24,
+        238,
+        230
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tools/art-008_tool-fengxiang.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        16,
+        16,
+        256,
+        222
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "cards/art-009_card-tiantan.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        30,
+        226,
+        230
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "cards/art-009_card-huanshui.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        48,
+        32,
+        226,
+        256
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "cards/art-009_card-fenglu.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        24,
+        14,
+        234,
+        230
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "cards/art-009_card-qingbangshou.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        12,
+        22,
+        244,
+        230
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "results/art-010_result-success.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        28,
+        512,
+        502
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "results/art-011_result-fail.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        44,
+        62,
+        426,
+        484
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tutorial/art-012_tutorial-drag.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        28,
+        52,
+        230,
+        192
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tutorial/art-012_tutorial-core.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        34,
+        36,
+        256,
+        242
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "tutorial/art-012_tutorial-cards.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        18,
+        66,
+        248,
+        240
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "layouts/art-013_layout-wall.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        4,
+        4,
+        252,
+        156
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "layouts/art-013_layout-gate.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        4,
+        4,
+        252,
+        156
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "layouts/art-013_layout-spiral.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        4,
+        4,
+        252,
+        156
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-denggou-ware.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        56,
+        76,
+        458,
+        486
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-denggou-fire-full.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        14,
+        500,
+        500
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-denggou-fire-shallow.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        32,
+        482,
+        482
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengjia-ware.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        56,
+        62,
+        458,
+        486
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengjia-fire-full.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        14,
+        500,
+        500
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengjia-fire-shallow.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        32,
+        482,
+        482
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengzhaotuo-ware.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        56,
+        34,
+        458,
+        486
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengzhaotuo-fire-full.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        14,
+        500,
+        500
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-dengzhaotuo-fire-shallow.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        32,
+        482,
+        482
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-lihua-ware.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        72,
+        458,
+        486
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-lihua-fire-full.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        14,
+        500,
+        500
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-lihua-fire-shallow.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        32,
+        482,
+        482
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-xiaotongzhong-ware.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        56,
+        26,
+        458,
+        486
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-xiaotongzhong-fire-full.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        14,
+        14,
+        500,
+        500
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "codex/art-014_codex-xiaotongzhong-fire-shallow.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        32,
+        32,
+        482,
+        482
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "share/art-015_share-template.png",
+      "dimensions": [
+        750,
+        1000
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        8,
+        8,
+        742,
+        992
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "effects/art-016_whitehot-edge.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "corners": [
+        178,
+        146,
+        178,
+        146
+      ]
+    },
+    {
+      "file": "skins/art-018_skin-ember.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        84,
+        474,
+        242
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "skins/art-018_skin-gold.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        84,
+        474,
+        242
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "skins/art-018_skin-heart.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        40,
+        84,
+        474,
+        242
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "banners/art-019_banner-chapter.png",
+      "dimensions": [
+        720,
+        240
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        6,
+        28,
+        690,
+        204
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "banners/art-019_banner-lamps.png",
+      "dimensions": [
+        720,
+        240
+      ],
+      "mode": "RGBA",
+      "alphaBBox": [
+        6,
+        28,
+        690,
+        204
+      ],
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "backgrounds/art-005-shop-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "mode": "RGB",
+      "alphaBBox": null,
+      "corners": null
+    },
+    {
+      "file": "backgrounds/art-006-battle-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "mode": "RGB",
+      "alphaBBox": null,
+      "corners": null
+    }
+  ]
+}

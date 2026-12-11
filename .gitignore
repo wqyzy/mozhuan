@@ -20,6 +20,7 @@ _temp/*
 # Build outputs
 builds/*
 !builds/README.md
+!builds/v*/
 
 # Cocos generated
 game/library/
@@ -28,6 +29,7 @@ game/local/
 game/build/
 game/profiles/
 game/logs/
+game/settings/v2/packages/cocos-service.json
 log/
 
 # Node
@@ -35,6 +37,7 @@ node_modules/
 
 # Local tool caches
 .cache/
+.stepcode/
 
 # Deep research cloned repositories (keep reports and evidence, exclude embedded git repos)
 deep-research-reports/**/repos/

@@ -1,0 +1,18 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.simulate(5.5,false,false,true);a.setPaused(true);return {state:a.getState().state,paddleWidth:a.getRenderState().paddleWidth,activeBuffs:a.getState().activeBuffs,fireLeft:a.getState().fireLeft};})() success",
+    "returnValue": {
+      "state": "FailSettlement",
+      "paddleWidth": 230.39999999999998,
+      "activeBuffs": {
+        "slowRemainingMs": 0,
+        "wideRemainingMs": 2200,
+        "shieldRemainingMs": 0,
+        "shieldCharges": 0
+      },
+      "fireLeft": 0
+    }
+  }
+}

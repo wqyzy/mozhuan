@@ -78,9 +78,11 @@ test("v1 migration is additive and preserves historical progress", () => {
   assert.deepEqual(migrated.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
   assert.equal(migrated.codex["manual-light-hook"].rarities.normal.clears, 2);
   assert.equal(migrated.codex["manual-light-hook"].rarities.normal.fails, 1);
-  for (const key of ["contentVersion", "coins", "unlockedToolIds", "bonds", "records", "settings"]) {
+  assert.equal(migrated.contentVersion, "game-design-v0.6-scene-orders");
+  for (const key of ["coins", "unlockedToolIds", "bonds", "records"]) {
     assert.deepEqual(migrated[key], legacy[key]);
   }
+  assert.deepEqual(migrated.settings, { sound: false, haptics: true, reducedEffects: true });
   assert.deepEqual(legacy, snapshot, "migration must not mutate its input");
 });
 
@@ -205,8 +207,13 @@ test("sanitize cleans NaN, negative and malformed values while retaining valid f
   assert.equal(clean.codex.broken.clears, 0);
   assert.deepEqual(clean.codex.broken.rarities, {});
   assert.deepEqual(clean.bonds, ["shangyuan-lamps"]);
-  assert.deepEqual(clean.records, { bestScore: 0, bestTimeMs: 0, highestEndless: 3 });
-  assert.deepEqual(clean.settings, { sound: true, haptics: false });
+  assert.deepEqual(clean.records, {
+    bestScore: 0,
+    bestTimeMs: 0,
+    highestEndless: 3,
+    equipment: { ballItemId: null, paddleItemId: null, itemEffectsEnabled: true },
+  });
+  assert.deepEqual(clean.settings, { sound: true, haptics: false, reducedEffects: true });
   assert.equal(clean.roundLedger.good.price, 0);
   assert.equal(clean.roundLedger.good.score, 0);
   assert.equal(clean.roundLedger.broken, undefined);
@@ -365,6 +372,7 @@ const completeV05Round = (save, input) => checkout(queueSettlement(save, input),
 
 test("daily order selection locks and pending settlement survives restart before checkout", () => {
   let save = setDailyOffers(createInitialSaveData(), v05DailyOffers);
+  assert.deepEqual(save.seenArtifactIds, ["manual-light-hook", "light-rack", "small-bronze-bell"]);
   save = selectDailyOrder(save, v05DailyOffers[0].orderId);
   assert.equal(save.selectedDailyOrder, v05DailyOffers[0].orderId);
   save = selectDailyOrder(save, v05DailyOffers[1].orderId);
@@ -521,6 +529,8 @@ test("sanitize validates v0.5 daily, pending settlement and skin fields", () => 
     lastCheckoutRoundId: "__proto__",
     unlockedSetIds: ["unknown-set"],
     selectedSkin: "liquid-gold",
+    seenArtifactIds: ["unknown-artifact"],
+    introSeen: "yes",
   });
   assert.equal(clean.dayNumber, 1);
   assert.deepEqual(clean.dailyOffers, []);
@@ -529,6 +539,8 @@ test("sanitize validates v0.5 daily, pending settlement and skin fields", () => 
   assert.equal(clean.lastCheckoutRoundId, null);
   assert.deepEqual(clean.unlockedSetIds, []);
   assert.equal(clean.selectedSkin, "default");
+  assert.deepEqual(clean.seenArtifactIds, []);
+  assert.equal(clean.introSeen, false);
   assert.ok(clean.diagnostics.some((entry) => entry.path === "dayNumber"));
   assert.ok(clean.diagnostics.some((entry) => entry.path === "pendingSettlement"));
   assert.ok(clean.diagnostics.some((entry) => entry.path === "selectedSkin"));
@@ -559,8 +571,8 @@ test("v2 to v4 migration is additive, preserves old fields and does not mutate i
   assert.deepEqual(legacy, snapshot);
 });
 
-test("initial and deserialized saves always contain campaign and v0.5 daily progress", () => {
-  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 4);
+test("initial and deserialized saves always contain campaign, codex discovery and onboarding fields", () => {
+  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 6);
   assert.equal(CODEX_ARTIFACT_IDS.length * ORDER_RARITIES.length, 25);
   const initial = createInitialSaveData();
   assert.deepEqual(initial.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
@@ -571,6 +583,8 @@ test("initial and deserialized saves always contain campaign and v0.5 daily prog
   assert.equal(initial.lastCheckoutRoundId, null);
   assert.deepEqual(initial.unlockedSetIds, []);
   assert.equal(initial.selectedSkin, "default");
+  assert.deepEqual(initial.seenArtifactIds, []);
+  assert.equal(initial.introSeen, false);
   const loaded = deserialize(JSON.stringify({ ...createInitialSaveData(), schemaVersion: 2 }));
   assert.deepEqual(loaded.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
   assert.equal(loaded.dayNumber, 1);

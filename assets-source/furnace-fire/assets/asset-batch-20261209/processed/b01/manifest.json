@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "batch": "B01",
+  "title": "场景与背景",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B01-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "mode": "background",
+  "sizes": [
+    "720x1280",
+    "360x640"
+  ],
+  "paletteColors": 96,
+  "filterMode": "nearest",
+  "backgroundRemoval": "none; opaque page background",
+  "contactSheet": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/contact-sheet.png",
+  "sourceCellReview": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/source-cell-review.png",
+  "assets": [
+    {
+      "id": "v05.bg.storefront",
+      "label": "店铺外立面",
+      "slug": "storefront",
+      "sourceIndex": 1,
+      "sourceBox": [
+        32,
+        32,
+        467,
+        816
+      ],
+      "primary": "game/assets/v05/formal/b01/storefront-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "主页/店铺门面背景",
+      "note": "可见对象与提示词第1格一致。",
+      "fallback": "bg_shop"
+    },
+    {
+      "id": "v05.bg.shop.interior",
+      "label": "铺内背景",
+      "slug": "shop-interior",
+      "sourceIndex": 2,
+      "sourceBox": [
+        531,
+        32,
+        966,
+        816
+      ],
+      "primary": "game/assets/v05/formal/b01/shop-interior-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "铁匠铺内部、炉具铺背景",
+      "note": "可见对象与提示词第2格一致。",
+      "fallback": "bg_gameplay"
+    },
+    {
+      "id": "v05.bg.town.atlas",
+      "label": "城镇图鉴背景",
+      "slug": "town-atlas",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1030,
+        32,
+        1465,
+        816
+      ],
+      "primary": "game/assets/v05/formal/b01/town-atlas-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "城镇图鉴/场景选择背景",
+      "note": "第3格可见街市场景，按可见对象校准为城镇图鉴背景；样张未提供战斗背景。",
+      "fallback": "bg_shop"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.day",
+      "label": "灯市街日景",
+      "slug": "lantern-street-day",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1529,
+        32,
+        1964,
+        816
+      ],
+      "primary": "game/assets/v05/formal/b01/lantern-street-day-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "灯市街场景背景",
+      "note": "第4格可见日间灯市街；与第7格夜间灯市街构成两个稳定变体。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.scene.ancient-temple",
+      "label": "古寺",
+      "slug": "ancient-temple",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2028,
+        32,
+        2464,
+        816
+      ],
+      "primary": "game/assets/v05/formal/b01/ancient-temple-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "古寺场景背景",
+      "note": "第5格可见古寺台阶与香炉。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.scene.farmstead",
+      "label": "田园",
+      "slug": "farmstead",
+      "sourceIndex": 6,
+      "sourceBox": [
+        32,
+        880,
+        467,
+        1664
+      ],
+      "primary": "game/assets/v05/formal/b01/farmstead-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "农庄场景背景",
+      "note": "第6格可见农田、村舍与远山。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.night",
+      "label": "灯市街夜景",
+      "slug": "lantern-street-night",
+      "sourceIndex": 7,
+      "sourceBox": [
+        531,
+        880,
+        966,
+        1664
+      ],
+      "primary": "game/assets/v05/formal/b01/lantern-street-night-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "灯市街夜景/章节氛围背景",
+      "note": "第7格可见夜间灯笼街；作为灯市街稳定夜景变体登记。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.scene.embroidery-workshop",
+      "label": "绣坊",
+      "slug": "embroidery-workshop",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1030,
+        880,
+        1465,
+        1664
+      ],
+      "primary": "game/assets/v05/formal/b01/embroidery-workshop-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "绣坊场景背景",
+      "note": "第8格可见绣架、绣绷与卷布。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.scene.ferry-crossing",
+      "label": "渡口",
+      "slug": "ferry-crossing",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1529,
+        880,
+        1964,
+        1664
+      ],
+      "primary": "game/assets/v05/formal/b01/ferry-crossing-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "渡口场景背景",
+      "note": "第9格可见河流、木船与码头。",
+      "fallback": "bg_town"
+    },
+    {
+      "id": "v05.bg.chapter.transition",
+      "label": "章节过渡背景",
+      "slug": "chapter-transition",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2028,
+        880,
+        2464,
+        1664
+      ],
+      "primary": "game/assets/v05/formal/b01/chapter-transition-720x1280.png",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "suggestedIntegration": "章节过场/短引导背景",
+      "note": "第10格可见夕阳、云纹与炉火。",
+      "fallback": "bg_shop"
+    }
+  ],
+  "files": [
+    {
+      "id": "v05.bg.storefront",
+      "label": "店铺外立面",
+      "slug": "storefront",
+      "sourceIndex": 1,
+      "sourceBox": [
+        32,
+        32,
+        467,
+        816
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/storefront-720x1280.png",
+      "game": "game/assets/v05/formal/b01/storefront-720x1280.png",
+      "bytes": 198497,
+      "sha256": "e8a63868b54b9fe278f95f3425fb65054eea8a380793500d7e21073e1856716f",
+      "suggestedIntegration": "主页/店铺门面背景",
+      "note": "可见对象与提示词第1格一致。"
+    },
+    {
+      "id": "v05.bg.storefront",
+      "label": "店铺外立面",
+      "slug": "storefront",
+      "sourceIndex": 1,
+      "sourceBox": [
+        32,
+        32,
+        467,
+        816
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/storefront-360x640.png",
+      "game": "game/assets/v05/formal/b01/storefront-360x640.png",
+      "bytes": 120067,
+      "sha256": "1ebc3ef458d24a5f9ae3ea62e526d5945dd5506668a2af7b52d0bd9c4215ed2b",
+      "suggestedIntegration": "主页/店铺门面背景",
+      "note": "可见对象与提示词第1格一致。"
+    },
+    {
+      "id": "v05.bg.shop.interior",
+      "label": "铺内背景",
+      "slug": "shop-interior",
+      "sourceIndex": 2,
+      "sourceBox": [
+        531,
+        32,
+        966,
+        816
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/shop-interior-720x1280.png",
+      "game": "game/assets/v05/formal/b01/shop-interior-720x1280.png",
+      "bytes": 180907,
+      "sha256": "137ea0dd8a24dbd34646cbea8a10251efa880983d4876fcf986c4d8260d732e8",
+      "suggestedIntegration": "铁匠铺内部、炉具铺背景",
+      "note": "可见对象与提示词第2格一致。"
+    },
+    {
+      "id": "v05.bg.shop.interior",
+      "label": "铺内背景",
+      "slug": "shop-interior",
+      "sourceIndex": 2,
+      "sourceBox": [
+        531,
+        32,
+        966,
+        816
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/shop-interior-360x640.png",
+      "game": "game/assets/v05/formal/b01/shop-interior-360x640.png",
+      "bytes": 109057,
+      "sha256": "9ce8117714088694d0a00d4ff982b2cb466f6e1d7652e40f74b6123097f47496",
+      "suggestedIntegration": "铁匠铺内部、炉具铺背景",
+      "note": "可见对象与提示词第2格一致。"
+    },
+    {
+      "id": "v05.bg.town.atlas",
+      "label": "城镇图鉴背景",
+      "slug": "town-atlas",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1030,
+        32,
+        1465,
+        816
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-720x1280.png",
+      "game": "game/assets/v05/formal/b01/town-atlas-720x1280.png",
+      "bytes": 210551,
+      "sha256": "0058c442ec7b9a155cce4bb35251a4005d1f1cb2ca27aeb4fa11a08a4e13d821",
+      "suggestedIntegration": "城镇图鉴/场景选择背景",
+      "note": "第3格可见街市场景，按可见对象校准为城镇图鉴背景；样张未提供战斗背景。"
+    },
+    {
+      "id": "v05.bg.town.atlas",
+      "label": "城镇图鉴背景",
+      "slug": "town-atlas",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1030,
+        32,
+        1465,
+        816
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+      "game": "game/assets/v05/formal/b01/town-atlas-360x640.png",
+      "bytes": 128050,
+      "sha256": "87c8af1b33ff8d815615b4984d5eb3c093b91ede1d1526951e60c3107e4643cb",
+      "suggestedIntegration": "城镇图鉴/场景选择背景",
+      "note": "第3格可见街市场景，按可见对象校准为城镇图鉴背景；样张未提供战斗背景。"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.day",
+      "label": "灯市街日景",
+      "slug": "lantern-street-day",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1529,
+        32,
+        1964,
+        816
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-day-720x1280.png",
+      "game": "game/assets/v05/formal/b01/lantern-street-day-720x1280.png",
+      "bytes": 195166,
+      "sha256": "8351e15ddc69ca000c24a63169349170a23e58e4f42249a46b15818ac3752c72",
+      "suggestedIntegration": "灯市街场景背景",
+      "note": "第4格可见日间灯市街；与第7格夜间灯市街构成两个稳定变体。"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.day",
+      "label": "灯市街日景",
+      "slug": "lantern-street-day",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1529,
+        32,
+        1964,
+        816
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-day-360x640.png",
+      "game": "game/assets/v05/formal/b01/lantern-street-day-360x640.png",
+      "bytes": 119783,
+      "sha256": "7f949183309d9c28668b5546b9fa3688bdf65a016c2bce9c3500b80ae10095dd",
+      "suggestedIntegration": "灯市街场景背景",
+      "note": "第4格可见日间灯市街；与第7格夜间灯市街构成两个稳定变体。"
+    },
+    {
+      "id": "v05.bg.scene.ancient-temple",
+      "label": "古寺",
+      "slug": "ancient-temple",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2028,
+        32,
+        2464,
+        816
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ancient-temple-720x1280.png",
+      "game": "game/assets/v05/formal/b01/ancient-temple-720x1280.png",
+      "bytes": 184344,
+      "sha256": "34dc8c72f4d62e4bea7ff43e4d667f75e218baf146a2f367b5689a1c3c0ddab8",
+      "suggestedIntegration": "古寺场景背景",
+      "note": "第5格可见古寺台阶与香炉。"
+    },
+    {
+      "id": "v05.bg.scene.ancient-temple",
+      "label": "古寺",
+      "slug": "ancient-temple",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2028,
+        32,
+        2464,
+        816
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ancient-temple-360x640.png",
+      "game": "game/assets/v05/formal/b01/ancient-temple-360x640.png",
+      "bytes": 112865,
+      "sha256": "004fa20c7d1f2ec5bf39e1774a8d5b01567d017240d0992af992128726e14747",
+      "suggestedIntegration": "古寺场景背景",
+      "note": "第5格可见古寺台阶与香炉。"
+    },
+    {
+      "id": "v05.bg.scene.farmstead",
+      "label": "田园",
+      "slug": "farmstead",
+      "sourceIndex": 6,
+      "sourceBox": [
+        32,
+        880,
+        467,
+        1664
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/farmstead-720x1280.png",
+      "game": "game/assets/v05/formal/b01/farmstead-720x1280.png",
+      "bytes": 200308,
+      "sha256": "019d6e61e3573ede0032841c0abf2683e3c53a62f6b92b71de5f47c10aed855f",
+      "suggestedIntegration": "农庄场景背景",
+      "note": "第6格可见农田、村舍与远山。"
+    },
+    {
+      "id": "v05.bg.scene.farmstead",
+      "label": "田园",
+      "slug": "farmstead",
+      "sourceIndex": 6,
+      "sourceBox": [
+        32,
+        880,
+        467,
+        1664
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/farmstead-360x640.png",
+      "game": "game/assets/v05/formal/b01/farmstead-360x640.png",
+      "bytes": 122765,
+      "sha256": "93589b57563bd28c5818d9aac04b2cca2c28482ddfafecf5af823afb9209abac",
+      "suggestedIntegration": "农庄场景背景",
+      "note": "第6格可见农田、村舍与远山。"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.night",
+      "label": "灯市街夜景",
+      "slug": "lantern-street-night",
+      "sourceIndex": 7,
+      "sourceBox": [
+        531,
+        880,
+        966,
+        1664
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-night-720x1280.png",
+      "game": "game/assets/v05/formal/b01/lantern-street-night-720x1280.png",
+      "bytes": 271957,
+      "sha256": "3d1fc1d4ec70acba05c1109a42a83e7fe295cd729c65d191618c723e88ea6092",
+      "suggestedIntegration": "灯市街夜景/章节氛围背景",
+      "note": "第7格可见夜间灯笼街；作为灯市街稳定夜景变体登记。"
+    },
+    {
+      "id": "v05.bg.scene.lantern-street.night",
+      "label": "灯市街夜景",
+      "slug": "lantern-street-night",
+      "sourceIndex": 7,
+      "sourceBox": [
+        531,
+        880,
+        966,
+        1664
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-night-360x640.png",
+      "game": "game/assets/v05/formal/b01/lantern-street-night-360x640.png",
+      "bytes": 166466,
+      "sha256": "0ed70291c83d8eda71c44c6291370e4f3250fceecb8a02fb13feede8b2f42995",
+      "suggestedIntegration": "灯市街夜景/章节氛围背景",
+      "note": "第7格可见夜间灯笼街；作为灯市街稳定夜景变体登记。"
+    },
+    {
+      "id": "v05.bg.scene.embroidery-workshop",
+      "label": "绣坊",
+      "slug": "embroidery-workshop",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1030,
+        880,
+        1465,
+        1664
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/embroidery-workshop-720x1280.png",
+      "game": "game/assets/v05/formal/b01/embroidery-workshop-720x1280.png",
+      "bytes": 245184,
+      "sha256": "0a00d7f9b0677bc211e750e89920a20061d08fc0f6b3126043dcc6b4c8c31cd7",
+      "suggestedIntegration": "绣坊场景背景",
+      "note": "第8格可见绣架、绣绷与卷布。"
+    },
+    {
+      "id": "v05.bg.scene.embroidery-workshop",
+      "label": "绣坊",
+      "slug": "embroidery-workshop",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1030,
+        880,
+        1465,
+        1664
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/embroidery-workshop-360x640.png",
+      "game": "game/assets/v05/formal/b01/embroidery-workshop-360x640.png",
+      "bytes": 148986,
+      "sha256": "e21bb2fd162d1dca42cab27f0088bf87c1c90ba8383b118a9effcf638b6831be",
+      "suggestedIntegration": "绣坊场景背景",
+      "note": "第8格可见绣架、绣绷与卷布。"
+    },
+    {
+      "id": "v05.bg.scene.ferry-crossing",
+      "label": "渡口",
+      "slug": "ferry-crossing",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1529,
+        880,
+        1964,
+        1664
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ferry-crossing-720x1280.png",
+      "game": "game/assets/v05/formal/b01/ferry-crossing-720x1280.png",
+      "bytes": 179953,
+      "sha256": "a18eb51e1f996136132732546df7f04dd25290a4e854b5d4c6ad0b43c983503a",
+      "suggestedIntegration": "渡口场景背景",
+      "note": "第9格可见河流、木船与码头。"
+    },
+    {
+      "id": "v05.bg.scene.ferry-crossing",
+      "label": "渡口",
+      "slug": "ferry-crossing",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1529,
+        880,
+        1964,
+        1664
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ferry-crossing-360x640.png",
+      "game": "game/assets/v05/formal/b01/ferry-crossing-360x640.png",
+      "bytes": 110264,
+      "sha256": "d60c2bd334d53963c3af04705f38d49425054f0d23629c45b3539d8fce8b9b9a",
+      "suggestedIntegration": "渡口场景背景",
+      "note": "第9格可见河流、木船与码头。"
+    },
+    {
+      "id": "v05.bg.chapter.transition",
+      "label": "章节过渡背景",
+      "slug": "chapter-transition",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2028,
+        880,
+        2464,
+        1664
+      ],
+      "sizeLabel": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/chapter-transition-720x1280.png",
+      "game": "game/assets/v05/formal/b01/chapter-transition-720x1280.png",
+      "bytes": 115045,
+      "sha256": "f8c1fb8cb6ec7ed117b32cb2902a262fc355f98edaee1d378d9c095afbdc8fff",
+      "suggestedIntegration": "章节过场/短引导背景",
+      "note": "第10格可见夕阳、云纹与炉火。"
+    },
+    {
+      "id": "v05.bg.chapter.transition",
+      "label": "章节过渡背景",
+      "slug": "chapter-transition",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2028,
+        880,
+        2464,
+        1664
+      ],
+      "sizeLabel": "360x640",
+      "width": 360,
+      "height": 640,
+      "alpha": false,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/chapter-transition-360x640.png",
+      "game": "game/assets/v05/formal/b01/chapter-transition-360x640.png",
+      "bytes": 69145,
+      "sha256": "8a69eb1a2281fe55cf510cfa49516caee88167e7a58402c7da9780e092e00e49",
+      "suggestedIntegration": "章节过场/短引导背景",
+      "note": "第10格可见夕阳、云纹与炉火。"
+    }
+  ]
+}

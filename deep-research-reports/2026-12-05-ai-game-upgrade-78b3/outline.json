@@ -1,0 +1,356 @@
+{
+  "paradigm": {
+    "main": "comparison",
+    "secondary": "evaluation"
+  },
+  "depth_level": "deep_analysis",
+  "global_arc": "从用户对《炉火不熄》MVP的三项核心不满（剧情新颖性、订单+打砖块留存/爽感、前端与美工品质）出发，先扫描近12个月X/GitHub等平台的AI游戏项目证据，将外部最佳实践与当前基线逐维度对比，再通过升级路径比较矩阵承载核心判断，最后以冲突/缺口callout和决策问答的形式呈现证据边界，让用户能在玩法骨架、决策优先级与AI能力边界三个高价值问题上作出有据可依的决策。证据覆盖d1-d5共5个独立研究维度，总claim约103条，主来源约78个；已显式标出留存数据、Cocos+抖音迁移benchmark、5人盲测、真机表现等关键缺口。",
+  "organization_decision": {
+    "reader_task": "横向比较玩法/叙事/视觉/流程四个维度的升级路径，并针对三个高价值决策问题获取证据支撑的答案框架",
+    "primary_unit_type": "matrix",
+    "supporting_unit_types": ["callout", "qa"],
+    "opening_summary": "findings",
+    "toc": false,
+    "numbered_headings": false,
+    "evidence_fit": "五个研究维度的证据天然按维度聚类，每个维度均有可直接引用的结构模式、工具边界与风险案例，适合用矩阵承载升级路径比较；冲突与缺口已在callout单元显式呈现，三个阻塞决策问题以问答形式单独列出供用户确认。"
+  },
+  "L0_draft": {
+    "headline": "订单驱动+打砖块骨架在外部已被顶级赛事验证可行，但《炉火不熄》需要在首爽点位置、叙事嵌入方式和视觉一致性三处系统性补强，AI工具链目前仅适合制作管线升级",
+    "key_findings": [
+      "订单配送+物理反馈的复合循环已在Vibe Jam 2026（945款中夺冠）和BALL x PIT（5天30万份）中分别被赛事和商业验证，但AI游戏D1留存中位数仅为传统游戏约1/3，首局难度门槛是最大流失节点",
+      "预制分支+环境/机制叙事是抖音小游戏（单局3-5分钟、无后端、4MB主包限制）的最优叙事方案；LLM动态生成存在状态不一致、U形记忆衰减和内容合规三重结构性风险",
+      "AI像素资产生成在单角色层面可达450-1080x加速，但批次颜色一致性仅70-85%，需配合自动化校验工具链；最近邻采样、调色板纪律和色相偏移是提升perceived polish的最低成本前端手段",
+      "AI coding agent可靠覆盖逻辑代码与配置生成，但视觉UI重建和玩法调优需人工判断；Cocos 3.8+已有MCP接入路径（DaxianLee/cocos-mcp-server 1516 stars）但属社区工具，Rosebud/Flockbay/Pillowfort均锁定在自有引擎无法直接迁移",
+      "平台营销宣称的端到端能力与实际运行时存在显著差距：Rosebud已出现数值失衡和UI状态同步失败，Flockbay截图受渲染窗口限制，Pillowfort ZIP内部格式未公开且中国大陆不在首批开放名单"
+    ],
+    "abstract_visual": {
+      "form": "comparison-table",
+      "data_refs": ["d1.c5", "d2.c5", "d2.c24", "d3.c3", "d4.c3", "d5.c1"]
+    }
+  },
+  "style_contract": {
+    "register": "industry_report",
+    "voice": "neutral_analytical",
+    "terminology": {
+      "preferred": {
+        "爽感": ["game feel", "打击感", "juice"],
+        "留存": ["D1/D7回访", "会话时长", "重开意愿"],
+        "剧情新颖性": ["叙事新颖", "premise novelty", "narrative novelty"],
+        "AI生成/辅助游戏": ["AI-native game", "AI-assisted game", "vibe-coded game"]
+      }
+    },
+    "citation_style": "footnote"
+  },
+  "content_units": [
+    {
+      "id": "u1",
+      "type": "matrix",
+      "role": "primary",
+      "title": "玩法/叙事/视觉/流程四维度升级路径比较矩阵",
+      "reader_task": "按统一口径横向比较四个升级维度的当前状态、外部基准、推荐路径、成本与风险，快速识别升级优先级和证据边界",
+      "word_budget": 1400,
+      "lead": "四个维度的升级可行性差异显著：玩法骨架有顶级赛事和商业案例双重验证，建议保留并补强首爽点；叙事需从'目标+命名+结果'升级为环境/机制叙事，LLM仅作点缀；视觉升级可先通过前端token和渲染设置实现perceived polish，再分批替换素材；AI工作流适合接入制作管线但当前无直接迁移路径。",
+      "render_contract": {
+        "mode": "markdown_table",
+        "show_heading": true,
+        "schema": ["维度", "当前状态摘要", "外部最佳实践", "推荐升级路径", "预估成本", "主要风险", "证据等级"],
+        "instructions": "用一张主矩阵承载四维度升级比较；每格只写结论和必要引用，口径差异和证据缺口放表注；成本/风险为研究者推断，需用户确认。"
+      },
+      "elements": [
+        {
+          "id": "e1",
+          "label": "玩法爽感与留存",
+          "purpose": "呈现玩法维度的外部基准、升级路径与证据边界",
+          "evidence_refs": [
+            { "claim_id": "d2.c5", "role": "primary_support" },
+            { "claim_id": "d2.c6", "role": "primary_support" },
+            { "claim_id": "d2.c15", "role": "supporting_context" },
+            { "claim_id": "d1.c5", "role": "reference_only" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e2",
+          "label": "剧情叙事新颖性",
+          "purpose": "呈现叙事维度的外部基准、升级路径与证据边界",
+          "evidence_refs": [
+            { "claim_id": "d3.c3", "role": "primary_support" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e3",
+          "label": "视觉素材与前端品质",
+          "purpose": "呈现视觉维度的外部基准、升级路径与证据边界",
+          "evidence_refs": [
+            { "claim_id": "d4.c3", "role": "primary_support" },
+            { "claim_id": "d4.c16", "role": "primary_support" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e4",
+          "label": "AI制作管线",
+          "purpose": "呈现工作流维度的外部基准、升级路径与证据边界",
+          "evidence_refs": [
+            { "claim_id": "d5.c1", "role": "primary_support" },
+            { "claim_id": "d5.c8", "role": "primary_support" },
+            { "claim_id": "d5.c13", "role": "primary_support" },
+            { "claim_id": "d5.c15", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        }
+      ],
+      "evidence_subset": ["d2.c5", "d2.c6", "d2.c15", "d1.c5", "d3.c3", "d4.c3", "d4.c16", "d5.c1", "d5.c8", "d5.c13", "d5.c15"]
+    },
+    {
+      "id": "u2",
+      "type": "callout",
+      "role": "supporting",
+      "title": "核心冲突与证据缺口",
+      "reader_task": "显式阅读研究中发现的证据冲突和关键数据缺口，避免将矛盾结论压成中庸表述或将缺口自动补写成事实",
+      "word_budget": 600,
+      "lead": "证据中存在四组需要并列呈现的冲突和三类必须保留为'无法确认'的关键缺口；它们不是升级方案的噪声，而是决策时必须携带的约束条件。",
+      "render_contract": {
+        "mode": "callout",
+        "show_heading": true,
+        "schema": ["冲突/缺口类型", "对立证据或缺口描述", "对升级决策的约束"],
+        "instructions": "每个冲突必须并列呈现对立证据，不得压成中庸结论；每个缺口必须标为无法确认，不得借无关claim填空。"
+      },
+      "elements": [
+        {
+          "id": "e1",
+          "label": "冲突-留存悖论",
+          "purpose": "并列呈现打砖块+构筑的商业验证与AI游戏留存系统性困境",
+          "evidence_refs": [
+            { "claim_id": "d2.c5", "role": "primary_support" },
+            { "claim_id": "d2.c24", "role": "primary_support" },
+            { "claim_id": "d2.c26", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e2",
+          "label": "冲突-LLM叙事风险",
+          "purpose": "并列呈现LLM动态叙事的潜力与已知结构性风险",
+          "evidence_refs": [
+            { "claim_id": "d3.c4", "role": "primary_support" },
+            { "claim_id": "d3.c6", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e3",
+          "label": "冲突-AI素材一致性",
+          "purpose": "并列呈现AI像素生成的加速比与批次一致性限制",
+          "evidence_refs": [
+            { "claim_id": "d4.c21", "role": "primary_support" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e4",
+          "label": "冲突-平台管线能力差距",
+          "purpose": "并列呈现平台营销宣称的端到端能力与实测运行时失败",
+          "evidence_refs": [
+            { "claim_id": "d5.c16", "role": "primary_support" },
+            { "claim_id": "d5.c17", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e5",
+          "label": "缺口-关键数据缺失",
+          "purpose": "显式标出当前无法确认的关键数据缺口",
+          "evidence_refs": [
+            { "claim_id": "d2.c9", "role": "reference_only" },
+            { "claim_id": "d2.c19", "role": "reference_only" }
+          ],
+          "writing_context_refs": []
+        }
+      ],
+      "evidence_subset": ["d2.c5", "d2.c24", "d2.c26", "d3.c4", "d3.c6", "d4.c21", "d5.c16", "d5.c17", "d2.c9", "d2.c19"]
+    },
+    {
+      "id": "u3",
+      "type": "qa",
+      "role": "supporting",
+      "title": "三个高价值决策问答",
+      "reader_task": "针对briefing中识别的三个阻塞决策问题，获取证据支撑的答案框架和待确认项，以便用户快速作出方向性决策",
+      "word_budget": 700,
+      "lead": "三个决策问题（核心骨架、决策优先级、AI能力边界）的默认选项在briefing中已给出，以下用外部证据重新框定各选项的适用条件和证据边界。",
+      "render_contract": {
+        "mode": "qa",
+        "show_heading": true,
+        "schema": ["问题", "证据支撑的选项分析", "待确认项"],
+        "instructions": "每个问题给出证据支撑的选项分析，明确标注哪些判断有直接证据、哪些属于研究者推断；待确认项必须显式列出。"
+      },
+      "elements": [
+        {
+          "id": "e1",
+          "label": "是否保留订单+打砖块核心骨架？",
+          "purpose": "用外部证据分析保留/混合/替换骨架的适用条件",
+          "evidence_refs": [
+            { "claim_id": "d1.c1", "role": "primary_support" },
+            { "claim_id": "d2.c27", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e2",
+          "label": "升级方案的决策优先级是比赛提交还是长线产品？",
+          "purpose": "用外部证据分析比赛优先/长线优先/双轨的适用条件",
+          "evidence_refs": [
+            { "claim_id": "d1.c3", "role": "primary_support" }
+          ],
+          "writing_context_refs": []
+        },
+        {
+          "id": "e3",
+          "label": "AI能力是否只用于制作管线还是允许进入运行时？",
+          "purpose": "用外部证据分析制作管线/可选实验/运行时核心的适用条件和工程障碍",
+          "evidence_refs": [
+            { "claim_id": "d1.c10", "role": "primary_support" },
+            { "claim_id": "d3.c13", "role": "supporting_context" },
+            { "claim_id": "d3.c18", "role": "supporting_context" },
+            { "claim_id": "d3.c19", "role": "supporting_context" }
+          ],
+          "writing_context_refs": []
+        }
+      ],
+      "evidence_subset": ["d1.c1", "d1.c3", "d1.c10", "d2.c27", "d3.c13", "d3.c18", "d3.c19"]
+    }
+  ],
+  "claim_routing_table": {
+    "d1.c5": { "primary": "u1", "secondary": [] },
+    "d2.c5": { "primary": "u1", "secondary": [{ "unit": "u2", "role": "supporting_context" }] },
+    "d2.c6": { "primary": "u1", "secondary": [] },
+    "d2.c15": { "primary": "u1", "secondary": [] },
+    "d3.c3": { "primary": "u1", "secondary": [{ "unit": "u3", "role": "supporting_context" }] },
+    "d4.c3": { "primary": "u1", "secondary": [] },
+    "d4.c16": { "primary": "u1", "secondary": [] },
+    "d5.c1": { "primary": "u1", "secondary": [] },
+    "d5.c8": { "primary": "u1", "secondary": [] },
+    "d5.c13": { "primary": "u1", "secondary": [] },
+    "d5.c15": { "primary": "u1", "secondary": [] },
+    "d2.c23": { "primary": "u2", "secondary": [] },
+    "d2.c24": { "primary": "u2", "secondary": [{ "unit": "u1", "role": "supporting_context" }] },
+    "d2.c26": { "primary": "u2", "secondary": [] },
+    "d3.c4": { "primary": "u2", "secondary": [] },
+    "d3.c6": { "primary": "u2", "secondary": [] },
+    "d4.c21": { "primary": "u2", "secondary": [] },
+    "d5.c16": { "primary": "u2", "secondary": [] },
+    "d5.c17": { "primary": "u2", "secondary": [] },
+    "d2.c9": { "primary": "u2", "secondary": [] },
+    "d2.c19": { "primary": "u2", "secondary": [] },
+    "d1.c1": { "primary": "u3", "secondary": [] },
+    "d1.c3": { "primary": "u3", "secondary": [] },
+    "d1.c10": { "primary": "u3", "secondary": [{ "unit": "u1", "role": "supporting_context" }] },
+    "d2.c27": { "primary": "u3", "secondary": [] },
+    "d3.c13": { "primary": "u3", "secondary": [] },
+    "d3.c18": { "primary": "u3", "secondary": [] },
+    "d3.c19": { "primary": "u3", "secondary": [] }
+  },
+  "scan_summary": {
+    "totals": {
+      "claims": 103,
+      "sources": 78,
+      "primary_ratio": 0.55
+    },
+    "topic_clusters": [
+      { "id": "tc1", "description": "AI游戏平台能力边界与引擎锁定（d1.c6-c10, d5.c4-c7）" },
+      { "id": "tc2", "description": "游戏爽感、反馈循环与留存机制（d2.c1-c6, d2.c15, d2.c23-c27）" },
+      { "id": "tc3", "description": "叙事设计分类与AI叙事风险（d3.c1-c4, d3.c11-c13）" },
+      { "id": "tc4", "description": "像素资产生成、一致性与工程化（d4.c1-c5, d4.c21-c22）" },
+      { "id": "tc5", "description": "AI coding agent能力边界与迁移成本（d5.c1-c3, d5.c8, d5.c13, d5.c15）" }
+    ],
+    "conflicts": [
+      {
+        "id": "conflict_1",
+        "severity": "high",
+        "description": "BALL x PIT验证打砖块+构筑三层反馈可产生商业成功（5天30万份）vs AI游戏D1留存中位数仅为传统游戏1/3且86%首周玩家首局流失",
+        "claims": ["d2.c5", "d2.c6", "d2.c24", "d2.c26"]
+      },
+      {
+        "id": "conflict_2",
+        "severity": "high",
+        "description": "LLM动态生成叙事可提供个性化体验 vs 状态不一致、U形记忆衰减和抖音内容合规三重结构性风险",
+        "claims": ["d3.c3", "d3.c4", "d3.c13", "d3.c18"]
+      },
+      {
+        "id": "conflict_3",
+        "severity": "medium",
+        "description": "AI像素资产生成可达450-1080x加速 vs 批次颜色一致性仅70-85%，帧间高光漂移与轮廓抖动显著",
+        "claims": ["d4.c3", "d4.c11", "d4.c21"]
+      },
+      {
+        "id": "conflict_4",
+        "severity": "medium",
+        "description": "平台营销宣称一键生成完整游戏 vs Rosebud实测出现数值失衡/UI状态同步失败、Flockbay截图黑屏、Pillowfort格式未公开",
+        "claims": ["d1.c9", "d5.c16", "d5.c17", "d5.c18"]
+      }
+    ],
+    "key_entities": [
+      "《炉火不熄》MVP",
+      "订单+打砖块核心循环",
+      "Vibe Jam 2026",
+      "BALL x PIT",
+      "Rosebud AI",
+      "Flockbay",
+      "SpriteBrew",
+      "Pillowfort",
+      "Cocos-MCP-Server",
+      "Yarn Spinner",
+      "抖音小游戏平台",
+      "Hades",
+      "Bazzaz & Cooper 2026"
+    ],
+    "timeline_density": [
+      { "period": "2026-02", "events": ["Supercell Global AI Game Hackathon（54小时54款）"] },
+      { "period": "2026-04/05", "events": ["Vibe Jam 2026（945款，水豚外卖夺冠）"] },
+      { "period": "2026-09", "events": ["B站AI创造公开赛落幕（143万奖金）"] },
+      { "period": "2026-11", "events": ["Epic AI MegaJam（2782款，AI-free游戏人气第一）"] },
+      { "period": "2026-12-03", "events": ["Pillowfort发布（Google Labs）"] }
+    ],
+    "gaps": [
+      {
+        "id": "gap_1",
+        "description": "缺少近期AI生成游戏的可比D1/D7留存、会话时长、失败率和付费数据；公开项目很少披露可比留存指标",
+        "gap_nature": "proprietary",
+        "related_claims": ["d2.c9", "d2.c19"]
+      },
+      {
+        "id": "gap_2",
+        "description": "缺少AI游戏平台在Cocos 3.8.8+抖音小游戏上的独立迁移benchmark；当前迁移成本排序为研究者推断",
+        "gap_nature": "info_scarce",
+        "related_claims": ["d5.c15"]
+      },
+      {
+        "id": "gap_3",
+        "description": "《炉火不熄》当前剧情、循环和UI是否满足目标玩家尚未经过5人盲测或真机玩家访谈",
+        "gap_nature": "info_scarce",
+        "related_claims": ["d2.c23"]
+      },
+      {
+        "id": "gap_4",
+        "description": "正式像素素材在iOS/Android真机上的帧率、内存、解码和主观质感表现未知",
+        "gap_nature": "info_scarce",
+        "related_claims": []
+      },
+      {
+        "id": "gap_5",
+        "description": "各AI素材平台生成内容的商业授权、训练来源和比赛参赛资格尚未系统核验",
+        "gap_nature": "proprietary",
+        "related_claims": ["d4.c1"]
+      }
+    ],
+    "reader_task_signal": {
+      "panorama": 0.03,
+      "comparison": 0.55,
+      "investigation": 0.12,
+      "timeline": 0.05,
+      "evaluation": 0.25,
+      "forecast": 0.0
+    }
+  }
+}

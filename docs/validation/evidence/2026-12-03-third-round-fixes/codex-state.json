@@ -1,0 +1,71 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js ({screen:tt.__furnaceFireAutomation__.getScreen(),seen:tt.__furnaceFireAutomation__.getSaveData().seenArtifactIds,codex:tt.__furnaceFireAutomation__.getSaveData().codex}) success",
+    "returnValue": {
+      "screen": "Codex",
+      "seen": [
+        "plowshare",
+        "manual-light-hook",
+        "light-rack",
+        "shade-holder",
+        "small-bronze-bell"
+      ],
+      "codex": {
+        "plowshare": {
+          "clears": 1,
+          "fails": 0,
+          "rarities": {
+            "fine": {
+              "clears": 1,
+              "fails": 0,
+              "firstClearAt": "2026-12-03T10:44:21.242Z"
+            }
+          },
+          "highestRarity": "fine",
+          "firstClearAt": "2026-12-03T10:44:21.242Z"
+        },
+        "manual-light-hook": {
+          "clears": 1,
+          "fails": 0,
+          "rarities": {
+            "normal": {
+              "clears": 1,
+              "fails": 0,
+              "firstClearAt": "2026-12-03T10:44:39.203Z"
+            }
+          },
+          "highestRarity": "normal",
+          "firstClearAt": "2026-12-03T10:44:39.203Z"
+        },
+        "light-rack": {
+          "clears": 1,
+          "fails": 0,
+          "rarities": {
+            "fine": {
+              "clears": 1,
+              "fails": 0,
+              "firstClearAt": "2026-12-03T10:44:40.357Z"
+            }
+          },
+          "highestRarity": "fine",
+          "firstClearAt": "2026-12-03T10:44:40.357Z"
+        },
+        "shade-holder": {
+          "clears": 1,
+          "fails": 0,
+          "rarities": {
+            "fine": {
+              "clears": 1,
+              "fails": 0,
+              "firstClearAt": "2026-12-03T10:44:42.017Z"
+            }
+          },
+          "highestRarity": "fine",
+          "firstClearAt": "2026-12-03T10:44:42.017Z"
+        }
+      }
+    }
+  }
+}

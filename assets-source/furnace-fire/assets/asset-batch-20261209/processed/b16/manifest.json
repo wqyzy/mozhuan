@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "batch": "B16",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B16-batch-sheet.png",
+  "sourceSha256": "ae854aee1b02461eb0abfcfc85440494da13aaeed9a55a243f81a5c035403b39",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill threshold 42",
+  "logicalAssets": 11,
+  "files": [
+    {
+      "id": "v05.ui.share.card",
+      "batch": "B16",
+      "slug": "share-card",
+      "size": 32,
+      "width": 32,
+      "height": 57,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-32.png",
+      "game": "game/assets/v05/formal/b16/share-card-32.png",
+      "bytes": 1043,
+      "sha256": "94712154a78c0b998e7bdd663bb32b60b061fdba597fe95ad660dc65c9de5e50"
+    },
+    {
+      "id": "v05.ui.share.card",
+      "batch": "B16",
+      "slug": "share-card",
+      "size": 64,
+      "width": 64,
+      "height": 114,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-64.png",
+      "game": "game/assets/v05/formal/b16/share-card-64.png",
+      "bytes": 1162,
+      "sha256": "6d1b34b4621c9ff455210baab2d57445f006dfa49666d246af726053fb7e57eb"
+    },
+    {
+      "id": "v05.ui.share.card",
+      "batch": "B16",
+      "slug": "share-card",
+      "size": 128,
+      "width": 128,
+      "height": 228,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-128.png",
+      "game": "game/assets/v05/formal/b16/share-card-128.png",
+      "bytes": 1322,
+      "sha256": "02fe84f075b64d07d8437971183f7ed0828dc5f9c7b4d2dddeab362a3c3c669a"
+    },
+    {
+      "id": "v05.ui.share.card",
+      "batch": "B16",
+      "slug": "share-card",
+      "size": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-720x1280.png",
+      "game": "game/assets/v05/formal/b16/share-card-720x1280.png",
+      "bytes": 4854,
+      "sha256": "a6b6662e63d76dd5048cbead8863365726cf79f867f5f82b6bf08ba3c1e11357"
+    },
+    {
+      "id": "v05.ui.title.stamp",
+      "batch": "B16",
+      "slug": "title-stamp",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-32.png",
+      "game": "game/assets/v05/formal/b16/title-stamp-32.png",
+      "bytes": 539,
+      "sha256": "5536b4e74232741d91a9b47e4f9cd034c36bd51fe7e8fe8a2402b5311e3b1aba"
+    },
+    {
+      "id": "v05.ui.title.stamp",
+      "batch": "B16",
+      "slug": "title-stamp",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-64.png",
+      "game": "game/assets/v05/formal/b16/title-stamp-64.png",
+      "bytes": 1449,
+      "sha256": "9e44b394231c03ce8985eacb57699536be17f7fe07d3c73466054c5916d5b0d2"
+    },
+    {
+      "id": "v05.ui.title.stamp",
+      "batch": "B16",
+      "slug": "title-stamp",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-128.png",
+      "game": "game/assets/v05/formal/b16/title-stamp-128.png",
+      "bytes": 4315,
+      "sha256": "9a5fc1b052065aa7faf7cb45aad16b1b05e58defac1f26a9926b5ed156779076"
+    },
+    {
+      "id": "v05.ui.header.scenes",
+      "batch": "B16",
+      "slug": "header-scenes",
+      "size": 32,
+      "width": 32,
+      "height": 12,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-32.png",
+      "game": "game/assets/v05/formal/b16/header-scenes-32.png",
+      "bytes": 425,
+      "sha256": "faeca18b3a9a5b5fd34e2acfc7bf0e374623553935e1722acdd857205ce3bd1e"
+    },
+    {
+      "id": "v05.ui.header.scenes",
+      "batch": "B16",
+      "slug": "header-scenes",
+      "size": 64,
+      "width": 64,
+      "height": 24,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-64.png",
+      "game": "game/assets/v05/formal/b16/header-scenes-64.png",
+      "bytes": 1115,
+      "sha256": "3884b1b5f4b9af42afb49ba4761bc60eb916c0d0d764a3655cd196855c2bf538"
+    },
+    {
+      "id": "v05.ui.header.scenes",
+      "batch": "B16",
+      "slug": "header-scenes",
+      "size": 128,
+      "width": 128,
+      "height": 48,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-128.png",
+      "game": "game/assets/v05/formal/b16/header-scenes-128.png",
+      "bytes": 2519,
+      "sha256": "3e70c0e2d159f25b1bb98272764f0060e23e7983d9fd38e7944ad2df1d27c4f9"
+    },
+    {
+      "id": "v05.ui.header.furnace",
+      "batch": "B16",
+      "slug": "header-furnace",
+      "size": 32,
+      "width": 32,
+      "height": 27,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-32.png",
+      "game": "game/assets/v05/formal/b16/header-furnace-32.png",
+      "bytes": 476,
+      "sha256": "7b94ed222c15932ebe831ea69cdd714d4899df663b69cc5e2dfd253ba65fcb22"
+    },
+    {
+      "id": "v05.ui.header.furnace",
+      "batch": "B16",
+      "slug": "header-furnace",
+      "size": 64,
+      "width": 64,
+      "height": 54,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-64.png",
+      "game": "game/assets/v05/formal/b16/header-furnace-64.png",
+      "bytes": 1197,
+      "sha256": "e27d3c414e89951fcc6ebc41de2b077991daf5de3368ca046900c412b2c27afa"
+    },
+    {
+      "id": "v05.ui.header.furnace",
+      "batch": "B16",
+      "slug": "header-furnace",
+      "size": 128,
+      "width": 128,
+      "height": 109,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-128.png",
+      "game": "game/assets/v05/formal/b16/header-furnace-128.png",
+      "bytes": 3606,
+      "sha256": "851d06eeec93bd788d401a0c021c9737337aac079ed7848a2eb0992b71288446"
+    },
+    {
+      "id": "v05.ui.setting.sound",
+      "batch": "B16",
+      "slug": "setting-sound",
+      "size": 32,
+      "width": 32,
+      "height": 34,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-32.png",
+      "game": "game/assets/v05/formal/b16/setting-sound-32.png",
+      "bytes": 811,
+      "sha256": "27158eaf36283f8d46097ab1cef6d60b6fcc22303cd5de45ae250120e7ab3bc9"
+    },
+    {
+      "id": "v05.ui.setting.sound",
+      "batch": "B16",
+      "slug": "setting-sound",
+      "size": 64,
+      "width": 64,
+      "height": 68,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-64.png",
+      "game": "game/assets/v05/formal/b16/setting-sound-64.png",
+      "bytes": 1999,
+      "sha256": "5dc7ce17abb0bc43605b7b88e24a32339cd52a7a858a37a634ee0bd45e093330"
+    },
+    {
+      "id": "v05.ui.setting.sound",
+      "batch": "B16",
+      "slug": "setting-sound",
+      "size": 128,
+      "width": 128,
+      "height": 137,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-128.png",
+      "game": "game/assets/v05/formal/b16/setting-sound-128.png",
+      "bytes": 5702,
+      "sha256": "f2ea9c28e13959965454656a5c7580e294c534d216166ca7cd4fdb3572f79251"
+    },
+    {
+      "id": "v05.ui.setting.vibration",
+      "batch": "B16",
+      "slug": "setting-vibration",
+      "size": 32,
+      "width": 32,
+      "height": 44,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-32.png",
+      "game": "game/assets/v05/formal/b16/setting-vibration-32.png",
+      "bytes": 1030,
+      "sha256": "51431d4211f9f748eefd948312f66bfa52bbfb26a133fd8152f0dbade940bfa8"
+    },
+    {
+      "id": "v05.ui.setting.vibration",
+      "batch": "B16",
+      "slug": "setting-vibration",
+      "size": 64,
+      "width": 64,
+      "height": 88,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-64.png",
+      "game": "game/assets/v05/formal/b16/setting-vibration-64.png",
+      "bytes": 2731,
+      "sha256": "db316ca54f4467305617fba0632a0c68cae3940d13a7eacf2abc9abfa58ec348"
+    },
+    {
+      "id": "v05.ui.setting.vibration",
+      "batch": "B16",
+      "slug": "setting-vibration",
+      "size": 128,
+      "width": 128,
+      "height": 176,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-128.png",
+      "game": "game/assets/v05/formal/b16/setting-vibration-128.png",
+      "bytes": 7774,
+      "sha256": "80c55ada8c408410192385f1615c9334df56940c7d0714fa06dc9bb85d837d41"
+    },
+    {
+      "id": "v05.ui.setting.feedback",
+      "batch": "B16",
+      "slug": "setting-feedback",
+      "size": 32,
+      "width": 32,
+      "height": 19,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-32.png",
+      "game": "game/assets/v05/formal/b16/setting-feedback-32.png",
+      "bytes": 774,
+      "sha256": "f0c9c2141e9ba61531209aa48a298bdf76596ca41b46533aee7e189f5855511b"
+    },
+    {
+      "id": "v05.ui.setting.feedback",
+      "batch": "B16",
+      "slug": "setting-feedback",
+      "size": 64,
+      "width": 64,
+      "height": 38,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-64.png",
+      "game": "game/assets/v05/formal/b16/setting-feedback-64.png",
+      "bytes": 1967,
+      "sha256": "e7d324f5ec31211aaed371d6bc792d2a9ae16934464f869bf540c1798a94f17d"
+    },
+    {
+      "id": "v05.ui.setting.feedback",
+      "batch": "B16",
+      "slug": "setting-feedback",
+      "size": 128,
+      "width": 128,
+      "height": 76,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-128.png",
+      "game": "game/assets/v05/formal/b16/setting-feedback-128.png",
+      "bytes": 5417,
+      "sha256": "7f06fe11af2d24fb7169e3a59a0c687b92fdee1ecce659301677f1735185fe5a"
+    },
+    {
+      "id": "v05.ui.panel.help",
+      "batch": "B16",
+      "slug": "panel-help",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-32.png",
+      "game": "game/assets/v05/formal/b16/panel-help-32.png",
+      "bytes": 532,
+      "sha256": "9e9c014691ba40045035624f71757bc370138d5b173837abc81a654db712bca1"
+    },
+    {
+      "id": "v05.ui.panel.help",
+      "batch": "B16",
+      "slug": "panel-help",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-64.png",
+      "game": "game/assets/v05/formal/b16/panel-help-64.png",
+      "bytes": 1474,
+      "sha256": "534948a97055401ce657f694375a75926d3c582fee37274f0bb655e2f5d84924"
+    },
+    {
+      "id": "v05.ui.panel.help",
+      "batch": "B16",
+      "slug": "panel-help",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-128.png",
+      "game": "game/assets/v05/formal/b16/panel-help-128.png",
+      "bytes": 3501,
+      "sha256": "92ec7b4f9d8c7d488d9f77cf5acdb1daffdab733585df808ca8eca3849fd410e"
+    },
+    {
+      "id": "v05.ui.notice.warning",
+      "batch": "B16",
+      "slug": "notice-warning",
+      "size": 32,
+      "width": 32,
+      "height": 23,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-32.png",
+      "game": "game/assets/v05/formal/b16/notice-warning-32.png",
+      "bytes": 836,
+      "sha256": "0edc8416ca45e51cab87daf44511de4f383ab6024b90bee5ee77669685883303"
+    },
+    {
+      "id": "v05.ui.notice.warning",
+      "batch": "B16",
+      "slug": "notice-warning",
+      "size": 64,
+      "width": 64,
+      "height": 46,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-64.png",
+      "game": "game/assets/v05/formal/b16/notice-warning-64.png",
+      "bytes": 1993,
+      "sha256": "c7d3b9ad0d2f09e439e7e9f7a667222defc6d4eeb1dbadf6204735f0769803e5"
+    },
+    {
+      "id": "v05.ui.notice.warning",
+      "batch": "B16",
+      "slug": "notice-warning",
+      "size": 128,
+      "width": 128,
+      "height": 93,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-128.png",
+      "game": "game/assets/v05/formal/b16/notice-warning-128.png",
+      "bytes": 5312,
+      "sha256": "b57bff3dca1c60662560b4f9b524b33422f290d1d3893c399bf2a6efd3797a3b"
+    },
+    {
+      "id": "v05.ui.notice.error",
+      "batch": "B16",
+      "slug": "notice-error",
+      "size": 32,
+      "width": 32,
+      "height": 33,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-32.png",
+      "game": "game/assets/v05/formal/b16/notice-error-32.png",
+      "bytes": 945,
+      "sha256": "9f7e55a86403519b807a8a2b9da0e5959f8e209943e2f8d7317e4074f5504aaa"
+    },
+    {
+      "id": "v05.ui.notice.error",
+      "batch": "B16",
+      "slug": "notice-error",
+      "size": 64,
+      "width": 64,
+      "height": 66,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-64.png",
+      "game": "game/assets/v05/formal/b16/notice-error-64.png",
+      "bytes": 2167,
+      "sha256": "aaf6d17cb3775592ee8dbebefda9ea2c4292e7a263bad3720e93c8776c9dfe69"
+    },
+    {
+      "id": "v05.ui.notice.error",
+      "batch": "B16",
+      "slug": "notice-error",
+      "size": 128,
+      "width": 128,
+      "height": 131,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-128.png",
+      "game": "game/assets/v05/formal/b16/notice-error-128.png",
+      "bytes": 5536,
+      "sha256": "cc37616e2f509b48d5b41ce896807c1adb1fdf07f566592da93d41fa72bb4ca1"
+    },
+    {
+      "id": "v05.ui.empty",
+      "batch": "B16",
+      "slug": "empty-state",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-32.png",
+      "game": "game/assets/v05/formal/b16/empty-state-32.png",
+      "bytes": 451,
+      "sha256": "d429e1812f80d54948e6a1de4616660f9b902012de9447274649b7a3e421c9a9"
+    },
+    {
+      "id": "v05.ui.empty",
+      "batch": "B16",
+      "slug": "empty-state",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-64.png",
+      "game": "game/assets/v05/formal/b16/empty-state-64.png",
+      "bytes": 1375,
+      "sha256": "45051c1de13ebbcdaf03d8daccaca0f6390d7ec3e52b648de07d2599372f5065"
+    },
+    {
+      "id": "v05.ui.empty",
+      "batch": "B16",
+      "slug": "empty-state",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-128.png",
+      "game": "game/assets/v05/formal/b16/empty-state-128.png",
+      "bytes": 3501,
+      "sha256": "5e0e2e4a7669f35913388d82515fbc100ee6fec56ad4558c3aa06a12fca43e57"
+    }
+  ],
+  "assets": [
+    {
+      "id": "v05.ui.share.card",
+      "batch": "B16",
+      "slug": "share-card",
+      "label": "分享卡模板",
+      "shape": "background",
+      "fallback": "panel_frame",
+      "sourceCell": 1,
+      "sourceBox": [
+        100,
+        60,
+        620,
+        820
+      ],
+      "derivation": "B16 cell 1 visible object",
+      "suggestedIntegration": "纪录/成绩分享卡片",
+      "knownGap": "透明 720x1280 页面画布；保留卡面，不包含真实分享文本。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 57,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-32.png",
+          "game": "game/assets/v05/formal/b16/share-card-32.png",
+          "bytes": 1043,
+          "sha256": "94712154a78c0b998e7bdd663bb32b60b061fdba597fe95ad660dc65c9de5e50"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 114,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-64.png",
+          "game": "game/assets/v05/formal/b16/share-card-64.png",
+          "bytes": 1162,
+          "sha256": "6d1b34b4621c9ff455210baab2d57445f006dfa49666d246af726053fb7e57eb"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 228,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-128.png",
+          "game": "game/assets/v05/formal/b16/share-card-128.png",
+          "bytes": 1322,
+          "sha256": "02fe84f075b64d07d8437971183f7ed0828dc5f9c7b4d2dddeab362a3c3c669a"
+        },
+        {
+          "size": "720x1280",
+          "width": 720,
+          "height": 1280,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/share-card-720x1280.png",
+          "game": "game/assets/v05/formal/b16/share-card-720x1280.png",
+          "bytes": 4854,
+          "sha256": "a6b6662e63d76dd5048cbead8863365726cf79f867f5f82b6bf08ba3c1e11357"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.title.stamp",
+      "batch": "B16",
+      "slug": "title-stamp",
+      "label": "过场标题印章",
+      "shape": "square",
+      "fallback": "fire_mark_full",
+      "sourceCell": 2,
+      "sourceBox": [
+        730,
+        140,
+        940,
+        760
+      ],
+      "derivation": "B16 cell 2 visible object",
+      "suggestedIntegration": "章节/过场标题中心",
+      "knownGap": "炉火纹章印章。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-32.png",
+          "game": "game/assets/v05/formal/b16/title-stamp-32.png",
+          "bytes": 539,
+          "sha256": "5536b4e74232741d91a9b47e4f9cd034c36bd51fe7e8fe8a2402b5311e3b1aba"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-64.png",
+          "game": "game/assets/v05/formal/b16/title-stamp-64.png",
+          "bytes": 1449,
+          "sha256": "9e44b394231c03ce8985eacb57699536be17f7fe07d3c73466054c5916d5b0d2"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/title-stamp-128.png",
+          "game": "game/assets/v05/formal/b16/title-stamp-128.png",
+          "bytes": 4315,
+          "sha256": "9a5fc1b052065aa7faf7cb45aad16b1b05e58defac1f26a9926b5ed156779076"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.header.scenes",
+      "batch": "B16",
+      "slug": "header-scenes",
+      "label": "场景大厅页头",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 3,
+      "sourceBox": [
+        1125,
+        420,
+        1405,
+        525
+      ],
+      "derivation": "B16 cell 3 visible object",
+      "suggestedIntegration": "场景订单大厅页头",
+      "knownGap": "炉具图标与横向信息槽。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 12,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-32.png",
+          "game": "game/assets/v05/formal/b16/header-scenes-32.png",
+          "bytes": 425,
+          "sha256": "faeca18b3a9a5b5fd34e2acfc7bf0e374623553935e1722acdd857205ce3bd1e"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 24,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-64.png",
+          "game": "game/assets/v05/formal/b16/header-scenes-64.png",
+          "bytes": 1115,
+          "sha256": "3884b1b5f4b9af42afb49ba4761bc60eb916c0d0d764a3655cd196855c2bf538"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 48,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-scenes-128.png",
+          "game": "game/assets/v05/formal/b16/header-scenes-128.png",
+          "bytes": 2519,
+          "sha256": "3e70c0e2d159f25b1bb98272764f0060e23e7983d9fd38e7944ad2df1d27c4f9"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.header.furnace",
+      "batch": "B16",
+      "slug": "header-furnace",
+      "label": "炉具铺页头",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 4,
+      "sourceBox": [
+        1570,
+        240,
+        1970,
+        580
+      ],
+      "derivation": "B16 cell 4 visible object",
+      "suggestedIntegration": "炉具铺页头",
+      "knownGap": "炉具图标阵列与横向信息槽。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 27,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-32.png",
+          "game": "game/assets/v05/formal/b16/header-furnace-32.png",
+          "bytes": 476,
+          "sha256": "7b94ed222c15932ebe831ea69cdd714d4899df663b69cc5e2dfd253ba65fcb22"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 54,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-64.png",
+          "game": "game/assets/v05/formal/b16/header-furnace-64.png",
+          "bytes": 1197,
+          "sha256": "e27d3c414e89951fcc6ebc41de2b077991daf5de3368ca046900c412b2c27afa"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 109,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/header-furnace-128.png",
+          "game": "game/assets/v05/formal/b16/header-furnace-128.png",
+          "bytes": 3606,
+          "sha256": "851d06eeec93bd788d401a0c021c9737337aac079ed7848a2eb0992b71288446"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.setting.sound",
+      "batch": "B16",
+      "slug": "setting-sound",
+      "label": "声音设置行",
+      "shape": "wide",
+      "fallback": "icon_fire",
+      "sourceCell": 5,
+      "sourceBox": [
+        2140,
+        150,
+        2410,
+        810
+      ],
+      "derivation": "B16 cell 5 visible object; complete dark-framed panel, light fill preserved",
+      "suggestedIntegration": "设置页声音开关/音量",
+      "knownGap": "保留滑杆与开关槽，运行时叠加真实数值。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 34,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-32.png",
+          "game": "game/assets/v05/formal/b16/setting-sound-32.png",
+          "bytes": 811,
+          "sha256": "27158eaf36283f8d46097ab1cef6d60b6fcc22303cd5de45ae250120e7ab3bc9"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 68,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-64.png",
+          "game": "game/assets/v05/formal/b16/setting-sound-64.png",
+          "bytes": 1999,
+          "sha256": "5dc7ce17abb0bc43605b7b88e24a32339cd52a7a858a37a634ee0bd45e093330"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 137,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-sound-128.png",
+          "game": "game/assets/v05/formal/b16/setting-sound-128.png",
+          "bytes": 5702,
+          "sha256": "f2ea9c28e13959965454656a5c7580e294c534d216166ca7cd4fdb3572f79251"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.setting.vibration",
+      "batch": "B16",
+      "slug": "setting-vibration",
+      "label": "震动设置行",
+      "shape": "wide",
+      "fallback": "icon_fire",
+      "sourceCell": 5,
+      "sourceBox": [
+        2140,
+        150,
+        2410,
+        810
+      ],
+      "derivation": "B16 cell 5 visible object; complete dark-framed panel, light fill preserved",
+      "suggestedIntegration": "设置页震动开关/强度",
+      "knownGap": "保留滑杆与开关槽。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 44,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-32.png",
+          "game": "game/assets/v05/formal/b16/setting-vibration-32.png",
+          "bytes": 1030,
+          "sha256": "51431d4211f9f748eefd948312f66bfa52bbfb26a133fd8152f0dbade940bfa8"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 88,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-64.png",
+          "game": "game/assets/v05/formal/b16/setting-vibration-64.png",
+          "bytes": 2731,
+          "sha256": "db316ca54f4467305617fba0632a0c68cae3940d13a7eacf2abc9abfa58ec348"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 176,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-vibration-128.png",
+          "game": "game/assets/v05/formal/b16/setting-vibration-128.png",
+          "bytes": 7774,
+          "sha256": "80c55ada8c408410192385f1615c9334df56940c7d0714fa06dc9bb85d837d41"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.setting.feedback",
+      "batch": "B16",
+      "slug": "setting-feedback",
+      "label": "反馈强度设置行",
+      "shape": "wide",
+      "fallback": "icon_fire",
+      "sourceCell": 6,
+      "sourceBox": [
+        90,
+        960,
+        450,
+        1220
+      ],
+      "derivation": "B16 cell 6 visible object",
+      "suggestedIntegration": "设置页反馈强度",
+      "knownGap": "保留三档色块与开关槽。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 19,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-32.png",
+          "game": "game/assets/v05/formal/b16/setting-feedback-32.png",
+          "bytes": 774,
+          "sha256": "f0c9c2141e9ba61531209aa48a298bdf76596ca41b46533aee7e189f5855511b"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 38,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-64.png",
+          "game": "game/assets/v05/formal/b16/setting-feedback-64.png",
+          "bytes": 1967,
+          "sha256": "e7d324f5ec31211aaed371d6bc792d2a9ae16934464f869bf540c1798a94f17d"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 76,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/setting-feedback-128.png",
+          "game": "game/assets/v05/formal/b16/setting-feedback-128.png",
+          "bytes": 5417,
+          "sha256": "7f06fe11af2d24fb7169e3a59a0c687b92fdee1ecce659301677f1735185fe5a"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.panel.help",
+      "batch": "B16",
+      "slug": "panel-help",
+      "label": "玩法说明面板",
+      "shape": "square",
+      "fallback": "panel_frame",
+      "sourceCell": 7,
+      "sourceBox": [
+        590,
+        930,
+        930,
+        1410
+      ],
+      "derivation": "B16 cell 7 visible object",
+      "suggestedIntegration": "设置/帮助说明",
+      "knownGap": "信息行均为伪文字槽，不识别为真实文案。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-32.png",
+          "game": "game/assets/v05/formal/b16/panel-help-32.png",
+          "bytes": 532,
+          "sha256": "9e9c014691ba40045035624f71757bc370138d5b173837abc81a654db712bca1"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-64.png",
+          "game": "game/assets/v05/formal/b16/panel-help-64.png",
+          "bytes": 1474,
+          "sha256": "534948a97055401ce657f694375a75926d3c582fee37274f0bb655e2f5d84924"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/panel-help-128.png",
+          "game": "game/assets/v05/formal/b16/panel-help-128.png",
+          "bytes": 3501,
+          "sha256": "92ec7b4f9d8c7d488d9f77cf5acdb1daffdab733585df808ca8eca3849fd410e"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.notice.warning",
+      "batch": "B16",
+      "slug": "notice-warning",
+      "label": "提示面板",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 8,
+      "sourceBox": [
+        1090,
+        930,
+        1420,
+        1530
+      ],
+      "derivation": "B16 cell 8 visible object; complete dark-framed panel, light fill preserved",
+      "suggestedIntegration": "通用警告/提示",
+      "knownGap": "第8格上半提示面板，按可见对象拆分。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 23,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-32.png",
+          "game": "game/assets/v05/formal/b16/notice-warning-32.png",
+          "bytes": 836,
+          "sha256": "0edc8416ca45e51cab87daf44511de4f383ab6024b90bee5ee77669685883303"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 46,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-64.png",
+          "game": "game/assets/v05/formal/b16/notice-warning-64.png",
+          "bytes": 1993,
+          "sha256": "c7d3b9ad0d2f09e439e7e9f7a667222defc6d4eeb1dbadf6204735f0769803e5"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 93,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-warning-128.png",
+          "game": "game/assets/v05/formal/b16/notice-warning-128.png",
+          "bytes": 5312,
+          "sha256": "b57bff3dca1c60662560b4f9b524b33422f290d1d3893c399bf2a6efd3797a3b"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.notice.error",
+      "batch": "B16",
+      "slug": "notice-error",
+      "label": "错误面板",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 8,
+      "sourceBox": [
+        1090,
+        930,
+        1420,
+        1530
+      ],
+      "derivation": "B16 cell 8 visible object; complete dark-framed panel, light fill preserved",
+      "suggestedIntegration": "通用错误/重试",
+      "knownGap": "第8格下半错误面板，按可见对象拆分。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 33,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-32.png",
+          "game": "game/assets/v05/formal/b16/notice-error-32.png",
+          "bytes": 945,
+          "sha256": "9f7e55a86403519b807a8a2b9da0e5959f8e209943e2f8d7317e4074f5504aaa"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 66,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-64.png",
+          "game": "game/assets/v05/formal/b16/notice-error-64.png",
+          "bytes": 2167,
+          "sha256": "aaf6d17cb3775592ee8dbebefda9ea2c4292e7a263bad3720e93c8776c9dfe69"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 131,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-128.png",
+          "game": "game/assets/v05/formal/b16/notice-error-128.png",
+          "bytes": 5536,
+          "sha256": "cc37616e2f509b48d5b41ce896807c1adb1fdf07f566592da93d41fa72bb4ca1"
+        }
+      ]
+    },
+    {
+      "id": "v05.ui.empty",
+      "batch": "B16",
+      "slug": "empty-state",
+      "label": "空状态/加载占位",
+      "shape": "square",
+      "fallback": "panel_frame",
+      "sourceCell": 9,
+      "sourceBox": [
+        1580,
+        950,
+        1970,
+        1470
+      ],
+      "derivation": "B16 cell 9 visible object",
+      "suggestedIntegration": "图鉴/纪录空状态、加载占位",
+      "knownGap": "火焰图标与信息槽为静态占位，加载动画由代码实现。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-32.png",
+          "game": "game/assets/v05/formal/b16/empty-state-32.png",
+          "bytes": 451,
+          "sha256": "d429e1812f80d54948e6a1de4616660f9b902012de9447274649b7a3e421c9a9"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-64.png",
+          "game": "game/assets/v05/formal/b16/empty-state-64.png",
+          "bytes": 1375,
+          "sha256": "45051c1de13ebbcdaf03d8daccaca0f6390d7ec3e52b648de07d2599372f5065"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/empty-state-128.png",
+          "game": "game/assets/v05/formal/b16/empty-state-128.png",
+          "bytes": 3501,
+          "sha256": "5e0e2e4a7669f35913388d82515fbc100ee6fec56ad4558c3aa06a12fca43e57"
+        }
+      ]
+    }
+  ],
+  "mappingCalibration": "Visible object is authoritative over prompt labels; composites split only where separately useful."
+}

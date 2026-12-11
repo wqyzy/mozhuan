@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "batch": "B04",
+  "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B04-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill",
+  "files": [
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-32.png",
+      "bytes": 714
+    },
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-64.png",
+      "bytes": 1805
+    },
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-128.png",
+      "bytes": 4101
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-32.png",
+      "bytes": 1270
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-64.png",
+      "bytes": 3171
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-128.png",
+      "bytes": 7984
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-32.png",
+      "bytes": 637
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-64.png",
+      "bytes": 1557
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-128.png",
+      "bytes": 3669
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-32.png",
+      "bytes": 527
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-64.png",
+      "bytes": 1299
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-128.png",
+      "bytes": 3209
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-32.png",
+      "bytes": 572
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-64.png",
+      "bytes": 1379
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-128.png",
+      "bytes": 3398
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-32.png",
+      "bytes": 685
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-64.png",
+      "bytes": 1530
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-128.png",
+      "bytes": 3737
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-32.png",
+      "bytes": 692
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-64.png",
+      "bytes": 1590
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-128.png",
+      "bytes": 3861
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-32.png",
+      "bytes": 640
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-64.png",
+      "bytes": 1344
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-128.png",
+      "bytes": 3214
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-32.png",
+      "bytes": 551
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-64.png",
+      "bytes": 1407
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-128.png",
+      "bytes": 3332
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-32.png",
+      "bytes": 1175
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-64.png",
+      "bytes": 2929
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-128.png",
+      "bytes": 7252
+    },
+    {
+      "id": "v05.ui.icon.record",
+      "label": "纪录",
+      "size": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-record-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-record-32.png",
+      "bytes": 423
+    },
+    {
+      "id": "v05.ui.icon.record",
+      "label": "纪录",
+      "size": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-record-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-record-64.png",
+      "bytes": 747
+    },
+    {
+      "id": "v05.ui.icon.record",
+      "label": "纪录",
+      "size": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-record-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-record-128.png",
+      "bytes": 950
+    }
+  ]
+}

@@ -3,32 +3,51 @@ import {
   CARDS,
   TOOLS,
   V05_ORDERS,
+  SCENES,
+  SCENE_ORDERS,
   generateDailyOffers,
   getCardById,
   getOrderById,
   getRarityConfig,
+  getSceneById,
+  getSceneOrderById,
+  getSceneOrders,
   getToolById,
   getV05OrderById,
   type OrderDefinition,
   type QualityResult,
 } from "../core/model";
-import { FIXED_DT, RoundSimulation, type GameEvent, type SimulationSnapshot } from "../core/simulation";
+import { FIXED_DT, RoundSimulation, type DropType, type GameEvent, type SimulationSnapshot } from "../core/simulation";
 import {
   SKIN_IDS,
+  TUTORIAL_HINT_IDS,
   checkout,
+  claimSceneChest,
+  completeSceneOrder,
   createInitialSaveData,
+  equipChestItem,
+  exchangeChestItem,
+  getSceneTotalScore,
   getUnlockedSetIds,
+  isSceneOrderUnlocked,
+  isSceneUnlocked,
+  markTutorialHint,
   purchaseTool,
   queueSettlement,
+  resolveArtifactId,
   sanitizeSaveData,
+  serialize,
   selectDailyOrder,
   selectSkin,
   setDailyOffers,
+  setItemEffectsEnabled,
+  unequipChestItem,
   type ArtifactId,
   type PendingSettlement,
   type SaveData,
   type SetId,
   type SkinId,
+  type TutorialHintId,
 } from "../core/save";
 import {
   GrayboxView,
@@ -36,9 +55,13 @@ import {
   type GrayboxCodexEntry,
   type GrayboxCodexSetView,
   type GrayboxRenderState,
+  type SceneHubCardView,
+  type SceneOrdersView,
+  type SceneInventoryView,
 } from "../presentation/GrayboxView";
 import type { ViewCommand } from "../presentation/ViewCommand";
 import { formatText, MVP_TEXT } from "../data/text";
+import { CHEST_ITEMS, getChestItem } from "../data/chests";
 import type { PlatformPort } from "../services/platform-port";
 import { createLocalPlatform } from "../services/local-platform";
 import { createDouyinPlatform, type DouyinShareResult } from "../services/douyin-platform";
@@ -48,10 +71,11 @@ declare const CC_DEBUG: boolean;
 
 const P0_ORDER_IDS = ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"] as const;
 const GRADE_LABEL = { coarse: "粗品", good: "良品", fine: "精品", divine: "神品" } as const;
+const RARITY_NAMES = { normal: "普通", fine: "精良", rare: "稀有", epic: "史诗", mythic: "神话" } as const;
 const CUSTOMER_NAMES: Readonly<Record<string, string>> = { cui: "老崔", tie: "铁娘子", monastery: "寺僧", alu: "阿鲁", tongbo: "铜伯", zhishi: "志士" };
 const SET_DEFS: ReadonlyArray<{ id: SetId; name: string; description: string; reward: string }> = [
   { id: "shangyuan-lamps", name: "上元灯器", description: "灯钩、灯架、灯罩托", reward: "挡板皮肤·余火纹" },
-  { id: "liujin", name: "流金器坯", description: "四件器物达到稀有", reward: "余火珠拖尾·流金" },
+  { id: "liujin", name: "流金器坯", description: "四件器物达到稀有", reward: "余火球拖尾·流金" },
   { id: "buxi", name: "不熄炉心", description: "五件器物达到史诗", reward: "炼器核心特效·不熄炉心" },
 ];
 
@@ -64,6 +88,11 @@ function sfxPriority(id: string): number {
 }
 
 export type RuntimeScreen =
+  | "Intro"
+  | "SceneHub"
+  | "SceneOrders"
+  | "SceneInventory"
+  | "Storefront"
   | "DailyOrders"
   | "Guide"
   | "Settings"
@@ -82,8 +111,19 @@ export interface FurnaceFireAutomationApi {
   getRenderState(): GrayboxRenderState | null;
   getPerformanceStats(): ReturnType<GrayboxView["getPerformanceStats"]> | null;
   getSaveData(): SaveData;
+  loadSaveDataForAutomation(save: SaveData): void;
   selectDailyOrder(orderId: string, offerId?: string): boolean;
   confirmDailyOrder(orderId: string, offerId?: string): boolean;
+  openSceneHub(): void;
+  openSceneOrders(sceneId: string): void;
+  openSceneInventory(sceneId: string): void;
+  claimSceneChest(sceneId: string, threshold: number): boolean;
+  equipChestItem(itemId: string): boolean;
+  unequipChestItem(slot: "ball" | "paddle"): void;
+  exchangeChestItem(itemId: string): boolean;
+  setItemEffectsEnabled(enabled: boolean): void;
+  selectSceneOrder(orderId: string): boolean;
+  retrySceneOrder(): void;
   checkout(): void;
   selectSkin(skinId: string): boolean;
   showGuide(): void;
@@ -91,13 +131,22 @@ export interface FurnaceFireAutomationApi {
   selectOrder(orderId: string): boolean;
   confirmOrder(): boolean;
   selectTool(toolId?: string): boolean;
+  confirmTool(): void;
   unlockTool(toolId: string): boolean;
   showCodex(): void;
+  showStorefront(): void;
+  enterShop(): void;
+  openCurrentSceneOrders(): void;
+  skipIntro(): void;
+  resetSave(): void;
   backToShop(): void;
   startOrder(orderId: string, toolId?: string, layoutId?: string): void;
   chooseCard(cardId: string): void;
+  spawnDrop(type: DropType): void;
+  applyDrop(type: DropType): void;
   returnToShop(): void;
   simulate(seconds: number, autoPaddle?: boolean, autoChoose?: boolean, render?: boolean): SimulationSnapshot | null;
+  togglePause(): void;
   setPaused(paused: boolean): void;
 }
 
@@ -140,17 +189,19 @@ export class GrayboxGame extends Component {
   private settledRoundId: string | null = null;
   private selectedToolId: string | null = null;
   private selectedDailyOfferId: string | null = null;
-  private screen: RuntimeScreen = "DailyOrders";
+  private inventorySceneId = this.saveData.sceneProgress.currentSceneId;
+  private screen: RuntimeScreen = "SceneHub";
   private roundNumber = 0;
   private shopNotice = "";
-  private settingsReturnScreen: RuntimeScreen = "DailyOrders";
-  private codexReturnScreen: RuntimeScreen = "DailyOrders";
-  private guideReturnScreen: RuntimeScreen = "DailyOrders";
-  private reducedEffects = false;
+  private settingsReturnScreen: RuntimeScreen = "SceneHub";
+  private codexReturnScreen: RuntimeScreen = "SceneHub";
+  private guideReturnScreen: RuntimeScreen = "SceneHub";
+  private reducedEffects = true;
   private automationExposed = false;
   private initialized = false;
   private hidden = false;
   private automationPaused = false;
+  private userPaused = false;
   private unsubscribeLifecycle: Array<() => void> = [];
   private pendingSfx = new Set<string>();
   private audioFrameSfxIds = new Set<string>();
@@ -179,7 +230,7 @@ export class GrayboxGame extends Component {
 
   update(dt: number): void {
     this.beginAudioFrame();
-    if (this.automationPaused || this.hidden) return;
+    if (this.automationPaused || this.userPaused || this.hidden) return;
     this.grayboxView.tick(dt);
     if (!this.simulation || this.screen !== "Round") return;
     this.simulation.advance(dt);
@@ -205,12 +256,37 @@ export class GrayboxGame extends Component {
       this.shopNotice = MVP_TEXT["sys.error.body"];
       console.warn("[FurnaceFire] save load failed: " + (error instanceof Error ? error.message : String(error)));
     }
-    this.ensureDailyOffers();
+    this.reducedEffects = this.saveData.settings.reducedEffects;
+    this.grayboxView.setReducedEffects(this.reducedEffects);
+    this.grayboxView.setTutorialHintsSeen(this.saveData.tutorialHintsSeen);
     await this.grayboxView.loadAssets();
     this.initialized = true;
     this.platform.audio.setBgmEnabled(this.saveData.settings.sound);
     if (this.saveData.pendingSettlement) this.showPendingSettlement(this.saveData.pendingSettlement);
-    else this.showDailyOrders();
+    else if (!this.saveData.introSeen) {
+      this.screen = "Intro";
+      this.grayboxView.showIntro((skipped) => this.completeIntro(skipped));
+    } else this.showSceneHub();
+  }
+
+  private completeIntro(skipped = false): void {
+    if (!this.saveData.introSeen || skipped) {
+      this.saveData = {
+        ...this.saveData,
+        introSeen: true,
+        tutorialHintsSeen: skipped ? [...TUTORIAL_HINT_IDS] : this.saveData.tutorialHintsSeen,
+      };
+      this.grayboxView.setTutorialHintsSeen(this.saveData.tutorialHintsSeen);
+      void this.persistSave();
+    }
+    this.showSceneHub();
+  }
+
+  private recordTutorialHint(hintId: TutorialHintId): void {
+    if (!this.initialized || this.saveData.tutorialHintsSeen.includes(hintId)) return;
+    this.saveData = markTutorialHint(this.saveData, hintId);
+    this.grayboxView.setTutorialHintsSeen(this.saveData.tutorialHintsSeen);
+    void this.persistSave();
   }
 
   private ensureDailyOffers(): void {
@@ -223,8 +299,7 @@ export class GrayboxGame extends Component {
   }
 
   private artifactOrders(): OrderDefinition[] {
-    const ids = ["light-hook-normal", "light-rack-normal", "shade-holder-normal", "plowshare-normal", "small-bronze-bell-normal"];
-    return ids.map((id) => getV05OrderById(id)).filter((order): order is OrderDefinition => Boolean(order));
+    return [...SCENE_ORDERS];
   }
 
   private refreshSafeArea(): void {
@@ -254,22 +329,7 @@ export class GrayboxGame extends Component {
   }
 
   private showDailyOrders(selectedOfferId = this.selectedDailyOfferId): void {
-    if (!this.initialized) return;
-    if (this.saveData.pendingSettlement) {
-      this.showPendingSettlement(this.saveData.pendingSettlement);
-      return;
-    }
-    this.ensureDailyOffers();
-    this.simulation = null;
-    this.currentOrder = null;
-    this.currentRoundId = null;
-    this.settledRoundId = null;
-    this.selectedToolId = null;
-    this.selectedDailyOfferId = selectedOfferId;
-    this.overdriveActive = false;
-    this.screen = "DailyOrders";
-    this.refreshSafeArea();
-    this.grayboxView.showDailyOrders(this.dailyOrderViews(), this.saveData.dayNumber, this.saveData.coins, selectedOfferId ?? "");
+    this.showSceneHub();
   }
 
   private selectDailyOrder(orderId: string, offerId = orderId): boolean {
@@ -295,11 +355,7 @@ export class GrayboxGame extends Component {
   }
 
   private startQuickOrder(): void {
-    if (!this.initialized || this.screen !== "DailyOrders") return;
-    const first = this.saveData.dailyOffers[0];
-    if (!first) return;
-    if (!this.selectDailyOrder(first.orderId, first.orderId)) return;
-    this.confirmDailyOrder(first.orderId, first.orderId);
+    this.showSceneHub();
   }
 
   private showGuide(): void {
@@ -310,10 +366,13 @@ export class GrayboxGame extends Component {
   }
 
   private returnFromGuide(): void {
-    if (this.guideReturnScreen === "Shop") this.showShop();
-    else if (this.guideReturnScreen === "DailyOrders") this.showDailyOrders();
+    if (this.guideReturnScreen === "Storefront" || this.guideReturnScreen === "SceneHub") this.showSceneHub();
+    else if (this.guideReturnScreen === "Shop") this.showShop();
+    else if (this.guideReturnScreen === "DailyOrders") this.showSceneHub();
+    else if (this.guideReturnScreen === "SceneOrders") this.showSceneOrders(this.saveData.sceneProgress.currentSceneId);
+    else if (this.guideReturnScreen === "SceneInventory") this.showSceneInventory(this.inventorySceneId);
     else if (this.guideReturnScreen === "Codex") this.showCodex();
-    else this.showDailyOrders();
+    else this.showSceneHub();
   }
 
   private showSettings(returnScreen: RuntimeScreen): void {
@@ -324,9 +383,13 @@ export class GrayboxGame extends Component {
   }
 
   private returnFromSettings(): void {
-    if (this.settingsReturnScreen === "Shop") this.showShop();
+    if (this.settingsReturnScreen === "Storefront" || this.settingsReturnScreen === "SceneHub") this.showSceneHub();
+    else if (this.settingsReturnScreen === "Shop") this.showShop();
     else if (this.settingsReturnScreen === "Guide") this.showGuide();
-    else this.showDailyOrders();
+    else if (this.settingsReturnScreen === "DailyOrders") this.showSceneHub();
+    else if (this.settingsReturnScreen === "SceneOrders") this.showSceneOrders(this.saveData.sceneProgress.currentSceneId);
+    else if (this.settingsReturnScreen === "SceneInventory") this.showSceneInventory(this.inventorySceneId);
+    else this.showSceneHub();
   }
 
   private updateSetting(setting: "sound" | "haptics", enabled: boolean): void {
@@ -340,8 +403,237 @@ export class GrayboxGame extends Component {
 
   private setReducedEffects(enabled: boolean): void {
     this.reducedEffects = Boolean(enabled);
+    this.saveData = { ...this.saveData, settings: { ...this.saveData.settings, reducedEffects: this.reducedEffects } };
     this.grayboxView.setReducedEffects(this.reducedEffects);
     if (this.screen === "Settings") this.grayboxView.showSettings(this.saveData.settings, () => this.returnFromSettings(), this.reducedEffects);
+    void this.persistSave();
+  }
+
+  private showStorefront(): void {
+    this.showSceneHub();
+  }
+
+  private sceneHubCards(): SceneHubCardView[] {
+    const cards: SceneHubCardView[] = [];
+    for (const scene of SCENES) {
+      const unlocked = isSceneUnlocked(this.saveData, scene.id);
+      if (!unlocked) continue;
+      const orders = getSceneOrders(scene.id);
+      const completedCount = orders.filter((order) => this.saveData.sceneProgress.completedOrderIds.includes(order.id)).length;
+      cards.push({
+        id: scene.id,
+        name: scene.name,
+        request: scene.request,
+        accent: scene.accent,
+        assetId: scene.assetId,
+        unlocked: true,
+        completed: completedCount === orders.length,
+        completedCount,
+        totalScore: getSceneTotalScore(this.saveData, scene.id),
+      });
+    }
+    if (cards.length < SCENES.length) {
+      cards.push({
+        id: "locked",
+        name: "",
+        request: "",
+        accent: "#6F665C",
+        unlocked: false,
+        completed: false,
+        completedCount: 0,
+        totalScore: 0,
+      });
+    }
+    return cards;
+  }
+
+  private showSceneHub(focusedSceneId = this.saveData.sceneProgress.currentSceneId): void {
+    if (!this.initialized) return;
+    if (this.saveData.pendingSettlement) {
+      this.showPendingSettlement(this.saveData.pendingSettlement);
+      return;
+    }
+    this.simulation = null;
+    this.currentOrder = null;
+    this.currentRoundId = null;
+    this.settledRoundId = null;
+    this.selectedToolId = null;
+    this.overdriveActive = false;
+    this.userPaused = false;
+    this.grayboxView.setPaused(false);
+    this.screen = "SceneHub";
+    this.refreshSafeArea();
+    this.grayboxView.showSceneHub(this.sceneHubCards(), focusedSceneId, this.saveData.coins, this.saveData.fragments);
+  }
+
+  private sceneOrdersView(sceneId: string): SceneOrdersView | null {
+    const scene = getSceneById(sceneId);
+    if (!scene || !isSceneUnlocked(this.saveData, sceneId)) return null;
+    const orders = getSceneOrders(sceneId).map((order) => {
+      const progress = this.saveData.sceneProgress.orders[order.id];
+      return {
+        id: order.id,
+        name: order.name,
+        assetId: order.assetId,
+        buildTag: order.buildTag!,
+        rarity: order.rarity!,
+        finale: order.finale,
+        unlocked: isSceneOrderUnlocked(this.saveData, order.id),
+        completed: this.saveData.sceneProgress.completedOrderIds.includes(order.id),
+        bestScore: progress?.bestScore ?? 0,
+        bestTimeMs: progress?.bestTimeMs ?? 0,
+        requestText: order.requestText,
+        basePrice: order.basePrice,
+        brickCount: order.brickCount ?? 0,
+        coreHp: order.coreMaxHp ?? 0,
+      };
+    });
+    return {
+      sceneId,
+      name: scene.name,
+      request: scene.request,
+      resultLine: scene.resultLine,
+      accent: scene.accent,
+      assetId: scene.assetId,
+      totalScore: getSceneTotalScore(this.saveData, sceneId),
+      completedCount: orders.filter((order) => order.completed).length,
+      orders,
+      chests: [375, 450, 500].map((threshold) => ({
+        threshold,
+        unlocked: getSceneTotalScore(this.saveData, sceneId) >= threshold,
+        claimed: Boolean(this.saveData.chestClaims[sceneId + ":" + threshold]),
+      })),
+    };
+  }
+
+  private showSceneOrders(sceneId: string): void {
+    if (!this.initialized) return;
+    const view = this.sceneOrdersView(sceneId);
+    if (!view) {
+      this.showSceneHub();
+      return;
+    }
+    this.simulation = null;
+    this.currentOrder = null;
+    this.currentRoundId = null;
+    this.settledRoundId = null;
+    this.selectedToolId = null;
+    this.overdriveActive = false;
+    this.userPaused = false;
+    this.grayboxView.setPaused(false);
+    this.screen = "SceneOrders";
+    this.refreshSafeArea();
+    this.grayboxView.showSceneOrders(view);
+  }
+
+  private selectSceneOrder(orderId: string): boolean {
+    if (!this.initialized || this.screen !== "SceneOrders") return false;
+    const order = getSceneOrderById(orderId);
+    if (!order || !isSceneOrderUnlocked(this.saveData, orderId)) return false;
+    this.currentOrder = order;
+    this.screen = "OrderIntro";
+    this.grayboxView.showOrderIntro(order, order.sceneOrderIndex);
+    this.tapHaptics("light");
+    return true;
+  }
+
+  private sceneInventoryView(sceneId: string): SceneInventoryView | null {
+    const scene = getSceneById(sceneId);
+    if (!scene || !isSceneUnlocked(this.saveData, sceneId)) return null;
+    const items = CHEST_ITEMS.map((item) => ({
+      id: item.id,
+      name: item.name,
+      rarity: item.rarity,
+      slot: item.slot,
+      description: item.description,
+      count: this.saveData.inventory[item.id]?.count ?? 0,
+      equipped: this.saveData.equipment.ballItemId === item.id || this.saveData.equipment.paddleItemId === item.id,
+      exchangeCost: { normal: 15, fine: 25, rare: 40, epic: 65, mythic: 100 }[item.rarity],
+    }));
+    return {
+      sceneId,
+      sceneName: scene.name,
+      fragments: this.saveData.fragments,
+      itemEffectsEnabled: this.saveData.itemEffectsEnabled,
+      ballItemId: this.saveData.equipment.ballItemId,
+      paddleItemId: this.saveData.equipment.paddleItemId,
+      items,
+    };
+  }
+
+  private showSceneInventory(sceneId: string): void {
+    if (!this.initialized) return;
+    const view = this.sceneInventoryView(sceneId);
+    if (!view) {
+      this.showSceneHub();
+      return;
+    }
+    this.inventorySceneId = sceneId;
+    this.simulation = null;
+    this.currentOrder = null;
+    this.currentRoundId = null;
+    this.settledRoundId = null;
+    this.selectedToolId = null;
+    this.screen = "SceneInventory";
+    this.refreshSafeArea();
+    this.grayboxView.showSceneInventory(view);
+  }
+
+  private claimSceneChest(sceneId: string, threshold: number): boolean {
+    if (!this.initialized || this.screen !== "SceneOrders" && this.screen !== "SceneInventory") return false;
+    const before = this.saveData;
+    try {
+      this.saveData = claimSceneChest(this.saveData, sceneId, threshold, Math.random(), Math.random());
+    } catch {
+      return false;
+    }
+    if (serialize(before) === serialize(this.saveData)) return false;
+    const claim = this.saveData.chestClaims[sceneId + ":" + threshold];
+    const item = claim ? getChestItem(claim.itemId) : undefined;
+    void this.persistSave();
+    this.tapHaptics("light");
+    if (this.screen === "SceneInventory") this.grayboxView.showSceneInventory(this.sceneInventoryView(this.inventorySceneId)!);
+    else this.grayboxView.showSceneOrders(this.sceneOrdersView(sceneId)!);
+    if (item) this.grayboxView.showNotice(formatText(MVP_TEXT["sys.scene.chestOpened"], { item: item.name, rarity: RARITY_NAMES[item.rarity] }));
+    return true;
+  }
+
+  private equipChestItem(itemId: string): boolean {
+    if (!this.initialized) return false;
+    try {
+      this.saveData = equipChestItem(this.saveData, itemId);
+    } catch {
+      return false;
+    }
+    void this.persistSave();
+    if (this.screen === "SceneInventory") this.grayboxView.showSceneInventory(this.sceneInventoryView(this.inventorySceneId)!);
+    return true;
+  }
+
+  private unequipChestItem(slot: "ball" | "paddle"): void {
+    if (!this.initialized) return;
+    this.saveData = unequipChestItem(this.saveData, slot);
+    void this.persistSave();
+    if (this.screen === "SceneInventory") this.grayboxView.showSceneInventory(this.sceneInventoryView(this.inventorySceneId)!);
+  }
+
+  private exchangeChestItem(itemId: string): boolean {
+    if (!this.initialized || this.screen !== "SceneInventory") return false;
+    try {
+      this.saveData = exchangeChestItem(this.saveData, itemId);
+    } catch {
+      return false;
+    }
+    void this.persistSave();
+    this.grayboxView.showSceneInventory(this.sceneInventoryView(this.inventorySceneId)!);
+    return true;
+  }
+
+  private setItemEffectsEnabled(enabled: boolean): void {
+    if (!this.initialized || this.screen !== "SceneInventory") return;
+    this.saveData = setItemEffectsEnabled(this.saveData, enabled);
+    void this.persistSave();
+    this.grayboxView.showSceneInventory(this.sceneInventoryView(this.inventorySceneId)!);
   }
 
   private showShop(): void {
@@ -362,10 +654,12 @@ export class GrayboxGame extends Component {
   }
 
   private showOrderSelect(): void {
-    this.showDailyOrders("");
+    this.showSceneOrders(this.saveData.sceneProgress.currentSceneId);
   }
 
   private selectOrder(orderId: string): boolean {
+    const sceneOrder = getSceneOrderById(orderId);
+    if (sceneOrder) return this.selectSceneOrder(orderId);
     const v05 = getV05OrderById(orderId);
     if (v05) return this.selectDailyOrder(orderId, orderId);
     if (!this.initialized || this.screen !== "OrderSelect") return false;
@@ -381,7 +675,7 @@ export class GrayboxGame extends Component {
     if (!this.initialized || this.screen !== "OrderIntro" || !this.currentOrder) return false;
     this.screen = "ToolSelect";
     this.selectedToolId = null;
-    this.grayboxView.showToolSelect(this.currentOrder, TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0));
+    this.grayboxView.showToolSelect(this.currentOrder, TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0), null);
     this.tapHaptics("light");
     return true;
   }
@@ -401,8 +695,14 @@ export class GrayboxGame extends Component {
       this.grayboxView.showLayoutSelect(this.currentOrder);
       return true;
     }
-    this.startSelectedRound(normalized === "official-mold" ? "wall" : this.currentOrder.goal.type === "boss" ? "boss" : this.currentOrder.patternId);
+    this.grayboxView.showToolSelect(this.currentOrder, TOOLS.filter((tool) => this.saveData.unlockedToolIds.indexOf(tool.id) >= 0), this.selectedToolId);
     return true;
+  }
+
+  private confirmTool(): void {
+    if (!this.initialized || this.screen !== "ToolSelect" || !this.currentOrder) return;
+    const layoutId = this.currentOrder.goal.type === "boss" ? "boss" : this.currentOrder.patternId;
+    this.startSelectedRound(layoutId);
   }
 
   private selectLayout(layoutId: string): boolean {
@@ -438,22 +738,49 @@ export class GrayboxGame extends Component {
 
   private showCodex(): void {
     if (!this.initialized) return;
-    this.codexReturnScreen = this.screen === "Shop" ? "Shop" : "DailyOrders";
+    this.codexReturnScreen = this.screen === "Shop" ? "Shop"
+      : this.screen === "SceneOrders" ? "SceneOrders"
+        : this.screen === "SceneInventory" ? "SceneInventory"
+          : this.screen === "DailyOrders" ? "DailyOrders" : "SceneHub";
     this.screen = "Codex";
     const entries: GrayboxCodexEntry[] = this.artifactOrders().map((order) => {
-      const progress = this.saveData.codex[order.rewards.codexId];
+      const artifactId = resolveArtifactId(order.rewards.codexId) ?? resolveArtifactId(order.id);
+      const progress = artifactId ? this.saveData.codex[artifactId] : undefined;
+      const clears = progress?.clears ?? 0;
+      const fails = progress?.fails ?? 0;
       return {
-        id: order.rewards.codexId,
+        id: artifactId ?? order.rewards.codexId,
         name: order.name.split("·")[0],
-        clears: progress?.clears ?? 0,
-        fails: progress?.fails ?? 0,
+        clears,
+        fails,
         wareId: order.rewards.codexId,
+        itemId: order.itemId,
+        assetId: order.assetId,
         highestRarity: progress?.highestRarity,
+        seen: Boolean(artifactId && this.saveData.seenArtifactIds.includes(artifactId)) || clears + fails > 0,
+        collected: clears > 0,
+        rarities: progress?.rarities ?? {},
       };
     });
     const unlocked = new Set<SetId>(getUnlockedSetIds(this.saveData.codex));
-    const sets: GrayboxCodexSetView[] = SET_DEFS.map((set) => ({ ...set, unlocked: unlocked.has(set.id) }));
-    this.grayboxView.showCodexV05(entries, sets, this.saveData.selectedSkin, () => this.backToShop());
+    const rarityRank = ["normal", "fine", "rare", "epic", "mythic"];
+    const hasClearAtLeast = (artifactId: string, minimumRarity: string) => {
+      const progress = this.saveData.codex[artifactId];
+      if (!progress) return false;
+      return rarityRank.some((rarity) => rarityRank.indexOf(rarity) >= rarityRank.indexOf(minimumRarity) && (progress.rarities[rarity as keyof typeof progress.rarities]?.clears ?? 0) > 0);
+    };
+    const criteria: Array<{ id: SetId; artifactIds: string[]; minimumRarity: string }> = [
+      { id: "shangyuan-lamps", artifactIds: ["manual-light-hook", "light-rack", "shade-holder"], minimumRarity: "normal" },
+      { id: "liujin", artifactIds: ["manual-light-hook", "light-rack", "shade-holder", "plowshare"], minimumRarity: "rare" },
+      { id: "buxi", artifactIds: ["manual-light-hook", "light-rack", "shade-holder", "plowshare", "small-bronze-bell"], minimumRarity: "epic" },
+    ];
+    const sets: GrayboxCodexSetView[] = SET_DEFS.map((set) => {
+      const criterion = criteria.find((entry) => entry.id === set.id)!;
+      const missingIds = criterion.artifactIds.filter((artifactId) => !hasClearAtLeast(artifactId, criterion.minimumRarity));
+      const missing = missingIds.map((artifactId) => entries.find((entry) => entry.id === artifactId)?.name ?? artifactId);
+      return { ...set, unlocked: unlocked.has(set.id), current: criterion.artifactIds.length - missingIds.length, target: criterion.artifactIds.length, missing };
+    });
+    this.grayboxView.showCodexV05(entries, sets, this.saveData.selectedSkin, () => this.backToShop(), this.equipmentLabel());
   }
 
   private chooseSkin(skinId: string): boolean {
@@ -472,33 +799,35 @@ export class GrayboxGame extends Component {
     }
     if (this.screen === "Codex") {
       if (this.codexReturnScreen === "Shop") this.showShop();
-      else this.showDailyOrders();
+      else if (this.codexReturnScreen === "SceneOrders") this.showSceneOrders(this.saveData.sceneProgress.currentSceneId);
+      else if (this.codexReturnScreen === "SceneInventory") this.showSceneInventory(this.inventorySceneId);
+      else if (this.codexReturnScreen === "DailyOrders") this.showSceneHub();
+      else this.showSceneHub();
       return;
     }
     if (this.screen === "Settlement" && this.saveData.pendingSettlement) {
       this.checkout();
       return;
     }
-    this.showShop();
+    this.showStorefront();
   }
 
   private replayOrder(): void {
     if (!this.initialized || this.screen !== "Settlement") return;
     if (this.saveData.pendingSettlement) this.checkout();
-    else this.showDailyOrders();
+    else this.showSceneOrders(this.saveData.sceneProgress.currentSceneId);
   }
 
   private checkout(): void {
     if (!this.initialized) return;
     const pending = this.saveData.pendingSettlement;
     if (!pending) {
-      this.showDailyOrders();
+      this.showStorefront();
       return;
     }
     this.saveData = checkout(this.saveData, pending.roundId);
-    this.saveData = setDailyOffers(this.saveData, generateDailyOffers(this.saveData.dayNumber, localDateKey()));
     this.selectedDailyOfferId = null;
-    this.showDailyOrders("");
+    this.showStorefront();
     void this.persistSave();
     this.tapHaptics("light");
   }
@@ -525,14 +854,29 @@ export class GrayboxGame extends Component {
     if (this.saveData.settings.haptics) this.platform.haptics.tap(pattern);
   }
 
+  private equipmentLabel(): string {
+    const ball = this.saveData.equipment.ballItemId ? getChestItem(this.saveData.equipment.ballItemId)?.name : undefined;
+    const paddle = this.saveData.equipment.paddleItemId ? getChestItem(this.saveData.equipment.paddleItemId)?.name : undefined;
+    return "纪录装备：" + (ball ?? "无余火球道具") + " · " + (paddle ?? "无火钳道具") + (this.saveData.itemEffectsEnabled ? " · 效果开启" : " · 练习模式");
+  }
+
+  private retrySceneOrder(): void {
+    if (!this.initialized || !this.currentOrder?.sceneId) return;
+    const layoutId = this.currentOrder.goal.type === "boss" ? "boss" : this.currentOrder.patternId;
+    this.startSelectedRound(layoutId);
+  }
+
   private startSelectedRound(layoutId: string): void {
     if (!this.currentOrder) return;
     const order = this.currentOrder;
-    this.saveData = selectDailyOrder(this.saveData, order.id);
+    if (order.sceneId && !isSceneOrderUnlocked(this.saveData, order.id)) return;
+    if (!order.sceneId) this.saveData = selectDailyOrder(this.saveData, order.id);
     this.roundNumber += 1;
     this.currentRoundId = Date.now() + "-" + this.roundNumber;
     this.settledRoundId = null;
     this.overdriveActive = false;
+    const equipmentItemIds = [this.saveData.equipment.ballItemId, this.saveData.equipment.paddleItemId]
+      .filter((itemId): itemId is string => Boolean(itemId));
     this.simulation = new RoundSimulation({
       order,
       toolId: this.selectedToolId ?? undefined,
@@ -540,6 +884,8 @@ export class GrayboxGame extends Component {
       seed: order.seed ?? "2026-12-02",
       extraCardIds: this.saveData.bonds.indexOf("shangyuan-lamps") >= 0 ? ["ask-help"] : undefined,
       skinId: this.saveData.selectedSkin,
+      equipmentItemIds,
+      itemEffectsEnabled: this.saveData.itemEffectsEnabled,
     });
     this.simulation.handleCommand({
       type: "START_ROUND",
@@ -548,27 +894,51 @@ export class GrayboxGame extends Component {
       layoutId,
       extraCardIds: this.saveData.bonds.indexOf("shangyuan-lamps") >= 0 ? ["ask-help"] : undefined,
       skinId: this.saveData.selectedSkin,
+      equipmentItemIds,
+      itemEffectsEnabled: this.saveData.itemEffectsEnabled,
     });
     this.screen = "Round";
+    this.userPaused = false;
+    this.grayboxView.setPaused(false);
     this.grayboxView.showRound(this.simulation.snapshot, this.getRenderState(), this.roundNumber);
     this.processEvents();
+  }
+
+  private setUserPaused(paused: boolean): void {
+    if (!this.initialized || this.screen !== "Round" || !this.simulation) return;
+    this.userPaused = Boolean(paused);
+    this.grayboxView.setPaused(this.userPaused);
   }
 
   private handleViewCommand(command: ViewCommand): void {
     if (!this.initialized) return;
     switch (command.type) {
+      case "OPEN_SCENE_HUB": this.showSceneHub(); return;
+      case "OPEN_SCENE_ORDERS": this.showSceneOrders(command.sceneId); return;
+      case "OPEN_CURRENT_SCENE_ORDERS": this.showSceneOrders(this.saveData.sceneProgress.currentSceneId); return;
+      case "SELECT_SCENE_ORDER": this.selectSceneOrder(command.orderId); return;
+      case "OPEN_SCENE_INVENTORY": this.showSceneInventory(command.sceneId); return;
+      case "CLAIM_SCENE_CHEST": this.claimSceneChest(command.sceneId, command.threshold); return;
+      case "EQUIP_CHEST_ITEM": this.equipChestItem(command.itemId); return;
+      case "UNEQUIP_CHEST_ITEM": this.unequipChestItem(command.slot); return;
+      case "EXCHANGE_CHEST_ITEM": this.exchangeChestItem(command.itemId); return;
+      case "SET_ITEM_EFFECTS_ENABLED": this.setItemEffectsEnabled(command.enabled); return;
+      case "MARK_TUTORIAL_HINT": this.recordTutorialHint(command.hintId); return;
+      case "RETRY_SCENE_ORDER": this.retrySceneOrder(); return;
+      case "CONFIRM_TOOL": this.confirmTool(); return;
       case "START_QUICK_ORDER": this.startQuickOrder(); return;
       case "OPEN_DAILY_ORDERS": this.showDailyOrders(""); return;
       case "SELECT_DAILY_ORDER": this.selectDailyOrder(command.orderId, command.offerId); return;
       case "CONFIRM_DAILY_ORDER": this.confirmDailyOrder(command.orderId, command.offerId); return;
       case "SHOW_GUIDE": this.showGuide(); return;
-      case "OPEN_ORDERS": this.showDailyOrders(""); return;
+      case "OPEN_ORDERS": this.showSceneOrders(this.saveData.sceneProgress.currentSceneId); return;
       case "SELECT_ORDER": this.selectOrder(command.orderId); return;
       case "CONFIRM_ORDER": this.confirmOrder(); return;
       case "SELECT_TOOL": this.selectTool(command.toolId); return;
       case "SELECT_LAYOUT": this.selectLayout(command.layoutId); return;
       case "UNLOCK_TOOL": this.unlockTool(command.toolId); return;
       case "SHOW_CODEX": this.showCodex(); return;
+      case "ENTER_SHOP": this.showShop(); return;
       case "SELECT_SKIN": this.chooseSkin(command.skinId); return;
       case "SHOW_SETTINGS": this.showSettings(this.screen); return;
       case "SET_SOUND": this.updateSetting("sound", Boolean(command.enabled)); return;
@@ -585,6 +955,7 @@ export class GrayboxGame extends Component {
         this.simulation?.handleCommand(command);
         this.processEvents();
         return;
+      case "TOGGLE_PAUSE": this.setUserPaused(!this.userPaused); return;
     }
   }
 
@@ -671,34 +1042,62 @@ export class GrayboxGame extends Component {
     if (!this.currentOrder || !this.currentRoundId || this.settledRoundId === this.currentRoundId || !result) return;
     this.settledRoundId = this.currentRoundId;
     this.overdriveActive = false;
+    const order = this.currentOrder;
+    if (order.sceneId) {
+      if (result.result === "clear" && result.coreDefeated) {
+        const before = this.saveData;
+        this.saveData = completeSceneOrder(this.saveData, {
+          roundId: this.currentRoundId,
+          orderId: order.id,
+          artifactId: order.rewards.codexId as ArtifactId,
+          rarity: order.rarity ?? "normal",
+          grade: result.grade,
+          score: result.score,
+          price: result.price,
+          elapsedMs: this.simulation?.snapshot.elapsedMs ?? 0,
+        });
+        const sceneCompleted = before.sceneProgress.currentSceneId !== this.saveData.sceneProgress.currentSceneId
+          || (!before.sceneProgress.completed && this.saveData.sceneProgress.completed);
+        this.screen = "Settlement";
+        this.grayboxView.showSettlement(order, result, { sceneCompleted, equipmentLabel: this.equipmentLabel() });
+        this.playSfx("round-clear");
+        void this.persistSave();
+        return;
+      }
+      const failed: QualityResult = { ...result, result: "fail", coreDefeated: false, price: 0, score: 0, grade: "coarse" };
+      this.screen = "Settlement";
+      this.grayboxView.showSettlement(order, failed, { sceneCompleted: false });
+      this.playSfx("round-fail");
+      return;
+    }
     const before = this.saveData;
-    const rarity = this.currentOrder.rarity ?? "normal";
+    const rarity = order.rarity ?? "normal";
     this.saveData = queueSettlement(before, {
       roundId: this.currentRoundId,
-      orderId: this.currentOrder.id,
-      artifactId: this.currentOrder.rewards.codexId as ArtifactId,
+      orderId: order.id,
+      artifactId: order.rewards.codexId as ArtifactId,
       rarity,
       result,
       grade: result.grade,
-      basePrice: this.currentOrder.basePrice,
+      basePrice: order.basePrice,
       coreDefeated: result.coreDefeated,
       elapsedMs: this.simulation?.snapshot.elapsedMs ?? 0,
-      orderIndex: V05_ORDERS.indexOf(this.currentOrder),
+      orderIndex: V05_ORDERS.indexOf(order),
       advanceCampaign: result.result === "clear",
     });
     const bondUnlocked = before.bonds.indexOf("shangyuan-lamps") < 0 && this.saveData.bonds.indexOf("shangyuan-lamps") >= 0;
     const campaignAdvanced = this.saveData.campaign.currentOrderIndex > before.campaign.currentOrderIndex || this.saveData.campaign.clearedOrderIds.length > before.campaign.clearedOrderIds.length;
     const chapterCompleted = !before.campaign.chapterCompleted && this.saveData.campaign.chapterCompleted;
     this.screen = "Settlement";
-    this.grayboxView.showSettlement(this.currentOrder, result, { bondUnlocked, campaignAdvanced, chapterCompleted });
+    this.grayboxView.showSettlement(order, result, { bondUnlocked, campaignAdvanced, chapterCompleted, equipmentLabel: this.equipmentLabel() });
     this.playSfx(result.result === "fail" ? "round-fail" : "round-clear");
     void this.persistSave();
   }
 
   private showPendingSettlement(pending: PendingSettlement): void {
-    const order = getV05OrderById(pending.orderId) ?? getOrderById(pending.orderId);
+    const order = getSceneOrderById(pending.orderId) ?? getV05OrderById(pending.orderId) ?? getOrderById(pending.orderId);
     if (!order) {
-      this.showDailyOrders("");
+      this.showSceneHub();
       return;
     }
     this.currentOrder = order;
@@ -723,7 +1122,7 @@ export class GrayboxGame extends Component {
       drops: [],
       paddleX: 0,
       paddleWidth: 160,
-      paddleY: -535,
+      paddleY: -455,
     };
   }
 
@@ -743,9 +1142,38 @@ export class GrayboxGame extends Component {
       getRenderState: () => this.simulation?.getRenderState() ?? null,
       getPerformanceStats: () => this.grayboxView?.getPerformanceStats() ?? null,
       getSaveData: () => cloneSave(this.saveData),
+      loadSaveDataForAutomation: (save) => {
+        this.saveData = sanitizeSaveData(save);
+        this.reducedEffects = this.saveData.settings.reducedEffects;
+        this.grayboxView.setReducedEffects(this.reducedEffects);
+        this.grayboxView.setTutorialHintsSeen(this.saveData.tutorialHintsSeen);
+        this.simulation = null;
+        this.currentOrder = null;
+        this.currentRoundId = null;
+        this.settledRoundId = null;
+        this.selectedToolId = null;
+        this.overdriveActive = false;
+        if (!this.saveData.introSeen) {
+          this.screen = "Intro";
+          this.grayboxView.showIntro((skipped) => this.completeIntro(skipped));
+        } else this.showSceneHub();
+        void this.persistSave();
+      },
+      togglePause: () => this.setUserPaused(!this.userPaused),
       setPaused: (paused) => { this.automationPaused = Boolean(paused); },
       selectDailyOrder: (orderId, offerId) => this.selectDailyOrder(orderId, offerId),
       confirmDailyOrder: (orderId, offerId) => this.confirmDailyOrder(orderId, offerId),
+      openSceneHub: () => this.showSceneHub(),
+      openSceneOrders: (sceneId) => this.showSceneOrders(sceneId),
+      openSceneInventory: (sceneId) => this.showSceneInventory(sceneId),
+      claimSceneChest: (sceneId, threshold) => this.claimSceneChest(sceneId, threshold),
+      equipChestItem: (itemId) => this.equipChestItem(itemId),
+      unequipChestItem: (slot) => this.unequipChestItem(slot),
+      exchangeChestItem: (itemId) => this.exchangeChestItem(itemId),
+      setItemEffectsEnabled: (enabled) => this.setItemEffectsEnabled(enabled),
+      selectSceneOrder: (orderId) => this.selectSceneOrder(orderId),
+      retrySceneOrder: () => this.retrySceneOrder(),
+      confirmTool: () => this.confirmTool(),
       checkout: () => this.checkout(),
       selectSkin: (skinId) => this.chooseSkin(skinId),
       showGuide: () => this.showGuide(),
@@ -755,9 +1183,19 @@ export class GrayboxGame extends Component {
       selectTool: (toolId) => this.selectTool(toolId),
       unlockTool: (toolId) => this.unlockTool(toolId),
       showCodex: () => this.showCodex(),
+      showStorefront: () => this.showStorefront(),
+      enterShop: () => this.handleViewCommand({ type: "ENTER_SHOP" }),
+      openCurrentSceneOrders: () => this.handleViewCommand({ type: "OPEN_CURRENT_SCENE_ORDERS" }),
+      skipIntro: () => this.completeIntro(true),
+      resetSave: () => {
+        this.saveData = createInitialSaveData();
+        void this.persistSave();
+        this.screen = "Intro";
+        this.grayboxView.showIntro(() => this.completeIntro());
+      },
       backToShop: () => this.backToShop(),
       startOrder: (orderId, toolId, layoutId) => {
-        const order = getV05OrderById(orderId) ?? getOrderById(orderId);
+        const order = getSceneOrderById(orderId) ?? getV05OrderById(orderId) ?? getOrderById(orderId);
         if (!order) return;
         this.currentOrder = order;
         this.selectedToolId = toolId && toolId !== "none" ? toolId : null;
@@ -765,6 +1203,8 @@ export class GrayboxGame extends Component {
         this.startSelectedRound(layoutId ?? (this.selectedToolId === "official-mold" ? "wall" : order.goal.type === "boss" ? "boss" : order.patternId));
       },
       chooseCard: (cardId) => this.handleViewCommand({ type: "CHOOSE_CARD", cardId }),
+      spawnDrop: (type) => { (this.simulation as any)?.spawnDrop(type, true); },
+      applyDrop: (type) => { (this.simulation as any)?.applyDrop(type); this.processEvents(); },
       returnToShop: () => this.handleViewCommand({ type: "RETURN_TO_SHOP" }),
       simulate: (seconds, autoPaddle = true, autoChoose = true, render = false) => {
         if (!this.simulation || !Number.isFinite(seconds) || seconds <= 0) return this.simulation?.snapshot ?? null;

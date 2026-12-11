@@ -2,7 +2,7 @@
   "extends": "./temp/tsconfig.cocos.json",
   "compilerOptions": {
     "strict": true,
-    "lib": ["ES2016", "DOM"],
+    "lib": ["ES2017", "DOM"],
     "skipLibCheck": true
   }
 }

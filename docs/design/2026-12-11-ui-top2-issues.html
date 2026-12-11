@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当前 UI 两大核心问题 · 截图证据分析</title>
+<style>
+  :root{--ink:#F8ECD2;--muted:#B9C6BD;--panel:#102428;--panel2:#0E2226;--copper:#B9532B;--gold:#F0C568;--danger:#E06A5A;--line:#2C4A4E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--panel2);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;padding:32px 20px}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 8px;color:var(--gold);font-weight:600}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+  .verdict{background:var(--panel);border-left:4px solid var(--copper);padding:16px 20px;margin-bottom:32px;font-size:15px}
+  .verdict b{color:var(--gold)}
+  h2{font-size:21px;color:var(--gold);margin:36px 0 6px;font-weight:600}
+  h2 .tag{font-size:12px;color:var(--panel2);background:var(--danger);padding:2px 8px;border-radius:4px;vertical-align:middle;margin-left:8px}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card img{width:100%;display:block}
+  .cap{padding:10px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  .cap b{color:var(--ink);display:block;margin-bottom:3px;font-size:13px}
+  .cap .flag{color:var(--danger)}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+  .box h3{margin:0 0 10px;font-size:16px;color:var(--gold);font-weight:600}
+  ol,ul{margin:8px 0;padding-left:22px}
+  li{margin:6px 0;font-size:14px}
+  .accent{color:var(--copper);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  th{background:var(--panel);color:var(--gold);font-weight:600}
+  td{color:var(--muted)}
+  .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  code{background:#07181B;padding:1px 6px;border-radius:4px;color:var(--gold);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>当前 UI 两大核心问题 · 截图证据分析</h1>
+  <div class="sub">《炉火不熄》· 2026-12-11 真机审计截图逐屏人工复核 · 全部证据来自 2026-12-11-remaining-assets-audit</div>
+
+  <div class="verdict"><b>结论先行：</b>游戏美术资产本身质量很高（精致像素、古风配色、完整场景）。界面"丑"的观感主要由<b>两个系统性问题</b>造成，且在多张截图里反复出现——它们都不是素材问题，而是引擎内的组件配置问题。</div>
+
+  <h2>问题一：面板九宫格配置错误 <span class="tag">边框阶梯状撕裂</span></h2>
+  <div class="lead">面板用的是像素风金边底板，但四角装饰区和边框被当作可拉伸区域拉开了，在左侧和左上角形成明显的阶梯状像素错位（呈 L 形台阶或锯齿断裂）。</div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="evidence-ui/09b-settlement.png" alt="结算界面面板边框撕裂">
+      <div class="cap"><b>证据 1 · 结算界面</b><span class="flag">左上角多层阶梯状断裂，金边"长出"锯齿台阶并盖住文字区域——全项目最严重的一处。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/05-tool-select.png" alt="选道具界面面板边框撕裂">
+      <div class="cap"><b>证据 2 · 选道具界面</b><span class="flag">左上和左侧阶梯撕裂，装饰线条断成三段错位，深色底被拉出斜向条纹。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/03-scene-orders.png" alt="场景订单界面面板边框撕裂">
+      <div class="cap"><b>证据 3 · 场景订单界面</b><span class="flag">面板左侧中部出现金色阶梯，边框厚度不一致。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/02b-shop.png" alt="商店界面面板边框撕裂">
+      <div class="cap"><b>证据 4 · 商店界面</b><span class="flag">底部大面板左上角阶梯错位，顶部装饰条同时压住上方文字。</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>基本情况与成因</h3>
+    <p>正确的九宫格应该是：四角固定不拉伸、边线单向拉伸、中间纯色填充。现在的状态接近整图缩放（<code>Simple</code> 模式）或 border 数值过小，导致四角装饰被拉变形。</p>
+    <h3>改进措施</h3>
+    <ol>
+      <li>定位这几个面板使用的 SpriteFrame 资源（结算、订单、道具底框）。</li>
+      <li>在 Cocos 资源管理器选中图片 → 属性检查器 Sprite Frame → 点「编辑」打开九宫格编辑器。</li>
+      <li>拖动四条绿色分割线，让<span class="accent">四角金色装饰区完整落在不可拉伸的角块内</span>；中间只留纯色/简单纹理区。</li>
+      <li>确认场景里 Sprite 组件的 Type = <code>Sliced</code>，不能是 <code>Simple</code>。</li>
+      <li>可用 Cocos Store「一键九宫」插件先批量设中点值，再对个别图微调。</li>
+      <li><b>验收标准：</b>面板拉到 390×844 竖屏时四角金边保持直角、无台阶；逐页截图对比 A 方向样张。</li>
+    </ol>
+  </div>
+
+  <h2>问题二：文字与装饰层叠失控 <span class="tag">遮挡 · 重影 · 溢出</span></h2>
+  <div class="lead">文字层与面板装饰层的叠放关系（z 序 / 节点层级）没有统一规则，导致文字被金边压住、被半透明色块盖住、与装饰线重叠产生重影、长文本溢出边框。</div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="evidence-ui/01-intro.png" alt="首屏剧情文字被装饰条遮挡">
+      <div class="cap"><b>证据 1 · 首屏剧情框</b><span class="flag">剧情正文第一行被上方米色装饰条直接盖掉上半截，只剩下半部分笔画。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/07-battle-playing.png" alt="战斗HUD文字重影">
+      <div class="cap"><b>证据 2 · 战斗 HUD</b><span class="flag">顶部"当前订单：灯钩"与金边重叠产生重影；底部绿色提示条压在装饰条上，几乎读不清。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/05-tool-select.png" alt="选道具界面文字遮挡">
+      <div class="cap"><b>证据 3 · 选道具界面</b><span class="flag">标题与副标题被顶部金色装饰条压住；"推荐打法"上有灰白块盖字；底部小字几乎不可读。</span></div>
+    </div>
+    <div class="card">
+      <img src="evidence-ui/09b-settlement.png" alt="结算界面文字被切断">
+      <div class="cap"><b>证据 4 · 结算界面</b><span class="flag">底部说明行被面板边框切断；评级星星下方说明文字极小。</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>基本情况与影响</h3>
+    <p>直接损害<span class="accent">可读性</span>——玩家读不清订单要求、操作提示、结算信息，这已经不只是美观问题。小尺寸真机上更严重：字号下限没守住，装饰层遮挡后有效可读性进一步下降。</p>
+    <h3>改进措施</h3>
+    <ol>
+      <li>建立层级规则：面板底 → 面板装饰（边框/金边）→ 文字内容 → 交互按钮；文字 z 序必须高于所有装饰节点。</li>
+      <li>逐屏排查被遮挡的文字节点，移到装饰层之上；删掉或下移纯装饰性的半透明色块（如"推荐打法"上的灰白块）。</li>
+      <li>所有 Text 统一设 Overflow = <code>Shrink</code>（或 <code>Clamp</code>）；最小字号 ≥16px（<code>tokens.ts</code> 的 <code>PIXEL_FONT.minimum</code>）。</li>
+      <li>文字与金边之间留安全内边距（建议 ≥8px，即 token <code>sm</code>）。</li>
+      <li><b>验收标准：</b>首屏剧情、战斗 HUD、选道具、结算四屏文字全部完整可读，无遮挡、无重影、无溢出。</li>
+    </ol>
+  </div>
+
+  <h2>两个问题的关系与优先级</h2>
+  <table>
+    <tr><th>维度</th><th>问题一：九宫格撕裂</th><th>问题二：文字遮挡</th></tr>
+    <tr><td>观感伤害</td><td>极高（一眼可见边框坏掉）</td><td>高（文字读不清）</td></tr>
+    <tr><td>功能影响</td><td>低（纯视觉）</td><td>高（信息读不到）</td></tr>
+    <tr><td>出现范围</td><td>几乎所有主界面</td><td>首屏/战斗/道具/结算</td></tr>
+    <tr><td>修复难度</td><td>中（需逐图调 border）</td><td>中（需逐节点调 z 序）</td></tr>
+    <tr><td>建议顺序</td><td><b>第一做</b>（视觉冲击最大、见效最快）</td><td><b>第二做</b>（紧接着修可读性）</td></tr>
+  </table>
+
+  <div class="verdict"><b>共同前提：</b>美术资产不需要重做。A 方向样张展示了精致像素、统一金边、清晰文字层级的完整效果；当前真机渲染与样张的差距，全部来自引擎内配置层。因此不需要重新生成素材、不需要外部生图模型，需要的是按上述措施逐项修正九宫格与文字层级配置，并用截图验收。</div>
+
+  <div class="foot">证据目录：<code>docs/design/evidence-ui/</code> · 原始截图：<code>docs/validation/evidence/2026-12-11-remaining-assets-audit/web/</code> · 详细执行步骤见 <code>2026-12-11-ui-polish-path.md</code></div>
+</div>
+</body>
+</html>

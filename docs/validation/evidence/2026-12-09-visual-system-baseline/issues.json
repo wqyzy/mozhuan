@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "baseline": "v0.1.0-rc.10-scene-orders-final",
+  "createdAt": "2026-12-09",
+  "source": ["用户反馈", "rc.10 Web/IDE 截图", "GrayboxView.ts", "simulation.ts"],
+  "issues": [
+    {
+      "id": "VIS-001",
+      "area": "home",
+      "severity": "high",
+      "title": "主页缺少统一布局与主次层级",
+      "evidence": ["docs/validation/evidence/2026-12-08-scene-orders/web/02-scene-hub.png", "GrayboxView.ts:988-1015"],
+      "details": "标题、炉钱、场景卡、主 CTA、二级入口与底部模块分别使用故事面板和按钮拼接，颜色与边框语言不统一。",
+      "impact": "首屏审美失败，玩家难以快速识别主行动。",
+      "resolveIn": "视觉系统重构：页面模板 + 组件 token + 单一主 CTA"
+    },
+    {
+      "id": "VIS-002",
+      "area": "orders",
+      "severity": "high",
+      "title": "订单页文字框堆叠，缺少卡片化信息层级",
+      "evidence": ["docs/validation/evidence/2026-12-08-scene-orders/web/03-scene-orders.png", "GrayboxView.ts:1093-1127"],
+      "details": "五张订单使用 620×100 长文本按钮，状态、收益、打法与器物素材混排；宝箱与底部入口继续堆叠。",
+      "impact": "页面粗糙、比较成本高，正式素材无法形成统一视觉体验。",
+      "resolveIn": "视觉系统重构：OrderTemplate + Card 组件 + 状态矩阵"
+    },
+    {
+      "id": "VIS-003",
+      "area": "codex",
+      "severity": "high",
+      "title": "图鉴网格与详情区文字过密",
+      "evidence": ["docs/validation/evidence/2026-12-08-scene-orders/web/14-codex-25.png", "GrayboxView.ts:1533-1590"],
+      "details": "25 件器物使用 112×56 按钮与 13px 文字，详情、品级、套装奖励和装备信息集中在长面板中。",
+      "impact": "素材看不清，长文案像表单而非游戏 UI。",
+      "resolveIn": "视觉系统重构：CodexTemplate + 可读网格 + 详情抽屉/面板"
+    },
+    {
+      "id": "VIS-004",
+      "area": "combat",
+      "severity": "critical",
+      "title": "球、砖块与核心比例失衡",
+      "evidence": ["docs/validation/evidence/2026-12-08-scene-orders/web/07-battle-playing.png", "simulation.ts:46", "simulation.ts:56-67", "simulation.ts:783", "GrayboxView.ts:279"],
+      "details": "碰撞球直径 18，视觉球直径 36；砖块 30×19；核心 96×72。视觉球直径大于砖块高度并接近砖块宽度，核心呈大方块。",
+      "impact": "球路遮挡、砖块辨识度低、核心缺乏识别度，属于核心体验问题而非纯装饰。",
+      "resolveIn": "战斗比例与轮廓修复；样张阶段先验证，代码阶段单独跑可解性回归"
+    },
+    {
+      "id": "VIS-005",
+      "area": "system",
+      "severity": "high",
+      "title": "颜色与组件规格缺少单一来源",
+      "evidence": ["GrayboxView.ts:244-282", "GrayboxView.ts:557-593"],
+      "details": "20+ 颜色常量、多种面板/按钮/标签实现散落；红色同时承担主操作、危险、Boss 与超载语义。",
+      "impact": "每修一个页面都会产生新的视觉偏差，无法规模化迁移。",
+      "resolveIn": "primitive → semantic → component 三层 token + 基础组件库"
+    },
+    {
+      "id": "VIS-006",
+      "area": "text",
+      "severity": "medium",
+      "title": "小字号与无限缩字掩盖排版问题",
+      "evidence": ["GrayboxView.ts:1138", "GrayboxView.ts:1546-1589"],
+      "details": "图鉴与说明区域存在 13–16px 文字，关键内容依赖 shrink 避免溢出。",
+      "impact": "真机可读性差，页面信息层级被破坏。",
+      "resolveIn": "Label 组件 + 字号阶梯 + 文本布局 validator"
+    }
+  ],
+  "combatScaleStudy": {
+    "current": {
+      "ballCollisionDiameter": 18,
+      "ballVisualDiameter": 36,
+      "brickWidth": 30,
+      "brickHeight": 19,
+      "coreWidth": 96,
+      "coreHeight": 72
+    },
+    "sampleTarget": {
+      "ballVisualDiameter": 24,
+      "brickWidth": 36,
+      "brickHeight": 24,
+      "coreShape": "circular furnace core with concentric rings",
+      "note": "仅用于样张比例研究；碰撞参数与网格变更必须在代码阶段单独验证。"
+    }
+  }
+}

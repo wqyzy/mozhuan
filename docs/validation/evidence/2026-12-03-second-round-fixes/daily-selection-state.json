@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;const accepted=a.selectDailyOrder(String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108),String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108));return JSON.stringify({accepted,screen:a.getScreen(),selectedDailyOrder:a.getSaveData().selectedDailyOrder,dailyOffers:a.getSaveData().dailyOffers});})() success",
+    "returnValue": "{\"accepted\":true,\"screen\":\"DailyOrders\",\"selectedDailyOrder\":\"shade-holder-normal\",\"dailyOffers\":[{\"orderId\":\"light-rack-fine\",\"rarity\":\"fine\"},{\"orderId\":\"shade-holder-normal\",\"rarity\":\"normal\"},{\"orderId\":\"plowshare-fine\",\"rarity\":\"fine\"}]}"
+  }
+}

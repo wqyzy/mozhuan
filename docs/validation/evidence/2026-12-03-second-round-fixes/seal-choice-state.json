@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(108,105,103,104,116,45,114,97,99,107,45,102,105,110,101),undefined,String.fromCharCode(103,97,116,101));a.simulate(119,true,false,false);return JSON.stringify({screen:a.getScreen(),state:a.getState().state,layout:a.getState().layoutId,offered:a.getState().offeredCardIds,before:a.getRenderState().paddleWidth,buffs:a.getState().activeBuffs,drops:a.getRenderState().drops});})() success",
+    "returnValue": "{\"screen\":\"Round\",\"state\":\"Choice\",\"layout\":\"gate\",\"offered\":[\"add-coal\",\"change-water\",\"seal-furnace\"],\"before\":160,\"buffs\":{\"slowRemainingMs\":0,\"wideRemainingMs\":0,\"shieldRemainingMs\":0,\"shieldCharges\":0},\"drops\":[{\"id\":19,\"x\":223,\"y\":93.5,\"type\":\"slow\"},{\"id\":20,\"x\":319,\"y\":239.5,\"type\":\"wide\"}]}"
+  }
+}

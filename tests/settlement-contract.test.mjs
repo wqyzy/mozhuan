@@ -34,7 +34,7 @@ test("ask-help is the versioned fourth fixed bond card", () => {
     id: "ask-help",
     name: "请帮手",
     benefit: "+1 球；连击窗口 +1 秒",
-    cost: "球速 +10%；挡板宽度 -10%",
+    cost: "球速 +5%；挡板宽度 -10%",
   });
 });
 

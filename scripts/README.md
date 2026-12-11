@@ -3,3 +3,33 @@
 - validate-workspace.ps1：检查目录、必需文档、根目录整洁度、frontmatter、链接、Git 跟踪和当前基线指针。
 - backup-workspace.ps1：把仓库复制到 D 盘项目旁独立备份目录，保留 30 天；由 Windows 计划任务每天 23:30 执行。
 - prepare-bytedance-build.ps1：把原生项目的正式 AppID 写入 Cocos 抖音构建产物，并检查启动文件齐全。
+- import-mvp-formal-assets.mjs：按引擎候选清单校验并导入正式像素素材子集到 `game/assets/v05/formal/`，拒绝覆盖不同哈希文件。
+- generate-mvp-formal-assets.py：正式像素素材批次生成与 `--verify-only` 机器验收。
+- generate-pixel-scene.py：铺子与战斗像素场景生成流程。
+- generate-scene-order-assets.py：确定性生成 20 件场景器物图标与 5 张场景横幅，并写入 Cocos `.meta` 与来源清单。
+- capture-scene-orders-web.mjs：通过 Chrome CDP 对 Web 调试构建执行场景订单全流程截图与状态探针。
+- capture-b08-farmstead-web.mjs：补拍 B08 农庄场景订单与订单说明截图，并保存状态探针证据。
+- capture-b09-scene-wares-web.mjs：补拍 B09 绣坊与渡口场景订单、订单说明截图，并保存状态探针证据。
+- capture-b10-characters-web.mjs：补拍 B10 农庄、绣坊与渡口角色订单、订单说明截图，并保存状态探针证据。
+- collect-android-real-device.ps1：Android 真机日志、30 分钟录屏、内存与帧率信息采集脚本。
+- render-visual-direction.mjs：通过本机 Chrome CDP 渲染 A/B/E 四页视觉样张。
+- build-visual-contact-sheets.py：生成 A/B/E 样张接触表。
+- build-runtime-contact-sheet.py：将实际运行截图汇总为人工复核接触表。
+- write-build-checksums.py：为构建归档生成 SHA256SUMS.json。
+- generate-asset-batch-plan.py：生成逐页素材审计 CSV、16 组批量计划与提示词。
+- build-asset-style-reference.py：生成无文字的炉城像素风格参考图。
+- generate-asset-batch-sheets.py：按参考图为每组素材生成一张批量样张。
+- build-asset-batch-gallery.py：将全部批量样张汇总为总览接触表。
+- build-b03-reference.py：生成十态按钮布局参考图。
+- build-b15-reference.py：生成图鉴五器物、两火纹与三皮肤参考图。
+- process-b04-icons.py：切片、去背景、生成 32/64/128px 图标与 Cocos `.meta`，并输出处理清单。
+- process-b05-badges.py：切片、轮廓填充/去背景、生成五档纹章、两套星级、状态签、名牌与 Cocos `.meta`，并输出处理清单和 32px 实尺寸总览。
+- process-b07-wares-tools.py：按实际对象边界切片五件核心器物、四件炉具与炼器核心，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b08-scene-wares.py：切片提灯环、走马灯架、钟舌、磬槌、香炉、佛前灯台、锄头、镰刀、耙子与水关钩，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b09-scene-wares.py：切线剪、花剪、手镜、发簪环、双喜镜、茶壶钩、钢索环、锚链、锚钩与器物通用器坯，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b10-characters.py：切片崔掌柜、铁匠学徒、守寺人、阿露、童伯、织坊师傅、老侃、丁九、苏儿、柳仙子，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b12-combat.py：切片余火球、老火钳挡板、五类砖块、炼器核心、小铜钟 Boss 与 Boss 护盾，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b01-b06-assets.py：处理 B01/B02/B03/B06 背景、面板、按钮与 HUD 素材。
+- process-b11-b16-assets.py：处理 B11/B13/B14/B15/B16 卡牌装备、特效、结算引导、图鉴皮肤与通用界面素材。
+- process-b17-b18-assets.py：处理 B17/B18 余火球与挡板专项素材，并清理 B18 中文标注。
+- generate-record-icon.py：生成与 B04 同风格的独立纪录图标及三档尺寸。

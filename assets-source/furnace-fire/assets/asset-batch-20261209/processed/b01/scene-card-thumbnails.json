@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "batch": "B01",
+  "kind": "scene-card-thumbnails",
+  "source": "game/assets/v05/formal/b01/*-720x1280.png",
+  "target": [
+    880,
+    280
+  ],
+  "files": [
+    {
+      "id": "v05.scene.card.lantern-street",
+      "sceneId": "lantern-street",
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b01\\scene-card-lantern-street-440x140.png",
+      "game": "game\\assets\\v05\\formal\\b01\\scene-card-lantern-street-880x280.png",
+      "crop": [
+        0,
+        475,
+        720,
+        704
+      ],
+      "centerRatio": 0.46
+    },
+    {
+      "id": "v05.scene.card.ancient-temple",
+      "sceneId": "ancient-temple",
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b01\\scene-card-ancient-temple-440x140.png",
+      "game": "game\\assets\\v05\\formal\\b01\\scene-card-ancient-temple-880x280.png",
+      "crop": [
+        0,
+        475,
+        720,
+        704
+      ],
+      "centerRatio": 0.46
+    },
+    {
+      "id": "v05.scene.card.farmstead",
+      "sceneId": "farmstead",
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b01\\scene-card-farmstead-440x140.png",
+      "game": "game\\assets\\v05\\formal\\b01\\scene-card-farmstead-880x280.png",
+      "crop": [
+        0,
+        475,
+        720,
+        704
+      ],
+      "centerRatio": 0.46
+    },
+    {
+      "id": "v05.scene.card.embroidery-workshop",
+      "sceneId": "embroidery-workshop",
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b01\\scene-card-embroidery-workshop-440x140.png",
+      "game": "game\\assets\\v05\\formal\\b01\\scene-card-embroidery-workshop-880x280.png",
+      "crop": [
+        0,
+        296,
+        720,
+        525
+      ],
+      "centerRatio": 0.32
+    },
+    {
+      "id": "v05.scene.card.ferry-crossing",
+      "sceneId": "ferry-crossing",
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b01\\scene-card-ferry-crossing-440x140.png",
+      "game": "game\\assets\\v05\\formal\\b01\\scene-card-ferry-crossing-880x280.png",
+      "crop": [
+        0,
+        475,
+        720,
+        704
+      ],
+      "centerRatio": 0.46
+    }
+  ]
+}

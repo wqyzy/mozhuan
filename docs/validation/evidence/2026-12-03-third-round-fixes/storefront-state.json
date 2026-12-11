@@ -1,0 +1,26 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js ({screen:tt.__furnaceFireAutomation__.getScreen(),introSeen:tt.__furnaceFireAutomation__.getSaveData().introSeen,day:tt.__furnaceFireAutomation__.getSaveData().dayNumber,offers:tt.__furnaceFireAutomation__.getSaveData().dailyOffers}) success",
+    "returnValue": {
+      "screen": "Storefront",
+      "introSeen": true,
+      "day": 1,
+      "offers": [
+        {
+          "orderId": "plowshare-fine",
+          "rarity": "fine"
+        },
+        {
+          "orderId": "plowshare-normal",
+          "rarity": "normal"
+        },
+        {
+          "orderId": "plowshare-rare",
+          "rarity": "rare"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,7 @@
+import { B01_B06_RESOURCE_PATHS, B01_B06_FALLBACKS, B01_SCENE_CARD_PATHS, B01_SCENE_CARD_FALLBACKS } from "./asset-bundles-b01-b06";
+import { B11_B16_RESOURCE_PATHS, B11_B16_FALLBACKS } from "./asset-bundles-b11-b16";
+import { B17_B18_RESOURCE_PATHS, B17_B18_FALLBACKS } from "./asset-bundles-b17-b18";
+
 export type P0AssetKind = "background" | "illustration" | "icon" | "audio" | "font";
 
 export interface P0AssetEntry {
@@ -78,11 +82,72 @@ export const P0_FONT_IDS: readonly P0ResourceId[] = ["font.body", "font.title"];
 
 export const P0_ORDER_ASSETS: Readonly<Record<string, P0ResourceId>> = {
   "manual-light-hook": "ware_denggou",
+  "light-hook": "ware_denggou",
   "light-rack": "ware_dengjia",
   "shade-holder": "ware_dengzhaotuo",
   "plowshare": "ware_lihua",
   "small-bronze-bell": "ware_xiaotongzhong",
 };
+export const P0_CODEX_ASSETS: Readonly<Record<string, P0ResourceId>> = {
+  denggou: "ware_denggou",
+  dengjia: "ware_dengjia",
+  dengzhaotuo: "ware_dengzhaotuo",
+  lihua: "ware_lihua",
+  tongzhong: "ware_xiaotongzhong",
+};
+const V05_ORDER_ASSET_IDS: Readonly<Record<string, string>> = {
+  "manual-light-hook": "v05.ware.denggou",
+  "light-hook": "v05.ware.denggou",
+  "light-rack": "v05.ware.dengjia",
+  "shade-holder": "v05.ware.dengzhaotuo",
+  "plowshare": "v05.ware.lihua",
+  "small-bronze-bell": "v05.ware.xiaotongzhong",
+};
+const V05_CODEX_ASSET_IDS: Readonly<Record<string, string>> = {
+  "manual-light-hook": "v05.codex.ware.denggou",
+  "light-rack": "v05.codex.ware.dengjia",
+  "shade-holder": "v05.codex.ware.dengzhaotuo",
+  "plowshare": "v05.codex.ware.lihua",
+  "small-bronze-bell": "v05.codex.ware.xiaotongzhong",
+  denggou: "v05.codex.ware.denggou",
+  dengjia: "v05.codex.ware.dengjia",
+  dengzhaotuo: "v05.codex.ware.dengzhaotuo",
+  lihua: "v05.codex.ware.lihua",
+  tongzhong: "v05.codex.ware.xiaotongzhong",
+  "carry-lantern-ring": "v05.ware.scene-order-carry-lantern-ring",
+  "carousel-lamp-rack": "v05.ware.scene-order-carousel-lamp-rack",
+  "bell-clapper": "v05.ware.scene-order-bell-clapper",
+  "qing-striker": "v05.ware.scene-order-qing-striker",
+  "incense-burner": "v05.ware.scene-order-incense-burner",
+  "buddhist-lamp-stand": "v05.ware.scene-order-buddhist-lamp-stand",
+  hoe: "v05.ware.scene-order-hoe",
+  sickle: "v05.ware.scene-order-sickle",
+  rake: "v05.ware.scene-order-rake",
+  "sluice-hook": "v05.ware.scene-order-sluice-hook",
+  "thread-scissors": "v05.ware.scene-order-thread-scissors",
+  "flower-scissors": "v05.ware.scene-order-flower-scissors",
+  "hand-mirror": "v05.ware.scene-order-hand-mirror",
+  "hairpin-ring": "v05.ware.scene-order-hairpin-ring",
+  "double-happiness-mirror": "v05.ware.scene-order-double-happiness-mirror",
+  "tea-lift": "v05.ware.scene-order-tea-lift",
+  "kettle-hook": "v05.ware.scene-order-kettle-hook",
+  "cable-ring": "v05.ware.scene-order-cable-ring",
+  "anchor-chain": "v05.ware.scene-order-anchor-chain",
+  "anchor-hook": "v05.ware.scene-order-anchor-hook",
+};
+
+function baseOrderId(orderId: string): string {
+  return orderId.replace(/-(normal|fine|rare|epic|mythic)$/, "");
+}
+
+export function resolveOrderAssetId(orderId: string): string | undefined {
+  const base = baseOrderId(orderId);
+  return V05_ORDER_ASSET_IDS[base] ?? P0_ORDER_ASSETS[base];
+}
+
+export function resolveCodexAssetId(codexId: string): string | undefined {
+  return V05_CODEX_ASSET_IDS[codexId] ?? P0_CODEX_ASSETS[codexId];
+}
 export const P0_TOOL_ASSETS: Readonly<Record<string, P0ResourceId>> = {
   "split-hammer": "tool_fengxiang",
   "gold-chisel": "tool_cuojinzhan",
@@ -113,10 +178,12 @@ export const P0_DROP_ASSETS = {
 
 /** v0.5 engine-ready resources. Individual frames avoid atlas slicing and preserve frame timing. */
 const V05_PATHS: Record<string, string> = {
-  "v05.bg.daily": "v0.5/backgrounds/d01-720x1280",
+  "v05.bg.daily": "v0.5/formal/backgrounds/art-005-shop-720x1280",
   "v05.bg.battle": "v0.5/backgrounds/d02-720x1280",
-  "v05.bg.shop": "v0.5/backgrounds/d03-shop-720x1280",
-  "v05.bg.town": "v0.5/backgrounds/d03-town-720x1280",
+  "v05.bg.shop": "v0.5/formal/backgrounds/art-005-shop-720x1280",
+  "v05.bg.town": "v0.5/formal/backgrounds/art-005-shop-720x1280",
+  "v05.bg.storefront": "v0.5/backgrounds/d03-shop-720x1280",
+  "v05.bg.shopInterior": "v0.5/formal/backgrounds/art-006-battle-720x1280",
   "v05.font.body": "v0.5/fonts/NotoSansSC-Subset-Regular-cocos",
   "v05.font.title": "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos",
   "v05.ui.panel": "v0.5/ui/c01",
@@ -134,18 +201,47 @@ const V05_PATHS: Record<string, string> = {
   "v05.ui.button.ghost.disabled": "v0.5/ui/c02-ghost-disabled",
   "v05.ui.card": "v0.5/ui/c03",
   "v05.ui.coreProgress": "v0.5/ui/c04-core-progress",
-  "v05.ui.icon.fire": "v0.5/ui/c06-icon-fire",
-  "v05.ui.icon.coin": "v0.5/ui/c06-icon-coin",
-  "v05.ui.icon.settings": "v0.5/ui/c06-icon-settings",
-  "v05.ui.icon.codex": "v0.5/ui/c06-icon-codex",
-  "v05.ui.icon.furnace": "v0.5/ui/c06-icon-furnace",
-  "v05.ui.icon.share": "v0.5/ui/c06-icon-share",
-  "v05.ui.icon.back": "v0.5/ui/c06-icon-back",
-  "v05.ui.icon.calendar": "v0.5/ui/c06-icon-calendar",
+  "v05.ui.icon.fire": "v0.5/formal/icons-b04/icon-fire-128",
+  "v05.ui.icon.coin": "v0.5/formal/icons-b04/icon-coin-128",
+  "v05.ui.icon.settings": "v0.5/formal/icons-b04/icon-settings-128",
+  "v05.ui.icon.codex": "v0.5/formal/icons-b04/icon-codex-128",
+  "v05.ui.icon.furnace": "v0.5/formal/icons-b04/icon-furnace-128",
+  "v05.ui.icon.share": "v0.5/formal/icons-b04/icon-share-128",
+  "v05.ui.icon.back": "v0.5/formal/icons-b04/icon-back-128",
+  "v05.ui.icon.calendar": "v0.5/formal/icons-b04/icon-calendar-128",
+  "v05.ui.icon.record": "v0.5/formal/icons-b04/icon-record-128",
+  "v05.ui.icon.map": "v0.5/formal/icons-b04/icon-map-128",
+  "v05.ui.icon.chest": "v0.5/formal/icons-b04/icon-chest-128",
+  "v05.ui.badge.normal": "v0.5/formal/badges-b05/badge-normal-128",
+  "v05.ui.badge.fine": "v0.5/formal/badges-b05/badge-fine-128",
+  "v05.ui.badge.rare": "v0.5/formal/badges-b05/badge-rare-128",
+  "v05.ui.badge.epic": "v0.5/formal/badges-b05/badge-epic-128",
+  "v05.ui.badge.mythic": "v0.5/formal/badges-b05/badge-mythic-128",
+  "v05.ui.badge.stars-standard": "v0.5/formal/badges-b05/stars-standard-128",
+  "v05.ui.badge.stars-premium": "v0.5/formal/badges-b05/stars-premium-128",
+  "v05.ui.badge.star.standard.filled": "v0.5/formal/badges-b05/star-standard-filled-128",
+  "v05.ui.badge.star.standard.empty": "v0.5/formal/badges-b05/star-standard-empty-128",
+  "v05.ui.badge.star.premium.filled": "v0.5/formal/badges-b05/star-premium-filled-128",
+  "v05.ui.badge.star.premium.empty": "v0.5/formal/badges-b05/star-premium-empty-128",
+  "v05.ui.badge.status.locked": "v0.5/formal/badges-b05/status-locked-128",
+  "v05.ui.badge.status.complete": "v0.5/formal/badges-b05/status-complete-128",
+  "v05.ui.badge.nameplate": "v0.5/formal/badges-b05/nameplate-128",
   "v05.set.shangyuan": "v0.5/ui/c05-order-tier-1",
   "v05.set.liujin": "v0.5/ui/c05-order-tier-2",
   "v05.set.buxi": "v0.5/ui/c05-order-tier-3",
 };
+Object.assign(V05_PATHS, B01_B06_RESOURCE_PATHS, B01_SCENE_CARD_PATHS, B11_B16_RESOURCE_PATHS, B17_B18_RESOURCE_PATHS);
+V05_PATHS["v05.ui.button.primary"] = B01_B06_RESOURCE_PATHS["v05.ui.button.primary.normal"];
+V05_PATHS["v05.ui.button.secondary"] = B01_B06_RESOURCE_PATHS["v05.ui.button.secondary.normal"];
+V05_PATHS["v05.bg.storefront"] = "v0.5/backgrounds/d03-shop-720x1280";
+V05_PATHS["v05.bg.shopInterior"] = "v0.5/formal/backgrounds/art-006-battle-720x1280";
+V05_PATHS["v05.bg.shop"] = "v0.5/formal/backgrounds/art-005-shop-720x1280";
+V05_PATHS["v05.bg.town"] = "v0.5/formal/backgrounds/art-005-shop-720x1280";
+V05_PATHS["v05.scene.lantern-street"] = B01_SCENE_CARD_PATHS["v05.scene.card.lantern-street"];
+V05_PATHS["v05.scene.ancient-temple"] = B01_SCENE_CARD_PATHS["v05.scene.card.ancient-temple"];
+V05_PATHS["v05.scene.farmstead"] = B01_SCENE_CARD_PATHS["v05.scene.card.farmstead"];
+V05_PATHS["v05.scene.embroidery-workshop"] = B01_SCENE_CARD_PATHS["v05.scene.card.embroidery-workshop"];
+V05_PATHS["v05.scene.ferry-crossing"] = B01_SCENE_CARD_PATHS["v05.scene.card.ferry-crossing"];
 for (let tier = 1; tier <= 5; tier++) V05_PATHS["v05.ui.tier." + tier] = "v0.5/ui/c05-order-tier-" + tier;
 for (const state of ["normal", "selected", "locked"]) {
   V05_PATHS["v05.ui.order." + state] = "v0.5/ui/c07-" + state;
@@ -155,10 +251,48 @@ for (const state of ["normal", "selected", "locked", "discovered", "mythic"]) V0
 V05_PATHS["v05.ui.codex.locked"] = "v0.5/ui/c09-codex-locked";
 V05_PATHS["v05.ui.codex.discovered"] = "v0.5/ui/c09-codex-discovered";
 V05_PATHS["v05.ui.codex.mythic"] = "v0.5/ui/c09-codex-mythic";
-for (const ware of ["denggou", "dengjia", "dengzhaotuo", "lihua", "xiaotongzhong"]) V05_PATHS["v05.ware." + ware] = "v0.5/content/wares/" + ware;
-for (const customer of ["cui", "alu", "laokan", "dingjiu", "suer", "tongbo", "liuxianzi", "laoguan"]) V05_PATHS["v05.customer." + customer] = "v0.5/content/customers/" + customer;
-for (const tool of ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui"]) V05_PATHS["v05.tool." + tool] = "v0.5/content/tools/" + tool;
-for (const card of ["tiantan", "huanshui", "fenglu", "qingbangshou"]) V05_PATHS["v05.card." + card] = "v0.5/content/cards/" + card;
+for (const ware of ["denggou", "dengjia", "dengzhaotuo", "lihua", "xiaotongzhong"]) V05_PATHS["v05.ware." + ware] = "v0.5/formal/b07-wares-tools/ware-" + ware + "-128";
+for (const itemId of ["carry-lantern-ring", "carousel-lamp-rack", "bell-clapper", "qing-striker", "incense-burner", "buddhist-lamp-stand", "hoe", "sickle", "rake", "sluice-hook"]) {
+  V05_PATHS["v05.ware.scene-order-" + itemId] = "v0.5/formal/b08-scene-wares/" + itemId + "-128";
+}
+for (const itemId of ["thread-scissors", "flower-scissors", "hand-mirror", "hairpin-ring", "double-happiness-mirror", "kettle-hook", "cable-ring", "anchor-chain", "anchor-hook"]) {
+  V05_PATHS["v05.ware.scene-order-" + itemId] = "v0.5/formal/b09-scene-wares/" + itemId + "-128";
+}
+V05_PATHS["v05.ware.scene-order-tea-lift"] = "v0.5/formal/wares/scene-order-tea-lift";
+V05_PATHS["v05.ware.blank"] = "v0.5/formal/b09-scene-wares/ware-blank-128";
+const B10_CUSTOMER_SLUGS: Readonly<Record<string, string>> = {
+  cui: "cui",
+  tie: "apprentice",
+  monastery: "monastery",
+  alu: "alu",
+  tongbo: "tongbo",
+  zhishi: "weaver",
+  "lao-kan": "lao-kan",
+  "ding-jiu": "ding-jiu",
+  "su-er": "su-er",
+  "liu-xianzi": "liu-xianzi",
+};
+for (const [customer, slug] of Object.entries(B10_CUSTOMER_SLUGS)) V05_PATHS["v05.customer." + customer] = "v0.5/formal/b10-characters/" + slug + "-128";
+for (const tool of ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui"]) V05_PATHS["v05.tool." + tool] = "v0.5/formal/b07-wares-tools/tool-" + tool + "-128";
+V05_PATHS["v05.core.furnace"] = "v0.5/formal/b07-wares-tools/core-furnace-128";
+V05_PATHS["v05.combat.ball.ember"] = "v0.5/formal/b12-combat/ball-ember-128";
+V05_PATHS["v05.combat.paddle.tongs"] = "v0.5/formal/b12-combat/paddle-tongs-128";
+V05_PATHS["v05.combat.brick.normal"] = "v0.5/formal/b12-combat/brick-normal-128";
+V05_PATHS["v05.combat.brick.heavy"] = "v0.5/formal/b12-combat/brick-heavy-128";
+V05_PATHS["v05.combat.brick.eye"] = "v0.5/formal/b12-combat/brick-eye-128";
+V05_PATHS["v05.combat.brick.rebound"] = "v0.5/formal/b12-combat/brick-rebound-128";
+V05_PATHS["v05.combat.brick.shield"] = "v0.5/formal/b12-combat/brick-shield-128";
+V05_PATHS["v05.combat.core"] = "v0.5/formal/b12-combat/core-furnace-128";
+
+for (const state of ["normal", "selected", "locked"]) {
+  V05_PATHS["v05.ui.ticket.wide." + state] = "v0.5/formal/ui/art-001_ticket-wide-" + state;
+  V05_PATHS["v05.ui.ticket.tall." + state] = "v0.5/formal/ui/art-001_ticket-tall-" + state;
+}
+for (const phase of [1, 2]) {
+  V05_PATHS["v05.boss.bell.phase" + phase] = "v0.5/formal/b12-combat/boss-bell-128";
+  V05_PATHS["v05.boss.core.phase" + phase] = "v0.5/formal/b12-combat/core-furnace-128";
+  V05_PATHS["v05.boss.shield.phase" + phase] = "v0.5/formal/b12-combat/boss-shield-128";
+}
 
 const V05_FRAME_FILES: Record<string, string[]> = {
   A01: ["frame_00_待机_A.png", "frame_01_待机_B.png", "frame_02_移动_A.png", "frame_03_移动_B.png", "frame_04_挤压.png", "frame_05_命中.png", "frame_06_白热.png", "frame_07_消失.png"],
@@ -202,19 +336,32 @@ export const V05_SHEET_RECTS: Readonly<Record<string, readonly (readonly [number
   A11: [[0,0,256,256],[256,0,256,256],[512,0,256,256],[768,0,256,256],[1024,0,256,256]],
 });
 export const V05_FRAME_MS: Readonly<Record<string, number>> = Object.freeze({ A01: 128, A02: 120, A03: 120, A04: 120, A05: 140, A06: 120, A07: 140, A08: 140, A09: 140, A10: 140, A11: 140, B01: 100, B02: 160, B03: 120, B04: 90, B05: 90, B06: 100, B07: 120 });
-export const V05_FALLBACK_SPRITES: Readonly<Record<string, P0ResourceId>> = Object.freeze({
-  "v05.bg.daily": "bg_shop", "v05.bg.battle": "bg_gameplay", "v05.bg.shop": "bg_shop", "v05.bg.town": "bg_shop",
-  "v05.ui.panel": "panel_frame", "v05.ui.button.normal": "button_secondary", "v05.ui.button.primary": "button_primary", "v05.ui.button.secondary": "button_secondary", "v05.ui.button.ghost": "button_secondary",
+export const V05_FALLBACK_SPRITES: Readonly<Record<string, string>> = Object.freeze({
+  "v05.bg.daily": "bg_shop", "v05.bg.battle": "bg_gameplay", "v05.bg.shop": "bg_shop", "v05.bg.town": "bg_shop", "v05.bg.shopInterior": "bg_gameplay",
+  "v05.ui.panel": "panel_frame", "v05.ui.button.normal": "button_secondary", "v05.ui.button.primary": "button_primary", "v05.ui.button.secondary": "button_secondary",
   "v05.ui.card": "scroll_page", "v05.ui.coreProgress": "progress_fill", "v05.ui.icon.fire": "icon_fire", "v05.ui.icon.coin": "icon_coin", "v05.ui.icon.settings": "icon_settings", "v05.ui.icon.codex": "fire_mark_full", "v05.ui.icon.furnace": "icon_fire", "v05.ui.icon.share": "icon_coin", "v05.ui.icon.back": "panel_frame", "v05.ui.icon.calendar": "lantern_on",
+  "v05.ui.badge.normal": "grade_coarse", "v05.ui.badge.fine": "grade_good", "v05.ui.badge.rare": "grade_fine", "v05.ui.badge.epic": "grade_divine", "v05.ui.badge.mythic": "grade_divine",
+  "v05.ui.badge.star.standard.filled": "grade_good", "v05.ui.badge.star.standard.empty": "grade_coarse", "v05.ui.badge.star.premium.filled": "grade_fine", "v05.ui.badge.star.premium.empty": "grade_good",
+  "v05.ui.badge.status.locked": "lantern_off", "v05.ui.badge.status.complete": "lantern_on", "v05.ui.badge.nameplate": "panel_frame",
   "v05.ware.denggou": "ware_denggou", "v05.ware.dengjia": "ware_dengjia", "v05.ware.dengzhaotuo": "ware_dengzhaotuo", "v05.ware.lihua": "ware_lihua", "v05.ware.xiaotongzhong": "ware_xiaotongzhong",
   "v05.tool.fengxiang": "tool_fengxiang", "v05.tool.cuojinzhan": "tool_cuojinzhan", "v05.tool.guanmo": "tool_guanmo", "v05.tool.fenguangchui": "tool_fenguangchui",
-  "v05.card.tiantan": "card_tiantan", "v05.card.huanshui": "card_huanshui", "v05.card.fenglu": "card_fenglu", "v05.card.qingbangshou": "card_qingbangshou",
-  "v05.customer.cui": "customer_cui", "v05.customer.alu": "customer_alu", "v05.customer.tongbo": "customer_tongbo",
+  "v05.core.furnace": "boss_core",
+  "v05.combat.ball.ember": "icon_fire", "v05.combat.paddle.tongs": "tool_fengxiang",
+  "v05.combat.brick.normal": "brick_normal", "v05.combat.brick.heavy": "brick_heavy", "v05.combat.brick.eye": "brick_eye", "v05.combat.brick.rebound": "brick_normal", "v05.combat.brick.shield": "boss_shield",
+  "v05.customer.cui": "customer_cui", "v05.customer.tie": "customer_npc_ajin", "v05.customer.monastery": "customer_zhishi", "v05.customer.alu": "customer_alu", "v05.customer.tongbo": "customer_tongbo", "v05.customer.zhishi": "customer_npc_xinbo",
+  "v05.customer.lao-kan": "customer_npc_heisan", "v05.customer.ding-jiu": "customer_npc_louxiazi", "v05.customer.su-er": "customer_alu", "v05.customer.liu-xianzi": "customer_npc_xinbo",
+  "v05.ui.ticket.wide.normal": "button_secondary", "v05.ui.ticket.wide.selected": "button_primary", "v05.ui.ticket.wide.locked": "button_secondary",
+  "v05.ui.ticket.tall.normal": "panel_frame", "v05.ui.ticket.tall.selected": "panel_frame", "v05.ui.ticket.tall.locked": "panel_frame",
+  "v05.boss.bell.phase1": "boss_bell", "v05.boss.bell.phase2": "boss_bell", "v05.boss.core.phase1": "boss_core", "v05.boss.core.phase2": "boss_core", "v05.boss.shield.phase1": "boss_shield", "v05.boss.shield.phase2": "boss_shield",
   "v05.set.shangyuan": "bond_shangyuan", "v05.set.liujin": "fire_mark_full", "v05.set.buxi": "fire_mark_shallow",
   "v05.ui.order.normal": "button_secondary", "v05.ui.order.selected": "button_primary", "v05.ui.order.locked": "button_secondary",
   "v05.ui.tool.normal": "button_secondary", "v05.ui.tool.selected": "button_primary", "v05.ui.tool.locked": "button_secondary",
   "v05.ui.codex.normal": "panel_frame", "v05.ui.codex.selected": "panel_frame", "v05.ui.codex.locked": "panel_frame",
   "v05.ui.codex.discovered": "fire_mark_full", "v05.ui.codex.mythic": "fire_mark_full",
+  ...B01_B06_FALLBACKS,
+  ...B01_SCENE_CARD_FALLBACKS,
+  ...B11_B16_FALLBACKS,
+  ...B17_B18_FALLBACKS,
 });
 export const V05_PADDLE_COLLISION_RECT = [28, 46, 200, 24] as const;
 
