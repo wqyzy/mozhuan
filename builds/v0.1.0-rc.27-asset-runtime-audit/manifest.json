@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.27-asset-runtime-audit",
+  "createdAt": "2026-12-11",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": "https://t.zijieimg.com/i4NTuewH/",
+  "mainBytes": 2074473,
+  "totalBytes": 14263596,
+  "subPackages": [
+    { "name": "assets/v05", "bytes": 10224112 },
+    { "name": "assets/p0", "bytes": 1965011 }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-11-remaining-assets-audit/build-release.stdout.log",
+  "validation": {
+    "nodeTests": "162/162",
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "workspaceValidator": "pass",
+    "webBuild": "pass",
+    "webScreenshots": 35,
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "realDevice": "preview ready; final asset clarity retest pending",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "B01 main page backgrounds intentionally remain on the previous art; only scene cards use B01 thumbnails.",
+    "B13 particle, collapse and boss-flash assets are registered but not all are runtime-triggered.",
+    "B16 share-card and empty-state assets are registered but not all have dedicated screens.",
+    "B17 split, echo-combo and first-shield effects are registered but not all are runtime-triggered.",
+    "B18 wide and hit-recover effects are registered but not all are runtime-triggered.",
+    "20 lifecycle switches, 30-minute stability and 5-person blind test remain open.",
+    "Candidate is not committed, pushed or merged to main."
+  ]
+}

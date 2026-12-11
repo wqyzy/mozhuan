@@ -1,0 +1,46 @@
+{
+  "version": "v0.1.0-rc.5",
+  "commit": "3464c3d",
+  "branch": "feature/mvp-framework",
+  "working_tree": "dirty",
+  "platform": "bytedance-mini-game",
+  "appid": "tt92ade4100cde33e202",
+  "engine_version": "3.8.8",
+  "build_mode": "Release",
+  "build_exit_code": 36,
+  "build_finished": true,
+  "main_bytes": 1963130,
+  "total_bytes": 6667619,
+  "subpackages": {
+    "assets/v05": 2739478,
+    "assets/p0": 1965011
+  },
+  "archive_bytes": 4715626,
+  "archive_sha256": "607B8B9DCC0FA3E866D2F476B15B16AD92CB47D43B5BE2D60EB5B74C18AE0D3B",
+  "main_js_sha256": "963E9670576BF28902FD8A46E0864CD5F6C2A18A054F1D315AE1CAF0E172BD93",
+  "automation_api": "stripped",
+  "js_syntax": "pass",
+  "node_tests": "102/102",
+  "typescript": "pass",
+  "architecture": "pass",
+  "cocos_compat": "pass",
+  "workspace_validator": "pass",
+  "douyin_ide_compile": "pass",
+  "visual_audit": "14 pages/states",
+  "preview_schema": null,
+  "preview_status": "not-generated",
+  "evidence": {
+    "validation": "docs/validation/2026-12-03-real-device-feedback-repair-validation.md",
+    "contact_sheet": "docs/validation/evidence/2026-12-03-real-device-feedback/contact-sheet.png",
+    "build_validation": "docs/validation/evidence/2026-12-03-real-device-feedback/release-build-validation.json",
+    "package_size": "docs/validation/evidence/2026-12-03-real-device-feedback/package-size.json",
+    "build_stdout": "docs/validation/evidence/2026-12-03-real-device-feedback/release-build.stdout.log",
+    "build_stderr": "docs/validation/evidence/2026-12-03-real-device-feedback/release-build.stderr.log"
+  },
+  "known_issues": [
+    "正式美术仍偏程序化占位，待按 P0/P1/P2 素材清单补齐",
+    "v05 Bundle 路径警告仍存在，运行时 failures=0",
+    "iOS/Android 真机矩阵、30 分钟稳定性、20 次前后台切换与 5 人盲测未完成"
+  ],
+  "created_at": "2026-12-03T13:52:14.4557681+08:00"
+}

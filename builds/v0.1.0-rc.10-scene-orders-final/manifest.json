@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.10-scene-orders-final",
+  "createdAt": "2026-12-08",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "mainBytes": 2038208,
+  "totalBytes": 7332368,
+  "subpackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 3329149
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 1965011
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "validation": {
+    "nodeTests": "121/121",
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "webScreenshots": 26,
+    "douyinIde": "blocked: project window and QA commands timed out",
+    "realDevice": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "Douyin IDE window/QA service timeout prevented simulator screenshot and console probing.",
+    "iOS/Android real-device matrix, 20 lifecycle switches, 30-minute stability and 5-person blind test remain open.",
+    "Workspace validator reports pre-existing root NUL, .stepcode and native-project path encoding issues."
+  ]
+}
