@@ -4,7 +4,7 @@ import hashlib
 import json
 import math
 import uuid
-from collections import deque
+from collections import Counter, deque
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +15,21 @@ OUT_ROOT = SOURCE_DIR / "processed"
 GAME_ROOT = ROOT / "game/assets/v05/formal"
 FONT = ROOT / "game/assets/v05/fonts/NotoSansSC-Subset-Regular-cocos.ttf"
 PALETTE_COLORS = 96
+
+B01_SCENE_CARD_PATHS = {
+    "v05.scene.card.lantern-street": "v0.5/formal/b01/scene-card-lantern-street-880x280",
+    "v05.scene.card.ancient-temple": "v0.5/formal/b01/scene-card-ancient-temple-880x280",
+    "v05.scene.card.farmstead": "v0.5/formal/b01/scene-card-farmstead-880x280",
+    "v05.scene.card.embroidery-workshop": "v0.5/formal/b01/scene-card-embroidery-workshop-880x280",
+    "v05.scene.card.ferry-crossing": "v0.5/formal/b01/scene-card-ferry-crossing-880x280",
+}
+B01_SCENE_CARD_FALLBACKS = {
+    "v05.scene.card.lantern-street": "v05.bg.scene.lantern-street.day",
+    "v05.scene.card.ancient-temple": "v05.bg.scene.ancient-temple",
+    "v05.scene.card.farmstead": "v05.bg.scene.farmstead",
+    "v05.scene.card.embroidery-workshop": "v05.bg.scene.embroidery-workshop",
+    "v05.scene.card.ferry-crossing": "v05.bg.scene.ferry-crossing",
+}
 
 GROUPS = [
     {
@@ -40,7 +55,7 @@ GROUPS = [
         "title": "面板与边框",
         "sheet": "B02-batch-sheet.png",
         "mode": "ui",
-        "threshold": 12,
+        "threshold": 32,
         "boxes": [
             (52, 143, 476, 788), (509, 131, 975, 788), (1008, 112, 1474, 814),
             (1507, 112, 1973, 814), (2006, 177, 2433, 766), (69, 911, 476, 1551),
@@ -129,12 +144,23 @@ def color_distance(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
 
 
-def remove_background(image: Image.Image, threshold: int = 32) -> Image.Image:
+def remove_background(image: Image.Image, threshold: int = 32, light_page: bool = False) -> Image.Image:
     rgba = image.convert("RGBA")
     width, height = rgba.size
     pixels = rgba.load()
-    corners = [pixels[1, 1], pixels[width - 2, 1], pixels[1, height - 2], pixels[width - 2, height - 2]]
-    bg = tuple(sum(c[i] for c in corners) // len(corners) for i in range(3))
+    if light_page:
+        edge_colors: Counter[tuple[int, int, int]] = Counter()
+        for x in range(width):
+            edge_colors.update([pixels[x, 0][:3], pixels[x, height - 1][:3]])
+        for y in range(height):
+            edge_colors.update([pixels[0, y][:3], pixels[width - 1, y][:3]])
+        light_colors = [color for color in edge_colors if min(color) >= 180]
+        bg = max(light_colors, key=edge_colors.get) if light_colors else None
+        if bg is None:
+            bg = tuple(sum(c[i] for c in [pixels[1, 1], pixels[width - 2, 1], pixels[1, height - 2], pixels[width - 2, height - 2]]) // 4 for i in range(3))
+    else:
+        corners = [pixels[1, 1], pixels[width - 2, 1], pixels[1, height - 2], pixels[width - 2, height - 2]]
+        bg = tuple(sum(c[i] for c in corners) // len(corners) for i in range(3))
     visited = bytearray(width * height)
     queue: deque[tuple[int, int]] = deque()
 
@@ -319,6 +345,12 @@ def render_module(path: Path, resource_paths: dict[str, str], fallbacks: dict[st
     ]
     for key, value in resource_paths.items():
         lines.append(f'  "{key}": "{value}",')
+    lines.extend(["} as const);", "", "export const B01_SCENE_CARD_PATHS = Object.freeze({"])
+    for key, value in B01_SCENE_CARD_PATHS.items():
+        lines.append(f'  "{key}": "{value}",')
+    lines.extend(["} as const);", "", "export const B01_SCENE_CARD_FALLBACKS = Object.freeze({"])
+    for key, value in B01_SCENE_CARD_FALLBACKS.items():
+        lines.append(f'  "{key}": "{value}",')
     lines.extend(["} as const);", "", "export const B01_B06_FALLBACKS = Object.freeze({"])
     for key, value in fallbacks.items():
         lines.append(f'  "{key}": "{value}",')
@@ -380,7 +412,7 @@ def main() -> None:
                 has_alpha = False
             else:
                 box = group["boxes"][index]
-                asset = remove_background(sheet.crop(box), group.get("threshold", 32))
+                asset = remove_background(sheet.crop(box), group.get("threshold", 32), light_page=batch == "B02")
                 asset = quantize_rgba(asset)
                 if batch == "B02":
                     variants = [(32, "h"), (64, "h"), (128, "h"), (720, "w")]

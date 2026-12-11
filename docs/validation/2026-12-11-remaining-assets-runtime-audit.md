@@ -72,6 +72,40 @@ tags: [validation, assets, runtime-audit, b01, b11, b14, b15, rc-27]
 - [路径防覆盖测试](<../../tests/remaining-assets-integration.test.mjs>)
 - [rc.27 构建清单](<../../builds/v0.1.0-rc.27-asset-runtime-audit/manifest.json>)
 
+## 2026-12-11 第二轮 UI 精细化与 rc.28
+
+针对首轮真机审计发现的界面问题，本轮完成三项根因修复：
+
+1. **面板白块**：B02 面板切片保留的浅色页面底色已按边缘主色重新去背景，正式素材与引擎副本同步更新。
+2. **九宫格拉丝**：运行时按资源类型写入 SpriteFrame 四边 inset，小尺寸面板改用 compact 变体，票券、名牌、页头与订单卡统一使用 Sliced。
+3. **文字可读性**：长文本与按钮文字改为 Shrink，修正场景订单、炉具铺、结算、图鉴和战斗 HUD 的局部位置与层级，并统一名牌文字颜色。
+
+### 验收结果
+
+| 检查 | 结果 |
+|---|---|
+| 自动测试 | PASS，163/163 |
+| TypeScript、架构、Cocos 兼容、UI 规格 | PASS |
+| Web 构建与 18 张关键页面截图 | PASS，覆盖首屏、场景大厅、炉具铺、订单、订单说明、选炉具、战斗、暂停/继续、结算、图鉴、设置与 Boss |
+| 人工视觉复核 | PASS，白块、阶梯撕裂和已登记文字遮挡问题在第二轮截图中消除 |
+| Release 构建 | PASS，Cocos 3.8.8 / bytedance-mini-game / Release |
+| Release 语法、AppID、自动化 API 裁剪 | PASS |
+| Release 主包 / 总包 | 2,075,890 / 14,192,515 字节，均低于门禁 |
+| 完整构建归档 | PASS，rc.28 含 1,921 个文件与 SHA256SUMS |
+| 工作区 validator | PASS |
+| 真机预览 | <https://t.zijieimg.com/i4FrN2f4/> |
+
+候选版本：`v0.1.0-rc.28-ui-polish`。
+
+### 证据入口
+
+- [第二轮 18 张运行截图](<../validation/evidence/2026-12-11-ui-polish/round2/web/evidence.json>)
+- [真机预览二维码](<../validation/evidence/2026-12-11-ui-polish/round2/preview-qrcode.png>)
+- [Release 构建日志](<../validation/evidence/2026-12-11-ui-polish/round2/build-release.stdout.log>)
+- [Release 构建校验](<../validation/evidence/2026-12-11-ui-polish/round2/release-build-validation.json>)
+- [包体报告](<../validation/evidence/2026-12-11-ui-polish/round2/package-size.json>)
+- [rc.28 构建清单](<../../builds/v0.1.0-rc.28-ui-polish/manifest.json>)
+
 ## 剩余限制
 
 部分已登记特效尚无独立运行时触发页面，已在构建清单 knownIssues 中如实记录；真机小尺寸清晰度、触摸热区、30 分钟稳定性、20 次前后台切换与 5 人盲测仍待完成。
