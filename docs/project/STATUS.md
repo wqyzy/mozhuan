@@ -14,7 +14,7 @@ tags: [status, handoff, current, furnace-fire]
 >
 > **2026-12-11 清理：** A 批工作区瘦身已执行，释放 1.639 GiB；162/162 自动测试、主项目与 MVP validator、架构和 Cocos 兼容检查通过。备份、旧构建、正式证据、原始素材和两个开发工作树保留。详见 [清理审计](<2026-12-11-workspace-cleanup-audit.md>) 与 [清理验证](../validation/2026-12-11-workspace-cleanup-validation.md)。
 >
-> **2026-12-11 归档审计：** 正式文件仍有大量未提交；rc.19–rc.27 构建归档不完整；STATUS 所称 v0.6-scene-orders 版本包缺失；任务板、验证索引、脚本索引、资产台账和来源清单落后。本轮未移动或删除文件，详见 [归档合规审计](<2026-12-11-archive-compliance-audit.md>)。
+> **2026-12-11 归档审计与提交：** 审计发现正式文件未提交、rc.19–rc.27 构建归档不完整、v0.6-scene-orders 版本包缺失、索引与台账落后等问题。现已按用户授权完成主项目 `32d049b`、MVP `ca2141b` 与构建归档 `574cf03` 本地提交；尚未推送远端。构建完整性、设计版本包、索引与台账仍需后续修复，详见 [归档合规审计](<2026-12-11-archive-compliance-audit.md>)。
 
 > 本文件只记录“现在时”。历史决策见 decision-log，详细讨论见各纪要。
 
