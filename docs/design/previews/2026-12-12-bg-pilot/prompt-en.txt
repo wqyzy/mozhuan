@@ -1,0 +1,7 @@
+High-quality 16-bit / 32-bit Chinese indie game pixel art background, vertical 9:16 composition, bright ancient Chinese prosperous pastoral town, slightly elevated 2.5D top-down view.
+
+Exterior of "Ban Jian Lu", a small old blacksmith shop in a lively Jiangnan town. A clean stone lane curves past the shop, with neighboring tea houses, craft shops, market stalls, red lanterns, wooden barrels, crates and a stone well. A plum tree and willow shade the courtyard, vegetable patches and a low wooden fence add pastoral warmth. The blacksmith shop has white plaster walls, dark gray tiled roof, dark timber framing, a stone chimney with gentle white smoke and a small warm orange furnace glow visible through the open doorway. A few villagers and a handcart give the street a prosperous, lived-in feeling.
+
+Vertical layout: tiled roofs and chimney smoke in the upper third, the shop front and stone lane across the middle, courtyard with vegetable patches and fence in the lower third.
+
+Bright warm daylight, turquoise sky, lush jade and olive greens, white walls, blue-gray roofs, dark brown timber, cinnabar lanterns and warm orange furnace accents. Clear depth, readable silhouettes, rich but controlled detail, no large black areas, no heavy vignette. Crisp pixel edges, limited palette, hand-crafted pixel clusters, no anti-aliasing, no blur, no vector gradients. No text, no letters, no watermark, no logo, no UI, no border, no frame.

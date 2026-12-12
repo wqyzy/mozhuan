@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "projectPath": "D:/ccproject/douyin-minigame-competition-mvp/game/build/bytedance-mini-game",
+  "projectType": "microgame",
+  "windowId": 2,
+  "compileAction": "simulator-compile",
+  "compileResult": "ok=true",
+  "runtimeAnchor": "docs/validation/evidence/2026-12-12-ui-v3/preflight/ide/compiled.png",
+  "screenshot": {
+    "filePath": "docs/validation/evidence/2026-12-12-ui-v3/preflight/ide/compiled.png",
+    "imageSize": {
+      "width": 786,
+      "height": 1704
+    },
+    "layoutViewport": {
+      "clientWidth": 393,
+      "clientHeight": 852
+    },
+    "screenshotScale": {
+      "x": 2,
+      "y": 2
+    }
+  },
+  "console": {
+    "filePath": "docs/validation/evidence/2026-12-12-ui-v3/preflight/ide/console-baseline.json",
+    "total": 331,
+    "levels": {
+      "warning": 324,
+      "info": 5,
+      "verbose": 2,
+      "error": 0
+    },
+    "note": "Warnings are existing asset-bundle path noise; final info line reports P0 assets ready; failures=0."
+  },
+  "build": {
+    "command": "CocosCreator 3.8.8 --build platform=bytedance-mini-game;debug=false",
+    "exitCode": 36,
+    "finishedMarker": "_temp/build-ui-v3-20261212/cocos-stdout.log:1195",
+    "mainJsSha256": "A3611CB3922EDB77892F93477CB923BC4E00DA8F76DD66E3500B7ED3CECB38AA",
+    "mainBytes": 2077735,
+    "totalBytes": 14194360,
+    "appid": "tt92ade4100cde33e202",
+    "releaseValidation": "ok=true",
+    "packageSizeValidation": "ok=true"
+  },
+  "preview": {
+    "status": "passed",
+    "method": "create-preview-qrcode --disable-cache",
+    "link": "https://t.zijieimg.com/i4FmTSBf/",
+    "filePath": "docs/validation/evidence/2026-12-12-ui-v3/preflight/ide/preview-qrcode.png",
+    "qrCodeGenerated": true,
+    "note": "New QR generated for the current Release artifact; no old QR reused."
+  }
+}

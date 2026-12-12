@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "scope": "Real-device screenshot review for the UI v3 page issue card, round 02 (same batch as round 01 plus one new image)",
+  "issueCard": "docs/design/2026-12-12-ui-page-issue-card.md",
+  "pages": ["P10"],
+  "status": "reviewed-open",
+  "source": "5 screenshots provided by the user in chat; 4 are pixel-identical to round-01 files and were not re-stored, 1 is new and was copied byte-for-byte",
+  "screenshots": [
+    "round-02/01-p10-battle-alt.png"
+  ],
+  "screenshotSha256Prefix": {
+    "01-p10-battle-alt.png": "31d2e2b1ae44c6e0"
+  },
+  "duplicatesOfRound01": [
+    { "round01": "round-01/01-p10-battle.png", "userFile": "clipboard-2026-12-12T12-11-02-507Z-01a4f157.png", "pixelDiff": 0, "sha256Identical": false, "note": "round-01 file is a re-encoded PNG" },
+    { "round01": "round-01/02-p07-order-popup.png", "userFile": "clipboard-2026-12-12T12-11-02-511Z-eda34003.jpg", "pixelDiff": 0, "sha256Identical": false, "note": "round-01 file was converted from JPEG to PNG" },
+    { "round01": "round-01/03-p05-scene-orders.png", "userFile": "clipboard-2026-12-12T12-11-02-513Z-cedb3edb.jpg", "pixelDiff": 0, "sha256Identical": false, "note": "round-01 file was converted from JPEG to PNG" },
+    { "round01": "round-01/04-p08-tool-select.png", "userFile": "clipboard-2026-12-12T12-11-02-517Z-d04d2d42.jpg", "pixelDiff": 0, "sha256Identical": false, "note": "round-01 file was converted from JPEG to PNG" }
+  ],
+  "zoomCrops": [
+    "round-02/zoom-battle-alt-bricks.png",
+    "round-02/zoom-battle-alt-hud.png",
+    "round-02/zoom-battle-alt-paddle.png",
+    "round-02/zoom-battle-alt-left.png"
+  ],
+  "assetChecks": [
+    {
+      "image": "round-02/check-ui-assets.png",
+      "method": "Rendered four source asset files on the game's dark background (#0d1f24) and measured their pixel dimensions with Pillow",
+      "result": "panel-main-720w.png is 720x1095 with stair-stepped diagonal corners instead of square corners; ticket-tall-720w.png is 720x1085 and carries a strip of a neighbouring panel along its right edge; c03.png is 720x180 and is a four-slot inventory card with a small bag icon in each slot; brick-heavy-128.png is 128x128 and is a hollow orange outline with a transparent centre",
+      "sizesMeasured": {
+        "b02-720w-series": "ten files, widths 720, heights 981 to 1132",
+        "b12-combat-bricks": "five files, all 128x128"
+      }
+    },
+    {
+      "method": "Read the code paths that consume these assets",
+      "result": "showOrderSelect and showCodex both draw v05.ui.card at 640x930; v05.ui.card resolves to v0.5/ui/c03; resolveUiSliceInsets hardcodes pixelPanel [80,150,80,150] and ticket [40,60,40,60]; no reference to any .nine-patch.json exists anywhere under game/assets/scripts"
+    },
+    {
+      "method": "Measured text and background colours for the delivery-rules block",
+      "result": "art-001_ticket-tall-normal.png dominant colour is #FFF4DD; text.primary resolves to PIXEL_PALETTE.ink = #F8ECD2; contrast ratio is about 1.07:1"
+    },
+    {
+      "method": "Read the HUD text path",
+      "result": "text.ts line 219 defines sys.round.core as '核心 {hp}/{maxHp}'; updateHud passes { hp, max }; formatText (text.ts line 286) replaces unmatched keys with an empty string, so the maximum is never shown"
+    },
+    {
+      "method": "Read the paddle and drop render paths",
+      "result": "drawPaddle sets node.angle = -90 for the default paddle sprite and derives display size from the collision rect; each drop is drawn as a 70x70 v05.fx.dropRing aura plus a 52x52 drop sprite"
+    }
+  ],
+  "issuesRecorded": { "addedThisRound": 4, "hard": 2, "look": 2, "usability": 0, "cardTotalAfter": 19 },
+  "corrections": [
+    "Card entry 7 read '核心 1/'; the screenshot actually shows '核心 17/'. The defect itself (no number after the slash) is unchanged."
+  ],
+  "notVerified": [
+    "Exact build, phone model and OS version of the screenshots",
+    "Touch target sizes, responsiveness, frame rate, audio; no screen recording",
+    "Pixel grid size of each asset, which is the basis of card entry 18",
+    "How many other sprite files carry a white panel",
+    "Whether the JPEG-to-PNG conversion of the round-01 evidence counts as a modification under the card's own evidence rule"
+  ]
+}

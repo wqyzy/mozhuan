@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "scope": "Second review for the UI v3 page issue card: ten screenshots of the build after the first repair of entries 1-19",
+  "issueCard": "docs/design/2026-12-13-ui-page-issue-card.md",
+  "previousCard": "docs/design/2026-12-12-ui-page-issue-card.md",
+  "pages": [
+    "P03",
+    "P05",
+    "P02",
+    "P01 slide 1",
+    "P01 slide 2",
+    "P01 slide 3",
+    "P17",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "status": "reviewed-open",
+  "source": "10 screenshots provided by the user in chat on 2026-12-13, described as the version produced after the workers applied the 2026-12-12 issue list; each file was copied byte-for-byte from the chat attachment cache; all ten are genuine PNG files",
+  "screenshots": [
+    {
+      "file": "round-03/01-p03-shop.png",
+      "page": "P03",
+      "width": 522,
+      "height": 1138,
+      "sha256": "fed4e99a252d1c216f651fe2774d84d97901a49f2c3abc0bd29445eda732e5d8"
+    },
+    {
+      "file": "round-03/02-p05-scene-orders.png",
+      "page": "P05",
+      "width": 522,
+      "height": 1138,
+      "sha256": "e73b49704240383449e8986827154e52ec553c5fddfe3e589ae2d181e3bd47ce"
+    },
+    {
+      "file": "round-03/03-p02-home.png",
+      "page": "P02",
+      "width": 528,
+      "height": 1136,
+      "sha256": "d4634f3b1d9ec05633d54e855ebab8604e71d85b57da52d9afaf1d0c478875c0"
+    },
+    {
+      "file": "round-03/04-p01-story-1.png",
+      "page": "P01 slide 1",
+      "width": 536,
+      "height": 1132,
+      "sha256": "127e7f5b52210f0c01b5a7e39a1fc8d4f10b87f13d512605014f5671496ebd80"
+    },
+    {
+      "file": "round-03/05-p01-story-2.png",
+      "page": "P01 slide 2",
+      "width": 564,
+      "height": 1182,
+      "sha256": "1cd7472daf73645bbad288cc36600cd01eb950166c981f08e040fc777e400945"
+    },
+    {
+      "file": "round-03/06-p01-story-3.png",
+      "page": "P01 slide 3",
+      "width": 564,
+      "height": 1152,
+      "sha256": "74922981ba9b4cfe1d92cfc697f974f1a7704f133aded0a351f7fa69ebc19abb"
+    },
+    {
+      "file": "round-03/07-p17-codex.png",
+      "page": "P17",
+      "width": 548,
+      "height": 1150,
+      "sha256": "42373036be9b0cadd012537da444d21ae29469488d4310ac2425f78175750846"
+    },
+    {
+      "file": "round-03/08-p06-chest-equipment.png",
+      "page": "P06",
+      "width": 538,
+      "height": 1164,
+      "sha256": "8a9771a84047696de0a9d887cd74b91524842e296d2e0db79f4cba76c87221ee"
+    },
+    {
+      "file": "round-03/09-p07-order-intro.png",
+      "page": "P07",
+      "width": 526,
+      "height": 1142,
+      "sha256": "510e5b7f6be79dc9e6948e586b3663a90de3c6be462fa7ed121db274bd4fc1a7"
+    },
+    {
+      "file": "round-03/10-p08-tool-select.png",
+      "page": "P08",
+      "width": 542,
+      "height": 1138,
+      "sha256": "94f6e0e83c8428d533cada5fa252d03a65c23de68b0bf739eb0e043b7327f21c"
+    }
+  ],
+  "zoomSheets": [
+    {
+      "image": "zoom-01-p03-shop.png",
+      "source": "01-p03-shop.png",
+      "layout": "original at 1x on the left with numbered red boxes; numbered close-ups on the right (nearest-neighbour integer scaling, dark grey padding)",
+      "crops": [
+        [
+          55,
+          140,
+          480,
+          282,
+          4
+        ],
+        [
+          40,
+          462,
+          492,
+          846,
+          2
+        ],
+        [
+          85,
+          880,
+          440,
+          1012,
+          4
+        ],
+        [
+          0,
+          1005,
+          522,
+          1080,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "zoom-02-p05-scene-orders.png",
+      "source": "02-p05-scene-orders.png",
+      "crops": [
+        [
+          30,
+          165,
+          505,
+          295,
+          4
+        ],
+        [
+          34,
+          296,
+          500,
+          397,
+          4
+        ],
+        [
+          34,
+          396,
+          500,
+          496,
+          4
+        ],
+        [
+          28,
+          800,
+          496,
+          900,
+          4
+        ],
+        [
+          28,
+          908,
+          500,
+          1075,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "zoom-03-p02-home.png",
+      "source": "03-p02-home.png",
+      "crops": [
+        [
+          24,
+          163,
+          494,
+          220,
+          4
+        ],
+        [
+          24,
+          272,
+          494,
+          772,
+          2
+        ],
+        [
+          32,
+          432,
+          86,
+          488,
+          6
+        ],
+        [
+          434,
+          432,
+          488,
+          488,
+          6
+        ],
+        [
+          20,
+          918,
+          500,
+          1012,
+          4
+        ]
+      ]
+    },
+    {
+      "image": "zoom-04-p01-story-1.png",
+      "source": "04-p01-story-1.png",
+      "crops": [
+        [
+          120,
+          238,
+          436,
+          312,
+          4
+        ],
+        [
+          55,
+          445,
+          502,
+          614,
+          3
+        ],
+        [
+          120,
+          730,
+          436,
+          910,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "zoom-05-p01-story-2.png",
+      "source": "05-p01-story-2.png",
+      "crops": [
+        [
+          45,
+          275,
+          503,
+          358,
+          4
+        ],
+        [
+          55,
+          388,
+          498,
+          558,
+          3
+        ],
+        [
+          0,
+          1020,
+          564,
+          1075,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "zoom-06-p01-story-3.png",
+      "source": "06-p01-story-3.png",
+      "crops": [
+        [
+          145,
+          255,
+          405,
+          400,
+          4
+        ],
+        [
+          45,
+          380,
+          508,
+          464,
+          4
+        ],
+        [
+          55,
+          475,
+          500,
+          632,
+          3
+        ],
+        [
+          0,
+          0,
+          564,
+          130,
+          1
+        ],
+        [
+          0,
+          1020,
+          564,
+          1152,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "zoom-07-p17-codex.png",
+      "source": "07-p17-codex.png",
+      "crops": [
+        [
+          38,
+          243,
+          502,
+          294,
+          4
+        ],
+        [
+          44,
+          292,
+          498,
+          734,
+          2
+        ],
+        [
+          38,
+          735,
+          503,
+          982,
+          3
+        ],
+        [
+          0,
+          955,
+          548,
+          1150,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "zoom-08-p06-chest-equipment.png",
+      "source": "08-p06-chest-equipment.png",
+      "crops": [
+        [
+          40,
+          160,
+          508,
+          375,
+          3
+        ],
+        [
+          105,
+          300,
+          445,
+          372,
+          5
+        ],
+        [
+          46,
+          370,
+          272,
+          492,
+          4
+        ],
+        [
+          276,
+          370,
+          498,
+          492,
+          4
+        ],
+        [
+          100,
+          870,
+          450,
+          955,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "zoom-09-p07-order-intro.png",
+      "source": "09-p07-order-intro.png",
+      "crops": [
+        [
+          32,
+          265,
+          502,
+          570,
+          3
+        ],
+        [
+          32,
+          572,
+          502,
+          742,
+          3
+        ],
+        [
+          32,
+          748,
+          502,
+          885,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "zoom-10-p08-tool-select.png",
+      "source": "10-p08-tool-select.png",
+      "crops": [
+        [
+          26,
+          248,
+          500,
+          334,
+          4
+        ],
+        [
+          26,
+          336,
+          500,
+          712,
+          2
+        ],
+        [
+          60,
+          818,
+          465,
+          970,
+          3
+        ]
+      ]
+    }
+  ],
+  "assetChecks": [
+    {
+      "image": "check-rack-icon.png",
+      "method": "Rendered carousel-lamp-rack-128/64/48/32.png (all saved 2026-12-13 00:52, after the white-panel cleanup) at 4x on the colour of a locked order ticket, next to the same icon as it appears in the user screenshot at 5x; counted opaque near-white pixels with a threshold of R>232, G>228, B>215",
+      "result": "All three sizes checked still carry an opaque cream rectangular panel behind the rack (3.5% of the 128px image, 3.8% of the 64px image, 3.1% of the 32px image) plus a white strip along the left edge; in the game the panel shows as a lighter rectangle on the grey ticket. The workers' own whiteboard-check.json records nearWhiteRatio 0.0782 for this file, more than thirty times any other file in the list, and still marks it as passed; the 48px file is not in their list."
+    }
+  ],
+  "crossChecks": [
+    {
+      "image": "check-workers-web-vs-user.png",
+      "method": "Placed the workers' own web captures saved on 2026-12-13 02:21 beside the user screenshots of the same pages, both scaled to the same height",
+      "pairs": [
+        [
+          "pages-web-final/02b-shop.png",
+          "01-p03-shop.png"
+        ],
+        [
+          "pages-web-final/01-intro.png",
+          "04-p01-story-1.png"
+        ],
+        [
+          "pages-web-final/12-inventory.png",
+          "08-p06-chest-equipment.png"
+        ],
+        [
+          "pages-web-final/02-scene-hub.png",
+          "03-p02-home.png"
+        ]
+      ],
+      "result": "The same defects are visible in the workers' captures: striped shop title, cream text on cream panels on the intro slides, invisible fragment counter and clipped probability line on the chest page, broken scene-picture layout and blank arrows on the lobby. The user's screenshots carry a phone bezel; the workers' captures do not."
+    }
+  ],
+  "textHeightMeasurements": {
+    "method": "Bounding box of pixels that differ from the background by more than 45 luminance levels inside a box around one line of text; height expressed as a percentage of the full screenshot width. The dp value assumes a 360dp wide phone and is an estimate.",
+    "lines": [
+      [
+        "P07 sentence",
+        13,
+        2.5
+      ],
+      [
+        "P07 rules line 1",
+        11,
+        2.1
+      ],
+      [
+        "P07 target line",
+        12,
+        2.3
+      ],
+      [
+        "P08 hint line 1",
+        13,
+        2.4
+      ],
+      [
+        "P08 hint line 2",
+        12,
+        2.2
+      ],
+      [
+        "P02 dock label",
+        12,
+        2.3
+      ],
+      [
+        "P02 scene name",
+        19,
+        3.6
+      ],
+      [
+        "P05 tag",
+        10,
+        1.9
+      ],
+      [
+        "P05 ware name",
+        16,
+        3.1
+      ],
+      [
+        "P05 price (locked ticket)",
+        20,
+        3.8
+      ],
+      [
+        "P17 cell label",
+        11,
+        2.0
+      ],
+      [
+        "P17 footer line",
+        11,
+        2.0
+      ],
+      [
+        "P06 probability line 1",
+        11,
+        2.0
+      ],
+      [
+        "P03 tool status",
+        14,
+        2.7
+      ],
+      [
+        "P03 tool name",
+        14,
+        2.7
+      ]
+    ]
+  },
+  "reconciliationOfEntries1To19": {
+    "solved": [
+      1,
+      2,
+      5,
+      11,
+      16,
+      19
+    ],
+    "mostlySolved": [
+      3,
+      9,
+      15
+    ],
+    "partlySolved": [
+      6,
+      8,
+      14
+    ],
+    "stillPresent": [
+      4,
+      10,
+      18
+    ],
+    "cannotJudgeNoBattleScreenshot": [
+      7,
+      12,
+      13,
+      17
+    ]
+  },
+  "issuesRecorded": {
+    "newEntriesFrom": 20,
+    "newEntriesTo": 33,
+    "newHard": 4,
+    "newLook": 4,
+    "newUsability": 6,
+    "numbersAcrossBothCardsAfter": 33
+  },
+  "notVerified": [
+    "Whether the screenshots come from a real phone or from a simulator; the user has not said, and the images carry a phone bezel",
+    "Exact build, phone model and OS version of the screenshots",
+    "The battle page (P10) and pages P04, P09, P12-P16: no screenshot in this batch",
+    "Touch target sizes, responsiveness, frame rate, audio; no screen recording",
+    "Cause of the scene-picture layout break, of the striped shop title and of the missing score line; code was not read for this round",
+    "The slightly darker or lighter rectangles seen inside the order tickets"
+  ],
+  "workspaceValidator": {
+    "script": "scripts/validate-workspace.ps1",
+    "result": "ok=false with a single error: Unexpected root file: ({w",
+    "note": "The error is the pre-existing stray root file first reported on 2026-12-12; it was not created by this review and was not deleted (deletion needs the user's confirmation). No frontmatter or link errors were reported for the files added or edited in this round.",
+    "followUp": "Later on 2026-12-13 the user confirmed the deletion of the stray file in chat; it was deleted and the validator was rerun with ok=true. See workspace-validation.json in this folder."
+  }
+}

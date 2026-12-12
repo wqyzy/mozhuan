@@ -1,0 +1,9 @@
+High-quality 16-bit pixel art game sprite icon, 1:1 square composition, hard-edged pixel clusters, no anti-aliasing, no blur.
+
+A single small ancient Chinese bronze bell (zhong), viewed straight from the front, hanging upright. The bell body is a plain tapered cylinder, wider at the bottom rim, with a small round loop knob on top for hanging. The bottom rim is open and slightly flared, with a visible dark interior. No lid, no stand, no base, no animal ornament, no extra protrusions on the body.
+
+Bright warm daylight from upper left. 3 shading layers on the bronze: highlight, base color, shadow. Small patches of green verdigris. 1-pixel dark outline #383846, closed silhouette.
+
+The entire background is one single flat pure magenta #FF00FF color, no gradient, no texture, no noise. Every pixel outside the bell is exactly that flat magenta.
+
+No drop shadow, no ground, no base plate, no glow, no halo, no semi-transparent edges, no shadow, no background gradient, no text, no letters, no watermark, no logo, no UI, no border, no frame.

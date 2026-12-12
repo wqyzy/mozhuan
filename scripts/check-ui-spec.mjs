@@ -22,6 +22,28 @@ const allowedColors = new Set(
   [...tokensSrc.matchAll(/#[0-9A-Fa-f]{6}/g)].map((m) => m[0].toUpperCase())
 );
 
+// 主库 5.3 实际列出 20 个唯一界面色 + 3 个新增场景色；方案所称 24+3 缺少 4 色，不补造。
+const REQUIRED_V3_COLORS = [
+  'paper', 'paperShade', 'paperDeep', 'wood', 'woodDark', 'woodDeepest',
+  'ink', 'inkSoft', 'inkOnDark', 'ember', 'emberLight', 'emberGlow', 'emberDark',
+  'cinnabar', 'jade', 'jadeLight', 'moss', 'locked', 'lockedBg', 'shadow',
+  'sceneTemple', 'sceneFarm', 'sceneDock',
+];
+const furnacePaletteMatch = tokensSrc.match(/export const FURNACE_CITY_PALETTE = \{([\s\S]*?)\} as const;/);
+if (!furnacePaletteMatch) {
+  console.error('[ui-spec] FAIL —— tokens.ts 缺少 FURNACE_CITY_PALETTE。');
+  process.exit(1);
+}
+const furnacePalette = new Map(
+  [...furnacePaletteMatch[1].matchAll(/(\w+):\s*"(#[0-9A-Fa-f]{6})"/g)]
+    .map((m) => [m[1], m[2].toUpperCase()])
+);
+const missingV3Colors = REQUIRED_V3_COLORS.filter((key) => !furnacePalette.has(key));
+if (missingV3Colors.length) {
+  console.error('[ui-spec] FAIL —— FURNACE_CITY_PALETTE 缺少必需 v3 色：' + missingV3Colors.join(', '));
+  process.exit(1);
+}
+
 const files = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;
@@ -55,4 +77,4 @@ if (violations.length) {
   process.exit(1);
 }
 
-console.log(`[ui-spec] PASS —— 扫描 ${files.length} 个文件，未发现表外颜色。`);
+console.log(`[ui-spec] PASS —— 已验证 ${REQUIRED_V3_COLORS.length} 个必需 v3 色（20 界面 + 3 场景），扫描 ${files.length} 个文件，未发现表外颜色。`);

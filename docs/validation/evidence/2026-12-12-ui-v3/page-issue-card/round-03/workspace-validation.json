@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "script": "scripts/validate-workspace.ps1",
+  "repo": "D:/ccproject/douyin-minigame-competition-mvp",
+  "context": "Rerun after deleting the stray root file, with the user's confirmation in chat on 2026-12-13 (\"该删的空文件就删掉\")",
+  "deleted": {
+    "name": "({w",
+    "kind": "file",
+    "bytes": 0,
+    "created": "2026-12-12 16:07",
+    "trackedByGit": false,
+    "origin": "created by mistake during IDE coordinate debugging on 2026-12-12 (as recorded in docs/validation/evidence/2026-12-12-ui-v3/P02/README.md)"
+  },
+  "result": {
+    "ok": true,
+    "root": "D:\\ccproject\\douyin-minigame-competition-mvp",
+    "required_dirs": 42,
+    "required_files": 116,
+    "allowed_root_dirs": 14,
+    "checked_at": "2026-12-13T15:13:43.9282729+08:00"
+  }
+}
