@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "layout": "360x640 logical, exported 720x1280",
+  "checks": {
+    "fiveTicketsOneScreen": true,
+    "ticketY": [
+      120,
+      188,
+      256,
+      324,
+      392
+    ],
+    "ticketHeight": 64,
+    "lastTicketBottom": 456,
+    "chestTagRange": [
+      476,
+      532
+    ],
+    "secondaryButtonRange": [
+      548,
+      592
+    ],
+    "bottomLimit": 607,
+    "safeTop": 29,
+    "actualTop": 34,
+    "safeLeft": 21,
+    "actualLeft": 21,
+    "safeRight": 339,
+    "actualRight": 339,
+    "scrollRequired": false
+  },
+  "pending": "User graybox confirmation; no game code changed."
+}

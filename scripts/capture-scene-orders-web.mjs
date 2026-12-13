@@ -111,6 +111,8 @@ function completeOrder(save, order, score, roundId, elapsedMs = 60000) {
 await send("Page.enable");
 await send("Runtime.enable");
 await send("Log.enable");
+await send("Network.enable");
+await send("Network.setCacheDisabled", { cacheDisabled: true });
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 await send("Page.navigate", { url: BASE_URL });
 await waitFor("typeof globalThis.__furnaceFireAutomation__ !== 'undefined'");
@@ -126,6 +128,7 @@ await record("shop", "globalThis.__furnaceFireAutomation__.enterShop()", "02b-sh
 await record("current-scene-orders", "globalThis.__furnaceFireAutomation__.openCurrentSceneOrders()", "02c-current-scene-orders.png");
 const introSave = createInitialSaveData();
 introSave.introSeen = true;
+introSave.unlockedToolIds = ["split-hammer", "gold-chisel", "official-mold", "bellows"];
 await seedSave(introSave);
 await record("scene-orders", "globalThis.__furnaceFireAutomation__.openSceneOrders('lantern-street')", "03-scene-orders.png");
 const firstOrder = SCENE_ORDERS[0];
@@ -177,6 +180,9 @@ await record("chest-opened", "globalThis.__furnaceFireAutomation__.claimSceneChe
 const claimedItemId = await evaluate("globalThis.__furnaceFireAutomation__.getSaveData().chestClaims['lantern-street:375'].itemId");
 await record("equipped", `globalThis.__furnaceFireAutomation__.equipChestItem(${JSON.stringify(claimedItemId)})`, "13b-equipped.png");
 await record("codex-25", "globalThis.__furnaceFireAutomation__.showCodex()", "14-codex-25.png");
+await send("Input.dispatchMouseEvent", { type: "mousePressed", x: 238, y: 188, button: "left", clickCount: 1 });
+await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: 238, y: 188, button: "left", clickCount: 1 });
+await record("codex-sets", null, "14b-codex-sets.png");
 
 let bossReady = createInitialSaveData();
 bossReady.introSeen = true;

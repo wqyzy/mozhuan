@@ -22,7 +22,7 @@ const ASSETS = [
   ["v05.boss.shield.phase2", "boss-shield"],
 ];
 
-test("B12 maps combat and boss resource ids to the new asset set", () => {
+test("B12 maps combat and boss resource ids to the legacy asset set", () => {
   for (const [id, slug] of ASSETS) {
     assert.equal(V05_RESOURCE_PATHS[id], "v0.5/formal/b12-combat/" + slug + "-128");
   }

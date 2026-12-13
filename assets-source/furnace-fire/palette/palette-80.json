@@ -1,0 +1,1502 @@
+{
+  "metadata": {
+    "schemaVersion": 1,
+    "status": "frozen-user-approved",
+    "totalColors": 80,
+    "declaredRequiredCount": 27,
+    "actualRequiredUnique": 23,
+    "requiredCountDiscrepancy": true,
+    "requiredSource": "v3 master 5.3 / FURNACE_CITY_PALETTE",
+    "sourceImageCount": 144,
+    "algorithm": "opaque-only per-file capped histogram + fixed family quotas + CIE Lab spacing",
+    "deterministic": true,
+    "familyQuotasForExtractedSlots": {
+      "wood_brown": 10,
+      "copper_orange": 7,
+      "neutral_ink_stone": 7,
+      "paper_cream": 7,
+      "moss_green": 6,
+      "jade_teal": 5,
+      "ember_red": 4,
+      "garment_pink": 4,
+      "indigo_blue": 3,
+      "gold_yellow": 2,
+      "skin_peach": 2
+    },
+    "finalFamilyCounts": {
+      "copper_orange": 10,
+      "ember_red": 5,
+      "garment_pink": 4,
+      "gold_yellow": 3,
+      "indigo_blue": 5,
+      "jade_teal": 8,
+      "moss_green": 8,
+      "neutral_ink_stone": 11,
+      "paper_cream": 10,
+      "skin_peach": 2,
+      "wood_brown": 14
+    },
+    "swatchSha256": "e908cd1f4aa0ddbd3e0fbb117d00f241c288acd3b9b06dba9de74288ab07a7d5",
+    "notYetDone": [
+      "asset requantization if source sprites exist",
+      "visual review of generated sprites"
+    ],
+    "frozenAt": "2026-12-12",
+    "humanReview": "approved-by-user",
+    "sourceCandidate": "_temp/ui-v3-palette/palette.json",
+    "sourceCandidateSha256": "74ef3f19acb089f23ea8664cc3603b356a9fe8f924704fa28e7135ed69b18f39",
+    "swatchFile": "palette-80.png",
+    "quantizer": "scripts/sn-sprite-batch.py / CIE Lab D65 nearest color"
+  },
+  "colors": [
+    {
+      "token": "cinnabar",
+      "hex": "#C46B4E",
+      "rgb": [
+        196,
+        107,
+        78
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "cinnabar",
+      "required": true,
+      "family": "ember_red",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 1
+    },
+    {
+      "token": "ember",
+      "hex": "#D97836",
+      "rgb": [
+        217,
+        120,
+        54
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "ember",
+      "required": true,
+      "family": "copper_orange",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 2
+    },
+    {
+      "token": "emberDark",
+      "hex": "#A8522A",
+      "rgb": [
+        168,
+        82,
+        42
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "emberDark",
+      "required": true,
+      "family": "copper_orange",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 3
+    },
+    {
+      "token": "emberGlow",
+      "hex": "#FFE2A3",
+      "rgb": [
+        255,
+        226,
+        163
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "emberGlow",
+      "required": true,
+      "family": "gold_yellow",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 4
+    },
+    {
+      "token": "emberLight",
+      "hex": "#F2A33A",
+      "rgb": [
+        242,
+        163,
+        58
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "emberLight",
+      "required": true,
+      "family": "copper_orange",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 5
+    },
+    {
+      "token": "ink",
+      "hex": "#383846",
+      "rgb": [
+        56,
+        56,
+        70
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "ink",
+      "required": true,
+      "family": "indigo_blue",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 6
+    },
+    {
+      "token": "inkOnDark",
+      "hex": "#FFF7E8",
+      "rgb": [
+        255,
+        247,
+        232
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "inkOnDark",
+      "required": true,
+      "family": "neutral_ink_stone",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 7
+    },
+    {
+      "token": "inkSoft",
+      "hex": "#5E5A58",
+      "rgb": [
+        94,
+        90,
+        88
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "inkSoft",
+      "required": true,
+      "family": "neutral_ink_stone",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 8
+    },
+    {
+      "token": "jade",
+      "hex": "#4E8E8D",
+      "rgb": [
+        78,
+        142,
+        141
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "jade",
+      "required": true,
+      "family": "jade_teal",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 9
+    },
+    {
+      "token": "jadeLight",
+      "hex": "#5AB6B3",
+      "rgb": [
+        90,
+        182,
+        179
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "jadeLight",
+      "required": true,
+      "family": "jade_teal",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 10
+    },
+    {
+      "token": "locked",
+      "hex": "#9A9488",
+      "rgb": [
+        154,
+        148,
+        136
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "locked",
+      "required": true,
+      "family": "neutral_ink_stone",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 11
+    },
+    {
+      "token": "lockedBg",
+      "hex": "#C4BFAE",
+      "rgb": [
+        196,
+        191,
+        174
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "lockedBg",
+      "required": true,
+      "family": "neutral_ink_stone",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 12
+    },
+    {
+      "token": "moss",
+      "hex": "#76B46D",
+      "rgb": [
+        118,
+        180,
+        109
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "moss",
+      "required": true,
+      "family": "moss_green",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 13
+    },
+    {
+      "token": "paper",
+      "hex": "#F3E6C8",
+      "rgb": [
+        243,
+        230,
+        200
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "paper",
+      "required": true,
+      "family": "paper_cream",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 14
+    },
+    {
+      "token": "paperDeep",
+      "hex": "#C9B48A",
+      "rgb": [
+        201,
+        180,
+        138
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "paperDeep",
+      "required": true,
+      "family": "paper_cream",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 15
+    },
+    {
+      "token": "paperShade",
+      "hex": "#E2D2AE",
+      "rgb": [
+        226,
+        210,
+        174
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "paperShade",
+      "required": true,
+      "family": "paper_cream",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 16
+    },
+    {
+      "token": "sceneDock",
+      "hex": "#47ABA9",
+      "rgb": [
+        71,
+        171,
+        169
+      ],
+      "kind": "scene_marker",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "sceneDock",
+      "required": true,
+      "family": "jade_teal",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 17
+    },
+    {
+      "token": "sceneFarm",
+      "hex": "#60AB63",
+      "rgb": [
+        96,
+        171,
+        99
+      ],
+      "kind": "scene_marker",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "sceneFarm",
+      "required": true,
+      "family": "moss_green",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 18
+    },
+    {
+      "token": "sceneTemple",
+      "hex": "#4D6D8A",
+      "rgb": [
+        77,
+        109,
+        138
+      ],
+      "kind": "scene_marker",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "sceneTemple",
+      "required": true,
+      "family": "indigo_blue",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 19
+    },
+    {
+      "token": "shadow",
+      "hex": "#2A2018",
+      "rgb": [
+        42,
+        32,
+        24
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "shadow",
+      "required": true,
+      "family": "wood_brown",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 20
+    },
+    {
+      "token": "wood",
+      "hex": "#8A6244",
+      "rgb": [
+        138,
+        98,
+        68
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "wood",
+      "required": true,
+      "family": "wood_brown",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 21
+    },
+    {
+      "token": "woodDark",
+      "hex": "#5C3F2A",
+      "rgb": [
+        92,
+        63,
+        42
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "woodDark",
+      "required": true,
+      "family": "wood_brown",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 22
+    },
+    {
+      "token": "woodDeepest",
+      "hex": "#3A281C",
+      "rgb": [
+        58,
+        40,
+        28
+      ],
+      "kind": "ui",
+      "source": "game/assets/scripts/presentation/theme/tokens.ts (mirror of v3 master 5.3)",
+      "tokenOrId": "woodDeepest",
+      "required": true,
+      "family": "wood_brown",
+      "sampleCount": 0,
+      "sourceFileCount": 0,
+      "sources": [],
+      "index": 23
+    },
+    {
+      "hex": "#000000",
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 434,
+      "sourceFileCount": 5,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-pressed-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-normal-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-pressed-64h.png"
+      ],
+      "tokenOrId": "candidate-042",
+      "required": false,
+      "index": 24
+    },
+    {
+      "hex": "#065021",
+      "rgb": [
+        6,
+        80,
+        33
+      ],
+      "family": "moss_green",
+      "sampleCount": 12948,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-058",
+      "required": false,
+      "index": 25
+    },
+    {
+      "hex": "#071E30",
+      "rgb": [
+        7,
+        30,
+        48
+      ],
+      "family": "indigo_blue",
+      "sampleCount": 44,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-pressed-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-normal-64h.png"
+      ],
+      "tokenOrId": "candidate-076",
+      "required": false,
+      "index": 26
+    },
+    {
+      "hex": "#082432",
+      "rgb": [
+        8,
+        36,
+        50
+      ],
+      "family": "jade_teal",
+      "sampleCount": 130,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-arrow-left-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-selected-64h.png"
+      ],
+      "tokenOrId": "candidate-063",
+      "required": false,
+      "index": 27
+    },
+    {
+      "hex": "#151727",
+      "rgb": [
+        21,
+        23,
+        39
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 690,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-denggou-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/codex-dengjia-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png"
+      ],
+      "tokenOrId": "candidate-043",
+      "required": false,
+      "index": 28
+    },
+    {
+      "hex": "#18414B",
+      "rgb": [
+        24,
+        65,
+        75
+      ],
+      "family": "jade_teal",
+      "sampleCount": 2593,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-normal-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-selected-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-ghost-64h.png"
+      ],
+      "tokenOrId": "candidate-061",
+      "required": false,
+      "index": 29
+    },
+    {
+      "hex": "#186B2A",
+      "rgb": [
+        24,
+        107,
+        42
+      ],
+      "family": "moss_green",
+      "sampleCount": 11676,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-059",
+      "required": false,
+      "index": 30
+    },
+    {
+      "hex": "#1E2129",
+      "rgb": [
+        30,
+        33,
+        41
+      ],
+      "family": "indigo_blue",
+      "sampleCount": 9,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-tongs-group-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/sluice-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b12/paddle-tongs-64.png"
+      ],
+      "tokenOrId": "candidate-074",
+      "required": false,
+      "index": 31
+    },
+    {
+      "hex": "#221E22",
+      "rgb": [
+        34,
+        30,
+        34
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 1361,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/shop-interior-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png"
+      ],
+      "tokenOrId": "candidate-047",
+      "required": false,
+      "index": 32
+    },
+    {
+      "hex": "#240D02",
+      "rgb": [
+        36,
+        13,
+        2
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 41,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/incense-burner-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b07/tool-cuojinzhan-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/buddhist-lamp-stand-64.png"
+      ],
+      "tokenOrId": "candidate-044",
+      "required": false,
+      "index": 33
+    },
+    {
+      "hex": "#28534A",
+      "rgb": [
+        40,
+        83,
+        74
+      ],
+      "family": "jade_teal",
+      "sampleCount": 3962,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ancient-temple-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-day-360x640.png"
+      ],
+      "tokenOrId": "candidate-062",
+      "required": false,
+      "index": 34
+    },
+    {
+      "hex": "#2A1205",
+      "rgb": [
+        42,
+        18,
+        5
+      ],
+      "family": "wood_brown",
+      "sampleCount": 7449,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/storefront-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ferry-crossing-360x640.png"
+      ],
+      "tokenOrId": "candidate-029",
+      "required": false,
+      "index": 35
+    },
+    {
+      "hex": "#2E3A48",
+      "rgb": [
+        46,
+        58,
+        72
+      ],
+      "family": "indigo_blue",
+      "sampleCount": 66,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-075",
+      "required": false,
+      "index": 36
+    },
+    {
+      "hex": "#2EF7DD",
+      "rgb": [
+        46,
+        247,
+        221
+      ],
+      "family": "jade_teal",
+      "sampleCount": 20388,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-065",
+      "required": false,
+      "index": 37
+    },
+    {
+      "hex": "#2F262B",
+      "rgb": [
+        47,
+        38,
+        43
+      ],
+      "family": "garment_pink",
+      "sampleCount": 315,
+      "sourceFileCount": 1,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/card-seal-64.png"
+      ],
+      "tokenOrId": "candidate-071",
+      "required": false,
+      "index": 38
+    },
+    {
+      "hex": "#300217",
+      "rgb": [
+        48,
+        2,
+        23
+      ],
+      "family": "garment_pink",
+      "sampleCount": 201,
+      "sourceFileCount": 1,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b12/boss-bell-64.png"
+      ],
+      "tokenOrId": "candidate-072",
+      "required": false,
+      "index": 39
+    },
+    {
+      "hex": "#39454D",
+      "rgb": [
+        57,
+        69,
+        77
+      ],
+      "family": "jade_teal",
+      "sampleCount": 56,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-064",
+      "required": false,
+      "index": 40
+    },
+    {
+      "hex": "#3B322B",
+      "rgb": [
+        59,
+        50,
+        43
+      ],
+      "family": "wood_brown",
+      "sampleCount": 103,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-secondary-disabled-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b07/ware-lihua-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b07/tool-fenguangchui-64.png"
+      ],
+      "tokenOrId": "candidate-027",
+      "required": false,
+      "index": 41
+    },
+    {
+      "hex": "#454A51",
+      "rgb": [
+        69,
+        74,
+        81
+      ],
+      "family": "wood_brown",
+      "sampleCount": 36,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/anchor-chain-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-030",
+      "required": false,
+      "index": 42
+    },
+    {
+      "hex": "#454B4D",
+      "rgb": [
+        69,
+        75,
+        77
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 39088,
+      "sourceFileCount": 10,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-tea-lift.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-anchor-hook.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-anchor-chain.png"
+      ],
+      "tokenOrId": "candidate-041",
+      "required": false,
+      "index": 43
+    },
+    {
+      "hex": "#461903",
+      "rgb": [
+        70,
+        25,
+        3
+      ],
+      "family": "wood_brown",
+      "sampleCount": 11010,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ancient-temple-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-day-360x640.png"
+      ],
+      "tokenOrId": "candidate-028",
+      "required": false,
+      "index": 44
+    },
+    {
+      "hex": "#4B8634",
+      "rgb": [
+        75,
+        134,
+        52
+      ],
+      "family": "moss_green",
+      "sampleCount": 17812,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-055",
+      "required": false,
+      "index": 45
+    },
+    {
+      "hex": "#4C0319",
+      "rgb": [
+        76,
+        3,
+        25
+      ],
+      "family": "garment_pink",
+      "sampleCount": 167,
+      "sourceFileCount": 1,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b12/boss-bell-64.png"
+      ],
+      "tokenOrId": "candidate-073",
+      "required": false,
+      "index": 46
+    },
+    {
+      "hex": "#543218",
+      "rgb": [
+        84,
+        50,
+        24
+      ],
+      "family": "wood_brown",
+      "sampleCount": 6368,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/farmstead-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/incense-burner-64.png"
+      ],
+      "tokenOrId": "candidate-032",
+      "required": false,
+      "index": 47
+    },
+    {
+      "hex": "#582406",
+      "rgb": [
+        88,
+        36,
+        6
+      ],
+      "family": "wood_brown",
+      "sampleCount": 9985,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-day-360x640.png"
+      ],
+      "tokenOrId": "candidate-031",
+      "required": false,
+      "index": 48
+    },
+    {
+      "hex": "#5AA54C",
+      "rgb": [
+        90,
+        165,
+        76
+      ],
+      "family": "moss_green",
+      "sampleCount": 8920,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-060",
+      "required": false,
+      "index": 49
+    },
+    {
+      "hex": "#661A01",
+      "rgb": [
+        102,
+        26,
+        1
+      ],
+      "family": "ember_red",
+      "sampleCount": 537,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/shop-interior-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/weaver-64.png"
+      ],
+      "tokenOrId": "candidate-067",
+      "required": false,
+      "index": 50
+    },
+    {
+      "hex": "#783408",
+      "rgb": [
+        120,
+        52,
+        8
+      ],
+      "family": "wood_brown",
+      "sampleCount": 5297,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/lantern-street-night-360x640.png"
+      ],
+      "tokenOrId": "candidate-033",
+      "required": false,
+      "index": 51
+    },
+    {
+      "hex": "#7A5236",
+      "rgb": [
+        122,
+        82,
+        54
+      ],
+      "family": "wood_brown",
+      "sampleCount": 37600,
+      "sourceFileCount": 14,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-carousel-lamp-rack.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-kettle-hook.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-sluice-hook.png"
+      ],
+      "tokenOrId": "candidate-024",
+      "required": false,
+      "index": 52
+    },
+    {
+      "hex": "#81B53F",
+      "rgb": [
+        129,
+        181,
+        63
+      ],
+      "family": "moss_green",
+      "sampleCount": 14836,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-057",
+      "required": false,
+      "index": 53
+    },
+    {
+      "hex": "#8F9A87",
+      "rgb": [
+        143,
+        154,
+        135
+      ],
+      "family": "wood_brown",
+      "sampleCount": 15152,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-embroidery-workshop.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-ancient-temple.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-farmstead.png"
+      ],
+      "tokenOrId": "candidate-026",
+      "required": false,
+      "index": 54
+    },
+    {
+      "hex": "#900201",
+      "rgb": [
+        144,
+        2,
+        1
+      ],
+      "family": "ember_red",
+      "sampleCount": 225,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-core-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-group-64.png"
+      ],
+      "tokenOrId": "candidate-068",
+      "required": false,
+      "index": 55
+    },
+    {
+      "hex": "#91480D",
+      "rgb": [
+        145,
+        72,
+        13
+      ],
+      "family": "copper_orange",
+      "sampleCount": 29,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b07/core-furnace-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-036",
+      "required": false,
+      "index": 56
+    },
+    {
+      "hex": "#A0CD42",
+      "rgb": [
+        160,
+        205,
+        66
+      ],
+      "family": "moss_green",
+      "sampleCount": 17720,
+      "sourceFileCount": 1,
+      "sources": [
+        "_temp/bg-pilot-2026-12-12/final-720x1280.png"
+      ],
+      "tokenOrId": "candidate-056",
+      "required": false,
+      "index": 57
+    },
+    {
+      "hex": "#A54A0A",
+      "rgb": [
+        165,
+        74,
+        10
+      ],
+      "family": "copper_orange",
+      "sampleCount": 796,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/town-atlas-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/hairpin-ring-64.png"
+      ],
+      "tokenOrId": "candidate-038",
+      "required": false,
+      "index": 58
+    },
+    {
+      "hex": "#A8C0B0",
+      "rgb": [
+        168,
+        192,
+        176
+      ],
+      "family": "wood_brown",
+      "sampleCount": 31232,
+      "sourceFileCount": 5,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-ferry-crossing.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-farmstead.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-ancient-temple.png"
+      ],
+      "tokenOrId": "candidate-025",
+      "required": false,
+      "index": 59
+    },
+    {
+      "hex": "#AB9F8F",
+      "rgb": [
+        171,
+        159,
+        143
+      ],
+      "family": "paper_cream",
+      "sampleCount": 1570,
+      "sourceFileCount": 1,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ancient-temple-360x640.png"
+      ],
+      "tokenOrId": "candidate-053",
+      "required": false,
+      "index": 60
+    },
+    {
+      "hex": "#ACA887",
+      "rgb": [
+        172,
+        168,
+        135
+      ],
+      "family": "paper_cream",
+      "sampleCount": 16,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-051",
+      "required": false,
+      "index": 61
+    },
+    {
+      "hex": "#AE0401",
+      "rgb": [
+        174,
+        4,
+        1
+      ],
+      "family": "ember_red",
+      "sampleCount": 195,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-core-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-group-64.png"
+      ],
+      "tokenOrId": "candidate-069",
+      "required": false,
+      "index": 62
+    },
+    {
+      "hex": "#B07D4C",
+      "rgb": [
+        176,
+        125,
+        76
+      ],
+      "family": "copper_orange",
+      "sampleCount": 134,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-disabled-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-pressed-64h.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/button-primary-normal-64h.png"
+      ],
+      "tokenOrId": "candidate-035",
+      "required": false,
+      "index": 63
+    },
+    {
+      "hex": "#B94E3B",
+      "rgb": [
+        185,
+        78,
+        59
+      ],
+      "family": "ember_red",
+      "sampleCount": 3696,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-carousel-lamp-rack.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-flower-scissors.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-lantern-street.png"
+      ],
+      "tokenOrId": "candidate-066",
+      "required": false,
+      "index": 64
+    },
+    {
+      "hex": "#C1BDA1",
+      "rgb": [
+        193,
+        189,
+        161
+      ],
+      "family": "paper_cream",
+      "sampleCount": 90,
+      "sourceFileCount": 1,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/hand-mirror-64.png"
+      ],
+      "tokenOrId": "candidate-054",
+      "required": false,
+      "index": 65
+    },
+    {
+      "hex": "#C95A2D",
+      "rgb": [
+        201,
+        90,
+        45
+      ],
+      "family": "copper_orange",
+      "sampleCount": 530,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/card-helper-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/card-seal-64.png"
+      ],
+      "tokenOrId": "candidate-039",
+      "required": false,
+      "index": 66
+    },
+    {
+      "hex": "#D2C499",
+      "rgb": [
+        210,
+        196,
+        153
+      ],
+      "family": "paper_cream",
+      "sampleCount": 40,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/kettle-hook-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png"
+      ],
+      "tokenOrId": "candidate-050",
+      "required": false,
+      "index": 67
+    },
+    {
+      "hex": "#D78454",
+      "rgb": [
+        215,
+        132,
+        84
+      ],
+      "family": "copper_orange",
+      "sampleCount": 9943,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/chapter-transition-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/card-coal-64.png"
+      ],
+      "tokenOrId": "candidate-037",
+      "required": false,
+      "index": 68
+    },
+    {
+      "hex": "#D8D6D3",
+      "rgb": [
+        216,
+        214,
+        211
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 17,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/ding-jiu-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/carry-lantern-ring-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/hoe-64.png"
+      ],
+      "tokenOrId": "candidate-045",
+      "required": false,
+      "index": 69
+    },
+    {
+      "hex": "#D9A66C",
+      "rgb": [
+        217,
+        166,
+        108
+      ],
+      "family": "copper_orange",
+      "sampleCount": 53888,
+      "sourceFileCount": 15,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-incense-burner.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-hand-mirror.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-cable-ring.png"
+      ],
+      "tokenOrId": "candidate-034",
+      "required": false,
+      "index": 70
+    },
+    {
+      "hex": "#E2CDBA",
+      "rgb": [
+        226,
+        205,
+        186
+      ],
+      "family": "paper_cream",
+      "sampleCount": 405,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-ember-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/skin-gold-64.png"
+      ],
+      "tokenOrId": "candidate-049",
+      "required": false,
+      "index": 71
+    },
+    {
+      "hex": "#EEE3C8",
+      "rgb": [
+        238,
+        227,
+        200
+      ],
+      "family": "paper_cream",
+      "sampleCount": 14608,
+      "sourceFileCount": 4,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-embroidery-workshop.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-ancient-temple.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/scenes/scene-farmstead.png"
+      ],
+      "tokenOrId": "candidate-048",
+      "required": false,
+      "index": 72
+    },
+    {
+      "hex": "#F2C66D",
+      "rgb": [
+        242,
+        198,
+        109
+      ],
+      "family": "gold_yellow",
+      "sampleCount": 5232,
+      "sourceFileCount": 3,
+      "sources": [
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-buddhist-lamp-stand.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-carousel-lamp-rack.png",
+        "assets-source/furnace-fire/assets/scene-orders-20261208/wares/scene-order-hairpin-ring.png"
+      ],
+      "tokenOrId": "candidate-077",
+      "required": false,
+      "index": 73
+    },
+    {
+      "hex": "#FBC671",
+      "rgb": [
+        251,
+        198,
+        113
+      ],
+      "family": "copper_orange",
+      "sampleCount": 86,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/double-happiness-mirror-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/qing-striker-64.png"
+      ],
+      "tokenOrId": "candidate-040",
+      "required": false,
+      "index": 74
+    },
+    {
+      "hex": "#FDE8C7",
+      "rgb": [
+        253,
+        232,
+        199
+      ],
+      "family": "skin_peach",
+      "sampleCount": 59805,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/ferry-crossing-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/carousel-lamp-rack-64.png"
+      ],
+      "tokenOrId": "candidate-079",
+      "required": false,
+      "index": 75
+    },
+    {
+      "hex": "#FDF6F0",
+      "rgb": [
+        253,
+        246,
+        240
+      ],
+      "family": "neutral_ink_stone",
+      "sampleCount": 2583,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/notice-error-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/hairpin-ring-64.png"
+      ],
+      "tokenOrId": "candidate-046",
+      "required": false,
+      "index": 76
+    },
+    {
+      "hex": "#FEB70C",
+      "rgb": [
+        254,
+        183,
+        12
+      ],
+      "family": "gold_yellow",
+      "sampleCount": 78,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-core-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/item-ember-group-64.png"
+      ],
+      "tokenOrId": "candidate-078",
+      "required": false,
+      "index": 77
+    },
+    {
+      "hex": "#FEDCA3",
+      "rgb": [
+        254,
+        220,
+        163
+      ],
+      "family": "skin_peach",
+      "sampleCount": 18357,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/chapter-transition-360x640.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b08/bell-clapper-64.png"
+      ],
+      "tokenOrId": "candidate-080",
+      "required": false,
+      "index": 78
+    },
+    {
+      "hex": "#FEF1B5",
+      "rgb": [
+        254,
+        241,
+        181
+      ],
+      "family": "paper_cream",
+      "sampleCount": 13,
+      "sourceFileCount": 2,
+      "sources": [
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-64.png",
+        "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-64.png"
+      ],
+      "tokenOrId": "candidate-052",
+      "required": false,
+      "index": 79
+    },
+    {
+      "hex": "#FF03E7",
+      "rgb": [
+        255,
+        3,
+        231
+      ],
+      "family": "garment_pink",
+      "sampleCount": 13308,
+      "sourceFileCount": 2,
+      "sources": [
+        "_temp/sprite-pilot-2026-12-12/routeA-1to1.png",
+        "_temp/sprite-pilot-2026-12-12/routeB-916.png"
+      ],
+      "tokenOrId": "candidate-070",
+      "required": false,
+      "index": 80
+    }
+  ]
+}
