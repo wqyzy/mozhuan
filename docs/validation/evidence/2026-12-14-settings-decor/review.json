@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "accepted",
+  "issueCardUpdated": true,
+  "rollback": {
+    "issue": 31,
+    "status": "rolled-back-by-user",
+    "baselineFilesChecked": 44,
+    "mismatches": 0,
+    "homeMeanAbsoluteDifference": 0.0,
+    "homeDifferenceBounds": null
+  },
+  "settingsFix": {
+    "removedNodes": ["v05.ui.title.stamp", "v05.ui.notice.warning"],
+    "keptLabel": "设置已自动保存",
+    "cause": {
+      "titleStamp": "B16 crop box captures only the left half of the source stamp",
+      "noticeBackground": "128x93 source stretched non-uniformly to 360x50"
+    },
+    "runtimeMetrics": {
+      "hasTitleStamp": false,
+      "hasNoticeWarning": false,
+      "hasSavedLabel": true,
+      "hasSettingsIcon": true
+    },
+    "differenceBounds": [52, 143, 292, 213],
+    "consoleErrors": 0,
+    "exceptions": 0
+  },
+  "checks": {
+    "focusedTests": { "passed": 21, "total": 21 },
+    "fullTests": { "passed": 242, "total": 245, "knownUnrelatedFailures": 3 },
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspaceValidator": "pass",
+    "webBuild": "pass-finished-with-known-exit-36"
+  },
+  "evidence": {
+    "readme": "README.md",
+    "homeRollbackCompare": "p02-rollback-compare.png",
+    "settingsCompare": "p04-compare.png",
+    "runtime": "pages/evidence.json"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "actions": [
+    {
+      "name": "rollback-home",
+      "image": "docs\\validation\\evidence\\2026-12-14-settings-decor\\pages\\p02-rollback.png"
+    },
+    {
+      "name": "settings",
+      "image": "docs\\validation\\evidence\\2026-12-14-settings-decor\\pages\\p04-after.png",
+      "metrics": {
+        "screen": "Settings",
+        "hasTitleStamp": false,
+        "hasNoticeWarning": false,
+        "hasSavedLabel": true,
+        "hasSettingsIcon": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
