@@ -84,15 +84,13 @@ B18 每格顶部存在中文名称。处理脚本对全部 B18 格子统一从�
 
 ## 资源与证据入口
 
-- [B17 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b17/manifest.json>)
-- [B17 总览与 32px 实尺寸](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b17/contact-sheet.png>)
-- [B18 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/manifest.json>)
-- [B18 总览与 32px 实尺寸](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/contact-sheet.png>)
+- B17 切割处理素材已于 2026-12-14 按用户确认删除，见 [清理清单](<2026-12-14-b02-b15-b17-b12-b18-cleanup-manifest.json>)；原始批次图与游戏运行副本保留。
+- B18 原始与后处理素材已于 2026-12-14 按用户确认删除，见同一清理清单；游戏运行副本保留。
 - [B17 正式素材目录](<../../game/assets/v05/formal/b17/>)
 - [B18 正式素材目录](<../../game/assets/v05/formal/b18/>)
 - [资源映射模块](<../../game/assets/scripts/data/asset-bundles-b17-b18.ts>)
 - [Node 自动验收](<../../tests/b17-b18-assets.test.mjs>)
-- [JSON 报告](<../../_temp/b17-b18-report.json>)
+- JSON 报告：临时报告已于 2026-12-14 按用户确认删除；验收结果已记录在本文档。
 - [处理脚本](<../../scripts/process-b17-b18-assets.py>)
 
 ## 已知缺口与边界

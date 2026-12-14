@@ -61,8 +61,7 @@ tags: [validation, assets, combat, bricks, boss, b12, cocos]
 
 ## 证据入口
 
-- [B12 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b12/manifest.json>)
-- [B12 处理总览与 32px 实尺寸](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b12/contact-sheet.png>)
+- B12 原始与后处理素材已于 2026-12-14 按用户确认删除，见 [清理清单](<2026-12-14-b02-b15-b17-b12-b18-cleanup-manifest.json>)；游戏运行副本保留。
 - [Cocos B12 资源目录](<../../game/assets/v05/formal/b12-combat/>)
 - [B12 自动测试](<../../tests/b12-combat.test.mjs>)
 - [Web 运行证据](<../validation/evidence/2026-12-10-b12-combat/web/evidence.json>)

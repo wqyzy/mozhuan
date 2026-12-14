@@ -118,16 +118,16 @@ B01/B02/B03/B06 已由主agent接入总资源清单、场景背景、主面板�
 - Node 测试文件：5/5 通过。
 - 细粒度判定：22/22 通过。
 - 校验内容：manifest 计数、资源路径与回退、PNG 签名/尺寸、源副本字节一致、SHA-256、单文件大小、可见色板、透明通道、nearest 过滤、尺寸矩阵、接触表、目录元数据与 TypeScript 元数据。
-- JSON 报告：[_temp/b01-b06-report.json](../../_temp/b01-b06-report.json)。
+- JSON 报告：临时报告已于 2026-12-14 按用户确认删除；验收结果已记录在本文档。
 
 ## 证据入口
 
 - [B01 接触表](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/contact-sheet.png)
-- [B02 接触表](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/contact-sheet.png)
+- B02 切割处理素材与接触表已于 2026-12-14 按用户确认删除，见 [清理清单](<2026-12-14-b02-b15-b17-b12-b18-cleanup-manifest.json>)。
 - [B03 接触表](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/contact-sheet.png)
 - [B06 接触表](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/contact-sheet.png)
 - [B01 处理清单](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b01/manifest.json)
-- [B02 处理清单](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/manifest.json)
+- B02 处理清单已随切割素材删除；原始 B02 批次图保留。
 - [B03 处理清单](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b03/manifest.json)
 - [B06 处理清单](../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b06/manifest.json)
 - [资源映射模块](../../game/assets/scripts/data/asset-bundles-b01-b06.ts)

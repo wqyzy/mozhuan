@@ -129,14 +129,14 @@ Node 提示 `MODULE_TYPELESS_PACKAGE_JSON` 为现有 game/package.json 未声明
 
 ## 证据入口
 
-- [总 JSON 报告](<../../_temp/b11-b16-report.json>)
+- 总 JSON 报告：临时报告已于 2026-12-14 按用户确认删除；验收结果已记录在本文档。
 - [处理脚本](<../../scripts/process-b11-b16-assets.py>)
 - [Node 专项测试](<../../tests/b11-b16-assets.test.mjs>)
 - [资源映射模块](<../../game/assets/scripts/data/asset-bundles-b11-b16.ts>)
 - [B11 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/manifest.json>) · [B11 接触表](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b11/contact-sheet.png>) · [B11 引擎目录](<../../game/assets/v05/formal/b11/>)
 - [B13 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/manifest.json>) · [B13 接触表](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/contact-sheet.png>) · [B13 引擎目录](<../../game/assets/v05/formal/b13/>)
 - [B14 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/manifest.json>) · [B14 接触表](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/contact-sheet.png>) · [B14 引擎目录](<../../game/assets/v05/formal/b14/>)
-- [B15 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/manifest.json>) · [B15 接触表](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b15/contact-sheet.png>) · [B15 引擎目录](<../../game/assets/v05/formal/b15/>)
+- B15 切割处理素材已于 2026-12-14 按用户确认删除，见 [清理清单](<2026-12-14-b02-b15-b17-b12-b18-cleanup-manifest.json>)；[B15 引擎目录](<../../game/assets/v05/formal/b15/>)保留。
 - [B16 处理清单](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/manifest.json>) · [B16 接触表](<../../assets-source/furnace-fire/assets/asset-batch-20261209/processed/b16/contact-sheet.png>) · [B16 引擎目录](<../../game/assets/v05/formal/b16/>)
 
 ## 已知限制与下一步
