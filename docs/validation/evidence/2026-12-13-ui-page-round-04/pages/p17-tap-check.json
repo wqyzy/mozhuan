@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "step": "open-wares",
+      "state": {
+        "screen": "Codex"
+      },
+      "codex": {
+        "cards": 25,
+        "hasSetsTitle": false,
+        "hasUnknownDetail": true,
+        "hasBack": true
+      }
+    },
+    {
+      "step": "tap-sets-tab",
+      "state": {
+        "screen": "Codex"
+      },
+      "codex": {
+        "cards": 0,
+        "hasSetsTitle": true,
+        "hasUnknownDetail": false,
+        "hasBack": true
+      }
+    },
+    {
+      "step": "tap-wares-tab",
+      "state": {
+        "screen": "Codex"
+      },
+      "codex": {
+        "cards": 25,
+        "hasSetsTitle": false,
+        "hasUnknownDetail": true,
+        "hasBack": true
+      }
+    },
+    {
+      "step": "tap-first-cell",
+      "state": {
+        "screen": "Codex"
+      },
+      "codex": {
+        "cards": 25,
+        "hasSetsTitle": false,
+        "hasUnknownDetail": true,
+        "hasBack": true
+      }
+    },
+    {
+      "step": "back-to-hub",
+      "state": {
+        "screen": "SceneHub"
+      }
+    },
+    {
+      "step": "back-to-shop",
+      "state": {
+        "screen": "Shop"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

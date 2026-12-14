@@ -1,0 +1,27 @@
+{
+  "page": "P03",
+  "name": "铺子",
+  "status": "待用户确认",
+  "checks": {
+    "textReadable": true,
+    "occlusion": false,
+    "unexpectedContent": false,
+    "missingContent": false,
+    "titlePlaqueClean": true,
+    "toolsSortedByPrice": true,
+    "unaffordableEffectsVisible": true,
+    "toolIconsOriginalColor": true,
+    "toolRowsAligned": true,
+    "settingsSingleLine": true,
+    "mottoRemoved": true
+  },
+  "evidence": [
+    "pages/p03-before.png",
+    "pages/p03-after.png",
+    "pages/p03-compare.png",
+    "pages/p03-after-evidence.json",
+    "logs/p03-final-test.log",
+    "logs/p03-ui-spec.log"
+  ],
+  "notes": "用户二次反馈已处理：移除座右铭与底板；炉具行改为固定图标位置和独立文字标签，图标不再被按钮染色，恢复原素材颜色；文字按标签实际宽度校正左边距，四行整齐且不越界。"
+}

@@ -1,0 +1,25 @@
+{
+  "page": "P02",
+  "name": "场景大厅",
+  "status": "待用户确认",
+  "checks": {
+    "textReadable": true,
+    "occlusion": false,
+    "unexpectedContent": false,
+    "missingContent": false,
+    "buttonIconsOriginalColor": true,
+    "floatingLabelNightScene": true,
+    "imageFillsRedBox": true,
+    "textMovedDown": true,
+    "backgroundRestored": true
+  },
+  "evidence": [
+    "pages/p02-before.png",
+    "pages/p02-after.png",
+    "pages/p02-compare.png",
+    "pages/p02-after-evidence.json",
+    "logs/p02-final-test.log",
+    "logs/p02-ui-spec.log"
+  ],
+  "notes": "按用户红框要求：夜景图按 720×665 中央区域裁剪，铺满 520×480 图片区；箭头保留上层；下方文字保持下移；底层背景不变。"
+}

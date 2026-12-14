@@ -1,0 +1,193 @@
+{
+  "page": "P05",
+  "title": "场景订单",
+  "status": "user-confirmed",
+  "reviewedAt": "2026-12-13",
+  "runtime": {
+    "build": "web-mobile (Cocos Creator 3.8.8, debug)",
+    "viewportCss": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 2,
+    "browser": "Chrome/158.0.8127.108 headless via CDP",
+    "consoleErrors": 0,
+    "exceptions": 0
+  },
+  "items": [
+    {
+      "card": "6①",
+      "title": "价格末字被票面缺口压住",
+      "change": "价格列由 x=232 左移到 208，右对齐宽度不变",
+      "check": "价格右缘 693，票面缺口左缘 717，空隙 24 像素",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-detail-notch.png",
+        "pages/p05-after.png"
+      ]
+    },
+    {
+      "card": "6②",
+      "title": "宝箱说明压在炉火与木架上",
+      "change": "每个宝箱说明加 160×52 挂牌底板，字色改深色；三个入口整体居中（用户 2026-12-13 22:27 指定）",
+      "check": "三段说明均落在挂牌内；三个挂牌中心 160.5/390/619.5，以屏幕中线 390 对称",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-detail-chest.png",
+        "pages/p05-after.png"
+      ]
+    },
+    {
+      "card": "8①",
+      "title": "走马灯架图标带米白方底、右侧被裁",
+      "change": "从 B08 批次大图按完整器物重裁并去底，重出 32/48/64/128",
+      "check": "图标四周透明，alpha 边距 20/8/106/119；票面四角与票面同色",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-detail-icon.png",
+        "pages/p05-after.png"
+      ],
+      "assetSha256": {
+        "32": "bd9fb2be6df530651b80e2960d5e5763e94531bc1f8562495bd9c7e56903cfd6",
+        "48": "4f86ccc7d079d85c9e02e8d5fd9b54584766030a6175db205db660b9aa11b2a7",
+        "64": "2fba92f6f2245bb7d3a1c1df3e2ef20ac98086bfa148ed6a981d3b66e492f14b",
+        "128": "a1dcee0b80450a4a722752f7c6fc9c0e19eaf815c7f2176a928b73aba856d86a"
+      }
+    },
+    {
+      "card": "14",
+      "title": "订单页说明文字偏小",
+      "change": "打法/品级、状态、宝箱说明、场景总分由 16/17/18 号提到 24 号",
+      "check": "上述文字均按 24 屏幕像素渲染",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-after.png",
+        "pages/p05-after-mixed.png"
+      ]
+    },
+    {
+      "card": "15②",
+      "title": "小锁、红色小勾没有说明",
+      "change": "小锁只留在「未解锁」旁；「当前可接」去掉红章；「已交货」改绿色勾+文字",
+      "check": "符号均与文字紧邻；混合档可见「已交货」绿勾与「未解锁」小锁",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-after-mixed.png",
+        "pages/p05-detail-notch.png"
+      ]
+    },
+    {
+      "card": "15④",
+      "title": "打法术语难懂",
+      "change": "精准击核→瞄准核心；多球覆盖→多球齐发；连锁反弹→打墙反弹",
+      "check": "五张票均显示四字白话打法",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-after.png",
+        "pages/p05-after-mixed.png"
+      ]
+    },
+    {
+      "card": "20⑤",
+      "title": "当前可接与价格浅黄字压浅黄票面",
+      "change": "状态与价格改用 emberDark；选中票不再整面加深",
+      "check": "emberDark #A8522A 对纸面 #F3E6C8 对比度约 4.3:1",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-after.png",
+        "pages/p05-detail-notch.png"
+      ]
+    },
+    {
+      "card": "24",
+      "title": "场景总分与宝箱进度整行不见",
+      "change": "进度行移到委托语纸签与首票之间，压缩票高/行距让位",
+      "check": "新档显示 0/500、0/3；混合档显示 100/500、0/3",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-after.png",
+        "pages/p05-after-mixed.png"
+      ]
+    },
+    {
+      "card": "30",
+      "title": "页面底部半透明灰条",
+      "change": "未改动；核对为背景图 art-006 的石砌柜台",
+      "check": "设计画布下沿以外仍是同一张背景，当前构建无 UI 灰条",
+      "result": "accepted-no-change",
+      "evidence": [
+        "pages/p05-detail-bottom.png",
+        "pages/p05-after.png"
+      ]
+    },
+    {
+      "card": "33",
+      "title": "票面补丁色块",
+      "change": "选中票改为纸面 + 金色描边 + 深棕内线，不再使用整面加深的 selected 九宫格",
+      "check": "逐列测色仅 1/255 重采样差，肉眼不可辨；选中票表面与普通票同为 #F3E6C8",
+      "result": "confirmed",
+      "evidence": [
+        "pages/p05-detail-notch.png",
+        "pages/p05-after.png"
+      ]
+    }
+  ],
+  "layout": {
+    "request": {
+      "x": 21,
+      "y": 80,
+      "width": 318,
+      "height": 26
+    },
+    "progressY": 122,
+    "orders": {
+      "x": 21,
+      "y": 144,
+      "width": 318,
+      "height": 60,
+      "stepY": 64,
+      "count": 5
+    },
+    "chests": {
+      "x": 54,
+      "y": 470,
+      "width": 318,
+      "height": 56,
+      "stepX": 106
+    },
+    "actions": {
+      "leftX": 21,
+      "rightX": 189,
+      "y": 548,
+      "width": 150,
+      "height": 44
+    }
+  },
+  "interaction": {
+    "action": "CDP 点击第一张委托票中心",
+    "from": "SceneOrders",
+    "to": "OrderIntro",
+    "evidence": "pages/p05-tap-check.json"
+  },
+  "validation": {
+    "tests": "224/224 pass",
+    "uiSpec": "pass",
+    "webBuild": "finished",
+    "whiteboardCheck": "11/11 pass",
+    "realDevice": "not-run",
+    "douyinIde": "not-run"
+  },
+  "userInstructions": [
+    {
+      "at": "2026-12-13 22:27",
+      "instruction": "这三个图标居中",
+      "result": "三个宝箱入口改为整体居中，挂牌随图标居中"
+    }
+  ],
+  "confirmedAt": "2026-12-13T22:39:00+08:00",
+  "decisions": [
+    "当前票描边：用户认可「纸面票 + 金色描边 + 细深棕内线」",
+    "已交货写法：用户认可「已交货 + 绿勾 + 最佳秒数」",
+    "底部深色带：用户确认暂不换背景图，保留现状"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "mode": "after",
+  "state": {
+    "screen": "Shop",
+    "coins": 0,
+    "fragments": 0,
+    "unlockedToolIds": []
+  },
+  "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p03-after.png",
+  "consoleErrors": [],
+  "exceptions": []
+}

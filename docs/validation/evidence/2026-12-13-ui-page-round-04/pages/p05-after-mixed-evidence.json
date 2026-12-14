@@ -1,0 +1,26 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "mode": "after",
+  "variant": "mixed",
+  "state": {
+    "screen": "SceneOrders",
+    "coins": 0,
+    "fragments": 0,
+    "completed": [
+      "scene-lantern-street-1-light-hook"
+    ],
+    "unlockedToolIds": []
+  },
+  "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p05-after-mixed.png",
+  "consoleErrors": [],
+  "exceptions": []
+}

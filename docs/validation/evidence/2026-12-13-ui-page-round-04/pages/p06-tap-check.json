@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "canvasRect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "scale": 0.5416666666666666,
+  "steps": [
+    {
+      "step": "before",
+      "state": {
+        "screen": "SceneInventory",
+        "fragments": 40,
+        "ball": null,
+        "effects": true,
+        "owned": []
+      }
+    },
+    {
+      "step": "tap-exchange-15",
+      "state": {
+        "screen": "SceneInventory",
+        "fragments": 25,
+        "ball": null,
+        "effects": true,
+        "owned": [
+          "ball-clean-stone"
+        ]
+      }
+    },
+    {
+      "step": "tap-equip",
+      "state": {
+        "screen": "SceneInventory",
+        "fragments": 25,
+        "ball": "ball-clean-stone",
+        "effects": true,
+        "owned": [
+          "ball-clean-stone"
+        ]
+      }
+    },
+    {
+      "step": "tap-switch",
+      "state": {
+        "screen": "SceneInventory",
+        "fragments": 25,
+        "ball": "ball-clean-stone",
+        "effects": false,
+        "owned": [
+          "ball-clean-stone"
+        ]
+      }
+    },
+    {
+      "step": "tap-back",
+      "state": {
+        "screen": "SceneOrders",
+        "fragments": 25,
+        "ball": "ball-clean-stone",
+        "effects": false,
+        "owned": [
+          "ball-clean-stone"
+        ]
+      }
+    }
+  ]
+}
