@@ -1,0 +1,271 @@
+{
+  "ok": true,
+  "checked": 22,
+  "failed": 0,
+  "results": [
+    {
+      "id": "v05.ui.v3.button.primary",
+      "image": "button-primary-normal.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 6,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.primary.pressed",
+      "image": "button-primary-pressed.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 6,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.primary.disabled",
+      "image": "button-primary-disabled.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 4,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.secondary",
+      "image": "button-secondary-normal.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 6,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.secondary.pressed",
+      "image": "button-secondary-pressed.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 6,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.secondary.disabled",
+      "image": "button-secondary-disabled.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 4,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.ghost",
+      "image": "button-ghost-normal.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 1,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.ghost.pressed",
+      "image": "button-ghost-pressed.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 1,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.ghost.disabled",
+      "image": "button-ghost-disabled.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 1,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.disabled",
+      "image": "button-disabled-normal.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 3,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.disabled.pressed",
+      "image": "button-disabled-pressed.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 2,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.button.disabled.disabled",
+      "image": "button-disabled-disabled.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 2,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.panel.dialog",
+      "image": "panel-dialog.png",
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "colors": 7,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.panel.card",
+      "image": "panel-card.png",
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "colors": 7,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.panel.hud",
+      "image": "panel-hud.png",
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "colors": 5,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.ticket.normal",
+      "image": "ticket-normal.png",
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "colors": 4,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.ticket.selected",
+      "image": "ticket-selected.png",
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "colors": 4,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.ticket.locked",
+      "image": "ticket-locked.png",
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "colors": 4,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.plaque",
+      "image": "plaque.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 5,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.counter",
+      "image": "counter.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 5,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.progress",
+      "image": "progress-track.png",
+      "insets": [
+        8,
+        4,
+        8,
+        8
+      ],
+      "colors": 2,
+      "errors": []
+    },
+    {
+      "id": "v05.ui.v3.nameplate",
+      "image": "nameplate.png",
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "colors": 3,
+      "errors": []
+    }
+  ]
+}

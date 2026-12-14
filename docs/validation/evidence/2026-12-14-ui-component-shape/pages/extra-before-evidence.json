@@ -1,0 +1,27 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "mode": "before",
+  "actions": [
+    {
+      "name": "primary-pressed",
+      "state": "SceneHub",
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-component-shape\\pages\\p02-before-primary-pressed.png"
+    },
+    {
+      "name": "settings",
+      "state": "Settings",
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-component-shape\\pages\\p04-before-settings.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

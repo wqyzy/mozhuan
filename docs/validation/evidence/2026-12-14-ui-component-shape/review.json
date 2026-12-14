@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "issue": 31,
+  "scope": "shared-panel-and-button-shape",
+  "status": "rolled-back-by-user",
+  "issueCardUpdated": true,
+  "changed": {
+    "generatedNinePatchAssets": 22,
+    "newImageAssets": 0,
+    "gameplayChanged": false,
+    "layoutChanged": false,
+    "touchTargetsChanged": false
+  },
+  "checks": {
+    "focusedTests": { "passed": 14, "total": 14 },
+    "fullTests": { "passed": 242, "total": 245, "knownUnrelatedFailures": 3 },
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "ninePatchShape": { "passed": 22, "total": 22 },
+    "workspaceValidator": "pass",
+    "webBuild": "pass-finished-with-known-exit-36",
+    "runtime": { "coreActions": 31, "extraActions": 3, "consoleErrors": 0, "exceptions": 0 },
+    "primaryButtonClick": "pass",
+    "settingsButtonClick": "pass"
+  },
+  "visualReview": [
+    "P01 intro",
+    "P02 scene hub",
+    "P03 shop",
+    "P05 scene orders",
+    "P06 inventory",
+    "P07 order intro",
+    "P08 tool select",
+    "P10 combat",
+    "Boss peak",
+    "Settlement",
+    "P04 settings",
+    "P17 codex"
+  ],
+  "limitations": [
+    "No Douyin IDE or real-device verification in this round.",
+    "Issue 31 subitems about codex cell frames, inventory card shadows, and panel content density were outside the selected scope.",
+    "Issues 10 and 18 remain pending user decision."
+  ],
+  "evidence": {
+    "readme": "README.md",
+    "componentCompare": "component-shape-compare.png",
+    "regressionContact": "component-shape-regression-contact.png",
+    "beforePages": "pages-before",
+    "afterPages": "pages",
+    "runtimeEvidence": "pages/evidence.json",
+    "extraRuntimeEvidence": "pages/extra-after-evidence.json",
+    "ninePatchCheck": "ninepatch-check.json"
+  }
+}
