@@ -1,0 +1,29 @@
+{
+  "projectPath": "D:/ccproject/douyin-minigame-competition-mvp/game/build/bytedance-mini-game",
+  "projectType": "microgame",
+  "windowId": 2,
+  "windowConfirmed": true,
+  "compileAction": "compile",
+  "runtimeAnchor": "P01 intro screenshot after compile; P10 battle screenshot after coordinate tap",
+  "evidenceBaseline": {
+    "consoleErrors": 0,
+    "assetFallbackWarnings": true,
+    "p0AssetsReady": true,
+    "p0AssetFailures": 0
+  },
+  "lastAction": "miniapp-tap at CSS (196, 750) to skip intro",
+  "evidenceAfter": {
+    "introScreenshot": "pages/p01-intro.png",
+    "battleScreenshot": "pages/p10-battle.png",
+    "previewQr": "furnace-fire-latest-preview.png",
+    "previewLink": "https://t.zijieimg.com/i4YjC6bV/",
+    "previewHttpStatus": 200
+  },
+  "build": {
+    "finishedAt": "2026-12-14T12:36:20+08:00",
+    "mainJsSha256": "409AE4B7D388E646C3CF5914D4501B81716CF2460565C5528AE8D3A2359F2D23",
+    "appid": "tt92ade4100cde33e202",
+    "fileCount": 2063,
+    "totalBytes": 16065820
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "actions": [
+    {
+      "name": "p07-order-intro",
+      "state": {
+        "screen": "OrderIntro",
+        "state": null,
+        "labels": [
+          "接单 · 第 1 单",
+          "给崔掌柜的孙女打一枚能挂街灯的灯钩。",
+          "普通",
+          "器物：灯钩",
+          "基价：6 枚炉钱",
+          "目标：击破炼器核心，砖块可以不清",
+          "推荐打法：瞄准核心 · 普通订单",
+          "交货规则",
+          "击破炼器核心即可交差\n失败可立即重打，不推进场景\n已完成订单可重玩刷新纪录",
+          "应下这单"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p16-settlement\\web\\p07-order-intro.png"
+    },
+    {
+      "name": "p16-success",
+      "state": {
+        "screen": "Settlement",
+        "state": {
+          "state": "GradeSettlement",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "orderName": "灯钩",
+          "toolId": null,
+          "layoutId": "wall",
+          "rarity": "normal",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 40,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 341550,
+          "combo": 270,
+          "maxCombo": 270,
+          "progress": 1,
+          "bricksRemaining": 9,
+          "bumpers": 18,
+          "shieldsRemaining": 0,
+          "coreHp": 0,
+          "coreMaxHp": 20,
+          "coreDefeated": true,
+          "balls": 5,
+          "elapsedMs": 55300,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [
+            "add-coal",
+            "change-water",
+            "seal-furnace"
+          ],
+          "bossPhase": 0,
+          "bossHp": 0,
+          "bossMaxHp": 20,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 3650,
+            "shieldCharges": 1
+          },
+          "grade": "divine",
+          "price": 18,
+          "result": "clear"
+        },
+        "labels": [
+          "器物出炉",
+          "本炉得分",
+          "100",
+          "交付炉钱",
+          "+18",
+          "灯钩挂上街灯，纸灯稳稳当当。",
+          "完成度 100%",
+          "余火 100%",
+          "最大连击 270",
+          "火眼清除 100%",
+          "器物已交付到场景。",
+          "纪录装备：无余火球道具 · 无火钳道具 · 效果开启",
+          "分享成绩",
+          "继续接单",
+          "重玩本单"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p16-settlement\\web\\p16-success.png"
+    },
+    {
+      "name": "p16-fail",
+      "state": {
+        "screen": "Settlement",
+        "state": {
+          "state": "FailSettlement",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "orderName": "灯钩",
+          "toolId": null,
+          "layoutId": "wall",
+          "rarity": "normal",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 0,
+          "heat": 14,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 200,
+          "combo": 0,
+          "maxCombo": 1,
+          "progress": 0,
+          "bricksRemaining": 258,
+          "bumpers": 18,
+          "shieldsRemaining": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "coreDefeated": false,
+          "balls": 0,
+          "elapsedMs": 7133,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 20,
+          "bossMaxHp": 20,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": "coarse",
+          "price": 3,
+          "result": "fail"
+        },
+        "labels": [
+          "这一炉没成",
+          "本炉得分",
+          "0",
+          "交付炉钱",
+          "+0",
+          "这一炉没成，随时可以再来。",
+          "完成度 0%",
+          "余火 0%",
+          "最大连击 1",
+          "火眼清除 0%",
+          "失败回炉，锁定粗品，价格 ×0.5",
+          "场景进度未推进，可立即重打。",
+          "分享成绩",
+          "立即重打",
+          "返回场景订单"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p16-settlement\\web\\p16-fail.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

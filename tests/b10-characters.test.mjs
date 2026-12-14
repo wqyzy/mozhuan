@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { V05_RESOURCE_PATHS } from "../game/assets/scripts/data/asset-manifest.ts";
+import { V05_FALLBACK_SPRITES, V05_RESOURCE_PATHS } from "../game/assets/scripts/data/asset-manifest.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHARACTERS = [
@@ -21,7 +21,14 @@ const CHARACTERS = [
 
 test("B10 keeps stable customer ids and maps all ten characters", () => {
   for (const [customerId, slug] of CHARACTERS) {
-    assert.equal(V05_RESOURCE_PATHS["v05.customer." + customerId], "v0.5/formal/b10-characters/" + slug + "-128");
+    const file = slug + "-128";
+    assert.equal(V05_RESOURCE_PATHS["v05.customer." + customerId], "v0.5/formal/b10-characters/" + file);
+  }
+});
+
+test("customer visuals never fall back to legacy P0 character art", () => {
+  for (const [customerId] of CHARACTERS) {
+    assert.equal(V05_FALLBACK_SPRITES["v05.customer." + customerId], undefined, customerId + " must use current B10 art only");
   }
 });
 

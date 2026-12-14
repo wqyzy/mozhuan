@@ -1,0 +1,380 @@
+{
+  "_comment": "sensenova 精灵批次清单。尺寸档 = 逻辑像素；每件素材按 prompt 生成一张 1:1 原图，再降采样到各档。seed 为批次基值，脚本按顺序 +1。",
+  "_style": "提示词只写主体描述，风格前缀/品红底/禁止项由脚本统一拼接（见 sn-sprite-batch.py 的 STYLE_PREFIX / STYLE_SUFFIX / NEGATIVE）",
+  "batches": {
+    "wares": {
+      "_source": "游戏实际订单器物 25 件。唯一事实源：game/assets/scripts/data/scenes.ts 的 SCENE_ORDER_SEEDS（5 场景 × 5 单，顺序与 globalIndex 1 到 25 一致）。2026-12-12 已按代码逐条核对改写；旧版 27 件（按「九坊各 3 件」推断）作废，不要再照旧名单生成。",
+      "_key": "name = itemId，与 scenes.ts 的 itemId 逐字一致，用作文件名（ASCII，避免中文文件名进 Cocos）；label = 游戏内显示的中文名，只给人看。接入时按 itemId 对号，不要按中文名找素材——素材文档里的中文名和游戏里的中文名不是同一套（例如代码叫簪环、合欢镜、壶钩、缆环、水闸钩，素材文档叫发簪环、双喜镜、茶壶钩、钢索环、水关钩）。",
+      "_sizes": "单位是逻辑像素，取自 v3 页面卡：32（P17 图鉴格）、48（P03/P05 委托票、P08 选炉具、P17 详情）、64（P08 空状态）、96（P07 订单说明）。脚本输出即逻辑尺寸，游戏里 2 倍最近邻显示。原图只生成一次，尺寸档可随时重新降采样（脚本发现原图已存在会跳过生图）。",
+      "_gate": "跑批前必须先满足两件事：① 共用 80 色色板审定冻结——脚本目前是每张各自 MEDIANCUT 取 80 色，不是共用色板，产出只能算「待统一色板」，不得写进 game/assets/；② 每批跑完必须停下来给用户看，不许连续跑完。",
+      "seed": 20261204,
+      "sizes": [
+        32,
+        48,
+        64,
+        96
+      ],
+      "items": [
+        {
+          "name": "light-hook",
+          "label": "灯钩",
+          "prompt": "A single ancient Chinese bronze lantern hook, a curved hook with a small ring at the top for hanging and a pointed tip at the bottom, hanging upright, no lantern attached."
+        },
+        {
+          "name": "light-rack",
+          "label": "灯架",
+          "prompt": "A single ancient Chinese wooden lantern stand, a tall vertical wooden post with a horizontal arm at the top, standing upright, no lantern attached."
+        },
+        {
+          "name": "shade-holder",
+          "label": "灯罩托",
+          "prompt": "A single ancient Chinese bronze lantern holder, a small round dish with a short handle, viewed from the side, no lamp inside."
+        },
+        {
+          "name": "carry-lantern-ring",
+          "label": "提灯环",
+          "prompt": "A single ancient Chinese bronze carrying ring for a hand lantern, a round ring hanging from a short straight handle at the top, hanging upright, ring at the bottom, no lantern attached."
+        },
+        {
+          "name": "carousel-lamp-rack",
+          "label": "走马灯架",
+          "prompt": "A single ancient Chinese carousel lantern frame, a hexagonal paper lantern body with a small pointed finial on top, standing on a short round wooden base, viewed straight from the front, blank paper panels with no characters and no patterns, no candle visible."
+        },
+        {
+          "name": "bell-clapper",
+          "label": "钟舌",
+          "prompt": "A single ancient Chinese bronze bell clapper, a small rod with a rounded striking head, hanging upright, head at the bottom."
+        },
+        {
+          "name": "qing-striker",
+          "label": "磬槌",
+          "prompt": "A single ancient Chinese chime striker, a short wooden mallet with a rounded padded head at the top and a straight handle pointing down, viewed from the side, no chime plate attached."
+        },
+        {
+          "name": "incense-burner",
+          "label": "香炉",
+          "prompt": "A single ancient Chinese bronze incense burner, a small round bowl with two short upright loop handles on the rim and three short legs, viewed from the front, empty bowl, no smoke, no incense sticks."
+        },
+        {
+          "name": "buddhist-lamp-stand",
+          "label": "佛前灯台",
+          "prompt": "A single ancient Chinese bronze altar lamp stand, a slender vertical stem rising from a round stepped base, with a small shallow oil dish at the top, viewed straight from the front, no flame, no lamp shade."
+        },
+        {
+          "name": "small-bronze-bell",
+          "label": "小铜钟",
+          "prompt": "A single small ancient Chinese bronze bell (zhong), viewed straight from the front, hanging upright. The bell body is a plain tapered cylinder, wider at the bottom rim, with a small round loop knob on top for hanging. The bottom rim is open and slightly flared, with a visible dark interior. No lid, no stand, no base, no animal ornament, no extra protrusions on the body. Small patches of green verdigris on the bronze."
+        },
+        {
+          "name": "hoe",
+          "label": "锄头",
+          "prompt": "A single ancient Chinese iron hoe, a long straight wooden handle with a flat rectangular iron blade fixed at the top at a right angle, handle vertical, blade pointing to the left, no soil."
+        },
+        {
+          "name": "sickle",
+          "label": "镰刀",
+          "prompt": "A single ancient Chinese sickle, a curved iron blade with a short wooden handle, blade curving to the left."
+        },
+        {
+          "name": "rake",
+          "label": "耙齿",
+          "prompt": "A single ancient Chinese iron rake, a long straight wooden handle with a horizontal iron bar at the top holding five short teeth pointing down, handle vertical, viewed from the front."
+        },
+        {
+          "name": "sluice-hook",
+          "label": "水闸钩",
+          "prompt": "A single ancient Chinese iron gate hook, an L-shaped iron hook with a pointed end, hanging upright."
+        },
+        {
+          "name": "plowshare",
+          "label": "犁铧",
+          "prompt": "A single ancient Chinese iron plowshare, a triangular pointed iron blade with a socket at the top, tip pointing down."
+        },
+        {
+          "name": "thread-scissors",
+          "label": "线剪",
+          "prompt": "A single small pair of ancient Chinese iron thread scissors, two short sharp blades crossing with two small loop handles at the bottom, blades pointing up, closed."
+        },
+        {
+          "name": "flower-scissors",
+          "label": "花剪",
+          "prompt": "A single pair of ancient Chinese floral scissors with a decorative bronze handle, blades pointing up, closed."
+        },
+        {
+          "name": "hand-mirror",
+          "label": "手镜",
+          "prompt": "A single ancient Chinese bronze hand mirror, a round mirror disc with a short handle at the bottom, viewed from the front, handle pointing down."
+        },
+        {
+          "name": "hairpin-ring",
+          "label": "簪环",
+          "prompt": "A single ancient Chinese bronze hairpin ring, a long thin straight pin with a small round ring at the top end, standing upright, ring at the top, pointed tip at the bottom."
+        },
+        {
+          "name": "double-happiness-mirror",
+          "label": "合欢镜",
+          "prompt": "A single ancient Chinese bronze mirror, a round disc with a raised rim and a small knob in the center of the back, viewed flat from the back. The back is plain with no characters and no patterns."
+        },
+        {
+          "name": "tea-lift",
+          "label": "茶吊",
+          "prompt": "A single ancient Chinese bronze tea kettle hanging from a hook, a small round kettle with a curved handle on top, hanging upright."
+        },
+        {
+          "name": "kettle-hook",
+          "label": "壶钩",
+          "prompt": "A single ancient Chinese iron kettle hook, a curved hook with a short straight shank at the top, hanging upright, hook opening facing left, no kettle attached."
+        },
+        {
+          "name": "cable-ring",
+          "label": "缆环",
+          "prompt": "A single ancient Chinese bronze mooring ring, a thick round ring mounted on a small square plate, viewed from the front."
+        },
+        {
+          "name": "anchor-chain",
+          "label": "锚链",
+          "prompt": "A single short length of ancient Chinese iron anchor chain, five thick oval links connected in one vertical line, hanging upright, no anchor attached."
+        },
+        {
+          "name": "anchor-hook",
+          "label": "锚钩",
+          "prompt": "A single ancient Chinese boat anchor hook, a two-pronged iron anchor with a ring at the top, hanging upright."
+        }
+      ]
+    },
+    "icons": {
+      "_source": "v3 主库第 7.4 节：15 个走 AI 的小图标。原 11 个去掉无页面使用的日历、地图和代码画的返回后保留 8 个，再补声音与震动铃铛、声音、震动、反馈及三种打法图标共 7 个；沿用项、代码画项和复用入口不重复生成。",
+      "seed": 20261210,
+      "sizes": [
+        16,
+        24,
+        32,
+        48
+      ],
+      "items": [
+        {
+          "name": "coin",
+          "label": "炉钱",
+          "prompt": "A single ancient Chinese round bronze coin with a square hole in the center, viewed flat from the front. Simple shape, clear silhouette."
+        },
+        {
+          "name": "ember-shard",
+          "label": "碎片",
+          "prompt": "A single glowing ember bead shard, a small round bead with a flame pattern, warm orange. Simple shape, clear silhouette."
+        },
+        {
+          "name": "furnace",
+          "label": "炉具铺",
+          "prompt": "A single small ancient Chinese furnace, a squat clay furnace with an arched opening glowing orange, viewed from the front. Simple shape, clear silhouette."
+        },
+        {
+          "name": "codex",
+          "label": "图鉴",
+          "prompt": "A single ancient Chinese thread-bound book, closed, with a blank cover and stitched spine, viewed from the front. Simple shape, clear silhouette."
+        },
+        {
+          "name": "record",
+          "label": "纪录",
+          "prompt": "A single hourglass, wooden frame top and bottom with a glass bulb holding sand, upright. Simple shape, clear silhouette."
+        },
+        {
+          "name": "settings",
+          "label": "设置",
+          "prompt": "A single bronze gear cog with eight teeth and a round hole in the center, viewed flat from the front. Simple shape, clear silhouette."
+        },
+        {
+          "name": "scene-chest",
+          "label": "场景宝箱",
+          "prompt": "A single small wooden treasure chest with bronze corner fittings and a front clasp, closed, viewed from the front. Simple shape, clear silhouette."
+        },
+        {
+          "name": "share",
+          "label": "分享成绩",
+          "prompt": "A single share symbol, three small round bronze dots connected by two lines in a triangular arrangement. Simple shape, clear silhouette."
+        },
+        {
+          "name": "sound-vibration",
+          "label": "声音与震动",
+          "prompt": "A single ancient Chinese bronze hand bell with a small round loop handle at the top and a short clapper inside the open bottom rim, viewed from the front, plus two small curved vibration marks on either side. Simple shape, clear silhouette."
+        },
+        {
+          "name": "precise-core",
+          "label": "精准击核",
+          "prompt": "A single circular crosshair target symbol, a thick bronze outer ring with a small warm orange solid center dot and four short radial marks at the cardinal directions. Simple shape, clear silhouette."
+        },
+        {
+          "name": "chain-bounce",
+          "label": "连锁反弹",
+          "prompt": "A single zigzag bounce path symbol, a small round bronze ball with two angular trailing lines forming a sharp rebound zigzag to the right. Simple shape, clear silhouette."
+        },
+        {
+          "name": "multi-ball",
+          "label": "多球覆盖",
+          "prompt": "A single fan of three small round ember balls spreading upward from one point, with two short trailing arcs below. Simple shape, clear silhouette."
+        },
+        {
+          "name": "sound",
+          "label": "声音",
+          "prompt": "A single ancient Chinese bronze speaker horn with a small round handle and two short curved sound waves emerging to the right. Simple shape, clear silhouette."
+        },
+        {
+          "name": "vibration",
+          "label": "震动",
+          "prompt": "A single small rounded rectangular bronze handset vibration symbol with straight vibration marks on both left and right sides. Simple shape, clear silhouette."
+        },
+        {
+          "name": "feedback",
+          "label": "反馈",
+          "prompt": "A single bronze speech bubble with three small round dots inside, viewed from the front. Simple shape, clear silhouette."
+        }
+      ],
+      "_key": "name 为 ASCII 文件名键，label 为游戏内中文名；同一批统一生成 16/24/32/48 四档，页面按第 7.4 节选用，实际显示仍须逐页复核。"
+    },
+    "bricks": {
+      "_source": "规划 A-04 战斗砖块 6 种（每块单独一张）",
+      "seed": 20261220,
+      "sizes": [
+        [
+          16,
+          11
+        ]
+      ],
+      "_note": "砖块是 16×11 非正方形，sizes 写 [w, h] 数组；脚本支持非正方形降采样",
+      "items": [
+        {
+          "name": "料砖",
+          "prompt": "A single rectangular game brick block, copper orange #D97836 body with #F2A33A top highlight and #A8522A bottom dark edge, outline #3A281C. Flat rectangular block seen from the front with a thin top face."
+        },
+        {
+          "name": "夹灰器坯",
+          "prompt": "A single rectangular game brick block, copper orange #D97836 body with #F2A33A top highlight, a horizontal gray stone band #677069 across the middle, outline #3A281C. Flat rectangular block seen from the front."
+        },
+        {
+          "name": "火眼器坯",
+          "prompt": "A single rectangular game brick block, copper orange #D97836 body with a round glowing fire eye #FFE2A3 in the center surrounded by #F2A33A ring, outline #3A281C. Flat rectangular block seen from the front."
+        },
+        {
+          "name": "回弹砖",
+          "prompt": "A single rectangular game brick block, bright copper #F2A33A body with curved bounce arcs at the four corners, outline #3A281C. Flat rectangular block seen from the front."
+        },
+        {
+          "name": "护盾砖",
+          "prompt": "A single rectangular game brick block, copper orange body covered with a teal #4E8E8D shield pattern of diagonal bands, outline #3A281C. Flat rectangular block seen from the front."
+        },
+        {
+          "name": "官模砖",
+          "prompt": "A single rectangular game brick block, dark wood #5C3F2A body with a gold #F2A33A border frame, outline #3A281C. Flat rectangular block seen from the front."
+        }
+      ]
+    },
+    "ball": {
+      "_source": "规划 A-06 战斗球",
+      "seed": 20261230,
+      "sizes": [
+        17
+      ],
+      "items": [
+        {
+          "name": "余火球",
+          "prompt": "A single glowing ember ball, perfectly round, brightest at the center: core #FFF7E8, inner ring #FFE2A3, middle ring #F2A33A, outer ring #D97836, outline #A8522A, small 3x3 highlight at the upper left, three small flame tails below the ball."
+        },
+        {
+          "name": "余火球白热",
+          "prompt": "A single white-hot ember ball, perfectly round, brightest at the center: core #FFFFFF, inner ring #FFF7E8, middle ring #FFE2A3, outer ring #F2A33A, outline #D97836, small highlight at the upper left, three longer flame tails below the ball."
+        }
+      ]
+    },
+    "characters": {
+      "_source": "规划 A-07 顾客头像 10 位 × 2 表情",
+      "seed": 20261240,
+      "sizes": [
+        48,
+        56,
+        128
+      ],
+      "_note": "每个表情一条 item。两态必须同种子——本批 seed 步长按人物分组，脚本内 name 含表情后缀时共用种子见 README",
+      "items": [
+        {
+          "name": "cui-期待",
+          "prompt": "A single half-body portrait of Cui Zhanggui (崔掌柜), a kind middle-aged Chinese woman, round face, navy headscarf, cream cross-collar robe, holding a paper lantern. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "cui-满意",
+          "prompt": "A single half-body portrait of Cui Zhanggui (崔掌柜), a kind middle-aged Chinese woman, round face, navy headscarf, cream cross-collar robe, holding a paper lantern. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "alu-期待",
+          "prompt": "A single half-body portrait of A Luo (阿萝), a young Chinese embroiderer, twin hair buns, pink ruqun dress, bright eyes, dimples. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "alu-满意",
+          "prompt": "A single half-body portrait of A Luo (阿萝), a young Chinese embroiderer, twin hair buns, pink ruqun dress, bright eyes, dimples. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "tie-期待",
+          "prompt": "A single half-body portrait of Tong Bo (佟伯), an elderly Chinese farmer, weathered face, gray-white beard, blue headscarf, brown coarse cloth robe, holding a sickle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "tie-满意",
+          "prompt": "A single half-body portrait of Tong Bo (佟伯), an elderly Chinese farmer, weathered face, gray-white beard, blue headscarf, brown coarse cloth robe, holding a sickle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "monastery-期待",
+          "prompt": "A single half-body portrait of the temple keeper (守寺人), a Chinese Buddhist monk, bald head, gray-blue monk robe, holding a string of prayer beads, calm face. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "monastery-满意",
+          "prompt": "A single half-body portrait of the temple keeper (守寺人), a Chinese Buddhist monk, bald head, gray-blue monk robe, holding a string of prayer beads, calm face. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "tongbo-期待",
+          "prompt": "A single half-body portrait of Lao Guan (老关), an elderly Chinese boatman, bamboo conical hat, gray-white beard, brown coarse cloth robe, holding a wooden boat oar. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "tongbo-满意",
+          "prompt": "A single half-body portrait of Lao Guan (老关), an elderly Chinese boatman, bamboo conical hat, gray-white beard, brown coarse cloth robe, holding a wooden boat oar. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "zhishi-期待",
+          "prompt": "A single half-body portrait of the weaving workshop master (织坊师傅), a middle-aged Chinese weaver, square face, moustache, indigo long robe, holding a wooden weaving shuttle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "zhishi-满意",
+          "prompt": "A single half-body portrait of the weaving workshop master (织坊师傅), a middle-aged Chinese weaver, square face, moustache, indigo long robe, holding a wooden weaving shuttle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "lao-kan-期待",
+          "prompt": "A single half-body portrait of Lao Kan (老阚), a thin Chinese night watchman in his fifties, full beard, dark brown short jacket, holding a lantern on a long pole. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "lao-kan-满意",
+          "prompt": "A single half-body portrait of Lao Kan (老阚), a thin Chinese night watchman in his fifties, full beard, dark brown short jacket, holding a lantern on a long pole. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "ding-jiu-期待",
+          "prompt": "A single half-body portrait of Ding Jiu (丁九), a Chinese peddler in his forties, straw hat, carrying a shoulder pole with strings of small bells. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "ding-jiu-满意",
+          "prompt": "A single half-body portrait of Ding Jiu (丁九), a Chinese peddler in his forties, straw hat, carrying a shoulder pole with strings of small bells. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "su-er-期待",
+          "prompt": "A single half-body portrait of Su Er (苏二), a young Chinese woman, hair in a bun with a hairpin, lotus-pink ruqun dress, holding a small bronze hand mirror. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "su-er-满意",
+          "prompt": "A single half-body portrait of Su Er (苏二), a young Chinese woman, hair in a bun with a hairpin, lotus-pink ruqun dress, holding a small bronze hand mirror. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        },
+        {
+          "name": "liu-xianzi-期待",
+          "prompt": "A single half-body portrait of Mr. Liu (柳先生), a male Chinese storyteller in his forties, long beard, cyan robe, holding a folding fan. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open."
+        },
+        {
+          "name": "liu-xianzi-满意",
+          "prompt": "A single half-body portrait of Mr. Liu (柳先生), a male Chinese storyteller in his forties, long beard, cyan robe, holding a folding fan. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised."
+        }
+      ]
+    }
+  }
+}
