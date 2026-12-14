@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "bb65520b-f542-4e7a-ad06-0d5a5c572b81",
+  "uuid": "a102a22e-4617-4f9d-9c50-fad46c388aba",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "bb65520b-f542-4e7a-ad06-0d5a5c572b81@6c48a",
+      "uuid": "a102a22e-4617-4f9d-9c50-fad46c388aba@6c48a",
       "displayName": "ding-jiu-128",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "bb65520b-f542-4e7a-ad06-0d5a5c572b81",
+        "imageUuidOrDatabaseUri": "a102a22e-4617-4f9d-9c50-fad46c388aba",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "bb65520b-f542-4e7a-ad06-0d5a5c572b81@6c48a"
+    "redirect": "a102a22e-4617-4f9d-9c50-fad46c388aba@6c48a"
   }
 }

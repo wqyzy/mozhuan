@@ -1,0 +1,49 @@
+{
+  "page": "P02",
+  "name": "场景大厅底部四格导航",
+  "status": "用户已确认",
+  "scope": "仅 P02 底部四格按钮文字与布局",
+  "checks": {
+    "fontSize32": true,
+    "sameButtonSpec": true,
+    "iconAndTextSpacing": true,
+    "noOverflowOrBorderCollision": true,
+    "touchHeightAtLeast44dp": true,
+    "tapNavigation": true,
+    "runtimeErrorsZero": true
+  },
+  "metrics": {
+    "buttonWidth": 150,
+    "buttonHeight": 104,
+    "buttonHeightDp": 52,
+    "fontSize": 32,
+    "iconSize": 32,
+    "iconTextGap": 4,
+    "paddingX": 8
+  },
+  "validation": {
+    "tests": "253/253",
+    "uiSpec": "pass",
+    "architecture": "pass",
+    "cocosCompat": "pass",
+    "workspace": "pass",
+    "webBuild": "Finished; known Cocos exit code 36",
+    "consoleErrors": 0,
+    "exceptions": 0
+  },
+  "evidence": [
+    "pages/p02-dock-compare.png",
+    "pages/p02-before.png",
+    "pages/p02-after.png",
+    "pages/p02-before-evidence.json",
+    "pages/p02-after-evidence.json",
+    "logs/p02-final-test-loader.log",
+    "logs/p02-ui-spec.log",
+    "logs/p02-architecture.log",
+    "logs/p02-cocos-compat.log",
+    "logs/p02-workspace-validation-final.log",
+    "logs/p02-web-build-retry.log",
+    "logs/p02-web-build-retry.err.log"
+  ],
+  "notes": "用户 2026-12-14 确认通过；问题卡第 14 条、阶段总结、项目状态与长期经验已同步更新。"
+}

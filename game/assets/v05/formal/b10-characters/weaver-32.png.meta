@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "cb991c62-6bdf-4e18-8c81-53d0b7dac347",
+  "uuid": "9a8ea92f-5622-49e2-83a4-4181df77aeb5",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "cb991c62-6bdf-4e18-8c81-53d0b7dac347@6c48a",
+      "uuid": "9a8ea92f-5622-49e2-83a4-4181df77aeb5@6c48a",
       "displayName": "weaver-32",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "cb991c62-6bdf-4e18-8c81-53d0b7dac347",
+        "imageUuidOrDatabaseUri": "9a8ea92f-5622-49e2-83a4-4181df77aeb5",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "cb991c62-6bdf-4e18-8c81-53d0b7dac347@6c48a"
+    "redirect": "9a8ea92f-5622-49e2-83a4-4181df77aeb5@6c48a"
   }
 }

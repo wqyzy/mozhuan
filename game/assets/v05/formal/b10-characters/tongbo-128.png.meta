@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "98fc3ea1-017b-496a-bb9f-b316bf4329eb",
+  "uuid": "ef2445a3-a91a-4848-9451-9647b1b2b55c",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "98fc3ea1-017b-496a-bb9f-b316bf4329eb@6c48a",
+      "uuid": "ef2445a3-a91a-4848-9451-9647b1b2b55c@6c48a",
       "displayName": "tongbo-128",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "98fc3ea1-017b-496a-bb9f-b316bf4329eb",
+        "imageUuidOrDatabaseUri": "ef2445a3-a91a-4848-9451-9647b1b2b55c",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "98fc3ea1-017b-496a-bb9f-b316bf4329eb@6c48a"
+    "redirect": "ef2445a3-a91a-4848-9451-9647b1b2b55c@6c48a"
   }
 }

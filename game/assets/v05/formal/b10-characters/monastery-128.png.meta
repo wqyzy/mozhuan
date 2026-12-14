@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "f700004c-109e-47bd-af55-a8f57cf15c62",
+  "uuid": "1d9befe4-e054-4914-835c-fe7343b04f1a",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "f700004c-109e-47bd-af55-a8f57cf15c62@6c48a",
+      "uuid": "1d9befe4-e054-4914-835c-fe7343b04f1a@6c48a",
       "displayName": "monastery-128",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "f700004c-109e-47bd-af55-a8f57cf15c62",
+        "imageUuidOrDatabaseUri": "1d9befe4-e054-4914-835c-fe7343b04f1a",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "f700004c-109e-47bd-af55-a8f57cf15c62@6c48a"
+    "redirect": "1d9befe4-e054-4914-835c-fe7343b04f1a@6c48a"
   }
 }

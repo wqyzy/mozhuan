@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "39517ec5-47df-4b4f-a24d-80d6f705a2d8",
+  "uuid": "a1bef32f-51d4-48b9-acfa-272f659aa539",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "39517ec5-47df-4b4f-a24d-80d6f705a2d8@6c48a",
+      "uuid": "a1bef32f-51d4-48b9-acfa-272f659aa539@6c48a",
       "displayName": "lao-kan-64",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "39517ec5-47df-4b4f-a24d-80d6f705a2d8",
+        "imageUuidOrDatabaseUri": "a1bef32f-51d4-48b9-acfa-272f659aa539",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "39517ec5-47df-4b4f-a24d-80d6f705a2d8@6c48a"
+    "redirect": "a1bef32f-51d4-48b9-acfa-272f659aa539@6c48a"
   }
 }

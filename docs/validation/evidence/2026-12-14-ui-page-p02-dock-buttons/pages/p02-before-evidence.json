@@ -1,0 +1,113 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "mode": "before",
+  "metrics": {
+    "screen": "SceneHub",
+    "buttons": [
+      {
+        "label": "炉具铺",
+        "fontSize": 24,
+        "x": -243,
+        "y": -522,
+        "width": 150,
+        "height": 104,
+        "labelWidth": 76,
+        "labelHeight": 92,
+        "iconWidth": 32,
+        "iconHeight": 32,
+        "iconX": -40,
+        "labelX": 20
+      },
+      {
+        "label": "图鉴",
+        "fontSize": 24,
+        "x": -81,
+        "y": -522,
+        "width": 150,
+        "height": 104,
+        "labelWidth": 52,
+        "labelHeight": 92,
+        "iconWidth": 32,
+        "iconHeight": 32,
+        "iconX": -28,
+        "labelX": 20
+      },
+      {
+        "label": "纪录",
+        "fontSize": 24,
+        "x": 81,
+        "y": -522,
+        "width": 150,
+        "height": 104,
+        "labelWidth": 52,
+        "labelHeight": 92,
+        "iconWidth": 32,
+        "iconHeight": 32,
+        "iconX": -28,
+        "labelX": 20
+      },
+      {
+        "label": "设置",
+        "fontSize": 24,
+        "x": 243,
+        "y": -522,
+        "width": 150,
+        "height": 104,
+        "labelWidth": 52,
+        "labelHeight": 92,
+        "iconWidth": 32,
+        "iconHeight": 32,
+        "iconX": -28,
+        "labelX": 20
+      }
+    ],
+    "canvasRect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    }
+  },
+  "taps": [
+    {
+      "label": "炉具铺",
+      "expected": "Shop",
+      "actual": "Shop",
+      "pass": true
+    },
+    {
+      "label": "图鉴",
+      "expected": "Codex",
+      "actual": "Codex",
+      "pass": true
+    },
+    {
+      "label": "纪录",
+      "expected": "Codex",
+      "actual": "Codex",
+      "pass": true
+    },
+    {
+      "label": "设置",
+      "expected": "Settings",
+      "actual": "Settings",
+      "pass": true
+    }
+  ],
+  "image": "docs\\validation\\evidence\\2026-12-14-ui-page-p02-dock-buttons\\pages\\p02-before.png",
+  "consoleErrors": [],
+  "exceptions": []
+}

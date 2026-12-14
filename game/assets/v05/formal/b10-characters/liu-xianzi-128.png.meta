@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "4e5d203c-014f-421a-8624-72ca42d5bd40",
+  "uuid": "ee780352-daa6-4f27-99c2-986e6b4a3f09",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "4e5d203c-014f-421a-8624-72ca42d5bd40@6c48a",
+      "uuid": "ee780352-daa6-4f27-99c2-986e6b4a3f09@6c48a",
       "displayName": "liu-xianzi-128",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "4e5d203c-014f-421a-8624-72ca42d5bd40",
+        "imageUuidOrDatabaseUri": "ee780352-daa6-4f27-99c2-986e6b4a3f09",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "4e5d203c-014f-421a-8624-72ca42d5bd40@6c48a"
+    "redirect": "ee780352-daa6-4f27-99c2-986e6b4a3f09@6c48a"
   }
 }

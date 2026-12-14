@@ -2,7 +2,7 @@
   "ver": "1.0.27",
   "importer": "image",
   "imported": true,
-  "uuid": "ddab44a0-9ab6-4cb6-aa1a-49bcf6cf6734",
+  "uuid": "5188fc36-70b4-4f64-8e16-d953dd4546f6",
   "files": [
     ".json",
     ".png"
@@ -10,7 +10,7 @@
   "subMetas": {
     "6c48a": {
       "importer": "texture",
-      "uuid": "ddab44a0-9ab6-4cb6-aa1a-49bcf6cf6734@6c48a",
+      "uuid": "5188fc36-70b4-4f64-8e16-d953dd4546f6@6c48a",
       "displayName": "apprentice-32",
       "id": "6c48a",
       "name": "texture",
@@ -22,7 +22,7 @@
         "mipfilter": "none",
         "anisotropy": 0,
         "isUuid": true,
-        "imageUuidOrDatabaseUri": "ddab44a0-9ab6-4cb6-aa1a-49bcf6cf6734",
+        "imageUuidOrDatabaseUri": "5188fc36-70b4-4f64-8e16-d953dd4546f6",
         "visible": false
       },
       "ver": "1.0.22",
@@ -37,6 +37,6 @@
     "type": "texture",
     "fixAlphaTransparencyArtifacts": false,
     "hasAlpha": true,
-    "redirect": "ddab44a0-9ab6-4cb6-aa1a-49bcf6cf6734@6c48a"
+    "redirect": "5188fc36-70b4-4f64-8e16-d953dd4546f6@6c48a"
   }
 }
