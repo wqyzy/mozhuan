@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "scope": "P02 resource bars only",
+  "checks": {
+    "p02FocusedTests": { "pass": 18, "total": 18 },
+    "fullTests": { "pass": 245, "total": 257, "knownUnrelatedFailures": 12 },
+    "uiSpec": true,
+    "architecture": true,
+    "cocosCompat": true,
+    "workspaceValidator": true,
+    "webBuildFinished": true,
+    "runtimeStates": [
+      { "coins": 0, "fragments": 0, "pass": true },
+      { "coins": 12, "fragments": 999, "pass": true },
+      { "coins": 123, "fragments": 888, "pass": true }
+    ],
+    "consoleErrors": 0,
+    "exceptions": 0
+  },
+  "nativeBuild": false,
+  "awaitingUserVisualConfirmation": true
+}
