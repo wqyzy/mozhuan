@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.user.order-original.panel.compact",
+  "state": "normal",
+  "group": "panel",
+  "image": "panel-compact-normal.png",
+  "width": 208,
+  "height": 76,
+  "insets": [
+    20,
+    20,
+    20,
+    20
+  ],
+  "stretch": [
+    20,
+    20,
+    188,
+    56
+  ],
+  "content": [
+    20,
+    20,
+    188,
+    56
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

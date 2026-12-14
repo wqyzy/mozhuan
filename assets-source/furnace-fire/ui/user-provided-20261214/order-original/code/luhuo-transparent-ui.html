@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>炉火不熄 · 透明古风像素 UI 素材生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #171311;
+      color: #f4ead5;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; color: #f4c466; }
+    .desc { margin: 0 0 20px; font-size: 13px; color: #c4b396; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .box {
+      background: #221b17;
+      border: 2px solid #57412b;
+      padding: 16px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .box-title { font-size: 14px; font-weight: 700; color: #f0be5b; }
+    .checker {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background-color: #2b2522;
+      background-image:
+        linear-gradient(45deg, #3a322e 25%, transparent 25%),
+        linear-gradient(-45deg, #3a322e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #3a322e 75%),
+        linear-gradient(-45deg, transparent 75%, #3a322e 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border: 1px solid #443425;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    button {
+      background: #9e2a1c;
+      color: #fff3d6;
+      border: 1px solid #e6b355;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #ba3424; }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: #d6c5a8;
+    }
+    input[type="text"] {
+      background: #16110e;
+      color: #f4ead5;
+      border: 1px solid #694e32;
+      padding: 5px 8px;
+      font-size: 12px;
+      width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <h1>《炉火不熄》透明古风像素 UI 素材生成器</h1>
+  <p class="desc">
+    纯透明背景（<code>alpha = 0</code>），无内置文案，方便在游戏引擎中直接作为九宫格底图或按钮贴图复用，并动态叠加中文字体。
+  </p>
+
+  <div class="grid">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">文字框素材（回纹木框 + 宣纸纹理）</span>
+        <button id="dlDialog">导出 dialog_box.png</button>
+      </div>
+      <div class="checker">
+        <canvas id="dialogCanvas"></canvas>
+      </div>
+      <div class="controls">
+        <label><input type="checkbox" id="previewDialogText" checked /> 预览示例文字（导出时不含文字）</label>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">按钮素材（陶土鎏金 + 角钉高光）</span>
+        <button id="dlButton">导出 button_panel.png</button>
+      </div>
+      <div class="checker">
+        <canvas id="buttonCanvas"></canvas>
+      </div>
+      <div class="controls">
+        <label>预览文案：<input type="text" id="btnTextInput" value="开始营业" /></label>
+        <label><input type="checkbox" id="previewBtnText" checked /> 预览文字（导出时不含文字）</label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    class PixelGrid {
+      constructor(cols, rows, scale = 4) {
+        this.cols = cols;
+        this.rows = rows;
+        this.scale = scale;
+        this.canvas = document.createElement("canvas");
+        this.canvas.width = cols * scale;
+        this.canvas.height = rows * scale;
+        this.ctx = this.canvas.getContext("2d");
+        this.ctx.imageSmoothingEnabled = false;
+      }
+
+      clear() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      }
+
+      px(x, y, color, w = 1, h = 1) {
+        if (!color) return;
+        this.ctx.fillStyle = color;
+        this.ctx.fillRect(
+          Math.floor(x * this.scale),
+          Math.floor(y * this.scale),
+          Math.floor(w * this.scale),
+          Math.floor(h * this.scale)
+        );
+      }
+
+      steppedRect(x, y, w, h, color, cut = 1) {
+        for (let dy = 0; dy < h; dy++) {
+          for (let dx = 0; dx < w; dx++) {
+            const tl = dx + dy < cut;
+            const tr = (w - 1 - dx) + dy < cut;
+            const bl = dx + (h - 1 - dy) < cut;
+            const br = (w - 1 - dx) + (h - 1 - dy) < cut;
+            if (!tl && !tr && !bl && !br) {
+              this.px(x + dx, y + dy, color);
+            }
+          }
+        }
+      }
+    }
+
+    function buildTransparentDialog(scale = 4) {
+      const cols = 104;
+      const rows = 44;
+      const g = new PixelGrid(cols, rows, scale);
+
+      g.steppedRect(1, 1, cols - 2, rows - 2, "#24140b", 2);
+      g.steppedRect(2, 2, cols - 4, rows - 4, "#7c4d20", 2);
+      g.steppedRect(3, 3, cols - 6, rows - 6, "#d8a349", 1);
+      g.steppedRect(4, 4, cols - 8, rows - 8, "#593415", 1);
+
+      const ix = 5;
+      const iy = 5;
+      const iw = cols - 10;
+      const ih = rows - 10;
+
+      g.px(ix, iy, "#f5e8cc", iw, ih);
+      g.px(ix, iy, "#faefd7", iw, 2);
+      g.px(ix, iy + ih - 3, "#e5cfa6", iw, 3);
+      g.px(ix, iy, "#e8d5b0", 1, ih);
+      g.px(ix + iw - 1, iy, "#e8d5b0", 1, ih);
+
+      const grain = ["#ead8b5", "#fbf2de", "#dec79c"];
+      for (let y = iy + 1; y < iy + ih - 1; y++) {
+        for (let x = ix + 1; x < ix + iw - 1; x++) {
+          const h = (x * 37 + y * 17) % 19;
+          if (h < grain.length) {
+            g.px(x, y, grain[h], 1, 1);
+          }
+        }
+      }
+
+      const drawCornerFret = (ox, oy, sx, sy) => {
+        const cMain = "#8c3b19";
+        const cSub = "#bd682b";
+        g.px(sx > 0 ? ox : ox - 4, oy, cMain, 5, 1);
+        g.px(ox, sy > 0 ? oy : oy - 4, cMain, 1, 5);
+        g.px(sx > 0 ? ox + 2 : ox - 2, sy > 0 ? oy + 2 : oy - 2, cMain, sx > 0 ? 3 : 1, 1);
+        g.px(sx > 0 ? ox + 2 : ox - 2, sy > 0 ? oy + 2 : oy - 2, cMain, 1, sy > 0 ? 3 : 1);
+        g.px(sx > 0 ? ox + 1 : ox - 1, sy > 0 ? oy + 1 : oy - 1, cSub, 1, 1);
+      };
+
+      drawCornerFret(ix + 1, iy + 1, 1, 1);
+      drawCornerFret(ix + iw - 2, iy + 1, -1, 1);
+      drawCornerFret(ix + 1, iy + ih - 2, 1, -1);
+      drawCornerFret(ix + iw - 2, iy + ih - 2, -1, -1);
+
+      return g;
+    }
+
+    function buildTransparentButton(scale = 4) {
+      const cols = 68;
+      const rows = 18;
+      const g = new PixelGrid(cols, rows, scale);
+
+      g.steppedRect(1, 0, cols - 2, rows, "#1c0e07", 2);
+      g.steppedRect(0, 1, cols, rows - 2, "#1c0e07", 2);
+
+      g.steppedRect(2, 1, cols - 4, rows - 2, "#e8b44c", 2);
+      g.steppedRect(1, 2, cols - 2, rows - 4, "#e8b44c", 2);
+      g.steppedRect(3, 2, cols - 6, rows - 4, "#9c6318", 1);
+
+      const ix = 4;
+      const iy = 3;
+      const iw = cols - 8;
+      const ih = rows - 6;
+
+      g.px(ix, iy, "#c85622", iw, Math.floor(ih * 0.45));
+      g.px(ix, iy + Math.floor(ih * 0.45), "#ad4117", iw, Math.ceil(ih * 0.35));
+      g.px(ix, iy + Math.floor(ih * 0.8), "#852c0e", iw, Math.max(1, ih - Math.floor(ih * 0.8)));
+
+      g.px(ix + 1, iy, "#f39b4a", iw - 2, 1);
+      g.px(ix + 1, iy + ih - 1, "#5e1c07", iw - 2, 1);
+
+      const studs = [
+        [3, 2],
+        [cols - 4, 2],
+        [3, rows - 3],
+        [cols - 4, rows - 3]
+      ];
+      studs.forEach(([sx, sy]) => {
+        g.px(sx, sy, "#fff0b3", 1, 1);
+      });
+
+      return g;
+    }
+
+    const dialogGrid = buildTransparentDialog(4);
+    const buttonGrid = buildTransparentButton(4);
+
+    const dialogCanvas = document.getElementById("dialogCanvas");
+    const buttonCanvas = document.getElementById("buttonCanvas");
+    dialogCanvas.width = dialogGrid.canvas.width;
+    dialogCanvas.height = dialogGrid.canvas.height;
+    buttonCanvas.width = buttonGrid.canvas.width;
+    buttonCanvas.height = buttonGrid.canvas.height;
+
+    const previewDialogText = document.getElementById("previewDialogText");
+    const previewBtnText = document.getElementById("previewBtnText");
+    const btnTextInput = document.getElementById("btnTextInput");
+
+    function renderPreviews() {
+      const dCtx = dialogCanvas.getContext("2d");
+      dCtx.imageSmoothingEnabled = false;
+      dCtx.clearRect(0, 0, dialogCanvas.width, dialogCanvas.height);
+      dCtx.drawImage(dialogGrid.canvas, 0, 0);
+
+      if (previewDialogText.checked) {
+        dCtx.save();
+        dCtx.font = 'bold 18px "STKaiti", "KaiTi", "PingFang SC", serif';
+        dCtx.fillStyle = "#2b190e";
+        dCtx.textAlign = "center";
+        dCtx.textBaseline = "middle";
+        dCtx.fillText("你是陶阿烬，半间炉的年轻炼器师。", dialogCanvas.width / 2, dialogCanvas.height * 0.42);
+        dCtx.fillText("从今天起，接手半间炉。", dialogCanvas.width / 2, dialogCanvas.height * 0.62);
+        dCtx.restore();
+      }
+
+      const bCtx = buttonCanvas.getContext("2d");
+      bCtx.imageSmoothingEnabled = false;
+      bCtx.clearRect(0, 0, buttonCanvas.width, buttonCanvas.height);
+      bCtx.drawImage(buttonGrid.canvas, 0, 0);
+
+      if (previewBtnText.checked && btnTextInput.value.trim()) {
+        bCtx.save();
+        bCtx.font = 'bold 20px "STKaiti", "KaiTi", "PingFang SC", serif';
+        bCtx.textAlign = "center";
+        bCtx.textBaseline = "middle";
+        const cx = buttonCanvas.width / 2;
+        const cy = buttonCanvas.height / 2 + 1;
+        bCtx.fillStyle = "#4a1405";
+        bCtx.fillText(btnTextInput.value.trim(), cx, cy + 2);
+        bCtx.fillStyle = "#fff7e2";
+        bCtx.fillText(btnTextInput.value.trim(), cx, cy);
+        bCtx.restore();
+      }
+    }
+
+    function exportPureTransparent(grid, filename) {
+      const link = document.createElement("a");
+      link.href = grid.canvas.toDataURL("image/png");
+      link.download = filename;
+      link.click();
+    }
+
+    previewDialogText.addEventListener("change", renderPreviews);
+    previewBtnText.addEventListener("change", renderPreviews);
+    btnTextInput.addEventListener("input", renderPreviews);
+
+    document.getElementById("dlDialog").addEventListener("click", () => {
+      exportPureTransparent(dialogGrid, "dialog_box.png");
+    });
+    document.getElementById("dlButton").addEventListener("click", () => {
+      exportPureTransparent(buttonGrid, "button_panel.png");
+    });
+
+    renderPreviews();
+  </script>
+</body>
+</html>

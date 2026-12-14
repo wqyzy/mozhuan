@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.user.homepage-v3.button.secondary",
+  "state": "disabled",
+  "group": "button",
+  "image": "button-button-disabled.png",
+  "width": 376,
+  "height": 120,
+  "insets": [
+    44,
+    40,
+    44,
+    40
+  ],
+  "stretch": [
+    44,
+    40,
+    332,
+    80
+  ],
+  "content": [
+    44,
+    40,
+    332,
+    80
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

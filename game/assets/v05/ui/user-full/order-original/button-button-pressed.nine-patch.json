@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.user.order-original.button.secondary",
+  "state": "pressed",
+  "group": "button",
+  "image": "button-button-pressed.png",
+  "width": 272,
+  "height": 60,
+  "insets": [
+    24,
+    20,
+    24,
+    20
+  ],
+  "stretch": [
+    24,
+    20,
+    248,
+    40
+  ],
+  "content": [
+    24,
+    20,
+    248,
+    40
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

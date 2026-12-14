@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-14",
+  "source": "用户提供",
+  "packs": {
+    "homepage-v3": "C:/Users/yzywq/Downloads/首页大页/luhuo_pixel_ui_pack_v3",
+    "order-original": "C:/Users/yzywq/Downloads/订单小页/luhuo_pixel_ui_pack"
+  },
+  "originalFiles": [
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/button_panel_v3.png",
+      "bytes": 1921,
+      "sha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/dialog_box_v3.png",
+      "bytes": 5669,
+      "sha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/code/luhuo-ui-v3.html",
+      "bytes": 14034,
+      "sha256": "c795796ac012d14016c7c90e5bc1f94aea3fa3ce9083eaa317a78c06ec5bcd93"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/code/luhuo-ui-v3.js",
+      "bytes": 8905,
+      "sha256": "ed9661a5158b8fcffe850a34487110f6de3f5eb8693299d0feca0f596081aeb4"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/README.md",
+      "bytes": 718,
+      "sha256": "bce8af3d52573acfe9fd6a14df52616c6372339f0974d4641616474f5d708eec"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/button_panel_transparent.png",
+      "bytes": 1583968,
+      "sha256": "5df1209ff6dda99b9fafbff3d14b336532d9ceeb109841ea54ba95ff3213c96a"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/button_panel_trimmed.png",
+      "bytes": 1077141,
+      "sha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/dialog_box_transparent.png",
+      "bytes": 1985359,
+      "sha256": "97b5bbb6efbde6aa121e5be1ef286b99b3b50ecaee2f8e6cfe784d8d7984cbfd"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/dialog_box_trimmed.png",
+      "bytes": 1270891,
+      "sha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/code/luhuo-pixel-ui.js",
+      "bytes": 4019,
+      "sha256": "27741c1e98fe37be7796e5aa6a938b7b6dde24fc6da907b41fefaac0e386d76a"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/code/luhuo-transparent-ui.html",
+      "bytes": 10653,
+      "sha256": "81f35e49337e9fcb5a232340e12fec45d25dbd1534fe9bf3783dceec808202db"
+    },
+    {
+      "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/README.md",
+      "bytes": 807,
+      "sha256": "3f1f273c7a7330c3b09e24c31d862d76882208ef1e719f141abf826d1482d1d1"
+    }
+  ],
+  "runtimeAssets": [
+    {
+      "id": "v05.ui.pilot.home.button.primary",
+      "pack": "homepage-v3",
+      "image": "home-button-normal.png",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "normal",
+      "width": 376,
+      "height": 120,
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "261dc7a868cce276c53637e79283a33166cd7202b3a0c84e9d7f775730b8348f",
+      "runtimePath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.home.button.primary.pressed",
+      "pack": "homepage-v3",
+      "image": "home-button-pressed.png",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "pressed",
+      "width": 376,
+      "height": 120,
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "e2b087a51bd3f4866f11f15e60156d63fc1b68f1786c6abb08cea2e0ad1e65dc",
+      "runtimePath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.home.button.primary.disabled",
+      "pack": "homepage-v3",
+      "image": "home-button-disabled.png",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "disabled",
+      "width": 376,
+      "height": 120,
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "57458b71789586be6904a7c0a826d9acf3b69c1484d28f66496350bfc5f1c0ed",
+      "runtimePath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/homepage-v3/home-button-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.home.panel.dialog",
+      "pack": "homepage-v3",
+      "image": "home-dialog.png",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "insets": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "group": "panel",
+      "state": "normal",
+      "width": 704,
+      "height": 232,
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "e1d01fe086af0f2ead3328981d8b578910ba499f5af4e73352def0a572cc7ea5",
+      "runtimePath": "game/assets/v05/ui/user-pilot/homepage-v3/home-dialog.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/homepage-v3/home-dialog.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.order.button.primary",
+      "pack": "order-original",
+      "image": "order-button-normal.png",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "logical": [
+        68,
+        15
+      ],
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "normal",
+      "width": 272,
+      "height": 60,
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "5a1797a72fff1a8a01a470a079fde9e9da232f7da4a5707444fc1bfff7a16f61",
+      "runtimePath": "game/assets/v05/ui/user-pilot/order-original/order-button-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/order-original/order-button-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.order.button.primary.pressed",
+      "pack": "order-original",
+      "image": "order-button-pressed.png",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "logical": [
+        68,
+        15
+      ],
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "pressed",
+      "width": 272,
+      "height": 60,
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "cc2716afae264a71c099a6cf8865200b19526e4ea72b61a0b0defff2519906a4",
+      "runtimePath": "game/assets/v05/ui/user-pilot/order-original/order-button-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/order-original/order-button-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.order.button.primary.disabled",
+      "pack": "order-original",
+      "image": "order-button-disabled.png",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "logical": [
+        68,
+        15
+      ],
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "disabled",
+      "width": 272,
+      "height": 60,
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "b80348d55b51becfb13c67858a7611b38911def540dcdbd428b5f4928db23dee",
+      "runtimePath": "game/assets/v05/ui/user-pilot/order-original/order-button-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/order-original/order-button-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.pilot.order.panel.dialog",
+      "pack": "order-original",
+      "image": "order-dialog.png",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "logical": [
+        104,
+        38
+      ],
+      "insets": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "group": "panel",
+      "state": "normal",
+      "width": 416,
+      "height": 152,
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "107284cbef877c0f627c21a51beabebe34f8cb58b290c3610a451a68d36a7ee3",
+      "runtimePath": "game/assets/v05/ui/user-pilot/order-original/order-dialog.png",
+      "sidecarPath": "game/assets/v05/ui/user-pilot/order-original/order-dialog.nine-patch.json"
+    }
+  ],
+  "notes": [
+    "首页 v3 使用原始 PNG；按压与禁用状态为确定性派生。",
+    "订单原版从 trimmed PNG 的可见 alpha 区域裁切，最近邻归一化为 68×15 / 104×38 逻辑像素后 4 倍放大；原始 PNG 不变。",
+    "归档复制时产生的 assets/assets 与 code/code 重复副本未删除，列为清理候选。"
+  ]
+}
