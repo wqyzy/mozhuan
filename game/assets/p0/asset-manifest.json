@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "furnace-fire P0 engine-ready manifest",
-  "fileCount": 81,
-  "totalBytes": 1306142,
+  "fileCount": 85,
+  "totalBytes": 4884206,
   "files": [
     {
       "id": "brick_normal",
@@ -640,17 +640,65 @@
       "id": "NotoSansSC-Subset-Regular.otf",
       "category": "fonts",
       "path": "fonts/NotoSansSC-Subset-Regular.otf",
-      "bytes": 227912,
-      "sha256": "bf1721d5ffa8250d968e93ce685038e90cef1b1ba14fa5ce01480641b90c6c38",
-      "source": "assets-source/furnace-fire/assets/p0/fonts/NotoSansSC-Subset-Regular.otf"
+      "bytes": 372680,
+      "sha256": "95d43804cc8e2b7fcd5041ba24a8b6933bc22fa55ce511f3147493c6e0acf186",
+      "source": "_temp/p0-assets/fonts/NotoSansCJKsc-Regular.otf",
+      "transform": "engine-glyph-subset",
+      "glyphCount": 893
     },
     {
       "id": "NotoSerifSC-Subset-Bold.otf",
       "category": "fonts",
       "path": "fonts/NotoSerifSC-Subset-Bold.otf",
-      "bytes": 86192,
-      "sha256": "b17cb62430c528aaf2a10a12bf0a0e1d3d37905e26279b4eb4b75652501e6390",
-      "source": "assets-source/furnace-fire/assets/p0/fonts/NotoSerifSC-Subset-Bold.otf"
+      "bytes": 925996,
+      "sha256": "9e319b8fee513a64b709b02103dbb677070f46b3831c6b061a048af00905f96b",
+      "source": "_temp/font-swap/NotoSerifCJKsc-Bold.otf",
+      "transform": "engine-glyph-subset",
+      "glyphCount": 1463,
+      "sourceSha256": "8af07d4b6c2e82bcc72a30e066eaf295f11b9424f4aad2eaa9fe0e9c3b38fc73"
+    },
+    {
+      "id": "NotoSansSC-Subset-Regular-cocos",
+      "category": "fonts",
+      "path": "fonts/NotoSansSC-Subset-Regular-cocos.ttf",
+      "bytes": 372680,
+      "sha256": "95d43804cc8e2b7fcd5041ba24a8b6933bc22fa55ce511f3147493c6e0acf186",
+      "source": "_temp/p0-assets/fonts/NotoSansCJKsc-Regular.otf",
+      "transform": "ttf-engine-copy",
+      "glyphCount": 893
+    },
+    {
+      "id": "NotoSerifSC-Subset-Bold-cocos",
+      "category": "fonts",
+      "path": "fonts/NotoSerifSC-Subset-Bold-cocos.ttf",
+      "bytes": 925996,
+      "sha256": "9e319b8fee513a64b709b02103dbb677070f46b3831c6b061a048af00905f96b",
+      "source": "_temp/font-swap/NotoSerifCJKsc-Bold.otf",
+      "transform": "ttf-engine-copy",
+      "glyphCount": 1463,
+      "sourceSha256": "8af07d4b6c2e82bcc72a30e066eaf295f11b9424f4aad2eaa9fe0e9c3b38fc73"
+    },
+    {
+      "id": "LXGWWenKaiSC-Subset-Regular",
+      "category": "fonts",
+      "path": "fonts/LXGWWenKaiSC-Subset-Regular.otf",
+      "bytes": 647408,
+      "sha256": "4be97c0477649f74bb455b1b7d03da873546aa8773e801b6dee262937544cb32",
+      "source": "_temp/font-swap/LXGWWenKai-Regular.ttf",
+      "sourceSha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+      "transform": "engine-glyph-subset",
+      "glyphCount": 1463
+    },
+    {
+      "id": "LXGWWenKaiSC-Subset-Regular-cocos",
+      "category": "fonts",
+      "path": "fonts/LXGWWenKaiSC-Subset-Regular-cocos.ttf",
+      "bytes": 647408,
+      "sha256": "4be97c0477649f74bb455b1b7d03da873546aa8773e801b6dee262937544cb32",
+      "source": "_temp/font-swap/LXGWWenKai-Regular.ttf",
+      "sourceSha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+      "transform": "ttf-engine-copy",
+      "glyphCount": 1463
     }
   ]
 }
