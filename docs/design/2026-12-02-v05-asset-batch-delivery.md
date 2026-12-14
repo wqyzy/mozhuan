@@ -14,7 +14,7 @@ tags: [assets, delivery, v0.5, pixel-art, furnace-fire]
 
 已按最新 MVP v0.5 素材清单逐项生成并保存 **45 项、95 个素材单位**，统一采用“炉城·明亮田园像素风”。专项验收通过：**0 错误、0 警告**。
 
-![v0.5 素材总览](<../../assets-source/furnace-fire/assets/v0.5/previews/v05-asset-overview.png>)
+> 历史素材总览已随废旧素材于 2026-12-14 按用户确认删除，见 [删除清单](<../validation/2026-12-14-cleanup-delete-manifest.json>)。
 
 ## 交付范围
 
@@ -29,7 +29,7 @@ tags: [assets, delivery, v0.5, pixel-art, furnace-fire]
 
 A11 器坯虽标为 P1，也按用户“逐个生成”的要求完成。五件器物已统一为灯钩、灯架、灯罩托、犁铧、小铜钟。
 
-弹球板已按用户反馈修订为 v2：只保留一条黄铜碰撞边，三套皮肤通过碰撞线下方的装饰区分；A02/A03 均附带 collision.json。旧版 U 形火钳保留在 core/legacy-v1/，不进入当前压缩包。
+弹球板已按用户反馈修订为 v2：只保留一条黄铜碰撞边，三套皮肤通过碰撞线下方的装饰区分；A02/A03 均附带 collision.json。旧版 U 形火钳已随废旧素材于 2026-12-14 按用户确认删除，不进入当前压缩包。
 
 ## 保存位置
 

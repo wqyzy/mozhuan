@@ -14,7 +14,7 @@ tags: [assets, delivery, pixel-art, mvp, furnace-fire]
 
 已按 `ART-001～ART-020` 完成 MVP 正式美术补齐：19 个视觉 ID 全部产出，`ART-020` 复用既有音频与字体并完成覆盖复核。统一采用“炉城·明亮田园像素风”，专项验收 **0 错误、0 警告**。
 
-![素材总览](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-content.png>)
+> 历史素材总览已随废旧素材于 2026-12-14 按用户确认删除，见 [删除清单](<../validation/2026-12-14-cleanup-delete-manifest.json>)。
 
 ## 交付规模
 

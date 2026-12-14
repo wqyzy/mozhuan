@@ -26,7 +26,7 @@
     "A03 三套皮肤共用同一黄铜条轮廓，仅下方装饰颜色与纹样不同：余火纹、流金、不熄炉心。",
     "碰撞说明写入 A02/collision.json 与 A03/collision.json；装饰不参与碰撞。",
     "48px 与灰度接触表检查通过；黄铜条在密集场景中仍应保持明确横向轮廓。",
-    "旧版 U 形火钳已保留在 core/legacy-v1/，不进入当前交付压缩包。"
+    "旧版 U 形火钳已归档到 _archive/2026-12-13-unused-image-assets/assets-source/furnace-fire/assets/v0.5/core/legacy-v1/，不进入当前交付压缩包。"
   ],
   "limitations": [
     "本检查为 AI 对素材接触表的视觉检查，不等同于 Cocos 实机碰撞验收。",

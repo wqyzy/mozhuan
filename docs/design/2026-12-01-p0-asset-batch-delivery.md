@@ -51,7 +51,7 @@ P0 必交内容包括：
 - 总清单：[manifest.json](<../../assets-source/furnace-fire/assets/p0/manifest.json>)
 - 引擎可用清单：[engine-ready-manifest.json](<../../assets-source/furnace-fire/assets/p0/engine-ready-manifest.json>)
 - 剧情覆盖矩阵：[script-asset-coverage.json](<../../assets-source/furnace-fire/assets/p0/script-asset-coverage.json>)
-- 素材总览：[p0-asset-overview.png](<../../assets-source/furnace-fire/assets/p0/previews/p0-asset-overview.png>)
+- 素材总览：已随废旧素材于 2026-12-14 按用户确认删除，见 [删除清单](<../validation/2026-12-14-cleanup-delete-manifest.json>)。
 - 移交压缩包：[furnace-fire-p0-assets-2026-12-01.zip](<../../builds/asset-packages/furnace-fire-p0-assets-2026-12-01.zip>)
 
 源文件与引擎导出分开保存：SVG/原始 PNG/WAV 作为可编辑源，JPG/优化 PNG/MP3/字体子集作为导入版本。

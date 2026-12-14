@@ -20,17 +20,7 @@ tags: [validation, assets, pixel-art, mvp, furnace-fire]
 - 接触表：6 张
 - 场景关键帧：铺子、战斗各 1 张，均为 720×1280
 
-![UI 接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-ui.png>)
-
-![内容接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-content.png>)
-
-![人物接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-customers.png>)
-
-![结算与特效接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-results.png>)
-
-![场景接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-scenes.png>)
-
-![多尺寸接触表](<../../assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-sizes.png>)
+> 历史接触表已随废旧素材于 2026-12-14 按用户确认删除，见 [删除清单](<2026-12-14-cleanup-delete-manifest.json>)。
 
 ## 自动检查
 

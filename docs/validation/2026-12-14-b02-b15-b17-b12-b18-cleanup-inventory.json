@@ -1,0 +1,209 @@
+[
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B02\\source",
+    "action": "keep",
+    "reason": "原图与提示词保留",
+    "files": 4,
+    "bytes": 4496453,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B02\\processed",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 40,
+    "bytes": 1477540,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B15\\source",
+    "action": "keep",
+    "reason": "原图与提示词保留",
+    "files": 4,
+    "bytes": 4897269,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B15\\processed",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 30,
+    "bytes": 94065,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B17\\source",
+    "action": "keep",
+    "reason": "原图与提示词保留",
+    "files": 4,
+    "bytes": 4715329,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B17\\processed",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 30,
+    "bytes": 115723,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B12",
+    "action": "delete",
+    "reason": "原始与后处理素材全部废弃",
+    "files": 34,
+    "bytes": 4615275,
+    "exists": true
+  },
+  {
+    "scope": "main",
+    "path": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B18",
+    "action": "delete",
+    "reason": "原始与后处理素材全部废弃",
+    "files": 34,
+    "bytes": 5173799,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B02-batch-sheet.png",
+    "action": "keep",
+    "reason": "原始批次图保留",
+    "files": 1,
+    "bytes": 4446121,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b02",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 43,
+    "bytes": 2188766,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B15-batch-sheet.png",
+    "action": "keep",
+    "reason": "原始批次图保留",
+    "files": 1,
+    "bytes": 4847528,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b15",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 32,
+    "bytes": 219845,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B17-batch-sheet.png",
+    "action": "keep",
+    "reason": "原始批次图保留",
+    "files": 1,
+    "bytes": 4679421,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b17",
+    "action": "delete",
+    "reason": "切割处理素材废弃",
+    "files": 32,
+    "bytes": 245638,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B12-batch-sheet.png",
+    "action": "delete",
+    "reason": "原始素材废弃",
+    "files": 1,
+    "bytes": 4491706,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b12",
+    "action": "delete",
+    "reason": "后处理素材废弃",
+    "files": 32,
+    "bytes": 200442,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B18-batch-sheet.png",
+    "action": "delete",
+    "reason": "原始素材废弃",
+    "files": 1,
+    "bytes": 5023743,
+    "exists": true
+  },
+  {
+    "scope": "mvp",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b18",
+    "action": "delete",
+    "reason": "后处理素材废弃",
+    "files": 32,
+    "bytes": 241955,
+    "exists": true
+  },
+  {
+    "scope": "mvp-game",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b02",
+    "action": "pending_scope",
+    "reason": "游戏运行副本，删除会影响当前游戏",
+    "files": 80,
+    "bytes": 1518676,
+    "exists": true
+  },
+  {
+    "scope": "mvp-game",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b15",
+    "action": "pending_scope",
+    "reason": "游戏运行副本，删除会影响当前游戏",
+    "files": 61,
+    "bytes": 125102,
+    "exists": true
+  },
+  {
+    "scope": "mvp-game",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b17",
+    "action": "pending_scope",
+    "reason": "游戏运行副本，删除会影响当前游戏",
+    "files": 61,
+    "bytes": 146784,
+    "exists": true
+  },
+  {
+    "scope": "mvp-game",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b12-combat",
+    "action": "pending_scope",
+    "reason": "游戏运行副本，删除会影响当前游戏",
+    "files": 73,
+    "bytes": 136591,
+    "exists": true
+  },
+  {
+    "scope": "mvp-game",
+    "path": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b18",
+    "action": "pending_scope",
+    "reason": "游戏运行副本，删除会影响当前游戏",
+    "files": 61,
+    "bytes": 144219,
+    "exists": true
+  }
+]

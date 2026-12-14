@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-<title id="title">白汽粒子</title><desc id="desc">低对比青白暖灰烟汽团，无外部纹理；原创程序绘制。</desc>
-<defs><radialGradient id="puff" cx=".4" cy=".35"><stop stop-color="#D7D1BF" stop-opacity=".42"/><stop offset=".55" stop-color="#A89B82" stop-opacity=".22"/><stop offset="1" stop-color="#A89B82" stop-opacity="0"/></radialGradient><radialGradient id="cool" cx=".4" cy=".35"><stop stop-color="#D8EBE8" stop-opacity=".34"/><stop offset=".6" stop-color="#9CC7C9" stop-opacity=".16"/><stop offset="1" stop-color="#9CC7C9" stop-opacity="0"/></radialGradient></defs>
-<circle cx="24" cy="38" r="21" fill="url(#puff)"/>
-<circle cx="43" cy="24" r="20" fill="url(#cool)"/>
-<circle cx="36" cy="45" r="18" fill="url(#puff)"/>
-<circle cx="16" cy="19" r="11" fill="url(#cool)" opacity=".7"/>
-<path d="M13 43q8-5 15 0M34 16q7-4 14 0" fill="none" stroke="#EEE2C8" stroke-width="1" opacity=".12"/>
-</svg>
