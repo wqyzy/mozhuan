@@ -1,0 +1,1554 @@
+{
+  "checkedAt": "2026-12-15T05:06:38.160Z",
+  "runtimeContext": {
+    "previewUrl": "http://127.0.0.1:8765/index.html",
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-15T05:05:28.105Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "actions": [
+    {
+      "name": "orders-all-locked-closed",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 0/500",
+          "已打开 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "当前可接",
+          "6 炉钱",
+          "灯架",
+          "多球齐发 · 普通",
+          "未解锁",
+          "8 炉钱",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "未解锁",
+          "10 炉钱",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "未解锁",
+          "12 炉钱",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "未解锁",
+          "24 炉钱",
+          "375 分解锁",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "closed",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {},
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\01-orders-all-locked.png"
+    },
+    {
+      "name": "orders-bronze-ready",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 400/500",
+          "已打开 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "已交货",
+          "6 炉钱",
+          "最佳 10 秒",
+          "灯架",
+          "多球齐发 · 普通",
+          "已交货",
+          "8 炉钱",
+          "最佳 11 秒",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "已交货",
+          "10 炉钱",
+          "最佳 12 秒",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "已交货",
+          "12 炉钱",
+          "最佳 13 秒",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "当前可接",
+          "24 炉钱",
+          "点击打开",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "closed",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 10000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-2-light-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 11000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-3-shade-holder": {
+            "bestScore": 100,
+            "bestTimeMs": 12000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-4-carry-lantern-ring": {
+            "bestScore": 100,
+            "bestTimeMs": 13000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\02-orders-bronze-ready.png"
+    },
+    {
+      "name": "orders-bronze-opens-on-touch",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 400/500",
+          "已打开 1/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "已交货",
+          "6 炉钱",
+          "最佳 10 秒",
+          "灯架",
+          "多球齐发 · 普通",
+          "已交货",
+          "8 炉钱",
+          "最佳 11 秒",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "已交货",
+          "10 炉钱",
+          "最佳 12 秒",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "已交货",
+          "12 炉钱",
+          "最佳 13 秒",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "当前可接",
+          "24 炉钱",
+          "已打开",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备",
+          "获得 流金余火 · 稀有"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "open",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.open",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.open",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {
+          "lantern-street:375": {
+            "sceneId": "lantern-street",
+            "threshold": 375,
+            "itemId": "ball-liquid-gold",
+            "rarity": "rare",
+            "claimedAt": "2026-12-15T05:06:15.516Z"
+          }
+        },
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 10000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-2-light-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 11000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-3-shade-holder": {
+            "bestScore": 100,
+            "bestTimeMs": 12000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-4-carry-lantern-ring": {
+            "bestScore": 100,
+            "bestTimeMs": 13000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\03-orders-bronze-open.png"
+    },
+    {
+      "name": "orders-three-tiers-unlocked",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 500/500",
+          "已打开 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "已交货",
+          "6 炉钱",
+          "最佳 10 秒",
+          "灯架",
+          "多球齐发 · 普通",
+          "已交货",
+          "8 炉钱",
+          "最佳 11 秒",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "已交货",
+          "10 炉钱",
+          "最佳 12 秒",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "已交货",
+          "12 炉钱",
+          "最佳 13 秒",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "已交货",
+          "24 炉钱",
+          "最佳 14 秒",
+          "点击打开",
+          "点击打开",
+          "点击打开",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "closed",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 10000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-2-light-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 11000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-3-shade-holder": {
+            "bestScore": 100,
+            "bestTimeMs": 12000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-4-carry-lantern-ring": {
+            "bestScore": 100,
+            "bestTimeMs": 13000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-5-carousel-lamp-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 14000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\04-orders-all-unlocked-closed.png"
+    },
+    {
+      "name": "orders-all-three-open",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 500/500",
+          "已打开 3/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "已交货",
+          "6 炉钱",
+          "最佳 10 秒",
+          "灯架",
+          "多球齐发 · 普通",
+          "已交货",
+          "8 炉钱",
+          "最佳 11 秒",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "已交货",
+          "10 炉钱",
+          "最佳 12 秒",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "已交货",
+          "12 炉钱",
+          "最佳 13 秒",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "已交货",
+          "24 炉钱",
+          "最佳 14 秒",
+          "已打开",
+          "已打开",
+          "已打开",
+          "炉具铺",
+          "宝箱装备",
+          "获得 余火纹火钳 · 精良"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "open",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.open",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "silver",
+            "state": "open",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.open",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          },
+          {
+            "tier": "gold",
+            "state": "open",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.open",
+            "hasSpriteFrame": true,
+            "alpha": 255
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.open",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.open",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.open",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {
+          "lantern-street:375": {
+            "sceneId": "lantern-street",
+            "threshold": 375,
+            "itemId": "ball-clean-stone",
+            "rarity": "normal",
+            "claimedAt": "2026-12-15T05:06:18.733Z"
+          },
+          "lantern-street:450": {
+            "sceneId": "lantern-street",
+            "threshold": 450,
+            "itemId": "paddle-old-wood",
+            "rarity": "normal",
+            "claimedAt": "2026-12-15T05:06:19.917Z"
+          },
+          "lantern-street:500": {
+            "sceneId": "lantern-street",
+            "threshold": 500,
+            "itemId": "paddle-ember-pattern",
+            "rarity": "fine",
+            "claimedAt": "2026-12-15T05:06:21.126Z"
+          }
+        },
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 10000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-2-light-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 11000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-3-shade-holder": {
+            "bestScore": 100,
+            "bestTimeMs": 12000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-4-carry-lantern-ring": {
+            "bestScore": 100,
+            "bestTimeMs": 13000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          },
+          "scene-lantern-street-5-carousel-lamp-rack": {
+            "bestScore": 100,
+            "bestTimeMs": 14000,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T04:00:00.000Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\05-orders-all-open.png"
+    },
+    {
+      "name": "success-settlement-buttons",
+      "pass": true,
+      "state": {
+        "screen": "Settlement",
+        "labels": [
+          "器物出炉",
+          "本炉得分",
+          "100",
+          "交付炉钱",
+          "+18",
+          "灯钩挂上街灯，纸灯稳稳当当。",
+          "完成度 100%",
+          "余火 100%",
+          "最大连击 256",
+          "火眼清除 100%",
+          "器物已交付到场景。",
+          "纪录装备：无余火球道具 · 无火钳道具 · 效果开启",
+          "分享成绩",
+          "继续",
+          "返回首页"
+        ],
+        "buttons": [
+          {
+            "label": "分享成绩",
+            "x": 0,
+            "y": -304,
+            "width": 220,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "继续",
+            "x": 0,
+            "y": -456,
+            "width": 460,
+            "height": 96,
+            "active": true
+          },
+          {
+            "label": "返回首页",
+            "x": 0,
+            "y": -584,
+            "width": 460,
+            "height": 96,
+            "active": true
+          }
+        ],
+        "chests": [],
+        "chestAssets": [],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 75583,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T05:06:24.382Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\06-settlement-success.png"
+    },
+    {
+      "name": "continue-opens-this-scene-orders",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 100/500",
+          "已打开 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "已交货",
+          "6 炉钱",
+          "最佳 76 秒",
+          "灯架",
+          "多球齐发 · 普通",
+          "当前可接",
+          "8 炉钱",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "未解锁",
+          "10 炉钱",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "未解锁",
+          "12 炉钱",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "未解锁",
+          "24 炉钱",
+          "375 分解锁",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "closed",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 75583,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T05:06:24.382Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\07-orders-after-continue.png"
+    },
+    {
+      "name": "continue-can-select-another-order",
+      "pass": true,
+      "state": {
+        "screen": "OrderIntro",
+        "labels": [
+          "接单 · 第 2 单",
+          "阿萝要一盏能提着跑的灯架。",
+          "普通",
+          "器物：灯架",
+          "基价：8 枚炉钱",
+          "目标：清空全部砖块，或击核 10 次",
+          "推荐打法：多球齐发 · 普通订单",
+          "交货规则",
+          "清空全部砖块，或击核达标\n任一达成即交差，失败可重打\n已完成订单可重玩刷新纪录",
+          "应下这单"
+        ],
+        "buttons": [
+          {
+            "label": "应下这单",
+            "x": 0,
+            "y": -464,
+            "width": 540,
+            "height": 96,
+            "active": true
+          }
+        ],
+        "chests": [],
+        "chestAssets": [],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 75583,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T05:06:24.382Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\08-order-intro-other.png"
+    },
+    {
+      "name": "continue-can-replay-finished-order",
+      "pass": true,
+      "state": {
+        "screen": "OrderIntro",
+        "labels": [
+          "接单 · 第 1 单",
+          "给崔掌柜的孙女打一枚\n能挂街灯的灯钩。",
+          "普通",
+          "器物：灯钩",
+          "基价：6 枚炉钱",
+          "目标：清空全部砖块，或击核 10 次",
+          "推荐打法：瞄准核心 · 普通订单",
+          "交货规则",
+          "清空全部砖块，或击核达标\n任一达成即交差，失败可重打\n已完成订单可重玩刷新纪录",
+          "应下这单"
+        ],
+        "buttons": [
+          {
+            "label": "应下这单",
+            "x": 0,
+            "y": -464,
+            "width": 540,
+            "height": 96,
+            "active": true
+          }
+        ],
+        "chests": [],
+        "chestAssets": [],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 75583,
+            "clears": 1,
+            "firstClearAt": "2026-12-15T05:06:24.382Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\09-order-intro-replay.png"
+    },
+    {
+      "name": "return-home-keeps-homepage",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96,
+            "active": true
+          }
+        ],
+        "chests": [],
+        "chestAssets": [],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {
+          "scene-lantern-street-1-light-hook": {
+            "bestScore": 100,
+            "bestTimeMs": 75583,
+            "clears": 2,
+            "firstClearAt": "2026-12-15T05:06:24.382Z"
+          }
+        },
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\10-home-after-return.png"
+    },
+    {
+      "name": "fail-settlement-buttons",
+      "pass": true,
+      "state": {
+        "screen": "Settlement",
+        "labels": [
+          "这一炉没成",
+          "本炉得分",
+          "0",
+          "交付炉钱",
+          "+0",
+          "这一炉没成，随时可以再来。",
+          "完成度 1%",
+          "余火 0%",
+          "最大连击 1",
+          "火眼清除 0%",
+          "失败回炉，锁定粗品，价格 ×0.5",
+          "场景进度未推进，可继续选择订单。",
+          "分享成绩",
+          "继续",
+          "返回首页"
+        ],
+        "buttons": [
+          {
+            "label": "分享成绩",
+            "x": 0,
+            "y": -330,
+            "width": 220,
+            "height": 76,
+            "active": true
+          },
+          {
+            "label": "继续",
+            "x": 0,
+            "y": -456,
+            "width": 460,
+            "height": 96,
+            "active": true
+          },
+          {
+            "label": "返回首页",
+            "x": 0,
+            "y": -584,
+            "width": 460,
+            "height": 96,
+            "active": true
+          }
+        ],
+        "chests": [],
+        "chestAssets": [],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {},
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\11-settlement-fail.png"
+    },
+    {
+      "name": "fail-continue-opens-orders",
+      "pass": true,
+      "state": {
+        "screen": "SceneOrders",
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 0/500",
+          "已打开 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "当前可接",
+          "6 炉钱",
+          "灯架",
+          "多球齐发 · 普通",
+          "未解锁",
+          "8 炉钱",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "未解锁",
+          "10 炉钱",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "未解锁",
+          "12 炉钱",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "未解锁",
+          "24 炉钱",
+          "375 分解锁",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          {
+            "label": "",
+            "x": 0,
+            "y": 292,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 164,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": 36,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -92,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "",
+            "x": 0,
+            "y": -220,
+            "width": 636,
+            "height": 120,
+            "active": true
+          },
+          {
+            "label": "炉具铺",
+            "x": -168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          },
+          {
+            "label": "宝箱装备",
+            "x": 168,
+            "y": -540,
+            "width": 300,
+            "height": 80,
+            "active": true
+          }
+        ],
+        "chests": [
+          {
+            "tier": "bronze",
+            "state": "closed",
+            "x": -224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "silver",
+            "state": "closed",
+            "x": 0,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          },
+          {
+            "tier": "gold",
+            "state": "closed",
+            "x": 224,
+            "y": -364,
+            "width": 172,
+            "height": 144,
+            "spriteName": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true,
+            "alpha": 153
+          }
+        ],
+        "chestAssets": [
+          {
+            "name": "asset:v05.ui.chest.bronze.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.silver.closed",
+            "hasSpriteFrame": true
+          },
+          {
+            "name": "asset:v05.ui.chest.gold.closed",
+            "hasSpriteFrame": true
+          }
+        ],
+        "currentSceneId": "lantern-street",
+        "chestClaims": {},
+        "orders": {},
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-15-scene-chests-continue\\pages\\12-orders-after-fail-continue.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

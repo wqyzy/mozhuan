@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.30-scene-chests",
+  "createdAt": "2026-12-15",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-generated",
+  "previewQrCode": null,
+  "archiveComplete": true,
+  "fileCount": 2244,
+  "mainBytes": 2118042,
+  "totalBytes": 20631943,
+  "mainJsSha256": "3D9A3E52841A9556112FD6051757E5ECD1DB6337E6630F6155853CBBC45CAEBD",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13277490
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-15-scene-chests-continue/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-15-scene-chests-continue-validation.md",
+  "validation": {
+    "focusedTests": "45/45",
+    "chestAssets": "6/6 RGBA, alpha, 4x nearest-neighbor, registered in v05",
+    "fullTests": "287/300 (13 pre-existing asset-fixture / legacy-assertion failures)",
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspaceValidator": "pass",
+    "webBuild": "pass",
+    "webScreenshots": 12,
+    "webActions": "12/12",
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "visualReview": "pass — bronze/silver/gold closed/open chests in locked, ready, opened states; continue / return-home settlement buttons; continue leads to current scene orders, another order and replay entry",
+    "realDevice": "not run",
+    "nativeIdeCompile": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "抖音原生预览二维码未生成，抖音 IDE 编译与真机触摸/清晰度/性能复验仍待完成。",
+    "全量测试 13 项失败均为此前已有的素材 fixture、palette-freeze 或 P16 旧 UI 断言问题，与本轮改动无关。",
+    "三档宝箱仍按原规则绑定 375 / 450 / 500 场景总分阈值；未修改奖励概率、保底或装备逻辑。",
+    "包体总大小距抖音上限余量约 340 KB，后续素材扩容需先做压缩或清理。"
+  ]
+}
