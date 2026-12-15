@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.31-b07-b09-icons",
+  "createdAt": "2026-12-15",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-generated",
+  "previewQrCode": null,
+  "archiveComplete": true,
+  "fileCount": 2244,
+  "mainBytes": 2117877,
+  "totalBytes": 20598810,
+  "mainJsSha256": "477fd4a753c6a10caf38d9b9e8aca15a3257693ae798726adc36fa01e79ec4eb",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13244522
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-15-b07-b09-icon-rework/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-15-b07-b09-icon-reprocess-validation.md",
+  "validation": {
+    "focusedTests": "6/6 (B07/B08/B09)",
+    "assetReprocess": "30 assets (B07/B08/B09) x 32/48/64/128; 128px alpha longest side 96 centred; holes transparent; flame highlight preserved",
+    "releaseTexturesMatchSource": "120/120 native PNG pixel-identical to game assets",
+    "fullTests": "284/300 (16 pre-existing asset-fixture / legacy-assertion failures)",
+    "typescript": "build pass (no TS source changes)",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspaceValidator": "MVP pass; main validator only 4 pre-existing untracked 魔砖 native files",
+    "webBuild": "pass",
+    "webScreenshots": 16,
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "visualReview": "pass — B07 tools equal 36px visible height and centred in shop/tool select; 25 scene wares equal 72px visible height and centred in five scene order pages; no white blocks/border lines/clipping; holes transparent",
+    "realDevice": "not run",
+    "nativeIdeCompile": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "抖音原生预览二维码未生成，抖音 IDE 编译与真机触摸/清晰度/性能复验仍待完成。",
+    "全量测试 16 项失败均为此前已有的素材 fixture、palette-freeze 或角色/器物 dry-run 问题，与本轮改动无关。",
+    "主仓库 validator 仍有 4 条既有未跟踪的魔砖原生项目文件提示，与本轮改动无关。",
+    "渡口场景茶吊（formal/wares/scene-order-tea-lift）不在 B07/B08/B09 批次内，仍为旧图；其他批次素材未改动。"
+  ]
+}

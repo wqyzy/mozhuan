@@ -1,0 +1,1097 @@
+{
+  "paper": {},
+  "shop": {
+    "screen": "Shop",
+    "icons": [
+      {
+        "name": "asset:v05.tool.fengxiang",
+        "parent": "PixelCardButton",
+        "worldX": 248.89,
+        "worldY": 1385.03,
+        "relX": -391.11,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            42,
+            16,
+            44,
+            96
+          ]
+        },
+        "visible": {
+          "width": 16.5,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.cuojinzhan",
+        "parent": "PixelCardButton",
+        "worldX": 248.89,
+        "worldY": 1193.03,
+        "relX": -391.11,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            44,
+            16,
+            40,
+            96
+          ]
+        },
+        "visible": {
+          "width": 15,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.fenguangchui",
+        "parent": "PixelCardButton",
+        "worldX": 248.89,
+        "worldY": 1001.03,
+        "relX": -391.11,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            34,
+            16,
+            60,
+            96
+          ]
+        },
+        "visible": {
+          "width": 22.5,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.guanmo",
+        "parent": "PixelCardButton",
+        "worldX": 248.89,
+        "worldY": 809.03,
+        "relX": -391.11,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            33,
+            16,
+            61,
+            96
+          ]
+        },
+        "visible": {
+          "width": 22.88,
+          "height": 36,
+          "centerOffsetX": -0.19,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "scenes": {
+    "lantern-street": {
+      "screen": "SceneOrders",
+      "icons": [
+        {
+          "name": "asset:v05.ware.denggou.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1904.14,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.dengjia.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1676.58,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              10,
+              6,
+              27,
+              36
+            ]
+          },
+          "visible": {
+            "width": 54,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.dengzhaotuo.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1449.03,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              12,
+              6,
+              24,
+              36
+            ]
+          },
+          "visible": {
+            "width": 48,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-carry-lantern-ring.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1221.47,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              12,
+              6,
+              24,
+              36
+            ]
+          },
+          "visible": {
+            "width": 48,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-carousel-lamp-rack.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 993.91,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              10,
+              6,
+              28,
+              36
+            ]
+          },
+          "visible": {
+            "width": 56,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    },
+    "ancient-temple": {
+      "screen": "SceneOrders",
+      "icons": [
+        {
+          "name": "asset:v05.ware.scene-order-bell-clapper.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1904.14,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              12,
+              6,
+              23,
+              36
+            ]
+          },
+          "visible": {
+            "width": 46,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-qing-striker.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1676.58,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              17,
+              6,
+              14,
+              36
+            ]
+          },
+          "visible": {
+            "width": 28,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-incense-burner.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1449.03,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              6,
+              6,
+              36,
+              36
+            ]
+          },
+          "visible": {
+            "width": 72,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-buddhist-lamp-stand.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1221.47,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              14,
+              6,
+              20,
+              36
+            ]
+          },
+          "visible": {
+            "width": 40,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.xiaotongzhong.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 993.91,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    },
+    "farmstead": {
+      "screen": "SceneOrders",
+      "icons": [
+        {
+          "name": "asset:v05.ware.scene-order-hoe.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1904.14,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-sickle.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1676.58,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-rake.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1449.03,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-sluice-hook.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1221.47,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              22,
+              36
+            ]
+          },
+          "visible": {
+            "width": 44,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.lihua.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 993.91,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              9,
+              6,
+              30,
+              36
+            ]
+          },
+          "visible": {
+            "width": 60,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    },
+    "embroidery-workshop": {
+      "screen": "SceneOrders",
+      "icons": [
+        {
+          "name": "asset:v05.ware.scene-order-thread-scissors.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1904.14,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-flower-scissors.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1676.58,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              14,
+              7,
+              20,
+              35
+            ]
+          },
+          "visible": {
+            "width": 40,
+            "height": 70,
+            "centerOffsetX": 0,
+            "centerOffsetY": 1
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-hand-mirror.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1449.03,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              22,
+              36
+            ]
+          },
+          "visible": {
+            "width": 44,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-hairpin-ring.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1221.47,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              21,
+              36
+            ]
+          },
+          "visible": {
+            "width": 42,
+            "height": 72,
+            "centerOffsetX": -1,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-double-happiness-mirror.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 993.91,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              9,
+              6,
+              30,
+              36
+            ]
+          },
+          "visible": {
+            "width": 60,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    },
+    "ferry-crossing": {
+      "screen": "SceneOrders",
+      "icons": [
+        {
+          "name": "asset:v05.ware.scene-order-tea-lift.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1904.14,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              3,
+              30,
+              35
+            ]
+          },
+          "visible": {
+            "width": 60,
+            "height": 70,
+            "centerOffsetX": 8,
+            "centerOffsetY": -7
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-kettle-hook.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1676.58,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              15,
+              6,
+              18,
+              36
+            ]
+          },
+          "visible": {
+            "width": 36,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-cable-ring.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1449.03,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              8,
+              6,
+              32,
+              36
+            ]
+          },
+          "visible": {
+            "width": 64,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-anchor-chain.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 1221.47,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              20,
+              6,
+              8,
+              36
+            ]
+          },
+          "visible": {
+            "width": 16,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.ware.scene-order-anchor-hook.medium",
+          "parent": "PixelButton",
+          "worldX": 227.56,
+          "worldY": 993.91,
+          "relX": -412.44,
+          "relY": 0,
+          "width": 96,
+          "height": 96,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              48,
+              48
+            ],
+            "alphaBox": [
+              13,
+              6,
+              22,
+              36
+            ]
+          },
+          "visible": {
+            "width": 44,
+            "height": 72,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    }
+  },
+  "orderIntro": {
+    "screen": "OrderIntro",
+    "icons": [
+      {
+        "name": "asset:v05.ware.denggou",
+        "parent": "UIRoot",
+        "worldX": 640,
+        "worldY": 1678.36,
+        "relX": 0,
+        "relY": 293.33,
+        "width": 192,
+        "height": 192,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            35,
+            16,
+            57,
+            96
+          ]
+        },
+        "visible": {
+          "width": 85.5,
+          "height": 144,
+          "centerOffsetX": -0.75,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "toolSelect": {
+    "screen": "ToolSelect",
+    "icons": [
+      {
+        "name": "asset:v05.ware.denggou",
+        "parent": "UIRoot",
+        "worldX": 204.44,
+        "worldY": 2089.03,
+        "relX": -435.56,
+        "relY": 704,
+        "width": 96,
+        "height": 96,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            35,
+            16,
+            57,
+            96
+          ]
+        },
+        "visible": {
+          "width": 42.75,
+          "height": 72,
+          "centerOffsetX": -0.38,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.fengxiang",
+        "parent": "PixelButton",
+        "worldX": 227.56,
+        "worldY": 1861.47,
+        "relX": -412.44,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            42,
+            16,
+            44,
+            96
+          ]
+        },
+        "visible": {
+          "width": 16.5,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.cuojinzhan",
+        "parent": "PixelButton",
+        "worldX": 227.56,
+        "worldY": 1626.8,
+        "relX": -412.44,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            44,
+            16,
+            40,
+            96
+          ]
+        },
+        "visible": {
+          "width": 15,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.guanmo",
+        "parent": "PixelButton",
+        "worldX": 227.56,
+        "worldY": 1392.14,
+        "relX": -412.44,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            33,
+            16,
+            61,
+            96
+          ]
+        },
+        "visible": {
+          "width": 22.88,
+          "height": 36,
+          "centerOffsetX": -0.19,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.tool.fenguangchui",
+        "parent": "PixelButton",
+        "worldX": 227.56,
+        "worldY": 1157.47,
+        "relX": -412.44,
+        "relY": 0,
+        "width": 48,
+        "height": 48,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            34,
+            16,
+            60,
+            96
+          ]
+        },
+        "visible": {
+          "width": 22.5,
+          "height": 36,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

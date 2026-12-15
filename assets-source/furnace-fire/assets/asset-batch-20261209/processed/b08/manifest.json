@@ -5,431 +5,1054 @@
   "styleId": "furnace-city-bright-pastoral-pixel",
   "sizes": [
     32,
+    48,
     64,
     128
   ],
   "paletteColors": 96,
-  "backgroundRemoval": "edge flood fill",
+  "canvasPx": 128,
+  "contentTargetPx": 96,
+  "paperColor": [
+    254,
+    245,
+    240
+  ],
+  "cardColumns": [
+    [
+      67,
+      522
+    ],
+    [
+      563,
+      1006
+    ],
+    [
+      1049,
+      1469
+    ],
+    [
+      1513,
+      1926
+    ],
+    [
+      1970,
+      2431
+    ]
+  ],
+  "cardRows": [
+    [
+      79,
+      817
+    ],
+    [
+      880,
+      1624
+    ]
+  ],
+  "backgroundRemoval": "edge flood fill (4-neighbour, tolerance 48, paper color = sheet mode color)",
+  "cleaning": "8-connected components; drop area<64px; drop rounded-corner card-border blocks (touch both a side and top/bottom edge, <= 64px); drop thin (short side<=16px) components that span the crop or sit within 8px of its edge; clear enclosed paper-colored holes (seed distance<=6, seed area>=10px, seed mean B-G>=-7.5 to reject yellow-white painted highlights, grown to background tolerance 48) such as ring holes and scissor grip openings",
+  "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px canvas",
+  "mappingNote": "5x2 card grid; sourceBox is the card interior (1px inside the border line), measured from the sheet's border pixels.",
   "files": [
     {
       "id": "v05.b08.carry-lantern-ring",
       "label": "提灯环",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
+        67,
         79,
-        135,
-        420,
-        713
+        522,
+        817
+      ],
+      "contentSize": [
+        339,
+        493
+      ],
+      "canvasAlphaBox": [
+        31,
+        16,
+        66,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carry-lantern-ring-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-32.png",
-      "bytes": 845
+      "bytes": 626
+    },
+    {
+      "id": "v05.b08.carry-lantern-ring",
+      "label": "提灯环",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        67,
+        79,
+        522,
+        817
+      ],
+      "contentSize": [
+        339,
+        493
+      ],
+      "canvasAlphaBox": [
+        31,
+        16,
+        66,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carry-lantern-ring-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-48.png",
+      "bytes": 1162
     },
     {
       "id": "v05.b08.carry-lantern-ring",
       "label": "提灯环",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
+        67,
         79,
-        135,
-        420,
-        713
+        522,
+        817
+      ],
+      "contentSize": [
+        339,
+        493
+      ],
+      "canvasAlphaBox": [
+        31,
+        16,
+        66,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carry-lantern-ring-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-64.png",
-      "bytes": 2155
+      "bytes": 1727
     },
     {
       "id": "v05.b08.carry-lantern-ring",
       "label": "提灯环",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
+        67,
         79,
-        135,
-        420,
-        713
+        522,
+        817
+      ],
+      "contentSize": [
+        339,
+        493
+      ],
+      "canvasAlphaBox": [
+        31,
+        16,
+        66,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carry-lantern-ring-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-128.png",
-      "bytes": 5404
+      "bytes": 4543
     },
     {
       "id": "v05.b08.carousel-lamp-rack",
       "label": "走马灯架",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        135,
-        919,
-        713
+        563,
+        79,
+        1006,
+        817
+      ],
+      "contentSize": [
+        427,
+        550
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carousel-lamp-rack-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-32.png",
-      "bytes": 652
+      "bytes": 638
+    },
+    {
+      "id": "v05.b08.carousel-lamp-rack",
+      "label": "走马灯架",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        563,
+        79,
+        1006,
+        817
+      ],
+      "contentSize": [
+        427,
+        550
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carousel-lamp-rack-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-48.png",
+      "bytes": 1060
     },
     {
       "id": "v05.b08.carousel-lamp-rack",
       "label": "走马灯架",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        135,
-        919,
-        713
+        563,
+        79,
+        1006,
+        817
+      ],
+      "contentSize": [
+        427,
+        550
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carousel-lamp-rack-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-64.png",
-      "bytes": 1550
+      "bytes": 1668
     },
     {
       "id": "v05.b08.carousel-lamp-rack",
       "label": "走马灯架",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        135,
-        919,
-        713
+        563,
+        79,
+        1006,
+        817
+      ],
+      "contentSize": [
+        427,
+        550
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\carousel-lamp-rack-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-128.png",
-      "bytes": 3790
+      "bytes": 4110
     },
     {
       "id": "v05.b08.bell-clapper",
       "label": "钟舌",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
+        1049,
+        79,
+        1469,
+        817
+      ],
+      "contentSize": [
+        332,
+        526
+      ],
+      "canvasAlphaBox": [
+        33,
+        16,
+        61,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\bell-clapper-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\bell-clapper-32.png",
-      "bytes": 631
+      "bytes": 534
+    },
+    {
+      "id": "v05.b08.bell-clapper",
+      "label": "钟舌",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1049,
+        79,
+        1469,
+        817
+      ],
+      "contentSize": [
+        332,
+        526
+      ],
+      "canvasAlphaBox": [
+        33,
+        16,
+        61,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\bell-clapper-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\bell-clapper-48.png",
+      "bytes": 828
     },
     {
       "id": "v05.b08.bell-clapper",
       "label": "钟舌",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
+        1049,
+        79,
+        1469,
+        817
+      ],
+      "contentSize": [
+        332,
+        526
+      ],
+      "canvasAlphaBox": [
+        33,
+        16,
+        61,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\bell-clapper-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\bell-clapper-64.png",
-      "bytes": 1623
+      "bytes": 1297
     },
     {
       "id": "v05.b08.bell-clapper",
       "label": "钟舌",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
+        1049,
+        79,
+        1469,
+        817
+      ],
+      "contentSize": [
+        332,
+        526
+      ],
+      "canvasAlphaBox": [
+        33,
+        16,
+        61,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\bell-clapper-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\bell-clapper-128.png",
-      "bytes": 3886
+      "bytes": 3149
     },
     {
       "id": "v05.b08.qing-striker",
       "label": "磬槌",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
+        1513,
+        79,
+        1926,
+        817
+      ],
+      "contentSize": [
+        257,
+        619
+      ],
+      "canvasAlphaBox": [
+        44,
+        16,
+        40,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\qing-striker-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-32.png",
-      "bytes": 564
+      "bytes": 418
+    },
+    {
+      "id": "v05.b08.qing-striker",
+      "label": "磬槌",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1513,
+        79,
+        1926,
+        817
+      ],
+      "contentSize": [
+        257,
+        619
+      ],
+      "canvasAlphaBox": [
+        44,
+        16,
+        40,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\qing-striker-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-48.png",
+      "bytes": 667
     },
     {
       "id": "v05.b08.qing-striker",
       "label": "磬槌",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
+        1513,
+        79,
+        1926,
+        817
+      ],
+      "contentSize": [
+        257,
+        619
+      ],
+      "canvasAlphaBox": [
+        44,
+        16,
+        40,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\qing-striker-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-64.png",
-      "bytes": 1335
+      "bytes": 1017
     },
     {
       "id": "v05.b08.qing-striker",
       "label": "磬槌",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
+        1513,
+        79,
+        1926,
+        817
+      ],
+      "contentSize": [
+        257,
+        619
+      ],
+      "canvasAlphaBox": [
+        44,
+        16,
+        40,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\qing-striker-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-128.png",
-      "bytes": 3025
+      "bytes": 2534
     },
     {
       "id": "v05.b08.incense-burner",
       "label": "香炉",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
+        1970,
+        79,
+        2431,
+        817
+      ],
+      "contentSize": [
+        439,
+        441
+      ],
+      "canvasAlphaBox": [
+        16,
+        16,
+        96,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\incense-burner-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\incense-burner-32.png",
-      "bytes": 1000
+      "bytes": 996
+    },
+    {
+      "id": "v05.b08.incense-burner",
+      "label": "香炉",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1970,
+        79,
+        2431,
+        817
+      ],
+      "contentSize": [
+        439,
+        441
+      ],
+      "canvasAlphaBox": [
+        16,
+        16,
+        96,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\incense-burner-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\incense-burner-48.png",
+      "bytes": 1610
     },
     {
       "id": "v05.b08.incense-burner",
       "label": "香炉",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
+        1970,
+        79,
+        2431,
+        817
+      ],
+      "contentSize": [
+        439,
+        441
+      ],
+      "canvasAlphaBox": [
+        16,
+        16,
+        96,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\incense-burner-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\incense-burner-64.png",
-      "bytes": 2397
+      "bytes": 2409
     },
     {
       "id": "v05.b08.incense-burner",
       "label": "香炉",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
+        1970,
+        79,
+        2431,
+        817
+      ],
+      "contentSize": [
+        439,
+        441
+      ],
+      "canvasAlphaBox": [
+        16,
+        16,
+        96,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\incense-burner-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\incense-burner-128.png",
-      "bytes": 5544
+      "bytes": 6035
     },
     {
       "id": "v05.b08.buddhist-lamp-stand",
       "label": "佛前灯台",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        983,
-        420,
-        1561
+        67,
+        880,
+        522,
+        1624
+      ],
+      "contentSize": [
+        330,
+        606
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\buddhist-lamp-stand-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-32.png",
-      "bytes": 612
+      "bytes": 489
+    },
+    {
+      "id": "v05.b08.buddhist-lamp-stand",
+      "label": "佛前灯台",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        67,
+        880,
+        522,
+        1624
+      ],
+      "contentSize": [
+        330,
+        606
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\buddhist-lamp-stand-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-48.png",
+      "bytes": 1012
     },
     {
       "id": "v05.b08.buddhist-lamp-stand",
       "label": "佛前灯台",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        983,
-        420,
-        1561
+        67,
+        880,
+        522,
+        1624
+      ],
+      "contentSize": [
+        330,
+        606
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\buddhist-lamp-stand-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-64.png",
-      "bytes": 1447
+      "bytes": 1383
     },
     {
       "id": "v05.b08.buddhist-lamp-stand",
       "label": "佛前灯台",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        983,
-        420,
-        1561
+        67,
+        880,
+        522,
+        1624
+      ],
+      "contentSize": [
+        330,
+        606
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\buddhist-lamp-stand-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-128.png",
-      "bytes": 3844
+      "bytes": 3695
     },
     {
       "id": "v05.b08.hoe",
       "label": "锄头",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        563,
+        880,
+        1006,
+        1624
+      ],
+      "contentSize": [
+        363,
+        637
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\hoe-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\hoe-32.png",
-      "bytes": 698
+      "bytes": 575
+    },
+    {
+      "id": "v05.b08.hoe",
+      "label": "锄头",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        563,
+        880,
+        1006,
+        1624
+      ],
+      "contentSize": [
+        363,
+        637
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\hoe-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\hoe-48.png",
+      "bytes": 1041
     },
     {
       "id": "v05.b08.hoe",
       "label": "锄头",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        563,
+        880,
+        1006,
+        1624
+      ],
+      "contentSize": [
+        363,
+        637
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\hoe-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\hoe-64.png",
-      "bytes": 1982
+      "bytes": 1492
     },
     {
       "id": "v05.b08.hoe",
       "label": "锄头",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        563,
+        880,
+        1006,
+        1624
+      ],
+      "contentSize": [
+        363,
+        637
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\hoe-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\hoe-128.png",
-      "bytes": 4784
+      "bytes": 3967
     },
     {
       "id": "v05.b08.sickle",
       "label": "镰刀",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1049,
+        880,
+        1469,
+        1624
+      ],
+      "contentSize": [
+        354,
+        598
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sickle-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sickle-32.png",
-      "bytes": 625
+      "bytes": 456
+    },
+    {
+      "id": "v05.b08.sickle",
+      "label": "镰刀",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1049,
+        880,
+        1469,
+        1624
+      ],
+      "contentSize": [
+        354,
+        598
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sickle-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sickle-48.png",
+      "bytes": 839
     },
     {
       "id": "v05.b08.sickle",
       "label": "镰刀",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1049,
+        880,
+        1469,
+        1624
+      ],
+      "contentSize": [
+        354,
+        598
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sickle-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sickle-64.png",
-      "bytes": 1509
+      "bytes": 1307
     },
     {
       "id": "v05.b08.sickle",
       "label": "镰刀",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1049,
+        880,
+        1469,
+        1624
+      ],
+      "contentSize": [
+        354,
+        598
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sickle-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sickle-128.png",
-      "bytes": 3804
+      "bytes": 3111
     },
     {
       "id": "v05.b08.rake",
       "label": "耙子",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1513,
+        880,
+        1926,
+        1624
+      ],
+      "contentSize": [
+        361,
+        621
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\rake-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\rake-32.png",
-      "bytes": 598
+      "bytes": 486
+    },
+    {
+      "id": "v05.b08.rake",
+      "label": "耙子",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1513,
+        880,
+        1926,
+        1624
+      ],
+      "contentSize": [
+        361,
+        621
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\rake-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\rake-48.png",
+      "bytes": 860
     },
     {
       "id": "v05.b08.rake",
       "label": "耙子",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1513,
+        880,
+        1926,
+        1624
+      ],
+      "contentSize": [
+        361,
+        621
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\rake-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\rake-64.png",
-      "bytes": 1395
+      "bytes": 1311
     },
     {
       "id": "v05.b08.rake",
       "label": "耙子",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1513,
+        880,
+        1926,
+        1624
+      ],
+      "contentSize": [
+        361,
+        621
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\rake-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\rake-128.png",
-      "bytes": 3381
+      "bytes": 3151
     },
     {
       "id": "v05.b08.sluice-hook",
       "label": "水关钩",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1970,
+        880,
+        2431,
+        1624
+      ],
+      "contentSize": [
+        347,
+        579
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sluice-hook-32.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sluice-hook-32.png",
-      "bytes": 491
+      "bytes": 457
+    },
+    {
+      "id": "v05.b08.sluice-hook",
+      "label": "水关钩",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1970,
+        880,
+        2431,
+        1624
+      ],
+      "contentSize": [
+        347,
+        579
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sluice-hook-48.png",
+      "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sluice-hook-48.png",
+      "bytes": 774
     },
     {
       "id": "v05.b08.sluice-hook",
       "label": "水关钩",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1970,
+        880,
+        2431,
+        1624
+      ],
+      "contentSize": [
+        347,
+        579
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sluice-hook-64.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sluice-hook-64.png",
-      "bytes": 1306
+      "bytes": 1203
     },
     {
       "id": "v05.b08.sluice-hook",
       "label": "水关钩",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1970,
+        880,
+        2431,
+        1624
+      ],
+      "contentSize": [
+        347,
+        579
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b08\\sluice-hook-128.png",
       "game": "game\\assets\\v05\\formal\\b08-scene-wares\\sluice-hook-128.png",
-      "bytes": 3183
+      "bytes": 3073
     }
   ]
 }
