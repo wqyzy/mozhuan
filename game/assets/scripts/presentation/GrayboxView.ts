@@ -553,7 +553,6 @@ export class GrayboxView {
   private introScene = -1;
   private introOnDone?: (skipped: boolean) => void;
   private introFade: Graphics | null = null;
-  private introTitle: Label | null = null;
   private paused = false;
   private pauseOverlay: Node | null = null;
 
@@ -1057,7 +1056,7 @@ export class GrayboxView {
       this.introFade.fillColor = new Color(18, 14, 11, fade);
       this.introFade.fillRect(-360, -640, 720, 1280);
     }
-    if (this.introTitle) this.introTitle.node.setPosition(0, this.introTitle.node.position.y + dt * 2, 0);
+    // 第二、三幕标题不做逐帧位移：此前这里每帧 y += dt * 2 且从不复位，标题会持续上浮飘出面板。
   }
 
   private advanceIntro(): void {
@@ -1080,14 +1079,14 @@ export class GrayboxView {
       this.makeLabel("从今天起，接手半间炉。", 0, 50, 22, new Color(255, 246, 224), 560, 42);
     } else if (scene === 1) {
       this.makeStoryPanel(0, 390, 620, 96);
-      this.introTitle = this.makeLabel("天生奇宝 · 余火球", 0, 390, 30, COLOR_HOT, 590, 52);
+      this.makeLabel("天生奇宝 · 余火球", 0, 390, 30, COLOR_HOT, 590, 52);
       this.makeStoryPanel(0, 175, 600, 220);
       this.makeLabel(MVP_TEXT["sys.scene.tutorial.gift"], 0, 215, 26, new Color(255, 246, 224), 560, 48);
       this.makeLabel("拖动老火钳，让它替你击破核心。", 0, 150, 21, new Color(255, 246, 224), 560, 44);
     } else {
       this.makeAssetSprite("v05.scene.lantern-street", this.uiRoot, 0, 365, 320, 160);
       this.makeStoryPanel(0, 235, 620, 96);
-      this.introTitle = this.makeLabel("第一处委托 · 灯市街", 0, 235, 31, COLOR_HOT, 590, 52);
+      this.makeLabel("第一处委托 · 灯市街", 0, 235, 31, COLOR_HOT, 590, 52);
       this.makeStoryPanel(0, 55, 600, 200);
       this.makeLabel(MVP_TEXT["sys.scene.tutorial.request"], 0, 85, 27, new Color(255, 246, 224), 560, 48);
       this.makeLabel("先选场景，再选订单，最后开炉。", 0, 30, 21, new Color(255, 246, 224), 560, 36);
@@ -1132,7 +1131,6 @@ export class GrayboxView {
     if (!this.introActive) return;
     this.introActive = false;
     this.introFade = null;
-    this.introTitle = null;
     const done = this.introOnDone;
     this.introOnDone = undefined;
     if (done) done(skipped);
