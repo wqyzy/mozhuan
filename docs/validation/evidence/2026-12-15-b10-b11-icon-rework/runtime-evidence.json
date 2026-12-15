@@ -1,0 +1,417 @@
+{
+  "orderIntro": {
+    "screen": "OrderIntro",
+    "icons": [
+      {
+        "name": "asset:v05.customer.cui",
+        "parent": "UIRoot",
+        "worldX": 266.67,
+        "worldY": 1971.69,
+        "relX": -373.33,
+        "relY": 586.67,
+        "width": 112,
+        "height": 112,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            30,
+            16,
+            68,
+            96
+          ]
+        },
+        "visible": {
+          "width": 59.5,
+          "height": 84,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "toolSelect": {
+    "screen": "ToolSelect",
+    "icons": [
+      {
+        "name": "asset:v05.customer.cui",
+        "parent": "UIRoot",
+        "worldX": 1075.56,
+        "worldY": 2089.03,
+        "relX": 435.56,
+        "relY": 704,
+        "width": 96,
+        "height": 96,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            30,
+            16,
+            68,
+            96
+          ]
+        },
+        "visible": {
+          "width": 51,
+          "height": 72,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "inventory": {
+    "screen": "SceneInventory",
+    "icons": [
+      {
+        "name": "asset:v05.item.ember.group",
+        "parent": "InventoryCard:ball-clean-stone",
+        "worldX": 131.56,
+        "worldY": 1513.03,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            27,
+            16,
+            74,
+            96
+          ]
+        },
+        "visible": {
+          "width": 23.13,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.ember.group",
+        "parent": "InventoryCard:ball-liquid-gold",
+        "worldX": 131.56,
+        "worldY": 1271.25,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            27,
+            16,
+            74,
+            96
+          ]
+        },
+        "visible": {
+          "width": 23.13,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.ember.group",
+        "parent": "InventoryCard:ball-starfire",
+        "worldX": 131.56,
+        "worldY": 1029.47,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            27,
+            16,
+            74,
+            96
+          ]
+        },
+        "visible": {
+          "width": 23.13,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.ember.group",
+        "parent": "InventoryCard:ball-echo",
+        "worldX": 131.56,
+        "worldY": 787.69,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            27,
+            16,
+            74,
+            96
+          ]
+        },
+        "visible": {
+          "width": 23.13,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.ember.group",
+        "parent": "InventoryCard:ball-undying",
+        "worldX": 131.56,
+        "worldY": 545.91,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            27,
+            16,
+            74,
+            96
+          ]
+        },
+        "visible": {
+          "width": 23.13,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.tongs.group",
+        "parent": "InventoryCard:paddle-old-wood",
+        "worldX": 728.89,
+        "worldY": 1513.03,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            36,
+            16,
+            56,
+            96
+          ]
+        },
+        "visible": {
+          "width": 17.5,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.tongs.group",
+        "parent": "InventoryCard:paddle-ember-pattern",
+        "worldX": 728.89,
+        "worldY": 1271.25,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            36,
+            16,
+            56,
+            96
+          ]
+        },
+        "visible": {
+          "width": 17.5,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      },
+      {
+        "name": "asset:v05.item.tongs.group",
+        "parent": "InventoryCard:paddle-hear-fire",
+        "worldX": 728.89,
+        "worldY": 1029.47,
+        "relX": -209.78,
+        "relY": 53.33,
+        "width": 40,
+        "height": 40,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            36,
+            16,
+            56,
+            96
+          ]
+        },
+        "visible": {
+          "width": 17.5,
+          "height": 30,
+          "centerOffsetX": 0,
+          "centerOffsetY": 0
+        }
+      }
+    ]
+  },
+  "cardChoice": {
+    "reached": "Choice",
+    "snapshot": {
+      "screen": "Round",
+      "icons": [
+        {
+          "name": "asset:v05.card.tiantan",
+          "parent": "PixelButton",
+          "worldX": 362.67,
+          "worldY": 1674.8,
+          "relX": -277.33,
+          "relY": 0,
+          "width": 48,
+          "height": 48,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              128,
+              128
+            ],
+            "alphaBox": [
+              34,
+              16,
+              59,
+              96
+            ]
+          },
+          "visible": {
+            "width": 22.13,
+            "height": 36,
+            "centerOffsetX": -0.19,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.card.huanshui",
+          "parent": "PixelButton",
+          "worldX": 189.33,
+          "worldY": 1351.25,
+          "relX": -450.67,
+          "relY": 0,
+          "width": 48,
+          "height": 48,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              128,
+              128
+            ],
+            "alphaBox": [
+              36,
+              16,
+              56,
+              96
+            ]
+          },
+          "visible": {
+            "width": 21,
+            "height": 36,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        },
+        {
+          "name": "asset:v05.card.fenglu",
+          "parent": "PixelButton",
+          "worldX": 168,
+          "worldY": 1027.69,
+          "relX": -472,
+          "relY": 0,
+          "width": 48,
+          "height": 48,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              128,
+              128
+            ],
+            "alphaBox": [
+              34,
+              16,
+              59,
+              96
+            ]
+          },
+          "visible": {
+            "width": 22.13,
+            "height": 36,
+            "centerOffsetX": -0.19,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
