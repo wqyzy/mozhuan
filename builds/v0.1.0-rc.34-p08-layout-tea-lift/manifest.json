@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.34-p08-layout-tea-lift",
+  "createdAt": "2026-12-15",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-generated",
+  "previewQrCode": null,
+  "archiveComplete": true,
+  "fileCount": 2252,
+  "mainBytes": 2119977,
+  "totalBytes": 20497926,
+  "mainJsSha256": "cf662ee95d37211acc65361b7ea20cb421b69cee14e6d1a92385967a53942de6",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13141538
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-15-p08-layout-tea-lift/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-15-p08-layout-tea-lift-validation.md",
+  "validation": {
+    "focusedTests": "p08-tool-select-layout 10/10; ui-issue-pages 8/8; p08-return-button 1/1; ui-alignment-scores 6/6; p02-homepage-layout 20/20; b09-scene-wares 2/2; display-sizes 13/14 (P16 legacy assertion pre-existing failure)",
+    "p08Layout": "order panel -> 开炉 (same width 636) -> tool box (636x740) with 不带炉具 + 4 tools; default none = start directly; chosen tool shown on 开炉 label; selected row gets copper-orange outline + 已选 tag",
+    "choiceCards": "three-card and four-card real Choice runs: all icons at x=-222 (left edge -246), all labels left edge -176; 4th card long copy shrinks to 19px without moving columns",
+    "teaLiftAsset": "new B09-style 茶吊 pixel icon generated from B09 batch sheet reference, processed by scripts/process-tea-lift.py (paper flood, component clean, enclosed handle hole cleared, 96px content on 128 canvas, 96 colors); 32/48/64/128 PNG + .meta; v05.ware.scene-order-tea-lift -> v0.5/formal/b09-scene-wares/tea-lift-128",
+    "runtimeCapture": "21/21 checks true, console errors 0, exceptions 0",
+    "fullTests": "293/309 (16 pre-existing asset-fixture / legacy-assertion failures, identical to rc.33 baseline 292/308)",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "v05Assets": "no SHA-256 mismatch; only 96 pre-existing missing UI files + total byte mismatch",
+    "webBuild": "pass",
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "visualReview": "pass - P08 order->开炉->tool box, 已选 marker, 茶吊 on P05/P07, P12 three/four cards all aligned",
+    "realDevice": "not run",
+    "nativeIdeCompile": "not run",
+    "blindTest": "not run"
+  }
+}
