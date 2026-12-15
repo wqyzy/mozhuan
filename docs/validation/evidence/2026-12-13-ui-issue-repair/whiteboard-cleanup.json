@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "asset": "carousel-lamp-rack",
+      "directory": "b08-scene-wares",
+      "action": "recolor",
+      "changedPixels": 2651,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carousel-lamp-rack-32.png"
+      ]
+    },
+    {
+      "asset": "carry-lantern-ring",
+      "directory": "b08-scene-wares",
+      "action": "remove",
+      "changedPixels": 1955,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\carry-lantern-ring-32.png"
+      ]
+    },
+    {
+      "asset": "qing-striker",
+      "directory": "b08-scene-wares",
+      "action": "remove",
+      "changedPixels": 5793,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\qing-striker-32.png"
+      ]
+    },
+    {
+      "asset": "sickle",
+      "directory": "b08-scene-wares",
+      "action": "remove",
+      "changedPixels": 5340,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\sickle-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\sickle-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\sickle-32.png"
+      ]
+    },
+    {
+      "asset": "buddhist-lamp-stand",
+      "directory": "b08-scene-wares",
+      "action": "remove",
+      "changedPixels": 4764,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b08-scene-wares\\buddhist-lamp-stand-32.png"
+      ]
+    },
+    {
+      "asset": "ware-xiaotongzhong",
+      "directory": "b07-wares-tools",
+      "action": "remove",
+      "changedPixels": 3819,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\ware-xiaotongzhong-32.png"
+      ]
+    },
+    {
+      "asset": "core-furnace",
+      "directory": "b07-wares-tools",
+      "action": "remove",
+      "changedPixels": 4672,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\core-furnace-32.png"
+      ]
+    },
+    {
+      "asset": "core-furnace",
+      "directory": "b12-combat",
+      "action": "remove",
+      "changedPixels": 1461,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b12-combat\\core-furnace-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b12-combat\\core-furnace-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b12-combat\\core-furnace-32.png"
+      ]
+    },
+    {
+      "asset": "tool-fenguangchui",
+      "directory": "b07-wares-tools",
+      "action": "remove",
+      "changedPixels": 3743,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b07-wares-tools\\tool-fenguangchui-32.png"
+      ]
+    },
+    {
+      "asset": "cable-ring",
+      "directory": "b09-scene-wares",
+      "action": "remove",
+      "changedPixels": 4435,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-32.png"
+      ]
+    },
+    {
+      "asset": "hairpin-ring",
+      "directory": "b09-scene-wares",
+      "action": "remove",
+      "changedPixels": 1515,
+      "files": [
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-128.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-64.png",
+        "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-32.png"
+      ]
+    }
+  ]
+}

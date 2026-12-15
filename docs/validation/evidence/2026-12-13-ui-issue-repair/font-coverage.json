@@ -1,0 +1,26 @@
+{
+  "ok": false,
+  "characters": 1028,
+  "results": [
+    {
+      "file": "game/assets/p0/fonts/LXGWWenKaiSC-Subset-Regular-cocos.ttf",
+      "missingCount": 26,
+      "missingChars": "侵券塔居峦嵌捷月棋沙浮牙瓣票窝翼莲蜂蝶迷隙雷飞驱鳞龙"
+    },
+    {
+      "file": "game/assets/p0/fonts/NotoSerifSC-Subset-Bold-cocos.ttf",
+      "missingCount": 26,
+      "missingChars": "侵券塔居峦嵌捷月棋沙浮牙瓣票窝翼莲蜂蝶迷隙雷飞驱鳞龙"
+    },
+    {
+      "file": "game/assets/v05/fonts/LXGWWenKaiSC-Subset-Regular-cocos.ttf",
+      "missingCount": 26,
+      "missingChars": "侵券塔居峦嵌捷月棋沙浮牙瓣票窝翼莲蜂蝶迷隙雷飞驱鳞龙"
+    },
+    {
+      "file": "game/assets/v05/fonts/NotoSerifSC-Subset-Bold-cocos.ttf",
+      "missingCount": 26,
+      "missingChars": "侵券塔居峦嵌捷月棋沙浮牙瓣票窝翼莲蜂蝶迷隙雷飞驱鳞龙"
+    }
+  ]
+}

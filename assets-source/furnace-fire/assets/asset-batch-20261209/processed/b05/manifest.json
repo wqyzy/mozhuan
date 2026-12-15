@@ -185,36 +185,36 @@
     },
     {
       "id": "v05.ui.badge.stars-standard",
-      "label": "粗品/良品星级",
+      "label": "粗品/良品星级（两颗普通星）",
       "size": 32,
       "width": 32,
-      "height": 14,
+      "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-standard-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-standard-32.png",
-      "bytes": 133,
-      "derivation": "B05 cell crop"
+      "bytes": 492,
+      "derivation": "B05 cell 6 both ordinary stars"
     },
     {
       "id": "v05.ui.badge.stars-standard",
-      "label": "粗品/良品星级",
+      "label": "粗品/良品星级（两颗普通星）",
       "size": 64,
       "width": 64,
-      "height": 29,
+      "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-standard-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-standard-64.png",
-      "bytes": 365,
-      "derivation": "B05 cell crop"
+      "bytes": 1247,
+      "derivation": "B05 cell 6 both ordinary stars"
     },
     {
       "id": "v05.ui.badge.stars-standard",
-      "label": "粗品/良品星级",
+      "label": "粗品/良品星级（两颗普通星）",
       "size": 128,
       "width": 128,
-      "height": 58,
+      "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-standard-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-standard-128.png",
-      "bytes": 903,
-      "derivation": "B05 cell crop"
+      "bytes": 2930,
+      "derivation": "B05 cell 6 both ordinary stars"
     },
     {
       "id": "v05.ui.badge.star-standard-filled",
@@ -224,8 +224,8 @@
       "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-filled-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-filled-32.png",
-      "bytes": 1022,
-      "derivation": "B05 cell 6 filled star"
+      "bytes": 836,
+      "derivation": "B05 cell 6 ordinary filled star"
     },
     {
       "id": "v05.ui.badge.star-standard-filled",
@@ -235,8 +235,8 @@
       "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-filled-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-filled-64.png",
-      "bytes": 2323,
-      "derivation": "B05 cell 6 filled star"
+      "bytes": 1825,
+      "derivation": "B05 cell 6 ordinary filled star"
     },
     {
       "id": "v05.ui.badge.star-standard-filled",
@@ -246,8 +246,8 @@
       "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-filled-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-filled-128.png",
-      "bytes": 5622,
-      "derivation": "B05 cell 6 filled star"
+      "bytes": 4467,
+      "derivation": "B05 cell 6 ordinary filled star"
     },
     {
       "id": "v05.ui.badge.star-standard-empty",
@@ -257,8 +257,8 @@
       "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-empty-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-empty-32.png",
-      "bytes": 538,
-      "derivation": "B05 cell 6 empty star"
+      "bytes": 667,
+      "derivation": "B05 cell 6 ordinary empty star (white fill + dark outline)"
     },
     {
       "id": "v05.ui.badge.star-standard-empty",
@@ -268,8 +268,8 @@
       "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-empty-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-empty-64.png",
-      "bytes": 1579,
-      "derivation": "B05 cell 6 empty star"
+      "bytes": 1607,
+      "derivation": "B05 cell 6 ordinary empty star (white fill + dark outline)"
     },
     {
       "id": "v05.ui.badge.star-standard-empty",
@@ -279,107 +279,107 @@
       "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-standard-empty-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-standard-empty-128.png",
-      "bytes": 3789,
-      "derivation": "B05 cell 6 empty star"
+      "bytes": 3809,
+      "derivation": "B05 cell 6 ordinary empty star (white fill + dark outline)"
     },
     {
       "id": "v05.ui.badge.stars-premium",
-      "label": "精品/神品星级",
+      "label": "精品/神品星级（沿用普通星）",
       "size": 32,
       "width": 32,
-      "height": 15,
+      "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-premium-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-premium-32.png",
-      "bytes": 192,
-      "derivation": "B05 cell crop"
+      "bytes": 492,
+      "derivation": "alias of stars-standard (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.stars-premium",
-      "label": "精品/神品星级",
+      "label": "精品/神品星级（沿用普通星）",
       "size": 64,
       "width": 64,
-      "height": 29,
+      "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-premium-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-premium-64.png",
-      "bytes": 531,
-      "derivation": "B05 cell crop"
+      "bytes": 1247,
+      "derivation": "alias of stars-standard (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.stars-premium",
-      "label": "精品/神品星级",
+      "label": "精品/神品星级（沿用普通星）",
       "size": 128,
       "width": 128,
-      "height": 59,
+      "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\stars-premium-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\stars-premium-128.png",
-      "bytes": 1648,
-      "derivation": "B05 cell crop"
+      "bytes": 2930,
+      "derivation": "alias of stars-standard (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-filled",
-      "label": "精品/神品点亮星",
+      "label": "精品/神品点亮星（沿用普通点亮星）",
       "size": 32,
       "width": 32,
       "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-filled-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-filled-32.png",
-      "bytes": 884,
-      "derivation": "B05 cell 7 central star crop"
+      "bytes": 836,
+      "derivation": "alias of star-standard-filled (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-filled",
-      "label": "精品/神品点亮星",
+      "label": "精品/神品点亮星（沿用普通点亮星）",
       "size": 64,
       "width": 64,
       "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-filled-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-filled-64.png",
-      "bytes": 2414,
-      "derivation": "B05 cell 7 central star crop"
+      "bytes": 1825,
+      "derivation": "alias of star-standard-filled (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-filled",
-      "label": "精品/神品点亮星",
+      "label": "精品/神品点亮星（沿用普通点亮星）",
       "size": 128,
       "width": 128,
       "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-filled-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-filled-128.png",
-      "bytes": 6113,
-      "derivation": "B05 cell 7 central star crop"
+      "bytes": 4467,
+      "derivation": "alias of star-standard-filled (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-empty",
-      "label": "精品/神品未点亮星",
+      "label": "精品/神品未点亮星（沿用普通未点亮星）",
       "size": 32,
       "width": 32,
       "height": 32,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-empty-32.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-empty-32.png",
-      "bytes": 239,
-      "derivation": "B05 cell 7 central star outline derived from filled star"
+      "bytes": 667,
+      "derivation": "alias of star-standard-empty (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-empty",
-      "label": "精品/神品未点亮星",
+      "label": "精品/神品未点亮星（沿用普通未点亮星）",
       "size": 64,
       "width": 64,
       "height": 64,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-empty-64.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-empty-64.png",
-      "bytes": 474,
-      "derivation": "B05 cell 7 central star outline derived from filled star"
+      "bytes": 1607,
+      "derivation": "alias of star-standard-empty (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.star-premium-empty",
-      "label": "精品/神品未点亮星",
+      "label": "精品/神品未点亮星（沿用普通未点亮星）",
       "size": 128,
       "width": 128,
       "height": 128,
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b05\\star-premium-empty-128.png",
       "game": "game\\assets\\v05\\formal\\badges-b05\\star-premium-empty-128.png",
-      "bytes": 849,
-      "derivation": "B05 cell 7 central star outline derived from filled star"
+      "bytes": 3809,
+      "derivation": "alias of star-standard-empty (premium burst star retired)"
     },
     {
       "id": "v05.ui.badge.status-locked",
@@ -480,5 +480,28 @@
       "bytes": 576,
       "derivation": "B05 cell crop"
     }
-  ]
+  ],
+  "starsReprocess": {
+    "date": "2026-12-15",
+    "sourceBox": [
+      60,
+      898,
+      474,
+      1552
+    ],
+    "paperColor": [
+      254,
+      247,
+      245
+    ],
+    "backgroundThreshold": 16,
+    "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px square canvas",
+    "premiumRetired": true,
+    "premiumAliases": {
+      "star-premium-filled": "star-standard-filled",
+      "star-premium-empty": "star-standard-empty",
+      "stars-premium": "stars-standard"
+    },
+    "note": "精品/神品点亮星（爆闪星）停用；精品/神品统一沿用普通点亮星/未点亮星。普通未点亮星保留白色填充与深色描边，修复旧版白色填充被漫水删除导致的残缺描边/白边。"
+  }
 }
