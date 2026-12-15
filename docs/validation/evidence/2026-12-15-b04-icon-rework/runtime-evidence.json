@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2026-12-15T08:51:47.520Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "hubIcons": [
+    {
+      "name": "asset:v05.ui.icon.arrowLeft",
+      "parent": "P02ArrowLeft",
+      "worldX": 145.78,
+      "worldY": 1705.03,
+      "relX": 0,
+      "relY": 0,
+      "width": 88,
+      "height": 88,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          0,
+          0,
+          124,
+          124
+        ]
+      },
+      "visible": {
+        "width": 85.25,
+        "height": 85.25,
+        "centerOffsetX": -1.38,
+        "centerOffsetY": -1.38
+      }
+    },
+    {
+      "name": "asset:v05.ui.icon.arrowRight",
+      "parent": "P02ArrowRight",
+      "worldX": 1134.22,
+      "worldY": 1705.03,
+      "relX": 0,
+      "relY": 0,
+      "width": 88,
+      "height": 88,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          0,
+          0,
+          124,
+          124
+        ]
+      },
+      "visible": {
+        "width": 85.25,
+        "height": 85.25,
+        "centerOffsetX": -1.38,
+        "centerOffsetY": -1.38
+      }
+    },
+    {
+      "name": "asset:v05.ui.icon.furnace",
+      "parent": "PixelButton",
+      "worldX": 272,
+      "worldY": 641.91,
+      "relX": -74.67,
+      "relY": 0,
+      "width": 48,
+      "height": 48,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          16,
+          21,
+          96,
+          86
+        ]
+      },
+      "visible": {
+        "width": 36,
+        "height": 32.25,
+        "centerOffsetX": 0,
+        "centerOffsetY": 0
+      }
+    },
+    {
+      "name": "asset:v05.ui.icon.chest",
+      "parent": "PixelButton",
+      "worldX": 837.33,
+      "worldY": 641.91,
+      "relX": -96,
+      "relY": 0,
+      "width": 48,
+      "height": 48,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          16,
+          22,
+          96,
+          84
+        ]
+      },
+      "visible": {
+        "width": 36,
+        "height": 31.5,
+        "centerOffsetX": 0,
+        "centerOffsetY": 0
+      }
+    },
+    {
+      "name": "asset:v05.ui.icon.codex",
+      "parent": "PixelButton",
+      "worldX": 293.33,
+      "worldY": 449.91,
+      "relX": -53.33,
+      "relY": 0,
+      "width": 48,
+      "height": 48,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          26,
+          16,
+          76,
+          96
+        ]
+      },
+      "visible": {
+        "width": 28.5,
+        "height": 36,
+        "centerOffsetX": 0,
+        "centerOffsetY": 0
+      }
+    },
+    {
+      "name": "asset:v05.ui.icon.settings",
+      "parent": "PixelButton",
+      "worldX": 880,
+      "worldY": 449.91,
+      "relX": -53.33,
+      "relY": 0,
+      "width": 48,
+      "height": 48,
+      "scaleX": 1,
+      "scaleY": 1,
+      "tex": {
+        "size": [
+          128,
+          128
+        ],
+        "alphaBox": [
+          16,
+          16,
+          96,
+          96
+        ]
+      },
+      "visible": {
+        "width": 36,
+        "height": 36,
+        "centerOffsetX": 0,
+        "centerOffsetY": 0
+      }
+    }
+  ],
+  "screens": {
+    "设置": {
+      "screen": "Settings",
+      "icons": [
+        {
+          "name": "asset:v05.ui.icon.settings",
+          "parent": "UIRoot",
+          "worldX": 640,
+          "worldY": 2122.8,
+          "relX": 0,
+          "relY": 737.78,
+          "width": 64,
+          "height": 64,
+          "scaleX": 1,
+          "scaleY": 1,
+          "tex": {
+            "size": [
+              128,
+              128
+            ],
+            "alphaBox": [
+              16,
+              16,
+              96,
+              96
+            ]
+          },
+          "visible": {
+            "width": 48,
+            "height": 48,
+            "centerOffsetX": 0,
+            "centerOffsetY": 0
+          }
+        }
+      ]
+    },
+    "图鉴": {
+      "screen": "Codex",
+      "icons": []
+    },
+    "炉具铺": {
+      "screen": "Shop",
+      "icons": []
+    },
+    "场景宝箱": {
+      "screen": "SceneInventory",
+      "icons": []
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
