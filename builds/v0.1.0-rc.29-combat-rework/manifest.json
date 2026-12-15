@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.29-combat-rework",
+  "createdAt": "2026-12-15",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-generated",
+  "previewQrCode": null,
+  "archiveComplete": true,
+  "fileCount": 2232,
+  "mainBytes": 2116779,
+  "totalBytes": 20612047,
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13258857
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-15-revert-background-package/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-15-revert-background-release-validation.md",
+  "validation": {
+    "focusedTests": "25/25",
+    "fullTests": "282/295 (13 pre-existing asset-fixture / legacy-assertion failures)",
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspaceValidator": "pass",
+    "webBuild": "pass",
+    "webScreenshots": 9,
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "visualReview": "pass — pure-color dark battle backdrop confirmed, HUD/brick/paddle/ball readability reconfirmed",
+    "realDevice": "not run",
+    "nativeIdeCompile": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "抖音原生预览二维码未生成，抖音 IDE 编译与真机触摸/清晰度/性能复验仍待完成。",
+    "全量测试 13 项失败均为此前已有的素材 fixture 或旧断言问题，与本轮改动无关。",
+    "两条胜利路线按“任一达成”实现并已写入界面与文档。",
+    "生成后未采用的炉城夜景图仍保留在 assets-source 与 game/assets/v05/backgrounds，但未被运行时引用，也未进入本次 Release 包；清理需用户确认。"
+  ]
+}
