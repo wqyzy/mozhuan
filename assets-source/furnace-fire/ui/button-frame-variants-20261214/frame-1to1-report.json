@@ -1,0 +1,24 @@
+{
+  "source": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\source\\reference-frame-214x312.png",
+  "source_sha256": "2aea1b82f1f1de72e0e4fe8f57b0c4f29fca8bd559064b18c13220be8621c455",
+  "output": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\frame-1to1-214x312.png",
+  "dimensions": [
+    214,
+    312
+  ],
+  "bbox": [
+    35,
+    40,
+    184,
+    281
+  ],
+  "opaque_pixels": 35521,
+  "transparent_ratio": 0.468,
+  "alpha_values": [
+    0,
+    255
+  ],
+  "opaque_rgb_mae": 0.0,
+  "method": "dark outer-frame connected component -> external contour fill; original RGB preserved",
+  "output_sha256": "63d0f9d7587acba952ab6ebc80785b2f758b6a329b52ee48a505dd28e7893d6b"
+}

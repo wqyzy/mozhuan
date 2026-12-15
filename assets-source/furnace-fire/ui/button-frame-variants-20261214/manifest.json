@@ -1,0 +1,104 @@
+[
+  {
+    "case": "wide",
+    "case_label": "横向拉长",
+    "variant": "classic",
+    "variant_label": "经典深蓝金",
+    "logical_size": [
+      80,
+      24
+    ],
+    "output_size": [
+      320,
+      96
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\wide-classic-320x96.png",
+    "colors": 11,
+    "transparent_ratio": 0.0063
+  },
+  {
+    "case": "wide",
+    "case_label": "横向拉长",
+    "variant": "bronze",
+    "variant_label": "青铜绿铜",
+    "logical_size": [
+      80,
+      24
+    ],
+    "output_size": [
+      320,
+      96
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\wide-bronze-320x96.png",
+    "colors": 11,
+    "transparent_ratio": 0.0063
+  },
+  {
+    "case": "wide",
+    "case_label": "横向拉长",
+    "variant": "burgundy",
+    "variant_label": "暗红金",
+    "logical_size": [
+      80,
+      24
+    ],
+    "output_size": [
+      320,
+      96
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\wide-burgundy-320x96.png",
+    "colors": 11,
+    "transparent_ratio": 0.0208
+  },
+  {
+    "case": "short",
+    "case_label": "纵向缩短",
+    "variant": "classic",
+    "variant_label": "经典深蓝金",
+    "logical_size": [
+      64,
+      16
+    ],
+    "output_size": [
+      256,
+      64
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\short-classic-256x64.png",
+    "colors": 11,
+    "transparent_ratio": 0.0039
+  },
+  {
+    "case": "short",
+    "case_label": "纵向缩短",
+    "variant": "bronze",
+    "variant_label": "青铜绿铜",
+    "logical_size": [
+      64,
+      16
+    ],
+    "output_size": [
+      256,
+      64
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\short-bronze-256x64.png",
+    "colors": 11,
+    "transparent_ratio": 0.0117
+  },
+  {
+    "case": "short",
+    "case_label": "纵向缩短",
+    "variant": "burgundy",
+    "variant_label": "暗红金",
+    "logical_size": [
+      64,
+      16
+    ],
+    "output_size": [
+      256,
+      64
+    ],
+    "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\short-burgundy-256x64.png",
+    "colors": 11,
+    "transparent_ratio": 0.0117
+  }
+]

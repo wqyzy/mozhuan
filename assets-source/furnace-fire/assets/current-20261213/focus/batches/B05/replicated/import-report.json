@@ -1,0 +1,242 @@
+[
+  {
+    "id": "badge-normal",
+    "size": 32,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-normal-source.png",
+    "master_sha256": "5c04af73fb47c59a7b3e46d668ed8fbbf4d3c9f6a1a3c0dfce7322a7a937c717",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-normal-32.png"
+    ],
+    "output_sha256": [
+      "6754e58f8a14def97743179d55ddc507360d7e10ea80c02d127c93706cec1f18"
+    ],
+    "dimensions": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "badge-normal",
+    "size": 64,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-normal-source.png",
+    "master_sha256": "5c04af73fb47c59a7b3e46d668ed8fbbf4d3c9f6a1a3c0dfce7322a7a937c717",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-normal-64.png"
+    ],
+    "output_sha256": [
+      "cc0da267b5324c69d9fa205d5d559b24643373a108a1a5f7153810e1c3a86c3c"
+    ],
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "badge-normal",
+    "size": 128,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-normal-source.png",
+    "master_sha256": "5c04af73fb47c59a7b3e46d668ed8fbbf4d3c9f6a1a3c0dfce7322a7a937c717",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-normal-128.png"
+    ],
+    "output_sha256": [
+      "b1be1f46e27db82bdad3df0ce6ade40fe9ac3cf5eb16f1502011a61656d68512"
+    ],
+    "dimensions": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "badge-fine",
+    "size": 32,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-fine-source.png",
+    "master_sha256": "c7b284b0026ad23b574f23e8c652f6e8baea3dabc3b57e827d56bb515e0ebfdc",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-fine-32.png"
+    ],
+    "output_sha256": [
+      "d7c7e3bb1ba2abd77a563f4efaba069dd7f5ebc56ff0d53776edfd34db0f7e54"
+    ],
+    "dimensions": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "badge-fine",
+    "size": 64,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-fine-source.png",
+    "master_sha256": "c7b284b0026ad23b574f23e8c652f6e8baea3dabc3b57e827d56bb515e0ebfdc",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-fine-64.png"
+    ],
+    "output_sha256": [
+      "30d72008a1c521efb7c8414520fe3ba7c8b9f805555f8a977f46d764637ff386"
+    ],
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "badge-fine",
+    "size": 128,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-fine-source.png",
+    "master_sha256": "c7b284b0026ad23b574f23e8c652f6e8baea3dabc3b57e827d56bb515e0ebfdc",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-fine-128.png"
+    ],
+    "output_sha256": [
+      "9e9c3a04123a51cfdb4f0e63a6ca49b0ee7092ed3a88418f7523004204ad5015"
+    ],
+    "dimensions": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "badge-rare",
+    "size": 32,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-rare-source.png",
+    "master_sha256": "2b533796f1460a3cd5b0a35765d3dc5bcd6b10578c87ade754bf87c693bd60f1",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-rare-32.png"
+    ],
+    "output_sha256": [
+      "44044e2bbb203c096c3170030912635961ccdf91ead022105f979faf61617163"
+    ],
+    "dimensions": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "badge-rare",
+    "size": 64,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-rare-source.png",
+    "master_sha256": "2b533796f1460a3cd5b0a35765d3dc5bcd6b10578c87ade754bf87c693bd60f1",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-rare-64.png"
+    ],
+    "output_sha256": [
+      "3bc151f5d14e23dd8b9b0e53b1cbb73c0e3f2369fd239f150498755cee0daca9"
+    ],
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "badge-rare",
+    "size": 128,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-rare-source.png",
+    "master_sha256": "2b533796f1460a3cd5b0a35765d3dc5bcd6b10578c87ade754bf87c693bd60f1",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-rare-128.png"
+    ],
+    "output_sha256": [
+      "08de1f8dc76a3d07f7685a88ba67e83f73600640ad75eacd5b62f4cb971697ce"
+    ],
+    "dimensions": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "badge-epic",
+    "size": 32,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-epic-source.png",
+    "master_sha256": "980cd53fafe215e65fcfd78e661ed06a8fedf23415ef12915bfa200e6df9b98f",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-epic-32.png"
+    ],
+    "output_sha256": [
+      "bebf675585bc465fdf7a8e4e0177e88808a27967602583d36dbbe8af5eb68767"
+    ],
+    "dimensions": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "badge-epic",
+    "size": 64,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-epic-source.png",
+    "master_sha256": "980cd53fafe215e65fcfd78e661ed06a8fedf23415ef12915bfa200e6df9b98f",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-epic-64.png"
+    ],
+    "output_sha256": [
+      "cc438611e2067013debc2537ece00b81125ce38bc193b6953fef567667ae1463"
+    ],
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "badge-epic",
+    "size": 128,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-epic-source.png",
+    "master_sha256": "980cd53fafe215e65fcfd78e661ed06a8fedf23415ef12915bfa200e6df9b98f",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-epic-128.png"
+    ],
+    "output_sha256": [
+      "7ee410dcf61b7b63105258e5b26f70dba7eeed5cd736f33f17f5e006472f10ff"
+    ],
+    "dimensions": [
+      128,
+      128
+    ]
+  },
+  {
+    "id": "badge-mythic",
+    "size": 32,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-mythic-source.png",
+    "master_sha256": "40b6fd68546ea2837ab33b0e3031ab46664038df38d746c09058cf9935048c72",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-mythic-32.png"
+    ],
+    "output_sha256": [
+      "b3b69030fb661e2fde625fb72e18f0cd4feb57bc0fa92b8f37a79707ec8369ab"
+    ],
+    "dimensions": [
+      32,
+      32
+    ]
+  },
+  {
+    "id": "badge-mythic",
+    "size": 64,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-mythic-source.png",
+    "master_sha256": "40b6fd68546ea2837ab33b0e3031ab46664038df38d746c09058cf9935048c72",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-mythic-64.png"
+    ],
+    "output_sha256": [
+      "ad757ed36396b7b8a91ce7e0b1b3c5b996b390bea084afd3730b7b5d3306046f"
+    ],
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "id": "badge-mythic",
+    "size": 128,
+    "master": "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\replicated\\assets\\badge-mythic-source.png",
+    "master_sha256": "40b6fd68546ea2837ab33b0e3031ab46664038df38d746c09058cf9935048c72",
+    "outputs": [
+      "assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\processed\\badge-mythic-128.png"
+    ],
+    "output_sha256": [
+      "b3fedf104b32b8f55772fe3ca1b79a1b21c7754fffb8038e0b5896b1636af54d"
+    ],
+    "dimensions": [
+      128,
+      128
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "source": "MVP scripts/sn-sprite-batches.json · characters",
+  "seed": 20261240,
+  "sizes": [
+    48,
+    56,
+    128
+  ],
+  "note": "每个表情一条 item。两态必须同种子——本批 seed 步长按人物分组，脚本内 name 含表情后缀时共用种子见 README",
+  "items": [
+    {
+      "name": "cui-期待",
+      "prompt": "A single half-body portrait of Cui Shen (崔婶), a kind middle-aged Chinese woman, round face, navy headscarf, cream cross-collar robe, holding a paper lantern. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": true,
+      "integrated": false
+    },
+    {
+      "name": "cui-满意",
+      "prompt": "A single half-body portrait of Cui Shen (崔婶), a kind middle-aged Chinese woman, round face, navy headscarf, cream cross-collar robe, holding a paper lantern. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": true,
+      "integrated": false
+    },
+    {
+      "name": "alu-期待",
+      "prompt": "A single half-body portrait of A Luo (阿萝), a young Chinese embroiderer, twin hair buns, pink ruqun dress, bright eyes, dimples. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "alu-满意",
+      "prompt": "A single half-body portrait of A Luo (阿萝), a young Chinese embroiderer, twin hair buns, pink ruqun dress, bright eyes, dimples. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "tie-期待",
+      "prompt": "A single half-body portrait of Tong Bo (佟伯), an elderly Chinese farmer, weathered face, gray-white beard, blue headscarf, brown coarse cloth robe, holding a sickle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "tie-满意",
+      "prompt": "A single half-body portrait of Tong Bo (佟伯), an elderly Chinese farmer, weathered face, gray-white beard, blue headscarf, brown coarse cloth robe, holding a sickle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "monastery-期待",
+      "prompt": "A single half-body portrait of the temple keeper (守寺人), a Chinese Buddhist monk, bald head, gray-blue monk robe, holding a string of prayer beads, calm face. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "monastery-满意",
+      "prompt": "A single half-body portrait of the temple keeper (守寺人), a Chinese Buddhist monk, bald head, gray-blue monk robe, holding a string of prayer beads, calm face. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "tongbo-期待",
+      "prompt": "A single half-body portrait of Lao Guan (老关), an elderly Chinese boatman, bamboo conical hat, gray-white beard, brown coarse cloth robe, holding a wooden boat oar. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "tongbo-满意",
+      "prompt": "A single half-body portrait of Lao Guan (老关), an elderly Chinese boatman, bamboo conical hat, gray-white beard, brown coarse cloth robe, holding a wooden boat oar. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "zhishi-期待",
+      "prompt": "A single half-body portrait of the weaving workshop master (织坊师傅), a middle-aged Chinese weaver, square face, moustache, indigo long robe, holding a wooden weaving shuttle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "zhishi-满意",
+      "prompt": "A single half-body portrait of the weaving workshop master (织坊师傅), a middle-aged Chinese weaver, square face, moustache, indigo long robe, holding a wooden weaving shuttle. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "lao-kan-期待",
+      "prompt": "A single half-body portrait of Lao Kan (老阚), a thin Chinese night watchman in his fifties, full beard, dark brown short jacket, holding a lantern on a long pole. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "lao-kan-满意",
+      "prompt": "A single half-body portrait of Lao Kan (老阚), a thin Chinese night watchman in his fifties, full beard, dark brown short jacket, holding a lantern on a long pole. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "ding-jiu-期待",
+      "prompt": "A single half-body portrait of Ding Jiu (丁九), a Chinese peddler in his forties, straw hat, carrying a shoulder pole with strings of small bells. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "ding-jiu-满意",
+      "prompt": "A single half-body portrait of Ding Jiu (丁九), a Chinese peddler in his forties, straw hat, carrying a shoulder pole with strings of small bells. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "su-er-期待",
+      "prompt": "A single half-body portrait of Su Er (苏二), a young Chinese woman, hair in a bun with a hairpin, lotus-pink ruqun dress, holding a small bronze hand mirror. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "su-er-满意",
+      "prompt": "A single half-body portrait of Su Er (苏二), a young Chinese woman, hair in a bun with a hairpin, lotus-pink ruqun dress, holding a small bronze hand mirror. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "liu-xianzi-期待",
+      "prompt": "A single half-body portrait of Mr. Liu (柳先生), a male Chinese storyteller in his forties, long beard, cyan robe, holding a folding fan. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: expectant, eyebrows raised, eyes wide open, mouth slightly open.",
+      "generated": false,
+      "integrated": false
+    },
+    {
+      "name": "liu-xianzi-满意",
+      "prompt": "A single half-body portrait of Mr. Liu (柳先生), a male Chinese storyteller in his forties, long beard, cyan robe, holding a folding fan. Chibi proportions, head occupies about half the frame, shoulders cut off at the bottom. Expression: satisfied, eyebrows relaxed, eyes curved like crescents, mouth corners raised.",
+      "generated": false,
+      "integrated": false
+    }
+  ]
+}

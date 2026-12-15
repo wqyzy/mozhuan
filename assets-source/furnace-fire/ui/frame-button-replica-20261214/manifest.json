@@ -1,0 +1,87 @@
+{
+  "title": "标题界面对话框与开始营业按钮 · 代码像素复刻",
+  "kind": "procedural-pixel-ui",
+  "createdAt": "2026-12-14",
+  "source": "source/screen-title-source.png（用户提供的 941x1672 标题界面原图）",
+  "logicalPixel": "1 逻辑像素 = 原图 3 像素",
+  "panel": {
+    "w": 268,
+    "h": 83,
+    "margin": 10,
+    "frameThickness": 8,
+    "interior": "252x67",
+    "note": "导出图含 10px 透明留白，供四角回纹外凸；面板本体从 (10,10) 开始。"
+  },
+  "button": {
+    "w": 153,
+    "h": 36,
+    "margin": 6,
+    "note": "导出图含 6px 透明留白；按钮本体从 (6,6) 开始。按钮文字不烘焙，运行时叠加。"
+  },
+  "files": [
+    {
+      "file": "panel/dialog-panel-288x103.png",
+      "scale": 1,
+      "width": 288,
+      "height": 103,
+      "bytes": 13388,
+      "sha256": "125ff293863bb06698f1b149672da27b4f5c0421398de039d2ee6117e6dcebdc"
+    },
+    {
+      "file": "panel/dialog-panel-576x206.png",
+      "scale": 2,
+      "width": 576,
+      "height": 206,
+      "bytes": 17587,
+      "sha256": "927e9d9f131da2f46df23dec235f1c0b5d2392bf0d2d54005e431d64ab1c9686"
+    },
+    {
+      "file": "panel/dialog-panel-864x309.png",
+      "scale": 3,
+      "width": 864,
+      "height": 309,
+      "bytes": 21437,
+      "sha256": "395d494942a39a1934f9191a2183e39109ee62eb8429a93ad9872be39ee9ecfe"
+    },
+    {
+      "file": "panel/dialog-panel-1152x412.png",
+      "scale": 4,
+      "width": 1152,
+      "height": 412,
+      "bytes": 26333,
+      "sha256": "a41d194554efef11d81489f5917aed0b79fcb41232f866364f9e0eacb8be5ed3"
+    },
+    {
+      "file": "button/start-button-165x48.png",
+      "scale": 1,
+      "width": 165,
+      "height": 48,
+      "bytes": 1763,
+      "sha256": "611850c75197e2d74e93c160e2e13aba8ea1fdc0fadb74e6b7a23ed6daf8e4be"
+    },
+    {
+      "file": "button/start-button-330x96.png",
+      "scale": 2,
+      "width": 330,
+      "height": 96,
+      "bytes": 2322,
+      "sha256": "f69dd5f47760764bcf4ef816199f0326f9f83088902bdcbf43aba75e71f586f9"
+    },
+    {
+      "file": "button/start-button-495x144.png",
+      "scale": 3,
+      "width": 495,
+      "height": 144,
+      "bytes": 2952,
+      "sha256": "c6ceb222383d5be0eaa2aa1822bff2e893dd4bc2769c2fb6405adee4b053fa9f"
+    },
+    {
+      "file": "button/start-button-660x192.png",
+      "scale": 4,
+      "width": 660,
+      "height": 192,
+      "bytes": 3825,
+      "sha256": "82052ccfe2cba14d761d91324248e9352f15ab27aff823ec396be404d02838b3"
+    }
+  ]
+}

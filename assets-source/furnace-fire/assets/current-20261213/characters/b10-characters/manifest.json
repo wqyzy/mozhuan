@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "batch": "B10",
+  "version": "v3",
+  "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B10-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "canvasPx": 128,
+  "contentTargetPx": 96,
+  "paperColor": [
+    254,
+    249,
+    247
+  ],
+  "backgroundRemoval": "full-sheet edge flood fill (4-neighbour, tolerance 90, paper color = sheet mode color; removes near-white paper and peach card border together)",
+  "cleaning": "8-connected components; each character is one main component (>= 20000px); attach small components inside its bbox (stove smoke, lantern tassels); drop components < 64px (card-border specks) and rounded-corner blocks (touch side and top/bottom edge, <= 64px)",
+  "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px canvas",
+  "method": "whole-sheet flood fill (tolerance 90) + connected-component extraction + 96px centred normalization; props and smoke kept",
+  "files": [
+    {
+      "id": "v05.b10.cui",
+      "label": "崔掌柜",
+      "size": 32,
+      "sourceBox": [
+        19,
+        114,
+        518,
+        819
+      ],
+      "contentSize": [
+        499,
+        705
+      ],
+      "canvasAlphaBox": [
+        30,
+        16,
+        68,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\cui-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\cui-32.png",
+      "bytes": 957,
+      "sha256": "bdbd710f8d296d8fb038fab21ebf0a2be5456d0428cd70263d3f3bb69df3d526"
+    },
+    {
+      "id": "v05.b10.cui",
+      "label": "崔掌柜",
+      "size": 64,
+      "sourceBox": [
+        19,
+        114,
+        518,
+        819
+      ],
+      "contentSize": [
+        499,
+        705
+      ],
+      "canvasAlphaBox": [
+        30,
+        16,
+        68,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\cui-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\cui-64.png",
+      "bytes": 2737,
+      "sha256": "10d522d6592851f7dd7b0ea7bbacf93d846801da23ebe76e73ae49d56702c7db"
+    },
+    {
+      "id": "v05.b10.cui",
+      "label": "崔掌柜",
+      "size": 128,
+      "sourceBox": [
+        19,
+        114,
+        518,
+        819
+      ],
+      "contentSize": [
+        499,
+        705
+      ],
+      "canvasAlphaBox": [
+        30,
+        16,
+        68,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\cui-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\cui-128.png",
+      "bytes": 7413,
+      "sha256": "863ebb18f274419c9527b1e2ff94d22baca06427597e776da04cb69c4279f0e4"
+    },
+    {
+      "id": "v05.b10.apprentice",
+      "label": "铁匠学徒",
+      "size": 32,
+      "sourceBox": [
+        560,
+        104,
+        1001,
+        818
+      ],
+      "contentSize": [
+        441,
+        714
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\apprentice-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\apprentice-32.png",
+      "bytes": 842,
+      "sha256": "4da3d3f807922430016409c401e29677bdfb59ac83beee3a921a66dfabefe43d"
+    },
+    {
+      "id": "v05.b10.apprentice",
+      "label": "铁匠学徒",
+      "size": 64,
+      "sourceBox": [
+        560,
+        104,
+        1001,
+        818
+      ],
+      "contentSize": [
+        441,
+        714
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\apprentice-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\apprentice-64.png",
+      "bytes": 2500,
+      "sha256": "de03a4f6bce7e81bd387b9df6428743211762d04dbd662f6b2f6983505f5642a"
+    },
+    {
+      "id": "v05.b10.apprentice",
+      "label": "铁匠学徒",
+      "size": 128,
+      "sourceBox": [
+        560,
+        104,
+        1001,
+        818
+      ],
+      "contentSize": [
+        441,
+        714
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\apprentice-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\apprentice-128.png",
+      "bytes": 6679,
+      "sha256": "e83f8df4f9d13db066e0d0f01b0ff6d7c726d98d117bceb4ca0f701158da8f11"
+    },
+    {
+      "id": "v05.b10.monastery",
+      "label": "守寺人",
+      "size": 32,
+      "sourceBox": [
+        1060,
+        122,
+        1488,
+        819
+      ],
+      "contentSize": [
+        428,
+        697
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\monastery-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\monastery-32.png",
+      "bytes": 905,
+      "sha256": "4c35db8ca81925037378b07bd059771d034a96cacc776fc57652cd7f41405ff5"
+    },
+    {
+      "id": "v05.b10.monastery",
+      "label": "守寺人",
+      "size": 64,
+      "sourceBox": [
+        1060,
+        122,
+        1488,
+        819
+      ],
+      "contentSize": [
+        428,
+        697
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\monastery-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\monastery-64.png",
+      "bytes": 2452,
+      "sha256": "507ecc50e516b83ca25ccc082d9c5283ae32d3c124c45be9944850f8043f7a71"
+    },
+    {
+      "id": "v05.b10.monastery",
+      "label": "守寺人",
+      "size": 128,
+      "sourceBox": [
+        1060,
+        122,
+        1488,
+        819
+      ],
+      "contentSize": [
+        428,
+        697
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\monastery-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\monastery-128.png",
+      "bytes": 6639,
+      "sha256": "a00220c6b82ee6ab94b201ecf237b25ba309c33a4b9b974e63ed83279b2c5cd8"
+    },
+    {
+      "id": "v05.b10.alu",
+      "label": "阿露",
+      "size": 32,
+      "sourceBox": [
+        1558,
+        114,
+        1987,
+        819
+      ],
+      "contentSize": [
+        429,
+        705
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\alu-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\alu-32.png",
+      "bytes": 852,
+      "sha256": "05cd0aa4410cb5bb8790b56a9640fd5310f6d1b26d6f0ec697bab7ec2e295868"
+    },
+    {
+      "id": "v05.b10.alu",
+      "label": "阿露",
+      "size": 64,
+      "sourceBox": [
+        1558,
+        114,
+        1987,
+        819
+      ],
+      "contentSize": [
+        429,
+        705
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\alu-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\alu-64.png",
+      "bytes": 2314,
+      "sha256": "e0942496764c4ac21577a28708d510e3502133d27089ebf0a5a881767af990cb"
+    },
+    {
+      "id": "v05.b10.alu",
+      "label": "阿露",
+      "size": 128,
+      "sourceBox": [
+        1558,
+        114,
+        1987,
+        819
+      ],
+      "contentSize": [
+        429,
+        705
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        58,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\alu-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\alu-128.png",
+      "bytes": 6649,
+      "sha256": "c9d358ffcf3f743036f7b52eed3dbbde870e0d30a1041fdb23b11e76039b44c7"
+    },
+    {
+      "id": "v05.b10.tongbo",
+      "label": "童伯",
+      "size": 32,
+      "sourceBox": [
+        2071,
+        114,
+        2455,
+        821
+      ],
+      "contentSize": [
+        384,
+        707
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\tongbo-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\tongbo-32.png",
+      "bytes": 857,
+      "sha256": "b135e165910ed98618886e56cd540d65a4307383cd73418f85fb891c0960bb19"
+    },
+    {
+      "id": "v05.b10.tongbo",
+      "label": "童伯",
+      "size": 64,
+      "sourceBox": [
+        2071,
+        114,
+        2455,
+        821
+      ],
+      "contentSize": [
+        384,
+        707
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\tongbo-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\tongbo-64.png",
+      "bytes": 2419,
+      "sha256": "4e5c20d3364abb6cc134ba6cf54632643db8ef7eb4d46f7011546783f72ee3c2"
+    },
+    {
+      "id": "v05.b10.tongbo",
+      "label": "童伯",
+      "size": 128,
+      "sourceBox": [
+        2071,
+        114,
+        2455,
+        821
+      ],
+      "contentSize": [
+        384,
+        707
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        52,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\tongbo-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\tongbo-128.png",
+      "bytes": 6425,
+      "sha256": "d916920aed086d2b96b7b2daf33b393ca5d7ca8e22d0bca2c6df8a738fc82525"
+    },
+    {
+      "id": "v05.b10.weaver",
+      "label": "织坊师傅",
+      "size": 32,
+      "sourceBox": [
+        32,
+        909,
+        514,
+        1630
+      ],
+      "contentSize": [
+        482,
+        721
+      ],
+      "canvasAlphaBox": [
+        32,
+        16,
+        64,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\weaver-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\weaver-32.png",
+      "bytes": 1062,
+      "sha256": "5007b0aef3fc517613bc153005217b7e01f49499f60c8399bb004498ce870b11"
+    },
+    {
+      "id": "v05.b10.weaver",
+      "label": "织坊师傅",
+      "size": 64,
+      "sourceBox": [
+        32,
+        909,
+        514,
+        1630
+      ],
+      "contentSize": [
+        482,
+        721
+      ],
+      "canvasAlphaBox": [
+        32,
+        16,
+        64,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\weaver-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\weaver-64.png",
+      "bytes": 3091,
+      "sha256": "8f6a6be1862ae3996106b5832e1b2170e39f33c3e083db5a84234ec4d061d4b4"
+    },
+    {
+      "id": "v05.b10.weaver",
+      "label": "织坊师傅",
+      "size": 128,
+      "sourceBox": [
+        32,
+        909,
+        514,
+        1630
+      ],
+      "contentSize": [
+        482,
+        721
+      ],
+      "canvasAlphaBox": [
+        32,
+        16,
+        64,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\weaver-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\weaver-128.png",
+      "bytes": 8931,
+      "sha256": "4a0358c5a4a918366d2a5831ea0dbe8e3cdbf8fc3e96cf7b747dd96e94ff0afc"
+    },
+    {
+      "id": "v05.b10.lao-kan",
+      "label": "老侃",
+      "size": 32,
+      "sourceBox": [
+        570,
+        897,
+        983,
+        1630
+      ],
+      "contentSize": [
+        413,
+        733
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        54,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\lao-kan-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\lao-kan-32.png",
+      "bytes": 956,
+      "sha256": "717b69ee020e499d4dc8d2b9f190a96ada1b5b406a6342d90de3701cb5d96df5"
+    },
+    {
+      "id": "v05.b10.lao-kan",
+      "label": "老侃",
+      "size": 64,
+      "sourceBox": [
+        570,
+        897,
+        983,
+        1630
+      ],
+      "contentSize": [
+        413,
+        733
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        54,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\lao-kan-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\lao-kan-64.png",
+      "bytes": 2806,
+      "sha256": "5c1c9bd9ae06534c76aa1ae5273535d14de340cde0f3d1e800bb45fd4a98010c"
+    },
+    {
+      "id": "v05.b10.lao-kan",
+      "label": "老侃",
+      "size": 128,
+      "sourceBox": [
+        570,
+        897,
+        983,
+        1630
+      ],
+      "contentSize": [
+        413,
+        733
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        54,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\lao-kan-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\lao-kan-128.png",
+      "bytes": 8059,
+      "sha256": "ef8073e0a764371ce2b427dca6ebb2791d72b21f62b3addda02b068954db8e32"
+    },
+    {
+      "id": "v05.b10.ding-jiu",
+      "label": "丁九",
+      "size": 32,
+      "sourceBox": [
+        1083,
+        898,
+        1474,
+        1635
+      ],
+      "contentSize": [
+        391,
+        737
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        51,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\ding-jiu-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\ding-jiu-32.png",
+      "bytes": 744,
+      "sha256": "45757289b99d49d2ce1eb7c1cd024756daec9ee68051e4dc3e399818feaa59ae"
+    },
+    {
+      "id": "v05.b10.ding-jiu",
+      "label": "丁九",
+      "size": 64,
+      "sourceBox": [
+        1083,
+        898,
+        1474,
+        1635
+      ],
+      "contentSize": [
+        391,
+        737
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        51,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\ding-jiu-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\ding-jiu-64.png",
+      "bytes": 2061,
+      "sha256": "8914748df4ea9016235ac83c8bbf019a6d25df95f62213ff0a695c484980f954"
+    },
+    {
+      "id": "v05.b10.ding-jiu",
+      "label": "丁九",
+      "size": 128,
+      "sourceBox": [
+        1083,
+        898,
+        1474,
+        1635
+      ],
+      "contentSize": [
+        391,
+        737
+      ],
+      "canvasAlphaBox": [
+        38,
+        16,
+        51,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\ding-jiu-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\ding-jiu-128.png",
+      "bytes": 5471,
+      "sha256": "0c01aa81a6330fac63b318b96cd8fa40d98b716b5fdd4a3de8961930100009ee"
+    },
+    {
+      "id": "v05.b10.su-er",
+      "label": "苏儿",
+      "size": 32,
+      "sourceBox": [
+        1554,
+        907,
+        1994,
+        1629
+      ],
+      "contentSize": [
+        440,
+        722
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\su-er-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\su-er-32.png",
+      "bytes": 929,
+      "sha256": "2083f524c170db46e25db267bdf1d532513d458869d1d0dd1b457ddb53ec535b"
+    },
+    {
+      "id": "v05.b10.su-er",
+      "label": "苏儿",
+      "size": 64,
+      "sourceBox": [
+        1554,
+        907,
+        1994,
+        1629
+      ],
+      "contentSize": [
+        440,
+        722
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\su-er-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\su-er-64.png",
+      "bytes": 2618,
+      "sha256": "5f97abb30112ce6ad990e502cc4733df17939d64ec4f1c9ef89cdfa3ab017117"
+    },
+    {
+      "id": "v05.b10.su-er",
+      "label": "苏儿",
+      "size": 128,
+      "sourceBox": [
+        1554,
+        907,
+        1994,
+        1629
+      ],
+      "contentSize": [
+        440,
+        722
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\su-er-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\su-er-128.png",
+      "bytes": 7345,
+      "sha256": "48d6e7755178fdaa01792f94f65d7560ea3d1a743e419e74c67543f7371c0dd8"
+    },
+    {
+      "id": "v05.b10.liu-xianzi",
+      "label": "柳仙子",
+      "size": 32,
+      "sourceBox": [
+        2040,
+        900,
+        2479,
+        1643
+      ],
+      "contentSize": [
+        439,
+        743
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\liu-xianzi-32.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\liu-xianzi-32.png",
+      "bytes": 1034,
+      "sha256": "5ac7fd5cff25c926ab0b578a849ed4ff5bbb15bb16a30e46d584f26b86d84753"
+    },
+    {
+      "id": "v05.b10.liu-xianzi",
+      "label": "柳仙子",
+      "size": 64,
+      "sourceBox": [
+        2040,
+        900,
+        2479,
+        1643
+      ],
+      "contentSize": [
+        439,
+        743
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\liu-xianzi-64.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\liu-xianzi-64.png",
+      "bytes": 3088,
+      "sha256": "7b27f8e5c3358322ffd4bad36a16ed4afbc689a1adc824765ccb05b0921638c6"
+    },
+    {
+      "id": "v05.b10.liu-xianzi",
+      "label": "柳仙子",
+      "size": 128,
+      "sourceBox": [
+        2040,
+        900,
+        2479,
+        1643
+      ],
+      "contentSize": [
+        439,
+        743
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b10\\liu-xianzi-128.png",
+      "game": "game\\assets\\v05\\formal\\b10-characters\\liu-xianzi-128.png",
+      "bytes": 8825,
+      "sha256": "7365723524b54dbaba40e31e12aa13e3a261a0724506744762f510e5a08f49da"
+    }
+  ]
+}

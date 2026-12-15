@@ -1,0 +1,32 @@
+[
+  {
+    "state": "normal",
+    "button": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-normal-560x96.png",
+    "shadow_demo": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-normal-shadow-592x128.png",
+    "shadow_strength": 0.75,
+    "alpha_values": [
+      0,
+      255
+    ]
+  },
+  {
+    "state": "hover",
+    "button": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-hover-560x96.png",
+    "shadow_demo": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-hover-shadow-592x128.png",
+    "shadow_strength": 1.15,
+    "alpha_values": [
+      0,
+      255
+    ]
+  },
+  {
+    "state": "pressed",
+    "button": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-pressed-560x96.png",
+    "shadow_demo": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-light-states\\homepage-button-navy-gold-pressed-shadow-592x128.png",
+    "shadow_strength": 0.45,
+    "alpha_values": [
+      0,
+      255
+    ]
+  }
+]

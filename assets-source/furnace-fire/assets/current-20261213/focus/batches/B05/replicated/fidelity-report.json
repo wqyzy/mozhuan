@@ -1,0 +1,188 @@
+{
+  "source": "D:\\ccproject\\douyin-minigame-competition\\assets-source\\furnace-fire\\assets\\current-20261213\\focus\\batches\\B05\\source\\batch-sheet.png",
+  "source_sha256": "369c376b745b71cc517428cdea7653efa52219c613044fc78fef37e333ec6e41",
+  "threshold_lab": 10,
+  "padding_px": 10,
+  "badges": [
+    {
+      "id": "badge-normal",
+      "source_cell_box": [
+        77,
+        161,
+        478,
+        829
+      ],
+      "source_badge_box_absolute": [
+        127,
+        281,
+        442,
+        706
+      ],
+      "output_box_absolute": [
+        117,
+        271,
+        452,
+        716
+      ],
+      "native_size": [
+        335,
+        445
+      ],
+      "native_path": "assets\\badge-normal-source.png",
+      "double_path": "assets\\badge-normal-source-2x.png",
+      "native_sha256": "5c04af73fb47c59a7b3e46d668ed8fbbf4d3c9f6a1a3c0dfce7322a7a937c717",
+      "opaque_pixels": 106008,
+      "transparent_ratio": 0.2889,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_rgb_mae": 0.0,
+      "method": "original batch-sheet crop + Lab background segmentation; RGB pixels copied unchanged"
+    },
+    {
+      "id": "badge-fine",
+      "source_cell_box": [
+        548,
+        152,
+        960,
+        838
+      ],
+      "source_badge_box_absolute": [
+        590,
+        272,
+        917,
+        719
+      ],
+      "output_box_absolute": [
+        580,
+        262,
+        927,
+        729
+      ],
+      "native_size": [
+        347,
+        467
+      ],
+      "native_path": "assets\\badge-fine-source.png",
+      "double_path": "assets\\badge-fine-source-2x.png",
+      "native_sha256": "c7b284b0026ad23b574f23e8c652f6e8baea3dabc3b57e827d56bb515e0ebfdc",
+      "opaque_pixels": 114378,
+      "transparent_ratio": 0.2942,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_rgb_mae": 0.0,
+      "method": "original batch-sheet crop + Lab background segmentation; RGB pixels copied unchanged"
+    },
+    {
+      "id": "badge-rare",
+      "source_cell_box": [
+        1023,
+        152,
+        1440,
+        838
+      ],
+      "source_badge_box_absolute": [
+        1058,
+        251,
+        1404,
+        731
+      ],
+      "output_box_absolute": [
+        1048,
+        241,
+        1414,
+        741
+      ],
+      "native_size": [
+        366,
+        500
+      ],
+      "native_path": "assets\\badge-rare-source.png",
+      "double_path": "assets\\badge-rare-source-2x.png",
+      "native_sha256": "2b533796f1460a3cd5b0a35765d3dc5bcd6b10578c87ade754bf87c693bd60f1",
+      "opaque_pixels": 131108,
+      "transparent_ratio": 0.2836,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_rgb_mae": 0.0,
+      "method": "original batch-sheet crop + Lab background segmentation; RGB pixels copied unchanged"
+    },
+    {
+      "id": "badge-epic",
+      "source_cell_box": [
+        1500,
+        152,
+        1921,
+        838
+      ],
+      "source_badge_box_absolute": [
+        1528,
+        238,
+        1887,
+        751
+      ],
+      "output_box_absolute": [
+        1518,
+        228,
+        1897,
+        761
+      ],
+      "native_size": [
+        379,
+        533
+      ],
+      "native_path": "assets\\badge-epic-source.png",
+      "double_path": "assets\\badge-epic-source-2x.png",
+      "native_sha256": "980cd53fafe215e65fcfd78e661ed06a8fedf23415ef12915bfa200e6df9b98f",
+      "opaque_pixels": 145861,
+      "transparent_ratio": 0.2779,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_rgb_mae": 0.0,
+      "method": "original batch-sheet crop + Lab background segmentation; RGB pixels copied unchanged"
+    },
+    {
+      "id": "badge-mythic",
+      "source_cell_box": [
+        1983,
+        152,
+        2427,
+        838
+      ],
+      "source_badge_box_absolute": [
+        2007,
+        184,
+        2390,
+        771
+      ],
+      "output_box_absolute": [
+        1997,
+        174,
+        2400,
+        781
+      ],
+      "native_size": [
+        403,
+        607
+      ],
+      "native_path": "assets\\badge-mythic-source.png",
+      "double_path": "assets\\badge-mythic-source-2x.png",
+      "native_sha256": "40b6fd68546ea2837ab33b0e3031ab46664038df38d746c09058cf9935048c72",
+      "opaque_pixels": 171816,
+      "transparent_ratio": 0.2976,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "opaque_rgb_mae": 0.0,
+      "method": "original batch-sheet crop + Lab background segmentation; RGB pixels copied unchanged"
+    }
+  ]
+}

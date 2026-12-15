@@ -1,0 +1,164 @@
+[
+  {
+    "id": "navy-gold",
+    "label": "深蓝金",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-navy-gold-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-navy-gold-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  },
+  {
+    "id": "burgundy-gold",
+    "label": "暗红金",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-burgundy-gold-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-burgundy-gold-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  },
+  {
+    "id": "teal-copper",
+    "label": "深青铜",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-teal-copper-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-teal-copper-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  },
+  {
+    "id": "purple-silver",
+    "label": "紫银",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-purple-silver-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-purple-silver-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  },
+  {
+    "id": "slate-silver",
+    "label": "灰蓝银",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-slate-silver-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-slate-silver-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  },
+  {
+    "id": "brown-champagne",
+    "label": "棕香槟",
+    "high_res": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\homepage-button-brown-champagne-560x96.png",
+    "production": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-color-variants\\production\\homepage-button-brown-champagne-280x48.png",
+    "sizes": [
+      [
+        560,
+        96
+      ],
+      [
+        280,
+        48
+      ]
+    ],
+    "colors": 10,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "center_rgba": [
+      254,
+      241,
+      227,
+      255
+    ]
+  }
+]

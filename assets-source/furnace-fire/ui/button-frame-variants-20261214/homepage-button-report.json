@@ -1,0 +1,93 @@
+{
+  "master": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\frame-1to1-214x312.png",
+  "logical_size": [
+    140,
+    24
+  ],
+  "palette": {
+    "outer_dark": [
+      5,
+      26,
+      37,
+      255
+    ],
+    "outer": [
+      5,
+      26,
+      37,
+      255
+    ],
+    "gold": [
+      238,
+      188,
+      112,
+      255
+    ],
+    "gold_dark": [
+      171,
+      135,
+      80,
+      255
+    ],
+    "center": [
+      254,
+      241,
+      227,
+      255
+    ],
+    "center_light": [
+      255,
+      245,
+      231,
+      255
+    ],
+    "center_shadow": [
+      228,
+      216,
+      204,
+      255
+    ],
+    "stud": [
+      238,
+      188,
+      112,
+      255
+    ],
+    "stud_light": [
+      255,
+      203,
+      120,
+      255
+    ]
+  },
+  "outputs": [
+    {
+      "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-button-280x48.png",
+      "size": [
+        280,
+        48
+      ],
+      "scale": 2,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.0036,
+      "colors": 8
+    },
+    {
+      "path": "assets-source\\furnace-fire\\ui\\button-frame-variants-20261214\\homepage-button-560x96.png",
+      "size": [
+        560,
+        96
+      ],
+      "scale": 4,
+      "alpha_values": [
+        0,
+        255
+      ],
+      "transparent_ratio": 0.0036,
+      "colors": 8
+    }
+  ]
+}

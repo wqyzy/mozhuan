@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "batch": "B02",
+  "title": "面板与边框",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B02-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "mode": "ui",
+  "sizes": [
+    "32h",
+    "64h",
+    "128h",
+    "720w"
+  ],
+  "paletteColors": 96,
+  "filterMode": "nearest",
+  "backgroundRemoval": "edge flood fill with calibrated source boxes",
+  "contactSheet": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/contact-sheet.png",
+  "sourceCellReview": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/source-cell-review.png",
+  "assets": [
+    {
+      "id": "v05.ui.panel.main",
+      "label": "主页面板",
+      "slug": "panel-main",
+      "sourceIndex": 1,
+      "sourceBox": [
+        52,
+        143,
+        476,
+        788
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-main-720w.png",
+      "dimensions": [
+        720,
+        1095
+      ],
+      "suggestedIntegration": "主页中央面板/模块坞底框",
+      "note": "深青底黄铜双层边。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.card",
+      "label": "通用卡片框",
+      "slug": "panel-card",
+      "sourceIndex": 2,
+      "sourceBox": [
+        509,
+        131,
+        975,
+        788
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-card-720w.png",
+      "dimensions": [
+        720,
+        1015
+      ],
+      "suggestedIntegration": "订单、炉具、图鉴通用卡片",
+      "note": "样张为浅米色卡片，与提示词深青描述不同；按可见对象保留。",
+      "fallback": "scroll_page"
+    },
+    {
+      "id": "v05.ui.panel.order.tall",
+      "label": "高订单票券",
+      "slug": "ticket-tall",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1008,
+        112,
+        1474,
+        814
+      ],
+      "primary": "game/assets/v05/formal/b02/ticket-tall-720w.png",
+      "dimensions": [
+        720,
+        1085
+      ],
+      "suggestedIntegration": "竖向订单票券",
+      "note": "第3格可见窄长竖向票券；按可见外形校准为高票券。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.order.wide",
+      "label": "宽订单票券",
+      "slug": "ticket-wide",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1507,
+        112,
+        1973,
+        814
+      ],
+      "primary": "game/assets/v05/formal/b02/ticket-wide-720w.png",
+      "dimensions": [
+        720,
+        1085
+      ],
+      "suggestedIntegration": "宽订单票券/横向信息卡",
+      "note": "第4格可见较宽竖向票券；宽/高语义仍需运行时9-patch复核。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.combat-hud",
+      "label": "战斗HUD框",
+      "slug": "panel-combat-hud",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2006,
+        177,
+        2433,
+        766
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-combat-hud-720w.png",
+      "dimensions": [
+        720,
+        993
+      ],
+      "suggestedIntegration": "战斗顶部HUD底框",
+      "note": "四格深青框架。",
+      "fallback": "hud_frame"
+    },
+    {
+      "id": "v05.ui.panel.dialog",
+      "label": "故事/对话框",
+      "slug": "panel-dialog",
+      "sourceIndex": 6,
+      "sourceBox": [
+        69,
+        911,
+        476,
+        1551
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-dialog-720w.png",
+      "dimensions": [
+        720,
+        1132
+      ],
+      "suggestedIntegration": "剧情对话、过场说明框",
+      "note": "深青面板叠加浅色对话框。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.codex",
+      "label": "图鉴详情框",
+      "slug": "panel-codex",
+      "sourceIndex": 7,
+      "sourceBox": [
+        509,
+        909,
+        975,
+        1551
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-codex-720w.png",
+      "dimensions": [
+        720,
+        992
+      ],
+      "suggestedIntegration": "图鉴详情页",
+      "note": "竖向深青详情框。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.reward",
+      "label": "套装奖励框",
+      "slug": "panel-reward",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1008,
+        910,
+        1474,
+        1552
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-reward-720w.png",
+      "dimensions": [
+        720,
+        992
+      ],
+      "suggestedIntegration": "宝箱/套装奖励展示",
+      "note": "斜角浅色装饰按可见对象保留。",
+      "fallback": "panel_frame"
+    },
+    {
+      "id": "v05.ui.panel.inventory",
+      "label": "库存道具卡",
+      "slug": "panel-inventory",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1507,
+        916,
+        1973,
+        1551
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-inventory-720w.png",
+      "dimensions": [
+        720,
+        981
+      ],
+      "suggestedIntegration": "库存、装备、道具卡",
+      "note": "左侧浅色图标区，右侧深青信息区。",
+      "fallback": "scroll_page"
+    },
+    {
+      "id": "v05.ui.panel.pause",
+      "label": "暂停覆盖面板",
+      "slug": "panel-pause",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2006,
+        916,
+        2446,
+        1550
+      ],
+      "primary": "game/assets/v05/formal/b02/panel-pause-720w.png",
+      "dimensions": [
+        720,
+        1037
+      ],
+      "suggestedIntegration": "战斗暂停覆盖层",
+      "note": "大尺寸深青双层边框。",
+      "fallback": "panel_frame"
+    }
+  ],
+  "files": [
+    {
+      "id": "v05.ui.panel.main",
+      "label": "主页面板",
+      "slug": "panel-main",
+      "sourceIndex": 1,
+      "sourceBox": [
+        52,
+        143,
+        476,
+        788
+      ],
+      "sizeLabel": "32h",
+      "width": 21,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-main-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-main-32h.png",
+      "bytes": 885,
+      "sha256": "e80532953163a3ff524575be243bcb5e85a10c57c4c2de56412e9a428b328d6d",
+      "suggestedIntegration": "主页中央面板/模块坞底框",
+      "note": "深青底黄铜双层边。"
+    },
+    {
+      "id": "v05.ui.panel.main",
+      "label": "主页面板",
+      "slug": "panel-main",
+      "sourceIndex": 1,
+      "sourceBox": [
+        52,
+        143,
+        476,
+        788
+      ],
+      "sizeLabel": "64h",
+      "width": 42,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-main-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-main-64h.png",
+      "bytes": 2500,
+      "sha256": "83b8d6181c59fca82191096ee9b0e7ea9d0bf886ca94dfc653e294661cc1b8ee",
+      "suggestedIntegration": "主页中央面板/模块坞底框",
+      "note": "深青底黄铜双层边。"
+    },
+    {
+      "id": "v05.ui.panel.main",
+      "label": "主页面板",
+      "slug": "panel-main",
+      "sourceIndex": 1,
+      "sourceBox": [
+        52,
+        143,
+        476,
+        788
+      ],
+      "sizeLabel": "128h",
+      "width": 84,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-main-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-main-128h.png",
+      "bytes": 8779,
+      "sha256": "e643e4fcb17b656c24abace3270d6d90d5f1554269036c3eb115a154eb7336a6",
+      "suggestedIntegration": "主页中央面板/模块坞底框",
+      "note": "深青底黄铜双层边。"
+    },
+    {
+      "id": "v05.ui.panel.main",
+      "label": "主页面板",
+      "slug": "panel-main",
+      "sourceIndex": 1,
+      "sourceBox": [
+        52,
+        143,
+        476,
+        788
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1095,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-main-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-main-720w.png",
+      "bytes": 209064,
+      "sha256": "5d46348e329512b48ace8d50a46978f91ae6bb1b57a5c3cd9eb95ed108223c58",
+      "suggestedIntegration": "主页中央面板/模块坞底框",
+      "note": "深青底黄铜双层边。"
+    },
+    {
+      "id": "v05.ui.panel.card",
+      "label": "通用卡片框",
+      "slug": "panel-card",
+      "sourceIndex": 2,
+      "sourceBox": [
+        509,
+        131,
+        975,
+        788
+      ],
+      "sizeLabel": "32h",
+      "width": 23,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-card-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-card-32h.png",
+      "bytes": 914,
+      "sha256": "041a0db2e08f5e93fb83322c95e5705f009c8d4ccb88e920d5a0dd1dcfff2fd6",
+      "suggestedIntegration": "订单、炉具、图鉴通用卡片",
+      "note": "样张为浅米色卡片，与提示词深青描述不同；按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.card",
+      "label": "通用卡片框",
+      "slug": "panel-card",
+      "sourceIndex": 2,
+      "sourceBox": [
+        509,
+        131,
+        975,
+        788
+      ],
+      "sizeLabel": "64h",
+      "width": 45,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-card-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-card-64h.png",
+      "bytes": 2479,
+      "sha256": "39d85152af023942b00f45caf6945fc1c416f9073e86b94239ea830996ed49c8",
+      "suggestedIntegration": "订单、炉具、图鉴通用卡片",
+      "note": "样张为浅米色卡片，与提示词深青描述不同；按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.card",
+      "label": "通用卡片框",
+      "slug": "panel-card",
+      "sourceIndex": 2,
+      "sourceBox": [
+        509,
+        131,
+        975,
+        788
+      ],
+      "sizeLabel": "128h",
+      "width": 91,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-card-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-card-128h.png",
+      "bytes": 8101,
+      "sha256": "792da0050302407e093d6aa52dd0c4c37d75fd89482d62dbff9f0bc82f713836",
+      "suggestedIntegration": "订单、炉具、图鉴通用卡片",
+      "note": "样张为浅米色卡片，与提示词深青描述不同；按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.card",
+      "label": "通用卡片框",
+      "slug": "panel-card",
+      "sourceIndex": 2,
+      "sourceBox": [
+        509,
+        131,
+        975,
+        788
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1015,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-card-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-card-720w.png",
+      "bytes": 190833,
+      "sha256": "b1355d150f27f4db74ca4a3487f2226abac5a359e8a7ac07a75b68c874e9273c",
+      "suggestedIntegration": "订单、炉具、图鉴通用卡片",
+      "note": "样张为浅米色卡片，与提示词深青描述不同；按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.order.tall",
+      "label": "高订单票券",
+      "slug": "ticket-tall",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1008,
+        112,
+        1474,
+        814
+      ],
+      "sizeLabel": "32h",
+      "width": 21,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-tall-32h.png",
+      "game": "game/assets/v05/formal/b02/ticket-tall-32h.png",
+      "bytes": 660,
+      "sha256": "a16b8341d59166e66cff006d8bda22bfd37c7dcf65a954a67e3e1926821df96f",
+      "suggestedIntegration": "竖向订单票券",
+      "note": "第3格可见窄长竖向票券；按可见外形校准为高票券。"
+    },
+    {
+      "id": "v05.ui.panel.order.tall",
+      "label": "高订单票券",
+      "slug": "ticket-tall",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1008,
+        112,
+        1474,
+        814
+      ],
+      "sizeLabel": "64h",
+      "width": 42,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-tall-64h.png",
+      "game": "game/assets/v05/formal/b02/ticket-tall-64h.png",
+      "bytes": 1844,
+      "sha256": "1c8c761ee6c4fd441cae3069da148fb09553762d280be2dcde700795da197273",
+      "suggestedIntegration": "竖向订单票券",
+      "note": "第3格可见窄长竖向票券；按可见外形校准为高票券。"
+    },
+    {
+      "id": "v05.ui.panel.order.tall",
+      "label": "高订单票券",
+      "slug": "ticket-tall",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1008,
+        112,
+        1474,
+        814
+      ],
+      "sizeLabel": "128h",
+      "width": 85,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-tall-128h.png",
+      "game": "game/assets/v05/formal/b02/ticket-tall-128h.png",
+      "bytes": 5667,
+      "sha256": "6a88ec70dc7496997887140a955ea88d890f08ce3f785999dea99dfcba656b18",
+      "suggestedIntegration": "竖向订单票券",
+      "note": "第3格可见窄长竖向票券；按可见外形校准为高票券。"
+    },
+    {
+      "id": "v05.ui.panel.order.tall",
+      "label": "高订单票券",
+      "slug": "ticket-tall",
+      "sourceIndex": 3,
+      "sourceBox": [
+        1008,
+        112,
+        1474,
+        814
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1085,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-tall-720w.png",
+      "game": "game/assets/v05/formal/b02/ticket-tall-720w.png",
+      "bytes": 115078,
+      "sha256": "c5a5f881e0781294bba4623c554c0790fb493373046575e85430d5e2e2097182",
+      "suggestedIntegration": "竖向订单票券",
+      "note": "第3格可见窄长竖向票券；按可见外形校准为高票券。"
+    },
+    {
+      "id": "v05.ui.panel.order.wide",
+      "label": "宽订单票券",
+      "slug": "ticket-wide",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1507,
+        112,
+        1973,
+        814
+      ],
+      "sizeLabel": "32h",
+      "width": 21,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-wide-32h.png",
+      "game": "game/assets/v05/formal/b02/ticket-wide-32h.png",
+      "bytes": 804,
+      "sha256": "ca74aa74e59bb4cd08dc6a7f2ad5bcb9bfde415b638988e16b91e399516b1bdd",
+      "suggestedIntegration": "宽订单票券/横向信息卡",
+      "note": "第4格可见较宽竖向票券；宽/高语义仍需运行时9-patch复核。"
+    },
+    {
+      "id": "v05.ui.panel.order.wide",
+      "label": "宽订单票券",
+      "slug": "ticket-wide",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1507,
+        112,
+        1973,
+        814
+      ],
+      "sizeLabel": "64h",
+      "width": 42,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-wide-64h.png",
+      "game": "game/assets/v05/formal/b02/ticket-wide-64h.png",
+      "bytes": 2148,
+      "sha256": "37998a6e46c38747694b5011dd5843ff6f49a63c4c782f9fb628bd5b80ace5fd",
+      "suggestedIntegration": "宽订单票券/横向信息卡",
+      "note": "第4格可见较宽竖向票券；宽/高语义仍需运行时9-patch复核。"
+    },
+    {
+      "id": "v05.ui.panel.order.wide",
+      "label": "宽订单票券",
+      "slug": "ticket-wide",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1507,
+        112,
+        1973,
+        814
+      ],
+      "sizeLabel": "128h",
+      "width": 85,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-wide-128h.png",
+      "game": "game/assets/v05/formal/b02/ticket-wide-128h.png",
+      "bytes": 6386,
+      "sha256": "a66aacaed7042aa54957e2bd3c9c8e6b5e26075819306bdb1614ea363fdbe83e",
+      "suggestedIntegration": "宽订单票券/横向信息卡",
+      "note": "第4格可见较宽竖向票券；宽/高语义仍需运行时9-patch复核。"
+    },
+    {
+      "id": "v05.ui.panel.order.wide",
+      "label": "宽订单票券",
+      "slug": "ticket-wide",
+      "sourceIndex": 4,
+      "sourceBox": [
+        1507,
+        112,
+        1973,
+        814
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1085,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/ticket-wide-720w.png",
+      "game": "game/assets/v05/formal/b02/ticket-wide-720w.png",
+      "bytes": 113118,
+      "sha256": "59f44f09f6a7e74c71b4208b3dc6c8d4b348e9ca32bd3bbd122491b76247212b",
+      "suggestedIntegration": "宽订单票券/横向信息卡",
+      "note": "第4格可见较宽竖向票券；宽/高语义仍需运行时9-patch复核。"
+    },
+    {
+      "id": "v05.ui.panel.combat-hud",
+      "label": "战斗HUD框",
+      "slug": "panel-combat-hud",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2006,
+        177,
+        2433,
+        766
+      ],
+      "sizeLabel": "32h",
+      "width": 23,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-combat-hud-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-combat-hud-32h.png",
+      "bytes": 791,
+      "sha256": "6aeea3e64a5133320942fc6cf5087a9bfb869d2bfb790035b987457262e1bb54",
+      "suggestedIntegration": "战斗顶部HUD底框",
+      "note": "四格深青框架。"
+    },
+    {
+      "id": "v05.ui.panel.combat-hud",
+      "label": "战斗HUD框",
+      "slug": "panel-combat-hud",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2006,
+        177,
+        2433,
+        766
+      ],
+      "sizeLabel": "64h",
+      "width": 46,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-combat-hud-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-combat-hud-64h.png",
+      "bytes": 2069,
+      "sha256": "500a22dc03e53564b58fef2acedc1fa4d9da155b397a5a3f28be3651e36282cd",
+      "suggestedIntegration": "战斗顶部HUD底框",
+      "note": "四格深青框架。"
+    },
+    {
+      "id": "v05.ui.panel.combat-hud",
+      "label": "战斗HUD框",
+      "slug": "panel-combat-hud",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2006,
+        177,
+        2433,
+        766
+      ],
+      "sizeLabel": "128h",
+      "width": 93,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-combat-hud-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-combat-hud-128h.png",
+      "bytes": 6165,
+      "sha256": "7bf0d672c8d2aa668dafc5b69420b5328a421fa81c59a4bdde0d7af8ca3a38dd",
+      "suggestedIntegration": "战斗顶部HUD底框",
+      "note": "四格深青框架。"
+    },
+    {
+      "id": "v05.ui.panel.combat-hud",
+      "label": "战斗HUD框",
+      "slug": "panel-combat-hud",
+      "sourceIndex": 5,
+      "sourceBox": [
+        2006,
+        177,
+        2433,
+        766
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 993,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-combat-hud-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-combat-hud-720w.png",
+      "bytes": 94376,
+      "sha256": "423e3afdbef792b05e6139e08c0cdcbfc4ad5f99f93730c2a9c59283ab1f1b10",
+      "suggestedIntegration": "战斗顶部HUD底框",
+      "note": "四格深青框架。"
+    },
+    {
+      "id": "v05.ui.panel.dialog",
+      "label": "故事/对话框",
+      "slug": "panel-dialog",
+      "sourceIndex": 6,
+      "sourceBox": [
+        69,
+        911,
+        476,
+        1551
+      ],
+      "sizeLabel": "32h",
+      "width": 20,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-dialog-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-dialog-32h.png",
+      "bytes": 871,
+      "sha256": "7eaf4b932bc1356e944856dea9e9f142682771999de157fe84780cab9db0fecf",
+      "suggestedIntegration": "剧情对话、过场说明框",
+      "note": "深青面板叠加浅色对话框。"
+    },
+    {
+      "id": "v05.ui.panel.dialog",
+      "label": "故事/对话框",
+      "slug": "panel-dialog",
+      "sourceIndex": 6,
+      "sourceBox": [
+        69,
+        911,
+        476,
+        1551
+      ],
+      "sizeLabel": "64h",
+      "width": 41,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-dialog-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-dialog-64h.png",
+      "bytes": 2393,
+      "sha256": "540c016bbd06412c7da2d04022d6beafbbc949fa6485e205bde2f06ad9bdb72a",
+      "suggestedIntegration": "剧情对话、过场说明框",
+      "note": "深青面板叠加浅色对话框。"
+    },
+    {
+      "id": "v05.ui.panel.dialog",
+      "label": "故事/对话框",
+      "slug": "panel-dialog",
+      "sourceIndex": 6,
+      "sourceBox": [
+        69,
+        911,
+        476,
+        1551
+      ],
+      "sizeLabel": "128h",
+      "width": 81,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-dialog-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-dialog-128h.png",
+      "bytes": 7327,
+      "sha256": "8aa74770c941235647e42d091a4f9ccc23f9c0b9febafac2219bc80ebfdcd8e2",
+      "suggestedIntegration": "剧情对话、过场说明框",
+      "note": "深青面板叠加浅色对话框。"
+    },
+    {
+      "id": "v05.ui.panel.dialog",
+      "label": "故事/对话框",
+      "slug": "panel-dialog",
+      "sourceIndex": 6,
+      "sourceBox": [
+        69,
+        911,
+        476,
+        1551
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1132,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-dialog-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-dialog-720w.png",
+      "bytes": 141394,
+      "sha256": "11b4a982ee231b42b44ab119f594a74c820010f4dae62ed7112f78e174cd1788",
+      "suggestedIntegration": "剧情对话、过场说明框",
+      "note": "深青面板叠加浅色对话框。"
+    },
+    {
+      "id": "v05.ui.panel.codex",
+      "label": "图鉴详情框",
+      "slug": "panel-codex",
+      "sourceIndex": 7,
+      "sourceBox": [
+        509,
+        909,
+        975,
+        1551
+      ],
+      "sizeLabel": "32h",
+      "width": 23,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-codex-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-codex-32h.png",
+      "bytes": 898,
+      "sha256": "d9671194ffa539cf0711539acda4e017bde36a8a1cbe6f2849145390f0a59c86",
+      "suggestedIntegration": "图鉴详情页",
+      "note": "竖向深青详情框。"
+    },
+    {
+      "id": "v05.ui.panel.codex",
+      "label": "图鉴详情框",
+      "slug": "panel-codex",
+      "sourceIndex": 7,
+      "sourceBox": [
+        509,
+        909,
+        975,
+        1551
+      ],
+      "sizeLabel": "64h",
+      "width": 46,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-codex-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-codex-64h.png",
+      "bytes": 2555,
+      "sha256": "f69056c7d12640a2ba6806441fa843476b5c158c3a991ccaa370b9cc4a4319cb",
+      "suggestedIntegration": "图鉴详情页",
+      "note": "竖向深青详情框。"
+    },
+    {
+      "id": "v05.ui.panel.codex",
+      "label": "图鉴详情框",
+      "slug": "panel-codex",
+      "sourceIndex": 7,
+      "sourceBox": [
+        509,
+        909,
+        975,
+        1551
+      ],
+      "sizeLabel": "128h",
+      "width": 93,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-codex-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-codex-128h.png",
+      "bytes": 7662,
+      "sha256": "03dfa5378f82c422dd4a4491cbaad585ee7900407e2be6060bcde80b10ccd261",
+      "suggestedIntegration": "图鉴详情页",
+      "note": "竖向深青详情框。"
+    },
+    {
+      "id": "v05.ui.panel.codex",
+      "label": "图鉴详情框",
+      "slug": "panel-codex",
+      "sourceIndex": 7,
+      "sourceBox": [
+        509,
+        909,
+        975,
+        1551
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 992,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-codex-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-codex-720w.png",
+      "bytes": 152453,
+      "sha256": "5a884e365f2aa73806ad60e55558df765f92d248ab0186c61692534b9b1e6112",
+      "suggestedIntegration": "图鉴详情页",
+      "note": "竖向深青详情框。"
+    },
+    {
+      "id": "v05.ui.panel.reward",
+      "label": "套装奖励框",
+      "slug": "panel-reward",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1008,
+        910,
+        1474,
+        1552
+      ],
+      "sizeLabel": "32h",
+      "width": 23,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-reward-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-reward-32h.png",
+      "bytes": 922,
+      "sha256": "c15a0119d75ec36035d5118e680ac9ca4d3f0c4ace11ec5b44acaba38ac6e4e4",
+      "suggestedIntegration": "宝箱/套装奖励展示",
+      "note": "斜角浅色装饰按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.reward",
+      "label": "套装奖励框",
+      "slug": "panel-reward",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1008,
+        910,
+        1474,
+        1552
+      ],
+      "sizeLabel": "64h",
+      "width": 46,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-reward-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-reward-64h.png",
+      "bytes": 2431,
+      "sha256": "fad10a7a7439fe12f7c920d63bfb0c26ec9c230da8420dee808435d8f41bd760",
+      "suggestedIntegration": "宝箱/套装奖励展示",
+      "note": "斜角浅色装饰按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.reward",
+      "label": "套装奖励框",
+      "slug": "panel-reward",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1008,
+        910,
+        1474,
+        1552
+      ],
+      "sizeLabel": "128h",
+      "width": 93,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-reward-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-reward-128h.png",
+      "bytes": 7332,
+      "sha256": "b793968425bc57df04d6f6a3bd1cbd55ecb610cf51ea9cfda285a3b4b276a523",
+      "suggestedIntegration": "宝箱/套装奖励展示",
+      "note": "斜角浅色装饰按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.reward",
+      "label": "套装奖励框",
+      "slug": "panel-reward",
+      "sourceIndex": 8,
+      "sourceBox": [
+        1008,
+        910,
+        1474,
+        1552
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 992,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-reward-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-reward-720w.png",
+      "bytes": 124694,
+      "sha256": "95af03bfd5e5a9d91c5a25b86da7badbff9b4c1416ea493715834699a7ac26dd",
+      "suggestedIntegration": "宝箱/套装奖励展示",
+      "note": "斜角浅色装饰按可见对象保留。"
+    },
+    {
+      "id": "v05.ui.panel.inventory",
+      "label": "库存道具卡",
+      "slug": "panel-inventory",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1507,
+        916,
+        1973,
+        1551
+      ],
+      "sizeLabel": "32h",
+      "width": 23,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-inventory-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-inventory-32h.png",
+      "bytes": 941,
+      "sha256": "b7798a2ac0b3fc23aa0ee6fe4984d75c24af646e52dd6a73f396f0b9004b5285",
+      "suggestedIntegration": "库存、装备、道具卡",
+      "note": "左侧浅色图标区，右侧深青信息区。"
+    },
+    {
+      "id": "v05.ui.panel.inventory",
+      "label": "库存道具卡",
+      "slug": "panel-inventory",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1507,
+        916,
+        1973,
+        1551
+      ],
+      "sizeLabel": "64h",
+      "width": 47,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-inventory-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-inventory-64h.png",
+      "bytes": 2782,
+      "sha256": "db671a9705f0e93ec1d173f2e087b951343d5d090a033aef91ffa22ce7fe0ece",
+      "suggestedIntegration": "库存、装备、道具卡",
+      "note": "左侧浅色图标区，右侧深青信息区。"
+    },
+    {
+      "id": "v05.ui.panel.inventory",
+      "label": "库存道具卡",
+      "slug": "panel-inventory",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1507,
+        916,
+        1973,
+        1551
+      ],
+      "sizeLabel": "128h",
+      "width": 94,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-inventory-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-inventory-128h.png",
+      "bytes": 7540,
+      "sha256": "be50b2282e58eb921322a36436d1a83056c3b68650edfa2cefc4b843028b32ed",
+      "suggestedIntegration": "库存、装备、道具卡",
+      "note": "左侧浅色图标区，右侧深青信息区。"
+    },
+    {
+      "id": "v05.ui.panel.inventory",
+      "label": "库存道具卡",
+      "slug": "panel-inventory",
+      "sourceIndex": 9,
+      "sourceBox": [
+        1507,
+        916,
+        1973,
+        1551
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 981,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-inventory-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-inventory-720w.png",
+      "bytes": 120053,
+      "sha256": "64f01f52775edaa396366f0482adc8f0fe926f4454c02533ffe2d451604cf51a",
+      "suggestedIntegration": "库存、装备、道具卡",
+      "note": "左侧浅色图标区，右侧深青信息区。"
+    },
+    {
+      "id": "v05.ui.panel.pause",
+      "label": "暂停覆盖面板",
+      "slug": "panel-pause",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2006,
+        916,
+        2446,
+        1550
+      ],
+      "sizeLabel": "32h",
+      "width": 22,
+      "height": 32,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-pause-32h.png",
+      "game": "game/assets/v05/formal/b02/panel-pause-32h.png",
+      "bytes": 683,
+      "sha256": "b2774578f2fa1485b39bbeb440cdbcd581257a9f9dfba65a79a70a0a6eb32053",
+      "suggestedIntegration": "战斗暂停覆盖层",
+      "note": "大尺寸深青双层边框。"
+    },
+    {
+      "id": "v05.ui.panel.pause",
+      "label": "暂停覆盖面板",
+      "slug": "panel-pause",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2006,
+        916,
+        2446,
+        1550
+      ],
+      "sizeLabel": "64h",
+      "width": 44,
+      "height": 64,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-pause-64h.png",
+      "game": "game/assets/v05/formal/b02/panel-pause-64h.png",
+      "bytes": 1836,
+      "sha256": "fffd80aa9c92c1a8360e56d124d826860ad831af279f1dd23bb13feb7991aabc",
+      "suggestedIntegration": "战斗暂停覆盖层",
+      "note": "大尺寸深青双层边框。"
+    },
+    {
+      "id": "v05.ui.panel.pause",
+      "label": "暂停覆盖面板",
+      "slug": "panel-pause",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2006,
+        916,
+        2446,
+        1550
+      ],
+      "sizeLabel": "128h",
+      "width": 89,
+      "height": 128,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-pause-128h.png",
+      "game": "game/assets/v05/formal/b02/panel-pause-128h.png",
+      "bytes": 6111,
+      "sha256": "38dbbdb1c5936bd8768044722f8d021bfa8e2e92c44440c5deb7d19cc975a292",
+      "suggestedIntegration": "战斗暂停覆盖层",
+      "note": "大尺寸深青双层边框。"
+    },
+    {
+      "id": "v05.ui.panel.pause",
+      "label": "暂停覆盖面板",
+      "slug": "panel-pause",
+      "sourceIndex": 10,
+      "sourceBox": [
+        2006,
+        916,
+        2446,
+        1550
+      ],
+      "sizeLabel": "720w",
+      "width": 720,
+      "height": 1037,
+      "alpha": true,
+      "paletteColors": 96,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b02/panel-pause-720w.png",
+      "game": "game/assets/v05/formal/b02/panel-pause-720w.png",
+      "bytes": 114001,
+      "sha256": "512c23a22fdc65b0a916e60cea21ba397fd109ea9f4b6bec9eb8f96a8499dd54",
+      "suggestedIntegration": "战斗暂停覆盖层",
+      "note": "大尺寸深青双层边框。"
+    }
+  ]
+}

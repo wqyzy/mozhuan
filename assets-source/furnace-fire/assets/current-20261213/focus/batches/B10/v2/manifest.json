@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "batch": "B10",
+  "version": "v2",
+  "source": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/source/batch-sheet.png",
+  "method": "24px 安全边距；边缘连通阈值 90 去背景；逐尺寸独立最近邻缩放与 96 色量化",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "files": [
+    {
+      "slug": "cui",
+      "label": "崔掌柜",
+      "size": 32,
+      "sourceBox": [
+        24,
+        24,
+        475,
+        824
+      ],
+      "trimmedSize": [
+        451,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/cui-32.png",
+      "sha256": "32d43b7c50f27b46f4b9f96a7ddfde18222c7f0e9a816f4b96bd1e4e45e846e3",
+      "bytes": 1210
+    },
+    {
+      "slug": "cui",
+      "label": "崔掌柜",
+      "size": 64,
+      "sourceBox": [
+        24,
+        24,
+        475,
+        824
+      ],
+      "trimmedSize": [
+        451,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/cui-64.png",
+      "sha256": "8c1b273a2ef8b75609a34243133c328a1b0c59004563177b4cd86818318be77c",
+      "bytes": 3284
+    },
+    {
+      "slug": "cui",
+      "label": "崔掌柜",
+      "size": 128,
+      "sourceBox": [
+        24,
+        24,
+        475,
+        824
+      ],
+      "trimmedSize": [
+        451,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/cui-128.png",
+      "sha256": "ba606ddcccbba7cd76bb945059731bd616ac380cd7badfcae862c76ca17758d7",
+      "bytes": 8804
+    },
+    {
+      "slug": "apprentice",
+      "label": "铁匠学徒",
+      "size": 32,
+      "sourceBox": [
+        523,
+        24,
+        974,
+        824
+      ],
+      "trimmedSize": [
+        438,
+        714
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/apprentice-32.png",
+      "sha256": "378b81484e2be39e7e0205696497b4b598cdd2337af14db6bd132985082c5301",
+      "bytes": 1213
+    },
+    {
+      "slug": "apprentice",
+      "label": "铁匠学徒",
+      "size": 64,
+      "sourceBox": [
+        523,
+        24,
+        974,
+        824
+      ],
+      "trimmedSize": [
+        438,
+        714
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/apprentice-64.png",
+      "sha256": "849df52bac7c6970b6fa91eef96377cbcb07f529b32c646a2b5da6529aad00c3",
+      "bytes": 3165
+    },
+    {
+      "slug": "apprentice",
+      "label": "铁匠学徒",
+      "size": 128,
+      "sourceBox": [
+        523,
+        24,
+        974,
+        824
+      ],
+      "trimmedSize": [
+        438,
+        714
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/apprentice-128.png",
+      "sha256": "51a7c0c8030cd14fbe053c87531540809ab2139743965f7d11a8df0cf9e4891f",
+      "bytes": 8355
+    },
+    {
+      "slug": "monastery",
+      "label": "守寺人",
+      "size": 32,
+      "sourceBox": [
+        1022,
+        24,
+        1474,
+        824
+      ],
+      "trimmedSize": [
+        414,
+        695
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/monastery-32.png",
+      "sha256": "75981ae7dee204190463da2c1015032313ad941c9a74e709a23e63550a24abe8",
+      "bytes": 1259
+    },
+    {
+      "slug": "monastery",
+      "label": "守寺人",
+      "size": 64,
+      "sourceBox": [
+        1022,
+        24,
+        1474,
+        824
+      ],
+      "trimmedSize": [
+        414,
+        695
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/monastery-64.png",
+      "sha256": "4f8149a8b51ce9fa2098f2bd710554b32f37c9c0640b40d9067436653fc8ca74",
+      "bytes": 3291
+    },
+    {
+      "slug": "monastery",
+      "label": "守寺人",
+      "size": 128,
+      "sourceBox": [
+        1022,
+        24,
+        1474,
+        824
+      ],
+      "trimmedSize": [
+        414,
+        695
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/monastery-128.png",
+      "sha256": "4d21376b5b2e04ad70d707f3fb409e4e1d6b9afb94f742d2ddc5aed4e81524af",
+      "bytes": 8403
+    },
+    {
+      "slug": "alu",
+      "label": "阿露",
+      "size": 32,
+      "sourceBox": [
+        1522,
+        24,
+        1973,
+        824
+      ],
+      "trimmedSize": [
+        415,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/alu-32.png",
+      "sha256": "3bac848c3432d0d1df6ee21f461982bdb5cc89ad5cddea7ac00df15178c46ff4",
+      "bytes": 1145
+    },
+    {
+      "slug": "alu",
+      "label": "阿露",
+      "size": 64,
+      "sourceBox": [
+        1522,
+        24,
+        1973,
+        824
+      ],
+      "trimmedSize": [
+        415,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/alu-64.png",
+      "sha256": "ff9d81f243396470ea7ae289e80c42d6af055440acca8ffcfcc115fddb265872",
+      "bytes": 3177
+    },
+    {
+      "slug": "alu",
+      "label": "阿露",
+      "size": 128,
+      "sourceBox": [
+        1522,
+        24,
+        1973,
+        824
+      ],
+      "trimmedSize": [
+        415,
+        705
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/alu-128.png",
+      "sha256": "13e50fd7cbdfcb51d72b0684fc1368742263f5c060c8cb0a6f267994175ce244",
+      "bytes": 8415
+    },
+    {
+      "slug": "tongbo",
+      "label": "童伯",
+      "size": 32,
+      "sourceBox": [
+        2021,
+        24,
+        2472,
+        824
+      ],
+      "trimmedSize": [
+        384,
+        707
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/tongbo-32.png",
+      "sha256": "cbd787147514aef31fb0a7c92eb1054b8f8d134b076caa80dd0b6848c257d635",
+      "bytes": 1238
+    },
+    {
+      "slug": "tongbo",
+      "label": "童伯",
+      "size": 64,
+      "sourceBox": [
+        2021,
+        24,
+        2472,
+        824
+      ],
+      "trimmedSize": [
+        384,
+        707
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/tongbo-64.png",
+      "sha256": "4c901d7037ffdedbd10ded2433c01e6bb82bb39e50274919b1f0dd814cb8c93c",
+      "bytes": 3048
+    },
+    {
+      "slug": "tongbo",
+      "label": "童伯",
+      "size": 128,
+      "sourceBox": [
+        2021,
+        24,
+        2472,
+        824
+      ],
+      "trimmedSize": [
+        384,
+        707
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/tongbo-128.png",
+      "sha256": "69d122de6170675b49aabaa7dd251da229e09cbe2479bc61a8e3ddf341e824b3",
+      "bytes": 7658
+    },
+    {
+      "slug": "weaver",
+      "label": "织坊师傅",
+      "size": 32,
+      "sourceBox": [
+        24,
+        872,
+        475,
+        1672
+      ],
+      "trimmedSize": [
+        443,
+        721
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/weaver-32.png",
+      "sha256": "db86c0bcc3d86c01fa146d5b4a6a6960ea3935c900651b7f2cf81792143d0b19",
+      "bytes": 1355
+    },
+    {
+      "slug": "weaver",
+      "label": "织坊师傅",
+      "size": 64,
+      "sourceBox": [
+        24,
+        872,
+        475,
+        1672
+      ],
+      "trimmedSize": [
+        443,
+        721
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/weaver-64.png",
+      "sha256": "3cdbbba1bdf5ae4d867b2b1f9c380af6286d4ede413dfa3f6769a0f13c94d30e",
+      "bytes": 3956
+    },
+    {
+      "slug": "weaver",
+      "label": "织坊师傅",
+      "size": 128,
+      "sourceBox": [
+        24,
+        872,
+        475,
+        1672
+      ],
+      "trimmedSize": [
+        443,
+        721
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/weaver-128.png",
+      "sha256": "c509250e4ba966e33fa3b5abe2033cdb0b042eb6574b6be3090fa723ac9e87c8",
+      "bytes": 10807
+    },
+    {
+      "slug": "lao-kan",
+      "label": "老侃",
+      "size": 32,
+      "sourceBox": [
+        523,
+        872,
+        974,
+        1672
+      ],
+      "trimmedSize": [
+        404,
+        733
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/lao-kan-32.png",
+      "sha256": "c728ba02c73a0cdcc6e6e76200a10e78bb8d30bf8d2357d59ed5c0418fce72b9",
+      "bytes": 1292
+    },
+    {
+      "slug": "lao-kan",
+      "label": "老侃",
+      "size": 64,
+      "sourceBox": [
+        523,
+        872,
+        974,
+        1672
+      ],
+      "trimmedSize": [
+        404,
+        733
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/lao-kan-64.png",
+      "sha256": "769c2be972948ee59d6f7e0e355c852afb07db3b2e94ca965abf6889b5f8900a",
+      "bytes": 3761
+    },
+    {
+      "slug": "lao-kan",
+      "label": "老侃",
+      "size": 128,
+      "sourceBox": [
+        523,
+        872,
+        974,
+        1672
+      ],
+      "trimmedSize": [
+        404,
+        733
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/lao-kan-128.png",
+      "sha256": "866b80012386d99c8863a0011d74c702f8bc3c6a5f5bfef374340e57bd0dad2e",
+      "bytes": 10488
+    },
+    {
+      "slug": "ding-jiu",
+      "label": "丁九",
+      "size": 32,
+      "sourceBox": [
+        1022,
+        872,
+        1474,
+        1672
+      ],
+      "trimmedSize": [
+        390,
+        737
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/ding-jiu-32.png",
+      "sha256": "d6d048523ddd190f2249f1c7574901e0187eb934ebc42a2353ab0a3ea84f03dc",
+      "bytes": 1027
+    },
+    {
+      "slug": "ding-jiu",
+      "label": "丁九",
+      "size": 64,
+      "sourceBox": [
+        1022,
+        872,
+        1474,
+        1672
+      ],
+      "trimmedSize": [
+        390,
+        737
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/ding-jiu-64.png",
+      "sha256": "7f10d339ad655908618060d50c87828108ec4f09f8ed1b1b950d904639e604e1",
+      "bytes": 2728
+    },
+    {
+      "slug": "ding-jiu",
+      "label": "丁九",
+      "size": 128,
+      "sourceBox": [
+        1022,
+        872,
+        1474,
+        1672
+      ],
+      "trimmedSize": [
+        390,
+        737
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/ding-jiu-128.png",
+      "sha256": "aeb4f0bba18b9b164689fd57577675ea7ad3c1203e9e555a1e714f4fb67d4e99",
+      "bytes": 7330
+    },
+    {
+      "slug": "su-er",
+      "label": "苏儿",
+      "size": 32,
+      "sourceBox": [
+        1522,
+        872,
+        1973,
+        1672
+      ],
+      "trimmedSize": [
+        419,
+        722
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/su-er-32.png",
+      "sha256": "e4bf8ddabcaa82912cb812602aee87c3f3bd8bc809d2848e9784d620f1f98d7d",
+      "bytes": 1169
+    },
+    {
+      "slug": "su-er",
+      "label": "苏儿",
+      "size": 64,
+      "sourceBox": [
+        1522,
+        872,
+        1973,
+        1672
+      ],
+      "trimmedSize": [
+        419,
+        722
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/su-er-64.png",
+      "sha256": "04d539fe944575aa2167e299adb4027ca32d34601767b52b71dffb7a415cca6f",
+      "bytes": 3452
+    },
+    {
+      "slug": "su-er",
+      "label": "苏儿",
+      "size": 128,
+      "sourceBox": [
+        1522,
+        872,
+        1973,
+        1672
+      ],
+      "trimmedSize": [
+        419,
+        722
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/su-er-128.png",
+      "sha256": "fab81651548e8d3fa98b65beda9272ba020324b020ab4b761bebf412a8f3789b",
+      "bytes": 9272
+    },
+    {
+      "slug": "liu-xianzi",
+      "label": "柳仙子",
+      "size": 32,
+      "sourceBox": [
+        2021,
+        872,
+        2472,
+        1672
+      ],
+      "trimmedSize": [
+        432,
+        743
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/liu-xianzi-32.png",
+      "sha256": "105395c81b3dfaec142279848f6fbc12a9cffcc8109d7b1aaac41b8ee0525032",
+      "bytes": 1378
+    },
+    {
+      "slug": "liu-xianzi",
+      "label": "柳仙子",
+      "size": 64,
+      "sourceBox": [
+        2021,
+        872,
+        2472,
+        1672
+      ],
+      "trimmedSize": [
+        432,
+        743
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/liu-xianzi-64.png",
+      "sha256": "9ad4085812779a0af95baf87270b51349215a8fb0e090439d6fb8cc3b21e761b",
+      "bytes": 4056
+    },
+    {
+      "slug": "liu-xianzi",
+      "label": "柳仙子",
+      "size": 128,
+      "sourceBox": [
+        2021,
+        872,
+        2472,
+        1672
+      ],
+      "trimmedSize": [
+        432,
+        743
+      ],
+      "path": "assets-source/furnace-fire/assets/current-20261213/focus/batches/B10/v2/liu-xianzi-128.png",
+      "sha256": "5be6b4f6c699b619d73ef7f9a97d2eb765bf3c9589865b81a2c38e49a0208a6b",
+      "bytes": 11220
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "batch": "B10-characters",
+  "copiedAt": "2026-12-13",
+  "baseCharacterCount": 10,
+  "baseImageCount": 31,
+  "expressionCharacters": [
+    "cui"
+  ],
+  "expressionImageCount": 6,
+  "expressionRawCount": 2,
+  "notes": [
+    "基础角色 30 个尺寸文件已替换为 B10 v2；崔掌柜当前代码改用 cui-128，cui-v3 已归档。",
+    "崔掌柜期待/满意表情已生成但未接入游戏。",
+    "其余 9 人期待/满意表情尚未生成；所有角色均无失望表情。"
+  ],
+  "files": [
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/source/B10-batch-sheet.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B10-batch-sheet.png",
+      "sha256": "9a21429f5837620bc91cc257bc6c10d6afb6fb2f693c483d8b3d6ec9a3fd98a1",
+      "bytes": 5106299,
+      "kind": "batch-sheet",
+      "status": "source",
+      "note": "10人物批次样张；30个基础精灵从此图切割"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/source/B10-角色与顾客.txt",
+      "source": "assets-source/furnace-fire/prompts/asset-batches/B10-角色与顾客.txt",
+      "sha256": "92dfed626b28870bc0210ef2c781728271776f101945c7921e5477532031fe3b",
+      "bytes": 819,
+      "kind": "prompt",
+      "status": "source",
+      "note": "人物批次原始提示词"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/source/asset-style-reference.png",
+      "source": "assets-source/furnace-fire/prompts/asset-style-reference.png",
+      "sha256": "bbe10090063ccec60890095573faa37d37b2f669e71f75f2959034a48e6f18c8",
+      "bytes": 13175,
+      "kind": "style-reference",
+      "status": "source",
+      "note": "B10 图生图风格参考"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/manifest.json",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/manifest.json",
+      "sha256": "d841a4a20c7c696b65ffda57b307ef2c777478284baaae9ecce6ad75f1d1da4c",
+      "bytes": 12021,
+      "kind": "manifest",
+      "status": "source",
+      "note": "B10 切片与尺寸清单"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/alu-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/alu-128.png",
+      "sha256": "13e50fd7cbdfcb51d72b0684fc1368742263f5c060c8cb0a6f267994175ce244",
+      "bytes": 8415,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/alu-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/alu-32.png",
+      "sha256": "3bac848c3432d0d1df6ee21f461982bdb5cc89ad5cddea7ac00df15178c46ff4",
+      "bytes": 1145,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/alu-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/alu-64.png",
+      "sha256": "ff9d81f243396470ea7ae289e80c42d6af055440acca8ffcfcc115fddb265872",
+      "bytes": 3177,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/apprentice-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/apprentice-128.png",
+      "sha256": "51a7c0c8030cd14fbe053c87531540809ab2139743965f7d11a8df0cf9e4891f",
+      "bytes": 8355,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/apprentice-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/apprentice-32.png",
+      "sha256": "378b81484e2be39e7e0205696497b4b598cdd2337af14db6bd132985082c5301",
+      "bytes": 1213,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/apprentice-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/apprentice-64.png",
+      "sha256": "849df52bac7c6970b6fa91eef96377cbcb07f529b32c646a2b5da6529aad00c3",
+      "bytes": 3165,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/contact-sheet.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/contact-sheet.png",
+      "sha256": "0915854b50336f1083c3eec6401a1cb8b53693096b53fbf94d6f04be49f11716",
+      "bytes": 116100,
+      "kind": "contact-sheet",
+      "status": "preview",
+      "note": "B10 v2 人物接触表"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/cui-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/cui-128.png",
+      "sha256": "ba606ddcccbba7cd76bb945059731bd616ac380cd7badfcae862c76ca17758d7",
+      "bytes": 8804,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/cui-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/cui-32.png",
+      "sha256": "32d43b7c50f27b46f4b9f96a7ddfde18222c7f0e9a816f4b96bd1e4e45e846e3",
+      "bytes": 1210,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/cui-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/cui-64.png",
+      "sha256": "8c1b273a2ef8b75609a34243133c328a1b0c59004563177b4cd86818318be77c",
+      "bytes": 3284,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/ding-jiu-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/ding-jiu-128.png",
+      "sha256": "aeb4f0bba18b9b164689fd57577675ea7ad3c1203e9e555a1e714f4fb67d4e99",
+      "bytes": 7330,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/ding-jiu-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/ding-jiu-32.png",
+      "sha256": "d6d048523ddd190f2249f1c7574901e0187eb934ebc42a2353ab0a3ea84f03dc",
+      "bytes": 1027,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/ding-jiu-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/ding-jiu-64.png",
+      "sha256": "7f10d339ad655908618060d50c87828108ec4f09f8ed1b1b950d904639e604e1",
+      "bytes": 2728,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/lao-kan-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/lao-kan-128.png",
+      "sha256": "866b80012386d99c8863a0011d74c702f8bc3c6a5f5bfef374340e57bd0dad2e",
+      "bytes": 10488,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/lao-kan-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/lao-kan-32.png",
+      "sha256": "c728ba02c73a0cdcc6e6e76200a10e78bb8d30bf8d2357d59ed5c0418fce72b9",
+      "bytes": 1292,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/lao-kan-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/lao-kan-64.png",
+      "sha256": "769c2be972948ee59d6f7e0e355c852afb07db3b2e94ca965abf6889b5f8900a",
+      "bytes": 3761,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/liu-xianzi-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/liu-xianzi-128.png",
+      "sha256": "5be6b4f6c699b619d73ef7f9a97d2eb765bf3c9589865b81a2c38e49a0208a6b",
+      "bytes": 11220,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/liu-xianzi-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/liu-xianzi-32.png",
+      "sha256": "105395c81b3dfaec142279848f6fbc12a9cffcc8109d7b1aaac41b8ee0525032",
+      "bytes": 1378,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/liu-xianzi-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/liu-xianzi-64.png",
+      "sha256": "9ad4085812779a0af95baf87270b51349215a8fb0e090439d6fb8cc3b21e761b",
+      "bytes": 4056,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/monastery-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/monastery-128.png",
+      "sha256": "4d21376b5b2e04ad70d707f3fb409e4e1d6b9afb94f742d2ddc5aed4e81524af",
+      "bytes": 8403,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/monastery-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/monastery-32.png",
+      "sha256": "75981ae7dee204190463da2c1015032313ad941c9a74e709a23e63550a24abe8",
+      "bytes": 1259,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/monastery-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/monastery-64.png",
+      "sha256": "4f8149a8b51ce9fa2098f2bd710554b32f37c9c0640b40d9067436653fc8ca74",
+      "bytes": 3291,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/su-er-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/su-er-128.png",
+      "sha256": "fab81651548e8d3fa98b65beda9272ba020324b020ab4b761bebf412a8f3789b",
+      "bytes": 9272,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/su-er-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/su-er-32.png",
+      "sha256": "e4bf8ddabcaa82912cb812602aee87c3f3bd8bc809d2848e9784d620f1f98d7d",
+      "bytes": 1169,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/su-er-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/su-er-64.png",
+      "sha256": "04d539fe944575aa2167e299adb4027ca32d34601767b52b71dffb7a415cca6f",
+      "bytes": 3452,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/tongbo-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/tongbo-128.png",
+      "sha256": "69d122de6170675b49aabaa7dd251da229e09cbe2479bc61a8e3ddf341e824b3",
+      "bytes": 7658,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/tongbo-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/tongbo-32.png",
+      "sha256": "cbd787147514aef31fb0a7c92eb1054b8f8d134b076caa80dd0b6848c257d635",
+      "bytes": 1238,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/tongbo-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/tongbo-64.png",
+      "sha256": "4c901d7037ffdedbd10ded2433c01e6bb82bb39e50274919b1f0dd814cb8c93c",
+      "bytes": 3048,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/weaver-128.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/weaver-128.png",
+      "sha256": "c509250e4ba966e33fa3b5abe2033cdb0b042eb6574b6be3090fa723ac9e87c8",
+      "bytes": 10807,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/weaver-32.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/weaver-32.png",
+      "sha256": "db86c0bcc3d86c01fa146d5b4a6a6960ea3935c900651b7f2cf81792143d0b19",
+      "bytes": 1355,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/weaver-64.png",
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b10/weaver-64.png",
+      "sha256": "3cdbbba1bdf5ae4d867b2b1f9c380af6286d4ede413dfa3f6769a0f13c94d30e",
+      "bytes": 3956,
+      "kind": "character",
+      "status": "current",
+      "note": "B10 v2 切片；24px 安全边距 + 阈值90去背景 + 逐尺寸量化"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-期待-128.png",
+      "source": "assets-source/sn-sprites/characters/cui-期待-128.png",
+      "sha256": "7b8c2b3d1d1c18d5e7cf1345aa5159061267f3d3f7628ee1b48889cd781a19d5",
+      "bytes": 11017,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-期待-48.png",
+      "source": "assets-source/sn-sprites/characters/cui-期待-48.png",
+      "sha256": "bebc22a175fc92b024471e98871ec72ff7bee9a46bb8c7e168e4583f0d0b3778",
+      "bytes": 2790,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-期待-56.png",
+      "source": "assets-source/sn-sprites/characters/cui-期待-56.png",
+      "sha256": "0f0091e678cf886c900d3e6475895305af0becc449c2b67005d8945c9796d622",
+      "bytes": 3692,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-满意-128.png",
+      "source": "assets-source/sn-sprites/characters/cui-满意-128.png",
+      "sha256": "197f639eb50c7a601ccd8bbf11969a231f83c8e44f888772a3834ba3e6da4ed9",
+      "bytes": 10059,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-满意-48.png",
+      "source": "assets-source/sn-sprites/characters/cui-满意-48.png",
+      "sha256": "f5dd783f557a535fbce69fdc4ba561eb4315cf79c82c0b01ac40543b4b5e4311",
+      "bytes": 2887,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/expressions/cui-满意-56.png",
+      "source": "assets-source/sn-sprites/characters/cui-满意-56.png",
+      "sha256": "401bb1f0bb21ca479693fb639c42aaa1306e97f54cf183e8383f7776fe6d481e",
+      "bytes": 3655,
+      "kind": "expression",
+      "status": "pending",
+      "note": "崔掌柜表情变体；已生成未接入当前游戏"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/source/expressions-raw/cui-期待-raw.png",
+      "source": "_temp/sn-sprites-raw/characters/cui-期待-raw.png",
+      "sha256": "8a32a525c427abac4b9f6876150e49194d0c8bbd763bb94b1627af178079643f",
+      "bytes": 4197222,
+      "kind": "expression-raw",
+      "status": "pending",
+      "note": "崔掌柜表情原始生图；未接入"
+    },
+    {
+      "file": "assets-source/furnace-fire/assets/current-20261213/characters/b10-characters/source/expressions-raw/cui-满意-raw.png",
+      "source": "_temp/sn-sprites-raw/characters/cui-满意-raw.png",
+      "sha256": "8184999559c9785e6e8a11a8a5170d9351d1f10dd3f841ea5ec3c590b5a3bc78",
+      "bytes": 4073486,
+      "kind": "expression-raw",
+      "status": "pending",
+      "note": "崔掌柜表情原始生图；未接入"
+    }
+  ],
+  "version": "v2"
+}
