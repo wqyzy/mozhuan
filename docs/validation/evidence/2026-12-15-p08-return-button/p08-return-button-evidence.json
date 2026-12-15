@@ -1,0 +1,123 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "coordinates": {
+    "canvasRect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "scale": 0.5416666666666666,
+    "returnButtonWorld": [
+      0,
+      -418
+    ],
+    "primaryWorld": [
+      0,
+      -298
+    ]
+  },
+  "screens": {
+    "empty": "ToolSelect",
+    "afterTapReturn": "SceneOrders",
+    "emptyBeforeStart": "ToolSelect",
+    "afterTapStart": "Round",
+    "full": "ToolSelect"
+  },
+  "buttons": {
+    "empty": [
+      {
+        "label": "开炉",
+        "x": 0,
+        "y": -298,
+        "width": 540,
+        "height": 96,
+        "iconCount": 0,
+        "active": true
+      },
+      {
+        "label": "返回",
+        "x": 0,
+        "y": -418,
+        "width": 540,
+        "height": 96,
+        "iconCount": 0,
+        "active": true
+      }
+    ],
+    "full": [
+      {
+        "label": "",
+        "x": 0,
+        "y": 268,
+        "width": 636,
+        "height": 120,
+        "iconCount": 1,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 136,
+        "width": 636,
+        "height": 120,
+        "iconCount": 1,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 4,
+        "width": 636,
+        "height": 120,
+        "iconCount": 1,
+        "active": true
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": -128,
+        "width": 636,
+        "height": 120,
+        "iconCount": 1,
+        "active": true
+      },
+      {
+        "label": "不带炉具",
+        "x": 0,
+        "y": -260,
+        "width": 636,
+        "height": 120,
+        "iconCount": 0,
+        "active": true
+      },
+      {
+        "label": "开炉",
+        "x": 0,
+        "y": -396,
+        "width": 540,
+        "height": 96,
+        "iconCount": 0,
+        "active": true
+      }
+    ]
+  },
+  "checks": {
+    "sameSize": true,
+    "noBackIcon": true,
+    "onlyExpectedEmptyActions": true,
+    "fullStateHasNoReturn": true
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "ok": true
+}
