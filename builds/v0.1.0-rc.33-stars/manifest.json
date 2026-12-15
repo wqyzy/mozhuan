@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.33-stars",
+  "createdAt": "2026-12-15",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-generated",
+  "previewQrCode": null,
+  "archiveComplete": true,
+  "fileCount": 2244,
+  "mainBytes": 2119557,
+  "totalBytes": 20482786,
+  "mainJsSha256": "025190b29594a464d3db8fa74d49376508c5f35174ef5d7ad73297ac8be85a2c",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13126818
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-15-b05-stars-rework/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-15-b05-stars-reprocess-validation.md",
+  "validation": {
+    "focusedTests": "B05 badges test 3/3 pass; ui-issue-pages pass; P16 legacy assertion pre-existing failure",
+    "starAssets": "ordinary filled/empty stars reprocessed from B05 card interior (white fill + dark outline preserved, light fringe stripped, 96px content centred on 128 square); premium burst star retired and premium ids aliased to ordinary stars",
+    "uiStarStyle": "GrayboxView makeStarRating always uses star.standard.filled/empty; no premium style call sites",
+    "releaseTexturesMatchSource": "18/18 star native PNG pixel-identical to game assets",
+    "fullTests": "292/308 (16 pre-existing asset-fixture / legacy-assertion failures)",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "webBuild": "pass",
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "releaseBuild": "pass",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "visualReview": "pass — P16 settlement divine/fine show ordinary gold stars only; good/coarse show ordinary gold filled + white unlit stars with clean edges; no burst star",
+    "realDevice": "not run",
+    "nativeIdeCompile": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "抖音原生预览二维码未生成，抖音 IDE 编译与真机触摸/清晰度/性能复验仍待完成。",
+    "全量测试 16 项失败均为此前已有的素材 fixture、palette-freeze 或角色/器物 dry-run 问题，与本轮改动无关。",
+    "star-premium-* 资源 ID 与文件保留为普通星别名以兼容清单与测试，UI 不再引用。",
+    "渡口场景茶吊（formal/wares/scene-order-tea-lift）不在本批次内，仍为旧图；其他批次素材未改动。"
+  ]
+}

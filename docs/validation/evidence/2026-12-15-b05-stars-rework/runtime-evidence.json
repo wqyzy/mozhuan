@@ -1,0 +1,643 @@
+{
+  "naturalSettlement": {
+    "screen": "Settlement",
+    "icons": [
+      {
+        "name": "asset:v05.ui.badge.star.standard.filled",
+        "parent": "StarRating:4/4",
+        "worldX": 568.32,
+        "worldY": 1694.36,
+        "relX": -71.68,
+        "relY": 0,
+        "width": 24,
+        "height": 24,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            16,
+            17,
+            96,
+            93
+          ]
+        },
+        "visible": {
+          "width": 18,
+          "height": 17.44,
+          "centerOffsetX": 0,
+          "centerOffsetY": -0.09
+        }
+      },
+      {
+        "name": "asset:v05.ui.badge.star.standard.filled",
+        "parent": "StarRating:4/4",
+        "worldX": 616.11,
+        "worldY": 1694.36,
+        "relX": -23.89,
+        "relY": 0,
+        "width": 24,
+        "height": 24,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            16,
+            17,
+            96,
+            93
+          ]
+        },
+        "visible": {
+          "width": 18,
+          "height": 17.44,
+          "centerOffsetX": 0,
+          "centerOffsetY": -0.09
+        }
+      },
+      {
+        "name": "asset:v05.ui.badge.star.standard.filled",
+        "parent": "StarRating:4/4",
+        "worldX": 663.89,
+        "worldY": 1694.36,
+        "relX": 23.89,
+        "relY": 0,
+        "width": 24,
+        "height": 24,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            16,
+            17,
+            96,
+            93
+          ]
+        },
+        "visible": {
+          "width": 18,
+          "height": 17.44,
+          "centerOffsetX": 0,
+          "centerOffsetY": -0.09
+        }
+      },
+      {
+        "name": "asset:v05.ui.badge.star.standard.filled",
+        "parent": "StarRating:4/4",
+        "worldX": 711.68,
+        "worldY": 1694.36,
+        "relX": 71.68,
+        "relY": 0,
+        "width": 24,
+        "height": 24,
+        "scaleX": 1,
+        "scaleY": 1,
+        "tex": {
+          "size": [
+            128,
+            128
+          ],
+          "alphaBox": [
+            16,
+            17,
+            96,
+            93
+          ]
+        },
+        "visible": {
+          "width": 18,
+          "height": 17.44,
+          "centerOffsetX": 0,
+          "centerOffsetY": -0.09
+        }
+      }
+    ]
+  },
+  "forced": {
+    "divine": {
+      "ok": true,
+      "snapshot": {
+        "screen": "Settlement",
+        "icons": [
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:4/4",
+            "worldX": 568.32,
+            "worldY": 1694.36,
+            "relX": -71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:4/4",
+            "worldX": 616.11,
+            "worldY": 1694.36,
+            "relX": -23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:4/4",
+            "worldX": 663.89,
+            "worldY": 1694.36,
+            "relX": 23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:4/4",
+            "worldX": 711.68,
+            "worldY": 1694.36,
+            "relX": 71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          }
+        ]
+      }
+    },
+    "fine": {
+      "ok": true,
+      "snapshot": {
+        "screen": "Settlement",
+        "icons": [
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:3/4",
+            "worldX": 568.32,
+            "worldY": 1694.36,
+            "relX": -71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:3/4",
+            "worldX": 616.11,
+            "worldY": 1694.36,
+            "relX": -23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:3/4",
+            "worldX": 663.89,
+            "worldY": 1694.36,
+            "relX": 23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:3/4",
+            "worldX": 711.68,
+            "worldY": 1694.36,
+            "relX": 71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          }
+        ]
+      }
+    },
+    "good": {
+      "ok": true,
+      "snapshot": {
+        "screen": "Settlement",
+        "icons": [
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:2/4",
+            "worldX": 568.32,
+            "worldY": 1694.36,
+            "relX": -71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:2/4",
+            "worldX": 616.11,
+            "worldY": 1694.36,
+            "relX": -23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:2/4",
+            "worldX": 663.89,
+            "worldY": 1694.36,
+            "relX": 23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:2/4",
+            "worldX": 711.68,
+            "worldY": 1694.36,
+            "relX": 71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          }
+        ]
+      }
+    },
+    "coarse": {
+      "ok": true,
+      "snapshot": {
+        "screen": "Settlement",
+        "icons": [
+          {
+            "name": "asset:v05.ui.badge.star.standard.filled",
+            "parent": "StarRating:1/4",
+            "worldX": 568.32,
+            "worldY": 1694.36,
+            "relX": -71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                17,
+                96,
+                93
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 17.44,
+              "centerOffsetX": 0,
+              "centerOffsetY": -0.09
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:1/4",
+            "worldX": 616.11,
+            "worldY": 1694.36,
+            "relX": -23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:1/4",
+            "worldX": 663.89,
+            "worldY": 1694.36,
+            "relX": 23.89,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          },
+          {
+            "name": "asset:v05.ui.badge.star.standard.empty",
+            "parent": "StarRating:1/4",
+            "worldX": 711.68,
+            "worldY": 1694.36,
+            "relX": 71.68,
+            "relY": 0,
+            "width": 24,
+            "height": 24,
+            "scaleX": 1,
+            "scaleY": 1,
+            "tex": {
+              "size": [
+                128,
+                128
+              ],
+              "alphaBox": [
+                16,
+                19,
+                96,
+                90
+              ]
+            },
+            "visible": {
+              "width": 18,
+              "height": 16.88,
+              "centerOffsetX": 0,
+              "centerOffsetY": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
