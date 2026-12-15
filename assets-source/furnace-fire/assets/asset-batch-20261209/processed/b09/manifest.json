@@ -5,431 +5,1184 @@
   "styleId": "furnace-city-bright-pastoral-pixel",
   "sizes": [
     32,
+    48,
     64,
     128
   ],
   "paletteColors": 96,
-  "backgroundRemoval": "edge flood fill",
+  "canvasPx": 128,
+  "contentTargetPx": 96,
+  "paperColor": [
+    254,
+    245,
+    238
+  ],
+  "cardColumns": [
+    [
+      48,
+      505
+    ],
+    [
+      539,
+      996
+    ],
+    [
+      1032,
+      1470
+    ],
+    [
+      1507,
+      1940
+    ],
+    [
+      1974,
+      2449
+    ]
+  ],
+  "cardRows": [
+    [
+      68,
+      798
+    ],
+    [
+      833,
+      1594
+    ]
+  ],
+  "backgroundRemoval": "edge flood fill (4-neighbour, tolerance 48, paper color = sheet mode color)",
+  "cleaning": "8-connected components; drop area<64px; drop rounded-corner card-border blocks (touch both a side and top/bottom edge, <= 64px); drop thin (short side<=16px) components that span the crop or sit within 8px of its edge; clear enclosed paper-colored holes (seed distance<=6, seed area>=10px, seed mean B-G>=-7.5 to reject yellow-white painted highlights, grown to background tolerance 48) such as scissor grip openings and ring/chain-link holes",
+  "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px canvas",
+  "mappingNote": "5x2 card grid; sourceBox is the card interior (1px inside the border line), measured from the sheet's border pixels.",
   "files": [
     {
       "id": "v05.b09.thread-scissors",
       "label": "线剪",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        135,
-        420,
-        713
+        48,
+        68,
+        505,
+        798
+      ],
+      "contentSize": [
+        335,
+        582
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\thread-scissors-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\thread-scissors-32.png",
-      "bytes": 801
+      "bytes": 634
+    },
+    {
+      "id": "v05.b09.thread-scissors",
+      "label": "线剪",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        48,
+        68,
+        505,
+        798
+      ],
+      "contentSize": [
+        335,
+        582
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\thread-scissors-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\thread-scissors-48.png",
+      "bytes": 1104
     },
     {
       "id": "v05.b09.thread-scissors",
       "label": "线剪",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        135,
-        420,
-        713
+        48,
+        68,
+        505,
+        798
+      ],
+      "contentSize": [
+        335,
+        582
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\thread-scissors-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\thread-scissors-64.png",
-      "bytes": 2291
+      "bytes": 1755
     },
     {
       "id": "v05.b09.thread-scissors",
       "label": "线剪",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        135,
-        420,
-        713
+        48,
+        68,
+        505,
+        798
+      ],
+      "contentSize": [
+        335,
+        582
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        55,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\thread-scissors-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\thread-scissors-128.png",
-      "bytes": 5758
+      "bytes": 4684
     },
     {
       "id": "v05.b09.flower-scissors",
       "label": "花剪",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        135,
-        919,
-        713
+        539,
+        68,
+        996,
+        798
+      ],
+      "contentSize": [
+        340,
+        612
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        53,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-32.png",
-      "bytes": 772
-    },
-    {
-      "id": "v05.b09.flower-scissors",
-      "label": "花剪",
-      "size": 64,
-      "sourceBox": [
-        578,
-        135,
-        919,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-64.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-64.png",
-      "bytes": 1970
-    },
-    {
-      "id": "v05.b09.flower-scissors",
-      "label": "花剪",
-      "size": 128,
-      "sourceBox": [
-        578,
-        135,
-        919,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-128.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-128.png",
-      "bytes": 5141
-    },
-    {
-      "id": "v05.b09.hand-mirror",
-      "label": "手镜",
-      "size": 32,
-      "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-32.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-32.png",
-      "bytes": 839
-    },
-    {
-      "id": "v05.b09.hand-mirror",
-      "label": "手镜",
-      "size": 64,
-      "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-64.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-64.png",
-      "bytes": 2272
-    },
-    {
-      "id": "v05.b09.hand-mirror",
-      "label": "手镜",
-      "size": 128,
-      "sourceBox": [
-        1077,
-        135,
-        1418,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-128.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-128.png",
-      "bytes": 5536
-    },
-    {
-      "id": "v05.b09.hairpin-ring",
-      "label": "发簪环",
-      "size": 32,
-      "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-32.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-32.png",
-      "bytes": 720
-    },
-    {
-      "id": "v05.b09.hairpin-ring",
-      "label": "发簪环",
-      "size": 64,
-      "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-64.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-64.png",
-      "bytes": 1695
-    },
-    {
-      "id": "v05.b09.hairpin-ring",
-      "label": "发簪环",
-      "size": 128,
-      "sourceBox": [
-        1576,
-        135,
-        1917,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-128.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-128.png",
-      "bytes": 4126
-    },
-    {
-      "id": "v05.b09.double-happiness-mirror",
-      "label": "双喜镜",
-      "size": 32,
-      "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-32.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-32.png",
-      "bytes": 942
-    },
-    {
-      "id": "v05.b09.double-happiness-mirror",
-      "label": "双喜镜",
-      "size": 64,
-      "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-64.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-64.png",
-      "bytes": 2324
-    },
-    {
-      "id": "v05.b09.double-happiness-mirror",
-      "label": "双喜镜",
-      "size": 128,
-      "sourceBox": [
-        2075,
-        135,
-        2416,
-        713
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-128.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-128.png",
-      "bytes": 5449
-    },
-    {
-      "id": "v05.b09.kettle-hook",
-      "label": "茶壶钩",
-      "size": 32,
-      "sourceBox": [
-        79,
-        983,
-        420,
-        1561
-      ],
-      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\kettle-hook-32.png",
-      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\kettle-hook-32.png",
       "bytes": 536
     },
     {
+      "id": "v05.b09.flower-scissors",
+      "label": "花剪",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        539,
+        68,
+        996,
+        798
+      ],
+      "contentSize": [
+        340,
+        612
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        53,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-48.png",
+      "bytes": 968
+    },
+    {
+      "id": "v05.b09.flower-scissors",
+      "label": "花剪",
+      "size": 64,
+      "reprocessed": true,
+      "sourceBox": [
+        539,
+        68,
+        996,
+        798
+      ],
+      "contentSize": [
+        340,
+        612
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        53,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-64.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-64.png",
+      "bytes": 1580
+    },
+    {
+      "id": "v05.b09.flower-scissors",
+      "label": "花剪",
+      "size": 128,
+      "reprocessed": true,
+      "sourceBox": [
+        539,
+        68,
+        996,
+        798
+      ],
+      "contentSize": [
+        340,
+        612
+      ],
+      "canvasAlphaBox": [
+        37,
+        16,
+        53,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\flower-scissors-128.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\flower-scissors-128.png",
+      "bytes": 4163
+    },
+    {
+      "id": "v05.b09.hand-mirror",
+      "label": "手镜",
+      "size": 32,
+      "reprocessed": true,
+      "sourceBox": [
+        1032,
+        68,
+        1470,
+        798
+      ],
+      "contentSize": [
+        364,
+        591
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-32.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-32.png",
+      "bytes": 725
+    },
+    {
+      "id": "v05.b09.hand-mirror",
+      "label": "手镜",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1032,
+        68,
+        1470,
+        798
+      ],
+      "contentSize": [
+        364,
+        591
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-48.png",
+      "bytes": 1194
+    },
+    {
+      "id": "v05.b09.hand-mirror",
+      "label": "手镜",
+      "size": 64,
+      "reprocessed": true,
+      "sourceBox": [
+        1032,
+        68,
+        1470,
+        798
+      ],
+      "contentSize": [
+        364,
+        591
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-64.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-64.png",
+      "bytes": 1680
+    },
+    {
+      "id": "v05.b09.hand-mirror",
+      "label": "手镜",
+      "size": 128,
+      "reprocessed": true,
+      "sourceBox": [
+        1032,
+        68,
+        1470,
+        798
+      ],
+      "contentSize": [
+        364,
+        591
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hand-mirror-128.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hand-mirror-128.png",
+      "bytes": 4467
+    },
+    {
+      "id": "v05.b09.hairpin-ring",
+      "label": "发簪环",
+      "size": 32,
+      "reprocessed": true,
+      "sourceBox": [
+        1507,
+        68,
+        1940,
+        798
+      ],
+      "contentSize": [
+        283,
+        478
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-32.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-32.png",
+      "bytes": 536
+    },
+    {
+      "id": "v05.b09.hairpin-ring",
+      "label": "发簪环",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1507,
+        68,
+        1940,
+        798
+      ],
+      "contentSize": [
+        283,
+        478
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-48.png",
+      "bytes": 975
+    },
+    {
+      "id": "v05.b09.hairpin-ring",
+      "label": "发簪环",
+      "size": 64,
+      "reprocessed": true,
+      "sourceBox": [
+        1507,
+        68,
+        1940,
+        798
+      ],
+      "contentSize": [
+        283,
+        478
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-64.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-64.png",
+      "bytes": 1390
+    },
+    {
+      "id": "v05.b09.hairpin-ring",
+      "label": "发簪环",
+      "size": 128,
+      "reprocessed": true,
+      "sourceBox": [
+        1507,
+        68,
+        1940,
+        798
+      ],
+      "contentSize": [
+        283,
+        478
+      ],
+      "canvasAlphaBox": [
+        35,
+        16,
+        57,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\hairpin-ring-128.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\hairpin-ring-128.png",
+      "bytes": 3445
+    },
+    {
+      "id": "v05.b09.double-happiness-mirror",
+      "label": "双喜镜",
+      "size": 32,
+      "reprocessed": true,
+      "sourceBox": [
+        1974,
+        68,
+        2449,
+        798
+      ],
+      "contentSize": [
+        419,
+        517
+      ],
+      "canvasAlphaBox": [
+        25,
+        16,
+        78,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-32.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-32.png",
+      "bytes": 886
+    },
+    {
+      "id": "v05.b09.double-happiness-mirror",
+      "label": "双喜镜",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1974,
+        68,
+        2449,
+        798
+      ],
+      "contentSize": [
+        419,
+        517
+      ],
+      "canvasAlphaBox": [
+        25,
+        16,
+        78,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-48.png",
+      "bytes": 1446
+    },
+    {
+      "id": "v05.b09.double-happiness-mirror",
+      "label": "双喜镜",
+      "size": 64,
+      "reprocessed": true,
+      "sourceBox": [
+        1974,
+        68,
+        2449,
+        798
+      ],
+      "contentSize": [
+        419,
+        517
+      ],
+      "canvasAlphaBox": [
+        25,
+        16,
+        78,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-64.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-64.png",
+      "bytes": 2139
+    },
+    {
+      "id": "v05.b09.double-happiness-mirror",
+      "label": "双喜镜",
+      "size": 128,
+      "reprocessed": true,
+      "sourceBox": [
+        1974,
+        68,
+        2449,
+        798
+      ],
+      "contentSize": [
+        419,
+        517
+      ],
+      "canvasAlphaBox": [
+        25,
+        16,
+        78,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\double-happiness-mirror-128.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\double-happiness-mirror-128.png",
+      "bytes": 5121
+    },
+    {
+      "id": "v05.b09.kettle-hook",
+      "label": "茶壶钩",
+      "size": 32,
+      "reprocessed": true,
+      "sourceBox": [
+        48,
+        833,
+        505,
+        1594
+      ],
+      "contentSize": [
+        233,
+        479
+      ],
+      "canvasAlphaBox": [
+        40,
+        16,
+        47,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\kettle-hook-32.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\kettle-hook-32.png",
+      "bytes": 415
+    },
+    {
+      "id": "v05.b09.kettle-hook",
+      "label": "茶壶钩",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        48,
+        833,
+        505,
+        1594
+      ],
+      "contentSize": [
+        233,
+        479
+      ],
+      "canvasAlphaBox": [
+        40,
+        16,
+        47,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\kettle-hook-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\kettle-hook-48.png",
+      "bytes": 727
+    },
+    {
       "id": "v05.b09.kettle-hook",
       "label": "茶壶钩",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        983,
-        420,
-        1561
+        48,
+        833,
+        505,
+        1594
+      ],
+      "contentSize": [
+        233,
+        479
+      ],
+      "canvasAlphaBox": [
+        40,
+        16,
+        47,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\kettle-hook-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\kettle-hook-64.png",
-      "bytes": 1464
+      "bytes": 1106
     },
     {
       "id": "v05.b09.kettle-hook",
       "label": "茶壶钩",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        79,
-        983,
-        420,
-        1561
+        48,
+        833,
+        505,
+        1594
+      ],
+      "contentSize": [
+        233,
+        479
+      ],
+      "canvasAlphaBox": [
+        40,
+        16,
+        47,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\kettle-hook-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\kettle-hook-128.png",
-      "bytes": 3306
+      "bytes": 2537
     },
     {
       "id": "v05.b09.cable-ring",
       "label": "钢索环",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        539,
+        833,
+        996,
+        1594
+      ],
+      "contentSize": [
+        396,
+        451
+      ],
+      "canvasAlphaBox": [
+        22,
+        16,
+        84,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\cable-ring-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-32.png",
-      "bytes": 899
+      "bytes": 780
+    },
+    {
+      "id": "v05.b09.cable-ring",
+      "label": "钢索环",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        539,
+        833,
+        996,
+        1594
+      ],
+      "contentSize": [
+        396,
+        451
+      ],
+      "canvasAlphaBox": [
+        22,
+        16,
+        84,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\cable-ring-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-48.png",
+      "bytes": 1402
     },
     {
       "id": "v05.b09.cable-ring",
       "label": "钢索环",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        539,
+        833,
+        996,
+        1594
+      ],
+      "contentSize": [
+        396,
+        451
+      ],
+      "canvasAlphaBox": [
+        22,
+        16,
+        84,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\cable-ring-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-64.png",
-      "bytes": 2329
+      "bytes": 2138
     },
     {
       "id": "v05.b09.cable-ring",
       "label": "钢索环",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        578,
-        983,
-        919,
-        1561
+        539,
+        833,
+        996,
+        1594
+      ],
+      "contentSize": [
+        396,
+        451
+      ],
+      "canvasAlphaBox": [
+        22,
+        16,
+        84,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\cable-ring-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\cable-ring-128.png",
-      "bytes": 5454
+      "bytes": 4810
     },
     {
       "id": "v05.b09.anchor-chain",
       "label": "锚链",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1032,
+        833,
+        1470,
+        1594
+      ],
+      "contentSize": [
+        161,
+        671
+      ],
+      "canvasAlphaBox": [
+        52,
+        16,
+        23,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-chain-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-chain-32.png",
-      "bytes": 616
+      "bytes": 480
+    },
+    {
+      "id": "v05.b09.anchor-chain",
+      "label": "锚链",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1032,
+        833,
+        1470,
+        1594
+      ],
+      "contentSize": [
+        161,
+        671
+      ],
+      "canvasAlphaBox": [
+        52,
+        16,
+        23,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-chain-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-chain-48.png",
+      "bytes": 839
     },
     {
       "id": "v05.b09.anchor-chain",
       "label": "锚链",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1032,
+        833,
+        1470,
+        1594
+      ],
+      "contentSize": [
+        161,
+        671
+      ],
+      "canvasAlphaBox": [
+        52,
+        16,
+        23,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-chain-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-chain-64.png",
-      "bytes": 1721
+      "bytes": 1266
     },
     {
       "id": "v05.b09.anchor-chain",
       "label": "锚链",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1077,
-        983,
-        1418,
-        1561
+        1032,
+        833,
+        1470,
+        1594
+      ],
+      "contentSize": [
+        161,
+        671
+      ],
+      "canvasAlphaBox": [
+        52,
+        16,
+        23,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-chain-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-chain-128.png",
-      "bytes": 4382
+      "bytes": 3332
     },
     {
       "id": "v05.b09.anchor-hook",
       "label": "锚钩",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1507,
+        833,
+        1940,
+        1594
+      ],
+      "contentSize": [
+        334,
+        548
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-hook-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-hook-32.png",
-      "bytes": 628
+      "bytes": 566
+    },
+    {
+      "id": "v05.b09.anchor-hook",
+      "label": "锚钩",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1507,
+        833,
+        1940,
+        1594
+      ],
+      "contentSize": [
+        334,
+        548
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-hook-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-hook-48.png",
+      "bytes": 954
     },
     {
       "id": "v05.b09.anchor-hook",
       "label": "锚钩",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1507,
+        833,
+        1940,
+        1594
+      ],
+      "contentSize": [
+        334,
+        548
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-hook-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-hook-64.png",
-      "bytes": 1729
+      "bytes": 1272
     },
     {
       "id": "v05.b09.anchor-hook",
       "label": "锚钩",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        1576,
-        983,
-        1917,
-        1561
+        1507,
+        833,
+        1940,
+        1594
+      ],
+      "contentSize": [
+        334,
+        548
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\anchor-hook-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\anchor-hook-128.png",
-      "bytes": 3772
+      "bytes": 3261
     },
     {
       "id": "v05.b09.ware-blank",
       "label": "器物通用器坯",
       "size": 32,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1974,
+        833,
+        2449,
+        1594
+      ],
+      "contentSize": [
+        422,
+        382
+      ],
+      "canvasAlphaBox": [
+        16,
+        20,
+        96,
+        87
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\ware-blank-32.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\ware-blank-32.png",
-      "bytes": 841
+      "bytes": 669
+    },
+    {
+      "id": "v05.b09.ware-blank",
+      "label": "器物通用器坯",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        1974,
+        833,
+        2449,
+        1594
+      ],
+      "contentSize": [
+        422,
+        382
+      ],
+      "canvasAlphaBox": [
+        16,
+        20,
+        96,
+        87
+      ],
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\ware-blank-48.png",
+      "game": "game\\assets\\v05\\formal\\b09-scene-wares\\ware-blank-48.png",
+      "bytes": 1055
     },
     {
       "id": "v05.b09.ware-blank",
       "label": "器物通用器坯",
       "size": 64,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1974,
+        833,
+        2449,
+        1594
+      ],
+      "contentSize": [
+        422,
+        382
+      ],
+      "canvasAlphaBox": [
+        16,
+        20,
+        96,
+        87
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\ware-blank-64.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\ware-blank-64.png",
-      "bytes": 1645
+      "bytes": 1587
     },
     {
       "id": "v05.b09.ware-blank",
       "label": "器物通用器坯",
       "size": 128,
+      "reprocessed": true,
       "sourceBox": [
-        2075,
-        983,
-        2416,
-        1561
+        1974,
+        833,
+        2449,
+        1594
+      ],
+      "contentSize": [
+        422,
+        382
+      ],
+      "canvasAlphaBox": [
+        16,
+        20,
+        96,
+        87
       ],
       "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b09\\ware-blank-128.png",
       "game": "game\\assets\\v05\\formal\\b09-scene-wares\\ware-blank-128.png",
-      "bytes": 3906
+      "bytes": 3457
+    },
+    {
+      "id": "v05.b09.tea-lift",
+      "label": "茶吊",
+      "size": 32,
+      "reprocessed": true,
+      "sourceBox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "contentSize": [
+        550,
+        703
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ],
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-32.png",
+      "game": "game/assets/v05/formal/b09-scene-wares/tea-lift-32.png",
+      "bytes": 970
+    },
+    {
+      "id": "v05.b09.tea-lift",
+      "label": "茶吊",
+      "size": 48,
+      "reprocessed": true,
+      "sourceBox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "contentSize": [
+        550,
+        703
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ],
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-48.png",
+      "game": "game/assets/v05/formal/b09-scene-wares/tea-lift-48.png",
+      "bytes": 1784
+    },
+    {
+      "id": "v05.b09.tea-lift",
+      "label": "茶吊",
+      "size": 64,
+      "reprocessed": true,
+      "sourceBox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "contentSize": [
+        550,
+        703
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ],
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-64.png",
+      "game": "game/assets/v05/formal/b09-scene-wares/tea-lift-64.png",
+      "bytes": 2742
+    },
+    {
+      "id": "v05.b09.tea-lift",
+      "label": "茶吊",
+      "size": 128,
+      "reprocessed": true,
+      "sourceBox": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "contentSize": [
+        550,
+        703
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ],
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b09/tea-lift-128.png",
+      "game": "game/assets/v05/formal/b09-scene-wares/tea-lift-128.png",
+      "bytes": 7851
     }
-  ]
+  ],
+  "tea-lift": {
+    "slug": "tea-lift",
+    "label": "茶吊",
+    "source": "assets-source/furnace-fire/assets/asset-batch-20261209/tea-lift-source.png",
+    "sourceSha256": "28d0e7e72e6b929c2d5c25e5b074df696054db5903b29520c08e87bed88f237b",
+    "pipeline": "B09 同管线：纸色漫水去底(容差40) + 8连通域清洗 + 封闭提梁空洞透明化 + 最长边96px居中128px画布 + 96色量化",
+    "stats": {
+      "components": 1,
+      "kept": 1,
+      "droppedSmall": 0,
+      "droppedLine": 0,
+      "droppedCorner": 0,
+      "clearedHolePx": 41574,
+      "paperColor": [
+        253,
+        237,
+        215
+      ],
+      "contentSize": [
+        550,
+        703
+      ],
+      "canvasAlphaBox": [
+        26,
+        16,
+        75,
+        96
+      ]
+    }
+  }
 }

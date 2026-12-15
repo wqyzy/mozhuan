@@ -12,6 +12,7 @@ const SLUGS = [
   "hand-mirror",
   "hairpin-ring",
   "double-happiness-mirror",
+  "tea-lift",
   "kettle-hook",
   "cable-ring",
   "anchor-chain",
@@ -24,13 +25,13 @@ test("B09 keeps stable scene-order and blank resource ids", () => {
     assert.equal(V05_RESOURCE_PATHS["v05.ware.scene-order-" + slug], "v0.5/formal/b09-scene-wares/" + slug + "-128");
   }
   assert.equal(V05_RESOURCE_PATHS["v05.ware.blank"], "v0.5/formal/b09-scene-wares/ware-blank-128");
-  assert.equal(V05_RESOURCE_PATHS["v05.ware.scene-order-tea-lift"], "v0.5/formal/wares/scene-order-tea-lift");
+  assert.equal(V05_RESOURCE_PATHS["v05.ware.scene-order-tea-lift"], "v0.5/formal/b09-scene-wares/tea-lift-128");
   assert.equal(resolveCodexAssetId("thread-scissors"), "v05.ware.scene-order-thread-scissors");
 });
 
 test("B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels", () => {
   for (const slug of SLUGS) {
-    for (const size of [32, 64, 128]) {
+    for (const size of [32, 48, 64, 128]) {
       const relative = "game/assets/v05/formal/b09-scene-wares/" + slug + "-" + size + ".png";
       const pngPath = path.join(ROOT, relative);
       const metaPath = pngPath + ".meta";
