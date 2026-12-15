@@ -1553,9 +1553,9 @@ export class GrayboxView {
     }
     this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 540, 96, () => this.command({ type: "SELECT_TOOL" }), selectedToolId === null, 24);
     this.makeButton("开炉", 0, noneY - 125, 540, 96, () => this.command({ type: "CONFIRM_TOOL" }), true, 26);
-    this.makeButton(MVP_TEXT["sys.tool.back"], 0, noneY - 245, 540, 88, () => order.sceneId
+    this.makeButton("返回", 0, noneY - 245, 540, 96, () => order.sceneId
       ? this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId })
-      : this.command({ type: "OPEN_ORDERS" }), false, 21);
+      : this.command({ type: "OPEN_ORDERS" }), false, 24);
   }
 
   showLayoutSelect(order: OrderDefinition): void {
