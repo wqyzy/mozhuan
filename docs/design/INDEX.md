@@ -3,7 +3,7 @@ title: 游戏设计与剧情总索引
 status: active
 owner: AI
 created: 2026-11-30
-updated: 2026-12-03
+updated: 2026-12-15
 source: 项目内部设计与剧情版本管理
 tags: [design, story, index, versioning, furnace-fire]
 ---
@@ -76,6 +76,11 @@ tags: [design, story, index, versioning, furnace-fire]
 - [《炉火不熄》v0.5 像素素材批量交付](<2026-12-02-v05-asset-batch-delivery.md>)
 - [MVP 正式像素素材批次规格](<2026-12-03-mvp-formal-asset-batch-spec.md>)
 - [《炉火不熄》MVP 正式像素素材批量交付](<2026-12-03-mvp-formal-asset-batch-delivery.md>)
+- [运行时素材使用清单（实跑确认版 · 带图 · 2026-12-15）](<2026-12-15-运行时素材使用清单.html>)：唯一现行素材统计；在真实运行的 Web 构建里逐屏/逐单/逐状态取样，1009 张运行包图片逐张判定“实跑在用 / 实跑未见 / 未打包”
+- [三类重点素材生成说明（HTML）](<2026-12-13-三类重点素材生成说明.html>)
+- [原图像素复刻标准](<2026-12-14-原图像素复刻标准.md>)
+- [像素按钮边框规范](<2026-12-14-像素按钮边框规范.md>)
+- [标题界面框与按钮的代码复刻](<2026-12-14-框与按钮代码复刻.md>)
 - [雪地石路场景像素生图提示词与制作方案](<2026-12-02-pixel-snow-scene-prompt.md>)
 - [《炉火不熄》明亮繁华田园城镇生图提示词](<2026-12-02-prosperous-town-prompt.md>)
 - [《炉火不熄》半间炉店铺周边与门面提示词](<2026-12-02-ban-jian-lu-shop-prompts.md>)

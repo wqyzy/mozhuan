@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-15",
+  "report": "docs/design/2026-12-15-运行时素材使用清单.html",
+  "checkedWith": "Chrome 158 headless (CDP 9333), file:// 直接打开单文件（桌面 1440×900 / 移动 390×844@2x）",
+  "reportChecks": {
+    "title": "炉火不熄 · 运行时素材使用清单（实跑确认版）",
+    "cards": 1009,
+    "cardsWithExplicitStatusPill": 1009,
+    "statusCounts": {
+      "observed": 116,
+      "unseen-registered": 297,
+      "unseen-bundled": 596,
+      "not-bundled": 0
+    },
+    "sourceGroupCards": 48,
+    "sourceSelectOptions": 49,
+    "sourceSelectOptgroups": 6,
+    "curatedGalleryFigures": 25,
+    "imagesTotal": 1077,
+    "imagesBroken": 0,
+    "filterObserved": {
+      "shown": 116,
+      "pillLabels": [
+        "游戏实跑在用"
+      ]
+    },
+    "kpiObservedClick": {
+      "shown": 116
+    },
+    "searchTest": {
+      "q": "纹章",
+      "shown": 15
+    },
+    "sourceFilterTest": {
+      "value": "batch-B07",
+      "shown": 40,
+      "bannerTitle": "B07 核心器物与炉具",
+      "bannerHasOriginalImage": true,
+      "bannerPromptChars": 282
+    },
+    "groupModalTest": {
+      "title": "B07 核心器物与炉具",
+      "wide": true,
+      "sheetImagesLoaded": [
+        820
+      ],
+      "promptChars": 282,
+      "resultCards": 40,
+      "resultPillLabels": [
+        "游戏实跑在用",
+        "未见·已登记",
+        "未见·仅打包"
+      ]
+    },
+    "groupFilterFromOverview": {
+      "value": "batch-B01",
+      "shown": 25,
+      "bannerTitle": "B01 场景与背景",
+      "modalClosed": true
+    },
+    "assetModalTest": {
+      "key": "v05:formal/b07-wares-tools/tool-cuojinzhan-128",
+      "conclusion": "实测结论：游戏在用。本次实跑在 3 个取证点被观察到（屏显 2 处 / 绘制 1 处）",
+      "screenshotThumbs": 2,
+      "locations": 3,
+      "locationShotLinks": 3,
+      "hasSourceGroupButton": true
+    },
+    "shotModalImageWidth": 460,
+    "desktopOverflow": {
+      "scrollWidth": 1425,
+      "clientWidth": 1425
+    },
+    "mobileOverflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    "mobileModalOverflow": {
+      "scrollWidth": 360,
+      "clientWidth": 360
+    },
+    "consoleErrors": 0,
+    "exceptions": 0,
+    "battleVisualAudit": {
+      "panelRows": 6,
+      "sourceAndBuildCheck": "GrayboxView.drawV05Brick/drawBrick -> Graphics; drawBall -> drawPixelBall(Graphics); drawV05Core -> drawPixelCore(Graphics); B12_BRICK_ASSETS/B17_BALL_ASSETS defined but unused; compiled assets/main/index.js has 0 calls to dynamicSprite/dynamicAnimationSprite; drawPaddle uses A02/A03 animation frames",
+      "traceCheck": "v05:core/A02/sprite-sheet observed in 29 battles; no b12-combat/bricks-v3/b17-ball/b18-paddle textures in trace",
+      "paddleFilter": {
+        "groupId": "v05-core-A02",
+        "shown": 9,
+        "cardName": "战斗挡板 · 老火钳动画雪碧图（A02）",
+        "pill": "游戏实跑在用",
+        "sub": "屏显"
+      },
+      "paddleGroupModal": {
+        "title": "A02 战斗挡板 · 老火钳动画（8 帧雪碧图）",
+        "results": 9,
+        "usedResults": [
+          "战斗挡板 · 老火钳动画雪碧图（A02）"
+        ]
+      },
+      "b12GroupModal": {
+        "title": "B12 战斗核心元素",
+        "sheetLoaded": 820,
+        "results": 30,
+        "promptChars": 292
+      },
+      "searchTests": {
+        "挡板": {
+          "shown": 46,
+          "byPill": {
+            "游戏实跑在用": 3,
+            "未见·已登记": 21,
+            "未见·仅打包": 22
+          }
+        },
+        "砖块": {
+          "shown": 24,
+          "byPill": {
+            "未见·已登记": 6,
+            "未见·仅打包": 18
+          }
+        },
+        "弹珠": {
+          "shown": 33,
+          "byPill": {
+            "未见·已登记": 11,
+            "未见·仅打包": 22
+          }
+        }
+      }
+    }
+  },
+  "screenshots": [
+    "01-report-top.jpg",
+    "02-source-groups.jpg",
+    "03-observed-labeled.jpg",
+    "04-source-filter.jpg",
+    "05-group-modal.jpg",
+    "06-asset-modal.jpg",
+    "07-group-filtered.jpg",
+    "08-mobile-top.jpg",
+    "09-mobile-group-modal.jpg",
+    "10-battle-audit.jpg",
+    "11-paddle-filtered.jpg",
+    "12-paddle-group-modal.jpg",
+    "13-search-paddle.jpg"
+  ]
+}
