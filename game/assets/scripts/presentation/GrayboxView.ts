@@ -5,9 +5,10 @@ import {
   input,
   Label,
   Node,
+  Rect,
   Size,
   Sprite,
-  type SpriteFrame,
+  SpriteFrame,
   UITransform,
   Vec3,
   view,
@@ -18,22 +19,28 @@ import type { FurnaceToolDefinition, ModifierCardDefinition, OrderDefinition, Qu
 import { formatText, MVP_TEXT } from "../data/text";
 import { COMBAT_BALL_VISUAL_RADIUS, COMBAT_FEEDBACK_PRESETS, COMBAT_PALETTE, combatUsesHitStop, combatUsesShake, type CombatFeedbackPreset } from "../data/combat-visuals";
 import type { ViewCommand } from "./ViewCommand";
+import { BATTLE_HUD_LAYOUT } from "../data/combat-hud-layout";
 import { AssetCatalog } from "./AssetCatalog";
-import { COMPONENT_SPEC, type ButtonSize } from "./theme/components";
-import { SEMANTIC_COLOR } from "./theme/semantic";
+import { COMPONENT_SPEC, DISPLAY_SIZE_SPEC, type ButtonSize } from "./theme/components";
+import { SEMANTIC_COLOR, V3_SEMANTIC_COLOR } from "./theme/semantic";
+import { PIXEL_FONT, PIXEL_SPACE } from "./theme/tokens";
 import {
   createPixelLabel,
+  drawCompactFrame,
   drawPixelBall,
   drawPixelButton,
   drawPixelCard,
   drawPixelCore,
   drawPixelDockItem,
   drawPixelPanel,
-  drawPixelProgress,
+  measurePixelTextWidth,
   pixelColor,
   resolveButtonLayout,
+  type ButtonLayoutOverrides,
+  type CompactControlTone,
   type PixelTone,
 } from "./components/PixelUI";
+import { FlameTitle } from "./components/FlameTitle";
 import {
   P0_BRICK_ASSETS,
   V05_ANIMATION_FRAMES,
@@ -125,17 +132,21 @@ const BRICK_RENDER_ORDER: ReadonlyArray<GrayboxRenderBrick["type"]> = ["normal",
 
 interface PressableButton {
   node: Node;
+  visual: Node;
   backgroundId: string;
   sprite: Sprite | null;
   icon: Sprite | null;
   label: Label;
   width: number;
   height: number;
+  visualHeight: number;
+  visualShadow: boolean;
   accent: boolean;
   disabled: boolean;
   pressed: boolean;
   pointerId: number | null;
-  style: "button" | "card";
+  style: "button" | "card" | "compact";
+  compactTone?: CompactControlTone;
 }
 
 export interface GrayboxCodexRarityView {
@@ -330,26 +341,172 @@ const DROP_STYLE: Record<DropType, { color: Color; textId: string }> = {
   wide: { color: new Color(55, 185, 80), textId: "drop.wide.name" },
 };
 const MAX_PARTICLES = COMBAT_FEEDBACK_PRESETS.comfort.particleCap;
-const VISUAL_BALL_RADIUS = COMBAT_BALL_VISUAL_RADIUS;
 const MAX_FLOATERS = 10;
 const MAX_TRAIL_SEGMENTS = COMBAT_FEEDBACK_PRESETS.comfort.trailNodes;
 const MIN_BUTTON_HEIGHT = COMPONENT_SPEC.button.minHeight;
+const P02_HOMEPAGE_LAYOUT = {
+  title: { x: 21, y: 29, width: 128, height: 34 },
+  coins: { x: 163, y: 33, width: 84, height: 24 },
+  fragments: { x: 255, y: 33, width: 84, height: 24 },
+  card: { x: 21, y: 104, width: 318, height: 341 },
+  arrowLeft: { x: 19, y: 208, width: 44, height: 44 },
+  arrowRight: { x: 297, y: 208, width: 44, height: 44 },
+  primary: { x: 40, y: 453, width: 184, height: 48 },
+  guide: { x: 232, y: 453, width: 88, height: 48 },
+  shortcuts: { x: 21, y: 505, width: 153, height: 48, stepX: 165, stepY: 54 },
+  backgroundCrop: { x: 90, y: 160, width: 360, height: 640 },
+} as const;
+// 用户要求图标、文字各自对齐：按固定列排，不再随文案长短整组居中。
+const SHORTCUT_COLUMNS: ButtonLayoutOverrides = { iconX: -54, labelLeftX: -30 };
+const CHOICE_CARD_COLUMNS: ButtonLayoutOverrides = { iconX: -222, labelLeftX: -176, iconSize: 48, gap: 22, paddingX: 20, fontSize: PIXEL_FONT.body };
+const P02_RESOURCE_BAR_SPEC = {
+  iconSize: 32,
+  iconOffsetX: -62,
+  labelOffsetX: -22,
+  labelWidth: 36,
+  labelHeight: 28,
+  labelFontSize: PIXEL_FONT.caption,
+  valueOffsetX: 48,
+  valueWidth: 54,
+  valueHeight: 32,
+  valueFontSize: PIXEL_FONT.body,
+} as const;
+// 128px 原图的 alpha 可见边界；只用于统一运行时可见高度，不改变素材文件。
+const P02_RESOURCE_ICON_BOUNDS = {
+  "v05.ui.icon.coin": { x: 10, y: 8, width: 108, height: 112 },
+  "v05.ui.icon.fire": { x: 27, y: 32, width: 74, height: 88 },
+} as const;
+const P02_RESOURCE_ICON_TARGET_HEIGHT = P02_RESOURCE_ICON_BOUNDS["v05.ui.icon.coin"].height;
+const P02_ARROW_HIT_SIZE = 96;
+const P07_ORDER_INTRO_LAYOUT = {
+  back: { x: 21, y: 30, width: 48, height: 48 },
+  plaque: { x: 73, y: 34, width: 266, height: 40 },
+  commission: { x: 21, y: 96, width: 318, height: 204 },
+  info: { x: 21, y: 308, width: 318, height: 112 },
+  rules: { x: 21, y: 432, width: 318, height: 86 },
+  primary: { x: 45, y: 528, width: 270, height: 48 },
+} as const;
+// 用户要求：订单框下面直接是“开炉”，下面再放一个炉具选择大框；不选就是直接开炉，
+// 选了炉具就在开炉按钮上显示。开炉按钮、订单框、炉具框三者同宽对齐。
+const P08_TOOL_SELECT_LAYOUT = {
+  back: { x: 21, y: 30, width: 48, height: 48 },
+  plaque: { x: 73, y: 34, width: 266, height: 40 },
+  summary: { x: 21, y: 94, width: 318, height: 56 },
+  primary: { x: 21, y: 158, width: 318, height: 48 },
+  box: { x: 21, y: 216, width: 318, height: 370 },
+  boxTitleY: 160,
+  rows: { x: 31, y: 260, width: 298, height: 60, stepY: 64, count: 5 },
+  rowIconX: -242,
+  rowLabelLeftX: -198,
+  rowLabelWidth: 476,
+} as const;
+const P08_EMPTY_LAYOUT = {
+  empty: { x: 21, y: 210, width: 318, height: 210 },
+  primary: { x: 45, y: 445, width: 270, height: 48 },
+  // 空态次要动作是“返回接单页”，与开炉同尺寸、居中堆叠。
+  shop: { x: 45, y: 505, width: 270, height: 48 },
+} as const;
+const P17_CODEX_LAYOUT = {
+  summary: { x: 21, y: 80, width: 318, height: 32 },
+  tabs: { x: 21, y: 116, width: 318, height: 32 },
+  grid: { x: 32, y: 150, cell: 56, gap: 4, columns: 5, rows: 5 },
+  detail: { x: 21, y: 458, width: 318, height: 170 },
+  sets: { x: 21, y: 156, width: 318, height: 80, stepY: 84, count: 3 },
+  appearance: { x: 21, y: 426, width: 318, height: 164 },
+} as const;
+const P05_SCENE_ORDERS_LAYOUT = {
+  back: { x: 21, y: 34, width: 40, height: 40 },
+  plaque: { x: 73, y: 34, width: 266, height: 40 },
+  request: { x: 21, y: 80, width: 318, height: 30 },
+  progressY: 122,
+  orders: { x: 21, y: 144, width: 318, height: 60, stepY: 64, count: 5 },
+  chests: { x: 25, y: 466, width: 86, height: 72, stepX: 112 },
+  actions: { leftX: 21, rightX: 189, y: 570, width: 150, height: 40 },
+} as const;
+const P05_SCENE_CHEST_TIERS = ["bronze", "silver", "gold"] as const;
+const P06_SCENE_INVENTORY_LAYOUT = {
+  back: { x: 21, y: 34, width: 40, height: 40 },
+  plaque: { x: 73, y: 34, width: 266, height: 40 },
+  equip: { x: 21, y: 84, width: 318, height: 104 },
+  prob: { x: 21, y: 194, width: 318, height: 40 },
+  heads: { y: 240, height: 26 },
+  cards: { leftX: 21, rightX: 189, y: 268, width: 150, height: 62, stepY: 68 },
+} as const;
+const P01_INTRO_LAYOUT = {
+  panelWidth: 620,
+  buttonWidth: 420,
+  buttonHeight: 96,
+} as const;
+
+function p05ScreenRect(rect: { x: number; y: number; width: number; height: number }) {
+  return {
+    x: (rect.x + rect.width / 2) * 2 - 360,
+    y: 640 - (rect.y + rect.height / 2) * 2,
+    width: rect.width * 2,
+    height: rect.height * 2,
+  };
+}
+
+function p02ScreenRect(rect: { x: number; y: number; width: number; height: number }) {
+  return {
+    x: (rect.x + rect.width / 2) * 2 - 360,
+    y: 640 - (rect.y + rect.height / 2) * 2,
+    width: rect.width * 2,
+    height: rect.height * 2,
+  };
+}
+
+function p02PointInRect(x: number, y: number, rect: { x: number; y: number; width: number; height: number }): boolean {
+  return x >= rect.x - rect.width / 2 && x <= rect.x + rect.width / 2
+    && y >= rect.y - rect.height / 2 && y <= rect.y + rect.height / 2;
+}
+
+function p02CardHit(x: number, y: number): boolean {
+  return p02PointInRect(x, y, p02ScreenRect(P02_HOMEPAGE_LAYOUT.card));
+}
+
+function p02ArrowHit(x: number, y: number): -1 | 0 | 1 {
+  for (const [direction, rect] of [[-1, P02_HOMEPAGE_LAYOUT.arrowLeft], [1, P02_HOMEPAGE_LAYOUT.arrowRight]] as const) {
+    const screen = p02ScreenRect(rect);
+    if (p02PointInRect(x, y, { ...screen, width: P02_ARROW_HIT_SIZE, height: P02_ARROW_HIT_SIZE })) return direction;
+  }
+  return 0;
+}
+
 const UI_COLOR = {
-  canvas: pixelColor(SEMANTIC_COLOR["bg.canvas"]),
-  panel: pixelColor(SEMANTIC_COLOR["surface.panel"]),
-  raised: pixelColor(SEMANTIC_COLOR["surface.raised"]),
-  text: pixelColor(SEMANTIC_COLOR["text.primary"]),
-  muted: pixelColor(SEMANTIC_COLOR["text.secondary"]),
-  primary: pixelColor(SEMANTIC_COLOR["action.primary"]),
-  primaryText: pixelColor(SEMANTIC_COLOR["action.primaryText"]),
-  secondary: pixelColor(SEMANTIC_COLOR["action.secondary"]),
-  danger: pixelColor(SEMANTIC_COLOR["state.danger"]),
-  warning: pixelColor(SEMANTIC_COLOR["state.warning"]),
-  success: pixelColor(SEMANTIC_COLOR["state.success"]),
-  selected: pixelColor(SEMANTIC_COLOR["state.selected"]),
-  disabled: pixelColor(SEMANTIC_COLOR["state.disabled"]),
-  frame: pixelColor(SEMANTIC_COLOR["border.frame"]),
+  canvas: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paper"]),
+  panel: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paper"]),
+  raised: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperShade"]),
+  text: pixelColor(V3_SEMANTIC_COLOR["v3.text.primary"]),
+  muted: pixelColor(V3_SEMANTIC_COLOR["v3.text.secondary"]),
+  primary: pixelColor(V3_SEMANTIC_COLOR["v3.action.primary"]),
+  primaryText: pixelColor(V3_SEMANTIC_COLOR["v3.text.onDark"]),
+  secondary: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paper"]),
+  danger: pixelColor(V3_SEMANTIC_COLOR["v3.state.danger"]),
+  warning: pixelColor(V3_SEMANTIC_COLOR["v3.action.primaryHighlight"]),
+  price: pixelColor(V3_SEMANTIC_COLOR["v3.action.primaryShadow"]),
+  success: pixelColor(V3_SEMANTIC_COLOR["v3.state.success"]),
+  selected: pixelColor(V3_SEMANTIC_COLOR["v3.state.selected"]),
+  disabled: pixelColor(V3_SEMANTIC_COLOR["v3.state.disabledText"]),
+  frame: pixelColor(V3_SEMANTIC_COLOR["v3.frame.wood"]),
 };
+const SCENE_ORDER_MAX_SCORE = 100;
+type SceneOrderScoreTone = "full" | "partial" | "unstarted" | "locked";
+
+/** 订单票券的得分说明：同时给出实得分、满分和差值，方便一眼看出是否满分。 */
+function describeSceneOrderScore(order: Pick<SceneOrderView, "unlocked" | "completed" | "bestScore">): { text: string; tone: SceneOrderScoreTone } {
+  const bestScore = Number.isFinite(order.bestScore) ? Math.max(0, Math.min(SCENE_ORDER_MAX_SCORE, Math.round(order.bestScore))) : 0;
+  if (!order.unlocked) return { text: MVP_TEXT["sys.scene.orderScore.locked"], tone: "locked" };
+  if (!order.completed) return { text: MVP_TEXT["sys.scene.orderScore.pending"], tone: "unstarted" };
+  if (bestScore >= SCENE_ORDER_MAX_SCORE) {
+    return { text: formatText(MVP_TEXT["sys.scene.orderScore.full"], { score: bestScore }), tone: "full" };
+  }
+  return { text: formatText(MVP_TEXT["sys.scene.orderScore.partial"], { score: bestScore, gap: SCENE_ORDER_MAX_SCORE - bestScore }), tone: "partial" };
+}
+const HUD_TEXT_COLOR = pixelColor(V3_SEMANTIC_COLOR["v3.text.onDark"]);
+const HUD_MUTED_COLOR = pixelColor(V3_SEMANTIC_COLOR["v3.text.onDark"], 190);
+const HUD_SUCCESS_COLOR = pixelColor(V3_SEMANTIC_COLOR["v3.state.successHighlight"]);
+const HUD_DANGER_COLOR = pixelColor(V3_SEMANTIC_COLOR["v3.state.danger"]);
 const HIT_STOP_COOLDOWN_MS = 120;
 const SHAKE_COOLDOWN_MS = 140;
 const PERF_SAMPLE_TARGET = 45;
@@ -393,9 +550,16 @@ function orderText(order: OrderDefinition, suffix: "reason" | "goal"): string {
   const key = "line.in.order." + legacyId + "." + suffix;
   const value = resolveText(key);
   if (value !== key) return value;
-  return suffix === "goal"
-    ? (order.goal.type === "boss" ? "先破 12 块护盾，再击破炼器核心" : "击破炼器核心，砖块可以不清")
-    : order.name + "，火候要稳。";
+  if (suffix === "goal") {
+    if (order.rarity) {
+      const target = order.coreMaxHp ?? 10;
+      return order.goal.type === "boss"
+        ? "破尽 12 护盾，清空砖块或击核 " + target + " 次"
+        : "清空全部砖块，或击核 " + target + " 次";
+    }
+    return order.goal.type === "boss" ? "先破 12 块护盾，再击破炼器核心" : "击破炼器核心，砖块可以不清";
+  }
+  return order.name + "，火候要稳。";
 }
 
 const SKIN_NAMES: Readonly<Record<string, string>> = { default: "默认外观", "ember-pattern": "余火纹", "liquid-gold": "流金", "undying-heart": "不熄炉心" };
@@ -459,7 +623,10 @@ export class GrayboxView {
   private readonly onCommand: (command: ViewCommand) => void;
   private readonly assets: AssetCatalog;
   private readonly backgroundNode: Node;
+  private readonly backgroundCoverNode: Node;
   private readonly backgroundSprite: Sprite;
+  private worldScale = 1;
+  private backgroundContainEnabled = false;
   private readonly bossBackdropSprite: Sprite;
   private readonly bossCoreSprite: Sprite;
   private readonly bossShieldSprite: Sprite;
@@ -487,6 +654,7 @@ export class GrayboxView {
   private hudCoreSprite: Sprite | null = null;
   private hudTutorialSprite: Sprite | null = null;
   private currentBackgroundId: string = "v05.bg.shop";
+  private backgroundVeilEnabled = true;
   private selectedDailyOrderId = "";
   private selectedToolId: string | null = null;
   private currentBallItemId: string | null = null;
@@ -494,10 +662,11 @@ export class GrayboxView {
   private sceneCardViews: SceneHubCardView[] = [];
   private sceneCarousel: Node | null = null;
   private sceneFocusIndex = 0;
-  private sceneCardSpacing = 520;
+  private sceneCardSpacing = 1100;
   private sceneSwipeStartX = 0;
   private sceneSwipeDelta = 0;
   private sceneCarouselTargetX: number | null = null;
+  private sceneArrowViews: Array<{ direction: -1 | 1; node: Node; sprite: Sprite; enabled: boolean; pressed: boolean; paint: () => void }> = [];
   private scenePrimaryLabel: Label | null = null;
   private reducedEffects = false;
   private feedbackPreset: CombatFeedbackPreset = COMBAT_FEEDBACK_PRESETS.comfort;
@@ -516,6 +685,7 @@ export class GrayboxView {
   private activePointerId: number | null = null;
   private lastPointerX = 0;
   private mode: "screen" | "scene-hub" | "round" | "boss-intro" | "choice" = "screen";
+  private currentUiPack: "homepage-v3" | "order-original" = "homepage-v3";
   private hudRoundNumber = 1;
   private particles: Particle[] = [];
   private floaters: Floater[] = [];
@@ -545,6 +715,7 @@ export class GrayboxView {
   private codexEntries: GrayboxCodexEntry[] = [];
   private codexSets: GrayboxCodexSetView[] = [];
   private codexSelectedId = "";
+  private codexTab: "wares" | "sets" = "wares";
   private codexSelectedSkin = "default";
   private codexEquipmentLabel = "";
   private codexOnBack?: () => void;
@@ -553,8 +724,12 @@ export class GrayboxView {
   private introScene = -1;
   private introOnDone?: (skipped: boolean) => void;
   private introFade: Graphics | null = null;
+  private introFlameTitle: FlameTitle | null = null;
   private paused = false;
   private pauseOverlay: Node | null = null;
+  private shopNoticeMode = false;
+  private shopNoticeNode: Node | null = null;
+  private shopNoticeRemaining = 0;
 
   constructor(root: Node, onCommand: (command: ViewCommand) => void, loadBundle?: (name: string) => Promise<void>) {
     this.root = root;
@@ -562,6 +737,7 @@ export class GrayboxView {
     this.assets = new AssetCatalog(loadBundle);
     const visible = view.getVisibleSize();
     const scale = Math.min(visible.width / 720, visible.height / 1280);
+    this.worldScale = scale;
 
     this.world = new Node("GrayboxWorld");
     this.world.parent = root;
@@ -570,9 +746,19 @@ export class GrayboxView {
     const worldTransform = this.world.addComponent(UITransform);
     worldTransform.contentSize = new Size(720, 1280);
 
+    const backdrop = new Node("BackgroundBackdrop");
+    backdrop.parent = this.world;
+    backdrop.addComponent(UITransform).contentSize = new Size(1280, 1955);
+    const backdropGraphics = backdrop.addComponent(Graphics);
+    backdropGraphics.fillColor = UI_COLOR.canvas;
+    backdropGraphics.fillRect(-640, -977, 1280, 1955);
+
+    this.backgroundCoverNode = new Node("BackgroundCover");
+    this.backgroundCoverNode.parent = this.world;
+    this.backgroundCoverNode.addComponent(UITransform).contentSize = new Size(720, 1280);
+    this.backgroundSprite = this.makeAssetSprite("v05.bg.shop", this.backgroundCoverNode, 0, 0, 720, 1280);
     this.backgroundNode = new Node("AssetBackground");
     this.backgroundNode.parent = this.world;
-    this.backgroundSprite = this.makeAssetSprite("v05.bg.shop", this.backgroundNode, 0, 0, 720, 1280);
     this.bossBackdropSprite = this.makeAssetSprite("v05.boss.bell.phase1", this.backgroundNode, 0, 120, 300, 300);
     this.bossBackdropSprite.color = new Color(255, 255, 255, 90);
     this.bossCoreSprite = this.makeAssetSprite("v05.boss.core.phase2", this.backgroundNode, 0, 120, 220, 220);
@@ -581,6 +767,7 @@ export class GrayboxView {
     this.bossShieldSprite.color = new Color(255, 255, 255, 80);
     this.whitehotSprite = this.makeAssetSprite("v05.fx.whitehot", this.backgroundNode, 0, 0, 720, 1280);
     this.whitehotSprite.node.active = false;
+    this.updateBackgroundCover();
 
     const graphicsNode = new Node("GameGraphics");
     graphicsNode.parent = this.world;
@@ -632,17 +819,41 @@ export class GrayboxView {
   }
 
   private makeAssetSprite(id: string | null | undefined, parent: Node, x: number, y: number, width: number, height: number, alpha = 1): Sprite {
+    id = this.resolveUserUiAssetId(id ?? "");
     const node = new Node(id ? "asset:" + id : "AssetSprite");
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, height);
     const sprite = node.addComponent(Sprite);
-    const sliced = Boolean(id && (id.includes("button") || id.includes("panel") || id.includes("card") || id.includes("order.") || id.includes("tool.") || id.includes("codex.")));
+    const sliced = Boolean(id && this.assets.getUiSliceInsets(id));
     sprite.sizeMode = Sprite.SizeMode.CUSTOM;
     sprite.type = sliced ? Sprite.Type.SLICED : Sprite.Type.SIMPLE;
     sprite.spriteFrame = this.assets.getSprite(id);
     sprite.color = new Color(255, 255, 255, Math.round(clamp01(alpha) * 255));
     return sprite;
+  }
+
+  private resolveUserUiAssetId(id: string): string {
+    if (!id) return id;
+    if (id.startsWith("v05.ui.pilot.")) {
+      return id.replace("v05.ui.pilot.", "v05.ui.user.")
+        .replace("v05.ui.user.home.", "v05.ui.user.homepage-v3.")
+        .replace("v05.ui.user.order.", "v05.ui.user.order-original.");
+    }
+    if (id.startsWith("v05.ui.user.")) return id;
+    const match = /^v05\.ui\.v3\.(button\.(?:primary|secondary|ghost|disabled)|panel\.(?:dialog|card|hud)|ticket\.(?:normal|selected|locked)|plaque|counter|nameplate)(.*)$/.exec(id);
+    if (match) {
+      let target = match[1];
+      if (target === "button.ghost" || target === "button.disabled") target = "button.secondary";
+      if (target === "panel.card" || target === "panel.hud") target = "panel.compact";
+      if (target === "counter") target = "panel.compact";
+      if (target === "nameplate") target = "plaque";
+      return "v05.ui.user." + this.currentUiPack + "." + target + match[2];
+    }
+    if (id.startsWith("v05.ui.setting.")) return "v05.ui.user." + this.currentUiPack + ".button.secondary";
+    if (id.startsWith("v05.ui.ticket.wide.")) return "v05.ui.user." + this.currentUiPack + ".ticket." + id.split(".").pop();
+    if (id === "v05.ui.card" || id === "v05.ui.panel") return "v05.ui.user." + this.currentUiPack + ".panel.dialog";
+    return id;
   }
 
   private makeOptionalAssetSprite(id: string, parent: Node, x: number, y: number, width: number, height: number, alpha = 1): Sprite | null {
@@ -680,36 +891,77 @@ export class GrayboxView {
     return node;
   }
 
-  private makeStatusLabel(parent: Node, text: string, kind: "locked" | "complete", x: number, y: number, width = 150, color = UI_COLOR.muted): Label {
+  private makeStatusLabel(parent: Node, text: string, kind: "locked" | "complete" | "current", x: number, y: number, width = 150, color = UI_COLOR.muted): Label {
     const node = new Node("StatusBadge:" + kind);
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, 30);
-    const icon = this.makeOptionalAssetSprite("v05.ui.badge.status." + kind, node, -width / 2 + 14, 0, 26, 26);
-    if (!icon) {
-      const g = node.addComponent(Graphics);
-      g.fillColor = kind === "locked" ? UI_COLOR.disabled : UI_COLOR.success;
-      g.circle(-width / 2 + 14, 0, 11);
-      g.fill();
+    const fontSize = 24;
+    const textWidth = Math.min(width, measurePixelTextWidth(text, fontSize));
+    const labelX = width / 2 - textWidth / 2;
+    if (kind !== "current") {
+      const iconX = labelX - textWidth / 2 - 16;
+      if (kind === "locked") {
+        const icon = this.makeOptionalAssetSprite("v05.ui.badge.status.locked", node, iconX, 0, 28, 28);
+        if (!icon) {
+          const g = node.addComponent(Graphics);
+          g.fillColor = UI_COLOR.disabled;
+          g.circle(iconX, 0, 12);
+          g.fill();
+        }
+      } else {
+        const g = node.addComponent(Graphics);
+        g.strokeColor = UI_COLOR.success;
+        g.lineWidth = 7;
+        g.moveTo(iconX - 10, 9);
+        g.lineTo(iconX - 1, -2);
+        g.lineTo(iconX + 12, 11);
+        g.stroke();
+      }
     }
-    const label = this.makeLabel(text, 8, 0, 17, color, width - 34, 26);
+    const label = this.makeLabel(text, labelX, 0, fontSize, color, textWidth + 4, 32);
     label.node.parent = node;
-    label.node.setPosition(8, 0, 0);
+    label.node.setPosition(labelX, 0, 0);
     label.horizontalAlign = Label.HorizontalAlign.RIGHT;
     return label;
   }
 
   private makeNameplate(parent: Node, text: string, x: number, y: number, width: number, height = 56, fontSize = 20, color = UI_COLOR.text): Label {
-    this.makeOptionalAssetSprite("v05.ui.badge.nameplate", parent, x, y, width, height);
-    return this.makeLabel(text, x, y, fontSize, color, width - 28, height - 8);
+    if (this.assets.getUiSliceInsets("v05.ui.v3.nameplate")) this.makeOptionalAssetSprite("v05.ui.v3.nameplate", parent, x, y, width, height);
+    return this.makeLabel(text, x, y, fontSize, pixelColor(SEMANTIC_COLOR["shadow.pixel"]), width - 28, height - 8);
   }
 
-  private makePanel(parent: Node, x: number, y: number, width: number, height: number, alpha = 250): Node {
+  private makeCompactTag(text: string, x: number, y: number, width: number, height: number, fontSize = PIXEL_FONT.body, tone: CompactControlTone = "brown"): Label {
+    const node = new Node("CompactTag");
+    node.parent = this.uiRoot;
+    node.setPosition(x, y, 0);
+    node.addComponent(UITransform).contentSize = new Size(width, height);
+    drawCompactFrame(node.addComponent(Graphics), width, height, tone);
+    const label = this.makeLabel(text, 0, 0, fontSize, tone === "paper" ? UI_COLOR.text : UI_COLOR.primaryText, width - 20, height - 12);
+    label.node.parent = node;
+    label.node.setPosition(0, 0, 0);
+    return label;
+  }
+
+  private breakOrderRequest(text: string): string {
+    const clean = text.replace(/\r?\n/g, "");
+    if (measurePixelTextWidth(clean, PIXEL_FONT.body) <= 420) return text;
+    const preferred = ["能挂", "能提", "照得稳", "照得", "会转", "重新发声", "不闷", "稳当"];
+    for (const token of preferred) {
+      const index = clean.indexOf(token);
+      if (index >= 4 && index <= Math.ceil(clean.length * 0.62)) return clean.slice(0, index) + "\n" + clean.slice(index);
+    }
+    const middle = Math.ceil(clean.length / 2);
+    return clean.slice(0, middle) + "\n" + clean.slice(middle);
+  }
+
+  private makePanel(parent: Node, x: number, y: number, width: number, height: number, alpha = 250, forceGraphics = false, assetId?: string): Node {
     const node = new Node("PixelPanel");
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, height);
-    if (this.makeOptionalAssetSprite("v05.ui.panel.main", node, 0, 0, width, height, alpha / 255)) return node;
+    const resolvedAssetId = this.resolveUserUiAssetId(assetId ?? (height <= 150 ? "v05.ui.v3.panel.hud" : width <= 420 || height <= 320 ? "v05.ui.v3.panel.card" : "v05.ui.v3.panel.dialog"));
+    if (!forceGraphics && this.assets.getUiSliceInsets(resolvedAssetId) && this.makeOptionalAssetSprite(resolvedAssetId, node, 0, 0, width, height, alpha / 255)) return node;
     const g = node.addComponent(Graphics);
     drawPixelPanel(g, width, height, { tone: "panel", shadow: false });
     return node;
@@ -720,8 +972,8 @@ export class GrayboxView {
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, height);
-    const assetId = width >= height ? "v05.ui.panel.order.wide" : "v05.ui.panel.order.tall";
-    if (this.makeOptionalAssetSprite(assetId, node, 0, 0, width, height)) return node;
+    const assetId = "v05.ui.v3.ticket.normal";
+    if (this.assets.getUiSliceInsets(assetId) && this.makeOptionalAssetSprite(assetId, node, 0, 0, width, height)) return node;
     const g = node.addComponent(Graphics);
     drawPixelPanel(g, width, height, { tone: "raised", shadow: true });
     g.strokeColor = withAlpha(UI_COLOR.frame, 0.55); g.lineWidth = 1;
@@ -783,7 +1035,8 @@ export class GrayboxView {
       this.pauseOverlay.removeFromParent();
       this.pauseOverlay = null;
     }
-    if (!paused) return;
+    if (!paused) { this.currentUiPack = "homepage-v3"; return; }
+    this.currentUiPack = "order-original";
     const overlay = new Node("PauseOverlay");
     overlay.parent = this.uiRoot;
     overlay.addComponent(UITransform).contentSize = new Size(720, 1280);
@@ -833,7 +1086,11 @@ export class GrayboxView {
 
   private applyAssetFonts(node: Node): void {
     const label = node.getComponent(Label);
-    if (label) label.font = this.assets.getFont(label.fontSize >= 34 ? "font.title" : "font.body");
+    if (label) {
+      // 按钮文字用思源宋体；对话框/正文用霞鹜文楷；大号标题仍用宋体。
+      if (node.name === "ButtonLabel") label.font = this.assets.getFont("font.button");
+      else label.font = this.assets.getFont(label.fontSize >= 34 ? "font.title" : "font.body");
+    }
     for (const child of node.children) this.applyAssetFonts(child);
   }
 
@@ -850,12 +1107,40 @@ export class GrayboxView {
       bottom: Math.min(clean(insets.bottom) / scale, 180),
     };
     this.uiRoot.setPosition(0, (this.safeArea.bottom - this.safeArea.top) / 2, 0);
+    this.updateBackgroundCover();
+  }
+
+  private updateBackgroundCover(): void {
+    const visible = view.getVisibleSize();
+    const coverScale = this.backgroundContainEnabled
+      ? Math.min(visible.width / 720, visible.height / 1280)
+      : Math.max(visible.width / 720, visible.height / 1280);
+    const localScale = this.worldScale > 0 ? coverScale / this.worldScale : 1;
+    this.backgroundCoverNode.setScale(localScale, localScale, localScale);
   }
 
   /** Ephemeral feedback for share outcomes without replacing the settlement. */
-  showNotice(message: string): void {
+  showNotice(message: string, y = -365, drift = 58): void {
     if (!message) return;
-    this.spawnFloater(message, 0, -365, COLOR_ACCENT, 23);
+    if (this.shopNoticeMode) {
+      this.shopNoticeNode?.removeFromParent();
+      this.shopNoticeNode = null;
+      const width = Math.max(232, Math.ceil(measurePixelTextWidth(message, PIXEL_FONT.body)) + 52);
+      const height = 60;
+      const node = new Node("ShopNotice");
+      node.parent = this.uiRoot;
+      node.setPosition(0, 176, 0);
+      node.addComponent(UITransform).contentSize = new Size(width, height);
+      const g = node.addComponent(Graphics);
+      drawCompactFrame(g, width, height, "toast");
+      const label = this.makeLabel(message, 0, 0, PIXEL_FONT.body, UI_COLOR.primaryText, width - 28, 36);
+      label.node.parent = node;
+      label.node.setPosition(0, 0, 0);
+      this.shopNoticeNode = node;
+      this.shopNoticeRemaining = 2.4;
+      return;
+    }
+    this.spawnFloater(message, 0, y, COLOR_ACCENT, 23, drift);
     const floater = this.floaters[this.floaters.length - 1];
     if (floater) floater.life = floater.maxLife = 2.4;
   }
@@ -985,9 +1270,9 @@ export class GrayboxView {
     if (this.mode === "scene-hub" && this.sceneCarousel && this.sceneCarouselTargetX !== null) {
       const current = this.sceneCarousel.position.x;
       const next = current + (this.sceneCarouselTargetX - current) * Math.min(1, step * 12);
-      this.sceneCarousel.setPosition(next, 0, 0);
+      this.sceneCarousel.setPosition(next, p02ScreenRect(P02_HOMEPAGE_LAYOUT.card).y, 0);
       if (Math.abs(this.sceneCarouselTargetX - next) < 0.5) {
-        this.sceneCarousel.setPosition(this.sceneCarouselTargetX, 0, 0);
+        this.sceneCarousel.setPosition(this.sceneCarouselTargetX, p02ScreenRect(P02_HOMEPAGE_LAYOUT.card).y, 0);
         this.sceneCarouselTargetX = null;
       }
     }
@@ -1031,6 +1316,10 @@ export class GrayboxView {
       if (this.tutorialHintRemaining === 0 && this.tutorialHintLabel) this.tutorialHintLabel.node.active = false;
       if (this.tutorialHintRemaining === 0 && this.hudTutorialSprite) this.hudTutorialSprite.node.active = false;
     }
+    if (this.shopNoticeRemaining > 0) {
+      this.shopNoticeRemaining = Math.max(0, this.shopNoticeRemaining - step);
+      if (this.shopNoticeRemaining === 0 && this.shopNoticeNode) this.shopNoticeNode.active = false;
+    }
     this.shakeTime = Math.max(0, this.shakeTime - step);
     this.graphicsNode.setPosition(this.shakeOffsetX(), this.shakeOffsetY(), 0);
   }
@@ -1041,6 +1330,14 @@ export class GrayboxView {
     this.introScene = -1;
     this.introOnDone = onDone;
     this.renderIntroScene(0);
+  }
+
+  showHome(onStart: () => void): void {
+    this.introActive = true;
+    this.introElapsed = 0;
+    this.introScene = -1;
+    this.introOnDone = onStart;
+    this.renderIntroScene(0, true);
   }
 
   setTutorialHintsSeen(hintIds: readonly string[]): void {
@@ -1054,8 +1351,13 @@ export class GrayboxView {
       this.introFade.node.active = fade > 0;
       this.introFade.clear();
       this.introFade.fillColor = new Color(18, 14, 11, fade);
-      this.introFade.fillRect(-360, -640, 720, 1280);
+      // 按节点实际大小重画：高屏上过渡层要盖满整个可见画面，不能只盖 720×1280。
+      const size = this.introFade.node.getComponent(UITransform)?.contentSize;
+      const fadeWidth = size?.width ?? 720;
+      const fadeHeight = size?.height ?? 1280;
+      this.introFade.fillRect(-fadeWidth / 2, -fadeHeight / 2, fadeWidth, fadeHeight);
     }
+    if (this.introFlameTitle) this.introFlameTitle.update(this.visualTime);
     // 第二、三幕标题不做逐帧位移：此前这里每帧 y += dt * 2 且从不复位，标题会持续上浮飘出面板。
   }
 
@@ -1065,50 +1367,56 @@ export class GrayboxView {
     else this.finishIntro(false);
   }
 
-  private renderIntroScene(scene: number): void {
+  private renderIntroScene(scene: number, home = false): void {
     this.introScene = scene;
     this.introElapsed = 0;
-    const background = scene === 0 ? "v05.bg.storefront" : scene === 1 ? "v05.bg.shopInterior" : "v05.bg.battle";
-    this.beginScreen(background, 0);
+    const background = scene === 0 ? "v05.bg.storefront" : scene === 1 ? "v05.bg.shopInterior" : "v05.bg.shop";
+    this.beginScreen(background, 0, false);
     if (scene === 0) {
-      this.makePanel(this.uiRoot, 0, 430, 420, 90);
-      this.makeLabel("炉火不熄", 0, 430, 54, COLOR_HOT, 650, 80);
-      this.makeAssetSprite("v05.ware.denggou", this.uiRoot, 0, 300, 150, 150);
-      this.makeStoryPanel(0, 80, 600, 220);
-      this.makeLabel(MVP_TEXT["sys.scene.tutorial.role"], 0, 115, 27, new Color(255, 246, 224), 560, 52);
-      this.makeLabel("从今天起，接手半间炉。", 0, 50, 22, new Color(255, 246, 224), 560, 42);
+      this.introFlameTitle = new FlameTitle(this.uiRoot, "炉火不熄", 0, 430, this.assets.getFont("font.title"));
+      this.makeStoryPanel(0, 80, P01_INTRO_LAYOUT.panelWidth, 220, "v05.ui.pilot.home.panel.dialog");
+      this.makeLabel(MVP_TEXT["sys.scene.tutorial.role"], 0, 115, 24, UI_COLOR.text, 560, 52);
+      this.makeLabel("从今天起，接手半间炉。", 0, 50, 24, UI_COLOR.text, 560, 42);
     } else if (scene === 1) {
-      this.makeStoryPanel(0, 390, 620, 96);
-      this.makeLabel("天生奇宝 · 余火球", 0, 390, 30, COLOR_HOT, 590, 52);
-      this.makeStoryPanel(0, 175, 600, 220);
-      this.makeLabel(MVP_TEXT["sys.scene.tutorial.gift"], 0, 215, 26, new Color(255, 246, 224), 560, 48);
-      this.makeLabel("拖动老火钳，让它替你击破核心。", 0, 150, 21, new Color(255, 246, 224), 560, 44);
+      this.makeStoryPanel(0, 390, P01_INTRO_LAYOUT.panelWidth, 96, "v05.ui.pilot.home.panel.dialog");
+      this.makeLabel("天生奇宝 · 余火球", 0, 390, 32, UI_COLOR.text, 590, 52);
+      this.makeStoryPanel(0, 175, P01_INTRO_LAYOUT.panelWidth, 220, "v05.ui.pilot.home.panel.dialog");
+      this.makeLabel(MVP_TEXT["sys.scene.tutorial.gift"], 0, 215, 24, UI_COLOR.text, 560, 48);
+      this.makeLabel("拖动老火钳，让它替你击破核心。", 0, 150, 24, UI_COLOR.text, 560, 44);
     } else {
-      this.makeAssetSprite("v05.scene.lantern-street", this.uiRoot, 0, 365, 320, 160);
-      this.makeStoryPanel(0, 235, 620, 96);
-      this.makeLabel("第一处委托 · 灯市街", 0, 235, 31, COLOR_HOT, 590, 52);
-      this.makeStoryPanel(0, 55, 600, 200);
-      this.makeLabel(MVP_TEXT["sys.scene.tutorial.request"], 0, 85, 27, new Color(255, 246, 224), 560, 48);
-      this.makeLabel("先选场景，再选订单，最后开炉。", 0, 30, 21, new Color(255, 246, 224), 560, 36);
+      this.makeStoryPanel(0, 235, P01_INTRO_LAYOUT.panelWidth, 96, "v05.ui.pilot.home.panel.dialog");
+      this.makeLabel("第一处委托 · 灯市街", 0, 235, 32, UI_COLOR.text, 590, 52);
+      this.makeStoryPanel(0, 55, P01_INTRO_LAYOUT.panelWidth, 200, "v05.ui.pilot.home.panel.dialog");
+      this.makeLabel(MVP_TEXT["sys.scene.tutorial.request"], 0, 85, 24, UI_COLOR.text, 560, 48);
+      this.makeLabel("先选场景，再选订单，最后开炉。", 0, 30, 24, UI_COLOR.text, 560, 36);
     }
-    this.makeButton(scene < 2 ? "点击继续" : "开始营业", 0, -260, 420, 96, () => this.advanceIntro(), true, 26);
-    this.makeButton("跳过过场", 0, -390, 260, 72, () => this.finishIntro(true), false, 19);
+    if (home) this.makeButton("开始营业", 0, -260, P01_INTRO_LAYOUT.buttonWidth, P01_INTRO_LAYOUT.buttonHeight, () => this.finishIntro(false), true, 24, false, undefined, "v05.ui.pilot.home.button.primary");
+    else this.makeButton(scene < 2 ? "点击继续" : "开始营业", 0, -260, P01_INTRO_LAYOUT.buttonWidth, P01_INTRO_LAYOUT.buttonHeight, () => this.advanceIntro(), true, 24, false, undefined, "v05.ui.pilot.home.button.primary");
     this.emitParticles(0, 220, 18, COLOR_HOT, false, 180);
-    const fadeNode = new Node("IntroFade");
-    fadeNode.parent = this.uiRoot;
-    fadeNode.addComponent(UITransform).contentSize = new Size(720, 1280);
-    this.introFade = fadeNode.addComponent(Graphics);
-    this.introFade.fillColor = new Color(18, 14, 11, 255);
-    this.introFade.fillRect(-360, -640, 720, 1280);
+    if (scene === 0) {
+      // 第一幕是游戏的第一屏，上面不盖任何过渡层（用户 2026-12-13 指定）。
+      this.introFade = null;
+    } else {
+      // 过渡层盖满整个可见画面并留余量：只盖 720×1280 时，高屏上下会露出两条更亮的边。
+      const visible = view.getVisibleSize();
+      const fadeWidth = Math.max(720, visible.width) + 200;
+      const fadeHeight = Math.max(1280, visible.height) + 200;
+      const fadeNode = new Node("IntroFade");
+      fadeNode.parent = this.uiRoot;
+      fadeNode.addComponent(UITransform).contentSize = new Size(fadeWidth, fadeHeight);
+      this.introFade = fadeNode.addComponent(Graphics);
+      this.introFade.fillColor = new Color(18, 14, 11, 255);
+      this.introFade.fillRect(-fadeWidth / 2, -fadeHeight / 2, fadeWidth, fadeHeight);
+    }
   }
 
-  private makeStoryPanel(x: number, y: number, width: number, height: number): void {
+  private makeStoryPanel(x: number, y: number, width: number, height: number, assetId?: string): void {
     const node = new Node("StoryPanel");
     node.parent = this.uiRoot;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, height);
-    if (this.makeOptionalAssetSprite("v05.ui.panel.dialog", node, 0, 0, width, height)) return;
-    if (this.makeOptionalAssetSprite("v05.ui.panel.help", node, 0, 0, width, height)) return;
+    const resolvedAssetId = this.resolveUserUiAssetId(assetId ?? (height <= 150 ? "v05.ui.v3.panel.hud" : width <= 420 || height <= 320 ? "v05.ui.v3.panel.card" : "v05.ui.v3.panel.dialog"));
+    if (this.assets.getUiSliceInsets(resolvedAssetId) && this.makeOptionalAssetSprite(resolvedAssetId, node, 0, 0, width, height)) return;
     const g = node.addComponent(Graphics);
     g.fillColor = new Color(28, 22, 17, 212);
     g.roundRect(-width / 2, -height / 2, width, height, 22); g.fill();
@@ -1127,10 +1435,49 @@ export class GrayboxView {
     g.fillColor = COLOR_HOT; g.circle(0, top, 4); g.fill();
   }
 
+  private makeP02ResourceBar(
+    rect: { x: number; y: number; width: number; height: number },
+    id: "coins" | "fragments",
+    iconId: keyof typeof P02_RESOURCE_ICON_BOUNDS,
+    labelText: string,
+    value: number,
+  ): Node {
+    const spec = P02_RESOURCE_BAR_SPEC;
+    const node = new Node("P02ResourceBar:" + id);
+    node.parent = this.uiRoot;
+    node.setPosition(rect.x, rect.y, 0);
+    node.addComponent(UITransform).contentSize = new Size(rect.width, rect.height);
+    drawCompactFrame(node.addComponent(Graphics), rect.width, rect.height, "paper");
+
+    const icon = this.makeOptionalAssetSprite(iconId, node, spec.iconOffsetX, 0, spec.iconSize, spec.iconSize);
+    if (icon) {
+      const bounds = P02_RESOURCE_ICON_BOUNDS[iconId];
+      const scale = P02_RESOURCE_ICON_TARGET_HEIGHT / bounds.height;
+      const sourceCenterY = bounds.y + bounds.height / 2;
+      const centerOffsetY = (sourceCenterY - 64) / 128 * spec.iconSize * scale;
+      icon.node.name = "ResourceIcon:" + id;
+      icon.node.setPosition(spec.iconOffsetX, centerOffsetY, 0);
+      icon.node.setScale(scale, scale, 1);
+    }
+
+    const label = this.makeLabel(labelText, spec.labelOffsetX, 0, spec.labelFontSize, UI_COLOR.muted, spec.labelWidth, spec.labelHeight);
+    label.node.parent = node;
+    label.node.setPosition(spec.labelOffsetX, 0, 0);
+    label.node.name = "ResourceLabel:" + id;
+
+    const valueLabel = this.makeLabel(String(value), spec.valueOffsetX, 0, spec.valueFontSize, UI_COLOR.text, spec.valueWidth, spec.valueHeight);
+    valueLabel.node.parent = node;
+    valueLabel.node.setPosition(spec.valueOffsetX, 0, 0);
+    valueLabel.node.name = "ResourceValue:" + id;
+    valueLabel.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    return node;
+  }
+
   private finishIntro(skipped: boolean): void {
     if (!this.introActive) return;
     this.introActive = false;
     this.introFade = null;
+    this.introFlameTitle = null;
     const done = this.introOnDone;
     this.introOnDone = undefined;
     if (done) done(skipped);
@@ -1141,7 +1488,7 @@ export class GrayboxView {
       id: "lantern-street",
       name: "灯市街",
       request: "上元前让灯市街重新亮起来",
-      accent: "#D97836",
+      accent: SEMANTIC_COLOR["state.warning"],
       unlocked: true,
       completed: false,
       completedCount: 0,
@@ -1151,73 +1498,206 @@ export class GrayboxView {
 
   showSceneHub(cards: SceneHubCardView[], focusedSceneId: string, coins: number, fragments: number): void {
     this.beginScreen("v05.bg.storefront", 0);
+    this.applyP02BackgroundCrop();
+    this.graphics.clear();
     this.mode = "scene-hub";
     this.sceneCardViews = cards;
     this.sceneCards = [];
     this.sceneFocusIndex = Math.max(0, cards.findIndex((card) => card.id === focusedSceneId));
     if (this.sceneFocusIndex >= cards.length) this.sceneFocusIndex = 0;
-    if (!this.makeOptionalAssetSprite("v05.ui.header.scenes", this.uiRoot, 0, 520, 636, 120)) this.makePanel(this.uiRoot, 0, 520, 636, 120);
-    this.makeLabel(MVP_TEXT["sys.scene.hubTitle"], -70, 548, 30, UI_COLOR.text, 420, 42);
-    this.makeLabel("场景大厅", -70, 510, 18, UI_COLOR.muted, 420, 28);
-    this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 220, 548, 20, UI_COLOR.warning, 180, 30);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.fragments"], { count: fragments }), 220, 514, 16, UI_COLOR.muted, 180, 24);
+
+    const title = p02ScreenRect(P02_HOMEPAGE_LAYOUT.title);
+    this.makePanel(this.uiRoot, title.x, title.y, title.width, title.height);
+    this.makeLabel("炉火不熄", title.x, title.y, 40, UI_COLOR.text, title.width - 32, title.height - 8);
+
+    const coinBar = p02ScreenRect(P02_HOMEPAGE_LAYOUT.coins);
+    this.makeP02ResourceBar(coinBar, "coins", "v05.ui.icon.coin", "炉钱", coins);
+
+    const fragmentBar = p02ScreenRect(P02_HOMEPAGE_LAYOUT.fragments);
+    this.makeP02ResourceBar(fragmentBar, "fragments", "v05.ui.icon.fire", "碎片", fragments);
+
+    const cardRect = p02ScreenRect(P02_HOMEPAGE_LAYOUT.card);
     const carousel = new Node("SceneCarousel");
     carousel.parent = this.uiRoot;
-    carousel.setPosition(0, 190, 0);
-    carousel.addComponent(UITransform).contentSize = new Size(720, 560);
+    carousel.setPosition(0, cardRect.y, 0);
+    carousel.addComponent(UITransform).contentSize = new Size(cardRect.width, cardRect.height);
     this.sceneCarousel = carousel;
     cards.forEach((card, index) => this.sceneCards.push(this.makeSceneCard(card, index, carousel)));
-    this.makeButton("‹", -305, 190, 72, 96, () => this.focusScene(-1), false, 28, false, undefined, undefined, "button", "sm");
-    this.makeButton("›", 305, 190, 72, 96, () => this.focusScene(1), false, 28, false, undefined, undefined, "button", "sm");
-    const primary = this.makeButton("", 0, -120, 540, 96, () => {
+    this.sceneArrowViews = [];
+    this.makeP02ArrowButton(-1);
+    this.makeP02ArrowButton(1);
+
+    const primaryRect = p02ScreenRect(P02_HOMEPAGE_LAYOUT.primary);
+    const primary = this.makeButton("", primaryRect.x, primaryRect.y, primaryRect.width, primaryRect.height, () => {
       const card = this.sceneCardViews[this.sceneFocusIndex];
       if (card?.unlocked) this.command({ type: "OPEN_SCENE_ORDERS", sceneId: card.id });
-    }, true, 24, false, undefined, undefined, "button", "lg");
+    }, true, 20, false, undefined, undefined, "button", "lg");
     this.scenePrimaryLabel = primary.getChildByName("ButtonLabel")?.getComponent(Label) ?? null;
-    this.makeButton("重玩纪录", -150, -235, 280, 88, () => this.command({ type: "SHOW_CODEX" }), false, 20, false, "v05.ui.icon.record", undefined, "button", "md");
-    this.makeButton("场景宝箱", 150, -235, 280, 88, () => {
-      const card = this.sceneCardViews[this.sceneFocusIndex];
-      if (card?.unlocked) this.command({ type: "OPEN_SCENE_INVENTORY", sceneId: card.id });
-    }, false, 20, false, "v05.ui.icon.chest", undefined, "button", "md");
-    this.makePanel(this.uiRoot, 0, -430, 636, 132);
-    this.makeButton("炉具铺", -240, -430, 150, 96, () => this.command({ type: "ENTER_SHOP" }), false, 18, false, "v05.ui.icon.furnace", undefined, "button", "dock");
-    this.makeButton("图鉴", -80, -430, 150, 96, () => this.command({ type: "SHOW_CODEX" }), true, 18, false, "v05.ui.icon.codex", undefined, "button", "dock");
-    this.makeButton("纪录", 80, -430, 150, 96, () => this.command({ type: "SHOW_CODEX" }), false, 18, false, "v05.ui.icon.record", undefined, "button", "dock");
-    this.makeButton("设置", 240, -430, 150, 96, () => this.command({ type: "SHOW_SETTINGS" }), false, 18, false, "v05.ui.icon.settings", undefined, "button", "dock");
+    const guide = p02ScreenRect(P02_HOMEPAGE_LAYOUT.guide);
+    this.makeButton(MVP_TEXT["sys.guide.title"], guide.x, guide.y, guide.width, guide.height, () => this.command({ type: "SHOW_GUIDE" }), false, 18);
+
+    // 2026-12-15 用户更正：保留「场景宝箱」「炉具铺」「设置」，只删与图鉴同页的两个重复记录入口。
+    // 首页底部排成 2×2 的四个等宽快捷按钮：炉具铺 / 场景宝箱，图鉴 / 设置。
+    const shortcut = P02_HOMEPAGE_LAYOUT.shortcuts;
+    const shortcuts = [
+      { label: "炉具铺", icon: "v05.ui.icon.furnace", command: () => this.command({ type: "ENTER_SHOP" }) },
+      { label: "场景宝箱", icon: "v05.ui.icon.chest", command: () => {
+        const card = this.sceneCardViews[this.sceneFocusIndex];
+        if (card?.unlocked) this.command({ type: "OPEN_SCENE_INVENTORY", sceneId: card.id });
+      } },
+      { label: "图鉴", icon: "v05.ui.icon.codex", command: () => this.command({ type: "SHOW_CODEX" }) },
+      { label: "设置", icon: "v05.ui.icon.settings", command: () => this.command({ type: "SHOW_SETTINGS" }) },
+    ] as const;
+    shortcuts.forEach((item, index) => {
+      const column = index % 2;
+      const row = Math.floor(index / 2);
+      const rect = p02ScreenRect({
+        x: shortcut.x + column * shortcut.stepX,
+        y: shortcut.y + row * shortcut.stepY,
+        width: shortcut.width,
+        height: shortcut.height,
+      });
+      this.makeButton(item.label, rect.x, rect.y, rect.width, rect.height, item.command, false, 24, false, item.icon, undefined, "compact", "md", true, undefined, SHORTCUT_COLUMNS);
+    });
     this.updateSceneCarousel(true);
+  }
+
+  private applyP02BackgroundCrop(): void {
+    const frame = this.assets.getSprite("v05.bg.storefront");
+    if (!frame) return;
+    const cropped = this.makeP02CroppedFrame(frame, 720, 1280, P02_HOMEPAGE_LAYOUT.backgroundCrop);
+    if (cropped) this.backgroundSprite.spriteFrame = cropped;
+  }
+
+  private makeP02CroppedFrame(frame: SpriteFrame, targetWidth: number, targetHeight: number, crop?: { x: number; y: number; width: number; height: number }): SpriteFrame | null {
+    if (!frame.texture) return null;
+    const sourceWidth = frame.rect.width || frame.originalSize.width || frame.texture.width;
+    const sourceHeight = frame.rect.height || frame.originalSize.height || frame.texture.height;
+    if (sourceWidth <= 0 || sourceHeight <= 0) return null;
+    const targetAspect = targetWidth / targetHeight;
+    const sourceAspect = sourceWidth / sourceHeight;
+    const cropWidth = Math.min(sourceWidth, crop?.width ?? (sourceAspect > targetAspect ? sourceHeight * targetAspect : sourceWidth));
+    const cropHeight = Math.min(sourceHeight, crop?.height ?? (sourceAspect > targetAspect ? sourceHeight : sourceWidth / targetAspect));
+    const cropX = crop?.x ?? (sourceWidth - cropWidth) / 2;
+    const cropY = crop?.y ?? (sourceHeight - cropHeight) / 2;
+    const cropped = new SpriteFrame();
+    cropped.texture = frame.texture;
+    cropped.rect = new Rect(frame.rect.x + cropX, frame.rect.y + cropY, cropWidth, cropHeight);
+    cropped.originalSize = new Size(cropWidth, cropHeight);
+    return cropped;
+  }
+
+  private makeP02ArrowButton(direction: -1 | 1): void {
+    const rect = p02ScreenRect(direction < 0 ? P02_HOMEPAGE_LAYOUT.arrowLeft : P02_HOMEPAGE_LAYOUT.arrowRight);
+    const node = new Node(direction < 0 ? "P02ArrowLeft" : "P02ArrowRight");
+    node.parent = this.uiRoot;
+    node.setPosition(rect.x, rect.y, 0);
+    node.addComponent(UITransform).contentSize = new Size(rect.width, rect.height);
+    const assetId = direction < 0 ? "v05.ui.icon.arrowLeft" : "v05.ui.icon.arrowRight";
+    const sprite = this.makeAssetSprite(assetId, node, 0, 0, rect.width, rect.height);
+    if (!sprite.spriteFrame) {
+      // 资源缺失时仍保留可点、可辨的像素箭头，不让翻页入口消失。
+      sprite.node.active = false;
+      const fallback = node.addComponent(Graphics);
+      fallback.fillColor = UI_COLOR.frame;
+      fallback.circle(0, 0, rect.width * 0.46); fallback.fill();
+      fallback.fillColor = UI_COLOR.text;
+      if (direction < 0) { fallback.moveTo(10, -22); fallback.lineTo(-12, 0); fallback.lineTo(10, 22); fallback.lineTo(3, 0); }
+      else { fallback.moveTo(-10, -22); fallback.lineTo(12, 0); fallback.lineTo(-10, 22); fallback.lineTo(-3, 0); }
+      fallback.close(); fallback.fill();
+    }
+    const view = {
+      direction, node, sprite, enabled: true, pressed: false,
+      paint: () => {
+        node.setScale(view.pressed && view.enabled ? 0.92 : 1, view.pressed && view.enabled ? 0.92 : 1, 1);
+        sprite.color = new Color(255, 255, 255, view.enabled ? (view.pressed ? 228 : 255) : 112);
+      },
+    };
+    this.sceneArrowViews.push(view);
+    node.on(Input.EventType.TOUCH_START, () => {
+      if (this.paused || !view.enabled) return;
+      view.pressed = true; view.paint();
+    }, this);
+    node.on(Input.EventType.TOUCH_END, () => {
+      if (!view.pressed) return;
+      view.pressed = false; view.paint();
+      if (view.enabled) this.focusScene(direction);
+    }, this);
+    node.on(Input.EventType.TOUCH_CANCEL, () => { view.pressed = false; view.paint(); }, this);
+    view.paint();
+  }
+
+  /** 卡片米纸底的淡色像素点：只出现在主图四周与文字间隙，按固定种子排布，重绘不抖动。 */
+  private drawP02SceneCardPaperDots(g: Graphics, width: number, height: number): void {
+    let seed = 0x5eed1214;
+    const next = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 0x100000000;
+    };
+    const halfW = width / 2;
+    const halfH = height / 2;
+    const dust: Array<[number, number, number, number]> = [];
+    // 主图左右两侧的窄纸边，以及主图上方与边框之间的留白。
+    for (let i = 0; i < 11; i++) {
+      const size = i % 4 === 3 ? 8 : i % 2 === 0 ? 4 : 6;
+      dust.push([Math.round(-halfW + 18 + next() * 32), Math.round(-halfH + 175 + next() * 452), size, i % 4]);
+      dust.push([Math.round(halfW - 50 + next() * 32), Math.round(-halfH + 175 + next() * 452), size, (i + 2) % 4]);
+    }
+    for (let i = 0; i < 8; i++) dust.push([Math.round(-halfW + 32 + next() * 572), Math.round(halfH - 33 + next() * 11), i % 2 === 0 ? 4 : 6, i % 4]);
+    // 说明、进度与底部完成点之间的两条细空带。
+    for (let i = 0; i < 12; i++) dust.push([Math.round(-halfW + 22 + next() * 592), Math.round(-halfH + 57 + next() * 8), i % 3 === 0 ? 6 : 4, i % 4]);
+    for (let i = 0; i < 10; i++) dust.push([Math.round(-halfW + 22 + next() * 592), Math.round(-halfH + 18 + next() * 7), 4, i % 4]);
+    const colors = [
+      pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperShade"]),
+      withAlpha(pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperShade"]), 0.72),
+      withAlpha(pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperDeep"]), 0.5),
+      withAlpha(pixelColor(V3_SEMANTIC_COLOR["v3.text.onDark"]), 0.5),
+    ];
+    for (const [x, y, size, tone] of dust) {
+      g.fillColor = colors[tone];
+      g.rect(x, y, size, size);
+      g.fill();
+    }
   }
 
   private makeSceneCard(card: SceneHubCardView, index: number, parent: Node): Node {
     const node = new Node("SceneCard:" + card.id);
     node.parent = parent;
     node.setPosition(index * this.sceneCardSpacing, 0, 0);
-    node.addComponent(UITransform).contentSize = new Size(500, 430);
+    const rect = p02ScreenRect(P02_HOMEPAGE_LAYOUT.card);
+    node.addComponent(UITransform).contentSize = new Size(rect.width, rect.height);
     const g = node.addComponent(Graphics);
     const accent = this.parseHexColor(card.accent, UI_COLOR.warning);
-    drawPixelCard(g, 500, 430, false, !card.unlocked);
+    drawPixelCard(g, rect.width, rect.height, false, !card.unlocked);
     if (!card.unlocked) {
-      const lock = this.makeLabel("未解锁", 0, 20, 34, UI_COLOR.muted, 420, 60);
+      const lock = this.makeLabel("未解锁", 0, 20, 32, UI_COLOR.muted, 420, 48);
       lock.node.parent = node;
-      const hint = this.makeLabel("完成前一处场景后开启", 0, -45, 18, UI_COLOR.muted, 420, 36);
+      const hint = this.makeLabel("完成前一处场景后开启", 0, -45, 24, UI_COLOR.muted, 420, 36);
       hint.node.parent = node;
       return node;
     }
-    if (card.assetId) this.makeAssetSprite(card.assetId, node, 0, 145, 440, 140);
-    else this.makePanel(node, 0, 145, 440, 140, 220);
-    const title = this.makeLabel(card.name, 0, 55, 36, accent, 450, 52);
+    this.drawP02SceneCardPaperDots(g, rect.width, rect.height);
+    const sceneAssetId = card.id === "lantern-street" ? "v05.bg.scene.lantern-street.night" : "v05.bg.scene." + card.id;
+    this.makePanel(node, 0, 60, 520, 480, 220);
+    const sceneFrame = this.assets.getSprite(sceneAssetId);
+    const artwork = this.makeAssetSprite(sceneAssetId, node, 0, 60, 520, 480);
+    const artworkCropY = card.id === "ancient-temple" ? 152 : 180;
+    const cropped = sceneFrame ? this.makeP02CroppedFrame(sceneFrame, 520, 480, { x: 0, y: artworkCropY, width: 720, height: 665 }) : null;
+    if (cropped) artwork.spriteFrame = cropped;
+    g.strokeColor = UI_COLOR.frame; g.lineWidth = 2;
+    g.rect(-260, -180, 520, 480); g.stroke();
+    const title = this.makeLabel(card.name, 0, -205, 32, accent, 450, 48);
     title.node.parent = node;
-    const request = this.makeLabel(card.request, 0, 15, 20, UI_COLOR.text, 440, 56);
+    const request = this.makeLabel(card.request, 0, -250, 24, UI_COLOR.text, 560, 40);
     request.node.parent = node;
-    const progress = this.makeLabel(formatText(MVP_TEXT["sys.scene.completedCount"], { completed: card.completedCount, total: 5 }), 0, -45, 21, UI_COLOR.muted, 440, 34);
-    progress.node.parent = node;
-    const score = this.makeLabel(formatText(MVP_TEXT["sys.scene.totalScore"], { score: card.totalScore }), 0, -85, 24, accent, 440, 38);
-    score.node.parent = node;
-    const status = this.makeLabel(card.completed ? "场景已完成 · 可重玩" : "点击场景查看订单", 0, -125, 17, UI_COLOR.muted, 440, 30);
-    status.node.parent = node;
+    const progress = this.makeLabel(formatText(MVP_TEXT["sys.scene.completedCount"], { completed: card.completedCount, total: 5 }), -170, -300, 18, UI_COLOR.muted, 200, 28);
+    progress.node.parent = node; progress.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const score = this.makeLabel(formatText(MVP_TEXT["sys.scene.totalScore"], { score: card.totalScore }), 170, -300, 18, accent, 220, 28);
+    score.node.parent = node; score.horizontalAlign = Label.HorizontalAlign.RIGHT;
     const dotGraphics = node.addComponent(Graphics);
     for (let dot = 0; dot < 5; dot++) {
       dotGraphics.fillColor = dot < card.completedCount ? accent : UI_COLOR.disabled;
-      dotGraphics.rect(-40 + dot * 18, -171, 12, 6);
+      dotGraphics.rect(-40 + dot * 18, -330, 12, 6);
       dotGraphics.fill();
     }
     return node;
@@ -1233,20 +1713,20 @@ export class GrayboxView {
     if (!this.sceneCarousel) return;
     const target = -this.sceneFocusIndex * this.sceneCardSpacing;
     if (snap) {
-      this.sceneCarousel.setPosition(target, 0, 0);
+      this.sceneCarousel.setPosition(target, p02ScreenRect(P02_HOMEPAGE_LAYOUT.card).y, 0);
       this.sceneCarouselTargetX = null;
     } else {
       this.sceneCarouselTargetX = target;
     }
-    this.sceneCards.forEach((card, index) => {
-      const scale = index === this.sceneFocusIndex ? 1 : 0.92;
-      card.setScale(scale, scale, 1);
-    });
     const focused = this.sceneCardViews[this.sceneFocusIndex];
     if (this.scenePrimaryLabel) {
       this.scenePrimaryLabel.string = !focused || !focused.unlocked
         ? MVP_TEXT["sys.scene.locked"]
         : focused.completed ? MVP_TEXT["sys.scene.replay"] : MVP_TEXT["sys.scene.viewOrders"];
+    }
+    for (const arrow of this.sceneArrowViews) {
+      arrow.enabled = arrow.direction < 0 ? this.sceneFocusIndex > 0 : this.sceneFocusIndex < this.sceneCardViews.length - 1;
+      arrow.paint();
     }
   }
 
@@ -1258,94 +1738,260 @@ export class GrayboxView {
   }
 
   showSceneOrders(view: SceneOrdersView): void {
-    this.beginScreen("v05.bg.shopInterior", 0);
-    if (view.assetId) this.makeAssetSprite(view.assetId, this.uiRoot, 0, 505, 620, 150, 0.18);
-    const accent = this.parseHexColor(view.accent, UI_COLOR.warning);
-    this.makePanel(this.uiRoot, 0, 510, 636, 156);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.ordersTitle"], { scene: view.name }), 0, 552, 36, accent, 600, 48);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.request"], { request: view.request }), 0, 505, 20, UI_COLOR.text, 600, 40);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.totalScore"], { score: view.totalScore }), -150, 462, 22, UI_COLOR.warning, 280, 32);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.chestProgress"], { claimed: view.chests.filter((chest) => chest.claimed).length }), 170, 462, 17, UI_COLOR.muted, 280, 28);
-    view.orders.forEach((order, index) => this.makeSceneOrderCard(order, index, 340 - index * 128));
-    this.makePanel(this.uiRoot, 0, -300, 636, 116);
+    this.beginScreen("v05.bg.shopInterior", 0, true, "order-original");
+    const back = p05ScreenRect(P05_SCENE_ORDERS_LAYOUT.back);
+    this.makeRoundIconButton("back", back.x, back.y, back.width, () => this.command({ type: "OPEN_SCENE_HUB" }));
+    const plaque = p05ScreenRect(P05_SCENE_ORDERS_LAYOUT.plaque);
+    this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, plaque.x, plaque.y, plaque.width, plaque.height);
+    this.makeLabel(formatText(MVP_TEXT["sys.scene.ordersTitle"], { scene: view.name }), plaque.x, plaque.y, 40, UI_COLOR.primaryText, plaque.width - 32, 48);
+    const request = p05ScreenRect(P05_SCENE_ORDERS_LAYOUT.request);
+    const requestStrip = new Node("OrderRequestStrip");
+    requestStrip.parent = this.uiRoot;
+    requestStrip.setPosition(request.x, request.y, 0);
+    requestStrip.addComponent(UITransform).contentSize = new Size(request.width, request.height);
+    drawCompactFrame(requestStrip.addComponent(Graphics), request.width, request.height, "paper");
+    this.makeLabel(formatText(MVP_TEXT["sys.scene.request"], { request: view.request }), request.x, request.y, PIXEL_FONT.caption, UI_COLOR.text, request.width - 36, 28);
+    const progressY = 640 - P05_SCENE_ORDERS_LAYOUT.progressY * 2;
+    const totalScore = this.makeLabel(formatText(MVP_TEXT["sys.scene.totalScore"], { score: view.totalScore }), -168, progressY, 24, UI_COLOR.price, 300, 32);
+    totalScore.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const chestProgress = this.makeLabel("已打开 " + view.chests.filter((chest) => chest.claimed).length + "/3", 168, progressY, 24, UI_COLOR.muted, 300, 32);
+    chestProgress.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    view.orders.forEach((order, index) => this.makeSceneOrderCard(order, index));
     view.chests.forEach((chest, index) => {
-      const text = chest.claimed
-        ? MVP_TEXT["sys.scene.chestClaimed"]
-        : chest.unlocked
-          ? formatText(MVP_TEXT["sys.scene.chestClaim"], { threshold: chest.threshold })
-          : formatText(MVP_TEXT["sys.scene.chestLocked"], { threshold: chest.threshold });
-      this.makeButton(text, -205 + index * 205, -300, 190, 88, () => this.command({ type: "CLAIM_SCENE_CHEST", sceneId: view.sceneId, threshold: chest.threshold }), chest.unlocked && !chest.claimed, 17, !chest.unlocked || chest.claimed);
+      const tier = P05_SCENE_CHEST_TIERS[index] ?? "bronze";
+      const rect = p05ScreenRect({ x: P05_SCENE_ORDERS_LAYOUT.chests.x + index * P05_SCENE_ORDERS_LAYOUT.chests.stepX, y: P05_SCENE_ORDERS_LAYOUT.chests.y, width: P05_SCENE_ORDERS_LAYOUT.chests.width, height: P05_SCENE_ORDERS_LAYOUT.chests.height });
+      const locked = !chest.unlocked && !chest.claimed;
+      this.makeSceneChestButton(tier, chest.claimed ? "open" : "closed", rect.x, rect.y, rect.width, rect.height, locked ? 0.6 : 1, () => this.command({ type: "CLAIM_SCENE_CHEST", sceneId: view.sceneId, threshold: chest.threshold }), !chest.unlocked || chest.claimed);
+      const plateY = rect.y - rect.height / 2 - 26;
+      const text = chest.claimed ? "已打开" : chest.unlocked ? "点击打开" : chest.threshold + " 分解锁";
+      const tone: CompactControlTone = chest.claimed ? "paper" : chest.unlocked ? "accent" : "brown";
+      const tag = this.makeCompactTag(text, rect.x, plateY, 208, 52, PIXEL_FONT.body, tone);
+      const plate = tag.node.parent;
+      if (plate && chest.unlocked && !chest.claimed) {
+        plate.name = "SceneChestTagButton:" + tier;
+        plate.on(Input.EventType.TOUCH_END, () => this.command({ type: "CLAIM_SCENE_CHEST", sceneId: view.sceneId, threshold: chest.threshold }), this);
+      }
     });
-    this.makeButton("炉具与装备", -150, -430, 280, 88, () => this.command({ type: "ENTER_SHOP" }), false, 20);
-    this.makeButton("宝箱与装备", 150, -430, 280, 88, () => this.command({ type: "OPEN_SCENE_INVENTORY", sceneId: view.sceneId }), false, 20);
-    this.makeButton(MVP_TEXT["sys.scene.backHub"], 0, -545, 460, 88, () => this.command({ type: "OPEN_SCENE_HUB" }), true, 23);
+    const actions = P05_SCENE_ORDERS_LAYOUT.actions;
+    const left = p05ScreenRect({ x: actions.leftX, y: actions.y, width: actions.width, height: actions.height });
+    const right = p05ScreenRect({ x: actions.rightX, y: actions.y, width: actions.width, height: actions.height });
+    this.makeButton("炉具铺", left.x, left.y, left.width, left.height, () => this.command({ type: "ENTER_SHOP" }), false, 24, false, "v05.ui.icon.furnace", undefined, "button", "md", true);
+    this.makeButton("宝箱装备", right.x, right.y, right.width, right.height, () => this.command({ type: "OPEN_SCENE_INVENTORY", sceneId: view.sceneId }), false, 24, false, "v05.ui.icon.chest", undefined, "button", "md", true);
   }
 
-  private makeSceneOrderCard(order: SceneOrderView, index: number, y: number): Node {
-    const selected = index === 0 && order.unlocked && !order.completed;
-    const node = this.makeButton("", 0, y, 620, 120, () => this.command({ type: "SELECT_SCENE_ORDER", orderId: order.id }), selected, 1, !order.unlocked, undefined, undefined, "card");
-    const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
-    if (baseLabel) baseLabel.node.active = false;
-    if (order.assetId) this.makeAssetSprite(order.assetId, node, -232, 0, 84, 84);
-    const title = this.makeLabel(order.name, -160, 30, 28, UI_COLOR.text, 300, 40);
-    title.node.parent = node; title.node.setPosition(-25, 30, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
-    const meta = this.makeLabel(resolveText("sys.scene.build." + order.buildTag) + " · " + RARITY_NAMES[order.rarity], -160, -6, 17, UI_COLOR.muted, 300, 28);
-    meta.node.parent = node; meta.node.setPosition(-25, -6, 0); meta.horizontalAlign = Label.HorizontalAlign.LEFT;
-    const status = !order.unlocked ? MVP_TEXT["sys.scene.orderLocked"] : order.completed ? MVP_TEXT["sys.scene.orderCompleted"] : MVP_TEXT["sys.scene.orderCurrent"];
-    this.makeStatusLabel(node, status, !order.unlocked ? "locked" : "complete", 232, 30, 150, selected ? UI_COLOR.warning : UI_COLOR.muted);
-    const reward = this.makeLabel(order.basePrice + " 炉钱", 232, -2, 20, UI_COLOR.warning, 150, 30);
-    reward.node.parent = node; reward.node.setPosition(232, -2, 0); reward.horizontalAlign = Label.HorizontalAlign.RIGHT;
-    if (order.completed) {
-      const best = this.makeLabel(Math.round(order.bestTimeMs / 1000) + " 秒", 232, -32, 16, UI_COLOR.muted, 150, 24);
-      best.node.parent = node; best.node.setPosition(232, -32, 0); best.horizontalAlign = Label.HorizontalAlign.RIGHT;
+  private makeSceneChestButton(
+    tier: typeof P05_SCENE_CHEST_TIERS[number],
+    state: "closed" | "open",
+    x: number, y: number, width: number, height: number, alpha: number,
+    onClick: () => void, disabled = false,
+  ): Node {
+    const node = new Node("SceneChestButton:" + tier + ":" + state);
+    node.parent = this.uiRoot;
+    node.setPosition(x, y, 0);
+    node.addComponent(UITransform).contentSize = new Size(width, height);
+    const sprite = this.makeAssetSprite("v05.ui.chest." + tier + "." + state, node, 0, 0, width, height, alpha);
+    if (!disabled) {
+      let pressed = false;
+      const paint = () => {
+        sprite.node.setPosition(0, pressed ? -4 : 0, 0);
+        const baseAlpha = Math.round(clamp01(alpha) * 255);
+        sprite.color = new Color(255, 255, 255, pressed ? Math.round(baseAlpha * 0.86) : baseAlpha);
+      };
+      paint();
+      node.on(Input.EventType.TOUCH_START, () => { pressed = true; paint(); }, this);
+      node.on(Input.EventType.TOUCH_END, () => { pressed = false; paint(); onClick(); }, this);
+      node.on(Input.EventType.TOUCH_CANCEL, () => { pressed = false; paint(); }, this);
     }
     return node;
   }
 
+  private makeRoundIconButton(symbol: "back" | "pause", x: number, y: number, size: number, onClick: () => void, disabled = false): Node {
+    const node = new Node("RoundIconButton:" + symbol);
+    node.parent = this.uiRoot;
+    node.setPosition(x, y, 0);
+    node.addComponent(UITransform).contentSize = new Size(size, size);
+    const g = node.addComponent(Graphics);
+    let pressed = false;
+    const paint = () => {
+      g.clear();
+      const dy = pressed ? 4 : 0;
+      const radius = size / 2;
+      if (!pressed && !disabled) {
+        g.fillColor = UI_COLOR.frame;
+        g.circle(0, -4, radius);
+        g.fill();
+      }
+      g.fillColor = disabled ? UI_COLOR.disabled : UI_COLOR.primary;
+      g.circle(0, dy, radius - 2);
+      g.fill();
+      g.strokeColor = disabled ? UI_COLOR.muted : UI_COLOR.frame;
+      g.lineWidth = 4;
+      g.circle(0, dy, radius - 4);
+      g.stroke();
+      g.strokeColor = disabled ? UI_COLOR.muted : UI_COLOR.primaryText;
+      g.fillColor = disabled ? UI_COLOR.muted : UI_COLOR.primaryText;
+      g.lineWidth = 4;
+      if (symbol === "back") {
+        g.moveTo(8, dy + 10); g.lineTo(-8, dy); g.lineTo(8, dy - 10); g.stroke();
+      } else if (symbol === "pause") {
+        g.rect(-9, dy - 12, 6, 24); g.fill(); g.rect(3, dy - 12, 6, 24); g.fill();
+      } else {
+        g.roundRect(-14, dy - 8, 28, 20, 3); g.stroke();
+        g.moveTo(-14, dy - 2); g.lineTo(14, dy - 2); g.stroke();
+        g.rect(-3, dy - 2, 6, 8); g.fill();
+      }
+    };
+    paint();
+    if (!disabled) {
+      node.on(Input.EventType.TOUCH_START, () => { pressed = true; paint(); }, this);
+      node.on(Input.EventType.TOUCH_END, () => { pressed = false; paint(); onClick(); }, this);
+      node.on(Input.EventType.TOUCH_CANCEL, () => { pressed = false; paint(); }, this);
+    }
+    return node;
+  }
+
+  private makeSceneOrderCard(order: SceneOrderView, index: number): Node {
+    const layout = P05_SCENE_ORDERS_LAYOUT.orders;
+    const rect = p05ScreenRect({ x: layout.x, y: layout.y + index * layout.stepY, width: layout.width, height: layout.height });
+    const selected = order.unlocked && !order.completed;
+    const node = this.makeButton("", rect.x, rect.y, rect.width, rect.height, () => this.command({ type: "SELECT_SCENE_ORDER", orderId: order.id }), false, 1, !order.unlocked, undefined, order.unlocked ? "v05.ui.v3.ticket.normal" : "v05.ui.v3.ticket.locked", "button");
+    if (selected) this.makeTicketCurrentFrame(node, rect.width, rect.height);
+    const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
+    if (baseLabel) baseLabel.node.active = false;
+    if (order.assetId) this.makeAssetSprite(order.assetId + ".medium", node, -232, 0, DISPLAY_SIZE_SPEC.ware.medium, DISPLAY_SIZE_SPEC.ware.medium);
+    const title = this.makeLabel(order.name, 0, 0, 24, order.unlocked ? UI_COLOR.text : UI_COLOR.muted, 280, 30);
+    title.node.parent = node; title.node.setPosition(-30, 32, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const meta = this.makeLabel(resolveText("sys.scene.build." + order.buildTag) + " · " + RARITY_NAMES[order.rarity], 0, 0, 22, UI_COLOR.muted, 280, 28);
+    meta.node.parent = node; meta.node.setPosition(-30, 0, 0); meta.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const scoreInfo = describeSceneOrderScore(order);
+    const scoreColor = scoreInfo.tone === "full" ? UI_COLOR.success : scoreInfo.tone === "partial" ? UI_COLOR.price : UI_COLOR.muted;
+    const score = this.makeLabel(scoreInfo.text, 0, 0, 20, scoreColor, 280, 28);
+    score.node.parent = node; score.node.setPosition(-30, -33, 0); score.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const statusKind = !order.unlocked ? "locked" : order.completed ? "complete" : "current";
+    const status = !order.unlocked ? MVP_TEXT["sys.scene.orderLocked"] : order.completed ? "已交货" : MVP_TEXT["sys.scene.orderCurrent"];
+    const statusColor = !order.unlocked ? UI_COLOR.muted : order.completed ? UI_COLOR.text : UI_COLOR.price;
+    this.makeStatusLabel(node, status, statusKind, 208, 24, 150, statusColor);
+    const reward = this.makeLabel(order.basePrice + " 炉钱", 0, 0, 24, order.unlocked ? UI_COLOR.price : UI_COLOR.muted, 150, 32);
+    reward.node.parent = node; reward.node.setPosition(208, -10, 0); reward.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    if (order.completed) {
+      const best = this.makeLabel("最佳 " + Math.round(order.bestTimeMs / 1000) + " 秒", 0, 0, 18, UI_COLOR.muted, 150, 26);
+      best.node.parent = node; best.node.setPosition(208, -38, 0); best.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    }
+    return node;
+  }
+
+  private makeTicketCurrentFrame(parent: Node, width: number, height: number): void {
+    const node = new Node("TicketCurrentFrame");
+    node.parent = parent;
+    node.addComponent(UITransform).contentSize = new Size(width, height);
+    const g = node.addComponent(Graphics);
+    g.strokeColor = UI_COLOR.price;
+    g.lineWidth = 2;
+    g.roundRect(-width / 2 + 3, -height / 2 + 3, width - 6, height - 6, 8);
+    g.stroke();
+    g.strokeColor = UI_COLOR.selected;
+    g.lineWidth = 4;
+    g.roundRect(-width / 2 + 8, -height / 2 + 8, width - 16, height - 16, 6);
+    g.stroke();
+  }
+
   showSceneInventory(view: SceneInventoryView): void {
     this.beginScreen("v05.bg.shopInterior", 0);
-    this.makePanel(this.uiRoot, 0, 560, 636, 100);
-    this.makeLabel(view.sceneName + " · 宝箱与装备", 0, 570, 34, UI_COLOR.warning, 600, 44);
-    this.makeLabel(formatText(MVP_TEXT["sys.scene.fragments"], { count: view.fragments }), 0, 532, 18, UI_COLOR.muted, 600, 26);
-    this.makePanel(this.uiRoot, 0, 405, 636, 200);
-    this.makeButton(view.itemEffectsEnabled ? "关闭道具效果" : "开启道具效果", 0, 445, 460, 96, () => this.command({ type: "SET_ITEM_EFFECTS_ENABLED", enabled: !view.itemEffectsEnabled }), view.itemEffectsEnabled, 21);
+    const L = P06_SCENE_INVENTORY_LAYOUT;
+    const back = p05ScreenRect(L.back);
+    this.makeRoundIconButton("back", back.x, back.y, back.width, () => this.command({ type: "OPEN_SCENE_ORDERS", sceneId: view.sceneId }));
+    const plaque = p05ScreenRect(L.plaque);
+    this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, plaque.x, plaque.y, plaque.width, plaque.height);
+    this.makeLabel(view.sceneName + " · 宝箱与装备", plaque.x, plaque.y, PIXEL_FONT.body, UI_COLOR.primaryText, plaque.width - 48, 40);
+    const equip = p05ScreenRect(L.equip);
+    this.makePanel(this.uiRoot, equip.x, equip.y, equip.width, equip.height);
+    const headerY = equip.y + equip.height / 2 - 34;
+    const header = this.makeLabel("当前装备", -138, headerY, PIXEL_FONT.body, UI_COLOR.text, 240, 32);
+    header.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const fragments = this.makeLabel(formatText(MVP_TEXT["sys.scene.fragments"], { count: view.fragments }), 150, headerY, PIXEL_FONT.body, UI_COLOR.text, 180, 32);
+    fragments.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    const cellY = headerY - 58;
     const ballName = view.ballItemId ? view.items.find((item) => item.id === view.ballItemId)?.name ?? "已装备" : "未装备";
     const paddleName = view.paddleItemId ? view.items.find((item) => item.id === view.paddleItemId)?.name ?? "已装备" : "未装备";
-    this.makeLabel("余火球：" + ballName, -150, 380, 18, UI_COLOR.text, 280, 28);
-    this.makeLabel("老火钳：" + paddleName, 150, 380, 18, UI_COLOR.text, 280, 28);
-    this.makeLabel("普通 45% · 精良 30% · 稀有 18% · 史诗 6% · 神话 1%\n5 箱保底史诗或更好 · 15 箱保底神话 · 重复转化碎片", 0, 325, 16, UI_COLOR.muted, 600, 42);
-    view.items.forEach((item, index) => {
-      const column = index % 2;
-      const row = Math.floor(index / 2);
-      const x = column === 0 ? -160 : 160;
-      const y = 220 - row * 160;
-      const node = new Node("InventoryCard:" + item.id);
-      node.parent = this.uiRoot;
-      node.setPosition(x, y, 0);
-      node.addComponent(UITransform).contentSize = new Size(300, 150);
-      const g = node.addComponent(Graphics);
-      drawPixelCard(g, 300, 150, item.equipped, item.count <= 0);
-      const tile = new Node("RarityTile");
-      tile.parent = node;
-      tile.setPosition(-104, 28, 0);
-      tile.addComponent(UITransform).contentSize = new Size(64, 64);
-      const itemAsset = item.slot === "ball" ? "v05.item.ember.group" : "v05.item.tongs.group";
-      const itemAlpha = item.count > 0 ? 1 : 0.35;
-      if (!this.makeOptionalAssetSprite(itemAsset, tile, 0, 6, 52, 52, itemAlpha)) this.makeRarityBadge(tile, item.rarity, 0, 6, 44, true, itemAlpha);
-      else this.makeRarityBadge(tile, item.rarity, 20, -18, 20, false, itemAlpha);
-      const title = this.makeLabel(item.name, -52, 48, 20, UI_COLOR.warning, 190, 28);
-      title.node.parent = node; title.node.setPosition(35, 48, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
-      const meta = this.makeLabel((item.slot === "ball" ? "余火球" : "老火钳") + " · 持有 " + item.count, -52, 20, 16, UI_COLOR.muted, 190, 24);
-      meta.node.parent = node; meta.node.setPosition(35, 20, 0); meta.horizontalAlign = Label.HorizontalAlign.LEFT;
-      const equip = this.makeButton(item.equipped ? "卸下" : "装备", -72, -52, 128, 56, () => {
-        if (item.equipped) this.command({ type: "UNEQUIP_CHEST_ITEM", slot: item.slot });
-        else this.command({ type: "EQUIP_CHEST_ITEM", itemId: item.id });
-      }, item.equipped, 16, item.count <= 0, undefined, undefined, "card");
-      equip.parent = node; equip.setPosition(-72, -52, 0);
-      const exchange = this.makeButton("兑换 " + item.exchangeCost, 72, -52, 128, 56, () => this.command({ type: "EXCHANGE_CHEST_ITEM", itemId: item.id }), false, 16, view.fragments < item.exchangeCost, undefined, undefined, "card");
-      exchange.parent = node; exchange.setPosition(72, -52, 0);
+    this.makeLabel("余火球 · " + ballName, -158, cellY, PIXEL_FONT.body, view.ballItemId ? UI_COLOR.text : UI_COLOR.muted, 300, 32);
+    this.makeLabel("老火钳 · " + paddleName, 158, cellY, PIXEL_FONT.body, view.paddleItemId ? UI_COLOR.text : UI_COLOR.muted, 300, 32);
+    const switchY = cellY - 68;
+    const switchLabel = this.makeLabel("道具效果", -138, switchY, PIXEL_FONT.body, UI_COLOR.text, 240, 32);
+    switchLabel.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const switchState = this.makeLabel(view.itemEffectsEnabled ? "已开启" : "已关闭", 52, switchY, PIXEL_FONT.body, UI_COLOR.text, 100, 32);
+    switchState.horizontalAlign = Label.HorizontalAlign.RIGHT;
+    this.makeItemEffectSwitch(200, switchY, view.itemEffectsEnabled, () => this.command({ type: "SET_ITEM_EFFECTS_ENABLED", enabled: !view.itemEffectsEnabled }));
+    const prob = p05ScreenRect(L.prob);
+    const probStrip = new Node("ProbabilityStrip");
+    probStrip.parent = this.uiRoot;
+    probStrip.setPosition(prob.x, prob.y, 0);
+    probStrip.addComponent(UITransform).contentSize = new Size(prob.width, prob.height);
+    drawCompactFrame(probStrip.addComponent(Graphics), prob.width, prob.height, "paper");
+    this.makeLabel("普通45% · 精良30% · 稀有18% · 史诗6% · 神话1%\n5 箱保底史诗或更好 · 15 箱保底神话 · 重复转化碎片", prob.x, prob.y, PIXEL_FONT.body, UI_COLOR.text, prob.width - 36, 64);
+    const headY = 640 - (L.heads.y + L.heads.height / 2) * 2;
+    const headRect = p05ScreenRect({ x: L.cards.leftX, y: L.heads.y, width: L.cards.width, height: L.heads.height });
+    for (const [hx, label] of [[headRect.x, "余火球"], [-headRect.x, "老火钳"]] as const) {
+      this.makeCompactTag(label, hx, headY, 176, 48, PIXEL_FONT.body, "brown");
+    }
+    const byRarity = (a: SceneInventoryEntryView, b: SceneInventoryEntryView) => RARITY_TIERS[a.rarity] - RARITY_TIERS[b.rarity];
+    const columns = [
+      view.items.filter((item) => item.slot === "ball").sort(byRarity),
+      view.items.filter((item) => item.slot === "paddle").sort(byRarity),
+    ];
+    columns.forEach((column, columnIndex) => {
+      const rect = p05ScreenRect({ x: columnIndex === 0 ? L.cards.leftX : L.cards.rightX, y: L.cards.y, width: L.cards.width, height: L.cards.height });
+      column.forEach((item, row) => this.makeInventoryCard(item, rect.x, rect.y - row * L.cards.stepY * 2, view.fragments));
     });
-    this.makeButton("返回场景订单", 0, -450, 460, 96, () => this.command({ type: "OPEN_SCENE_ORDERS", sceneId: view.sceneId }), true, 23);
+  }
+
+  private makeItemEffectSwitch(x: number, y: number, on: boolean, onToggle: () => void): void {
+    const node = new Node("ItemEffectSwitch");
+    node.parent = this.uiRoot;
+    node.setPosition(x, y, 0);
+    node.addComponent(UITransform).contentSize = new Size(160, 88);
+    const g = node.addComponent(Graphics);
+    let pressed = false;
+    const paint = () => {
+      g.clear();
+      const dy = pressed ? 2 : 0;
+      g.fillColor = on ? UI_COLOR.primary : UI_COLOR.raised;
+      g.roundRect(-60, -28 + dy, 120, 56, 28); g.fill();
+      g.strokeColor = UI_COLOR.frame; g.lineWidth = 3;
+      g.roundRect(-60, -28 + dy, 120, 56, 28); g.stroke();
+      const knobX = on ? 28 : -28;
+      g.fillColor = on ? UI_COLOR.primaryText : UI_COLOR.muted;
+      g.circle(knobX, dy, 20); g.fill();
+      g.strokeColor = UI_COLOR.frame; g.lineWidth = 2;
+      g.circle(knobX, dy, 20); g.stroke();
+    };
+    paint();
+    node.on(Input.EventType.TOUCH_START, () => { pressed = true; paint(); }, this);
+    node.on(Input.EventType.TOUCH_END, () => { pressed = false; paint(); onToggle(); }, this);
+    node.on(Input.EventType.TOUCH_CANCEL, () => { pressed = false; paint(); }, this);
+  }
+
+  private makeInventoryCard(item: SceneInventoryEntryView, cx: number, cy: number, fragments: number): Node {
+    const node = new Node("InventoryCard:" + item.id);
+    node.parent = this.uiRoot;
+    node.setPosition(cx, cy, 0);
+    node.addComponent(UITransform).contentSize = new Size(300, 124);
+    const g = node.addComponent(Graphics);
+    drawPixelCard(g, 300, 124, item.equipped, item.count <= 0);
+    const itemAsset = item.slot === "ball" ? "v05.item.ember.group" : "v05.item.tongs.group";
+    if (!this.makeOptionalAssetSprite(itemAsset, node, -118, 30, 40, 40)) this.makeRarityBadge(node, item.rarity, -118, 30, 40, false);
+    this.makeRarityBadge(node, item.rarity, -90, 22, 20, false);
+    const title = this.makeLabel(item.name, 40, 38, 24, UI_COLOR.text, 200, 30);
+    title.node.parent = node; title.node.setPosition(40, 38, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const meta = this.makeLabel(RARITY_NAMES[item.rarity] + " · 持有 " + item.count, 40, 14, 18, UI_COLOR.muted, 200, 24);
+    meta.node.parent = node; meta.node.setPosition(40, 14, 0); meta.horizontalAlign = Label.HorizontalAlign.LEFT;
+    const equip = this.makeButton(item.equipped ? "卸下" : "装备", -72, -26, 132, 88, () => {
+      if (item.equipped) this.command({ type: "UNEQUIP_CHEST_ITEM", slot: item.slot });
+      else this.command({ type: "EQUIP_CHEST_ITEM", itemId: item.id });
+    }, item.equipped, 24, item.count <= 0, undefined, undefined, "card", undefined, false, { height: 48, shadow: false });
+    equip.parent = node; equip.setPosition(-72, -26, 0);
+    const exchange = this.makeButton("兑换 " + item.exchangeCost, 72, -26, 132, 88, () => this.command({ type: "EXCHANGE_CHEST_ITEM", itemId: item.id }), false, 24, fragments < item.exchangeCost, undefined, undefined, "card", undefined, false, { height: 48, shadow: false });
+    exchange.parent = node; exchange.setPosition(72, -26, 0);
+    return node;
   }
 
   private makeStorefrontHotspot(x: number, y: number, width: number, height: number, onClick: () => void): void {
@@ -1365,7 +2011,7 @@ export class GrayboxView {
   }
 
   showDailyOrders(orders: DailyOrderView[], dayNumber: number, coins: number, selectedOrderId = ""): void {
-    this.beginScreen("v05.bg.daily");
+    this.beginScreen("v05.bg.daily", 250, true, "order-original");
     this.selectedDailyOrderId = selectedOrderId || (orders.length === 1 ? orders[0].id : "");
     this.makeAssetSprite("v05.ui.icon.calendar", this.uiRoot, -245, 555, 42, 42);
     this.makeLabel(formatText(MVP_TEXT["sys.daily.title"], { day: dayNumber }), 0, 555, 38, COLOR_ACCENT);
@@ -1411,38 +2057,46 @@ export class GrayboxView {
 
   showShop(coins: number, campaign: CampaignProgress, unlockedToolIds: string[], tools: FurnaceToolDefinition[], notice = ""): void {
     this.beginScreen("v05.bg.shopInterior", 0);
-    if (!this.makeOptionalAssetSprite("v05.ui.header.furnace", this.uiRoot, 0, 550, 560, 90)) this.makeStoryPanel(0, 550, 560, 90);
-    this.makeLabel(MVP_TEXT["sys.shop.title"], 0, 550, 34, COLOR_HOT, 520, 50);
+    this.shopNoticeMode = true;
+    if (!this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, 0, 550, 560, 90)) this.makePanel(this.uiRoot, 0, 550, 560, 90);
+    this.makeLabel(MVP_TEXT["sys.shop.title"], 0, 550, 40, UI_COLOR.primaryText, 520, 50);
     this.makeStoryPanel(-190, 465, 300, 70);
-    this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), -190, 465, 21, new Color(255, 246, 224), 280, 34);
+    this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), -190, 465, 24, UI_COLOR.text, 280, 34);
     this.makeStoryPanel(190, 465, 300, 70);
     this.makeLabel(
       campaign.chapterCompleted
         ? MVP_TEXT["sys.shop.chapterComplete"]
         : formatText(MVP_TEXT["sys.shop.chapter"], { cleared: campaign.clearedOrderIds.length, total: P0_ORDER_IDS.length }),
-      190, 465, 18, new Color(255, 246, 224), 280, 34,
+      190, 465, 18, UI_COLOR.text, 280, 34,
     );
-    this.makeButton(MVP_TEXT["sys.shop.codex"], 0, 355, 460, 78, () => this.command({ type: "SHOW_CODEX" }));
-    this.makeButton(MVP_TEXT["sys.shop.next"], 0, 255, 460, 82, () => this.command({ type: "OPEN_CURRENT_SCENE_ORDERS" }), true);
-    this.makePanel(this.uiRoot, 0, -100, 620, 520, 226);
-    this.makeLabel(MVP_TEXT["sys.shop.tools"], 0, 120, 26, COLOR_ACCENT);
-    tools.forEach((tool, index) => {
+    this.makePanel(this.uiRoot, 0, 20, 620, 560, 226);
+    this.makeLabel(MVP_TEXT["sys.shop.tools"], 0, 235, 32, UI_COLOR.text);
+    const sortedTools = [...tools].sort((a, b) => a.price - b.price);
+    const toolSummary: Record<string, string> = {
+      "split-hammer": "碰挡板分裂球；最多 4 球；球速、挡板宽度减半",
+      "gold-chisel": "夹灰砖与普通砖一击碎；普通砖不掉落",
+      "official-mold": "自选 3 种砖阵之一；本局无落物",
+      bellows: "球速 -15%；连击窗口 +1 秒；倍率上限 -1 档",
+    };
+    sortedTools.forEach((tool, index) => {
       const owned = unlockedToolIds.indexOf(tool.id) >= 0;
       const affordable = coins >= tool.price;
-      const text = owned
-        ? tool.name + " · 已置办"
-        : affordable
-          ? tool.name + " · " + tool.price + " 炉钱\n" + tool.description
-          : tool.name + " · " + tool.price + " 炉钱\n炉钱不足";
-      this.makeButton(text, 0, 45 - index * 115, 570, 100, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 20, owned || !affordable, V05_TOOL_ASSETS[tool.id]);
+      const row = this.makeButton("", 0, 150 - index * 100, 532, 104, () => this.command({ type: "UNLOCK_TOOL", toolId: tool.id }), false, 16, owned || !affordable, undefined, undefined, "card");
+      this.makeAssetSprite(V05_TOOL_ASSETS[tool.id], row, -220, 0, 48, 48);
+      const title = this.makeLabel(tool.name + " · " + tool.price + " 炉钱", 0, 0, 24, UI_COLOR.text, 360, 32);
+      title.node.parent = row; title.node.setPosition(0, 18, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
+      const status = this.makeLabel(owned ? "已置办" : affordable ? "可置办" : "炉钱不足", 0, 0, 18, UI_COLOR.text, 124, 26);
+      status.node.parent = row; status.node.setPosition(182, 18, 0); status.horizontalAlign = Label.HorizontalAlign.RIGHT;
+      const effect = this.makeLabel(toolSummary[tool.id] ?? tool.description, 0, 0, 16, UI_COLOR.text, 400, 40);
+      effect.node.parent = row; effect.node.setPosition(20, -16, 0); effect.horizontalAlign = Label.HorizontalAlign.LEFT;
     });
-    this.makeButton(MVP_TEXT["sys.shop.settings"], 0, -480, 460, 88, () => this.command({ type: "SHOW_SETTINGS" }), false, 24, false, "icon_settings");
+    this.makeButton(MVP_TEXT["sys.shop.codex"], 0, -350, 460, 78, () => this.command({ type: "SHOW_CODEX" }));
+    this.makeButton(MVP_TEXT["sys.shop.next"], 0, -450, 460, 82, () => this.command({ type: "OPEN_CURRENT_SCENE_ORDERS" }), true);
     if (notice) this.showNotice(notice);
-    else this.makeLabel(MVP_TEXT["line.out.ajin.idle.01"], 0, -570, 20, COLOR_MUTED);
   }
 
   showQuickStart(coins: number, campaign: CampaignProgress, order: OrderDefinition): void {
-    this.beginScreen();
+    this.beginScreen("v05.bg.shop", 250, true, "order-original");
     this.makeLabel(MVP_TEXT["sys.quick.title"], 0, 555, 40, COLOR_ACCENT);
     this.makeLabel(formatText(MVP_TEXT["sys.shop.coins"], { coins }), 0, 505, 24, COLOR_MUTED);
     this.makeLabel(MVP_TEXT["sys.quick.today"], 0, 435, 25, COLOR_ACCENT);
@@ -1461,21 +2115,24 @@ export class GrayboxView {
     this.makeLabel(status, 0, -335, 20, COLOR_MUTED);
   }
 
-  showSettings(settings: { sound: boolean; haptics: boolean }, onBack?: () => void, reducedEffects = this.reducedEffects): void {
-    this.beginScreen();
-    this.makeLabel(MVP_TEXT["sys.settings.title"], 0, 480, 40, COLOR_ACCENT);
-    this.makeAssetSprite("v05.ui.icon.settings", this.uiRoot, 0, 565, 64, 64);
-    this.makeOptionalAssetSprite("v05.ui.title.stamp", this.uiRoot, -250, 480, 80, 80);
-    this.makeOptionalAssetSprite("v05.ui.notice.warning", this.uiRoot, 0, 410, 360, 50, 0.9);
-    this.makeLabel(MVP_TEXT["sys.settings.saved"], 0, 410, 22, COLOR_MUTED);
-    this.makeButton(settings.sound ? MVP_TEXT["sys.settings.sound.on"] : MVP_TEXT["sys.settings.sound.off"], 0, 250, 540, 96, () => this.command({ type: "SET_SOUND", enabled: !settings.sound }), settings.sound, 28, false, undefined, "v05.ui.setting.sound");
-    this.makeButton(settings.haptics ? MVP_TEXT["sys.settings.haptics.on"] : MVP_TEXT["sys.settings.haptics.off"], 0, 100, 540, 96, () => this.command({ type: "SET_HAPTICS", enabled: !settings.haptics }), settings.haptics, 28, false, undefined, "v05.ui.setting.vibration");
-    this.makeButton(reducedEffects ? MVP_TEXT["sys.settings.effects.off"] : MVP_TEXT["sys.settings.effects.on"], 0, -50, 540, 96, () => { this.reducedEffects = !reducedEffects; this.command({ type: "SET_REDUCED_EFFECTS", enabled: this.reducedEffects }); }, !reducedEffects, 24, false, undefined, "v05.ui.setting.feedback");
-    this.makeButton(MVP_TEXT["sys.settings.back"], 0, -250, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
+  showSettings(settings: { sound: boolean; haptics: boolean }, onBack?: () => void, reducedEffects = this.reducedEffects, sidebarAvailable = false): void {
+    this.beginScreen("v05.bg.shop", 0);
+    this.makePanel(this.uiRoot, 0, 0, 680, 1000);
+    this.makeLabel(MVP_TEXT["sys.settings.title"], 0, 330, PIXEL_FONT.title, UI_COLOR.text);
+    this.makeAssetSprite("v05.ui.icon.settings", this.uiRoot, 0, 415, 64, 64);
+    this.makeLabel(MVP_TEXT["sys.settings.saved"], 0, 260, 22, UI_COLOR.muted);
+    this.makeButton(settings.sound ? MVP_TEXT["sys.settings.sound.on"] : MVP_TEXT["sys.settings.sound.off"], 0, 100, 540, 96, () => this.command({ type: "SET_SOUND", enabled: !settings.sound }), settings.sound, 28, false, undefined, "v05.ui.setting.sound");
+    this.makeButton(settings.haptics ? MVP_TEXT["sys.settings.haptics.on"] : MVP_TEXT["sys.settings.haptics.off"], 0, -50, 540, 96, () => this.command({ type: "SET_HAPTICS", enabled: !settings.haptics }), settings.haptics, 28, false, undefined, "v05.ui.setting.vibration");
+    this.makeButton(reducedEffects ? MVP_TEXT["sys.settings.effects.off"] : MVP_TEXT["sys.settings.effects.on"], 0, -200, 540, 96, () => { this.reducedEffects = !reducedEffects; this.command({ type: "SET_REDUCED_EFFECTS", enabled: this.reducedEffects }); }, !reducedEffects, 24, false, undefined, "v05.ui.setting.feedback");
+    if (sidebarAvailable) {
+      // 抖音侧边栏为必接复访能力：仅在宿主确认支持时显示，不改变未支持端与其他页面布局。
+      this.makeButton(MVP_TEXT["sys.settings.sidebar"], 0, -304, 540, 64, () => this.command({ type: "GO_SIDEBAR" }), false, 22, false, undefined, "compact:brown", "compact", "md", true);
+    }
+    this.makeButton(MVP_TEXT["sys.settings.back"], 0, -400, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
   }
 
   showOrderSelect(orders: OrderDefinition[], campaign: CampaignProgress): void {
-    this.beginScreen("bg_town");
+    this.beginScreen("bg_town", 250, true, "order-original");
     this.makeAssetSprite("v05.ui.card", this.uiRoot, 0, 40, 640, 930);
     this.makeAssetSprite(campaign.chapterCompleted ? "lantern_on" : "lantern_off", this.uiRoot, 275, 495, 44, 44);
     this.makeLabel(MVP_TEXT["sys.order.select"], 0, 550, 38, COLOR_ACCENT);
@@ -1501,81 +2158,144 @@ export class GrayboxView {
   }
 
   showOrderIntro(order: OrderDefinition, orderIndex: number): void {
-    this.beginScreen();
+    this.beginScreen("v05.bg.shopInterior", 0, true, "order-original");
     this.selectedToolId = null;
-    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.title"], { index: orderIndex + 1 }), 0, 550, 38, COLOR_ACCENT);
-    this.makeLabel(order.requestText ?? orderText(order, "reason"), 0, 455, 23, COLOR_TEXT, 650, 70);
-    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -210, 330, 120, 120);
-    if (order.assetId) this.makeAssetSprite(order.assetId, this.uiRoot, 0, 330, 120, 120);
-    else this.drawWareGlyph(order.id, 0, 330, 120);
-    this.makeStarRating(this.uiRoot, RARITY_TIERS[order.rarity ?? "normal"], 5, 210, 330, 22, RARITY_STYLE[order.rarity ?? "normal"].color, "standard");
-    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.ware"], { ware: order.name }), 0, 245, 27);
-    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.base"], { price: order.basePrice }), 0, 205, 23, COLOR_MUTED);
-    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: orderText(order, "goal") }), 0, 145, 21, COLOR_TEXT, 650, 70);
-    this.makeLabel(order.buildTag ? resolveText("sys.scene.build." + order.buildTag) + " · " + RARITY_NAMES[order.rarity ?? "normal"] + "订单" : RARITY_NAMES[order.rarity ?? "normal"] + "订单", 0, 95, 20, COLOR_ACCENT);
-    if (order.sceneId) this.makeTicketPanel(this.uiRoot, 0, -110, 560, 250);
-    else {
-      const ticket = this.makeAssetSprite("v05.ui.ticket.tall.normal", this.uiRoot, 0, -110, 560, 250);
-      if (!ticket.spriteFrame) this.makeTicketPanel(this.uiRoot, 0, -110, 560, 250);
-    }
-    this.makeLabel("交货规则", 0, -10, 24, COLOR_ACCENT);
-    this.makeLabel(order.sceneId
-      ? "击破炼器核心即可交差\n失败可立即重打，不推进场景\n已完成订单可重玩刷新纪录"
-      : "击破炼器核心即可交差\n料砖可以不清，回弹砖不可击碎\n失败按粗品半价结算", 0, -105, 21, COLOR_TEXT, 520, 120);
-    this.makeButton(MVP_TEXT["sys.order.intro.confirm"], 0, -300, 460, 96, () => this.command({ type: "CONFIRM_ORDER" }), true);
-    this.makeButton(MVP_TEXT["sys.order.intro.back"], 0, -420, 420, 96, () => order.sceneId
+    const back = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.back);
+    this.makeRoundIconButton("back", back.x, back.y, back.width, () => order.sceneId
       ? this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId })
       : this.command({ type: "OPEN_ORDERS" }));
+    const plaque = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.plaque);
+    this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, plaque.x, plaque.y, plaque.width, plaque.height);
+    this.makeLabel(formatText(MVP_TEXT["sys.order.intro.title"], { index: orderIndex + 1 }), plaque.x, plaque.y, 40, UI_COLOR.primaryText, plaque.width - 32, 48);
+    const commission = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.commission);
+    this.makePanel(this.uiRoot, commission.x, commission.y, commission.width, commission.height, 250, false, "v05.ui.pilot.order.panel.dialog");
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -210, 330, DISPLAY_SIZE_SPEC.pages.P07.customer, DISPLAY_SIZE_SPEC.pages.P07.customer);
+    const request = this.makeLabel(this.breakOrderRequest(order.requestText ?? orderText(order, "reason")), 0, 0, 24, UI_COLOR.text, 420, 120);
+    request.node.parent = this.uiRoot; request.node.setPosition(70, 350, 0); request.horizontalAlign = Label.HorizontalAlign.LEFT; request.verticalAlign = Label.VerticalAlign.TOP;
+    if (order.assetId) this.makeAssetSprite(order.assetId, this.uiRoot, 0, 165, DISPLAY_SIZE_SPEC.pages.P07.ware, DISPLAY_SIZE_SPEC.pages.P07.ware);
+    else this.drawWareGlyph(order.id, 0, 165, DISPLAY_SIZE_SPEC.pages.P07.ware);
+    this.makeRarityBadge(this.uiRoot, order.rarity ?? "normal", 150, 105, 48, true);
+    const info = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.info);
+    this.makePanel(this.uiRoot, info.x, info.y, info.width, info.height, 250, false, "v05.ui.pilot.order.panel.dialog");
+    const ware = this.makeLabel(formatText(MVP_TEXT["sys.order.intro.ware"], { ware: order.name }), 0, 0, 24, UI_COLOR.text, 560, 32);
+    ware.node.setPosition(info.x, info.y + 56, 0);
+    const base = this.makeLabel(formatText(MVP_TEXT["sys.order.intro.base"], { price: order.basePrice }), 0, 0, 24, UI_COLOR.muted, 560, 32);
+    base.node.setPosition(info.x, info.y + 16, 0);
+    const goal = this.makeLabel(formatText(MVP_TEXT["sys.order.intro.goal"], { goal: orderText(order, "goal") }), 0, 0, 24, UI_COLOR.text, 560, 32);
+    goal.node.setPosition(info.x, info.y - 24, 0);
+    const tags = this.makeLabel((order.buildTag ? "推荐打法：" + resolveText("sys.scene.build." + order.buildTag) + " · " : "") + RARITY_NAMES[order.rarity ?? "normal"] + "订单", 0, 0, 24, UI_COLOR.muted, 560, 32);
+    tags.node.setPosition(info.x, info.y - 64, 0);
+    const rules = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.rules);
+    this.makeTicketPanel(this.uiRoot, rules.x, rules.y, rules.width, rules.height);
+    this.makeLabel("交货规则", rules.x, rules.y + 52, 24, UI_COLOR.text, rules.width - 48, 32);
+    const rulesText = order.rarity
+      ? order.goal.type === "boss"
+        ? "先破 12 块护盾，再清空砖块\n清砖或击核达标，任一即交差\n失败后可再试一次，不推进场景"
+        : "清空全部砖块，或击核达标\n任一达成即交差，失败可重打\n已完成订单可重玩刷新纪录"
+      : order.goal.type === "boss"
+        ? "先破 12 块护盾，再击破炼器核心\n失败后可再试一次，不推进场景\n已完成订单可重玩刷新纪录"
+        : "击破炼器核心即可交差\n料砖可以不清，回弹砖不可击碎\n失败按粗品半价结算";
+    this.makeLabel(rulesText, rules.x, rules.y - 20, 24, UI_COLOR.text, rules.width - 48, 96);
+    const primary = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.primary);
+    this.makeButton(MVP_TEXT["sys.order.intro.confirm"], primary.x, primary.y, primary.width, primary.height, () => this.command({ type: "CONFIRM_ORDER" }), true, 24, false, undefined, "v05.ui.pilot.order.button.primary");
   }
 
   showToolSelect(order: OrderDefinition, tools: FurnaceToolDefinition[], selectedToolId: string | null = null): void {
-    this.beginScreen();
+    this.beginScreen("v05.bg.shopInterior", 0, true, "order-original");
     this.selectedToolId = selectedToolId;
-    this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), 0, 550, 36, COLOR_ACCENT);
-    this.makeLabel(MVP_TEXT["sys.tool.select"], 0, 488, 26);
-    this.makeNameplate(this.uiRoot, order.buildTag ? "推荐打法：" + resolveText("sys.scene.build." + order.buildTag) : MVP_TEXT["line.out.ajin.tool.01"], 0, 440, 390, 58, 20, COLOR_MUTED);
-    this.makeAssetSprite(order.assetId ?? resolveOrderAssetId(order.id), this.uiRoot, -245, 500, 74, 74);
-    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, 245, 500, 74, 74);
-    tools.forEach((tool, index) => {
-      const text = formatText(MVP_TEXT["sys.tool.entry"], {
-        name: tool.name,
-        benefit: resolveText("tool." + tool.id + ".benefit"),
-        cost: resolveText("tool." + tool.id + ".cost"),
-      });
-      this.makeButton(text, 0, 310 - index * 132, 620, 116, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), selectedToolId === tool.id, 21, false, V05_TOOL_ASSETS[tool.id]);
-    });
-    const noneY = tools.length > 0 ? 310 - tools.length * 132 : -80;
-    if (tools.length === 0) {
-      this.makePanel(this.uiRoot, 0, 180, 560, 320);
-      this.makeAssetSprite(order.assetId ?? resolveOrderAssetId(order.id), this.uiRoot, 0, 255, 140, 140);
-      this.makeLabel(MVP_TEXT["sys.tool.emptyBody"], 0, 150, 23, COLOR_TEXT, 520, 54);
-      this.makeLabel(MVP_TEXT["sys.tool.emptyHint"], 0, -300, 18, COLOR_MUTED);
-    }
-    this.makeButton(MVP_TEXT["sys.tool.none"], 0, noneY, 540, 96, () => this.command({ type: "SELECT_TOOL" }), selectedToolId === null, 24);
-    this.makeButton("开炉", 0, noneY - 125, 540, 96, () => this.command({ type: "CONFIRM_TOOL" }), true, 26);
-    this.makeButton("返回", 0, noneY - 245, 540, 96, () => order.sceneId
+    const back = p05ScreenRect(P08_TOOL_SELECT_LAYOUT.back);
+    this.makeRoundIconButton("back", back.x, back.y, back.width, () => order.sceneId
       ? this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId })
-      : this.command({ type: "OPEN_ORDERS" }), false, 24);
+      : this.command({ type: "OPEN_ORDERS" }));
+    const plaque = p05ScreenRect(P08_TOOL_SELECT_LAYOUT.plaque);
+    this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, plaque.x, plaque.y, plaque.width, plaque.height);
+    this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), plaque.x, plaque.y, 40, UI_COLOR.primaryText, plaque.width - 32, 48);
+    const summary = p05ScreenRect(P08_TOOL_SELECT_LAYOUT.summary);
+    this.makePanel(this.uiRoot, summary.x, summary.y, summary.width, summary.height);
+    this.makeAssetSprite(order.assetId ?? resolveOrderAssetId(order.id), this.uiRoot, -245, summary.y, DISPLAY_SIZE_SPEC.pages.P08.ware, DISPLAY_SIZE_SPEC.pages.P08.ware);
+    this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, 245, summary.y, DISPLAY_SIZE_SPEC.pages.P08.customer, DISPLAY_SIZE_SPEC.pages.P08.customer);
+    this.makeLabel(MVP_TEXT["sys.tool.select"], 0, summary.y + 18, 24, UI_COLOR.muted, 300, 32);
+    this.makeLabel(order.buildTag ? "推荐打法：" + resolveText("sys.scene.build." + order.buildTag) : MVP_TEXT["line.out.ajin.tool.01"], 0, summary.y - 18, 24, UI_COLOR.text, 300, 32);
+    const selectedTool = tools.find((tool) => tool.id === selectedToolId) ?? null;
+    // 订单框下面直接是开炉主按钮；选了炉具就在按钮上显示炉具名，不选就是空手开炉。
+    const primary = p05ScreenRect(tools.length === 0 ? P08_EMPTY_LAYOUT.primary : P08_TOOL_SELECT_LAYOUT.primary);
+    const primaryLabel = selectedTool ? formatText(MVP_TEXT["sys.tool.primaryWith"], { tool: selectedTool.name }) : MVP_TEXT["sys.tool.primary"];
+    this.makeButton(primaryLabel, primary.x, primary.y, primary.width, primary.height, () => this.command({ type: "CONFIRM_TOOL" }), true, 24);
+    if (tools.length === 0) {
+      const empty = p05ScreenRect(P08_EMPTY_LAYOUT.empty);
+      this.makePanel(this.uiRoot, empty.x, empty.y, empty.width, empty.height);
+      this.makeAssetSprite(order.assetId ?? resolveOrderAssetId(order.id), this.uiRoot, 0, empty.y + 48, DISPLAY_SIZE_SPEC.pages.P08.emptyWare, DISPLAY_SIZE_SPEC.pages.P08.emptyWare);
+      this.makeLabel(MVP_TEXT["sys.tool.emptyBody"], 0, empty.y - 48, 24, UI_COLOR.text, 520, 56);
+      this.makeLabel(MVP_TEXT["sys.tool.emptyHint"], 0, empty.y - 104, 24, UI_COLOR.muted, 520, 32);
+      const shop = p05ScreenRect(P08_EMPTY_LAYOUT.shop);
+      this.makeButton("返回", shop.x, shop.y, shop.width, shop.height, () =>
+        order.sceneId
+          ? this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId })
+          : this.command({ type: "OPEN_ORDERS" }), false, 24);
+      return;
+    }
+    const box = p05ScreenRect(P08_TOOL_SELECT_LAYOUT.box);
+    this.makePanel(this.uiRoot, box.x, box.y, box.width, box.height);
+    this.makeLabel(MVP_TEXT["sys.tool.boxTitle"], 0, P08_TOOL_SELECT_LAYOUT.boxTitleY, 20, UI_COLOR.muted, 560, 28);
+    const rows = P08_TOOL_SELECT_LAYOUT.rows;
+    // 第一行是“不带炉具”（默认选中），其余行是已解锁炉具；全部收在同一个大框里。
+    const none = p05ScreenRect({ x: rows.x, y: rows.y, width: rows.width, height: rows.height });
+    const noneNode = this.makeButton(MVP_TEXT["sys.tool.none"], none.x, none.y, none.width, none.height, () => this.command({ type: "SELECT_TOOL" }), false, 24, false, undefined, selectedToolId === null ? "v05.ui.v3.ticket.selected" : "v05.ui.v3.ticket.normal", "button");
+    if (selectedToolId === null) this.markSelectedToolRow(noneNode, none.width, none.height, 0);
+    const labelX = P08_TOOL_SELECT_LAYOUT.rowLabelLeftX + P08_TOOL_SELECT_LAYOUT.rowLabelWidth / 2;
+    tools.forEach((tool, index) => {
+      const rect = p05ScreenRect({ x: rows.x, y: rows.y + (index + 1) * rows.stepY, width: rows.width, height: rows.height });
+      const selected = selectedToolId === tool.id;
+      const node = this.makeButton("", rect.x, rect.y, rect.width, rect.height, () => this.command({ type: "SELECT_TOOL", toolId: tool.id }), false, 1, false, undefined, selected ? "v05.ui.v3.ticket.selected" : "v05.ui.v3.ticket.normal", "button");
+      const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
+      if (baseLabel) baseLabel.node.active = false;
+      this.makeAssetSprite(V05_TOOL_ASSETS[tool.id], node, P08_TOOL_SELECT_LAYOUT.rowIconX, 0, 48, 48);
+      const name = this.makeLabel(tool.name, 0, 0, 24, UI_COLOR.text, P08_TOOL_SELECT_LAYOUT.rowLabelWidth, 32);
+      name.node.parent = node; name.node.setPosition(labelX, 30, 0); name.horizontalAlign = Label.HorizontalAlign.LEFT;
+      const benefit = this.makeLabel("得：" + resolveText("tool." + tool.id + ".benefit"), 0, 0, 24, UI_COLOR.muted, P08_TOOL_SELECT_LAYOUT.rowLabelWidth, 32);
+      benefit.node.parent = node; benefit.node.setPosition(labelX, 0, 0); benefit.horizontalAlign = Label.HorizontalAlign.LEFT;
+      const cost = this.makeLabel("失：" + resolveText("tool." + tool.id + ".cost"), 0, 0, 24, UI_COLOR.muted, P08_TOOL_SELECT_LAYOUT.rowLabelWidth, 32);
+      cost.node.parent = node; cost.node.setPosition(labelX, -30, 0); cost.horizontalAlign = Label.HorizontalAlign.LEFT;
+      if (selected) this.markSelectedToolRow(node, rect.width, rect.height, 30);
+    });
+  }
+
+  // 票券底图的选中/未选中几乎同色，选中行额外描一圈铜橙边并加“已选”角标，保证一眼能看出带的是哪件炉具。
+  // 注意：UI_COLOR.selected（#FFE2A3）在纸色底上几乎看不见，这里用主色铜橙描边 + 深铜色文字。
+  private markSelectedToolRow(node: Node, width: number, height: number, tagY: number): void {
+    const frame = new Node("ToolSelectedFrame");
+    frame.parent = node;
+    frame.addComponent(UITransform).contentSize = new Size(width, height);
+    const g = frame.addComponent(Graphics);
+    g.strokeColor = UI_COLOR.primary;
+    g.lineWidth = 6;
+    g.rect(-width / 2 + 6, -height / 2 + 6, width - 12, height - 12);
+    g.stroke();
+    const tag = this.makeLabel(MVP_TEXT["sys.tool.selected"], 0, 0, 20, UI_COLOR.price, 80, 28);
+    tag.node.parent = node;
+    tag.node.setPosition(width / 2 - 52, tagY, 0);
   }
 
   showLayoutSelect(order: OrderDefinition): void {
-    this.beginScreen();
-    this.makeLabel(MVP_TEXT["sys.layout.select"], 0, 535, 38, COLOR_ACCENT);
-    this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), 0, 470, 25, COLOR_MUTED);
+    this.beginScreen("v05.bg.shop", 0, true, "order-original");
+    this.makePanel(this.uiRoot, 0, 0, 680, 888);
+    this.makeLabel(MVP_TEXT["sys.layout.select"], 0, 365, PIXEL_FONT.title, UI_COLOR.text);
+    this.makeLabel(formatText(MVP_TEXT["line.in.goal.01"], { ware: order.name }), 0, 306, PIXEL_FONT.body, UI_COLOR.muted);
     LAYOUT_IDS.forEach((layout, index) => {
-      const node = this.makeButton(resolveText("sys.layout." + layout), 0, 330 - index * 145, 460, 102, () => this.command({ type: "SELECT_LAYOUT", layoutId: layout }), index === 0, 22, false);
-      this.makeAssetSprite("v05.layout." + layout, node, 0, 18, 220, 70);
+      const node = this.makeButton(resolveText("sys.layout." + layout), 0, 188 - index * 174, 560, 156, () => this.command({ type: "SELECT_LAYOUT", layoutId: layout }), index === 0, PIXEL_FONT.body, false);
+      this.makeAssetSprite("v05.layout." + layout, node, 0, 24, 220, 70);
       const labelNode = node.getChildByName("ButtonLabel");
       const labelTransform = labelNode?.getComponent(UITransform);
       if (labelNode && labelTransform) {
-        labelTransform.contentSize = new Size(420, 30);
-        labelNode.setPosition(0, -28, 0);
+        labelTransform.contentSize = new Size(420, 40);
+        labelNode.setPosition(0, -42, 0);
       }
     });
-    this.makeButton(MVP_TEXT["sys.layout.back"], 0, -170, 420, 78, () => this.command({ type: "SELECT_TOOL" }));
+    this.makeButton(MVP_TEXT["sys.layout.back"], 0, -318, 420, MIN_BUTTON_HEIGHT, () => this.command({ type: "SELECT_TOOL" }), false, PIXEL_FONT.body);
   }
 
   showRound(snapshot: SimulationSnapshot, renderState: GrayboxRenderState, roundNumber = 1): void {
+    this.currentUiPack = "homepage-v3";
     this.tutorialOrderActive = Boolean(snapshot.orderId?.startsWith("scene-lantern-street-1-"));
     if (this.mode !== "round") {
       this.clearUI();
@@ -1590,24 +2310,32 @@ export class GrayboxView {
 
   showChoice(cards: ModifierCardDefinition[], timeoutMs: number): void {
     const showCardHint = this.tutorialOrderActive && !this.tutorialHintsSeen.has("card");
+    const fourCards = cards.length >= 4;
     this.clearUI();
+    this.currentUiPack = "order-original";
     this.mode = "choice";
     this.currentBackgroundId = "v05.bg.shop";
-    this.makePanel(this.uiRoot, 0, 0, 680, 1100);
+    this.backgroundVeilEnabled = true;
+    this.makePanel(this.uiRoot, 0, 0, 680, showCardHint ? 840 : 800);
     this.drawBackground();
-    this.makeLabel(cards.length >= 4 ? MVP_TEXT["sys.choice.titleFour"] : MVP_TEXT["sys.choice.title"], 0, 520, 36, COLOR_ACCENT);
-    this.makeLabel(MVP_TEXT["line.in.card.hint"], 0, 460, 23, COLOR_MUTED);
-    if (cards.length >= 4) this.makeLabel(MVP_TEXT["sys.choice.bond"], 0, 410, 20, COLOR_ACCENT, 650, 54);
-    const top = cards.length >= 4 ? 300 : 310;
-    const spacing = cards.length >= 4 ? 140 : 185;
+    this.makeLabel(fourCards ? MVP_TEXT["sys.choice.titleFour"] : MVP_TEXT["sys.choice.title"], 0, 336, PIXEL_FONT.title, UI_COLOR.text);
+    if (fourCards) this.makeLabel(MVP_TEXT["sys.choice.bond"], 0, 286, PIXEL_FONT.caption, UI_COLOR.text, 620, 36);
+    else this.makeLabel(MVP_TEXT["line.in.card.hint"], 0, 280, PIXEL_FONT.body, UI_COLOR.muted);
+    const top = fourCards ? 196 : 163;
+    const spacing = fourCards ? 132 : 182;
     cards.forEach((card, index) => {
       const text = card.name + "\n" + card.benefit + "｜" + card.cost;
-      this.makeButton(text, 0, top - index * spacing, 620, cards.length >= 4 ? 120 : 154, () => this.command({ type: "CHOOSE_CARD", cardId: card.id }), index === 0, 22, false, V05_CARD_ASSETS[card.id]);
+      this.makeButton(
+        text, 0, top - index * spacing, 620, fourCards ? 120 : 154,
+        () => this.command({ type: "CHOOSE_CARD", cardId: card.id }), index === 0, PIXEL_FONT.body, false, V05_CARD_ASSETS[card.id],
+        undefined, "button", undefined, false, undefined, CHOICE_CARD_COLUMNS,
+      );
     });
     this.choiceCountdown = null;
-    this.makeLabel(MVP_TEXT["sys.choice.manual"], 0, -430, 22, COLOR_ACCENT);
+    const manualY = fourCards ? -314 : -334;
+    this.makeLabel(MVP_TEXT["sys.choice.manual"], 0, manualY, PIXEL_FONT.body, UI_COLOR.text, 640, 36);
     if (showCardHint) {
-      this.makeLabel(MVP_TEXT["sys.scene.tutorial.hint.card"], 0, -490, 20, COLOR_HOT, 620, 34);
+      this.makeLabel(MVP_TEXT["sys.scene.tutorial.hint.card"], 0, manualY - 44, PIXEL_FONT.caption, UI_COLOR.text, 620, 34);
       this.tutorialHintsSeen.add("card");
       this.command({ type: "MARK_TUTORIAL_HINT", hintId: "card" });
     }
@@ -1625,14 +2353,14 @@ export class GrayboxView {
       this.mode = "boss-intro";
       this.ensureHud(snapshot);
     }
+    this.currentUiPack = "order-original";
     this.render(snapshot, renderState);
-    const g = this.graphics;
-    drawPixelPanel(g, 640, 260, { tone: "panel", shadow: false });
+    this.makePanel(this.uiRoot, 0, 40, 640, 260);
     if (this.bossIntroLabels.length < 3) {
       this.bossIntroLabels = [
-        this.makeLabel(MVP_TEXT["sys.boss.intro.title"], 0, 175, 34, COLOR_ACCENT),
-        this.makeLabel(MVP_TEXT["sys.boss.intro.body"], 0, 95, 22, COLOR_TEXT, 580, 76),
-        this.makeLabel(formatText(MVP_TEXT["sys.boss.hp"], { hp: this.bossHp(snapshot), max: this.bossMaxHp(snapshot) }), 0, 20, 23, COLOR_MUTED),
+        this.makeLabel(MVP_TEXT["sys.boss.intro.title"], 0, 120, 32, UI_COLOR.warning, 560, 40),
+        this.makeLabel(MVP_TEXT["sys.boss.intro.body"], 0, 40, 18, UI_COLOR.text, 560, 72),
+        this.makeLabel(formatText(MVP_TEXT["sys.boss.hp"], { hp: this.bossHp(snapshot), maxHp: this.bossMaxHp(snapshot) }), 0, -40, 24, UI_COLOR.muted, 560, 32),
       ];
     }
   }
@@ -1641,34 +2369,39 @@ export class GrayboxView {
     this.beginScreen(order.sceneId ? "v05.bg.shopInterior" : "v05.bg.shop", order.sceneId ? 0 : 250);
     if (order.sceneId) {
       const clear = result.result === "clear";
-      this.makePanel(this.uiRoot, 0, 60, 640, 900);
-      this.makeAssetSprite(clear ? "v05.result.success" : "v05.result.fail", this.uiRoot, 0, 350, 190, 190);
-      this.makeLabel(clear ? MVP_TEXT["sys.result.clear"] : "这一炉没成", 0, 225, 44, clear ? UI_COLOR.warning : UI_COLOR.danger, 600, 56);
-      this.makeStarRating(this.uiRoot, GRADE_STAR_COUNTS[result.grade], 4, 0, 175, 24, GRADE_STAR_COLORS[result.grade], result.grade === "fine" || result.grade === "divine" ? "premium" : "standard");
-      this.makePanel(this.uiRoot, -150, 70, 280, 100);
-      this.makePanel(this.uiRoot, 150, 70, 280, 100);
-      this.makeLabel("本炉得分", -150, 92, 17, UI_COLOR.muted, 240, 24);
-      this.makeLabel(String(result.score), -150, 52, 34, UI_COLOR.warning, 240, 42);
-      this.makeLabel("交付炉钱", 150, 92, 17, UI_COLOR.muted, 240, 24);
-      this.makeLabel("+" + result.price, 150, 52, 34, UI_COLOR.warning, 240, 42);
-      this.makePanel(this.uiRoot, 0, -80, 560, 120);
-      this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -220, -80, 80, 80);
-      this.makeLabel(clear ? (order.deliveryText ?? MVP_TEXT["sys.scene.resultClear"]) : MVP_TEXT["sys.scene.resultFail"], 35, -65, 20, UI_COLOR.text, 450, 56);
-      this.makeLabel(formatText(MVP_TEXT["sys.result.reasons"], { reasons: result.reasons.join("｜") }), 0, -145, 16, UI_COLOR.muted, 600, 28);
-      this.makeLabel(details.sceneCompleted ? MVP_TEXT["sys.scene.resultComplete"] : clear ? MVP_TEXT["sys.scene.resultClear"] : MVP_TEXT["sys.scene.resultFailStatus"], 0, -195, 20, details.sceneCompleted ? UI_COLOR.warning : UI_COLOR.muted, 600, 30);
-      if (details.equipmentLabel) this.makeLabel(details.equipmentLabel, -120, -270, 16, UI_COLOR.muted, 360, 26);
-      this.makeButton(MVP_TEXT["sys.result.share"], 210, -270, 170, 96, () => this.command({ type: "SHARE_RESULT" }), false, 20, false, "v05.ui.icon.share");
-      if (!clear) {
-        this.makeButton(MVP_TEXT["sys.scene.retry"], 0, -460, 460, 96, () => this.command({ type: "RETRY_SCENE_ORDER" }), true, 25);
-        this.makeButton(MVP_TEXT["sys.scene.backHub"], 0, -560, 460, 96, () => this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId! }), false, 23);
-      } else {
-        this.makeButton(MVP_TEXT["sys.scene.backHub"], 0, -460, 460, 96, () => this.command({ type: "OPEN_SCENE_ORDERS", sceneId: order.sceneId! }), true, 25);
-        this.makeButton("重玩本单", 0, -560, 460, 96, () => this.command({ type: "RETRY_SCENE_ORDER" }), false, 23);
-      }
+      const hasExtraReasons = result.reasons.length > 4;
+      this.makePanel(this.uiRoot, 0, 70, 640, 920);
+      const settlementWareId = order.assetId ?? resolveOrderAssetId(order.id);
+      this.makeAssetSprite(settlementWareId, this.uiRoot, 0, 364, DISPLAY_SIZE_SPEC.pages.P16.ware, DISPLAY_SIZE_SPEC.pages.P16.ware);
+      this.makeLabel(clear ? MVP_TEXT["sys.result.clear"] : "这一炉没成", 0, 220, 44, clear ? UI_COLOR.price : UI_COLOR.danger, 600, 56);
+      this.makeStarRating(this.uiRoot, GRADE_STAR_COUNTS[result.grade], 4, 0, 174, 24, GRADE_STAR_COLORS[result.grade]);
+      this.makePanel(this.uiRoot, -150, 90, 280, 118);
+      this.makePanel(this.uiRoot, 150, 90, 280, 118);
+      this.makeLabel("本炉得分", -150, 110, PIXEL_FONT.caption, UI_COLOR.text, 240, 26);
+      this.makeLabel(String(result.score), -150, 63, 34, UI_COLOR.price, 240, 42);
+      this.makeLabel("交付炉钱", 150, 110, PIXEL_FONT.caption, UI_COLOR.text, 240, 26);
+      this.makeLabel("+" + result.price, 150, 63, 34, UI_COLOR.price, 240, 42);
+      this.makePanel(this.uiRoot, 0, hasExtraReasons ? -96 : -82, 560, hasExtraReasons ? 204 : 176);
+      this.makeAssetSprite(V05_CUSTOMER_ASSETS[order.customerId], this.uiRoot, -218, -76, DISPLAY_SIZE_SPEC.pages.P16.customer, DISPLAY_SIZE_SPEC.pages.P16.customer);
+      this.makeLabel(clear ? (order.deliveryText ?? MVP_TEXT["sys.scene.resultClear"]) : MVP_TEXT["sys.scene.resultFail"], 55, -42, 20, UI_COLOR.text, 400, 48);
+      result.reasons.slice(0, 4).forEach((reason, index) => {
+        const x = index % 2 === 0 ? -35 : 175;
+        const y = -88 - Math.floor(index / 2) * 36;
+        const metric = this.makeLabel(reason, x, y, 20, UI_COLOR.text, 180, 26);
+        metric.horizontalAlign = Label.HorizontalAlign.CENTER;
+      });
+      const extraReasons = result.reasons.slice(4).join("｜");
+      if (extraReasons) this.makeLabel(extraReasons, 55, -160, PIXEL_FONT.caption, UI_COLOR.text, 400, 24);
+      this.makeLabel(details.sceneCompleted ? MVP_TEXT["sys.scene.resultComplete"] : clear ? MVP_TEXT["sys.scene.resultClear"] : MVP_TEXT["sys.scene.resultFailStatus"], 0, hasExtraReasons ? -228 : -198, 20, UI_COLOR.text, 600, 30);
+      if (details.equipmentLabel) this.makeLabel(details.equipmentLabel, 0, hasExtraReasons ? -270 : -238, PIXEL_FONT.caption, UI_COLOR.muted, 560, 26);
+      this.makeButton(MVP_TEXT["sys.result.share"], 0, hasExtraReasons ? -330 : -304, 220, hasExtraReasons ? 76 : 80, () => this.command({ type: "SHARE_RESULT" }), false, PIXEL_FONT.body, false, "v05.ui.icon.share", "compact:paper", "compact", "md", true, undefined, { fontSize: PIXEL_FONT.body, paddingX: 16, gap: 8, iconSize: 28 });
+      const continueSceneId = order.sceneId;
+      this.makeButton("继续", 0, -456, 460, 96, () => this.command({ type: "OPEN_SCENE_ORDERS", sceneId: continueSceneId }), true, 25);
+      this.makeButton("返回首页", 0, -584, 460, 96, () => this.command({ type: "BACK_TO_SHOP" }), false, 23);
       return;
     }
     this.makeLabel(result.result === "fail" ? MVP_TEXT["sys.result.fail"] : MVP_TEXT["sys.result.clear"], 0, 540, 40, COLOR_ACCENT);
-    this.makeStarRating(this.uiRoot, GRADE_STAR_COUNTS[result.grade], 4, 0, 505, 24, GRADE_STAR_COLORS[result.grade], result.grade === "fine" || result.grade === "divine" ? "premium" : "standard");
+    this.makeStarRating(this.uiRoot, GRADE_STAR_COUNTS[result.grade], 4, 0, 505, 24, GRADE_STAR_COLORS[result.grade]);
     this.makeLabel(formatText(MVP_TEXT["sys.result.grade"], { ware: order.name, grade: GRADE_NAMES[result.grade], score: result.score }), 0, 465, 29);
     this.makeLabel(formatText(MVP_TEXT["sys.result.price"], { price: result.price }), 0, 400, 28);
     this.makeAssetSprite(result.result === "fail" ? "v05.result.fail" : "v05.result.success", this.uiRoot, 0, 325, 180, 180, 0.18);
@@ -1721,6 +2454,7 @@ export class GrayboxView {
     this.codexSelectedSkin = selectedSkin;
     this.codexEquipmentLabel = equipmentLabel;
     this.codexOnBack = onBack;
+    this.codexTab = "wares";
     this.codexSelectedId = entries.find((entry) => entry.collected)?.id ?? entries.find((entry) => entry.seen)?.id ?? entries[0]?.id ?? "";
     this.renderCodex();
   }
@@ -1729,66 +2463,88 @@ export class GrayboxView {
     this.beginScreen("v05.bg.town", 0);
     const totalVariants = this.codexEntries.length * 5;
     const collectedVariants = this.codexEntries.reduce((sum, entry) => sum + (["normal", "fine", "rare", "epic", "mythic"] as const).filter((rarity) => (entry.rarities[rarity]?.clears ?? 0) > 0).length, 0);
-    this.makePanel(this.uiRoot, 0, 545, 636, 120);
-    this.makeLabel(MVP_TEXT["sys.codex.title"], 0, 572, 38, UI_COLOR.warning, 600, 48);
-    this.makeLabel("已收集品级 " + collectedVariants + "/" + totalVariants + " · 25 件场景器物", 0, 528, 18, UI_COLOR.muted, 600, 28);
-    this.codexEntries.forEach((entry, index) => {
-      const column = index % 5;
-      const row = Math.floor(index / 5);
-      const x = -248 + column * 124;
-      const y = 440 - row * 76;
-      const selected = entry.id === this.codexSelectedId;
-      this.makeButton(entry.seen ? entry.name : "未发现", x, y, 112, 64, () => {
-        this.codexSelectedId = entry.id;
-        this.renderCodex();
-      }, selected, 18, !entry.seen, undefined, undefined, "card");
-    });
-    const selected = this.codexEntries.find((entry) => entry.id === this.codexSelectedId) ?? this.codexEntries[0];
-    if (selected) {
-      this.makePanel(this.uiRoot, 0, -20, 640, 240);
-      if (!selected.seen) this.makeLabel("？", -220, -10, 52, UI_COLOR.muted, 120, 90);
-      else if (selected.assetId) this.makeAssetSprite(selected.assetId, this.uiRoot, -220, -10, 120, 120);
-      else this.drawWareGlyph(selected.itemId ?? selected.wareId ?? selected.id, -220, -10, 120);
-      const title = this.makeLabel(selected.name, 80, 55, 28, UI_COLOR.warning, 440, 38);
-      title.horizontalAlign = Label.HorizontalAlign.LEFT; title.node.setPosition(80, 55, 0);
-      const status = this.makeLabel(!selected.seen ? "尚未在场景订单中出现" : selected.collected ? "已收集 · 成功交付过" : "已发现 · 尚未成功交付", 80, 17, 18, selected.collected ? UI_COLOR.warning : UI_COLOR.text, 440, 30);
-      status.horizontalAlign = Label.HorizontalAlign.LEFT; status.node.setPosition(80, 17, 0);
-      const rarity = this.makeLabel(selected.highestRarity ? "最高稀有度：" + RARITY_NAMES[selected.highestRarity] : "最高稀有度：暂无", 80, -17, 17, UI_COLOR.muted, 440, 26);
-      rarity.horizontalAlign = Label.HorizontalAlign.LEFT; rarity.node.setPosition(80, -17, 0);
-      const rarities: DailyOrderView["rarity"][] = ["normal", "fine", "rare", "epic", "mythic"];
-      rarities.forEach((itemRarity, index) => {
-        const progress = selected.rarities[itemRarity];
-        const x = -110 + index * 72;
-        const slot = new Node("CodexRarity:" + itemRarity);
-        slot.parent = this.uiRoot;
-        slot.setPosition(x, -73, 0);
-        slot.addComponent(UITransform).contentSize = new Size(48, 48);
-        this.makeRarityBadge(slot, itemRarity, 0, 0, 44, false, progress && progress.clears > 0 ? 1 : 0.28);
-        this.makeLabel(RARITY_NAMES[itemRarity], x, -107, 16, UI_COLOR.text, 68, 22);
-        this.makeLabel(progress ? "成" + progress.clears + " 败" + progress.fails : "0/0", x, -129, 16, UI_COLOR.muted, 68, 20);
+    const back = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.back);
+    this.makeRoundIconButton("back", back.x, back.y, back.width, () => this.codexOnBack ? this.codexOnBack() : this.command({ type: "BACK_TO_SHOP" }));
+    const plaque = p05ScreenRect(P07_ORDER_INTRO_LAYOUT.plaque);
+    this.makeOptionalAssetSprite("v05.ui.v3.plaque", this.uiRoot, plaque.x, plaque.y, plaque.width, plaque.height);
+    this.makeLabel(MVP_TEXT["sys.codex.title"], plaque.x, plaque.y, PIXEL_FONT.body, UI_COLOR.primaryText, plaque.width - 48, 40);
+    const summary = p05ScreenRect(P17_CODEX_LAYOUT.summary);
+    this.makePanel(this.uiRoot, summary.x, summary.y, summary.width, summary.height);
+    this.makeLabel("已收集品级 " + collectedVariants + "/" + totalVariants + " · 25 件场景器物", summary.x, summary.y, 24, UI_COLOR.text, summary.width - 24, 32);
+    const tabs = p05ScreenRect(P17_CODEX_LAYOUT.tabs);
+    this.makeButton("器物", -96, tabs.y, 176, tabs.height, () => { this.codexTab = "wares"; this.renderCodex(); }, this.codexTab === "wares", PIXEL_FONT.body, false, undefined, undefined, "compact", "md", true);
+    this.makeButton("套装奖励", 96, tabs.y, 176, tabs.height, () => { this.codexTab = "sets"; this.renderCodex(); }, this.codexTab === "sets", PIXEL_FONT.body, false, undefined, undefined, "compact", "md", true);
+    if (this.codexTab === "wares") {
+      this.codexEntries.forEach((entry, index) => {
+        const grid = P17_CODEX_LAYOUT.grid;
+        const column = index % grid.columns;
+        const row = Math.floor(index / grid.columns);
+        const x = (grid.x + grid.cell / 2 + column * (grid.cell + grid.gap)) * 2 - 360;
+        const y = 640 - (grid.y + grid.cell / 2 + row * (grid.cell + grid.gap)) * 2;
+        const selected = entry.id === this.codexSelectedId;
+        const node = this.makeButton("", x, y, 112, 112, () => {
+          this.codexSelectedId = entry.id;
+          this.renderCodex();
+        }, selected, 1, !entry.seen, undefined, undefined, "card");
+        const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
+        if (baseLabel) baseLabel.node.active = false;
+        if (entry.seen && entry.assetId) this.makeAssetSprite(entry.assetId, node, 0, 16, 40, 40);
+        else if (entry.seen) {
+          const sprite = this.makeAssetSprite(entry.assetId ?? resolveCodexAssetId(entry.id), node, 0, 16, 40, 40);
+          if (!sprite.spriteFrame) this.makeLabel("器", 0, 16, 24, UI_COLOR.muted, 48, 40);
+        }
+        const name = this.makeLabel(entry.seen ? entry.name : "未发现", 0, -24, 24, entry.seen ? UI_COLOR.text : UI_COLOR.muted, 104, 32);
+        name.node.parent = node; name.node.setPosition(0, -24, 0);
       });
-      this.makeLabel("完成场景订单并击破核心后计入收集。", 0, -165, 16, UI_COLOR.muted, 600, 24);
+      const selected = this.codexEntries.find((entry) => entry.id === this.codexSelectedId) ?? this.codexEntries[0];
+      if (selected) {
+        const detail = p05ScreenRect(P17_CODEX_LAYOUT.detail);
+        this.makePanel(this.uiRoot, detail.x, detail.y, detail.width, detail.height);
+        if (!selected.seen) this.makeLabel("？", -220, detail.y + 24, 52, UI_COLOR.muted, 120, 90);
+        else if (selected.assetId) this.makeAssetSprite(selected.assetId, this.uiRoot, -220, detail.y + 24, DISPLAY_SIZE_SPEC.pages.P17.ware, DISPLAY_SIZE_SPEC.pages.P17.ware);
+        else this.drawWareGlyph(selected.itemId ?? selected.wareId ?? selected.id, -220, detail.y + 24, DISPLAY_SIZE_SPEC.pages.P17.ware);
+        const title = this.makeLabel(selected.seen ? selected.name : "未发现", 40, detail.y + 116, PIXEL_FONT.body, UI_COLOR.text, 360, 32);
+        title.horizontalAlign = Label.HorizontalAlign.LEFT;
+        const status = this.makeLabel(!selected.seen ? "尚未发现 · 暂无收集记录" : selected.collected ? "已收集 · 成功交付过" : "已发现 · 尚未成功交付", 40, detail.y + 76, PIXEL_FONT.body, UI_COLOR.text, 360, 32);
+        status.horizontalAlign = Label.HorizontalAlign.LEFT;
+        const rarity = this.makeLabel(selected.highestRarity ? "最高稀有度：" + RARITY_NAMES[selected.highestRarity] : "最高稀有度：暂无", 40, detail.y + 36, 24, UI_COLOR.muted, 360, 32);
+        rarity.horizontalAlign = Label.HorizontalAlign.LEFT;
+        const rarities: DailyOrderView["rarity"][] = ["normal", "fine", "rare", "epic", "mythic"];
+        rarities.forEach((itemRarity, index) => {
+          const progress = selected.rarities[itemRarity];
+          const x = -110 + index * 72;
+          const slot = new Node("CodexRarity:" + itemRarity);
+          slot.parent = this.uiRoot;
+          slot.setPosition(x, detail.y, 0);
+          slot.addComponent(UITransform).contentSize = new Size(48, 48);
+          this.makeRarityBadge(slot, itemRarity, 0, 0, 40, false, progress && progress.clears > 0 ? 1 : 0.28);
+          this.makeLabel(RARITY_NAMES[itemRarity], x, detail.y - 36, 24, UI_COLOR.text, 68, 32);
+          this.makeLabel(progress ? "成" + progress.clears + " 败" + progress.fails : "0/0", x, detail.y - 72, 24, UI_COLOR.muted, 68, 32);
+        });
+        this.makeLabel("完成场景订单并击破核心后计入收集。", 0, detail.y - 116, PIXEL_FONT.body, UI_COLOR.muted, 600, 32);
+      }
+    } else {
+      this.codexSets.slice(0, 3).forEach((set, index) => {
+        const rect = p05ScreenRect({ x: P17_CODEX_LAYOUT.sets.x, y: P17_CODEX_LAYOUT.sets.y + index * P17_CODEX_LAYOUT.sets.stepY, width: P17_CODEX_LAYOUT.sets.width, height: P17_CODEX_LAYOUT.sets.height });
+        const node = this.makeButton("", rect.x, rect.y, rect.width, rect.height, () => {
+          if (set.unlocked && SET_SKIN_IDS[set.id]) this.command({ type: "SELECT_SKIN", skinId: SET_SKIN_IDS[set.id] });
+        }, set.unlocked, 1, false, undefined, set.unlocked ? "v05.ui.v3.ticket.selected" : "v05.ui.v3.ticket.normal", "button");
+        const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
+        if (baseLabel) baseLabel.node.active = false;
+        const title = this.makeLabel(set.name + "  " + set.current + "/" + set.target, 0, 0, 24, UI_COLOR.text, 520, 32);
+        title.node.parent = node; title.node.setPosition(-16, 28, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
+        const reward = this.makeLabel("奖励：" + set.reward, 0, 0, 24, UI_COLOR.text, 520, 32);
+        reward.node.parent = node; reward.node.setPosition(-16, -4, 0); reward.horizontalAlign = Label.HorizontalAlign.LEFT;
+        const detail = this.makeLabel(set.missing.length > 0 ? "还差：" + set.missing.join("、") : "条件已完成", 0, 0, 24, UI_COLOR.text, 520, 32);
+        detail.node.parent = node; detail.node.setPosition(-16, -36, 0); detail.horizontalAlign = Label.HorizontalAlign.LEFT;
+      });
+      const appearance = p05ScreenRect(P17_CODEX_LAYOUT.appearance);
+      this.makePanel(this.uiRoot, appearance.x, appearance.y, appearance.width, appearance.height);
+      this.makeLabel("当前外观：" + skinName(this.codexSelectedSkin), 0, appearance.y + 48, 24, UI_COLOR.text, 520, 32);
+      const skinAsset = B15_SKIN_ASSETS[this.codexSelectedSkin];
+      if (skinAsset) this.makeAssetSprite(skinAsset, this.uiRoot, 180, appearance.y + 48, 72, 72);
+      if (this.codexEquipmentLabel) this.makeLabel(this.codexEquipmentLabel, 0, appearance.y - 24, 24, UI_COLOR.muted, 520, 32);
     }
-    this.makeLabel("套装奖励", 0, -215, 24, UI_COLOR.warning, 600, 32);
-    this.codexSets.slice(0, 3).forEach((set, index) => {
-      const y = -270 - index * 82;
-      const node = this.makeButton("", 0, y, 640, 72, () => {
-        if (set.unlocked && SET_SKIN_IDS[set.id]) this.command({ type: "SELECT_SKIN", skinId: SET_SKIN_IDS[set.id] });
-      }, set.unlocked, 1, false, undefined, undefined, "card");
-      const baseLabel = node.getChildByName("ButtonLabel")?.getComponent(Label);
-      if (baseLabel) baseLabel.node.active = false;
-      const title = this.makeLabel(set.name + "  " + set.current + "/" + set.target, -180, 18, 19, UI_COLOR.warning, 420, 26);
-      title.node.parent = node; title.node.setPosition(-90, 18, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
-      const reward = this.makeLabel("奖励：" + set.reward, 190, 18, 17, UI_COLOR.text, 220, 24);
-      reward.node.parent = node; reward.node.setPosition(190, 18, 0); reward.horizontalAlign = Label.HorizontalAlign.RIGHT;
-      const detail = this.makeLabel(set.missing.length > 0 ? "还差：" + set.missing.join("、") : "条件已完成", 0, -16, 16, UI_COLOR.muted, 600, 22);
-      detail.node.parent = node; detail.node.setPosition(0, -16, 0);
-    });
-    this.makeLabel("当前外观：" + skinName(this.codexSelectedSkin), 0, -500, 17, UI_COLOR.muted);
-    const skinAsset = B15_SKIN_ASSETS[this.codexSelectedSkin];
-    if (skinAsset) this.makeAssetSprite(skinAsset, this.uiRoot, 250, -500, 72, 72);
-    if (this.codexEquipmentLabel) this.makeLabel(this.codexEquipmentLabel, 0, -530, 16, UI_COLOR.muted, 650, 24);
-    this.makeButton(MVP_TEXT["sys.codex.back"], 0, -580, 420, 80, () => this.codexOnBack ? this.codexOnBack() : this.command({ type: "BACK_TO_SHOP" }), true, 22, false, "v05.ui.icon.back");
   }
 
   showError(message: string): void {
@@ -1862,16 +2618,11 @@ export class GrayboxView {
     for (const drop of renderState.drops) {
       seenDrops.add(drop.id);
       const style = DROP_STYLE[drop.type];
-      const aura = this.dynamicSprite(this.dropAuraSprites, drop.id, "v05.fx.dropRing");
-      if (!aura || !this.applySpriteState(aura, this.assets.getSprite("v05.fx.dropRing"), drop.x, drop.y, 70, 70, 0.85)) this.drawDropAura(drop, style.color);
-      const id = B11_DROP_ASSETS[drop.type];
-      const sprite = this.dynamicSprite(this.dropSprites, drop.id, id);
-      if (!this.setAssetSprite(sprite, id, drop.x, drop.y, 52, 52)) this.drawDrop(drop);
-      else if (sprite) this.setSpriteTint(sprite, style.color);
+      this.drawDropAura(drop, style.color);
+      this.drawDrop(drop);
     }
     this.pruneDynamicSprites(this.dropSprites, seenDrops);
     this.pruneDynamicSprites(this.dropAuraSprites, seenDrops);
-    this.drawHudBars(snapshot);
     if (this.visualTime - this.lastHudUpdateTime >= 0.1) {
       this.lastHudUpdateTime = this.visualTime;
       this.updateHud(snapshot);
@@ -1913,35 +2664,14 @@ export class GrayboxView {
 
   private drawV05Brick(brick: GrayboxRenderBrick, snapshot: SimulationSnapshot): void {
     const revealAlpha = this.brickRevealAlpha(snapshot);
-    const assetId = B12_BRICK_ASSETS[brick.type];
-    const sprite = this.dynamicSprite(this.brickSprites, brick.id, assetId, this.brickSpritePool);
-    const spriteSize = Math.min(brick.width, brick.height);
-    const flash = this.brickFlashes.get(brick.id) ?? 0;
-    if (flash > 0) this.applySpriteState(this.hitSparkSprite, this.assets.getSprite("v05.fx.hit"), brick.x, brick.y, 48, 48, Math.min(1, flash / 0.11));
-    if (sprite && this.applySpriteState(sprite, this.assets.getSprite(assetId), brick.x, brick.y, spriteSize, spriteSize, revealAlpha)) return;
     this.drawBrickBacking(brick, revealAlpha);
     this.drawBrick(brick, revealAlpha);
   }
 
   private drawV05Core(core: GrayboxRenderBrick | null, snapshot: { coreHp?: number; coreMaxHp?: number; coreDefeated?: boolean }): void {
-    if (!core) { if (this.coreSprite) this.coreSprite.node.active = false; this.overdriveSprite.node.active = false; return; }
-    const frame = this.assets.getSprite("v05.combat.core") ?? this.assets.getSprite("v05.core.furnace");
-    if (!this.coreSprite) this.coreSprite = this.makeAssetSprite("v05.combat.core", this.graphicsNode, 0, 0, 1, 1);
-    if (frame) {
-      const pulse = 1 + Math.sin(this.visualTime * 3.2) * 0.025;
-      const size = 92 * pulse;
-      this.coreSprite.node.active = true;
-      this.coreSprite.node.setPosition(core.x, core.y, 0);
-      const transform = this.coreSprite.node.getComponent(UITransform);
-      if (transform) transform.contentSize = new Size(size, size);
-      this.coreSprite.spriteFrame = frame;
-      this.coreSprite.color = new Color(255, 255, 255, snapshot.coreDefeated ? 120 : 255);
-      if (this.overdriveActive) this.applySpriteState(this.overdriveSprite, this.assets.getSprite("v05.fx.overdrive"), core.x, core.y, 170, 170, 0.55);
-      else this.overdriveSprite.node.active = false;
-      return;
-    }
     if (this.coreSprite) this.coreSprite.node.active = false;
-    drawPixelCore(this.graphics, core.x, core.y, 38, this.visualTime, Boolean(snapshot.coreDefeated));
+    this.overdriveSprite.node.active = false;
+    if (core) drawPixelCore(this.graphics, core.x, core.y, 38, this.visualTime, Boolean(snapshot.coreDefeated));
   }
 
   private dynamicAnimationSprite<K extends string | number>(map: Map<K, Sprite>, key: K, group: string, pool?: Sprite[]): Sprite | null {
@@ -1985,30 +2715,32 @@ export class GrayboxView {
 
   private drawBrickBacking(brick: GrayboxRenderBrick, revealAlpha: number): void {
     const g = this.graphics;
-    const x = brick.x - brick.width / 2 - 1;
-    const y = brick.y - brick.height / 2 - 1;
+    const { displayWidth, displayHeight } = DISPLAY_SIZE_SPEC.brick;
+    const x = brick.x - displayWidth / 2 - 1;
+    const y = brick.y - displayHeight / 2 - 1;
     g.fillColor = new Color(11, 26, 34, Math.round(170 * revealAlpha));
-    g.fillRect(x, y, brick.width + 2, brick.height + 2);
+    g.fillRect(x, y, displayWidth + 2, displayHeight + 2);
   }
 
   private drawBrick(brick: GrayboxRenderBrick, revealAlpha: number): void {
     const g = this.graphics;
     const source = BRICK_COLORS[brick.type];
     const palette = revealAlpha < 1 ? { top: withAlpha(source.top, revealAlpha), body: withAlpha(source.body, revealAlpha), edge: withAlpha(source.edge, revealAlpha) } : source;
-    const x = brick.x - brick.width / 2;
-    const y = brick.y - brick.height / 2;
-    const bevel = Math.max(2, Math.min(5, brick.height * 0.22));
-    g.fillColor = palette.edge; g.fillRect(x, y, brick.width, brick.height);
-    g.fillColor = palette.body; g.fillRect(x + 1, y + 1, brick.width - 2, brick.height - 2);
-    g.fillColor = palette.top; g.fillRect(x + 2, y + brick.height - bevel, brick.width - 4, bevel - 1);
+    const { displayWidth, displayHeight } = DISPLAY_SIZE_SPEC.brick;
+    const x = brick.x - displayWidth / 2;
+    const y = brick.y - displayHeight / 2;
+    const bevel = Math.max(2, Math.min(5, displayHeight * 0.22));
+    g.fillColor = palette.edge; g.fillRect(x, y, displayWidth, displayHeight);
+    g.fillColor = palette.body; g.fillRect(x + 1, y + 1, displayWidth - 2, displayHeight - 2);
+    g.fillColor = palette.top; g.fillRect(x + 2, y + displayHeight - bevel, displayWidth - 4, bevel - 1);
     if (revealAlpha < 1) {
       g.strokeColor = withAlpha(colorFromHex(COMBAT_PALETTE.ballRing), 0.8); g.lineWidth = 2;
-      g.roundRect(x - 1, y - 1, brick.width + 2, brick.height + 2, 3); g.stroke();
+      g.roundRect(x - 1, y - 1, displayWidth + 2, displayHeight + 2, 3); g.stroke();
     }
     const flash = this.brickFlashes.get(brick.id) ?? 0;
     if (flash > 0) {
       g.fillColor = new Color(255, 255, 246, Math.round(255 * this.feedbackPreset.brickFlashAlpha * flash / 0.11 * revealAlpha));
-      g.fillRect(x + 1, y + 1, brick.width - 2, brick.height - 2);
+      g.fillRect(x + 1, y + 1, displayWidth - 2, displayHeight - 2);
     }
     if ((brick.type === "heavy" || brick.type === "core") && brick.hp < brick.maxHp) this.drawCracks(brick, x, y);
     if (brick.type === "heavy") {
@@ -2023,7 +2755,7 @@ export class GrayboxView {
       g.moveTo(brick.x - 6, brick.y - 3); g.lineTo(brick.x, brick.y + 3); g.lineTo(brick.x + 6, brick.y - 3); g.stroke();
     } else if (brick.type === "shield") {
       g.strokeColor = withAlpha(palette.top, 0.9); g.lineWidth = 2;
-      g.circle(brick.x, brick.y, Math.min(brick.width, brick.height) * 0.23); g.stroke();
+      g.circle(brick.x, brick.y, displayHeight * 0.23); g.stroke();
     } else if (brick.type === "core") {
       g.strokeColor = palette.top; g.lineWidth = 2.5; g.circle(brick.x, brick.y, 8); g.stroke();
     }
@@ -2053,24 +2785,11 @@ export class GrayboxView {
     const displayY = state.paddleY - (brassCenterFromBottom - 0.5) * displayHeight;
     if (this.paddleSprite) this.paddleSprite.node.angle = 0;
     if (skinned) {
-      const skinAsset = B18_SKIN_ASSETS[skinId ?? ""] ?? "v05.paddle.skin.ember-rune";
+      const skinAsset = skinId === "undying-heart" ? "v05.skin.heart" : skinId === "liquid-gold" ? "v05.skin.gold" : "v05.skin.ember";
       const skinFrame = this.assets.getSprite(skinAsset);
       if (skinFrame) {
         if (!this.paddleSprite) this.paddleSprite = this.makeAssetSprite(skinAsset, this.graphicsNode, 0, 0, 1, 1);
         if (this.applySpriteState(this.paddleSprite, skinFrame, state.paddleX, displayY, displayWidth, displayHeight, 1)) {
-          this.setSpriteTint(this.paddleSprite, equipmentColor(itemId, new Color(255, 255, 255)));
-          this.drawPaddleStatus(state, shieldCharges);
-          return;
-        }
-      }
-    }
-    if (!skinned) {
-      const defaultAsset = itemId ? B18_PADDLE_ASSETS[itemId] ?? "v05.paddle.wooden-tongs" : "v05.paddle.wooden-tongs";
-      const defaultFrame = this.assets.getSprite(defaultAsset);
-      if (defaultFrame) {
-        if (!this.paddleSprite) this.paddleSprite = this.makeAssetSprite(defaultAsset, this.graphicsNode, 0, 0, 1, 1);
-        this.paddleSprite.node.angle = -90;
-        if (this.applySpriteState(this.paddleSprite, defaultFrame, state.paddleX, displayY, displayHeight, displayWidth, 1)) {
           this.setSpriteTint(this.paddleSprite, equipmentColor(itemId, new Color(255, 255, 255)));
           this.drawPaddleStatus(state, shieldCharges);
           return;
@@ -2133,25 +2852,14 @@ export class GrayboxView {
   }
 
   private drawBall(ball: GrayboxRenderBall, hot: boolean, itemId?: string | null): void {
-    const assetId = itemId ? B17_BALL_ASSETS[itemId] ?? "v05.ball.ember" : "v05.ball.ember";
-    const size = VISUAL_BALL_RADIUS * (hot ? 3.2 : 2.8);
-    if (itemId) {
-      const aura = this.dynamicSprite(this.ballAuraSprites, ball.id, "v05.fx.ball-trail-aura");
-      if (aura) this.applySpriteState(aura, this.assets.getSprite("v05.fx.ball-trail-aura"), ball.x, ball.y, size * 1.7, size * 1.7, 0.55);
-    }
-    const sprite = this.dynamicSprite(this.ballSprites, ball.id, assetId);
-    if (sprite && this.applySpriteState(sprite, this.assets.getSprite(assetId), ball.x, ball.y, size, size, 1)) {
-      this.setSpriteTint(sprite, hot ? new Color(255, 246, 214) : equipmentColor(itemId, new Color(255, 255, 255)));
-      return;
-    }
     const ring = hot
       ? colorFromHex(COMBAT_PALETTE.ballHotRing)
       : equipmentColor(itemId, colorFromHex(COMBAT_PALETTE.ballRing));
-    drawPixelBall(this.graphics, ball.x, ball.y, VISUAL_BALL_RADIUS, hot, COMBAT_PALETTE.ballRing);
+    drawPixelBall(this.graphics, ball.x, ball.y, COMBAT_BALL_VISUAL_RADIUS, hot, COMBAT_PALETTE.ballRing);
     if (!hot && itemId) {
       this.graphics.strokeColor = ring;
       this.graphics.lineWidth = 2;
-      this.graphics.circle(ball.x, ball.y, VISUAL_BALL_RADIUS + 6);
+      this.graphics.circle(ball.x, ball.y, COMBAT_BALL_VISUAL_RADIUS + 6);
       this.graphics.stroke();
     }
   }
@@ -2246,38 +2954,47 @@ export class GrayboxView {
     }
   }
 
-  private drawHudBars(snapshot: SimulationSnapshot): void {
-    if (this.hudHeatSprite) this.hudHeatSprite.node.active = true;
-    if (this.hudCoreSprite) this.hudCoreSprite.node.active = true;
-    const heat = this.overdriveActive ? 1 : clamp01((Number.isFinite(snapshot.heat) ? snapshot.heat : 0) / 100);
-    drawPixelProgress(this.graphics, 500, 10, heat, this.overdriveActive ? SEMANTIC_COLOR["fx.overdrive"] : SEMANTIC_COLOR["state.warning"], 0, 492);
-    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number };
-    const progress = v.coreMaxHp ? clamp01(1 - (v.coreHp ?? 0) / v.coreMaxHp) : clamp01(snapshot.progress);
-    drawPixelProgress(this.graphics, 500, 8, progress, SEMANTIC_COLOR["state.success"], 0, 478);
-  }
-
   private ensureHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length >= 3) return;
-    const panel = new Node("CombatHud");
-    panel.parent = this.uiRoot;
-    panel.setPosition(0, 525, 0);
-    panel.addComponent(UITransform).contentSize = new Size(560, 110);
-    this.makeOptionalAssetSprite("v05.ui.panel.combat-hud", panel, 0, 0, 560, 110);
-    const g = panel.addComponent(Graphics);
-    drawPixelPanel(g, 560, 110, { tone: "panel", shadow: false });
+    if (this.hudLabels.length >= 7) return;
+    const layout = BATTLE_HUD_LAYOUT;
+    const strip = new Node("CombatHud");
+    strip.parent = this.uiRoot;
+    strip.setPosition(0, layout.centerY, 0);
+    strip.addComponent(UITransform).contentSize = new Size(layout.width, layout.height);
+    const g = strip.addComponent(Graphics);
+    const left = -layout.width / 2;
+    const bottom = -layout.height / 2;
+    g.fillColor = pixelColor(V3_SEMANTIC_COLOR["v3.fx.shadow"], 210);
+    g.rect(left + 4, bottom - 4, layout.width, layout.height); g.fill();
+    g.fillColor = pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDeepest"], 246);
+    g.rect(left, bottom, layout.width, layout.height); g.fill();
+    g.fillColor = pixelColor(V3_SEMANTIC_COLOR["v3.action.primary"]);
+    g.rect(left + 4, layout.height / 2 - 5, layout.width - 8, 3); g.fill();
+    g.fillColor = pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDark"]);
+    g.rect(left + 4, layout.height / 2 - 11, layout.width - 8, 2); g.fill();
+    for (const x of layout.separatorXs) {
+      g.fillColor = pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDark"]);
+      g.rect(x - 1, bottom + 10, 2, layout.height - 22); g.fill();
+    }
+    g.strokeColor = pixelColor(V3_SEMANTIC_COLOR["v3.frame.wood"]);
+    g.lineWidth = 2;
+    g.rect(left + 1, bottom + 1, layout.width - 2, layout.height - 2); g.stroke();
     this.hudLabels = [
-      this.makeLabel("", 0, 552, 20, UI_COLOR.warning, 520, 30),
-      this.makeLabel("", 0, 523, 17, UI_COLOR.text, 520, 26),
-      this.makeLabel("", 0, 497, 16, UI_COLOR.muted, 520, 24),
+      this.makeLabel(MVP_TEXT["sys.hud.timeLeft"], layout.timeX, layout.timeCaptionY, layout.captionFont, HUD_MUTED_COLOR, 180, 22),
+      this.makeLabel("", layout.timeX, layout.timeValueY, layout.timeValueFont, UI_COLOR.warning, 184, 46),
+      this.makeLabel(MVP_TEXT["sys.hud.livesLeft"], layout.livesX, layout.livesCaptionY, layout.captionFont, HUD_MUTED_COLOR, 120, 22),
+      this.makeLabel("", layout.livesX, layout.livesValueY, layout.livesValueFont, HUD_TEXT_COLOR, 124, 32),
+      this.makeLabel(MVP_TEXT["sys.hud.winEither"], layout.goalsX, layout.goalCaptionY, layout.captionFont, HUD_MUTED_COLOR, 224, 22),
+      this.makeLabel("", layout.goalsX, layout.brickGoalY, layout.goalFont, HUD_TEXT_COLOR, 224, 28),
+      this.makeLabel("", layout.goalsX, layout.coreGoalY, layout.goalFont, HUD_TEXT_COLOR, 224, 28),
     ];
-    this.hudHeatSprite = this.makeOptionalAssetSprite("v05.ui.hud.heat", this.uiRoot, 0, 492, 500, 10, 0.35);
-    this.hudCoreSprite = this.makeOptionalAssetSprite("v05.ui.hud.core-hp", this.uiRoot, 0, 478, 500, 8, 0.35);
-    this.hudHintLabel = this.makeLabel(MVP_TEXT["sys.round.controlsHint"], 0, -395, 18, UI_COLOR.muted);
-    this.hudTutorialSprite = this.makeOptionalAssetSprite("v05.ui.hud.tutorial", this.uiRoot, 0, -345, 620, 30, 0.9);
+    // The controls hint sits below the brick field, without a text box, so it never covers play space.
+    this.hudHintLabel = this.makeLabel(MVP_TEXT["sys.round.controlsHint"], 0, layout.hintY, layout.hintFont, HUD_MUTED_COLOR, layout.hintWidth, 24);
+    this.hudTutorialSprite = this.makeOptionalAssetSprite("v05.ui.user.order-original.panel.compact", this.uiRoot, 0, -345, 620, 30, 0.9);
     this.tutorialHintLabel = this.makeLabel("", 0, -345, 18, UI_COLOR.warning, 620, 30);
     this.tutorialHintLabel.node.active = false;
     if (this.hudTutorialSprite) this.hudTutorialSprite.node.active = false;
-    this.makeButton(MVP_TEXT["sys.pause.button"], 220, 525, 72, 64, () => this.command({ type: "TOGGLE_PAUSE" }), false, 18, false, undefined, undefined, "card");
+    this.makeRoundIconButton("pause", layout.pauseX, layout.pauseY, layout.pauseSize, () => this.command({ type: "TOGGLE_PAUSE" }));
     this.updateHud(snapshot);
     this.lastHudUpdateTime = this.visualTime;
   }
@@ -2289,34 +3006,48 @@ export class GrayboxView {
   }
 
   private updateHud(snapshot: SimulationSnapshot): void {
-    if (this.hudLabels.length < 3) return;
-    this.setHudText(0, formatText(MVP_TEXT["line.in.goal.01"], { ware: snapshot.orderName ?? "" }));
-    const v = snapshot as SimulationSnapshot & { coreHp?: number; coreMaxHp?: number; shieldsRemaining?: number };
-    const core = v.coreMaxHp
-      ? formatText(MVP_TEXT["sys.round.core"], { hp: v.coreHp ?? 0, max: v.coreMaxHp })
-      : MVP_TEXT["line.in.hud.fire"] + " " + "●".repeat(Math.max(0, snapshot.fireLeft)) + "○".repeat(Math.max(0, 3 - snapshot.fireLeft));
-    const shields = (v.shieldsRemaining ?? 0) > 0 ? " · " + formatText(MVP_TEXT["sys.round.shields"], { remaining: v.shieldsRemaining }) : "";
-    this.setHudText(1, core + shields);
-    const status = formatText(MVP_TEXT["sys.round.scoreCombo"], { score: snapshot.score, combo: snapshot.combo })
-      + " · " + formatText(MVP_TEXT["sys.round.time"], { seconds: Math.floor(snapshot.elapsedMs / 1000) });
-    const overdrive = snapshot.overdriveActive
-      ? " · " + formatText(MVP_TEXT["sys.hud.overdrive"], { seconds: Math.max(0, Math.ceil(snapshot.overdriveRemainingMs / 1000)) })
-      : "";
-    this.setHudText(2, status + overdrive);
-    if (this.hudHintLabel) {
-      this.hudHintLabel.node.active = snapshot.state === "RoundStart" || (snapshot.state === "Playing" && snapshot.elapsedMs < 1500);
-    }
+    if (this.hudLabels.length < 7) return;
+    const layout = BATTLE_HUD_LAYOUT;
+    const remainingMs = Math.max(0, Number.isFinite(snapshot.timeRemainingMs) ? snapshot.timeRemainingMs : 0);
+    const totalSeconds = Math.ceil(remainingMs / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const timeText = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    const fireLeft = Math.max(0, Math.min(3, Math.floor(snapshot.fireLeft)));
+    const lives = Array.from({ length: 3 }, (_, index) => index < fireLeft ? "●" : "○").join(" ");
+    const bricksRemaining = Math.max(0, snapshot.bricksRemaining);
+    const bricksTotal = Math.max(bricksRemaining, snapshot.bricksTotal ?? bricksRemaining);
+    const coreTarget = Math.max(0, snapshot.coreHitTarget ?? 0);
+    const coreHits = Math.min(coreTarget, Math.max(0, snapshot.coreHits ?? 0));
+    const urgentTime = remainingMs <= layout.urgentSeconds * 1000;
+    this.setHudText(0, MVP_TEXT["sys.hud.timeLeft"]);
+    this.setHudText(1, timeText);
+    this.setHudText(2, MVP_TEXT["sys.hud.livesLeft"]);
+    this.setHudText(3, lives);
+    this.setHudText(4, coreTarget > 0 ? MVP_TEXT["sys.hud.winEither"] : "清空全部砖块");
+    this.setHudText(5, formatText(MVP_TEXT["sys.hud.brickGoal"], { remaining: bricksRemaining, total: bricksTotal }));
+    this.setHudText(6, coreTarget > 0 ? formatText(MVP_TEXT["sys.hud.coreGoal"], { hits: coreHits, target: coreTarget }) : "");
+    this.hudLabels[0].color = urgentTime ? HUD_DANGER_COLOR : HUD_MUTED_COLOR;
+    this.hudLabels[1].color = urgentTime ? HUD_DANGER_COLOR : UI_COLOR.warning;
+    this.hudLabels[2].color = fireLeft <= 1 ? HUD_DANGER_COLOR : HUD_MUTED_COLOR;
+    this.hudLabels[3].color = fireLeft <= 1 ? HUD_DANGER_COLOR : HUD_TEXT_COLOR;
+    this.hudLabels[5].color = bricksRemaining === 0 ? HUD_SUCCESS_COLOR : HUD_TEXT_COLOR;
+    this.hudLabels[6].color = coreTarget > 0 && coreHits >= coreTarget ? HUD_SUCCESS_COLOR : HUD_TEXT_COLOR;
+    this.hudLabels[6].node.active = coreTarget > 0;
+    if (this.hudHintLabel) this.hudHintLabel.node.active = true;
   }
-
   private bossPhase(snapshot: SimulationSnapshot): number { return snapshot.bossPhase ?? 0; }
   private bossHp(snapshot: SimulationSnapshot): number { return snapshot.bossHp ?? 0; }
   private bossMaxHp(snapshot: SimulationSnapshot): number { return snapshot.bossMaxHp ?? 0; }
 
-  private beginScreen(backgroundId = "v05.bg.shop", panelAlpha = 250): void {
+  private beginScreen(backgroundId = "v05.bg.shop", panelAlpha = 250, backgroundVeil = true, uiPack: "homepage-v3" | "order-original" = "homepage-v3"): void {
     this.setPaused(false);
     this.clearUI();
     this.mode = "screen";
+    this.currentUiPack = uiPack;
+    this.backgroundContainEnabled = false;
     this.currentBackgroundId = backgroundId;
+    this.backgroundVeilEnabled = backgroundVeil;
     if (panelAlpha > 0) this.makePanel(this.uiRoot, 0, 0, 680, 1200, panelAlpha);
     this.drawBackground();
   }
@@ -2339,8 +3070,12 @@ export class GrayboxView {
     this.sceneCarousel = null;
     this.sceneCards = [];
     this.sceneCardViews = [];
+    this.sceneArrowViews = [];
     this.scenePrimaryLabel = null;
     this.sceneCarouselTargetX = null;
+    this.shopNoticeMode = false;
+    this.shopNoticeNode = null;
+    this.shopNoticeRemaining = 0;
     this.resetPressedButtons();
     this.buttons.clear();
     this.mythicGlows = [];
@@ -2375,14 +3110,10 @@ export class GrayboxView {
     const g = this.graphics;
     g.clear();
     if (this.currentBackgroundId === "v05.bg.battle") {
-      const phase = bossPhase >= 2 ? 2 : 1;
       this.backgroundSprite.node.active = false;
-      this.bossBackdropSprite.spriteFrame = this.assets.getSprite("v05.boss.bell.phase" + phase);
-      this.bossCoreSprite.spriteFrame = this.assets.getSprite("v05.boss.core.phase" + phase);
-      this.bossShieldSprite.spriteFrame = this.assets.getSprite("v05.boss.shield.phase" + phase);
-      this.bossBackdropSprite.node.active = showBoss;
-      this.bossCoreSprite.node.active = showBoss && phase >= 2;
-      this.bossShieldSprite.node.active = showBoss && phase === 1;
+      this.bossBackdropSprite.node.active = false;
+      this.bossCoreSprite.node.active = false;
+      this.bossShieldSprite.node.active = false;
       this.whitehotSprite.node.active = false;
       g.fillColor = colorFromHex(COMBAT_PALETTE.background);
       g.fillRect(-360, -640, 720, 1280);
@@ -2418,8 +3149,10 @@ export class GrayboxView {
     const whitehotActive = backgroundActive && this.overdriveActive;
     if (this.whitehotSprite.node.active !== whitehotActive) this.whitehotSprite.node.active = whitehotActive;
     if (background) {
-      g.fillColor = new Color(255, 251, 241, 58);
-      g.fillRect(-360, -640, 720, 1280);
+      if (this.backgroundVeilEnabled) {
+        g.fillColor = new Color(255, 251, 241, 58);
+        g.fillRect(-360, -640, 720, 1280);
+      }
       if (this.currentBackgroundId === "v05.bg.battle") this.drawBattleVignette();
       return;
     }
@@ -2522,13 +3255,13 @@ export class GrayboxView {
     }
   }
 
-  private spawnFloater(text: string, x: number, y: number, color: Color, fontSize: number): void {
+  private spawnFloater(text: string, x: number, y: number, color: Color, fontSize: number, drift = 58): void {
     if (this.floaters.length >= MAX_FLOATERS) {
       const oldest = this.floaters.shift();
       oldest?.label.node.removeFromParent();
     }
     const label = this.makeLabel(text, clamp01((x + 290) / 580) * 580 - 290, y, fontSize, color, 580, fontSize + 16);
-    this.floaters.push({ label, life: 0.9, maxLife: 0.9, drift: 58 });
+    this.floaters.push({ label, life: 0.9, maxLife: 0.9, drift });
   }
 
   private addShake(duration: number, strength: number): void {
@@ -2673,7 +3406,7 @@ export class GrayboxView {
     }
   }
 
-  private makeStarRating(parent: Node, count: number, total: number, x: number, y: number, size: number, color = COLOR_ACCENT, style: "standard" | "premium" = "standard"): Node {
+  private makeStarRating(parent: Node, count: number, total: number, x: number, y: number, size: number, color = COLOR_ACCENT): Node {
     const safeTotal = Math.max(1, total);
     const safeCount = Math.max(0, Math.min(safeTotal, count));
     const spacing = size * 1.12;
@@ -2682,7 +3415,7 @@ export class GrayboxView {
     node.parent = parent;
     node.setPosition(x, y, 0);
     node.addComponent(UITransform).contentSize = new Size(width, size + 8);
-    const assetIds = Array.from({ length: safeTotal }, (_, index) => "v05.ui.badge.star." + style + "." + (index < safeCount ? "filled" : "empty"));
+    const assetIds = Array.from({ length: safeTotal }, (_, index) => "v05.ui.badge.star.standard." + (index < safeCount ? "filled" : "empty"));
     if (assetIds.every((id) => Boolean(this.assets.getSprite(id)))) {
       for (let index = 0; index < safeTotal; index++) {
         const cx = -width / 2 + spacing / 2 + index * spacing;
@@ -2719,27 +3452,40 @@ export class GrayboxView {
       color,
       width,
       height,
-      overflow: height >= fontSize * 1.8 ? "wrap" : "none",
+      overflow: height >= fontSize * 1.8 ? "wrap" : "shrink",
     });
     label.font = this.assets.getFont(fontSize >= 34 ? "font.title" : "font.body");
     return label;
   }
 
-  private makeButton(text: string, x: number, y: number, width: number, height: number, onClick: () => void, accent = false, fontSize = 24, disabled = false, iconId?: string, backgroundId?: string, style: "button" | "card" = "button", size?: ButtonSize): Node {
-    height = style === "card" ? Math.max(56, height) : Math.max(MIN_BUTTON_HEIGHT, height);
+  private makeButton(text: string, x: number, y: number, width: number, height: number, onClick: () => void, accent = false, fontSize = 24, disabled = false, iconId?: string, backgroundId?: string, style: "button" | "card" | "compact" = "button", size?: ButtonSize, allowCompactHeight = false, visual?: { height?: number; offsetY?: number; shadow?: boolean }, layoutOverrides?: ButtonLayoutOverrides): Node {
+    height = style === "card" ? Math.max(56, height) : style === "compact" ? Math.max(56, height) : allowCompactHeight ? height : Math.max(MIN_BUTTON_HEIGHT, height);
+    const visualHeight = style === "card" && visual ? Math.max(40, Math.min(visual.height ?? height, height)) : height;
+    const visualOffsetY = style === "card" && visual ? visual.offsetY ?? 0 : 0;
+    const visualShadow = visual ? visual.shadow !== false : true;
     const node = new Node(style === "card" ? "PixelCardButton" : "PixelButton");
     node.parent = this.uiRoot;
     node.setPosition(new Vec3(x, y, 0));
     const ut = node.addComponent(UITransform);
     ut.contentSize = new Size(width, height);
-    const g = node.addComponent(Graphics);
-    const resolvedBackground = backgroundId ?? (accent ? "v05.ui.button.primary" : "v05.ui.button.secondary");
-    const sprite = this.makeAssetSprite(resolvedBackground, node, 0, 0, width, height);
-    const layout = resolveButtonLayout(width, height, text, fontSize, Boolean(iconId), size);
-    const iconSprite = iconId ? this.makeAssetSprite(iconId, node, layout.iconX, 0, layout.iconSize, layout.iconSize) : null;
+    let host = node;
+    if (visualHeight !== height || visualOffsetY !== 0) {
+      host = new Node("ButtonVisual");
+      host.parent = node;
+      host.setPosition(0, visualOffsetY, 0);
+      host.addComponent(UITransform).contentSize = new Size(width, visualHeight);
+    }
+    const g = host.addComponent(Graphics);
+    const compactTone: CompactControlTone | undefined = style === "compact"
+      ? (backgroundId?.startsWith("compact:") ? backgroundId.slice("compact:".length) as CompactControlTone : accent ? "accent" : "brown")
+      : undefined;
+    const resolvedBackground = style === "compact" ? "" : this.resolveUserUiAssetId(backgroundId ?? (accent ? "v05.ui.v3.button.primary" : "v05.ui.v3.button.secondary"));
+    const sprite = style === "compact" ? null : this.makeAssetSprite(resolvedBackground, host, 0, 0, width, visualHeight);
+    const layout = resolveButtonLayout(width, visualHeight, text, fontSize, Boolean(iconId), size, layoutOverrides);
+    const iconSprite = iconId ? this.makeAssetSprite(iconId, host, layout.iconX, 0, layout.iconSize, layout.iconSize) : null;
     const labelNode = new Node("ButtonLabel");
-    labelNode.parent = node;
-    labelNode.addComponent(UITransform).contentSize = new Size(layout.labelWidth, height - 12);
+    labelNode.parent = host;
+    labelNode.addComponent(UITransform).contentSize = new Size(layout.labelWidth, visualHeight - 12);
     labelNode.setPosition(layout.labelX, 0, 0);
     const label = labelNode.addComponent(Label);
     label.string = text;
@@ -2748,9 +3494,9 @@ export class GrayboxView {
     label.color = disabled ? UI_COLOR.muted : UI_COLOR.text;
     label.horizontalAlign = iconId ? Label.HorizontalAlign.LEFT : Label.HorizontalAlign.CENTER;
     label.verticalAlign = Label.VerticalAlign.CENTER;
-    label.overflow = Label.Overflow.NONE;
-    label.font = this.assets.getFont(fontSize >= 34 ? "font.title" : "font.body");
-    const button: PressableButton = { node, backgroundId: resolvedBackground, sprite, icon: iconSprite, label, width, height, accent, disabled, pressed: false, pointerId: null, style };
+    label.overflow = Label.Overflow.SHRINK;
+    label.font = this.assets.getFont("font.button");
+    const button: PressableButton = { node, visual: host, backgroundId: resolvedBackground, sprite, icon: iconSprite, label, width, height, visualHeight, visualShadow, accent, disabled, pressed: false, pointerId: null, style, compactTone };
     this.buttons.set(node, button);
     this.paintButton(button);
     if (!disabled) {
@@ -2775,30 +3521,49 @@ export class GrayboxView {
   }
 
   private paintButton(button: PressableButton): void {
-    const g = button.node.getComponent(Graphics);
+    const g = button.visual.getComponent(Graphics);
     if (!g) return;
-    const { width, height, disabled, accent, pressed, sprite, icon, style } = button;
-    if (icon) icon.color = disabled ? UI_COLOR.muted : accent ? UI_COLOR.primaryText : UI_COLOR.text;
+    const { width, visualHeight, visualShadow, disabled, accent, pressed, sprite, icon, style, compactTone } = button;
     const stateId = this.buttonStateId(button.backgroundId, pressed, disabled);
     const stateFrame = this.assets.getSprite(stateId) ?? this.assets.getSprite(button.backgroundId);
-    const useSprite = style !== "card" && Boolean(stateFrame);
+    const useSprite = style === "button" && Boolean(stateFrame) && Boolean(this.assets.getUiSliceInsets(stateId) ?? this.assets.getUiSliceInsets(button.backgroundId));
+    const paperBackedButton = style === "button" && (button.backgroundId.includes(".ticket.") || button.backgroundId.includes(".panel."));
+    if (icon) {
+      icon.color = disabled
+        ? UI_COLOR.muted
+        : style === "compact"
+          ? compactTone === "paper" ? new Color(255, 255, 255, 255) : UI_COLOR.primaryText
+          : style === "button" && useSprite
+            ? paperBackedButton ? new Color(255, 255, 255, 255) : UI_COLOR.primaryText
+            : new Color(255, 255, 255, 255);
+    }
     if (sprite) {
       sprite.node.active = useSprite;
-      if (useSprite) this.applySpriteState(sprite, stateFrame, 0, 0, width, height, 1);
+      if (useSprite) this.applySpriteState(sprite, stateFrame, 0, 0, width, visualHeight, 1);
     }
     g.clear();
-    if (style === "card") {
-      drawPixelCard(g, width, height, accent, disabled);
+    if (style === "compact") {
+      drawCompactFrame(g, width, visualHeight, compactTone ?? (accent ? "accent" : "brown"), pressed);
+    } else if (style === "card") {
+      drawPixelCard(g, width, visualHeight, accent, disabled, visualShadow);
     } else if (!useSprite) {
       const tone: PixelTone = disabled ? "disabled" : accent ? "primary" : "secondary";
-      drawPixelButton(g, width, height, { tone, pressed, disabled, selected: accent });
+      drawPixelButton(g, width, visualHeight, { tone, pressed, disabled, selected: accent });
     }
-    button.label.color = button.disabled ? UI_COLOR.muted : button.style === "card" ? UI_COLOR.text : button.accent ? UI_COLOR.primaryText : UI_COLOR.text;
+    button.label.color = button.disabled
+      ? button.style === "card" ? UI_COLOR.text : UI_COLOR.muted
+      : button.style === "card"
+        ? UI_COLOR.text
+        : button.style === "compact"
+          ? compactTone === "paper" ? UI_COLOR.text : UI_COLOR.primaryText
+          : useSprite
+            ? paperBackedButton ? UI_COLOR.text : UI_COLOR.primaryText
+            : button.accent ? UI_COLOR.primaryText : UI_COLOR.text;
     button.label.node.setPosition(button.label.node.position.x, pressed ? -2 : 0, 0);
   }
 
   private buttonStateId(id: string, pressed: boolean, disabled: boolean): string {
-    if (id.startsWith("v05.ui.button.")) {
+    if (id.includes(".button.")) {
       if (disabled) return id + ".disabled";
       if (pressed) return id + ".pressed";
       return id;
@@ -2850,7 +3615,7 @@ export class GrayboxView {
     this.lastPointerX = x;
     if (this.mode === "scene-hub") {
       this.sceneSwipeDelta += deltaX;
-      if (this.sceneCarousel) this.sceneCarousel.setPosition(-this.sceneFocusIndex * this.sceneCardSpacing + this.sceneSwipeDelta, 0, 0);
+      if (this.sceneCarousel) this.sceneCarousel.setPosition(-this.sceneFocusIndex * this.sceneCardSpacing + this.sceneSwipeDelta, p02ScreenRect(P02_HOMEPAGE_LAYOUT.card).y, 0);
       return;
     }
     if (Math.abs(deltaX) > 0.01) this.onCommand({ type: "MOVE_PADDLE_BY", deltaX: deltaX * 1.15 });
@@ -2866,8 +3631,10 @@ export class GrayboxView {
       else if (Math.abs(this.sceneSwipeDelta) < 12) {
         const x = this.toWorldX(event);
         const y = this.toWorldY(event);
+        // 翻页箭头由箭头节点自己的 TOUCH_END 驱动；这里只负责避让与卡片点击。
+        const arrowDirection = p02ArrowHit(x, y);
         const card = this.sceneCardViews[this.sceneFocusIndex];
-        if (card?.unlocked && Math.abs(x) < 250 && y > -35 && y < 415) {
+        if (arrowDirection === 0 && card?.unlocked && p02CardHit(x, y)) {
           this.command({ type: "OPEN_SCENE_ORDERS", sceneId: card.id });
         }
       }
@@ -2888,8 +3655,14 @@ export class GrayboxView {
     this.resetPressedButtons(pointerId);
   }
 
+  /** getLocation() 是物理像素；命中判定必须使用和 getVisibleSize() 同一坐标系的 UI 坐标。 */
+  private touchUiLocation(event: any): { x: number; y: number } {
+    const location = typeof event?.getUILocation === "function" ? event.getUILocation() : event?.getLocation?.();
+    return { x: Number(location?.x) || 0, y: Number(location?.y) || 0 };
+  }
+
   private toWorldX(event: any): number {
-    const location = event.getLocation();
+    const location = this.touchUiLocation(event);
     const visible = view.getVisibleSize();
     const scale = Math.min(visible.width / 720, visible.height / 1280);
     const x = (location.x - visible.width / 2) / scale;
@@ -2897,10 +3670,10 @@ export class GrayboxView {
   }
 
   private toWorldY(event: any): number {
-    const location = event.getLocation();
+    const location = this.touchUiLocation(event);
     const visible = view.getVisibleSize();
     const scale = Math.min(visible.width / 720, visible.height / 1280);
-    const y = (visible.height / 2 - location.y) / scale;
+    const y = (location.y - visible.height / 2) / scale;
     return Number.isFinite(y) ? y : 0;
   }
 }

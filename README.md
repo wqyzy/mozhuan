@@ -1,9 +1,55 @@
 # 抖音小游戏比赛项目
 
-> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.6-scene-orders active，v0.1.0-rc.27-asset-runtime-audit 全素材候选已归档。** 独立工作树 `feature/mvp-framework` 已完成 5 场景 25 单、场景轮播、失败重打、完成重玩、场景宝箱、道具装备、低噪声战斗、短引导与 25 件器物图鉴，并完成 A·精致像素视觉系统与全部 18 组素材正式适配；162 项测试、Cocos 兼容、TypeScript、Web/Release 构建、包体、35 张 Web 截图与工作区 validator 通过。Release 使用真实 AppID 且无自动化 API，主包 2.07MB、总包 14.26MB；真机矩阵、稳定性、盲测与合规待完成。
+> **2026-12-16 发布规则：** MVP 日常开发默认生成预览二维码；里程碑、比赛提交需要测试通道版本或用户明确要求时，按 [抖音预览与测试通道上传 SOP](<docs/operations/douyin-preview-upload-sop.md>) 上传。预览不等于上传，上传成功不等于提审或上线。
+
+> **2026-12-16 铺子重排、玩法说明入口与古寺取景修复（v0.1.0-rc.36-shop-guide-temple）：** 铺子页删除“声音与震动”，炉具框上移，图鉴与继续接单移到底部；首页新增“玩法说明”入口并可真实返回；古寺卡片单独上移取景，其他场景不变。定向 64/64、Web 实跑 17/17（0 报错）、全量 303/316（13 项既有失败）；抖音 Release 与包体校验通过，归档 `builds/v0.1.0-rc.36-shop-guide-temple/`。新真机预览：https://t.zijieimg.com/i4YcB1YS/ 。入口：[验证记录](<docs/validation/2026-12-16-shop-guide-temple-layout-validation.md>)、[证据目录](<docs/validation/evidence/2026-12-16-shop-guide-temple-layout/README.md>)。
+
+> **2026-12-15 P08 选炉具页重排、改炉卡对齐实测与渡口茶吊同风格素材（v0.1.0-rc.34-p08-layout-tea-lift，MVP 工作树）：** 按用户三张截图完成：① 选炉具页改为“订单框 → 开炉 → 炉具选择大框”，三者同宽对齐；默认不带炉具直接开炉，选了炉具后开炉按钮显示“开炉 · 炉具名”，选中行加铜橙描边与“已选”角标；② 改炉三/四选一卡片素材与文字各自固定成列，实跑确认为同一列；③ 渡口“茶吊”按 B09 像素器物风格重做（32/48/64/128 四档）并替换旧平面图标，与壶钩/缆环/锚链/锚钩同系列。实跑 21/21、专项 55/55、全量 293/309（16 项既有失败，与 rc.33 基线一致）；Web 与抖音 Release 重建并归档 `builds/v0.1.0-rc.34-p08-layout-tea-lift/`（2,252 文件，主包 2,119,977 B、总包 20,497,926 B，余量 473,594 B；zip 17,053,743 B，SHA-256 `793B991A…15BFAC3`）；未生成新真机预览二维码、未提交 Git。入口：[验证记录](<docs/validation/2026-12-15-p08-layout-tea-lift-validation.md>)、[证据目录](<docs/validation/evidence/2026-12-15-p08-layout-tea-lift/README.md>)、[P08 选中态截图](<docs/validation/evidence/2026-12-15-p08-layout-tea-lift/04-p08-tool-select-split-hammer.png>)。
+
+> **2026-12-16 三处界面修复已确认并上传抖音测试通道（v0.1.0-rc.35-sidebar-publish）：** 用户确认的三处修复（改炉三/四选一固定图文列、古寺订单逐单得分、首页四入口固定图文列）已随最新 Release 重新构建。首次上传被平台预检拦截——小游戏必接侧边栏复访能力；补充宿主支持检测、来源识别和设置页“去抖音首页侧边栏”入口后重新上传成功：版本 0.1.0，测试通道链接 https://t.zijieimg.com/i4Y7ePaf/ 。全量 299/312（13 项既有失败），定向 104/104，对齐与得分真实运行 35/35、侧边栏入口实跑 6/6，TypeScript、UI 规格、架构、Cocos 兼容、工作区与发布包校验通过；归档 rc.35（2,254 文件、zip 17,054,065 B，SHA-256 `BEF5ED8F…266E18A0`）。**本次是测试通道上传，不等于正式提交审核或公开上线，也未做新的真机复验。** 入口：[发布验证](<docs/validation/2026-12-16-publish-sidebar-validation.md>)、[上传回执](<docs/validation/evidence/2026-12-16-publish-alignment-fixes/upload-receipt.json>)。
+
+> **2026-12-15 P08 空态返回按钮改造：** 没有炉具时，原来的小号“去铺子”已改成与“开炉”等宽等高的“返回”，去掉图标；点击返回本场景接单页，开炉仍进入战斗。P08 专项 8/8、全量 287/300（13 项既有失败）、Web 调试构建与真实触摸验证通过；运行探针确认两个按钮均为 540×96、图标节点数 0，console error 0、exception 0。未重打抖音 Release 包、未生成新真机二维码、未提交 Git。详见 [验证记录](<docs/validation/2026-12-15-p08-return-button-validation.md>) 与 [截图证据](<docs/validation/evidence/2026-12-15-p08-return-button/p08-return-empty-full.png>)。
+
+> **2026-12-15 三档宝箱素材与订单结算“继续 / 返回首页”（v0.1.0-rc.30-scene-chests）：** 订单页原来的三个同款圆形宝箱图标，已换成青铜、白银、黄金三档各“关闭 / 打开”两张的像素宝箱，共六张并全部接入；分别对应 375 / 450 / 500 场景总分，锁定压暗、可开原色、开启后切打开图。场景订单结算（成功与失败）改为“继续 / 返回首页”：继续回到本场景订单页，可选其他订单或重玩本单，返回首页保持原行为。真实触摸实跑 12/12、专项 45/45、全量 287/300（13 项既有失败）；Web/抖音 Release 重建、TypeScript、架构、Cocos 兼容、UI 规格、发布与包体校验通过。Release 2,244 文件，主包 2,118,042 B、总包 20,631,943 B（余量 339,577 B），归档 `builds/v0.1.0-rc.30-scene-chests/` 与同名 zip；未生成新抖音原生预览二维码。详见 [验证记录](<docs/validation/2026-12-15-scene-chests-continue-validation.md>) 与 [截图证据](<docs/validation/evidence/2026-12-15-scene-chests-continue/README.md>)。
+
+> **2026-12-15 回退纯色背景并完成本次打包（v0.1.0-rc.29-combat-rework）：** 按用户要求，战斗背景已换回此前的深墨青纯色网格；25 关独立砖阵、双路线胜利与 712×96 状态栏保留。抖音小游戏 Release 已重建完成：正式 AppID `tt92ade4100cde33e202`、v05/p0 分包、自动化接口已裁剪；主包 **2,116,779 B**（限 4,194,304），总包 **20,612,047 B**（限 20,971,520，余量 359,473 B），包内无夜间背景图。成品归档在 `builds/v0.1.0-rc.29-combat-rework/` 与 `builds/v0.1.0-rc.29-combat-rework.zip`（17,182,129 B，SHA-256 `FA8EE336…5682332`）；清单与校验和随包。聚焦 25/25、全量 282/295（13 项既有失败）、类型/架构/Cocos 兼容/UI 规格/工作区与发布校验通过；Web 回退后 9 张实跑截图 0 报错。未生成新的抖音原生预览二维码。详见 [验证记录](<docs/validation/2026-12-15-revert-background-release-validation.md>) 与 [证据说明](<docs/validation/evidence/2026-12-15-revert-background-package/README.md>)。
+
+> **2026-12-15 炉城夜巷战斗背景（商汤生图，已回退）：** 按要求用商汤 `sensenova-u1.6-lite` 生成 9:16 古风像素炉城夜景——青瓦飞檐、山城楼阁、烟囱、两侧木柱与纸灯笼、底部炉台炭火；处理为 720×1280、48 色暗墨青背景并接入战斗，砖阵区平均亮度 16.56/255、p95 36.28、饱和度 0.355，白球/金砖/银灰/朱橙/青绿/核心与暖木挡板对比清晰。旧纯色网格保留为缺图兜底。TypeScript/架构/Cocos 兼容/UI 规格、背景专项与聚焦测试 25/25 通过；全量 282/295（13 项既有失败）；Web 调试构建与 9 张实跑截图（console error 0、exception 0）完成，未打抖音原生包。入口：[设计](<docs/design/2026-12-15-forge-night-battle-background.md>)、[验证](<docs/validation/2026-12-15-combat-background-validation.md>)、[新旧对照](<docs/validation/evidence/2026-12-15-combat-background/before-after.png>)。
+
+> **2026-12-15 战斗关卡、胜利规则与 HUD 重做：** 25 张场景订单各用一套独立砖阵（双灯照壁、沙漏、双塔、城门、终局炉阵等），砖数 260→360、核心目标 10→21、夹灰/火眼比例与回弹砖随进度上升；胜利改为“清空全部可破坏砖块”或“击核达到约减半目标”任一达成；顶部 560×180 纸面板替换为 712×96 状态条，突出余时、余命与两条胜利进度，和砖阵保持 71 逻辑像素间距。聚焦测试 87/87、25 关自动策略 25/25 可通、TypeScript/架构/Cocos 兼容/UI 规格通过，Web 重建与 9 张实跑截图（console error 0、exception 0）完成；全量 280/293，13 项为既有素材/旧断言失败。未构建抖音原生包或新真机二维码，等待用户查看截图确认。详见 [验证记录](<docs/validation/2026-12-15-combat-rework-validation.md>)、[设计记录](<docs/design/2026-12-15-combat-layout-victory-hud.md>)与[运行证据](<docs/validation/evidence/2026-12-15-combat-rework/README.md>)。
+
+> **2026-12-15 P02 首页入口更正：** 按用户要求加回场景宝箱、炉具铺、设置三个独立入口，与唯一图鉴排成 2×2 四个等宽按钮；重玩纪录与纪录继续移除。纸点底纹、两枚新翻页箭头及点击翻页保留。P02 专项 20/20、真实触摸实跑 16/16（逐个打开四入口）、全量 121/142（21 项既有失败与基线一致）、Web/抖音 Release 重建与包体通过；等待用户看新截图确认。入口：[前后对照](<docs/validation/evidence/2026-12-15-p02-scene-hub-shortcuts/p02-before-after.png>)、[验证记录](<docs/validation/2026-12-15-p02-scene-hub-shortcuts-validation.md>)。
+
+> **2026-12-14 P02 首页三项优化：** 场景卡米纸底加入淡色像素点，左右翻页换成铜木像素圆盘箭头并接通点击（修复高 DPR 下触摸坐标错位）；首页底部只保留「图鉴」，其余重复/快捷入口从首页移除，功能仍从场景订单页与铺子进入。P02 专项 20/20、实跑 14/14、全量 121/142（21 项既有失败与基线一致）、Web/抖音 Release 重建与包体通过；等待用户看图确认。入口：[前后对照](<docs/validation/evidence/2026-12-14-p02-scene-hub-polish/p02-before-after.png>)、[验证记录](<docs/validation/2026-12-14-p02-scene-hub-polish-validation.md>)。
+
+> **2026-12-14 用户 UI 全量换肤 · A/B 类返工：** 已修复换肤后内容压线、裁切、失读、缺失本单器物与留白失衡；新增紧凑控件和深浅底文字分工，C01 与战斗遗留 L01/L02 保持未动。Web/抖音 Release 重建通过，24 张实跑截图（21 主状态＋3 补充状态）零错误；定向 103/103、TypeScript/UI 规格/发布校验/包体通过，全量 119/140 的 21 项失败与改前基线逐项一致。等待用户看图确认，入口：[对照板](<docs/validation/evidence/2026-12-14-user-ui-full/rework/before-after-key-pages.png>)、[返工验证](<docs/validation/2026-12-14-ab-ui-rework-validation.md>)。
+
+> **2026-12-14 用户 UI 素材全页面更换：** P01–P17 已按大页/订单小页分工完成接入，新增 24 个页面级资源；258/270 测试、Web/抖音 Release 构建、21 张运行截图与包体门禁通过。等待用户最终视觉确认，入口：[全页面更换验证](<docs/validation/2026-12-14-user-ui-full-rollout-validation.md>)。
+
+> **2026-12-14 用户 UI 素材两页试接入：** P01 首页第一幕使用首页大页 v3，P07 订单说明使用订单小页原版；其他页面保持现状。原始素材已归档，专项 26/26、Web 构建与两页实跑截图通过，等待用户确认后推广。入口：[两页试接入验证](<docs/validation/2026-12-14-user-ui-two-page-pilot-validation.md>)。
+
+> 状态：**《炉火不熄》furnace-fire v0.1 + game-design v0.6-scene-orders active，v0.1.0-rc.28-ui-polish 全素材与 UI 精细化候选已归档。** 独立工作树 `feature/mvp-framework` 已完成 5 场景 25 单、场景轮播、失败重打、完成重玩、场景宝箱、道具装备、低噪声战斗、短引导与 25 件器物图鉴，并完成 A·精致像素视觉系统与全部 18 组素材正式适配；第二轮 UI 修复已消除面板白块、九宫格拉丝与已登记文字遮挡。163 项测试、Cocos 兼容、TypeScript、Web/Release 构建、包体、18 张关键页面截图与工作区 validator 通过。Release 使用真实 AppID 且无自动化 API，主包 2.07MB、总包 14.19MB；真机预览：<https://t.zijieimg.com/i4FrN2f4/>。真机矩阵、稳定性、盲测与合规待完成。
+> **2026-12-14 新手首次三幕恢复：** 新玩家首次必须按顺序看完三幕且不能跳过，完成后记录已看引导并进入大厅；老玩家后续启动直接进入主页，重置存档重新进入三幕。6 个实跑动作与聚焦 17/17 通过，等待用户视觉确认。详见 [首次三幕验证](<docs/validation/evidence/2026-12-14-first-run-intro/README.md>)。
+> **2026-12-14 P02 资源栏统一：** “炉钱”和“碎片”改为共享组件，外框、图标位、文字框与字号统一，碎片图标透明留白导致的偏小已修正；0/0、12/999、123/888 三态 Web 实跑通过，等待用户视觉确认。详见 [资源栏验证](<docs/validation/evidence/2026-12-14-p02-resource-bars/README.md>)。
+> **2026-12-14 固定标题页为首页：** 用户确认启动与游戏内返回首页统一显示“炉火不熄”P01 第一幕，点击“开始营业”一键进入场景大厅；成功/失败结算均增加“返回首页”。随后按用户要求移除首页灯钩（该素材来自 2026-12-02 提交 6b55521，并非本次新增）。聚焦测试 54/54、Web/Release 构建与 7 个实跑动作通过。抖音 IDE CLI 不可用，平台编译与新真机二维码待复验。详见 [首页验证记录](<docs/validation/evidence/2026-12-14-homepage-title/README.md>)。
+> **2026-12-14 P07 订单说明页已确认：** 正文统一 24 号、返回钮 48×48、推荐打法白话、Boss 先破护盾规则；239/239 测试与 Web 构建通过。问题卡第 14、15④ 条的 P07 部分已勾选，下一步 P08 选炉具。详见 [P07 复核](<docs/validation/evidence/2026-12-13-ui-page-round-04/p07-review.md>)。
+> **2026-12-14 P08 选炉具页已确认：** 正文统一 24 号、顾客头像完整露出、返回钮 48×48、不带炉具降为次按钮；246/246 测试与 Web 构建通过。问题卡第 14、15④ 条的 P08 部分与第 32 条已勾选，下一步 P17 图鉴。详见 [P08 复核](<docs/validation/evidence/2026-12-13-ui-page-round-04/p08-review.md>)。
+> **2026-12-14 P02 大厅底部按钮已确认：** 底部四格导航文字由 24 号提升到 32 号，图标间距与左右留白统一，按钮可点高度保持 52dp；253/253 测试与 Web 构建通过。问题卡第 14 条至此全部解决。详见 [P02 复核](<docs/validation/evidence/2026-12-14-ui-page-p02-dock-buttons/p02-review.md>)。
+> **2026-12-14 P01 第一幕已确认：** 第一幕遮挡层消失，标题为金色带深色描边与火焰；第二三幕过渡层无横向分界，P02/P03 回归正常。问题卡第 34 条收口；P01 相关测试 29/29，画面运行无报错。详见 [P01 当前版本复核](<docs/validation/evidence/2026-12-14-ui-page-p01-recheck/README.md>)。
+> **2026-12-14 P04 设置页装饰素材已确认：** 第 31 条共用组件造型返工被用户否决，已整体回退；设置页弃用半块印章与变形提示背景，“设置已自动保存”改纯文字。问题卡第 35 条收口，第 31 条记为已决定不改。专项 21/21、Web 构建与运行检查通过。详见 [P04 设置页复核](<docs/validation/evidence/2026-12-14-settings-decor/README.md>)。
+> **2026-12-14 P10 战斗页已确认：** 补拍当前战斗页后，核心“20/20”、操作提示与暂停面板均正常，用户确认“确认无误”。问题卡第 7、13④ 条完成复核；第 10、18 条用户选择暂不修、保留现状。详见 [P10 当前版本复核](<docs/validation/evidence/2026-12-14-ui-next/p10-baseline/README.md>)。
+> **2026-12-14 最新抖音预览已同步：** 旧预览未包含 12-14 界面修改，已重新构建并在抖音 IDE 验证新版开场与战斗画面。新预览：<https://t.zijieimg.com/i4YjC6bV/>。详见 [最新构建与预览复核](<docs/validation/evidence/2026-12-14-ui-next/native-build/README.md>)。
+> **2026-12-13 10:40 恢复 12 月 9 日战斗版：** 用户确认 A 方向截图后，已恢复旧代码绘制砖块、核心、挡板、余火球、掉落物与深青背景；保留 HUD 和 UI 修复。218 项测试、Web/Release 与抖音 IDE 编译通过，新真机预览 <https://t.zijieimg.com/i4FtVcav/>。详见 [恢复验证](<docs/validation/2026-12-13-dec9-combat-restore.md>)。
+>
+> **2026-12-13 10:16 战斗表现回退：** 按用户要求恢复旧版挡板、砖块、背景与掉落物表现，球保持旧映射；保留 UI 面板、九宫格、核心血量与 HUD 修复。218 项测试、Web/Release 与抖音 IDE 编译通过，新真机预览 <https://t.zijieimg.com/i4Ft65HY/>。详见 [战斗回退验证](<docs/validation/2026-12-13-combat-visual-rollback.md>)。
+>
+> **2026-12-13 UI 问题卡首轮修复：** 第 1–19 项已完成首轮修复，九宫格改为真实读取元数据；字体、黑边、白板素材、P02/P05/P07/P08/P10/P17 与战斗元素已修复。219 项测试、Web/Release 构建与抖音 IDE 编译通过，新真机预览 <https://t.zijieimg.com/i4Fp7LLm/>。当前等待用户真机确认；详见 [验证记录](<docs/validation/2026-12-13-ui-issue-repair-validation.md>)。
+>
 > 目标：从零基础开始，由 AI 执行，完成一款可参加抖音小游戏比赛的可运行、可验证、可提交作品。
 >
 > **2026-12-11 清理：** 已删除 MVP 的 Chrome 临时配置、Cocos 生成缓存、Python 字节码、重复素材包和 6 个未引用茶吊文件；主项目与 MVP 合计释放 1.639 GiB。162/162 自动测试、架构、Cocos 兼容和两个工作区 validator 通过。Cocos 缓存会在下次打开编辑器或构建时重新生成。
+>
+> **2026-12-12 前端提示词库 v3（只写了文档，未改游戏）：** 用户拍板 17 页全部做到精美、方向为“图标丰富、按钮有造型”。现行界面提示词只从 [v3 主库](docs/design/furnace-city-ui-prompt-kit.md) 和 [17 张页面卡](docs/design/furnace-city-ui-prompt-pages.md) 进入（均为草案）；旧版 v1 原地归档备案。评估发现 12-11 规划之后游戏界面没有改动、批量清单与游戏实际不符、另有 13 处功能性问题，见页面卡附录 A 与主库第 12 节。换 Agent 接手时先读 [接手总述](docs/design/2026-12-12-ui-v3-agent-brief.md)。
 
 ## 当前阶段
 
@@ -100,7 +146,7 @@
 
 A 方向第一轮代码迁移与 Web 验收已完成，当前进入真机与盲测门禁：
 
-1. 用 rc.27 真机预览 <https://t.zijieimg.com/i4NTuewH/> 复核全部 18 组素材的小尺寸清晰度、层级和触摸热区；
+1. 用 rc.28 真机预览 <https://t.zijieimg.com/i4FrN2f4/> 复核全部 18 组素材的小尺寸清晰度、层级和触摸热区；
 2. 按 [最终补材账本](<docs/design/2026-12-10-asset-coverage-gaps.md>) 做一次整体补材，优先处理战斗背景、9-patch、底部坞按钮、落物语义与结算顾客情节；
 3. 完成 iOS/Android 真机矩阵、30 分钟稳定性、20 次前后台切换、性能与 5 人盲测；
 4. 补齐授权、TRAE 证据链与提交材料，比赛版优先“好玩 + 好看 + 可提交”。

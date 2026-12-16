@@ -22,14 +22,45 @@
 - build-asset-batch-gallery.py：将全部批量样张汇总为总览接触表。
 - build-b03-reference.py：生成十态按钮布局参考图。
 - build-b15-reference.py：生成图鉴五器物、两火纹与三皮肤参考图。
-- process-b04-icons.py：切片、去背景、生成 32/64/128px 图标与 Cocos `.meta`，并输出处理清单。
+- process-b04-icons.py：切片、去背景、8 连通域清洗残留白边/噪点、按最长边统一缩放到 96px 居中到 128px 画布，生成 32/64/128px 图标与 Cocos `.meta`（已有 `.meta` 保留 uuid），并输出处理清单；`coin`/`fire` 保持原文件不动（资源条运行时归一），支持 `--out-dir` 预览模式。
 - process-b05-badges.py：切片、轮廓填充/去背景、生成五档纹章、两套星级、状态签、名牌与 Cocos `.meta`，并输出处理清单和 32px 实尺寸总览。
-- process-b07-wares-tools.py：按实际对象边界切片五件核心器物、四件炉具与炼器核心，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
-- process-b08-scene-wares.py：切片提灯环、走马灯架、钟舌、磬槌、香炉、佛前灯台、锄头、镰刀、耙子与水关钩，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
-- process-b09-scene-wares.py：切线剪、花剪、手镜、发簪环、双喜镜、茶壶钩、钢索环、锚链、锚钩与器物通用器坯，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
-- process-b10-characters.py：切片崔掌柜、铁匠学徒、守寺人、阿露、童伯、织坊师傅、老侃、丁九、苏儿、柳仙子，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
+- process-b05-stars.py：重处理 B05 普通星星素材（卡片内缘框 `(60,898,474,1552)`、样张主色容差 16 漫水保留白星白色填充、剥离深色描边外侧浅色抗锯齿残留、最长边 96px 居中到 128×128 方形画布）；普通点亮星/未点亮星/星组与精品/神品别名 ID 共 6 个资源 ×32/64/128px，保留 `.meta` uuid，更新 B05 清单/总览，支持 `--out-dir` 预览。精品/神品爆闪星停用，统一沿用普通星。
+- process-b07-wares-tools.py：按实际对象边界切片五件核心器物、四件炉具与炼器核心；整张样张主色作纸色 + 边缘漫水去背景（容差 48）、8 连通域清洗噪点与细长残留、纸色空洞透明化（按种子 B-G 排除火焰/发光高光）、按 alpha 包围盒把最长边统一缩放到 96px 居中到 128px 画布；生成 32/48/64/128px 透明素材、Cocos `.meta`（已有保留 uuid）、处理清单与 32px 实尺寸总览，支持 `--out-dir` 预览模式与 `button-preview-48.png`。
+- process-b08-scene-wares.py：按卡片边框线以内 1px 的内缘矩形切片提灯环、走马灯架、钟舌、磬槌、香炉、佛前灯台、锄头、镰刀、耙子与水关钩；与 B07 同管线（样张主色去背景、丢弃圆角角块/噪点/细长残留、纸色空洞透明化、最长边统一 96px 居中 128px 画布），生成 32/48/64/128px 透明素材、Cocos `.meta`（已有保留 uuid）、处理清单与 32px 实尺寸总览，支持 `--out-dir` 预览模式与 `button-preview-48.png`。
+- process-b09-scene-wares.py：按卡片边框线以内 1px 的内缘矩形切线剪、花剪、手镜、发簪环、双喜镜、茶壶钩、钢索环、锚链、锚钩与器物通用器坯；与 B07/B08 同管线（含剪刀握孔/环孔/链环孔透明化），生成 32/48/64/128px 透明素材、Cocos `.meta`（已有保留 uuid）、处理清单与 32px 实尺寸总览，支持 `--out-dir` 预览模式与 `button-preview-48.png`。
+- process-b10-characters.py：整张 B10 样张按纸色漫水（容差 90，同时去除近白纸底与浅桃色卡片边框）+ 连通域提取崔掌柜、铁匠学徒、守寺人、阿露、童伯、织坊师傅、老侃、丁九、苏儿、柳仙子（按角色包围盒保留炉火烟点等随体部件，丢弃卡片边框碎点），按 alpha 包围盒把最长边统一缩放到 96px 居中到 128px 画布；生成 32/64/128px 透明素材、Cocos `.meta`（已有保留 uuid）、处理清单与 32px 实尺寸总览，支持 `--out-dir` 预览模式。
 - process-b12-combat.py：切片余火球、老火钳挡板、五类砖块、炼器核心、小铜钟 Boss 与 Boss 护盾，生成 32/64/128px 透明素材、Cocos `.meta`、处理清单和 32px 实尺寸总览。
 - process-b01-b06-assets.py：处理 B01/B02/B03/B06 背景、面板、按钮与 HUD 素材。
-- process-b11-b16-assets.py：处理 B11/B13/B14/B15/B16 卡牌装备、特效、结算引导、图鉴皮肤与通用界面素材。
+- process-b11-b16-assets.py：历史脚本，处理 B11/B13/B14/B15/B16 卡牌装备、特效、结算引导、图鉴皮肤与通用界面素材（其中 B11 部分已由 `process-b11-assets.py` 取代）。
+- process-b11-assets.py：按卡片边框线以内 3px 的内缘矩形处理 B11 样张（样张主色去背景、8 连通域清洗圆角角块/边框碎片/噪点、不做空洞透明化以保留亮面高光；第 9 格拆余火球组/核心/火星，第 10 格拆老火钳组/左/右），按 alpha 包围盒把最长边统一缩放到 96px 居中到 128×128 方形画布；输出 14 个逻辑素材 ×32/64/128px、Cocos `.meta`（已有保留 uuid）、保留原元数据的处理清单与总览，支持 `--out-dir` 预览模式。
 - process-b17-b18-assets.py：处理 B17/B18 余火球与挡板专项素材，并清理 B18 中文标注。
 - generate-record-icon.py：生成与 B04 同风格的独立纪录图标及三档尺寸。
+- render-ui-ninepatch.py：从锁定色板生成 v3 按钮、面板、票券、柜台等九宫格 PNG 与 sidecar。
+- import-ui-ninepatch.py：导入九宫格 PNG/JSON/meta，并生成运行时路径清单。
+- check-ui-ninepatch.py：校验 sidecar、色板、alpha 与三种尺寸下角区不变形。
+- subset-v05-fonts.py：从完整 Noto 源字体重建 p0/v05 OTF 与 Cocos TTF 子集。
+- check-font-coverage.py：检查四份字体子集覆盖全部现行文案。
+- clean-ui-whiteboards.py：清理器物白板与底板残边，保留原始备份并生成前后对照。
+- check-ui-whiteboards.py：检查问题素材无大白板、无底板边线。
+- import-v3-bricks.py：导入六种 16×11 新砖块与 Cocos 元数据。
+- generate-ware-medium-assets.py：生成订单页 48 像素器物素材，供 96 屏幕像素两倍显示。
+- fix-b08-carousel-icon.py：历史修复脚本（重裁走马灯架图标）；其职责已由 `process-b08-scene-wares.py` 的卡片内缘框 + 统一清洗管线取代，保留作记录。
+- capture-ui-round04-p07.mjs：导出 P07 普通单与 Boss 单修复前后截图及运行状态。
+- check-ui-round04-p07-tap.mjs：验证 P07 返回钮热区与「应下这单」实际点击。
+- build-ui-round04-p07-compare.py：生成 P07 普通单与 Boss 单前后对照图。
+- capture-ui-round04-p08.mjs：导出 P08 的 0/1/4 件炉具修复前后截图及运行状态。
+- check-ui-round04-p08-tap.mjs：验证 P08 选炉具、返回与开炉实际点击。
+- build-ui-round04-p08-compare.py：生成 P08 三种炉具状态的前后对照图。
+- capture-homepage-title-flow.mjs：验证固定标题首页的新老存档启动、一键进大厅、成功/失败结算返回首页，并保存截图与状态探针。
+- compare-homepage-title-baseline.py：将当前首页与已验收 P01 第一幕做背景区域像素比较，生成对照图和量化指标。
+- capture-ui-p02-resource-bars.mjs：导出 P02 炉钱/碎片资源栏 0/0、12/999、123/888 三态截图，并校验外框、图标位、字号与图标可见高度。
+- import-user-ui-pilot.py：归档用户 UI 素材并生成 P01/P07 页面级九宫格、状态图、sidecar、meta 与来源哈希。
+- capture-user-ui-pilot.mjs：实跑 P01/P07，截图正常与按压状态，验证页面级素材 ID 和点击跳转。
+- build-user-ui-pilot-compare.py：生成 P01/P07 前后对照图与图像差异指标。
+- import-user-ui-full.py：生成两套完整页面级按钮、面板、票券与木匾资源及哈希。
+- capture-user-ui-full.mjs：实跑 P01–P17 与关键浮层，校验页面素材分工并保存 21 张截图。
+- build-user-ui-full-contact-sheet.py：生成全页面运行截图接触表。
+
+- capture-first-run-intro-flow.mjs：验证新档三幕顺序、无跳过按钮、完成后进大厅、老档直达主页与重置存档重新进入三幕，并保存截图和状态探针。
+- capture-p08-return-button.mjs：验证 P08 空态“开炉 / 返回”同尺寸、无图标，真实触摸返回接单页与开炉进战斗，并导出截图和节点探针证据。
+- capture-shop-guide-temple-layout.mjs：验证铺子重排、首页玩法说明真实点击与返回、古寺独立上移取景及其他场景不变，并导出 5 张截图和节点探针证据。
