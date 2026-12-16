@@ -56,6 +56,16 @@ export interface AssetBundlePort {
   load(name: string): Promise<void>;
 }
 
+/** Douyin homepage-sidebar revisit entry. Hosts without this entry simply omit the port. */
+export interface SidebarPort {
+  /** Resolves true only when the host supports tt.navigateToScene({ scene: "sidebar" }). */
+  isAvailable(): Promise<boolean>;
+  /** True when the latest onShow launch information came from the Douyin homepage sidebar. */
+  isFromSidebar(): boolean;
+  /** Opens the Douyin homepage sidebar. Returns false on unsupported hosts. */
+  navigate(): boolean;
+}
+
 export interface PlatformPort {
   storage: StoragePort;
   assets: AssetBundlePort;
@@ -63,6 +73,7 @@ export interface PlatformPort {
   haptics: HapticsPort;
   lifecycle: LifecyclePort;
   safeArea: SafeAreaPort;
+  sidebar?: SidebarPort;
   /** Optional diagnostics for synchronous no-op degradation and storage failures. */
   getDiagnostics?(): readonly PlatformDiagnostic[];
 }

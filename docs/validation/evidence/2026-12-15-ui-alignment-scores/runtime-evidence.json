@@ -1,0 +1,1986 @@
+{
+  "generatedAt": "2026-12-16T02:55:16.181Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "results": [
+    {
+      "name": "首页有四个快捷入口，顺序固定",
+      "pass": true,
+      "actual": [
+        "炉具铺",
+        "场景宝箱",
+        "图鉴",
+        "设置"
+      ],
+      "expected": [
+        "炉具铺",
+        "场景宝箱",
+        "图鉴",
+        "设置"
+      ]
+    },
+    {
+      "name": "首页四个图标中心在同一列",
+      "pass": true,
+      "actual": [
+        -54
+      ],
+      "expected": [
+        -54
+      ]
+    },
+    {
+      "name": "首页四个图标垂直居中在同一高度",
+      "pass": true,
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "首页四个图标等大且素材已加载",
+      "pass": true,
+      "actual": [
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "首页四段文字左边界在同一列",
+      "pass": true,
+      "actual": [
+        -30
+      ],
+      "expected": [
+        -30
+      ]
+    },
+    {
+      "name": "首页四段文字垂直居中在同一高度",
+      "pass": true,
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "首页四段文字全部左对齐",
+      "pass": true,
+      "actual": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "首页四个文字字号相同",
+      "pass": true,
+      "actual": [
+        24
+      ],
+      "expected": [
+        24
+      ]
+    },
+    {
+      "name": "古寺订单页展示五张票券",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "总分与宝箱进度正确显示",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "每张票券都有得分说明",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "三单满分、两单还差 4 分",
+      "pass": true,
+      "actual": [
+        "100/100 分 · 满分",
+        "96/100 分 · 还差 4 分",
+        "100/100 分 · 满分",
+        "96/100 分 · 还差 4 分",
+        "100/100 分 · 满分"
+      ],
+      "expected": [
+        "100/100 分 · 满分",
+        "96/100 分 · 还差 4 分",
+        "100/100 分 · 满分",
+        "96/100 分 · 还差 4 分",
+        "100/100 分 · 满分"
+      ]
+    },
+    {
+      "name": "五张票券的标题、玩法、得分共用同一条左边界",
+      "pass": true,
+      "actual": [
+        -170
+      ],
+      "expected": [
+        -170
+      ]
+    },
+    {
+      "name": "五张票券三行文字纵向位置一致",
+      "pass": true,
+      "actual": [
+        32,
+        0,
+        -33
+      ],
+      "expected": [
+        32,
+        0,
+        -33
+      ]
+    },
+    {
+      "name": "满分与未满分用不同颜色区分",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "五单中的三单满分使用同一种强调色",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "五单中的两单未满分使用同一种提醒色",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "得分颜色只区分满分与未满分两类",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "订单文字与图标都在票券边界以内",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "左侧得分与右侧状态价格保留间距",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "待接单与未解锁也显示满分上限说明",
+      "pass": true,
+      "actual": [
+        "100/100 分 · 满分",
+        "92/100 分 · 还差 8 分",
+        "尚未得分 · 满分 100 分",
+        "满分 100 分 · 未解锁",
+        "满分 100 分 · 未解锁"
+      ],
+      "expected": [
+        "100/100 分 · 满分",
+        "92/100 分 · 还差 8 分",
+        "尚未得分 · 满分 100 分",
+        "满分 100 分 · 未解锁",
+        "满分 100 分 · 未解锁"
+      ]
+    },
+    {
+      "name": "混合状态所有票券仍共用同一文字列",
+      "pass": true,
+      "actual": [
+        -170
+      ],
+      "expected": [
+        -170
+      ]
+    },
+    {
+      "name": "改炉三选一显示三张卡",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "三张卡图标中心固定在同一个 x",
+      "pass": true,
+      "actual": [
+        -222
+      ],
+      "expected": [
+        -222
+      ]
+    },
+    {
+      "name": "三张卡图标垂直居中在同一高度",
+      "pass": true,
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "name": "三张卡图标等大且素材已加载",
+      "pass": true,
+      "actual": [
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ],
+        [
+          48,
+          48,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "三张卡文字左边界固定在同一个 x",
+      "pass": true,
+      "actual": [
+        -176
+      ],
+      "expected": [
+        -176
+      ]
+    },
+    {
+      "name": "三张卡文字框等宽且垂直居中",
+      "pass": true,
+      "actual": [
+        [
+          466,
+          0,
+          true
+        ],
+        [
+          466,
+          0,
+          true
+        ],
+        [
+          466,
+          0,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          466,
+          0,
+          true
+        ],
+        [
+          466,
+          0,
+          true
+        ],
+        [
+          466,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "三张卡标题与说明都保持 24 号字且不移动",
+      "pass": true,
+      "actual": [
+        24
+      ],
+      "expected": [
+        24
+      ]
+    },
+    {
+      "name": "三张卡仍是原来的名称与效果文案",
+      "pass": true,
+      "actual": [
+        "添一把炭\n+1 球｜球速 +5%",
+        "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+        "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1"
+      ],
+      "expected": [
+        "添一把炭\n+1 球｜球速 +5%",
+        "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+        "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1"
+      ]
+    },
+    {
+      "name": "改炉四选一显示四张卡",
+      "pass": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "四张卡图标中心仍在同一列",
+      "pass": true,
+      "actual": [
+        -222
+      ],
+      "expected": [
+        -222
+      ]
+    },
+    {
+      "name": "四张卡文字左边界仍在同一列",
+      "pass": true,
+      "actual": [
+        -176
+      ],
+      "expected": [
+        -176
+      ]
+    },
+    {
+      "name": "四张卡文字框仍等宽",
+      "pass": true,
+      "actual": [
+        466
+      ],
+      "expected": [
+        466
+      ]
+    },
+    {
+      "name": "前三张 24 号字，第四张只缩自身字号",
+      "pass": true,
+      "actual": [
+        24,
+        24,
+        24,
+        19
+      ],
+      "expected": [
+        24,
+        24,
+        24,
+        19
+      ]
+    }
+  ],
+  "allPass": true,
+  "home": {
+    "shortcuts": [
+      {
+        "label": "炉具铺",
+        "x": -165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "icon": {
+          "name": "asset:v05.ui.icon.furnace",
+          "x": -54,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "炉具铺",
+          "x": 53.5,
+          "y": 0,
+          "width": 167,
+          "height": 84,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -30,
+          "rightBoundary": 137,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "label": "场景宝箱",
+        "x": 165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "icon": {
+          "name": "asset:v05.ui.icon.chest",
+          "x": -54,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "场景宝箱",
+          "x": 53.5,
+          "y": 0,
+          "width": 167,
+          "height": 84,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -30,
+          "rightBoundary": 137,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "label": "图鉴",
+        "x": -165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "icon": {
+          "name": "asset:v05.ui.icon.codex",
+          "x": -54,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "图鉴",
+          "x": 53.5,
+          "y": 0,
+          "width": 167,
+          "height": 84,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -30,
+          "rightBoundary": 137,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "label": "设置",
+        "x": 165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "icon": {
+          "name": "asset:v05.ui.icon.settings",
+          "x": -54,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "设置",
+          "x": 53.5,
+          "y": 0,
+          "width": 167,
+          "height": 84,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -30,
+          "rightBoundary": 137,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      }
+    ]
+  },
+  "ordersFull": {
+    "tickets": [
+      {
+        "y": 292,
+        "labels": [
+          {
+            "text": "钟舌",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "瞄准核心 · 精良",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "100/100 分 · 满分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              78,
+              142,
+              141
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "16 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 52 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": 164,
+        "labels": [
+          {
+            "text": "磬槌",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "打墙反弹 · 精良",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "96/100 分 · 还差 4 分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "18 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 69 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": 36,
+        "labels": [
+          {
+            "text": "香炉",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "多球齐发 · 稀有",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "100/100 分 · 满分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              78,
+              142,
+              141
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "20 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 86 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": -92,
+        "labels": [
+          {
+            "text": "佛前灯台",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "瞄准核心 · 稀有",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "96/100 分 · 还差 4 分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "22 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 103 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": -220,
+        "labels": [
+          {
+            "text": "小铜钟",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "打墙反弹 · 史诗",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "100/100 分 · 满分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              78,
+              142,
+              141
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "34 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 120 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      }
+    ],
+    "allTexts": [
+      "古寺 · 订单",
+      "让古寺的钟声重新响起来",
+      "场景总分 492/500",
+      "已打开 2/3",
+      "钟舌",
+      "瞄准核心 · 精良",
+      "100/100 分 · 满分",
+      "已交货",
+      "16 炉钱",
+      "最佳 52 秒",
+      "磬槌",
+      "打墙反弹 · 精良",
+      "96/100 分 · 还差 4 分",
+      "已交货",
+      "18 炉钱",
+      "最佳 69 秒",
+      "香炉",
+      "多球齐发 · 稀有",
+      "100/100 分 · 满分",
+      "已交货",
+      "20 炉钱",
+      "最佳 86 秒",
+      "佛前灯台",
+      "瞄准核心 · 稀有",
+      "96/100 分 · 还差 4 分",
+      "已交货",
+      "22 炉钱",
+      "最佳 103 秒",
+      "小铜钟",
+      "打墙反弹 · 史诗",
+      "100/100 分 · 满分",
+      "已交货",
+      "34 炉钱",
+      "最佳 120 秒",
+      "已打开",
+      "已打开",
+      "500 分解锁",
+      "炉具铺",
+      "宝箱装备"
+    ]
+  },
+  "ordersMixed": {
+    "tickets": [
+      {
+        "y": 292,
+        "labels": [
+          {
+            "text": "钟舌",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "瞄准核心 · 精良",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "100/100 分 · 满分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              78,
+              142,
+              141
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "16 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 52 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": 164,
+        "labels": [
+          {
+            "text": "磬槌",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "打墙反弹 · 精良",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "92/100 分 · 还差 8 分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "已交货",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "18 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "最佳 69 秒",
+            "x": 208,
+            "y": -38,
+            "width": 150,
+            "height": 26,
+            "fontSize": 18,
+            "lineHeight": 26,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": 36,
+        "labels": [
+          {
+            "text": "香炉",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              56,
+              56,
+              70
+            ]
+          },
+          {
+            "text": "多球齐发 · 稀有",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "尚未得分 · 满分 100 分",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "当前可接",
+            "x": 235,
+            "y": 24,
+            "width": 100,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 185,
+            "rightBoundary": 285,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          },
+          {
+            "text": "20 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              168,
+              82,
+              42
+            ]
+          }
+        ]
+      },
+      {
+        "y": -92,
+        "labels": [
+          {
+            "text": "佛前灯台",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "瞄准核心 · 稀有",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "满分 100 分 · 未解锁",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "未解锁",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "22 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      },
+      {
+        "y": -220,
+        "labels": [
+          {
+            "text": "小铜钟",
+            "x": -30,
+            "y": 32,
+            "width": 280,
+            "height": 30,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "打墙反弹 · 史诗",
+            "x": -30,
+            "y": 0,
+            "width": 280,
+            "height": 28,
+            "fontSize": 22,
+            "lineHeight": 30,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "满分 100 分 · 未解锁",
+            "x": -30,
+            "y": -33,
+            "width": 280,
+            "height": 28,
+            "fontSize": 20,
+            "lineHeight": 28,
+            "leftAligned": true,
+            "rightAligned": false,
+            "leftBoundary": -170,
+            "rightBoundary": 110,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "未解锁",
+            "x": 247,
+            "y": 24,
+            "width": 76,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 209,
+            "rightBoundary": 285,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          },
+          {
+            "text": "34 炉钱",
+            "x": 208,
+            "y": -10,
+            "width": 150,
+            "height": 32,
+            "fontSize": 24,
+            "lineHeight": 32,
+            "leftAligned": false,
+            "rightAligned": true,
+            "leftBoundary": 133,
+            "rightBoundary": 283,
+            "color": [
+              94,
+              90,
+              88
+            ]
+          }
+        ]
+      }
+    ],
+    "allTexts": [
+      "古寺 · 订单",
+      "让古寺的钟声重新响起来",
+      "场景总分 192/500",
+      "已打开 0/3",
+      "钟舌",
+      "瞄准核心 · 精良",
+      "100/100 分 · 满分",
+      "已交货",
+      "16 炉钱",
+      "最佳 52 秒",
+      "磬槌",
+      "打墙反弹 · 精良",
+      "92/100 分 · 还差 8 分",
+      "已交货",
+      "18 炉钱",
+      "最佳 69 秒",
+      "香炉",
+      "多球齐发 · 稀有",
+      "尚未得分 · 满分 100 分",
+      "当前可接",
+      "20 炉钱",
+      "佛前灯台",
+      "瞄准核心 · 稀有",
+      "满分 100 分 · 未解锁",
+      "未解锁",
+      "22 炉钱",
+      "小铜钟",
+      "打墙反弹 · 史诗",
+      "满分 100 分 · 未解锁",
+      "未解锁",
+      "34 炉钱",
+      "375 分解锁",
+      "450 分解锁",
+      "500 分解锁",
+      "炉具铺",
+      "宝箱装备"
+    ]
+  },
+  "choiceThree": {
+    "cards": [
+      {
+        "y": 163,
+        "width": 620,
+        "height": 154,
+        "icon": {
+          "name": "asset:v05.card.tiantan",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "添一把炭\n+1 球｜球速 +5%",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 142,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "y": -19,
+        "width": 620,
+        "height": 154,
+        "icon": {
+          "name": "asset:v05.card.huanshui",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 142,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "y": -201,
+        "width": 620,
+        "height": 154,
+        "icon": {
+          "name": "asset:v05.card.fenglu",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 142,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      }
+    ]
+  },
+  "choiceFour": {
+    "cards": [
+      {
+        "y": 196,
+        "width": 620,
+        "height": 120,
+        "icon": {
+          "name": "asset:v05.card.tiantan",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "添一把炭\n+1 球｜球速 +5%",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 108,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "y": 64,
+        "width": 620,
+        "height": 120,
+        "icon": {
+          "name": "asset:v05.card.huanshui",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 108,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "y": -68,
+        "width": 620,
+        "height": 120,
+        "icon": {
+          "name": "asset:v05.card.fenglu",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 108,
+          "fontSize": 24,
+          "lineHeight": 30,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      },
+      {
+        "y": -200,
+        "width": 620,
+        "height": 120,
+        "icon": {
+          "name": "asset:v05.card.qingbangshou",
+          "x": -222,
+          "y": 0,
+          "width": 48,
+          "height": 48,
+          "hasFrame": true
+        },
+        "text": {
+          "text": "请帮手\n+1 球；连击窗口 +1 秒｜球速 +5%；挡板宽度 -10%",
+          "x": 57,
+          "y": 0,
+          "width": 466,
+          "height": 108,
+          "fontSize": 19,
+          "lineHeight": 25,
+          "leftAligned": true,
+          "rightAligned": false,
+          "leftBoundary": -176,
+          "rightBoundary": 290,
+          "color": [
+            255,
+            247,
+            232
+          ]
+        }
+      }
+    ]
+  },
+  "shots": {
+    "home": "docs\\validation\\evidence\\2026-12-15-ui-alignment-scores\\pages\\01-home-shortcuts.png",
+    "ordersFull": "docs\\validation\\evidence\\2026-12-15-ui-alignment-scores\\pages\\02-ancient-temple-orders-492.png",
+    "ordersMixed": "docs\\validation\\evidence\\2026-12-15-ui-alignment-scores\\pages\\03-ancient-temple-orders-mixed.png",
+    "choiceThree": "docs\\validation\\evidence\\2026-12-15-ui-alignment-scores\\pages\\04-choice-three-cards.png",
+    "choiceFour": "docs\\validation\\evidence\\2026-12-15-ui-alignment-scores\\pages\\05-choice-four-cards.png"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

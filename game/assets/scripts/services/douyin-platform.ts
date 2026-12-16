@@ -9,6 +9,7 @@ import type {
   PlatformPort,
   SafeAreaInsets,
   SafeAreaPort,
+  SidebarPort,
   WindowInfo,
 } from "./platform-port";
 
@@ -74,6 +75,7 @@ export type DouyinShareResult = "shared" | "cancelled" | "failed" | "unsupported
 export interface DouyinSharePayload { title: string; query?: string }
 export interface DouyinPlatformPort extends PlatformPort {
   shareResult(payload: DouyinSharePayload): Promise<DouyinShareResult>;
+  sidebar: SidebarPort;
 }
 
 function isRecord(value: unknown): value is UnknownRecord {
@@ -423,11 +425,19 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     },
   };
 
+  // Read the latest onShow payload synchronously for the required Douyin sidebar revisit flow.
+  // GrayboxGame subscribes in onLoad before asset loading, so cold and hot sidebar arrivals are captured.
+  let fromSidebar = false;
+  const readSidebarLaunch = (options: unknown): boolean => {
+    const record = asRecord(options);
+    return record?.launch_from === "homepage" && record?.location === "sidebar_card";
+  };
   const lifecycle: LifecyclePort = {
     onShow(callback: () => void): () => void {
       try {
         const onShow = requireMethod("lifecycle.onShow", "onShow");
-        const unsubscribe = callApi("lifecycle.onShow", () => onShow(() => {
+        const unsubscribe = callApi("lifecycle.onShow", () => onShow((options: unknown) => {
+          fromSidebar = readSidebarLaunch(options);
           windowInfoCache = null;
           audioHidden = false;
           startBgm();
@@ -580,6 +590,51 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     },
   };
 
+  const sidebar: SidebarPort = {
+    isAvailable(): Promise<boolean> {
+      return new Promise<boolean>((resolve) => {
+        let settled = false;
+        const finish = (value: boolean): void => { if (!settled) { settled = true; resolve(value); } };
+        const tt = api;
+        if (!tt || typeof tt.checkScene !== "function") { finish(false); return; }
+        try {
+          const returned = callApi("sidebar.checkScene", () => (tt.checkScene as (options: UnknownRecord) => unknown)({
+            scene: "sidebar",
+            success: (result: unknown) => finish(asRecord(result)?.isExist === true),
+            fail: (error: unknown) => {
+              report("sidebar.checkScene", isRecord(error) && typeof error.errMsg === "string" ? error.errMsg : String(error));
+              finish(false);
+            },
+          }));
+          if (returned && typeof (returned as PromiseLike<unknown>).then === "function") {
+            void (returned as PromiseLike<unknown>).then(
+              (result) => finish(asRecord(result)?.isExist === true),
+              (error) => { report("sidebar.checkScene", error instanceof Error ? error.message : String(error)); finish(false); },
+            );
+          }
+        } catch (error) {
+          report("sidebar.checkScene", error instanceof Error ? error.message : String(error));
+          finish(false);
+        }
+      });
+    },
+    isFromSidebar(): boolean { return fromSidebar; },
+    navigate(): boolean {
+      const tt = api;
+      if (!tt || typeof tt.navigateToScene !== "function") return false;
+      try {
+        callApi("sidebar.navigateToScene", () => (tt.navigateToScene as (options: UnknownRecord) => unknown)({
+          scene: "sidebar",
+          fail: (error: unknown) => report("sidebar.navigateToScene", isRecord(error) && typeof error.errMsg === "string" ? error.errMsg : String(error)),
+        }));
+        return true;
+      } catch (error) {
+        report("sidebar.navigateToScene", error instanceof Error ? error.message : String(error));
+        return false;
+      }
+    },
+  };
+
   return {
     storage,
     assets,
@@ -587,6 +642,7 @@ export function createDouyinPlatform(scope: unknown = globalThis): DouyinPlatfor
     haptics,
     lifecycle,
     safeArea,
+    sidebar,
     shareResult,
     getDiagnostics(): readonly PlatformDiagnostic[] { return diagnostics.slice(); },
   };
