@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-16T15:12:24.213Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-shop-8-tools": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\01-shop-8-tools.png",
+    "02-tool-select-default": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\02-tool-select-default.png",
+    "03-tool-select-split-hammer": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\03-tool-select-split-hammer.png",
+    "04-tool-select-core-pick": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\04-tool-select-core-pick.png",
+    "05-codex-wares": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\05-codex-wares.png",
+    "06-codex-sets": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\06-codex-sets.png",
+    "07-battle-default-paddle": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\07-battle-default-paddle.png",
+    "08-battle-shield-status": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\08-battle-shield-status.png",
+    "09-battle-default-overdrive": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\09-battle-default-overdrive.png",
+    "10-battle-skin-heart": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\10-battle-skin-heart.png",
+    "13-battle-skin-heart-overdrive": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\13-battle-skin-heart-overdrive.png",
+    "11-battle-skin-gold": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\11-battle-skin-gold.png",
+    "12-battle-skin-ember": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\12-battle-skin-ember.png",
+    "14-settlement-fail": "docs\\validation\\evidence\\2026-12-16-paddle-layout-rework\\14-settlement-fail.png"
+  },
+  "records": [
+    {
+      "name": "toolSelectLabels",
+      "value": [
+        "当前订单：灯钩",
+        "开工前可带 1 件炉具",
+        "推荐打法：瞄准核心",
+        "开炉",
+        "选一件炉具（不选就直接开炉）",
+        "不带炉具",
+        "已选",
+        "错金錾",
+        "铜镜",
+        "风箱",
+        "炭夹",
+        "分光锤",
+        "聚火罩",
+        "长明灯",
+        "破核锥",
+        "不带炉具",
+        "空手开炉：不带任何炉具的得与失。"
+      ]
+    },
+    {
+      "name": "paddleDefault",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 144,
+        "spriteWidth": 184.32,
+        "spriteHeight": 92.16,
+        "angle": 0,
+        "barVisibleWidth": 144,
+        "barVisibleHeight": 21.599999999999998
+      }
+    },
+    {
+      "name": "paddleShield",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 144,
+        "spriteWidth": 184.32,
+        "spriteHeight": 92.16,
+        "angle": 0,
+        "barVisibleWidth": 144,
+        "barVisibleHeight": 21.599999999999998
+      }
+    },
+    {
+      "name": "overdriveDefault",
+      "value": true
+    },
+    {
+      "name": "paddleOverdrive",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 144,
+        "spriteWidth": 184.32,
+        "spriteHeight": 92.16,
+        "angle": 0,
+        "barVisibleWidth": 144,
+        "barVisibleHeight": 21.599999999999998
+      }
+    },
+    {
+      "name": "paddleSkinHeart",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 160,
+        "spriteWidth": 204.8,
+        "spriteHeight": 102.4,
+        "angle": 0,
+        "barVisibleWidth": 160,
+        "barVisibleHeight": 24
+      }
+    },
+    {
+      "name": "overdriveSkinHeart",
+      "value": true
+    },
+    {
+      "name": "failSettlementReached",
+      "value": true
+    },
+    {
+      "name": "settlementTexts",
+      "value": [
+        "这一炉没成",
+        "本炉得分",
+        "0",
+        "交付炉钱",
+        "+0",
+        "完成度 0/35",
+        "余火 0/20",
+        "连击 0/25（最高 1 连击，封顶 60）",
+        "火眼砖 0/10",
+        "用时 0/10",
+        "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+        "这一炉没成，随时可以再来。",
+        "场景进度未推进，可继续选择订单。",
+        "分享成绩",
+        "继续",
+        "返回首页"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
