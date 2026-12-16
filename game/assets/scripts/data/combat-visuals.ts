@@ -1,4 +1,4 @@
-export const COMBAT_BALL_VISUAL_RADIUS = 12;
+export const COMBAT_BALL_VISUAL_RADIUS = 9;
 
 export const COMBAT_PALETTE = {
   background: "#0E2226",

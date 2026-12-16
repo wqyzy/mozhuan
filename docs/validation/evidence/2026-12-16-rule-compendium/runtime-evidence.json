@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-16T09:08:36.304Z",
+  "buildIndexModifiedAt": "2026-12-16T06:41:00.371Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": [
+    "01-home.png",
+    "02-guide.png",
+    "03-scene-hub.png",
+    "04-scene-orders.png",
+    "05-order-intro.png",
+    "06-tool-select.png",
+    "07-tool-select-chosen.png",
+    "08-layout-select.png",
+    "09-round.png",
+    "10-overdrive.png",
+    "11-choice-3.png",
+    "12-choice-4.png",
+    "13-boss-shield.png",
+    "14-settlement-success.png",
+    "15-settlement-fail.png",
+    "16-codex.png",
+    "17-scene-inventory.png",
+    "18-shop.png",
+    "19-temple-orders.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

@@ -1,14 +1,16 @@
 ---
 title: 《炉火不熄》玩家游戏说明 v0.5
-status: active
+status: archived
 owner: AI
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-16
 source: game-design v0.5 与全页面预览
 tags: [guide, player, v0.5, furnace-fire]
 ---
 
-# 《炉火不熄》玩家游戏说明
+# 《炉火不熄》玩家游戏说明（v0.5，已被 v0.6 取代）
+
+> 本版对应 2026-12-16 会议优化之前的规则（过关为“任一达成”、品质分 50/20/20/10、炉具 4 件含官模）。最新规则见 [玩家说明 v0.6](game-guide-v0.6.md)。
 
 ## 一句话目标
 
