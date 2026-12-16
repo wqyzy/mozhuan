@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-16T02:18:31.578Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "results": [
+    {
+      "name": "宿主不支持时设置页不显示侧边栏入口",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "宿主支持时设置页显示侧边栏入口",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "侧边栏入口为 540×64 紧凑按钮",
+      "pass": true,
+      "actual": [
+        0,
+        -304,
+        540,
+        64,
+        "compact",
+        false
+      ],
+      "expected": [
+        0,
+        -304,
+        540,
+        64,
+        "compact",
+        false
+      ]
+    },
+    {
+      "name": "侧边栏入口与反馈按钮保持 24px 间距",
+      "pass": true,
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "侧边栏入口与返回按钮保持 16px 间距",
+      "pass": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "name": "点击设置页侧边栏入口会调用平台侧边栏端口",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    }
+  ],
+  "allPass": true,
+  "state": {
+    "hiddenCount": 0,
+    "buttons": [
+      {
+        "label": "声音：开",
+        "x": 0,
+        "y": 100,
+        "width": 540,
+        "height": 96,
+        "style": "button",
+        "hasIcon": false
+      },
+      {
+        "label": "震动：开",
+        "x": 0,
+        "y": -50,
+        "width": 540,
+        "height": 96,
+        "style": "button",
+        "hasIcon": false
+      },
+      {
+        "label": "反馈：舒适",
+        "x": 0,
+        "y": -200,
+        "width": 540,
+        "height": 96,
+        "style": "button",
+        "hasIcon": false
+      },
+      {
+        "label": "去抖音首页侧边栏",
+        "x": 0,
+        "y": -304,
+        "width": 540,
+        "height": 64,
+        "style": "compact",
+        "hasIcon": false
+      },
+      {
+        "label": "返回",
+        "x": 0,
+        "y": -400,
+        "width": 460,
+        "height": 96,
+        "style": "button",
+        "hasIcon": false
+      }
+    ]
+  },
+  "tap": {
+    "x": 195,
+    "y": 586.67,
+    "navigated": 1
+  },
+  "screenshot": "docs\\validation\\evidence\\2026-12-16-publish-alignment-fixes\\sidebar-entry.png",
+  "consoleErrors": [],
+  "exceptions": []
+}

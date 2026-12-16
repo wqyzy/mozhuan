@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.35-sidebar-publish",
+  "createdAt": "2026-12-16",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": "https://t.zijieimg.com/i4Y7ePaf/",
+  "previewStatus": "uploaded-test-channel",
+  "previewQrCode": null,
+  "uploadedAppVersion": "0.1.0",
+  "uploadedAt": "2026-12-16T10:46:47+08:00",
+  "uploadChannel": "default test channel (CLI --channel omitted)",
+  "archiveComplete": true,
+  "fileCount": 2252,
+  "mainBytes": 2122296,
+  "totalBytes": 20500245,
+  "mainJsSha256": "d48b74f71e1233caa294926ff76f21632e3d23248b4b9f95db1c357498ee65b2",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 13141538
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 5236411
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-16-publish-alignment-fixes/logs/bytedance-build.stdout.log",
+  "validationRecord": "../../docs/validation/2026-12-16-publish-sidebar-validation.md",
+  "validation": {
+    "alignmentScores": "three fixes confirmed by user; 35/35 runtime checks, 0 console errors, 0 exceptions",
+    "sidebarCapability": "user-triggered Settings entry uses tt.navigateToScene({ scene: \"sidebar\" }); tt.checkScene gates visibility; latest tt.onShow launch_from/location captured",
+    "sidebarEntryWeb": "6/6 checks: hidden when unsupported, 540x64 button clears neighbors, real touch invokes platform sidebar port, 0 console errors",
+    "selectedTests": "104/104 (sidebar-capability, ab-ui-rework, ui-issue-pages, content-save, p02, p05, ui-alignment-scores, p08-tool-select-layout)",
+    "fullTests": "299/312; 13 pre-existing asset-fixture / legacy-assertion failures",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspace": "pass (42 dirs / 116 files / 14 root dirs)",
+    "webBuild": "pass (16 s)",
+    "releaseBuild": "pass (29 s)",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass",
+    "uploadPrecheck": "pass (sidebar capability error cleared after adding navigateToScene)",
+    "uploadResult": "ok: true; link https://t.zijieimg.com/i4Y7ePaf/",
+    "testChannelUpload": "pass; app-version 0.1.0",
+    "officialReview": "not submitted",
+    "publicOnline": "not published / not live",
+    "realDevice": "not run on physical device in this round"
+  }
+}
