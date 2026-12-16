@@ -3,7 +3,7 @@ title: 《炉火不熄》跨会话交接与继续炉火恢复指南
 status: active
 owner: AI
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 source: 2026-12-09 视觉系统重构、素材审计、B04 适配与 rc.18 构建结果
 tags: [handoff, furnace-fire, resume, status, rc-18]
 ---
@@ -41,14 +41,14 @@ tags: [handoff, furnace-fire, resume, status, rc-18]
 
 ## 4. 当前候选版本
 
-- 版本：`v0.1.0-rc.27-asset-runtime-audit`。
+- 版本：`v0.1.0-rc.28-ui-polish`。
 - 引擎/平台：Cocos Creator 3.8.8 / bytedance-mini-game / Release。
-- 主包：2,074,473 字节。
-- 总包：14,263,596 字节。
-- 测试：162/162 通过。
-- TypeScript、架构、Cocos 兼容、Web/Release 构建、30 张 Web 截图、包体与工作区 validator 均通过。
-- 真机预览：<https://t.zijieimg.com/i4NTuewH/>。
-- 构建清单：`D:/ccproject/douyin-minigame-competition-mvp/builds/v0.1.0-rc.27-asset-runtime-audit/manifest.json`。
+- 主包：2,075,890 字节。
+- 总包：14,192,515 字节。
+- 测试：163/163 通过。
+- TypeScript、架构、Cocos 兼容、UI 规格、Web/Release 构建、18 张关键页面截图、包体与工作区 validator 均通过。
+- 真机预览：<https://t.zijieimg.com/i4FrN2f4/>。
+- 构建清单：`D:/ccproject/douyin-minigame-competition-mvp/builds/v0.1.0-rc.28-ui-polish/manifest.json`。
 
 ## 5. 已完成事项
 
@@ -68,6 +68,7 @@ tags: [handoff, furnace-fire, resume, status, rc-18]
 - 五档品级纹章、两套星级、未解锁/完成状态签和打法名牌已接入场景订单、订单说明、结算、宝箱装备与图鉴。
 - 129/129 测试、TypeScript、架构、Cocos 兼容、Web/Release 构建、30 张 Web 截图、Release 语法/AppID/自动化裁剪、包体与工作区 validator 通过。
 - 产出 `v0.1.0-rc.19-b05-badges`；真机小尺寸清晰度与触摸热区仍待复测。
+- 2026-12-14 更新：五枚品级勋章改为从原始 `batch-sheet.png` 直接复刻，高清母版保留，游戏 15 个旧切割版 PNG 已替换；253/253 测试与 31 张运行截图通过。详见 [B05 原图勋章复刻接入验证](../validation/2026-12-14-b05-source-badge-integration-validation.md)。
 
 ### 5.3 素材审计与批量样张
 
@@ -131,7 +132,7 @@ tags: [handoff, furnace-fire, resume, status, rc-18]
 
 ## 6. 当前下一步
 
-1. 等待用户对 rc.25 做真机复测，重点检查全部 18 组素材的小尺寸清晰度、层级、触摸热区与背景对比。
+1. 等待用户对 rc.28 做真机复测，重点检查全部 18 组素材的小尺寸清晰度、层级、触摸热区与背景对比。
 2. 按最终补材账本做一次整体补材，优先处理独立战斗背景、面板 9-patch、底部坞/小动作按钮、缓时/宽板落物语义、结算顾客情节与 B16 第十格。
 3. 完成真机矩阵、30 分钟稳定性、20 次前后台切换、5 人盲测、合规与 TRAE 证据链。
 3. 若复测仍有问题，只基于统一按钮变体和 token 修复，不回到逐按钮硬调位置的方式。

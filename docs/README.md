@@ -43,6 +43,8 @@
 - 2026-11-29-traffic-and-virality-design-by-trae.md：高流量小游戏设计策略与传播基线（项目内部 AI 综合，证据等级 C）
 - 2026-11-29-traffic-and-human-motivation-analysis-QD-hungerG.md：小游戏流量与人性动机分析（QD 素材标签；项目内部 AI 综合，证据等级 C）
 - 2026-11-29-traffic-psychology-leverage-analysis-by-wb-hy4-flash.md：功利视角流量心理杠杆分析（WB 素材标签；项目内部 AI 综合，证据等级 C/D）
+- 2026-12-14-原图像素复刻标准.md：后续“复刻像素出图”的唯一来源、保真、透明底与游戏派生规则
+- 2026-12-14-像素按钮边框规范.md：游戏 UI 按钮的形状、配色、内外边框与角钉规则
 
 ## engineering
 
@@ -55,6 +57,7 @@
 
 ## validation
 
+- [2026-12-15 P08 空态返回按钮改造验证（MVP 工作树）](<../../douyin-minigame-competition-mvp/docs/validation/2026-12-15-p08-return-button-validation.md>)：空态“开炉 / 返回”同尺寸、去图标、返回接单页与开炉进战斗的专项、全量、Web 构建和真实触摸证据
 - test-plan.md：测试计划
 - acceptance-checklist.md：验收清单
 - playtest-report.md：试玩报告模板
@@ -62,6 +65,7 @@
 - 2026-11-30-workspace-baseline-validation.md：干净基线与回滚演练验收
 - 2026-12-01-furnace-fire-baseline-validation.md：furnace-fire 基线、文档门禁与 Cocos 环境验收
 - 2026-12-01-douyin-preview-validation.md：抖音 CLI、模拟器编译与预览二维码验收
+- 2026-12-14-b05-source-badge-integration-validation.md：B05 原图勋章复刻、游戏接入与素材清理验证
 
 ## research
 
@@ -83,6 +87,7 @@
 ## operations
 
 - submission-checklist.md：比赛提交清单
+- douyin-preview-upload-sop.md：MVP 预览与测试通道上传的选用标准、预检、超时处理和回执门禁
 - trae-evidence/：TRAE 参赛证据留痕规范
 
 ## templates

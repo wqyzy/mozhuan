@@ -3,7 +3,7 @@ title: 项目资料与来源清单
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-03
+updated: 2026-12-16
 source: 项目前期资料盘点与官方来源核验
 tags: [research, source, manifest, provenance]
 ---
@@ -33,6 +33,7 @@ tags: [research, source, manifest, provenance]
 | O005 | TRAE 官方回复：特别优质游戏陪跑上架 | https://forum.trae.cn/t/topic/605402/148 | 2026-11-29 | docs/research/competition/2026-11-29-official-rules-verification.md | A | 2026-11-27 官方运营回复；激励不要求必须上架 |
 | O006 | 抖音小游戏行为规范 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule | 2026-11-30 | deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/sub_reports/d6.evidence.json | A | 付费随机抽取禁令、抽奖概率/奖品金额公示、广告与分享边界 |
 | O007 | 微信小程序平台运营规范（含小游戏特别规范） | https://developers.weixin.qq.com/minigame/product/ | 2026-11-30 | deep-research-reports/2026-11-30-addictive-minigame-design-7f3a/sub_reports/d6.evidence.json | A | 跨平台佐证；不替代抖音规则 |
+| O008 | 抖音「必接」侧边栏复访能力技术指南 | https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/open-ability/sidebar/Introduction-for-tech | 2026-12-16 | docs/operations/douyin-preview-upload-sop.md | A | 测试通道侧边栏必接要求；正式提审前需复核最新规则 |
 
 ## 3. 外部研究报告与归档副本
 
@@ -91,6 +92,7 @@ tags: [research, source, manifest, provenance]
 | D040 | docs/project/parallel-development-and-sync.md | AGENTS、版本管理、协作规范与自动化现状 | C | 多窗口并行与同步规范 |
 | D041 | docs/research/tech-stack/2026-12-01-code-generated-game-asset-prompts.md | S021–S039、项目 C 方向视觉规范 | B/C/D | 纯代码游戏素材、模块化城镇、提示词与 create-game-assets 工作流参考 |
 | D042 | docs/design/2026-12-03-mvp-formal-asset-batch-delivery.md | MVP 待补充素材清单、炉城像素风规范、生成脚本与验收结果 | A/C | MVP 正式像素素材批次来源、许可、哈希与验收入口 |
+| D043 | docs/operations/douyin-preview-upload-sop.md | O008、douyin-ide CLI 文档、2026-12-16 上传日志与回执 | A/C | MVP 预览与测试通道上传的单一操作规则 |
 
 ## 5. 研究状态与冷存登记
 
