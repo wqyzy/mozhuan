@@ -13,7 +13,7 @@ import { CARDS as CONTENT_CARDS, ORDERS as CONTENT_ORDERS, TOOLS as CONTENT_TOOL
 import { GameStateMachine, canTransition } from "../game/assets/scripts/core/state-machine.ts";
 import { circleRectContact, sweepCircleRect } from "../game/assets/scripts/core/geometry.ts";
 
-const perfect = { completion: 1, fireLeftRatio: 1, maxCombo: 20, eyeClearRatio: 1, result: "clear" };
+const perfect = { completion: 1, fireLeftRatio: 1, maxCombo: 60, eyeClearRatio: 1, result: "clear" };
 
 test("content rows are versioned and model re-exports the same arrays", () => {
   assert.equal(CONTENT_VERSION, "game-design-v0.4");
@@ -27,20 +27,21 @@ test("content rows are versioned and model re-exports the same arrays", () => {
   }
 });
 
-test("ask-help is the versioned fourth fixed bond card", () => {
-  assert.equal(CARDS.length, 4);
-  assert.deepEqual(CARDS[3], {
-    version: 2,
+test("card pool has six versioned cards including the reworked ask-help", () => {
+  assert.equal(CARDS.length, 6);
+  assert.deepEqual(CARDS.find((card) => card.id === "ask-help"), {
+    version: 3,
     id: "ask-help",
-    name: "请帮手",
-    benefit: "+1 球；连击窗口 +1 秒",
+    name: "球数 +1 · 连击窗口 +1 秒",
+    benefit: "立刻多 1 颗球；连击窗口 +1 秒",
     cost: "球速 +5%；挡板宽度 -10%",
   });
+  assert.deepEqual(CARDS.map((card) => card.id), ["add-coal", "change-water", "seal-furnace", "ask-help", "heat-boost", "extra-fire"]);
 });
 
 test("high metrics still lock failed delivery to coarse before half pricing", () => {
   const result = calculateQuality({ ...perfect, result: "fail" }, 30);
-  assert.equal(result.score, 100);
+  assert.equal(result.score, 54, "failed delivery earns no time points and keeps only the non-time metrics");
   assert.equal(result.grade, "coarse");
   assert.equal(result.price, 15);
   assert.equal(FAILURE_MULTIPLIER, 0.5);
