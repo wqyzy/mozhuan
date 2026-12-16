@@ -1,0 +1,2216 @@
+{
+ "generatedAt": "2026-12-15",
+ "source": "douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts → V05_RESOURCE_PATHS",
+ "idCount": 432,
+ "pathCount": 415,
+ "paths": [
+  "v0.5/backgrounds/d02-720x1280",
+  "v0.5/backgrounds/d03-shop-720x1280",
+  "v0.5/core/A01/frames/frame_00_待机_A",
+  "v0.5/core/A01/frames/frame_01_待机_B",
+  "v0.5/core/A01/frames/frame_02_移动_A",
+  "v0.5/core/A01/frames/frame_03_移动_B",
+  "v0.5/core/A01/frames/frame_04_挤压",
+  "v0.5/core/A01/frames/frame_05_命中",
+  "v0.5/core/A01/frames/frame_06_白热",
+  "v0.5/core/A01/frames/frame_07_消失",
+  "v0.5/core/A01/sprite-sheet",
+  "v0.5/core/A02/frames/frame_00_待机_A",
+  "v0.5/core/A02/frames/frame_01_待机_B",
+  "v0.5/core/A02/frames/frame_02_左移",
+  "v0.5/core/A02/frames/frame_03_右移",
+  "v0.5/core/A02/frames/frame_04_命中回弹",
+  "v0.5/core/A02/frames/frame_05_护盾",
+  "v0.5/core/A02/frames/frame_06_白热",
+  "v0.5/core/A02/frames/frame_07_回稳",
+  "v0.5/core/A02/sprite-sheet",
+  "v0.5/core/A03/frames/frame_00_余火纹",
+  "v0.5/core/A03/frames/frame_01_流金",
+  "v0.5/core/A03/frames/frame_02_不熄炉心",
+  "v0.5/core/A03/sprite-sheet",
+  "v0.5/core/A04/frames/frame_00_料砖",
+  "v0.5/core/A04/sprite-sheet",
+  "v0.5/core/A05/frames/frame_00_完整",
+  "v0.5/core/A05/frames/frame_01_裂纹_1",
+  "v0.5/core/A05/frames/frame_02_裂纹_2",
+  "v0.5/core/A05/sprite-sheet",
+  "v0.5/core/A06/frames/frame_00_官模砖",
+  "v0.5/core/A06/sprite-sheet",
+  "v0.5/core/A07/frames/frame_00_微光",
+  "v0.5/core/A07/frames/frame_01_亮",
+  "v0.5/core/A07/frames/frame_02_脉冲",
+  "v0.5/core/A07/frames/frame_03_高亮",
+  "v0.5/core/A07/sprite-sheet",
+  "v0.5/core/A08/frames/frame_00_待机_A",
+  "v0.5/core/A08/frames/frame_01_待机_B",
+  "v0.5/core/A08/frames/frame_02_待机_C",
+  "v0.5/core/A08/frames/frame_03_命中",
+  "v0.5/core/A08/sprite-sheet",
+  "v0.5/core/A09/frames/frame_00_呼吸_A",
+  "v0.5/core/A09/frames/frame_01_呼吸_B",
+  "v0.5/core/A09/frames/frame_02_呼吸_C",
+  "v0.5/core/A09/frames/frame_03_呼吸_D",
+  "v0.5/core/A09/frames/frame_04_受击",
+  "v0.5/core/A09/frames/frame_05_半血_A",
+  "v0.5/core/A09/frames/frame_06_半血_B",
+  "v0.5/core/A09/frames/frame_07_半血_C",
+  "v0.5/core/A09/frames/frame_08_残血_A",
+  "v0.5/core/A09/frames/frame_09_残血_B",
+  "v0.5/core/A09/frames/frame_10_收光",
+  "v0.5/core/A09/frames/frame_11_爆闪",
+  "v0.5/core/A09/sprite-sheet",
+  "v0.5/core/A10/frames/frame_00_完整_A",
+  "v0.5/core/A10/frames/frame_01_完整_B",
+  "v0.5/core/A10/frames/frame_02_完整_C",
+  "v0.5/core/A10/frames/frame_03_接缝开裂",
+  "v0.5/core/A10/frames/frame_04_破盾",
+  "v0.5/core/A10/frames/frame_05_消散",
+  "v0.5/core/A10/sprite-sheet",
+  "v0.5/core/A11/frames/frame_00_灯钩器坯",
+  "v0.5/core/A11/frames/frame_01_灯架器坯",
+  "v0.5/core/A11/frames/frame_02_灯罩托器坯",
+  "v0.5/core/A11/frames/frame_03_犁铧器坯",
+  "v0.5/core/A11/frames/frame_04_小铜钟器坯",
+  "v0.5/core/A11/sprite-sheet",
+  "v0.5/core/B01/frames/frame_00_星火",
+  "v0.5/core/B01/frames/frame_01_金屑",
+  "v0.5/core/B01/frames/frame_02_十字火星",
+  "v0.5/core/B01/frames/frame_03_白热火星",
+  "v0.5/core/B01/sprite-sheet",
+  "v0.5/core/B02/frames/frame_00_暖灰烟",
+  "v0.5/core/B02/frames/frame_01_灰褐烟",
+  "v0.5/core/B02/frames/frame_02_暖金烟",
+  "v0.5/core/B02/frames/frame_03_稀烟",
+  "v0.5/core/B02/sprite-sheet",
+  "v0.5/core/B03/frames/frame_00_料砖砂砾",
+  "v0.5/core/B03/frames/frame_01_夹灰块状",
+  "v0.5/core/B03/frames/frame_02_核心金片",
+  "v0.5/core/B03/sprite-sheet",
+  "v0.5/core/B04/frames/frame_00_普通拖尾",
+  "v0.5/core/B04/sprite-sheet",
+  "v0.5/core/B05/frames/frame_00_命中星芒",
+  "v0.5/core/B05/sprite-sheet",
+  "v0.5/core/B06/frames/frame_00_炉纹环收拢_A",
+  "v0.5/core/B06/frames/frame_01_炉纹环收拢_B",
+  "v0.5/core/B06/frames/frame_02_炉纹环收拢_C",
+  "v0.5/core/B06/frames/frame_03_收光",
+  "v0.5/core/B06/frames/frame_04_白热爆闪",
+  "v0.5/core/B06/frames/frame_05_碎片悬停_A",
+  "v0.5/core/B06/frames/frame_06_碎片悬停_B",
+  "v0.5/core/B06/frames/frame_07_碎片悬停_C",
+  "v0.5/core/B06/sprite-sheet",
+  "v0.5/core/B07/frames/frame_00_超载暖光环",
+  "v0.5/core/B07/sprite-sheet",
+  "v0.5/fonts/LXGWWenKaiSC-Subset-Regular-cocos",
+  "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos",
+  "v0.5/formal/b01/ancient-temple-720x1280",
+  "v0.5/formal/b01/chapter-transition-720x1280",
+  "v0.5/formal/b01/embroidery-workshop-720x1280",
+  "v0.5/formal/b01/farmstead-720x1280",
+  "v0.5/formal/b01/ferry-crossing-720x1280",
+  "v0.5/formal/b01/lantern-street-day-720x1280",
+  "v0.5/formal/b01/lantern-street-night-720x1280",
+  "v0.5/formal/b01/scene-card-ancient-temple-880x280",
+  "v0.5/formal/b01/scene-card-embroidery-workshop-880x280",
+  "v0.5/formal/b01/scene-card-farmstead-880x280",
+  "v0.5/formal/b01/scene-card-ferry-crossing-880x280",
+  "v0.5/formal/b01/scene-card-lantern-street-880x280",
+  "v0.5/formal/b01/shop-interior-720x1280",
+  "v0.5/formal/b01/town-atlas-720x1280",
+  "v0.5/formal/b02/panel-card-720w",
+  "v0.5/formal/b02/panel-codex-720w",
+  "v0.5/formal/b02/panel-combat-hud-720w",
+  "v0.5/formal/b02/panel-dialog-720w",
+  "v0.5/formal/b02/panel-inventory-720w",
+  "v0.5/formal/b02/panel-main-128h",
+  "v0.5/formal/b02/panel-main-720w",
+  "v0.5/formal/b02/panel-pause-720w",
+  "v0.5/formal/b02/panel-reward-720w",
+  "v0.5/formal/b02/ticket-tall-720w",
+  "v0.5/formal/b02/ticket-wide-720w",
+  "v0.5/formal/b03/button-arrow-left-128h",
+  "v0.5/formal/b03/button-arrow-right-128h",
+  "v0.5/formal/b03/button-ghost-128h",
+  "v0.5/formal/b03/button-primary-disabled-128h",
+  "v0.5/formal/b03/button-primary-normal-128h",
+  "v0.5/formal/b03/button-primary-pressed-128h",
+  "v0.5/formal/b03/button-secondary-disabled-128h",
+  "v0.5/formal/b03/button-secondary-normal-128h",
+  "v0.5/formal/b03/button-secondary-pressed-128h",
+  "v0.5/formal/b03/button-selected-128h",
+  "v0.5/formal/b06/hud-chest-threshold-128h",
+  "v0.5/formal/b06/hud-combo-128h",
+  "v0.5/formal/b06/hud-core-hp-128h",
+  "v0.5/formal/b06/hud-heat-128h",
+  "v0.5/formal/b06/hud-notification-128h",
+  "v0.5/formal/b06/hud-overdrive-128h",
+  "v0.5/formal/b06/hud-scene-progress-128h",
+  "v0.5/formal/b06/hud-shield-128h",
+  "v0.5/formal/b06/hud-timer-128h",
+  "v0.5/formal/b06/hud-tutorial-128h",
+  "v0.5/formal/b07-wares-tools/core-furnace-128",
+  "v0.5/formal/b07-wares-tools/tool-cuojinzhan-128",
+  "v0.5/formal/b07-wares-tools/tool-fenguangchui-128",
+  "v0.5/formal/b07-wares-tools/tool-fengxiang-128",
+  "v0.5/formal/b07-wares-tools/tool-guanmo-128",
+  "v0.5/formal/b07-wares-tools/ware-denggou-128",
+  "v0.5/formal/b07-wares-tools/ware-denggou-48",
+  "v0.5/formal/b07-wares-tools/ware-dengjia-128",
+  "v0.5/formal/b07-wares-tools/ware-dengjia-48",
+  "v0.5/formal/b07-wares-tools/ware-dengzhaotuo-128",
+  "v0.5/formal/b07-wares-tools/ware-dengzhaotuo-48",
+  "v0.5/formal/b07-wares-tools/ware-lihua-128",
+  "v0.5/formal/b07-wares-tools/ware-lihua-48",
+  "v0.5/formal/b07-wares-tools/ware-xiaotongzhong-128",
+  "v0.5/formal/b07-wares-tools/ware-xiaotongzhong-48",
+  "v0.5/formal/b08-scene-wares/bell-clapper-128",
+  "v0.5/formal/b08-scene-wares/bell-clapper-48",
+  "v0.5/formal/b08-scene-wares/buddhist-lamp-stand-128",
+  "v0.5/formal/b08-scene-wares/buddhist-lamp-stand-48",
+  "v0.5/formal/b08-scene-wares/carousel-lamp-rack-128",
+  "v0.5/formal/b08-scene-wares/carousel-lamp-rack-48",
+  "v0.5/formal/b08-scene-wares/carry-lantern-ring-128",
+  "v0.5/formal/b08-scene-wares/carry-lantern-ring-48",
+  "v0.5/formal/b08-scene-wares/hoe-128",
+  "v0.5/formal/b08-scene-wares/hoe-48",
+  "v0.5/formal/b08-scene-wares/incense-burner-128",
+  "v0.5/formal/b08-scene-wares/incense-burner-48",
+  "v0.5/formal/b08-scene-wares/qing-striker-128",
+  "v0.5/formal/b08-scene-wares/qing-striker-48",
+  "v0.5/formal/b08-scene-wares/rake-128",
+  "v0.5/formal/b08-scene-wares/rake-48",
+  "v0.5/formal/b08-scene-wares/sickle-128",
+  "v0.5/formal/b08-scene-wares/sickle-48",
+  "v0.5/formal/b08-scene-wares/sluice-hook-128",
+  "v0.5/formal/b08-scene-wares/sluice-hook-48",
+  "v0.5/formal/b09-scene-wares/anchor-chain-128",
+  "v0.5/formal/b09-scene-wares/anchor-chain-48",
+  "v0.5/formal/b09-scene-wares/anchor-hook-128",
+  "v0.5/formal/b09-scene-wares/anchor-hook-48",
+  "v0.5/formal/b09-scene-wares/cable-ring-128",
+  "v0.5/formal/b09-scene-wares/cable-ring-48",
+  "v0.5/formal/b09-scene-wares/double-happiness-mirror-128",
+  "v0.5/formal/b09-scene-wares/double-happiness-mirror-48",
+  "v0.5/formal/b09-scene-wares/flower-scissors-128",
+  "v0.5/formal/b09-scene-wares/flower-scissors-48",
+  "v0.5/formal/b09-scene-wares/hairpin-ring-128",
+  "v0.5/formal/b09-scene-wares/hairpin-ring-48",
+  "v0.5/formal/b09-scene-wares/hand-mirror-128",
+  "v0.5/formal/b09-scene-wares/hand-mirror-48",
+  "v0.5/formal/b09-scene-wares/kettle-hook-128",
+  "v0.5/formal/b09-scene-wares/kettle-hook-48",
+  "v0.5/formal/b09-scene-wares/thread-scissors-128",
+  "v0.5/formal/b09-scene-wares/thread-scissors-48",
+  "v0.5/formal/b09-scene-wares/ware-blank-128",
+  "v0.5/formal/b09-scene-wares/ware-blank-48",
+  "v0.5/formal/b10-characters/alu-128",
+  "v0.5/formal/b10-characters/apprentice-128",
+  "v0.5/formal/b10-characters/cui-128",
+  "v0.5/formal/b10-characters/ding-jiu-128",
+  "v0.5/formal/b10-characters/lao-kan-128",
+  "v0.5/formal/b10-characters/liu-xianzi-128",
+  "v0.5/formal/b10-characters/monastery-128",
+  "v0.5/formal/b10-characters/su-er-128",
+  "v0.5/formal/b10-characters/tongbo-128",
+  "v0.5/formal/b10-characters/weaver-128",
+  "v0.5/formal/b11/card-coal-128",
+  "v0.5/formal/b11/card-helper-128",
+  "v0.5/formal/b11/card-seal-128",
+  "v0.5/formal/b11/card-water-128",
+  "v0.5/formal/b11/drop-delay-128",
+  "v0.5/formal/b11/drop-multiball-128",
+  "v0.5/formal/b11/drop-shield-128",
+  "v0.5/formal/b11/drop-wide-128",
+  "v0.5/formal/b11/item-ember-core-128",
+  "v0.5/formal/b11/item-ember-group-128",
+  "v0.5/formal/b11/item-ember-sparks-128",
+  "v0.5/formal/b11/item-tongs-group-128",
+  "v0.5/formal/b11/item-tongs-left-128",
+  "v0.5/formal/b11/item-tongs-right-128",
+  "v0.5/formal/b12-combat/ball-ember-128",
+  "v0.5/formal/b12-combat/boss-bell-128",
+  "v0.5/formal/b12-combat/boss-shield-128",
+  "v0.5/formal/b12-combat/brick-eye-128",
+  "v0.5/formal/b12-combat/brick-heavy-128",
+  "v0.5/formal/b12-combat/brick-normal-128",
+  "v0.5/formal/b12-combat/brick-rebound-128",
+  "v0.5/formal/b12-combat/brick-shield-128",
+  "v0.5/formal/b12-combat/core-furnace-128",
+  "v0.5/formal/b12-combat/paddle-tongs-128",
+  "v0.5/formal/b13/boss-flash-128",
+  "v0.5/formal/b13/drop-ring-128",
+  "v0.5/formal/b13/furnace-collapse-128",
+  "v0.5/formal/b13/hit-star-128",
+  "v0.5/formal/b13/overdrive-ring-128",
+  "v0.5/formal/b13/particle-debris-128",
+  "v0.5/formal/b13/particle-smoke-128",
+  "v0.5/formal/b13/particle-spark-128",
+  "v0.5/formal/b13/trail-ember-128",
+  "v0.5/formal/b13/whitehot-edge-128",
+  "v0.5/formal/b14/banner-chapter-128",
+  "v0.5/formal/b14/banner-lamps-128",
+  "v0.5/formal/b14/layout-gate-128",
+  "v0.5/formal/b14/layout-spiral-128",
+  "v0.5/formal/b14/layout-wall-128",
+  "v0.5/formal/b14/result-fail-720x1280",
+  "v0.5/formal/b14/result-success-720x1280",
+  "v0.5/formal/b14/tutorial-cards-128",
+  "v0.5/formal/b14/tutorial-core-128",
+  "v0.5/formal/b14/tutorial-drag-128",
+  "v0.5/formal/b15/codex-denggou-128",
+  "v0.5/formal/b15/codex-dengjia-128",
+  "v0.5/formal/b15/codex-dengzhaotuo-128",
+  "v0.5/formal/b15/codex-lihua-128",
+  "v0.5/formal/b15/codex-xiaotongzhong-128",
+  "v0.5/formal/b15/fire-mark-full-128",
+  "v0.5/formal/b15/fire-mark-shallow-128",
+  "v0.5/formal/b15/skin-ember-128",
+  "v0.5/formal/b15/skin-gold-128",
+  "v0.5/formal/b15/skin-heart-128",
+  "v0.5/formal/b16/empty-state-128",
+  "v0.5/formal/b16/header-furnace-128",
+  "v0.5/formal/b16/header-scenes-128",
+  "v0.5/formal/b16/notice-error-128",
+  "v0.5/formal/b16/notice-warning-128",
+  "v0.5/formal/b16/panel-help-128",
+  "v0.5/formal/b16/setting-feedback-128",
+  "v0.5/formal/b16/setting-sound-128",
+  "v0.5/formal/b16/setting-vibration-128",
+  "v0.5/formal/b16/share-card-720x1280",
+  "v0.5/formal/b16/title-stamp-128",
+  "v0.5/formal/b17/ball-bluestone-128",
+  "v0.5/formal/b17/ball-echo-128",
+  "v0.5/formal/b17/ball-ember-128",
+  "v0.5/formal/b17/ball-gold-128",
+  "v0.5/formal/b17/ball-starfire-128",
+  "v0.5/formal/b17/ball-undying-128",
+  "v0.5/formal/b17/fx-ball-trail-aura-128",
+  "v0.5/formal/b17/fx-echo-combo-128",
+  "v0.5/formal/b17/fx-first-shield-128",
+  "v0.5/formal/b17/fx-split-128",
+  "v0.5/formal/b18/fx-paddle-hit-recover-128",
+  "v0.5/formal/b18/fx-paddle-perfect-128",
+  "v0.5/formal/b18/fx-paddle-shield-128",
+  "v0.5/formal/b18/fx-paddle-wide-128",
+  "v0.5/formal/b18/paddle-ember-rune-128",
+  "v0.5/formal/b18/paddle-fire-listener-128",
+  "v0.5/formal/b18/paddle-skin-ember-rune-128",
+  "v0.5/formal/b18/paddle-skin-gold-128",
+  "v0.5/formal/b18/paddle-skin-undying-heart-128",
+  "v0.5/formal/b18/paddle-wooden-tongs-128",
+  "v0.5/formal/backgrounds/art-005-shop-720x1280",
+  "v0.5/formal/backgrounds/art-006-battle-720x1280",
+  "v0.5/formal/badges-b05/badge-epic-128",
+  "v0.5/formal/badges-b05/badge-fine-128",
+  "v0.5/formal/badges-b05/badge-mythic-128",
+  "v0.5/formal/badges-b05/badge-normal-128",
+  "v0.5/formal/badges-b05/badge-rare-128",
+  "v0.5/formal/badges-b05/nameplate-128",
+  "v0.5/formal/badges-b05/star-premium-empty-128",
+  "v0.5/formal/badges-b05/star-premium-filled-128",
+  "v0.5/formal/badges-b05/star-standard-empty-128",
+  "v0.5/formal/badges-b05/star-standard-filled-128",
+  "v0.5/formal/badges-b05/stars-premium-128",
+  "v0.5/formal/badges-b05/stars-standard-128",
+  "v0.5/formal/badges-b05/status-complete-128",
+  "v0.5/formal/badges-b05/status-locked-128",
+  "v0.5/formal/chests-b19/scene-chest-bronze-closed",
+  "v0.5/formal/chests-b19/scene-chest-bronze-open",
+  "v0.5/formal/chests-b19/scene-chest-gold-closed",
+  "v0.5/formal/chests-b19/scene-chest-gold-open",
+  "v0.5/formal/chests-b19/scene-chest-silver-closed",
+  "v0.5/formal/chests-b19/scene-chest-silver-open",
+  "v0.5/formal/icons-b04/icon-arrow-left-128",
+  "v0.5/formal/icons-b04/icon-arrow-right-128",
+  "v0.5/formal/icons-b04/icon-back-128",
+  "v0.5/formal/icons-b04/icon-calendar-128",
+  "v0.5/formal/icons-b04/icon-chest-128",
+  "v0.5/formal/icons-b04/icon-codex-128",
+  "v0.5/formal/icons-b04/icon-coin-128",
+  "v0.5/formal/icons-b04/icon-fire-128",
+  "v0.5/formal/icons-b04/icon-furnace-128",
+  "v0.5/formal/icons-b04/icon-map-128",
+  "v0.5/formal/icons-b04/icon-record-128",
+  "v0.5/formal/icons-b04/icon-settings-128",
+  "v0.5/formal/icons-b04/icon-share-128",
+  "v0.5/formal/ui/art-001_ticket-tall-locked",
+  "v0.5/formal/ui/art-001_ticket-tall-normal",
+  "v0.5/formal/ui/art-001_ticket-tall-selected",
+  "v0.5/formal/ui/art-001_ticket-wide-locked",
+  "v0.5/formal/ui/art-001_ticket-wide-normal",
+  "v0.5/formal/ui/art-001_ticket-wide-selected",
+  "v0.5/formal/wares/scene-order-tea-lift",
+  "v0.5/formal/wares/scene-order-tea-lift-48",
+  "v0.5/ui/c01",
+  "v0.5/ui/c02-disabled",
+  "v0.5/ui/c02-ghost-disabled",
+  "v0.5/ui/c02-ghost-pressed",
+  "v0.5/ui/c02-normal",
+  "v0.5/ui/c02-pressed",
+  "v0.5/ui/c03",
+  "v0.5/ui/c04-core-progress",
+  "v0.5/ui/c05-order-tier-1",
+  "v0.5/ui/c05-order-tier-2",
+  "v0.5/ui/c05-order-tier-3",
+  "v0.5/ui/c05-order-tier-4",
+  "v0.5/ui/c05-order-tier-5",
+  "v0.5/ui/c07-locked",
+  "v0.5/ui/c07-normal",
+  "v0.5/ui/c07-selected",
+  "v0.5/ui/c08-locked",
+  "v0.5/ui/c08-normal",
+  "v0.5/ui/c08-selected",
+  "v0.5/ui/c09-codex-discovered",
+  "v0.5/ui/c09-codex-locked",
+  "v0.5/ui/c09-codex-mythic",
+  "v0.5/ui/c09-normal",
+  "v0.5/ui/c09-selected",
+  "v0.5/ui/user-full/homepage-v3/button-primary-disabled",
+  "v0.5/ui/user-full/homepage-v3/button-primary-normal",
+  "v0.5/ui/user-full/homepage-v3/button-primary-pressed",
+  "v0.5/ui/user-full/homepage-v3/button-secondary-disabled",
+  "v0.5/ui/user-full/homepage-v3/button-secondary-normal",
+  "v0.5/ui/user-full/homepage-v3/button-secondary-pressed",
+  "v0.5/ui/user-full/homepage-v3/panel-compact-normal",
+  "v0.5/ui/user-full/homepage-v3/panel-dialog-normal",
+  "v0.5/ui/user-full/homepage-v3/plaque-normal",
+  "v0.5/ui/user-full/homepage-v3/ticket-locked",
+  "v0.5/ui/user-full/homepage-v3/ticket-normal",
+  "v0.5/ui/user-full/homepage-v3/ticket-selected",
+  "v0.5/ui/user-full/order-original/button-primary-disabled",
+  "v0.5/ui/user-full/order-original/button-primary-normal",
+  "v0.5/ui/user-full/order-original/button-primary-pressed",
+  "v0.5/ui/user-full/order-original/button-secondary-disabled",
+  "v0.5/ui/user-full/order-original/button-secondary-normal",
+  "v0.5/ui/user-full/order-original/button-secondary-pressed",
+  "v0.5/ui/user-full/order-original/panel-compact-normal",
+  "v0.5/ui/user-full/order-original/panel-dialog-normal",
+  "v0.5/ui/user-full/order-original/plaque-normal",
+  "v0.5/ui/user-full/order-original/ticket-locked",
+  "v0.5/ui/user-full/order-original/ticket-normal",
+  "v0.5/ui/user-full/order-original/ticket-selected",
+  "v0.5/ui/user-pilot/homepage-v3/home-button-disabled",
+  "v0.5/ui/user-pilot/homepage-v3/home-button-normal",
+  "v0.5/ui/user-pilot/homepage-v3/home-button-pressed",
+  "v0.5/ui/user-pilot/homepage-v3/home-dialog",
+  "v0.5/ui/user-pilot/order-original/order-button-disabled",
+  "v0.5/ui/user-pilot/order-original/order-button-normal",
+  "v0.5/ui/user-pilot/order-original/order-button-pressed",
+  "v0.5/ui/user-pilot/order-original/order-dialog",
+  "v0.5/ui/v3/button-disabled-disabled",
+  "v0.5/ui/v3/button-disabled-normal",
+  "v0.5/ui/v3/button-disabled-pressed",
+  "v0.5/ui/v3/button-ghost-disabled",
+  "v0.5/ui/v3/button-ghost-normal",
+  "v0.5/ui/v3/button-ghost-pressed",
+  "v0.5/ui/v3/button-primary-disabled",
+  "v0.5/ui/v3/button-primary-normal",
+  "v0.5/ui/v3/button-primary-pressed",
+  "v0.5/ui/v3/button-secondary-disabled",
+  "v0.5/ui/v3/button-secondary-normal",
+  "v0.5/ui/v3/button-secondary-pressed",
+  "v0.5/ui/v3/counter",
+  "v0.5/ui/v3/nameplate",
+  "v0.5/ui/v3/panel-card",
+  "v0.5/ui/v3/panel-dialog",
+  "v0.5/ui/v3/panel-hud",
+  "v0.5/ui/v3/plaque",
+  "v0.5/ui/v3/progress-track",
+  "v0.5/ui/v3/ticket-locked",
+  "v0.5/ui/v3/ticket-normal",
+  "v0.5/ui/v3/ticket-selected"
+ ],
+ "entries": [
+  {
+   "id": "v05.bg.daily",
+   "path": "v0.5/formal/backgrounds/art-005-shop-720x1280"
+  },
+  {
+   "id": "v05.bg.battle",
+   "path": "v0.5/backgrounds/d02-720x1280"
+  },
+  {
+   "id": "v05.bg.shop",
+   "path": "v0.5/formal/backgrounds/art-005-shop-720x1280"
+  },
+  {
+   "id": "v05.bg.town",
+   "path": "v0.5/formal/backgrounds/art-005-shop-720x1280"
+  },
+  {
+   "id": "v05.bg.storefront",
+   "path": "v0.5/backgrounds/d03-shop-720x1280"
+  },
+  {
+   "id": "v05.bg.shopInterior",
+   "path": "v0.5/formal/backgrounds/art-006-battle-720x1280"
+  },
+  {
+   "id": "v05.font.body",
+   "path": "v0.5/fonts/LXGWWenKaiSC-Subset-Regular-cocos"
+  },
+  {
+   "id": "v05.font.title",
+   "path": "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos"
+  },
+  {
+   "id": "v05.font.button",
+   "path": "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos"
+  },
+  {
+   "id": "v05.ui.panel",
+   "path": "v0.5/ui/c01"
+  },
+  {
+   "id": "v05.ui.panel.main.compact",
+   "path": "v0.5/formal/b02/panel-main-128h"
+  },
+  {
+   "id": "v05.ui.button.normal",
+   "path": "v0.5/ui/c02-normal"
+  },
+  {
+   "id": "v05.ui.button.pressed",
+   "path": "v0.5/ui/c02-pressed"
+  },
+  {
+   "id": "v05.ui.button.disabled",
+   "path": "v0.5/ui/c02-disabled"
+  },
+  {
+   "id": "v05.ui.button.primary",
+   "path": "v0.5/formal/b03/button-primary-normal-128h"
+  },
+  {
+   "id": "v05.ui.button.primary.pressed",
+   "path": "v0.5/formal/b03/button-primary-pressed-128h"
+  },
+  {
+   "id": "v05.ui.button.primary.disabled",
+   "path": "v0.5/formal/b03/button-primary-disabled-128h"
+  },
+  {
+   "id": "v05.ui.button.secondary",
+   "path": "v0.5/formal/b03/button-secondary-normal-128h"
+  },
+  {
+   "id": "v05.ui.button.secondary.pressed",
+   "path": "v0.5/formal/b03/button-secondary-pressed-128h"
+  },
+  {
+   "id": "v05.ui.button.secondary.disabled",
+   "path": "v0.5/formal/b03/button-secondary-disabled-128h"
+  },
+  {
+   "id": "v05.ui.button.ghost",
+   "path": "v0.5/formal/b03/button-ghost-128h"
+  },
+  {
+   "id": "v05.ui.button.ghost.pressed",
+   "path": "v0.5/ui/c02-ghost-pressed"
+  },
+  {
+   "id": "v05.ui.button.ghost.disabled",
+   "path": "v0.5/ui/c02-ghost-disabled"
+  },
+  {
+   "id": "v05.ui.card",
+   "path": "v0.5/ui/c03"
+  },
+  {
+   "id": "v05.ui.coreProgress",
+   "path": "v0.5/ui/c04-core-progress"
+  },
+  {
+   "id": "v05.ui.icon.fire",
+   "path": "v0.5/formal/icons-b04/icon-fire-128"
+  },
+  {
+   "id": "v05.ui.icon.coin",
+   "path": "v0.5/formal/icons-b04/icon-coin-128"
+  },
+  {
+   "id": "v05.ui.icon.settings",
+   "path": "v0.5/formal/icons-b04/icon-settings-128"
+  },
+  {
+   "id": "v05.ui.icon.codex",
+   "path": "v0.5/formal/icons-b04/icon-codex-128"
+  },
+  {
+   "id": "v05.ui.icon.furnace",
+   "path": "v0.5/formal/icons-b04/icon-furnace-128"
+  },
+  {
+   "id": "v05.ui.icon.share",
+   "path": "v0.5/formal/icons-b04/icon-share-128"
+  },
+  {
+   "id": "v05.ui.icon.back",
+   "path": "v0.5/formal/icons-b04/icon-back-128"
+  },
+  {
+   "id": "v05.ui.icon.calendar",
+   "path": "v0.5/formal/icons-b04/icon-calendar-128"
+  },
+  {
+   "id": "v05.ui.icon.record",
+   "path": "v0.5/formal/icons-b04/icon-record-128"
+  },
+  {
+   "id": "v05.ui.icon.map",
+   "path": "v0.5/formal/icons-b04/icon-map-128"
+  },
+  {
+   "id": "v05.ui.icon.chest",
+   "path": "v0.5/formal/icons-b04/icon-chest-128"
+  },
+  {
+   "id": "v05.ui.chest.bronze.closed",
+   "path": "v0.5/formal/chests-b19/scene-chest-bronze-closed"
+  },
+  {
+   "id": "v05.ui.chest.bronze.open",
+   "path": "v0.5/formal/chests-b19/scene-chest-bronze-open"
+  },
+  {
+   "id": "v05.ui.chest.silver.closed",
+   "path": "v0.5/formal/chests-b19/scene-chest-silver-closed"
+  },
+  {
+   "id": "v05.ui.chest.silver.open",
+   "path": "v0.5/formal/chests-b19/scene-chest-silver-open"
+  },
+  {
+   "id": "v05.ui.chest.gold.closed",
+   "path": "v0.5/formal/chests-b19/scene-chest-gold-closed"
+  },
+  {
+   "id": "v05.ui.chest.gold.open",
+   "path": "v0.5/formal/chests-b19/scene-chest-gold-open"
+  },
+  {
+   "id": "v05.ui.icon.arrowLeft",
+   "path": "v0.5/formal/icons-b04/icon-arrow-left-128"
+  },
+  {
+   "id": "v05.ui.icon.arrowRight",
+   "path": "v0.5/formal/icons-b04/icon-arrow-right-128"
+  },
+  {
+   "id": "v05.ui.badge.normal",
+   "path": "v0.5/formal/badges-b05/badge-normal-128"
+  },
+  {
+   "id": "v05.ui.badge.fine",
+   "path": "v0.5/formal/badges-b05/badge-fine-128"
+  },
+  {
+   "id": "v05.ui.badge.rare",
+   "path": "v0.5/formal/badges-b05/badge-rare-128"
+  },
+  {
+   "id": "v05.ui.badge.epic",
+   "path": "v0.5/formal/badges-b05/badge-epic-128"
+  },
+  {
+   "id": "v05.ui.badge.mythic",
+   "path": "v0.5/formal/badges-b05/badge-mythic-128"
+  },
+  {
+   "id": "v05.ui.badge.stars-standard",
+   "path": "v0.5/formal/badges-b05/stars-standard-128"
+  },
+  {
+   "id": "v05.ui.badge.stars-premium",
+   "path": "v0.5/formal/badges-b05/stars-premium-128"
+  },
+  {
+   "id": "v05.ui.badge.star.standard.filled",
+   "path": "v0.5/formal/badges-b05/star-standard-filled-128"
+  },
+  {
+   "id": "v05.ui.badge.star.standard.empty",
+   "path": "v0.5/formal/badges-b05/star-standard-empty-128"
+  },
+  {
+   "id": "v05.ui.badge.star.premium.filled",
+   "path": "v0.5/formal/badges-b05/star-premium-filled-128"
+  },
+  {
+   "id": "v05.ui.badge.star.premium.empty",
+   "path": "v0.5/formal/badges-b05/star-premium-empty-128"
+  },
+  {
+   "id": "v05.ui.badge.status.locked",
+   "path": "v0.5/formal/badges-b05/status-locked-128"
+  },
+  {
+   "id": "v05.ui.badge.status.complete",
+   "path": "v0.5/formal/badges-b05/status-complete-128"
+  },
+  {
+   "id": "v05.ui.badge.nameplate",
+   "path": "v0.5/formal/badges-b05/nameplate-128"
+  },
+  {
+   "id": "v05.set.shangyuan",
+   "path": "v0.5/ui/c05-order-tier-1"
+  },
+  {
+   "id": "v05.set.liujin",
+   "path": "v0.5/ui/c05-order-tier-2"
+  },
+  {
+   "id": "v05.set.buxi",
+   "path": "v0.5/ui/c05-order-tier-3"
+  },
+  {
+   "id": "v05.bg.shop.interior",
+   "path": "v0.5/formal/b01/shop-interior-720x1280"
+  },
+  {
+   "id": "v05.bg.town.atlas",
+   "path": "v0.5/formal/b01/town-atlas-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.lantern-street.day",
+   "path": "v0.5/formal/b01/lantern-street-day-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.ancient-temple",
+   "path": "v0.5/formal/b01/ancient-temple-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.farmstead",
+   "path": "v0.5/formal/b01/farmstead-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.lantern-street.night",
+   "path": "v0.5/formal/b01/lantern-street-night-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.embroidery-workshop",
+   "path": "v0.5/formal/b01/embroidery-workshop-720x1280"
+  },
+  {
+   "id": "v05.bg.scene.ferry-crossing",
+   "path": "v0.5/formal/b01/ferry-crossing-720x1280"
+  },
+  {
+   "id": "v05.bg.chapter.transition",
+   "path": "v0.5/formal/b01/chapter-transition-720x1280"
+  },
+  {
+   "id": "v05.ui.panel.main",
+   "path": "v0.5/formal/b02/panel-main-720w"
+  },
+  {
+   "id": "v05.ui.panel.card",
+   "path": "v0.5/formal/b02/panel-card-720w"
+  },
+  {
+   "id": "v05.ui.panel.order.tall",
+   "path": "v0.5/formal/b02/ticket-tall-720w"
+  },
+  {
+   "id": "v05.ui.panel.order.wide",
+   "path": "v0.5/formal/b02/ticket-wide-720w"
+  },
+  {
+   "id": "v05.ui.panel.combat-hud",
+   "path": "v0.5/formal/b02/panel-combat-hud-720w"
+  },
+  {
+   "id": "v05.ui.panel.dialog",
+   "path": "v0.5/formal/b02/panel-dialog-720w"
+  },
+  {
+   "id": "v05.ui.panel.codex",
+   "path": "v0.5/formal/b02/panel-codex-720w"
+  },
+  {
+   "id": "v05.ui.panel.reward",
+   "path": "v0.5/formal/b02/panel-reward-720w"
+  },
+  {
+   "id": "v05.ui.panel.inventory",
+   "path": "v0.5/formal/b02/panel-inventory-720w"
+  },
+  {
+   "id": "v05.ui.panel.pause",
+   "path": "v0.5/formal/b02/panel-pause-720w"
+  },
+  {
+   "id": "v05.ui.button.primary.normal",
+   "path": "v0.5/formal/b03/button-primary-normal-128h"
+  },
+  {
+   "id": "v05.ui.button.secondary.normal",
+   "path": "v0.5/formal/b03/button-secondary-normal-128h"
+  },
+  {
+   "id": "v05.ui.button.selected",
+   "path": "v0.5/formal/b03/button-selected-128h"
+  },
+  {
+   "id": "v05.ui.button.arrow.left",
+   "path": "v0.5/formal/b03/button-arrow-left-128h"
+  },
+  {
+   "id": "v05.ui.button.arrow.right",
+   "path": "v0.5/formal/b03/button-arrow-right-128h"
+  },
+  {
+   "id": "v05.ui.hud.heat",
+   "path": "v0.5/formal/b06/hud-heat-128h"
+  },
+  {
+   "id": "v05.ui.hud.core-hp",
+   "path": "v0.5/formal/b06/hud-core-hp-128h"
+  },
+  {
+   "id": "v05.ui.hud.scene-progress",
+   "path": "v0.5/formal/b06/hud-scene-progress-128h"
+  },
+  {
+   "id": "v05.ui.hud.chest-threshold",
+   "path": "v0.5/formal/b06/hud-chest-threshold-128h"
+  },
+  {
+   "id": "v05.ui.hud.combo",
+   "path": "v0.5/formal/b06/hud-combo-128h"
+  },
+  {
+   "id": "v05.ui.hud.timer",
+   "path": "v0.5/formal/b06/hud-timer-128h"
+  },
+  {
+   "id": "v05.ui.hud.shield",
+   "path": "v0.5/formal/b06/hud-shield-128h"
+  },
+  {
+   "id": "v05.ui.hud.overdrive",
+   "path": "v0.5/formal/b06/hud-overdrive-128h"
+  },
+  {
+   "id": "v05.ui.hud.notification",
+   "path": "v0.5/formal/b06/hud-notification-128h"
+  },
+  {
+   "id": "v05.ui.hud.tutorial",
+   "path": "v0.5/formal/b06/hud-tutorial-128h"
+  },
+  {
+   "id": "v05.scene.card.lantern-street",
+   "path": "v0.5/formal/b01/scene-card-lantern-street-880x280"
+  },
+  {
+   "id": "v05.scene.card.ancient-temple",
+   "path": "v0.5/formal/b01/scene-card-ancient-temple-880x280"
+  },
+  {
+   "id": "v05.scene.card.farmstead",
+   "path": "v0.5/formal/b01/scene-card-farmstead-880x280"
+  },
+  {
+   "id": "v05.scene.card.embroidery-workshop",
+   "path": "v0.5/formal/b01/scene-card-embroidery-workshop-880x280"
+  },
+  {
+   "id": "v05.scene.card.ferry-crossing",
+   "path": "v0.5/formal/b01/scene-card-ferry-crossing-880x280"
+  },
+  {
+   "id": "v05.card.tiantan",
+   "path": "v0.5/formal/b11/card-coal-128"
+  },
+  {
+   "id": "v05.card.huanshui",
+   "path": "v0.5/formal/b11/card-water-128"
+  },
+  {
+   "id": "v05.card.fenglu",
+   "path": "v0.5/formal/b11/card-seal-128"
+  },
+  {
+   "id": "v05.card.qingbangshou",
+   "path": "v0.5/formal/b11/card-helper-128"
+  },
+  {
+   "id": "v05.drop.multi",
+   "path": "v0.5/formal/b11/drop-multiball-128"
+  },
+  {
+   "id": "v05.drop.slow",
+   "path": "v0.5/formal/b11/drop-delay-128"
+  },
+  {
+   "id": "v05.drop.shield",
+   "path": "v0.5/formal/b11/drop-shield-128"
+  },
+  {
+   "id": "v05.drop.wide",
+   "path": "v0.5/formal/b11/drop-wide-128"
+  },
+  {
+   "id": "v05.item.ember.group",
+   "path": "v0.5/formal/b11/item-ember-group-128"
+  },
+  {
+   "id": "v05.item.ember.core",
+   "path": "v0.5/formal/b11/item-ember-core-128"
+  },
+  {
+   "id": "v05.item.ember.sparks",
+   "path": "v0.5/formal/b11/item-ember-sparks-128"
+  },
+  {
+   "id": "v05.item.tongs.group",
+   "path": "v0.5/formal/b11/item-tongs-group-128"
+  },
+  {
+   "id": "v05.item.tongs.left",
+   "path": "v0.5/formal/b11/item-tongs-left-128"
+  },
+  {
+   "id": "v05.item.tongs.right",
+   "path": "v0.5/formal/b11/item-tongs-right-128"
+  },
+  {
+   "id": "v05.fx.spark",
+   "path": "v0.5/formal/b13/particle-spark-128"
+  },
+  {
+   "id": "v05.fx.smoke",
+   "path": "v0.5/formal/b13/particle-smoke-128"
+  },
+  {
+   "id": "v05.fx.debris",
+   "path": "v0.5/formal/b13/particle-debris-128"
+  },
+  {
+   "id": "v05.fx.trail",
+   "path": "v0.5/formal/b13/trail-ember-128"
+  },
+  {
+   "id": "v05.fx.hit",
+   "path": "v0.5/formal/b13/hit-star-128"
+  },
+  {
+   "id": "v05.fx.whitehot",
+   "path": "v0.5/formal/b13/whitehot-edge-128"
+  },
+  {
+   "id": "v05.fx.overdrive",
+   "path": "v0.5/formal/b13/overdrive-ring-128"
+  },
+  {
+   "id": "v05.fx.collapse",
+   "path": "v0.5/formal/b13/furnace-collapse-128"
+  },
+  {
+   "id": "v05.fx.bossFlash",
+   "path": "v0.5/formal/b13/boss-flash-128"
+  },
+  {
+   "id": "v05.fx.dropRing",
+   "path": "v0.5/formal/b13/drop-ring-128"
+  },
+  {
+   "id": "v05.result.success",
+   "path": "v0.5/formal/b14/result-success-720x1280"
+  },
+  {
+   "id": "v05.result.fail",
+   "path": "v0.5/formal/b14/result-fail-720x1280"
+  },
+  {
+   "id": "v05.tutorial.drag",
+   "path": "v0.5/formal/b14/tutorial-drag-128"
+  },
+  {
+   "id": "v05.tutorial.core",
+   "path": "v0.5/formal/b14/tutorial-core-128"
+  },
+  {
+   "id": "v05.tutorial.cards",
+   "path": "v0.5/formal/b14/tutorial-cards-128"
+  },
+  {
+   "id": "v05.layout.wall",
+   "path": "v0.5/formal/b14/layout-wall-128"
+  },
+  {
+   "id": "v05.layout.gate",
+   "path": "v0.5/formal/b14/layout-gate-128"
+  },
+  {
+   "id": "v05.layout.spiral",
+   "path": "v0.5/formal/b14/layout-spiral-128"
+  },
+  {
+   "id": "v05.banner.chapter",
+   "path": "v0.5/formal/b14/banner-chapter-128"
+  },
+  {
+   "id": "v05.banner.lamps",
+   "path": "v0.5/formal/b14/banner-lamps-128"
+  },
+  {
+   "id": "v05.codex.ware.denggou",
+   "path": "v0.5/formal/b15/codex-denggou-128"
+  },
+  {
+   "id": "v05.codex.ware.dengjia",
+   "path": "v0.5/formal/b15/codex-dengjia-128"
+  },
+  {
+   "id": "v05.codex.ware.dengzhaotuo",
+   "path": "v0.5/formal/b15/codex-dengzhaotuo-128"
+  },
+  {
+   "id": "v05.codex.ware.lihua",
+   "path": "v0.5/formal/b15/codex-lihua-128"
+  },
+  {
+   "id": "v05.codex.ware.xiaotongzhong",
+   "path": "v0.5/formal/b15/codex-xiaotongzhong-128"
+  },
+  {
+   "id": "v05.codex.fire.full",
+   "path": "v0.5/formal/b15/fire-mark-full-128"
+  },
+  {
+   "id": "v05.codex.fire.shallow",
+   "path": "v0.5/formal/b15/fire-mark-shallow-128"
+  },
+  {
+   "id": "v05.skin.ember",
+   "path": "v0.5/formal/b15/skin-ember-128"
+  },
+  {
+   "id": "v05.skin.gold",
+   "path": "v0.5/formal/b15/skin-gold-128"
+  },
+  {
+   "id": "v05.skin.heart",
+   "path": "v0.5/formal/b15/skin-heart-128"
+  },
+  {
+   "id": "v05.ui.share.card",
+   "path": "v0.5/formal/b16/share-card-720x1280"
+  },
+  {
+   "id": "v05.ui.title.stamp",
+   "path": "v0.5/formal/b16/title-stamp-128"
+  },
+  {
+   "id": "v05.ui.header.scenes",
+   "path": "v0.5/formal/b16/header-scenes-128"
+  },
+  {
+   "id": "v05.ui.header.furnace",
+   "path": "v0.5/formal/b16/header-furnace-128"
+  },
+  {
+   "id": "v05.ui.setting.sound",
+   "path": "v0.5/formal/b16/setting-sound-128"
+  },
+  {
+   "id": "v05.ui.setting.vibration",
+   "path": "v0.5/formal/b16/setting-vibration-128"
+  },
+  {
+   "id": "v05.ui.setting.feedback",
+   "path": "v0.5/formal/b16/setting-feedback-128"
+  },
+  {
+   "id": "v05.ui.panel.help",
+   "path": "v0.5/formal/b16/panel-help-128"
+  },
+  {
+   "id": "v05.ui.notice.warning",
+   "path": "v0.5/formal/b16/notice-warning-128"
+  },
+  {
+   "id": "v05.ui.notice.error",
+   "path": "v0.5/formal/b16/notice-error-128"
+  },
+  {
+   "id": "v05.ui.empty",
+   "path": "v0.5/formal/b16/empty-state-128"
+  },
+  {
+   "id": "v05.ball.ember",
+   "path": "v0.5/formal/b17/ball-ember-128"
+  },
+  {
+   "id": "v05.ball.bluestone",
+   "path": "v0.5/formal/b17/ball-bluestone-128"
+  },
+  {
+   "id": "v05.ball.gold",
+   "path": "v0.5/formal/b17/ball-gold-128"
+  },
+  {
+   "id": "v05.ball.starfire",
+   "path": "v0.5/formal/b17/ball-starfire-128"
+  },
+  {
+   "id": "v05.ball.echo",
+   "path": "v0.5/formal/b17/ball-echo-128"
+  },
+  {
+   "id": "v05.ball.undying",
+   "path": "v0.5/formal/b17/ball-undying-128"
+  },
+  {
+   "id": "v05.fx.split",
+   "path": "v0.5/formal/b17/fx-split-128"
+  },
+  {
+   "id": "v05.fx.echo-combo",
+   "path": "v0.5/formal/b17/fx-echo-combo-128"
+  },
+  {
+   "id": "v05.fx.first-shield",
+   "path": "v0.5/formal/b17/fx-first-shield-128"
+  },
+  {
+   "id": "v05.fx.ball-trail-aura",
+   "path": "v0.5/formal/b17/fx-ball-trail-aura-128"
+  },
+  {
+   "id": "v05.paddle.wooden-tongs",
+   "path": "v0.5/formal/b18/paddle-wooden-tongs-128"
+  },
+  {
+   "id": "v05.paddle.ember-rune",
+   "path": "v0.5/formal/b18/paddle-ember-rune-128"
+  },
+  {
+   "id": "v05.paddle.fire-listener",
+   "path": "v0.5/formal/b18/paddle-fire-listener-128"
+  },
+  {
+   "id": "v05.paddle.skin.ember-rune",
+   "path": "v0.5/formal/b18/paddle-skin-ember-rune-128"
+  },
+  {
+   "id": "v05.paddle.skin.gold",
+   "path": "v0.5/formal/b18/paddle-skin-gold-128"
+  },
+  {
+   "id": "v05.paddle.skin.undying-heart",
+   "path": "v0.5/formal/b18/paddle-skin-undying-heart-128"
+  },
+  {
+   "id": "v05.fx.paddle-perfect",
+   "path": "v0.5/formal/b18/fx-paddle-perfect-128"
+  },
+  {
+   "id": "v05.fx.paddle-shield",
+   "path": "v0.5/formal/b18/fx-paddle-shield-128"
+  },
+  {
+   "id": "v05.fx.paddle-wide",
+   "path": "v0.5/formal/b18/fx-paddle-wide-128"
+  },
+  {
+   "id": "v05.fx.paddle-hit-recover",
+   "path": "v0.5/formal/b18/fx-paddle-hit-recover-128"
+  },
+  {
+   "id": "v05.ui.v3.button.primary",
+   "path": "v0.5/ui/v3/button-primary-normal"
+  },
+  {
+   "id": "v05.ui.v3.button.primary.pressed",
+   "path": "v0.5/ui/v3/button-primary-pressed"
+  },
+  {
+   "id": "v05.ui.v3.button.primary.disabled",
+   "path": "v0.5/ui/v3/button-primary-disabled"
+  },
+  {
+   "id": "v05.ui.v3.button.secondary",
+   "path": "v0.5/ui/v3/button-secondary-normal"
+  },
+  {
+   "id": "v05.ui.v3.button.secondary.pressed",
+   "path": "v0.5/ui/v3/button-secondary-pressed"
+  },
+  {
+   "id": "v05.ui.v3.button.secondary.disabled",
+   "path": "v0.5/ui/v3/button-secondary-disabled"
+  },
+  {
+   "id": "v05.ui.v3.button.ghost",
+   "path": "v0.5/ui/v3/button-ghost-normal"
+  },
+  {
+   "id": "v05.ui.v3.button.ghost.pressed",
+   "path": "v0.5/ui/v3/button-ghost-pressed"
+  },
+  {
+   "id": "v05.ui.v3.button.ghost.disabled",
+   "path": "v0.5/ui/v3/button-ghost-disabled"
+  },
+  {
+   "id": "v05.ui.v3.button.disabled",
+   "path": "v0.5/ui/v3/button-disabled-normal"
+  },
+  {
+   "id": "v05.ui.v3.button.disabled.pressed",
+   "path": "v0.5/ui/v3/button-disabled-pressed"
+  },
+  {
+   "id": "v05.ui.v3.button.disabled.disabled",
+   "path": "v0.5/ui/v3/button-disabled-disabled"
+  },
+  {
+   "id": "v05.ui.v3.panel.dialog",
+   "path": "v0.5/ui/v3/panel-dialog"
+  },
+  {
+   "id": "v05.ui.v3.panel.card",
+   "path": "v0.5/ui/v3/panel-card"
+  },
+  {
+   "id": "v05.ui.v3.panel.hud",
+   "path": "v0.5/ui/v3/panel-hud"
+  },
+  {
+   "id": "v05.ui.v3.ticket.normal",
+   "path": "v0.5/ui/v3/ticket-normal"
+  },
+  {
+   "id": "v05.ui.v3.ticket.selected",
+   "path": "v0.5/ui/v3/ticket-selected"
+  },
+  {
+   "id": "v05.ui.v3.ticket.locked",
+   "path": "v0.5/ui/v3/ticket-locked"
+  },
+  {
+   "id": "v05.ui.v3.plaque",
+   "path": "v0.5/ui/v3/plaque"
+  },
+  {
+   "id": "v05.ui.v3.counter",
+   "path": "v0.5/ui/v3/counter"
+  },
+  {
+   "id": "v05.ui.v3.progress",
+   "path": "v0.5/ui/v3/progress-track"
+  },
+  {
+   "id": "v05.ui.v3.nameplate",
+   "path": "v0.5/ui/v3/nameplate"
+  },
+  {
+   "id": "v05.ui.pilot.home.button.primary",
+   "path": "v0.5/ui/user-pilot/homepage-v3/home-button-normal"
+  },
+  {
+   "id": "v05.ui.pilot.home.button.primary.pressed",
+   "path": "v0.5/ui/user-pilot/homepage-v3/home-button-pressed"
+  },
+  {
+   "id": "v05.ui.pilot.home.button.primary.disabled",
+   "path": "v0.5/ui/user-pilot/homepage-v3/home-button-disabled"
+  },
+  {
+   "id": "v05.ui.pilot.home.panel.dialog",
+   "path": "v0.5/ui/user-pilot/homepage-v3/home-dialog"
+  },
+  {
+   "id": "v05.ui.pilot.order.button.primary",
+   "path": "v0.5/ui/user-pilot/order-original/order-button-normal"
+  },
+  {
+   "id": "v05.ui.pilot.order.button.primary.pressed",
+   "path": "v0.5/ui/user-pilot/order-original/order-button-pressed"
+  },
+  {
+   "id": "v05.ui.pilot.order.button.primary.disabled",
+   "path": "v0.5/ui/user-pilot/order-original/order-button-disabled"
+  },
+  {
+   "id": "v05.ui.pilot.order.panel.dialog",
+   "path": "v0.5/ui/user-pilot/order-original/order-dialog"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.primary",
+   "path": "v0.5/ui/user-full/homepage-v3/button-primary-normal"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.primary.pressed",
+   "path": "v0.5/ui/user-full/homepage-v3/button-primary-pressed"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.primary.disabled",
+   "path": "v0.5/ui/user-full/homepage-v3/button-primary-disabled"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.secondary",
+   "path": "v0.5/ui/user-full/homepage-v3/button-secondary-normal"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.secondary.pressed",
+   "path": "v0.5/ui/user-full/homepage-v3/button-secondary-pressed"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.button.secondary.disabled",
+   "path": "v0.5/ui/user-full/homepage-v3/button-secondary-disabled"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.panel.dialog",
+   "path": "v0.5/ui/user-full/homepage-v3/panel-dialog-normal"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.panel.compact",
+   "path": "v0.5/ui/user-full/homepage-v3/panel-compact-normal"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.ticket.normal",
+   "path": "v0.5/ui/user-full/homepage-v3/ticket-normal"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.ticket.selected",
+   "path": "v0.5/ui/user-full/homepage-v3/ticket-selected"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.ticket.locked",
+   "path": "v0.5/ui/user-full/homepage-v3/ticket-locked"
+  },
+  {
+   "id": "v05.ui.user.homepage-v3.plaque",
+   "path": "v0.5/ui/user-full/homepage-v3/plaque-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.primary",
+   "path": "v0.5/ui/user-full/order-original/button-primary-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.primary.pressed",
+   "path": "v0.5/ui/user-full/order-original/button-primary-pressed"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.primary.disabled",
+   "path": "v0.5/ui/user-full/order-original/button-primary-disabled"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.secondary",
+   "path": "v0.5/ui/user-full/order-original/button-secondary-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.secondary.pressed",
+   "path": "v0.5/ui/user-full/order-original/button-secondary-pressed"
+  },
+  {
+   "id": "v05.ui.user.order-original.button.secondary.disabled",
+   "path": "v0.5/ui/user-full/order-original/button-secondary-disabled"
+  },
+  {
+   "id": "v05.ui.user.order-original.panel.dialog",
+   "path": "v0.5/ui/user-full/order-original/panel-dialog-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.panel.compact",
+   "path": "v0.5/ui/user-full/order-original/panel-compact-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.ticket.normal",
+   "path": "v0.5/ui/user-full/order-original/ticket-normal"
+  },
+  {
+   "id": "v05.ui.user.order-original.ticket.selected",
+   "path": "v0.5/ui/user-full/order-original/ticket-selected"
+  },
+  {
+   "id": "v05.ui.user.order-original.ticket.locked",
+   "path": "v0.5/ui/user-full/order-original/ticket-locked"
+  },
+  {
+   "id": "v05.ui.user.order-original.plaque",
+   "path": "v0.5/ui/user-full/order-original/plaque-normal"
+  },
+  {
+   "id": "v05.scene.lantern-street",
+   "path": "v0.5/formal/b01/scene-card-lantern-street-880x280"
+  },
+  {
+   "id": "v05.scene.ancient-temple",
+   "path": "v0.5/formal/b01/scene-card-ancient-temple-880x280"
+  },
+  {
+   "id": "v05.scene.farmstead",
+   "path": "v0.5/formal/b01/scene-card-farmstead-880x280"
+  },
+  {
+   "id": "v05.scene.embroidery-workshop",
+   "path": "v0.5/formal/b01/scene-card-embroidery-workshop-880x280"
+  },
+  {
+   "id": "v05.scene.ferry-crossing",
+   "path": "v0.5/formal/b01/scene-card-ferry-crossing-880x280"
+  },
+  {
+   "id": "v05.ui.tier.1",
+   "path": "v0.5/ui/c05-order-tier-1"
+  },
+  {
+   "id": "v05.ui.tier.2",
+   "path": "v0.5/ui/c05-order-tier-2"
+  },
+  {
+   "id": "v05.ui.tier.3",
+   "path": "v0.5/ui/c05-order-tier-3"
+  },
+  {
+   "id": "v05.ui.tier.4",
+   "path": "v0.5/ui/c05-order-tier-4"
+  },
+  {
+   "id": "v05.ui.tier.5",
+   "path": "v0.5/ui/c05-order-tier-5"
+  },
+  {
+   "id": "v05.ui.order.normal",
+   "path": "v0.5/ui/c07-normal"
+  },
+  {
+   "id": "v05.ui.tool.normal",
+   "path": "v0.5/ui/c08-normal"
+  },
+  {
+   "id": "v05.ui.order.selected",
+   "path": "v0.5/ui/c07-selected"
+  },
+  {
+   "id": "v05.ui.tool.selected",
+   "path": "v0.5/ui/c08-selected"
+  },
+  {
+   "id": "v05.ui.order.locked",
+   "path": "v0.5/ui/c07-locked"
+  },
+  {
+   "id": "v05.ui.tool.locked",
+   "path": "v0.5/ui/c08-locked"
+  },
+  {
+   "id": "v05.ui.codex.normal",
+   "path": "v0.5/ui/c09-normal"
+  },
+  {
+   "id": "v05.ui.codex.selected",
+   "path": "v0.5/ui/c09-selected"
+  },
+  {
+   "id": "v05.ui.codex.locked",
+   "path": "v0.5/ui/c09-codex-locked"
+  },
+  {
+   "id": "v05.ui.codex.discovered",
+   "path": "v0.5/ui/c09-codex-discovered"
+  },
+  {
+   "id": "v05.ui.codex.mythic",
+   "path": "v0.5/ui/c09-codex-mythic"
+  },
+  {
+   "id": "v05.ware.denggou",
+   "path": "v0.5/formal/b07-wares-tools/ware-denggou-128"
+  },
+  {
+   "id": "v05.ware.dengjia",
+   "path": "v0.5/formal/b07-wares-tools/ware-dengjia-128"
+  },
+  {
+   "id": "v05.ware.dengzhaotuo",
+   "path": "v0.5/formal/b07-wares-tools/ware-dengzhaotuo-128"
+  },
+  {
+   "id": "v05.ware.lihua",
+   "path": "v0.5/formal/b07-wares-tools/ware-lihua-128"
+  },
+  {
+   "id": "v05.ware.xiaotongzhong",
+   "path": "v0.5/formal/b07-wares-tools/ware-xiaotongzhong-128"
+  },
+  {
+   "id": "v05.ware.scene-order-carry-lantern-ring",
+   "path": "v0.5/formal/b08-scene-wares/carry-lantern-ring-128"
+  },
+  {
+   "id": "v05.ware.scene-order-carousel-lamp-rack",
+   "path": "v0.5/formal/b08-scene-wares/carousel-lamp-rack-128"
+  },
+  {
+   "id": "v05.ware.scene-order-bell-clapper",
+   "path": "v0.5/formal/b08-scene-wares/bell-clapper-128"
+  },
+  {
+   "id": "v05.ware.scene-order-qing-striker",
+   "path": "v0.5/formal/b08-scene-wares/qing-striker-128"
+  },
+  {
+   "id": "v05.ware.scene-order-incense-burner",
+   "path": "v0.5/formal/b08-scene-wares/incense-burner-128"
+  },
+  {
+   "id": "v05.ware.scene-order-buddhist-lamp-stand",
+   "path": "v0.5/formal/b08-scene-wares/buddhist-lamp-stand-128"
+  },
+  {
+   "id": "v05.ware.scene-order-hoe",
+   "path": "v0.5/formal/b08-scene-wares/hoe-128"
+  },
+  {
+   "id": "v05.ware.scene-order-sickle",
+   "path": "v0.5/formal/b08-scene-wares/sickle-128"
+  },
+  {
+   "id": "v05.ware.scene-order-rake",
+   "path": "v0.5/formal/b08-scene-wares/rake-128"
+  },
+  {
+   "id": "v05.ware.scene-order-sluice-hook",
+   "path": "v0.5/formal/b08-scene-wares/sluice-hook-128"
+  },
+  {
+   "id": "v05.ware.scene-order-thread-scissors",
+   "path": "v0.5/formal/b09-scene-wares/thread-scissors-128"
+  },
+  {
+   "id": "v05.ware.scene-order-flower-scissors",
+   "path": "v0.5/formal/b09-scene-wares/flower-scissors-128"
+  },
+  {
+   "id": "v05.ware.scene-order-hand-mirror",
+   "path": "v0.5/formal/b09-scene-wares/hand-mirror-128"
+  },
+  {
+   "id": "v05.ware.scene-order-hairpin-ring",
+   "path": "v0.5/formal/b09-scene-wares/hairpin-ring-128"
+  },
+  {
+   "id": "v05.ware.scene-order-double-happiness-mirror",
+   "path": "v0.5/formal/b09-scene-wares/double-happiness-mirror-128"
+  },
+  {
+   "id": "v05.ware.scene-order-kettle-hook",
+   "path": "v0.5/formal/b09-scene-wares/kettle-hook-128"
+  },
+  {
+   "id": "v05.ware.scene-order-cable-ring",
+   "path": "v0.5/formal/b09-scene-wares/cable-ring-128"
+  },
+  {
+   "id": "v05.ware.scene-order-anchor-chain",
+   "path": "v0.5/formal/b09-scene-wares/anchor-chain-128"
+  },
+  {
+   "id": "v05.ware.scene-order-anchor-hook",
+   "path": "v0.5/formal/b09-scene-wares/anchor-hook-128"
+  },
+  {
+   "id": "v05.ware.scene-order-tea-lift",
+   "path": "v0.5/formal/wares/scene-order-tea-lift"
+  },
+  {
+   "id": "v05.ware.blank",
+   "path": "v0.5/formal/b09-scene-wares/ware-blank-128"
+  },
+  {
+   "id": "v05.customer.cui",
+   "path": "v0.5/formal/b10-characters/cui-128"
+  },
+  {
+   "id": "v05.customer.tie",
+   "path": "v0.5/formal/b10-characters/apprentice-128"
+  },
+  {
+   "id": "v05.customer.monastery",
+   "path": "v0.5/formal/b10-characters/monastery-128"
+  },
+  {
+   "id": "v05.customer.alu",
+   "path": "v0.5/formal/b10-characters/alu-128"
+  },
+  {
+   "id": "v05.customer.tongbo",
+   "path": "v0.5/formal/b10-characters/tongbo-128"
+  },
+  {
+   "id": "v05.customer.zhishi",
+   "path": "v0.5/formal/b10-characters/weaver-128"
+  },
+  {
+   "id": "v05.customer.lao-kan",
+   "path": "v0.5/formal/b10-characters/lao-kan-128"
+  },
+  {
+   "id": "v05.customer.ding-jiu",
+   "path": "v0.5/formal/b10-characters/ding-jiu-128"
+  },
+  {
+   "id": "v05.customer.su-er",
+   "path": "v0.5/formal/b10-characters/su-er-128"
+  },
+  {
+   "id": "v05.customer.liu-xianzi",
+   "path": "v0.5/formal/b10-characters/liu-xianzi-128"
+  },
+  {
+   "id": "v05.tool.fengxiang",
+   "path": "v0.5/formal/b07-wares-tools/tool-fengxiang-128"
+  },
+  {
+   "id": "v05.tool.cuojinzhan",
+   "path": "v0.5/formal/b07-wares-tools/tool-cuojinzhan-128"
+  },
+  {
+   "id": "v05.tool.guanmo",
+   "path": "v0.5/formal/b07-wares-tools/tool-guanmo-128"
+  },
+  {
+   "id": "v05.tool.fenguangchui",
+   "path": "v0.5/formal/b07-wares-tools/tool-fenguangchui-128"
+  },
+  {
+   "id": "v05.core.furnace",
+   "path": "v0.5/formal/b07-wares-tools/core-furnace-128"
+  },
+  {
+   "id": "v05.combat.ball.ember",
+   "path": "v0.5/formal/b12-combat/ball-ember-128"
+  },
+  {
+   "id": "v05.combat.paddle.tongs",
+   "path": "v0.5/formal/b12-combat/paddle-tongs-128"
+  },
+  {
+   "id": "v05.combat.brick.normal",
+   "path": "v0.5/formal/b12-combat/brick-normal-128"
+  },
+  {
+   "id": "v05.combat.brick.heavy",
+   "path": "v0.5/formal/b12-combat/brick-heavy-128"
+  },
+  {
+   "id": "v05.combat.brick.eye",
+   "path": "v0.5/formal/b12-combat/brick-eye-128"
+  },
+  {
+   "id": "v05.combat.brick.rebound",
+   "path": "v0.5/formal/b12-combat/brick-rebound-128"
+  },
+  {
+   "id": "v05.combat.brick.shield",
+   "path": "v0.5/formal/b12-combat/brick-shield-128"
+  },
+  {
+   "id": "v05.combat.core",
+   "path": "v0.5/formal/b12-combat/core-furnace-128"
+  },
+  {
+   "id": "v05.ui.ticket.wide.normal",
+   "path": "v0.5/formal/ui/art-001_ticket-wide-normal"
+  },
+  {
+   "id": "v05.ui.ticket.tall.normal",
+   "path": "v0.5/formal/ui/art-001_ticket-tall-normal"
+  },
+  {
+   "id": "v05.ui.ticket.wide.selected",
+   "path": "v0.5/formal/ui/art-001_ticket-wide-selected"
+  },
+  {
+   "id": "v05.ui.ticket.tall.selected",
+   "path": "v0.5/formal/ui/art-001_ticket-tall-selected"
+  },
+  {
+   "id": "v05.ui.ticket.wide.locked",
+   "path": "v0.5/formal/ui/art-001_ticket-wide-locked"
+  },
+  {
+   "id": "v05.ui.ticket.tall.locked",
+   "path": "v0.5/formal/ui/art-001_ticket-tall-locked"
+  },
+  {
+   "id": "v05.boss.bell.phase1",
+   "path": "v0.5/formal/b12-combat/boss-bell-128"
+  },
+  {
+   "id": "v05.boss.core.phase1",
+   "path": "v0.5/formal/b12-combat/core-furnace-128"
+  },
+  {
+   "id": "v05.boss.shield.phase1",
+   "path": "v0.5/formal/b12-combat/boss-shield-128"
+  },
+  {
+   "id": "v05.boss.bell.phase2",
+   "path": "v0.5/formal/b12-combat/boss-bell-128"
+  },
+  {
+   "id": "v05.boss.core.phase2",
+   "path": "v0.5/formal/b12-combat/core-furnace-128"
+  },
+  {
+   "id": "v05.boss.shield.phase2",
+   "path": "v0.5/formal/b12-combat/boss-shield-128"
+  },
+  {
+   "id": "v05.sheet.A01",
+   "path": "v0.5/core/A01/sprite-sheet"
+  },
+  {
+   "id": "v05.A01.0",
+   "path": "v0.5/core/A01/frames/frame_00_待机_A"
+  },
+  {
+   "id": "v05.A01.1",
+   "path": "v0.5/core/A01/frames/frame_01_待机_B"
+  },
+  {
+   "id": "v05.A01.2",
+   "path": "v0.5/core/A01/frames/frame_02_移动_A"
+  },
+  {
+   "id": "v05.A01.3",
+   "path": "v0.5/core/A01/frames/frame_03_移动_B"
+  },
+  {
+   "id": "v05.A01.4",
+   "path": "v0.5/core/A01/frames/frame_04_挤压"
+  },
+  {
+   "id": "v05.A01.5",
+   "path": "v0.5/core/A01/frames/frame_05_命中"
+  },
+  {
+   "id": "v05.A01.6",
+   "path": "v0.5/core/A01/frames/frame_06_白热"
+  },
+  {
+   "id": "v05.A01.7",
+   "path": "v0.5/core/A01/frames/frame_07_消失"
+  },
+  {
+   "id": "v05.sheet.A02",
+   "path": "v0.5/core/A02/sprite-sheet"
+  },
+  {
+   "id": "v05.A02.0",
+   "path": "v0.5/core/A02/frames/frame_00_待机_A"
+  },
+  {
+   "id": "v05.A02.1",
+   "path": "v0.5/core/A02/frames/frame_01_待机_B"
+  },
+  {
+   "id": "v05.A02.2",
+   "path": "v0.5/core/A02/frames/frame_02_左移"
+  },
+  {
+   "id": "v05.A02.3",
+   "path": "v0.5/core/A02/frames/frame_03_右移"
+  },
+  {
+   "id": "v05.A02.4",
+   "path": "v0.5/core/A02/frames/frame_04_命中回弹"
+  },
+  {
+   "id": "v05.A02.5",
+   "path": "v0.5/core/A02/frames/frame_05_护盾"
+  },
+  {
+   "id": "v05.A02.6",
+   "path": "v0.5/core/A02/frames/frame_06_白热"
+  },
+  {
+   "id": "v05.A02.7",
+   "path": "v0.5/core/A02/frames/frame_07_回稳"
+  },
+  {
+   "id": "v05.sheet.A03",
+   "path": "v0.5/core/A03/sprite-sheet"
+  },
+  {
+   "id": "v05.A03.0",
+   "path": "v0.5/core/A03/frames/frame_00_余火纹"
+  },
+  {
+   "id": "v05.A03.1",
+   "path": "v0.5/core/A03/frames/frame_01_流金"
+  },
+  {
+   "id": "v05.A03.2",
+   "path": "v0.5/core/A03/frames/frame_02_不熄炉心"
+  },
+  {
+   "id": "v05.sheet.A04",
+   "path": "v0.5/core/A04/sprite-sheet"
+  },
+  {
+   "id": "v05.A04.0",
+   "path": "v0.5/core/A04/frames/frame_00_料砖"
+  },
+  {
+   "id": "v05.sheet.A05",
+   "path": "v0.5/core/A05/sprite-sheet"
+  },
+  {
+   "id": "v05.A05.0",
+   "path": "v0.5/core/A05/frames/frame_00_完整"
+  },
+  {
+   "id": "v05.A05.1",
+   "path": "v0.5/core/A05/frames/frame_01_裂纹_1"
+  },
+  {
+   "id": "v05.A05.2",
+   "path": "v0.5/core/A05/frames/frame_02_裂纹_2"
+  },
+  {
+   "id": "v05.sheet.A06",
+   "path": "v0.5/core/A06/sprite-sheet"
+  },
+  {
+   "id": "v05.A06.0",
+   "path": "v0.5/core/A06/frames/frame_00_官模砖"
+  },
+  {
+   "id": "v05.sheet.A07",
+   "path": "v0.5/core/A07/sprite-sheet"
+  },
+  {
+   "id": "v05.A07.0",
+   "path": "v0.5/core/A07/frames/frame_00_微光"
+  },
+  {
+   "id": "v05.A07.1",
+   "path": "v0.5/core/A07/frames/frame_01_亮"
+  },
+  {
+   "id": "v05.A07.2",
+   "path": "v0.5/core/A07/frames/frame_02_脉冲"
+  },
+  {
+   "id": "v05.A07.3",
+   "path": "v0.5/core/A07/frames/frame_03_高亮"
+  },
+  {
+   "id": "v05.sheet.A08",
+   "path": "v0.5/core/A08/sprite-sheet"
+  },
+  {
+   "id": "v05.A08.0",
+   "path": "v0.5/core/A08/frames/frame_00_待机_A"
+  },
+  {
+   "id": "v05.A08.1",
+   "path": "v0.5/core/A08/frames/frame_01_待机_B"
+  },
+  {
+   "id": "v05.A08.2",
+   "path": "v0.5/core/A08/frames/frame_02_待机_C"
+  },
+  {
+   "id": "v05.A08.3",
+   "path": "v0.5/core/A08/frames/frame_03_命中"
+  },
+  {
+   "id": "v05.sheet.A09",
+   "path": "v0.5/core/A09/sprite-sheet"
+  },
+  {
+   "id": "v05.A09.0",
+   "path": "v0.5/core/A09/frames/frame_00_呼吸_A"
+  },
+  {
+   "id": "v05.A09.1",
+   "path": "v0.5/core/A09/frames/frame_01_呼吸_B"
+  },
+  {
+   "id": "v05.A09.2",
+   "path": "v0.5/core/A09/frames/frame_02_呼吸_C"
+  },
+  {
+   "id": "v05.A09.3",
+   "path": "v0.5/core/A09/frames/frame_03_呼吸_D"
+  },
+  {
+   "id": "v05.A09.4",
+   "path": "v0.5/core/A09/frames/frame_04_受击"
+  },
+  {
+   "id": "v05.A09.5",
+   "path": "v0.5/core/A09/frames/frame_05_半血_A"
+  },
+  {
+   "id": "v05.A09.6",
+   "path": "v0.5/core/A09/frames/frame_06_半血_B"
+  },
+  {
+   "id": "v05.A09.7",
+   "path": "v0.5/core/A09/frames/frame_07_半血_C"
+  },
+  {
+   "id": "v05.A09.8",
+   "path": "v0.5/core/A09/frames/frame_08_残血_A"
+  },
+  {
+   "id": "v05.A09.9",
+   "path": "v0.5/core/A09/frames/frame_09_残血_B"
+  },
+  {
+   "id": "v05.A09.10",
+   "path": "v0.5/core/A09/frames/frame_10_收光"
+  },
+  {
+   "id": "v05.A09.11",
+   "path": "v0.5/core/A09/frames/frame_11_爆闪"
+  },
+  {
+   "id": "v05.sheet.A10",
+   "path": "v0.5/core/A10/sprite-sheet"
+  },
+  {
+   "id": "v05.A10.0",
+   "path": "v0.5/core/A10/frames/frame_00_完整_A"
+  },
+  {
+   "id": "v05.A10.1",
+   "path": "v0.5/core/A10/frames/frame_01_完整_B"
+  },
+  {
+   "id": "v05.A10.2",
+   "path": "v0.5/core/A10/frames/frame_02_完整_C"
+  },
+  {
+   "id": "v05.A10.3",
+   "path": "v0.5/core/A10/frames/frame_03_接缝开裂"
+  },
+  {
+   "id": "v05.A10.4",
+   "path": "v0.5/core/A10/frames/frame_04_破盾"
+  },
+  {
+   "id": "v05.A10.5",
+   "path": "v0.5/core/A10/frames/frame_05_消散"
+  },
+  {
+   "id": "v05.sheet.A11",
+   "path": "v0.5/core/A11/sprite-sheet"
+  },
+  {
+   "id": "v05.A11.0",
+   "path": "v0.5/core/A11/frames/frame_00_灯钩器坯"
+  },
+  {
+   "id": "v05.A11.1",
+   "path": "v0.5/core/A11/frames/frame_01_灯架器坯"
+  },
+  {
+   "id": "v05.A11.2",
+   "path": "v0.5/core/A11/frames/frame_02_灯罩托器坯"
+  },
+  {
+   "id": "v05.A11.3",
+   "path": "v0.5/core/A11/frames/frame_03_犁铧器坯"
+  },
+  {
+   "id": "v05.A11.4",
+   "path": "v0.5/core/A11/frames/frame_04_小铜钟器坯"
+  },
+  {
+   "id": "v05.sheet.B01",
+   "path": "v0.5/core/B01/sprite-sheet"
+  },
+  {
+   "id": "v05.B01.0",
+   "path": "v0.5/core/B01/frames/frame_00_星火"
+  },
+  {
+   "id": "v05.B01.1",
+   "path": "v0.5/core/B01/frames/frame_01_金屑"
+  },
+  {
+   "id": "v05.B01.2",
+   "path": "v0.5/core/B01/frames/frame_02_十字火星"
+  },
+  {
+   "id": "v05.B01.3",
+   "path": "v0.5/core/B01/frames/frame_03_白热火星"
+  },
+  {
+   "id": "v05.sheet.B02",
+   "path": "v0.5/core/B02/sprite-sheet"
+  },
+  {
+   "id": "v05.B02.0",
+   "path": "v0.5/core/B02/frames/frame_00_暖灰烟"
+  },
+  {
+   "id": "v05.B02.1",
+   "path": "v0.5/core/B02/frames/frame_01_灰褐烟"
+  },
+  {
+   "id": "v05.B02.2",
+   "path": "v0.5/core/B02/frames/frame_02_暖金烟"
+  },
+  {
+   "id": "v05.B02.3",
+   "path": "v0.5/core/B02/frames/frame_03_稀烟"
+  },
+  {
+   "id": "v05.sheet.B03",
+   "path": "v0.5/core/B03/sprite-sheet"
+  },
+  {
+   "id": "v05.B03.0",
+   "path": "v0.5/core/B03/frames/frame_00_料砖砂砾"
+  },
+  {
+   "id": "v05.B03.1",
+   "path": "v0.5/core/B03/frames/frame_01_夹灰块状"
+  },
+  {
+   "id": "v05.B03.2",
+   "path": "v0.5/core/B03/frames/frame_02_核心金片"
+  },
+  {
+   "id": "v05.sheet.B04",
+   "path": "v0.5/core/B04/sprite-sheet"
+  },
+  {
+   "id": "v05.B04.0",
+   "path": "v0.5/core/B04/frames/frame_00_普通拖尾"
+  },
+  {
+   "id": "v05.sheet.B05",
+   "path": "v0.5/core/B05/sprite-sheet"
+  },
+  {
+   "id": "v05.B05.0",
+   "path": "v0.5/core/B05/frames/frame_00_命中星芒"
+  },
+  {
+   "id": "v05.sheet.B06",
+   "path": "v0.5/core/B06/sprite-sheet"
+  },
+  {
+   "id": "v05.B06.0",
+   "path": "v0.5/core/B06/frames/frame_00_炉纹环收拢_A"
+  },
+  {
+   "id": "v05.B06.1",
+   "path": "v0.5/core/B06/frames/frame_01_炉纹环收拢_B"
+  },
+  {
+   "id": "v05.B06.2",
+   "path": "v0.5/core/B06/frames/frame_02_炉纹环收拢_C"
+  },
+  {
+   "id": "v05.B06.3",
+   "path": "v0.5/core/B06/frames/frame_03_收光"
+  },
+  {
+   "id": "v05.B06.4",
+   "path": "v0.5/core/B06/frames/frame_04_白热爆闪"
+  },
+  {
+   "id": "v05.B06.5",
+   "path": "v0.5/core/B06/frames/frame_05_碎片悬停_A"
+  },
+  {
+   "id": "v05.B06.6",
+   "path": "v0.5/core/B06/frames/frame_06_碎片悬停_B"
+  },
+  {
+   "id": "v05.B06.7",
+   "path": "v0.5/core/B06/frames/frame_07_碎片悬停_C"
+  },
+  {
+   "id": "v05.sheet.B07",
+   "path": "v0.5/core/B07/sprite-sheet"
+  },
+  {
+   "id": "v05.B07.0",
+   "path": "v0.5/core/B07/frames/frame_00_超载暖光环"
+  },
+  {
+   "id": "v05.ware.denggou.medium",
+   "path": "v0.5/formal/b07-wares-tools/ware-denggou-48"
+  },
+  {
+   "id": "v05.ware.dengjia.medium",
+   "path": "v0.5/formal/b07-wares-tools/ware-dengjia-48"
+  },
+  {
+   "id": "v05.ware.dengzhaotuo.medium",
+   "path": "v0.5/formal/b07-wares-tools/ware-dengzhaotuo-48"
+  },
+  {
+   "id": "v05.ware.lihua.medium",
+   "path": "v0.5/formal/b07-wares-tools/ware-lihua-48"
+  },
+  {
+   "id": "v05.ware.xiaotongzhong.medium",
+   "path": "v0.5/formal/b07-wares-tools/ware-xiaotongzhong-48"
+  },
+  {
+   "id": "v05.ware.scene-order-carry-lantern-ring.medium",
+   "path": "v0.5/formal/b08-scene-wares/carry-lantern-ring-48"
+  },
+  {
+   "id": "v05.ware.scene-order-carousel-lamp-rack.medium",
+   "path": "v0.5/formal/b08-scene-wares/carousel-lamp-rack-48"
+  },
+  {
+   "id": "v05.ware.scene-order-bell-clapper.medium",
+   "path": "v0.5/formal/b08-scene-wares/bell-clapper-48"
+  },
+  {
+   "id": "v05.ware.scene-order-qing-striker.medium",
+   "path": "v0.5/formal/b08-scene-wares/qing-striker-48"
+  },
+  {
+   "id": "v05.ware.scene-order-incense-burner.medium",
+   "path": "v0.5/formal/b08-scene-wares/incense-burner-48"
+  },
+  {
+   "id": "v05.ware.scene-order-buddhist-lamp-stand.medium",
+   "path": "v0.5/formal/b08-scene-wares/buddhist-lamp-stand-48"
+  },
+  {
+   "id": "v05.ware.scene-order-hoe.medium",
+   "path": "v0.5/formal/b08-scene-wares/hoe-48"
+  },
+  {
+   "id": "v05.ware.scene-order-sickle.medium",
+   "path": "v0.5/formal/b08-scene-wares/sickle-48"
+  },
+  {
+   "id": "v05.ware.scene-order-rake.medium",
+   "path": "v0.5/formal/b08-scene-wares/rake-48"
+  },
+  {
+   "id": "v05.ware.scene-order-sluice-hook.medium",
+   "path": "v0.5/formal/b08-scene-wares/sluice-hook-48"
+  },
+  {
+   "id": "v05.ware.scene-order-thread-scissors.medium",
+   "path": "v0.5/formal/b09-scene-wares/thread-scissors-48"
+  },
+  {
+   "id": "v05.ware.scene-order-flower-scissors.medium",
+   "path": "v0.5/formal/b09-scene-wares/flower-scissors-48"
+  },
+  {
+   "id": "v05.ware.scene-order-hand-mirror.medium",
+   "path": "v0.5/formal/b09-scene-wares/hand-mirror-48"
+  },
+  {
+   "id": "v05.ware.scene-order-hairpin-ring.medium",
+   "path": "v0.5/formal/b09-scene-wares/hairpin-ring-48"
+  },
+  {
+   "id": "v05.ware.scene-order-double-happiness-mirror.medium",
+   "path": "v0.5/formal/b09-scene-wares/double-happiness-mirror-48"
+  },
+  {
+   "id": "v05.ware.scene-order-kettle-hook.medium",
+   "path": "v0.5/formal/b09-scene-wares/kettle-hook-48"
+  },
+  {
+   "id": "v05.ware.scene-order-cable-ring.medium",
+   "path": "v0.5/formal/b09-scene-wares/cable-ring-48"
+  },
+  {
+   "id": "v05.ware.scene-order-anchor-chain.medium",
+   "path": "v0.5/formal/b09-scene-wares/anchor-chain-48"
+  },
+  {
+   "id": "v05.ware.scene-order-anchor-hook.medium",
+   "path": "v0.5/formal/b09-scene-wares/anchor-hook-48"
+  },
+  {
+   "id": "v05.ware.scene-order-tea-lift.medium",
+   "path": "v0.5/formal/wares/scene-order-tea-lift-48"
+  },
+  {
+   "id": "v05.ware.blank.medium",
+   "path": "v0.5/formal/b09-scene-wares/ware-blank-48"
+  }
+ ],
+ "p0Paths": [
+  "p0/backgrounds/bg_shop_bright",
+  "p0/backgrounds/bg_town_bright",
+  "p0/backgrounds/bg_gameplay",
+  "p0/backgrounds/bg_boss",
+  "p0/gameplay/brick_normal",
+  "p0/gameplay/brick_heavy",
+  "p0/gameplay/brick_rule",
+  "p0/gameplay/brick_eye",
+  "p0/gameplay/boss_bell",
+  "p0/gameplay/boss_shield",
+  "p0/gameplay/boss_core",
+  "p0/gameplay/paddle_old_tongs",
+  "p0/gameplay/ball_ember",
+  "p0/gameplay/drop_spark",
+  "p0/gameplay/drop_water",
+  "p0/gameplay/drop_charcoal",
+  "p0/gameplay/drop_tongs",
+  "p0/gameplay/particle_spark",
+  "p0/gameplay/particle_smoke",
+  "p0/ui/panel_frame",
+  "p0/ui/button_primary",
+  "p0/ui/button_secondary",
+  "p0/ui/hud_frame",
+  "p0/ui/icon_fire",
+  "p0/ui/icon_coin",
+  "p0/ui/icon_settings",
+  "p0/ui/lantern_on",
+  "p0/ui/lantern_off",
+  "p0/ui/grade_coarse",
+  "p0/ui/grade_good",
+  "p0/ui/grade_fine",
+  "p0/ui/grade_divine",
+  "p0/ui/progress_fill",
+  "p0/ui/bond_shangyuan",
+  "p0/ui/fire_mark_full",
+  "p0/ui/fire_mark_shallow",
+  "p0/ui/scroll_page",
+  "p0/content/fengxiang",
+  "p0/content/cuojinzhan",
+  "p0/content/guanmo",
+  "p0/content/fenguangchui",
+  "p0/content/tiantan",
+  "p0/content/huanshui",
+  "p0/content/fenglu",
+  "p0/content/qingbangshou",
+  "p0/content/denggou",
+  "p0/content/dengjia",
+  "p0/content/dengzhaotuo",
+  "p0/content/lihua",
+  "p0/content/xiaotongzhong",
+  "p0/content/cui",
+  "p0/content/alu",
+  "p0/content/tongbo",
+  "p0/content/zhishi",
+  "p0/content/npc_ajin",
+  "p0/content/npc_xinbo",
+  "p0/content/npc_louxiazi",
+  "p0/content/npc_heisan",
+  "p0/content/npc_zhupopo",
+  "p0/fonts/LXGWWenKaiSC-Subset-Regular-cocos",
+  "p0/fonts/NotoSerifSC-Subset-Bold-cocos"
+ ]
+}

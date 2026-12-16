@@ -1,0 +1,964 @@
+{
+ "generatedAt": "2026-12-15",
+ "groups": [
+  {
+   "id": "batch-B01",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B01 场景与背景",
+   "short": "B01",
+   "method": "AI 批量样张（B01-batch-sheet.png，5×2 格）→ 按格切割 → 96 色量化 → 720×1280 / 360×640 两档",
+   "script": "scripts/process-b01-b06-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B01 批次样张提示词（B01-场景与背景.txt）",
+   "promptText": "为《炉火不熄》制作一张场景与背景批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：店铺外立面、铺内背景、战斗背景、城镇图鉴背景、灯市街、古寺、田园、绣坊、渡口、章节过渡背景。统一风格：明亮中国古代田园城镇、玩具感2.5D、16/32-bit像素、暖纸色天空、青绿远山、白墙黛瓦、木构石基、灯笼炉火、清晰剪影、有限色板、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。店铺与场景中的招牌必须是空白木板或纯炉火符号，严禁出现汉字、伪文字、店名文字。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B01-batch-sheet.png",
+     "label": "B01-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B02",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B02 面板与边框",
+   "short": "B02",
+   "method": "AI 批量样张（B02-batch-sheet.png，5×2 格）→ 按格切割 → 九宫格导出（PNG + 9-patch JSON）",
+   "script": "scripts/process-b01-b06-assets.py",
+   "note": "B02 原始原图保留；切割后处理源素材已于 2026-12-14 按用户确认清理，游戏内运行副本保留。",
+   "promptKind": "batch",
+   "promptTitle": "B02 批次样张提示词（B02-面板与边框.txt）",
+   "promptText": "为《炉火不熄》制作一张面板与边框批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：主页面板、通用卡片框、宽订单票券、高订单票券、战斗HUD框、故事/对话框、图鉴详情框、套装奖励框、库存道具卡、暂停覆盖面板。统一风格：深青底、黄铜细边、8px圆角、低噪声像素纹样、统一内外双层边框、温暖但克制、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B02-batch-sheet.png",
+     "label": "B02-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B03",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B03 按钮与交互组件",
+   "short": "B03",
+   "method": "AI 批量样张（B03-batch-sheet.png，5×2 格）→ 按格切割 → 九宫格导出",
+   "script": "scripts/process-b01-b06-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B03 批次样张提示词（B03-按钮与交互组件.txt）",
+   "promptText": "为《炉火不熄》制作一张按钮与交互组件批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：主按钮默认、主按钮按下、主按钮禁用、次按钮默认、次按钮按下、次按钮禁用、返回/幽灵按钮、左右切换箭头、底部模块坞按钮、小动作按钮。统一风格：暖铜主按钮、深青次按钮、清晰按下/禁用/选中态、8px圆角、细金边、柔和内高光、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。逐格要求：第1格主按钮默认，第2格主按钮按下，第3格主按钮禁用，第4格次按钮默认，第5格次按钮按下，第6格次按钮禁用，第7格选中态按钮，第8格左箭头按钮，第9格右箭头按钮，第10格底部模块坞按钮。每个格子只画按钮本体，不画文字；状态必须通过明暗、内阴影、描边和形状清楚区分。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B03-batch-sheet.png",
+     "label": "B03-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B04",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B04 图标与小组件",
+   "short": "B04",
+   "method": "AI 批量样张（B04-batch-sheet.png，5×2 格）→ 按格切割 → 边缘漫水去背 → 32/64/128 三档",
+   "script": "scripts/process-b04-icons.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B04 批次样张提示词（B04-图标与小组件.txt）",
+   "promptText": "为《炉火不熄》制作一张图标与小组件批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：炉火图标、炉钱图标、设置图标、图鉴图标、炉具图标、分享图标、返回图标、日历图标、场景地图图标、宝箱/装备图标。统一风格：统一2px像素描边、暖铜+米白+青绿配色、清晰语义剪影、32/64px均可见、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B04-batch-sheet.png",
+     "label": "B04-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B05",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B05 标签、纹章与状态",
+   "short": "B05",
+   "method": "AI 批量样张（B05-batch-sheet.png）→ 2026-12-14 起改为从原始 batch-sheet 直接提取高清透明母版 → 去背 → 32/64/128",
+   "script": "scripts/import-b05-source-badges.py",
+   "note": "B05 原始原图与处理素材保留；五枚品级勋章按原图像素复刻标准直接取自原始 batch-sheet。",
+   "promptKind": "batch",
+   "promptTitle": "B05 批次样张提示词（B05-标签、纹章与状态.txt）",
+   "promptText": "为《炉火不熄》制作一张标签、纹章与状态批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：普通品级纹章、精良品级纹章、稀品级纹章、史诗品级纹章、神话品级纹章、粗品/良品星级、精品/神品星级、未解锁状态签、当前/已完成状态签、打法/顾客名牌。统一风格：形状+颜色双编码、五档品级灰度可区分、像素印章/刻度/锁形/勾选标识、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B05-batch-sheet.png",
+     "label": "B05-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B06",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B06 进度、计时与提示条",
+   "short": "B06",
+   "method": "AI 批量样张（B06-batch-sheet.png，5×2 格）→ 按格切割 → 九宫格导出（高度档 h）",
+   "script": "scripts/process-b01-b06-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B06 批次样张提示词（B06-进度、计时与提示条.txt）",
+   "promptText": "为《炉火不熄》制作一张进度、计时与提示条批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：炉热条、核心HP条、场景进度点、宝箱阈值分段、连击计数器、计时器、护盾层数、超载倒计时、通知/飘字、新手提示条。统一风格：统一高度与分段、深青底槽、暖铜/青绿填充、像素刻度、数值区留白、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。逐格要求：第1格炉热条，第2格核心HP条，第3格场景进度点，第4格宝箱阈值分段条，第5格连击计数器框，第6格计时器框，第7格护盾层数框，第8格超载倒计时环，第9格通知飘字框，第10格新手提示条。每个格子只画HUD组件本体，不画数字、不画文字、不画图标；保留空槽供运行时填充。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B06-batch-sheet.png",
+     "label": "B06-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B07",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B07 核心器物与炉具",
+   "short": "B07",
+   "method": "AI 批量样张（B07-batch-sheet.png）→ 手工标框切割 → 边缘漫水去背 → 32/64/128",
+   "script": "scripts/process-b07-wares-tools.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B07 批次样张提示词（B07-核心器物与炉具.txt）",
+   "promptText": "为《炉火不熄》制作一张核心器物与炉具批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：灯钩、灯架、灯罩托、犁铧、小铜钟、分光锤、错金錾、官模、风箱、炼器核心。统一风格：中国古代铁器/铜器、明亮暖光、清晰轮廓、金属高光、磨损细节、玩具感2.5D、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B07-batch-sheet.png",
+     "label": "B07-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B08",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B08 场景器物 A",
+   "short": "B08",
+   "method": "AI 批量样张（B08-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b08-scene-wares.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B08 批次样张提示词（B08-场景器物 A.txt）",
+   "promptText": "为《炉火不熄》制作一张场景器物 A批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：提灯环、走马灯架、钟舌、磬槌、香炉、佛前灯台、锄头、镰刀、耙子、水关钩。统一风格：中国古代生活/寺院/农具、明亮田园像素风、统一金属与木质语言、清晰用途剪影、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B08-batch-sheet.png",
+     "label": "B08-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B09",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B09 场景器物 B",
+   "short": "B09",
+   "method": "AI 批量样张（B09-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b09-scene-wares.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B09 批次样张提示词（B09-场景器物 B.txt）",
+   "promptText": "为《炉火不熄》制作一张场景器物 B批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：线剪、花剪、手镜、发簪环、双喜镜、茶壶钩、钢索环、锚链、锚钩、器物通用器坯。统一风格：中国古代绣坊/日用/渡口器物、明亮田园像素风、统一材质与暖光、清晰剪影、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B09-batch-sheet.png",
+     "label": "B09-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B10",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B10 角色与顾客",
+   "short": "B10",
+   "method": "图生图（参考 asset-style-reference.png）→ 30 个基础精灵从 B10 批次样张切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b10-characters.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B10 批次样张提示词（B10-角色与顾客.txt）",
+   "promptText": "为《炉火不熄》制作一张角色与顾客批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：崔掌柜、铁匠学徒、守寺人、阿露、童伯、织坊师傅、老侃、丁九、苏儿、柳仙子。统一风格：Q版中国古代城乡居民、统一头身比、明亮服饰、清晰身份剪影、期待/满意/失望表情、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B10-batch-sheet.png",
+     "label": "B10-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B11",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B11 改炉卡、落物与装备道具",
+   "short": "B11",
+   "method": "AI 批量样张（B11-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b11-b16-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B11 批次样张提示词（B11-改炉卡、落物与装备道具.txt）",
+   "promptText": "为《炉火不熄》制作一张改炉卡、落物与装备道具批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：添炭卡、换水卡、封炉卡、请帮手卡、多球落物、缓时落物、护盾落物、宽板落物、余火球道具组、老火钳道具组。统一风格：统一卡框与图标语言、暖铜/青绿/深红语义色、形状+颜色双编码、像素高光、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B11-batch-sheet.png",
+     "label": "B11-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B12",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B12 战斗核心元素",
+   "short": "B12",
+   "method": "AI 批量样张（B12-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b12-combat.py",
+   "note": "B12 原始与后处理素材已于 2026-12-14 按用户确认清理，此处原图取自 2026-12-13 备份副本；游戏内运行副本保留。",
+   "promptKind": "batch",
+   "promptTitle": "B12 批次样张提示词（B12-战斗核心元素.txt）",
+   "promptText": "为《炉火不熄》制作一张战斗核心元素批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：余火球、老火钳挡板、料砖、夹灰器坯、火眼器坯、回弹砖、护盾砖、炼器核心、小铜钟Boss、Boss护盾。统一风格：高对比、清晰剪影、统一像素块面、深青工作台、暖铜/青绿/深红语义色、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "BACKUP",
+     "path": "_external_worktrees/feature_mvp-framework/assets-source/furnace-fire/assets/asset-batch-20261209/B12-batch-sheet.png",
+     "label": "B12-batch-sheet.png（2496×1696，取自 2026-12-13 备份）",
+     "note": "原图源文件已按 2026-12-14 清理确认删除，此图来自备份副本"
+    }
+   ]
+  },
+  {
+   "id": "batch-B13",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B13 粒子、拖尾与特效",
+   "short": "B13",
+   "method": "AI 批量样张（B13-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b11-b16-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B13 批次样张提示词（B13-粒子、拖尾与特效.txt）",
+   "promptText": "为《炉火不熄》制作一张粒子、拖尾与特效批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：星火粒子、暖灰烟雾、砖块碎片、余火球拖尾、命中星芒、白热边缘光、超载暖光环、炉纹收拢、Boss阶段爆闪、落物光环。统一风格：低密度、短拖尾、边缘发光、不遮挡操作、统一暖金/青绿/深红、像素碎片、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B13-batch-sheet.png",
+     "label": "B13-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B14",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B14 结算、引导与布局缩略图",
+   "short": "B14",
+   "method": "AI 批量样张（B14-batch-sheet.png）→ 按格切割 → 去背 / 720×1280 导出",
+   "script": "scripts/process-b11-b16-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B14 批次样张提示词（B14-结算、引导与布局缩略图.txt）",
+   "promptText": "为《炉火不熄》制作一张结算、引导与布局缩略图批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：成功结算插画、失败结算插画、拖动引导、击核引导、改炉引导、墙布局缩略图、门布局缩略图、旋布局缩略图、章节横幅、灯市横幅。统一风格：故事书情绪+像素UI、明确器物特写、顾客交付、场景灯光变化、统一暖光、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B14-batch-sheet.png",
+     "label": "B14-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B15",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B15 图鉴、皮肤与分享",
+   "short": "B15",
+   "method": "AI 批量样张（B15-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b11-b16-assets.py",
+   "note": "B15 原始原图保留；切割后处理源素材已于 2026-12-14 按用户确认清理，游戏内运行副本保留。",
+   "promptKind": "batch",
+   "promptTitle": "B15 批次样张提示词（B15-图鉴、皮肤与分享.txt）",
+   "promptText": "为《炉火不熄》制作一张图鉴、皮肤与分享批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：图鉴灯钩、图鉴灯架、图鉴灯罩托、图鉴犁铧、图鉴小铜钟、完整火纹标记、浅纹标记、余火纹皮肤、流金皮肤、不熄炉心皮肤。统一风格：统一器物大图、火纹/浅纹状态、皮肤轮廓差异、分享卡预留安全区、明亮田园像素风、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。逐格要求：第1格图鉴灯钩，第2格图鉴灯架，第3格图鉴灯罩托，第4格图鉴犁铧，第5格图鉴小铜钟，第6格完整火纹标记，第7格浅纹标记，第8格余火纹皮肤，第9格流金皮肤，第10格不熄炉心皮肤。三个皮肤必须分别独立占一个格子，禁止画成一排或合并。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B15-batch-sheet.png",
+     "label": "B15-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B16",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B16 分享、设置与通用界面",
+   "short": "B16",
+   "method": "AI 批量样张（B16-batch-sheet.png）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b11-b16-assets.py",
+   "note": "",
+   "promptKind": "batch",
+   "promptTitle": "B16 批次样张提示词（B16-分享、设置与通用界面.txt）",
+   "promptText": "为《炉火不熄》制作一张分享、设置与通用界面批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：分享卡模板、过场标题印章、场景大厅页头、炉具铺页头、声音设置行、震动设置行、反馈强度设置行、玩法说明面板、错误/提示面板、空状态/加载占位。统一风格：与A方向UI组件同语言、清晰信息槽位、统一圆角/描边/字号层级、明亮田园像素风、无文字无水印。必须恰好呈现10个独立对象，禁止合并、禁止遗漏、禁止用装饰代替素材。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo、不要边框外装饰。素材在格子里完整居中，清晰剪影，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B16-batch-sheet.png",
+     "label": "B16-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B17",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B17 余火球类型与特效",
+   "short": "B17",
+   "method": "AI 批量样张（B17 追加批次）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b17-b18-assets.py",
+   "note": "B17 原始原图保留；切割后处理源素材已于 2026-12-14 按用户确认清理，游戏内运行副本保留。",
+   "promptKind": "batch",
+   "promptTitle": "B17 批次样张提示词（B17-余火球类型与特效.txt）",
+   "promptText": "为《炉火不熄》制作一张“余火球类型与特效”批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：默认余火球、青石余火、流金余火、星火余火、回响余火、不熄余火、首次分裂特效、回响连击特效、首次护盾特效、球种拖尾与光环。统一风格：炉城·明亮田园像素风，16/32-bit硬边像素，白核、深描边、青绿/暖金/深红语义色，清晰剪影，有限色板，无文字无水印。必须恰好10个独立对象，禁止合并、禁止遗漏。默认余火球保持小尺寸高对比；不同球种要有独立轮廓、核心纹样与拖尾差异；特效不能遮挡球体。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo。素材在格子里完整居中，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/asset-batch-20261209/B17-batch-sheet.png",
+     "label": "B17-batch-sheet.png（5×2 格批次原图）"
+    }
+   ]
+  },
+  {
+   "id": "batch-B18",
+   "category": "批次样张（AI 原图 → 切割）",
+   "title": "B18 挡板类型与特效",
+   "short": "B18",
+   "method": "AI 批量样张（B18 追加批次）→ 按格切割 → 去背 → 32/64/128",
+   "script": "scripts/process-b17-b18-assets.py",
+   "note": "B18 原始与后处理素材已于 2026-12-14 按用户确认清理，此处原图取自 2026-12-13 备份副本；游戏内运行副本保留。",
+   "promptKind": "batch",
+   "promptTitle": "B18 批次样张提示词（B18-挡板类型与特效.txt）",
+   "promptText": "为《炉火不熄》制作一张“挡板类型与特效”批量素材板。画面严格为5列2行共10个等大格子，每格一个独立素材，格子之间留出清晰间隙。10个素材依次为：默认旧木火钳、余火纹火钳、听火火钳、余火纹皮肤、流金皮肤、不熄炉心皮肤、完美命中特效、护盾挡板特效、宽板特效、挡板受击与回稳。统一风格：炉城·明亮田园像素风，16/32-bit硬边像素，旧木、黄铜、暖橙、青绿、深青配色，清晰剪影，有限色板，无文字无水印。必须恰好10个独立对象，禁止合并、禁止遗漏。挡板要明确木柄、铜口、中心销与状态边缘；不同皮肤/道具有独立纹样；特效不能遮挡挡板与球路。所有素材使用同一光源、同一色板、同一像素尺度与同一描边语言。不要文字、不要字母、不要数字、不要水印、不要Logo。素材在格子里完整居中，适合手机小游戏使用。",
+   "sheets": [
+    {
+     "root": "BACKUP",
+     "path": "_external_worktrees/feature_mvp-framework/assets-source/furnace-fire/assets/asset-batch-20261209/B18-batch-sheet.png",
+     "label": "B18-batch-sheet.png（2496×1696，取自 2026-12-13 备份）",
+     "note": "原图源文件已按 2026-12-14 清理确认删除，此图来自备份副本"
+    }
+   ]
+  },
+  {
+   "id": "bricks-v3",
+   "category": "专项 / 新增批次",
+   "title": "砖块 v3（SN 精灵，2026-12-13）",
+   "short": "砖块 v3",
+   "method": "sensenova 精灵批次（每块单独一张 1:1 原图，seed 20261220）→ 降采样到 16×11 逻辑格 → 4× 最近邻导出 128×88 PNG",
+   "script": "scripts/import-v3-bricks.py",
+   "note": "6 块砖在运行包里各有 3 档尺寸（16/32/64 逻辑格 → 64×44 / 128×88 / 256×176）。",
+   "promptKind": "batch",
+   "promptTitle": "砖块 v3 精灵提示词（scripts/sn-sprite-batches.json · batches.bricks）",
+   "promptText": "【料砖】\nA single rectangular game brick block, copper orange #D97836 body with #F2A33A top highlight and #A8522A bottom dark edge, outline #3A281C. Flat rectangular block seen from the front with a thin top face.\n\n【夹灰器坯】\nA single rectangular game brick block, copper orange #D97836 body with #F2A33A top highlight, a horizontal gray stone band #677069 across the middle, outline #3A281C. Flat rectangular block seen from the front.\n\n【火眼器坯】\nA single rectangular game brick block, copper orange #D97836 body with a round glowing fire eye #FFE2A3 in the center surrounded by #F2A33A ring, outline #3A281C. Flat rectangular block seen from the front.\n\n【回弹砖】\nA single rectangular game brick block, bright copper #F2A33A body with curved bounce arcs at the four corners, outline #3A281C. Flat rectangular block seen from the front.\n\n【护盾砖】\nA single rectangular game brick block, copper orange body covered with a teal #4E8E8D shield pattern of diagonal bands, outline #3A281C. Flat rectangular block seen from the front.\n\n【官模砖】\nA single rectangular game brick block, dark wood #5C3F2A body with a gold #F2A33A border frame, outline #3A281C. Flat rectangular block seen from the front.",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/料砖-16x11.png",
+     "label": "原图 · 料砖（16×11 逻辑格）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/夹灰器坯-16x11.png",
+     "label": "原图 · 夹灰器坯（16×11 逻辑格）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/火眼器坯-16x11.png",
+     "label": "原图 · 火眼器坯（16×11 逻辑格）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/回弹砖-16x11.png",
+     "label": "原图 · 回弹砖（16×11 逻辑格）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/护盾砖-16x11.png",
+     "label": "原图 · 护盾砖（16×11 逻辑格）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/sn-sprites/bricks/官模砖-16x11.png",
+     "label": "原图 · 官模砖（16×11 逻辑格）"
+    }
+   ]
+  },
+  {
+   "id": "chests-b19",
+   "category": "专项 / 新增批次",
+   "title": "B19 三档宝箱（2026-12-15）",
+   "short": "B19",
+   "method": "确定性 Pillow 像素绘制（72×60 逻辑格 ×4 最近邻）→ 青铜/白银/黄金 × 关闭/打开共 6 张透明 PNG",
+   "script": "scripts/generate-scene-chest-assets.py",
+   "note": "程序逐张绘制，没有单张批次原图；下方接触表为 6 张成品汇总。",
+   "promptKind": "none",
+   "promptTitle": "无生图提示词（程序化绘制）",
+   "promptText": "确定性 Pillow 像素绘制（scripts/generate-scene-chest-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/scene-chests-20261215/contact-sheet.png",
+     "label": "6 张成品接触表（非单张原图）"
+    }
+   ]
+  },
+  {
+   "id": "p02-arrows",
+   "category": "专项 / 新增批次",
+   "title": "P02 翻页箭头（2026-12-14）",
+   "short": "P02 箭头",
+   "method": "纯代码程序化绘制（32 逻辑格 ×4 最近邻，128×128 RGBA，取炉城 v3 色板）",
+   "script": "scripts/generate-p02-arrow-sprites.py",
+   "note": "本项目自绘，不是外部图片。",
+   "promptKind": "none",
+   "promptTitle": "无生图提示词（代码绘制）",
+   "promptText": "纯代码程序化绘制（scripts/generate-p02-arrow-sprites.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/p02-arrows-20261214/contact-sheet.png",
+     "label": "左右箭头接触表（米纸底 / 深棕底）"
+    }
+   ]
+  },
+  {
+   "id": "mvp-formal",
+   "category": "专项 / 新增批次",
+   "title": "MVP 正式批次（2026-12-03）",
+   "short": "MVP 正式",
+   "method": "确定性 Pillow 程序化生成（seedBase 20261203，生成器 scripts/generate-mvp-formal-assets.py）为主；场景 art-005 / art-006 为 sensenova 生图；全批 92 个素材 ID / 103 个登记文件",
+   "script": "scripts/generate-mvp-formal-assets.py",
+   "note": "运行包内命中 80 张（art-XXX 系列 + scenes 5 张）；下方 6 张为批次接触表，不是单张切割原图。",
+   "promptKind": "batch",
+   "promptTitle": "场景提示词（art-005-shop / art-006-battle）+ 程序化生成规则",
+   "promptText": "【art-005-shop.txt】\n为抖音小游戏《炉火不熄》制作一张竖屏 9:16 的“半间炉铺子”场景关键帧。\n\n【风格】\n高品质 16-bit / 32-bit 中国古代像素风，明亮、温暖、有生活气，略带俯视的玩具感 2.5D 视角。不是写实照片，不是 3D 渲染，不是 SVG，不是黑暗奇幻。\n\n【故事】\n炉城靠淬水而建，时值上元前。这里是旧炉巷里的半间炉：白灰墙、黛瓦、厚木梁、石基、铜皮风箱、木工作台、墙上挂着火钳与灯器，暖橙炉火和朱红纸灯照亮铺子。\n\n【构图】\n画面中央与下半部保留大面积干净暖纸色空间，用于叠加订单票券和文字；上方留出标题空间。左右用木柱、置物架、工具和灯笼形成自然边框；中景是工作台与炉口；远处可见半开的门、庭院梅树和炉城屋顶。\n\n【视觉语法】\n米白天空、暖白墙面、蓝绿瓦顶、灰石、深棕木构、黄铜、朱红灯笼、暖橙炉火。深色只用于屋顶、木构、石缝和轮廓，不使用大面积黑底或重暗角。\n\n【细节规则】\n清晰像素边缘，有限色板，手工像素簇；统一左上光源；建筑紧凑厚实；店招使用无字木牌；烟、水、雪使用像素簇。所有对象共享描边和像素尺度。不要人物正脸，不要大段细节堆满中心。\n\n【输出】\n栅格生图 → 360×640 原生像素网格 → 96 色 → 最近邻放大 2 倍至 720×1280。固定 seed。无文字、无 UI、无水印、无边框。\n\n【art-006-battle.txt】\n为抖音小游戏《炉火不熄》制作一张竖屏 9:16 的“炉城战斗工坊”场景关键帧。\n\n【风格】\n高品质 16-bit / 32-bit 中国古代像素风，明亮、温暖、有烟火气，略带俯视的玩具感 2.5D 视角。不是写实照片，不是 3D 渲染，不是 SVG，不是黑暗奇幻。\n\n【故事】\n旧炉巷半间炉的开炉场：白灰墙、黛瓦、厚木梁、石砌炉台、铜皮风箱、挂墙火钳和灯器。余火珠在炉心间弹跳，玩家需要看清砖阵、球、挡板与核心。\n\n【构图】\n上方与中部是平整、低对比的暖纸色墙面，作为砖阵区，不画复杂装饰；下方中央留出高对比炉心与挡板区域；左右用木柱、炉口、灯笼、工具架形成边框。画面边缘可有少量火花，但中心保持安静。\n\n【视觉语法】\n米白、暖纸、蓝绿瓦顶、灰石、深棕木构、黄铜、朱红灯笼、暖橙炉火。砖阵区使用浅米色与低对比木纹，核心区允许较强暖色对比。深色只用于轮廓和结构，不使用大面积黑底或重暗角。\n\n【细节规则】\n清晰像素边缘，有限色板，手工像素簇；统一左上光源；禁止抗锯齿、模糊、矢量渐变。不要文字、不要 UI、不要血量条、不要按钮、不要水印、不要边框。不要画成俯视棋盘，不要画复杂人群。\n\n【输出】\n栅格生图 → 360×640 原生像素网格 → 96 色 → 最近邻放大 2 倍至 720×1280。固定 seed。无文字、无 UI、无水印、无边框。\n\n其余素材为确定性 Pillow 程序化生成（seedBase 20261203），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-content.png",
+     "label": "接触表 · content"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-customers.png",
+     "label": "接触表 · customers"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-results.png",
+     "label": "接触表 · results"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-scenes.png",
+     "label": "接触表 · scenes"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-sizes.png",
+     "label": "接触表 · sizes"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/assets/mvp-formal-20261203/previews/contact-sheet-ui.png",
+     "label": "接触表 · ui"
+    }
+   ]
+  },
+  {
+   "id": "ui-v3",
+   "category": "用户提供 UI（2026-12-14）",
+   "title": "用户 UI · v3 九宫格（ui/v3）",
+   "short": "UI v3",
+   "method": "从用户提供的 homepage-v3 像素 UI 包切出按钮 / 面板 / 票券 / 名牌等九宫格（22 张 PNG + 9-patch JSON）",
+   "script": "scripts/import-ui-ninepatch.py",
+   "note": "源目录 assets-source/furnace-fire/ui/v3-ninepatch；原图见下方用户提供 UI 源文件。",
+   "promptKind": "user",
+   "promptTitle": "用户提供素材（无生图提示词）",
+   "promptText": "用户提供的像素 UI 素材包（homepage-v3 / order-original，2026-12-14 导入），无生图提示词；按用户原图做九宫格切片 / 整页导入。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/button_panel_v3.png",
+     "label": "用户原图 · homepage-v3 按钮（376×120）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/dialog_box_v3.png",
+     "label": "用户原图 · homepage-v3 对话框（704×232）"
+    }
+   ]
+  },
+  {
+   "id": "ui-user-full",
+   "category": "用户提供 UI（2026-12-14）",
+   "title": "用户 UI · user-full 整页版（2026-12-14）",
+   "short": "UI 整页",
+   "method": "用户提供 homepage-v3 / order-original 像素 UI 包 → 导入整页版九宫格运行资源（43 张 PNG）",
+   "script": "scripts/import-user-ui-full.py",
+   "note": "源目录 assets-source/furnace-fire/ui/user-provided-20261214/full-runtime；映射见 full-manifest.json。",
+   "promptKind": "user",
+   "promptTitle": "用户提供素材（无生图提示词）",
+   "promptText": "用户提供的像素 UI 素材包（homepage-v3 / order-original，2026-12-14 导入），无生图提示词；按用户原图做九宫格切片 / 整页导入。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/button_panel_v3.png",
+     "label": "用户原图 · homepage-v3 按钮（376×120）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/dialog_box_v3.png",
+     "label": "用户原图 · homepage-v3 对话框（704×232）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/button_panel_transparent.png",
+     "label": "用户原图 · order-original 按钮（2048×512）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/order-original/assets/dialog_box_transparent.png",
+     "label": "用户原图 · order-original 对话框（1152×864）"
+    }
+   ]
+  },
+  {
+   "id": "ui-user-pilot",
+   "category": "用户提供 UI（2026-12-14）",
+   "title": "用户 UI · user-pilot 试装版（2026-12-14）",
+   "short": "UI 试装",
+   "method": "用户提供 UI 包试装版运行资源（8 张 PNG：首页 / 订单各 4 张）",
+   "script": "scripts/import-user-ui-pilot.py",
+   "note": "源目录 assets-source/furnace-fire/ui/user-provided-20261214/runtime。",
+   "promptKind": "user",
+   "promptTitle": "用户提供素材（无生图提示词）",
+   "promptText": "用户提供的像素 UI 素材包（homepage-v3 / order-original，2026-12-14 导入），无生图提示词；按用户原图做九宫格切片 / 整页导入。",
+   "sheets": [
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/button_panel_v3.png",
+     "label": "用户原图 · homepage-v3 按钮（376×120）"
+    },
+    {
+     "root": "MVP",
+     "path": "assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3/assets/dialog_box_v3.png",
+     "label": "用户原图 · homepage-v3 对话框（704×232）"
+    }
+   ]
+  },
+  {
+   "id": "v05-ui",
+   "category": "v0.5 程序绘制 / 生图",
+   "title": "v0.5 基础 UI（C01–C09）",
+   "short": "v0.5 UI",
+   "method": "确定性 Pillow 像素绘制（固定 seed、可重复生成），无生图原图与提示词",
+   "script": "scripts/generate-v05-ui-assets.py",
+   "note": "运行包内 41 张（c01–c09 及状态变体 + 9-patch JSON）。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 像素绘制（2026-12-03 MVP 正式素材批次规格 §4）：16/32-bit 中国古代田园像素风，明亮第一，玩具感 2.5D，左上光源；图标先在小像素网格绘制再最近邻放大；禁止抗锯齿、模糊、矢量渐变；透明精灵 RGBA、单色不超过 64 色；统一 2px 深色描边 + 铜色高光；32px 下仍需保留轮廓与语义；所有 PNG 单文件不超过 512KB。",
+   "sheets": []
+  },
+  {
+   "id": "v05-core-A01",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A01 余火珠动画（8 帧）",
+   "short": "A01 余火珠动画",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×2 格，512×256）→ 切出 8 帧（128×128）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A01/sprite-sheet.png",
+     "label": "原图 · A01/sprite-sheet.png（512×256）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A02",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A02 战斗挡板 · 老火钳动画（8 帧雪碧图）",
+   "short": "A02 挡板动画",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×2 格，1024×256）→ 切出 8 帧（256×128）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "战斗里看到的挡板就是这张 sprite-sheet.png 按帧切换显示（GrayboxView.drawPaddle 取 A02 帧；换皮肤时用 A03 / v05.skin.*）。frames/ 下 8 张单帧 PNG 在运行包里但未被单独加载（实跑未见·已登记）；雪碧图本身实跑在用（29 场战斗可见）。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A02/sprite-sheet.png",
+     "label": "原图 · A02/sprite-sheet.png（1024×256）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A03",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A03 老火钳皮肤×3（3 帧）",
+   "short": "A03 老火钳皮肤×3",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（3×1 格，768×128）→ 切出 3 帧（256×128）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A03/sprite-sheet.png",
+     "label": "原图 · A03/sprite-sheet.png（768×128）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A04",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A04 料砖（1 帧）",
+   "short": "A04 料砖",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（1×1 格，96×48）→ 切出 1 帧（96×48）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A04/sprite-sheet.png",
+     "label": "原图 · A04/sprite-sheet.png（96×48）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A05",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A05 夹灰器坯（3 帧）",
+   "short": "A05 夹灰器坯",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（3×1 格，288×56）→ 切出 3 帧（96×56）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A05/sprite-sheet.png",
+     "label": "原图 · A05/sprite-sheet.png（288×56）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A06",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A06 官模砖（1 帧）",
+   "short": "A06 官模砖",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（1×1 格，96×48）→ 切出 1 帧（96×48）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A06/sprite-sheet.png",
+     "label": "原图 · A06/sprite-sheet.png（96×48）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A07",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A07 火眼器坯（4 帧）",
+   "short": "A07 火眼器坯",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×1 格，384×56）→ 切出 4 帧（96×56）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A07/sprite-sheet.png",
+     "label": "原图 · A07/sprite-sheet.png（384×56）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A08",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A08 回弹砖（4 帧）",
+   "short": "A08 回弹砖",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×1 格，384×48）→ 切出 4 帧（96×48）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A08/sprite-sheet.png",
+     "label": "原图 · A08/sprite-sheet.png（384×48）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A09",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A09 炼器核心动画（12 帧）",
+   "short": "A09 炼器核心动画",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×3 格，1024×768）→ 切出 12 帧（256×256）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A09/sprite-sheet.png",
+     "label": "原图 · A09/sprite-sheet.png（1024×768）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A10",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A10 Boss护盾（6 帧）",
+   "short": "A10 Boss护盾",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（6×1 格，768×128）→ 切出 6 帧（128×128）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A10/sprite-sheet.png",
+     "label": "原图 · A10/sprite-sheet.png（768×128）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-A11",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "A11 器物器坯/蓝图×5（5 帧）",
+   "short": "A11 器物器坯/蓝图×5",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（5×1 格，1280×256）→ 切出 5 帧（256×256）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/A11/sprite-sheet.png",
+     "label": "原图 · A11/sprite-sheet.png（1280×256）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B01",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B01 火花粒子（4 帧）",
+   "short": "B01 火花粒子",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×1 格，256×64）→ 切出 4 帧（64×64）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B01/sprite-sheet.png",
+     "label": "原图 · B01/sprite-sheet.png（256×64）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B02",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B02 烟雾粒子（4 帧）",
+   "short": "B02 烟雾粒子",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×1 格，512×128）→ 切出 4 帧（128×128）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B02/sprite-sheet.png",
+     "label": "原图 · B02/sprite-sheet.png（512×128）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B03",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B03 材质碎片×3（3 帧）",
+   "short": "B03 材质碎片×3",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（3×1 格，96×32）→ 切出 3 帧（32×32）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B03/sprite-sheet.png",
+     "label": "原图 · B03/sprite-sheet.png（96×32）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B04",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B04 余火珠拖尾段（1 帧）",
+   "short": "B04 余火珠拖尾段",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（1×1 格，128×32）→ 切出 1 帧（128×32）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B04/sprite-sheet.png",
+     "label": "原图 · B04/sprite-sheet.png（128×32）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B05",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B05 命中闪白（1 帧）",
+   "short": "B05 命中闪白",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（1×1 格，256×256）→ 切出 1 帧（256×256）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B05/sprite-sheet.png",
+     "label": "原图 · B05/sprite-sheet.png（256×256）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B06",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B06 终结慢镜特效（8 帧）",
+   "short": "B06 终结慢镜特效",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（4×2 格，2048×1024）→ 切出 8 帧（512×512）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B06/sprite-sheet.png",
+     "label": "原图 · B06/sprite-sheet.png（2048×1024）"
+    }
+   ]
+  },
+  {
+   "id": "v05-core-B07",
+   "category": "v0.5 核心动画（序列帧）",
+   "title": "B07 白热超载光效（1 帧）",
+   "short": "B07 白热超载光效",
+   "method": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分：原图 sprite-sheet.png（1×1 格，256×256）→ 切出 1 帧（256×256）",
+   "script": "scripts/generate-v05-core-assets.py",
+   "note": "frames.json 记录每帧标签与时长；运行包内保留 sprite-sheet.png 与 frames/ 下全部帧。",
+   "promptKind": "spec",
+   "promptTitle": "确定性像素绘制规则（无生图提示词）",
+   "promptText": "确定性 Pillow 逐帧像素绘制 + 雪碧图切分（scripts/generate-v05-core-assets.py），无生图提示词。",
+   "sheets": [
+    {
+     "root": "MAIN",
+     "path": "assets-source/furnace-fire/assets/v0.5/core/B07/sprite-sheet.png",
+     "label": "原图 · B07/sprite-sheet.png（256×256）"
+    }
+   ]
+  },
+  {
+   "id": "v05-bg",
+   "category": "v0.5 程序绘制 / 生图",
+   "title": "v0.5 背景（D01–D03）",
+   "short": "v0.5 背景",
+   "method": "sensenova-u1.6-lite 生图 → 降到 360×640 原生网格 → 96 色收敛 → 最近邻放大 720×1280；d03-shop 为外部 MVP JPG 缩放 + 96 色量化",
+   "script": "",
+   "note": "D01/D02 提示词原文见下；导出背景直接作为运行资源，没有切割步骤。",
+   "promptKind": "batch",
+   "promptTitle": "v0.5 背景提示词（d01-prompt.txt / d02-prompt.txt / negative.txt）",
+   "promptText": "【d01-prompt.txt】\nCreate a vertical 9:16 game background for Furnace City: a bright ancient Chinese battle blacksmith workshop interior, slightly elevated toy-like 2.5D pixel art, 16-bit / 32-bit crisp pixel clusters. Warm cream plaster walls, golden timber beams, pale stone floor, teal roof tiles visible through an open central courtyard, small vegetable beds and plum branches at the upper edges. Furnaces and orange fire glow only at the far left and right edges, red lanterns hanging from the upper corners, tools and barrels clustered along the borders. The large central 60 percent must be calm, bright and low-noise for gameplay bricks and a ball, with subtle pale stone tiles and no foreground objects. Bright-first, no large black areas, no heavy vignette. Shared light source from upper left. No text, no letters, no UI, no watermark, no border, no characters. Limited palette of warm white, cream, turquoise, jade, olive, timber brown, cinnabar and warm orange.\n\n【d02-prompt.txt】\nCreate a vertical 9:16 game background for Furnace City: the bright furnace-heart hall of an ancient Chinese city, slightly elevated toy-like 2.5D pixel art, 16-bit / 32-bit crisp pixel clusters. Golden timber columns frame the left and right edges, cream plaster walls, pale stone floor, teal furnace motifs and bronze ring patterns around the perimeter, small red lanterns and orange furnace light at the edges, a distant circular bronze furnace ring in the upper background. The central 60 percent must remain bright, calm, low-noise and visually quiet so a boss bell, shield and glowing core stand out. Shared light source from upper left, warm welcoming brightness, no large black areas, no heavy vignette. No text, no letters, no UI, no watermark, no border, no characters. Limited palette of warm white, cream, turquoise, jade, gold, timber brown, cinnabar and warm orange.\n\n【negative.txt】\nphotorealistic, 3D render, smooth vector, SVG, anti-aliased, blurry, painterly, soft focus, anime, neon, oversaturated, dark scene, black background, heavy vignette, text, letters, watermark, logo, UI, button, frame, border, malformed architecture, duplicated objects, distorted perspective, random noise, cluttered center, empty center, low detail, muddy colors, european house, fantasy castle",
+   "sheets": []
+  },
+  {
+   "id": "v05-content",
+   "category": "v0.5 程序绘制 / 生图",
+   "title": "v0.5 旧内容图（回退用）",
+   "short": "v0.5 旧内容",
+   "method": "程序化绘制 / 旧版正式批次产物（p0 风格），现多为回退用",
+   "script": "scripts/generate-v05-scenes-content.py",
+   "note": "运行包内 21 张（cards 4 / customers 8 / tools 4 / wares 5）。",
+   "promptKind": "none",
+   "promptTitle": "无生图提示词（程序化绘制）",
+   "promptText": "程序化绘制 / 旧版正式批次产物，无生图提示词。",
+   "sheets": []
+  },
+  {
+   "id": "p0",
+   "category": "旧版 / 其他",
+   "title": "p0 旧回退包（71 张）",
+   "short": "p0 回退包",
+   "method": "旧版 P0 素材包（背景 12 / 内容 22 / gameplay 15 / UI 22），当 v05 资源缺失时兜底",
+   "script": "",
+   "note": "p0 旧包未登记进 V05_RESOURCE_PATHS，AssetCatalog 当前不会加载；本次实跑 71 张全部未见。",
+   "promptKind": "none",
+   "promptTitle": "无生图提示词（旧版回退包）",
+   "promptText": "旧版 P0 素材包（程序化绘制 / 旧批次产物），无生图提示词。",
+   "sheets": []
+  },
+  {
+   "id": "other",
+   "category": "旧版 / 其他",
+   "title": "其他 / 测试残留（1 张）",
+   "short": "其他",
+   "method": "未归入任何批次的零散文件",
+   "script": "",
+   "note": "scene-card-lantern-street-crop-test.png（切割测试残留）。",
+   "promptKind": "none",
+   "promptTitle": "-",
+   "promptText": "",
+   "sheets": []
+  }
+ ]
+}
