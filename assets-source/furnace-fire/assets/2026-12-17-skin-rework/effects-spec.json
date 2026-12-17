@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-17",
+  "note": "候选效果参数，确认后再写入运行时 drawTrails / drawBallSkinAura",
+  "balls": {
+    "ball-clean-stone": {
+      "glowColor": "#8fd8c4",
+      "trailOuter": "#4f9e90",
+      "trailInner": "#d8fff0",
+      "sparkColor": "#f0a05a",
+      "shape": "wisp",
+      "length": 6,
+      "sparks": 1,
+      "glowStrength": 0.18
+    },
+    "ball-warm-copper": {
+      "glowColor": "#ffb05a",
+      "trailOuter": "#c47032",
+      "trailInner": "#ffe2a0",
+      "sparkColor": "#ffd27a",
+      "shape": "tail",
+      "length": 9,
+      "sparks": 2,
+      "glowStrength": 0.28
+    },
+    "ball-liquid-gold": {
+      "glowColor": "#ffd76a",
+      "trailOuter": "#d79a2c",
+      "trailInner": "#fff3c4",
+      "sparkColor": "#ffe38a",
+      "shape": "ribbon",
+      "length": 12,
+      "sparks": 3,
+      "glowStrength": 0.38
+    },
+    "ball-starfire": {
+      "glowColor": "#ffb347",
+      "trailOuter": "#d95a1c",
+      "trailInner": "#ffe8a8",
+      "sparkColor": "#fff1c2",
+      "shape": "comet",
+      "length": 14,
+      "sparks": 5,
+      "glowStrength": 0.46
+    },
+    "ball-echo": {
+      "glowColor": "#ff8fa0",
+      "trailOuter": "#a83c62",
+      "trailInner": "#ffd8d6",
+      "sparkColor": "#ffc0b4",
+      "shape": "ripple",
+      "length": 11,
+      "sparks": 3,
+      "glowStrength": 0.4
+    },
+    "ball-undying": {
+      "glowColor": "#ffe08a",
+      "trailOuter": "#d98a24",
+      "trailInner": "#fff6d2",
+      "sparkColor": "#ffd978",
+      "shape": "flame",
+      "length": 16,
+      "sparks": 7,
+      "glowStrength": 0.55
+    }
+  }
+}

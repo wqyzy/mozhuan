@@ -1,0 +1,95 @@
+{
+  "assetInfo": {
+    "a03Frames": 6,
+    "setEmber": true,
+    "chestEmber": true,
+    "balls": [
+      [
+        "v05.ball.bluestone",
+        true
+      ],
+      [
+        "v05.ball.ember",
+        true
+      ],
+      [
+        "v05.ball.gold",
+        true
+      ],
+      [
+        "v05.ball.starfire",
+        true
+      ],
+      [
+        "v05.ball.echo",
+        true
+      ],
+      [
+        "v05.ball.undying",
+        true
+      ]
+    ]
+  },
+  "inventoryTexts": [
+    "余火球 · 未装备",
+    "挡板 · 未装备",
+    "外观 · 默认",
+    "余火球",
+    "挡板",
+    "青石余火球",
+    "暖铜余火球",
+    "鎏金余火球",
+    "星火余火球",
+    "回响余火球",
+    "不熄余火球",
+    "旧木挡板",
+    "余火纹挡板",
+    "听火挡板",
+    "玄铁挡板",
+    "炉心挡板"
+  ],
+  "codexTexts": [
+    "条件：集齐灯钩、灯架、灯罩托（已完成）",
+    "当前挡板外观：余火纹",
+    "来源：上元灯器套装奖励"
+  ],
+  "battleEcho": {
+    "screen": "Round",
+    "ballItem": "ball-echo",
+    "paddleLook": "ember-pattern",
+    "ballSprites": 1,
+    "trails": 11,
+    "paddleSprite": true,
+    "snapshotBalls": null
+  },
+  "battleUndying": {
+    "screen": "Round",
+    "ballItem": "ball-undying",
+    "paddleLook": "paddle-ember-pattern",
+    "ballSprites": 1,
+    "trails": 16,
+    "paddleSprite": true,
+    "snapshotBalls": null
+  },
+  "battleStarfire": {
+    "screen": "Round",
+    "ballItem": "ball-starfire",
+    "paddleLook": "paddle-ember-pattern",
+    "ballSprites": 1,
+    "trails": 14,
+    "paddleSprite": true,
+    "snapshotBalls": null
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "shots": [
+    "01-inventory-new-skin-icons.png",
+    "02-codex-set-ember-preview.png",
+    "03-battle-set-ember-echo.png",
+    "04-battle-chest-ember-undying.png",
+    "05-battle-ball-starfire.png",
+    "06-battle-ball-liquid-gold.png",
+    "07-battle-ball-warm-copper.png",
+    "08-battle-ball-clean-stone.png"
+  ]
+}
