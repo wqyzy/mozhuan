@@ -1,0 +1,135 @@
+{
+  "codexUnlocked": {
+    "texts": [
+      "上元灯器  3/3",
+      "条件：集齐灯钩、灯架、灯罩托（已完成）",
+      "流金器坯  5/5",
+      "条件：灯市街 5 单均达良品（已完成）",
+      "不熄炉心  5/5",
+      "奖励：炼器核心特效·不熄炉心",
+      "条件：每个场景各有一单达神品（已完成）",
+      "不熄炉心"
+    ],
+    "chips": [
+      {
+        "label": "默认",
+        "disabled": false
+      },
+      {
+        "label": "余火纹",
+        "disabled": false
+      },
+      {
+        "label": "流金",
+        "disabled": false
+      },
+      {
+        "label": "不熄炉心",
+        "disabled": false
+      }
+    ]
+  },
+  "codexLocked": {
+    "texts": [
+      "上元灯器  3/3",
+      "条件：集齐灯钩、灯架、灯罩托（已完成）",
+      "流金器坯  2/5",
+      "还差：灯罩托、提灯环、走马灯架",
+      "不熄炉心  0/5",
+      "未解锁 · 奖励：炼器核心特效·不熄炉心",
+      "还差：5 个场景尚未出神品",
+      "不熄炉心"
+    ],
+    "chips": [
+      {
+        "label": "默认",
+        "disabled": false
+      },
+      {
+        "label": "余火纹",
+        "disabled": false
+      },
+      {
+        "label": "流金",
+        "disabled": true
+      },
+      {
+        "label": "不熄炉心",
+        "disabled": true
+      }
+    ]
+  },
+  "scene1": {
+    "before": {
+      "texts": [
+        "刷新 · 2 炉钱",
+        "基价：5 枚炉钱"
+      ],
+      "save": {
+        "coins": 5,
+        "rarity": null
+      }
+    },
+    "afterFirstRefresh": {
+      "texts": [
+        "刷新 · 2 炉钱",
+        "基价：6 枚炉钱"
+      ],
+      "save": {
+        "coins": 3,
+        "rarity": "rare"
+      }
+    },
+    "afterBrokeTap": {
+      "texts": [
+        "刷新 · 2 炉钱",
+        "基价：7 枚炉钱",
+        "炉钱不足 · 刷新需 2 炉钱"
+      ],
+      "save": {
+        "coins": 1,
+        "rarity": "epic"
+      }
+    }
+  },
+  "scene5": {
+    "before": {
+      "texts": [
+        "刷新 · 10 炉钱",
+        "基价：46 枚炉钱"
+      ],
+      "save": {
+        "coins": 20,
+        "rarity": null
+      }
+    },
+    "afterRefresh": {
+      "texts": [
+        "刷新 · 10 炉钱",
+        "基价：58 枚炉钱"
+      ],
+      "save": {
+        "coins": 10,
+        "rarity": "mythic"
+      }
+    },
+    "orderListTexts": [
+      "瞄准核心 · 稀有",
+      "打墙反弹 · 史诗",
+      "多球齐发 · 史诗",
+      "打墙反弹 · 普通",
+      "多球齐发 · 精良"
+    ]
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "shots": [
+    "01-codex-sets-condition-complete.png",
+    "02-codex-sets-condition-locked.png",
+    "03-order-intro-reroll-cost-2.png",
+    "04-order-intro-after-two-rerolls.png",
+    "05-order-intro-not-enough-coins.png",
+    "06-ferry-orders-initial-rarities.png",
+    "07-order-intro-reroll-cost-10.png"
+  ]
+}
