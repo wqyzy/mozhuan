@@ -1,10 +1,12 @@
 /** Presentation intents. Runtime owns navigation and validation. */
 export type ViewCommand =
   | { type: "OPEN_SCENE_HUB" }
+  | { type: "BACK_TO_HOME" }
   | { type: "OPEN_SCENE_ORDERS"; sceneId: string }
   | { type: "OPEN_CURRENT_SCENE_ORDERS" }
   | { type: "SELECT_SCENE_ORDER"; orderId: string }
   | { type: "CLAIM_SCENE_CHEST"; sceneId: string; threshold: number }
+  | { type: "REROLL_SCENE_ORDER_RARITY"; orderId: string }
   | { type: "EQUIP_CHEST_ITEM"; itemId: string }
   | { type: "UNEQUIP_CHEST_ITEM"; slot: "ball" | "paddle" }
   | { type: "EXCHANGE_CHEST_ITEM"; itemId: string }
@@ -27,7 +29,9 @@ export type ViewCommand =
   | { type: "SHOW_CODEX" }
   | { type: "ENTER_SHOP" }
   | { type: "SELECT_SKIN"; skinId: string }
+  | { type: "SELECT_PADDLE_LOOK"; lookId: string }
   | { type: "SHOW_SETTINGS" }
+  | { type: "GO_SIDEBAR" }
   | { type: "SET_SOUND"; enabled: boolean }
   | { type: "SET_HAPTICS"; enabled: boolean }
   | { type: "SET_REDUCED_EFFECTS"; enabled: boolean }

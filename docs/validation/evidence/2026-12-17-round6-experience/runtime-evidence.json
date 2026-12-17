@@ -1,0 +1,390 @@
+{
+  "generatedAt": "2026-12-17T05:42:12.725Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-order-intro-reflowed": "docs\\validation\\evidence\\2026-12-17-round6-experience\\01-order-intro-reflowed.png",
+    "02-codex-grid-waves": "docs\\validation\\evidence\\2026-12-17-round6-experience\\02-codex-grid-waves.png",
+    "03-codex-rare-blue-wave": "docs\\validation\\evidence\\2026-12-17-round6-experience\\03-codex-rare-blue-wave.png",
+    "04-codex-epic-purple-wave": "docs\\validation\\evidence\\2026-12-17-round6-experience\\04-codex-epic-purple-wave.png",
+    "05-codex-mythic-gold-wave": "docs\\validation\\evidence\\2026-12-17-round6-experience\\05-codex-mythic-gold-wave.png",
+    "06-codex-normal-fine-plain": "docs\\validation\\evidence\\2026-12-17-round6-experience\\06-codex-normal-fine-plain.png",
+    "07-codex-set-appearance-options": "docs\\validation\\evidence\\2026-12-17-round6-experience\\07-codex-set-appearance-options.png",
+    "08-codex-appearance-hear-fire": "docs\\validation\\evidence\\2026-12-17-round6-experience\\08-codex-appearance-hear-fire.png",
+    "09-codex-appearance-ember-pattern": "docs\\validation\\evidence\\2026-12-17-round6-experience\\09-codex-appearance-ember-pattern.png",
+    "10-battle-paddle-hear-fire": "docs\\validation\\evidence\\2026-12-17-round6-experience\\10-battle-paddle-hear-fire.png",
+    "11-battle-default-paddle-tilt": "docs\\validation\\evidence\\2026-12-17-round6-experience\\11-battle-default-paddle-tilt.png"
+  },
+  "records": [
+    {
+      "name": "orderIntroTexts",
+      "value": [
+        "接单 · 第 1 单",
+        "给崔掌柜的孙女打一枚\n能挂街灯的灯钩。",
+        "普通",
+        "刷新品级",
+        "器物：灯钩",
+        "基价：5 枚炉钱",
+        "目标：清空全部砖块，并击核 11 次",
+        "推荐打法：瞄准核心 · 普通订单",
+        "应下这单"
+      ]
+    },
+    {
+      "name": "orderIntroRulesRemoved",
+      "value": true
+    },
+    {
+      "name": "orderIntroRerollButton",
+      "value": {
+        "x": 210,
+        "y": 82,
+        "width": 136,
+        "height": 56,
+        "left": 142,
+        "right": 278,
+        "top": 110,
+        "bottom": 54
+      }
+    },
+    {
+      "name": "codexGridGlows",
+      "value": {
+        "selectedId": "manual-light-hook",
+        "effects": [
+          {
+            "rarity": "rare",
+            "kind": "cell"
+          },
+          {
+            "rarity": "epic",
+            "kind": "cell"
+          },
+          {
+            "rarity": "mythic",
+            "kind": "cell"
+          },
+          {
+            "rarity": "rare",
+            "kind": "detail"
+          },
+          {
+            "rarity": "rare",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paddleLookBefore",
+      "value": {
+        "saveLook": "default",
+        "unlockedSetIds": [
+          "shangyuan-lamps",
+          "liujin"
+        ],
+        "inventoryKeys": [
+          "paddle-hear-fire",
+          "paddle-old-wood"
+        ],
+        "viewAvailable": [
+          "default",
+          "ember-pattern",
+          "liquid-gold",
+          "paddle-old-wood",
+          "paddle-hear-fire"
+        ],
+        "viewLook": "default",
+        "tab": "sets",
+        "options": [
+          {
+            "label": "默认",
+            "x": -219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "x": -73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "x": 73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "不熄炉心",
+            "x": 219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          },
+          {
+            "label": "旧木",
+            "x": -219,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "听火",
+            "x": -73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "玄铁",
+            "x": 73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "paddleLookAfterChooseHearFire",
+      "value": {
+        "saveLook": "paddle-hear-fire",
+        "unlockedSetIds": [
+          "shangyuan-lamps",
+          "liujin"
+        ],
+        "inventoryKeys": [
+          "paddle-hear-fire",
+          "paddle-old-wood"
+        ],
+        "viewAvailable": [
+          "default",
+          "ember-pattern",
+          "liquid-gold",
+          "paddle-old-wood",
+          "paddle-hear-fire"
+        ],
+        "viewLook": "paddle-hear-fire",
+        "tab": "sets",
+        "options": [
+          {
+            "label": "默认",
+            "x": -219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "x": -73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "x": 73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "不熄炉心",
+            "x": 219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          },
+          {
+            "label": "旧木",
+            "x": -219,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "听火",
+            "x": -73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "玄铁",
+            "x": 73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "paddleLookAfterChooseEmberPattern",
+      "value": {
+        "saveLook": "ember-pattern",
+        "unlockedSetIds": [
+          "shangyuan-lamps",
+          "liujin"
+        ],
+        "inventoryKeys": [
+          "paddle-hear-fire",
+          "paddle-old-wood"
+        ],
+        "viewAvailable": [
+          "default",
+          "ember-pattern",
+          "liquid-gold",
+          "paddle-old-wood",
+          "paddle-hear-fire"
+        ],
+        "viewLook": "ember-pattern",
+        "tab": "sets",
+        "options": [
+          {
+            "label": "默认",
+            "x": -219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "x": -73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "x": 73,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "不熄炉心",
+            "x": 219,
+            "y": -484,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          },
+          {
+            "label": "旧木",
+            "x": -219,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "听火",
+            "x": -73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": false
+          },
+          {
+            "label": "玄铁",
+            "x": 73,
+            "y": -550,
+            "width": 138,
+            "height": 56,
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "paddleLookLockedRejected",
+      "value": true
+    },
+    {
+      "name": "battleLookProbe",
+      "value": {
+        "paddleLook": "paddle-hear-fire",
+        "skinId": "default",
+        "paddleItemId": null,
+        "resolved": "paddle-hear-fire"
+      }
+    },
+    {
+      "name": "paddleTiltSamples",
+      "value": [
+        {
+          "paddleX": 26.6,
+          "tilt": 1.09,
+          "spriteAngle": 1.09,
+          "resolved": "default"
+        },
+        {
+          "paddleX": 53.2,
+          "tilt": 1.59,
+          "spriteAngle": 1.59,
+          "resolved": "default"
+        },
+        {
+          "paddleX": 79.8,
+          "tilt": 1.82,
+          "spriteAngle": 1.82,
+          "resolved": "default"
+        },
+        {
+          "paddleX": 106.3,
+          "tilt": 1.93,
+          "spriteAngle": 1.93,
+          "resolved": "default"
+        },
+        {
+          "paddleX": 130.7,
+          "tilt": 1.98,
+          "spriteAngle": 1.98,
+          "resolved": "default"
+        },
+        {
+          "paddleX": 157.3,
+          "tilt": 2,
+          "spriteAngle": 2,
+          "resolved": "default"
+        }
+      ]
+    },
+    {
+      "name": "paddleTiltAfterRelease",
+      "value": {
+        "paddleX": 157.3,
+        "tilt": 0,
+        "spriteAngle": 0,
+        "resolved": "default"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

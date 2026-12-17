@@ -42,30 +42,28 @@ test("A12 shared dark sprite buttons now use light labels and light-tinted icons
   assert.match(compactBranch, /drawCompactFrame\(g, width, visualHeight/);
 });
 
-test("A03 shop rows are light inset cards instead of cramped dark buttons", () => {
+test("A03 shop rows give all eight tools taller inset cards with readable lines", () => {
   const shop = methodSource("showShop");
-  assert.match(shop, /makeButton\("", 0, 150 - index \* 100, 532, 104, \(\) => this\.command\(\{ type: "UNLOCK_TOOL", toolId: tool\.id \}\), false, 16, owned \|\| !affordable, undefined, undefined, "card"\)/);
-  assert.match(shop, /title\.node\.setPosition\(0, 18, 0\)/);
-  assert.match(shop, /status\.node\.setPosition\(182, 18, 0\)/);
-  assert.match(shop, /effect\.node\.setPosition\(20, -16, 0\)/);
+  assert.match(shop, /this\.makePanel\(this\.uiRoot, 0, 70, 620, 700, 226\)/);
+  assert.match(shop, /makeLabel\(MVP_TEXT\["sys\.shop\.tools"\], 0, 384, 30, UI_COLOR\.text, 560, 40\)/);
+  assert.match(shop, /const scrollSpec = SHOP_TOOL_SCROLL;/);
+  assert.match(shop, /new Node\("ShopToolViewport"\)/);
+  assert.match(shop, /scrollSpec\.rowWidth, scrollSpec\.rowHeight/);
+  assert.match(shop, /this\.makeAssetSprite\(V05_TOOL_ASSETS\[tool\.id\], row, -228, 2, 52, 52\)/);
+  assert.match(shop, /title\.node\.setPosition\(-32, 24, 0\)/);
+  assert.match(shop, /status\.node\.setPosition\(194, 24, 0\)/);
+  assert.match(shop, /effect\.node\.setPosition\(14, -18, 0\)/);
   assert.doesNotMatch(shop, /-20 - index \* 112/);
-  const halfRow = 104 / 2;
-  const titleTop = 18 + 15;
-  const effectBottom = -16 - 12;
-  assert.ok(halfRow - titleTop >= 18, "row title leaves top breathing room");
-  assert.ok(effectBottom - (-halfRow) >= 20, "row description leaves bottom breathing room");
-  // Outer dialog is 620 world wide and spans -260..300; rows are 532 wide and stay 44 world inside it on both sides.
-  const outer = { left: -310, right: 310, top: 300, bottom: -260 };
+  const halfRow = 94 / 2;
+  const titleTop = 24 + 15;
+  const effectBottom = -18 - 13;
+  assert.ok(halfRow - titleTop >= 8, "row title fits inside the taller row with top padding");
+  assert.ok(effectBottom - (-halfRow) >= 16, "row summary keeps a clear bottom inset");
+  assert.ok(titleTop - 15 > effectBottom + 13, "title and summary keep separate bands");
   const rowLeft = -532 / 2;
   const rowRight = 532 / 2;
-  const firstRowTop = 150 + 104 / 2;
-  const lastRowBottom = -150 - 104 / 2;
-  assert.equal(rowLeft - outer.left, 44);
-  assert.equal(outer.right - rowRight, 44);
-  assert.equal(outer.top - firstRowTop, 98);
-  assert.equal(lastRowBottom - outer.bottom, 58);
-  assert.ok(-220 - 24 - rowLeft >= 22, "ware icon clears the left row edge");
-  assert.ok(rowRight - (182 + 124 / 2) >= 22, "status clears the right row edge");
+  assert.ok(-228 - 26 - rowLeft >= 12, "tool icon clears the left row edge");
+  assert.ok(rowRight - (194 + 52) >= 18, "status clears the right row edge");
 });
 
 test("A04 shop notice is a single solid overlay that never stacks on product copy", () => {
@@ -145,30 +143,50 @@ test("A09/B02/A12/A13 P12 choice panel has room for its title and uses readable 
   assert.ok(-314 - 15 > -420, "four-card manual note stays inside the larger panel");
 });
 
-test("A10/B03 P16 shows the real order ware on both outcomes and offers continue / homepage", () => {
+test("A10/B03 P16 shows the real order ware on both outcomes, score breakdown and continue / homepage", () => {
   const settlement = methodSource("showSettlement");
   const sceneBranch = settlement.slice(settlement.indexOf("if (order.sceneId) {"), settlement.indexOf("\n      return;"));
   assert.match(sceneBranch, /const settlementWareId = order\.assetId \?\? resolveOrderAssetId\(order\.id\)/);
   assert.doesNotMatch(sceneBranch, /v05\.result\.fail/);
-  assert.match(sceneBranch, /makePanel\(this\.uiRoot, 0, 70, 640, 920\)/);
-  assert.match(sceneBranch, /const hasExtraReasons = result\.reasons\.length > 4/);
-  assert.match(sceneBranch, /hasExtraReasons \? 204 : 176/);
-  assert.match(sceneBranch, /hasExtraReasons \? -330 : -304, 220, hasExtraReasons \? 76 : 80/);
-  assert.match(sceneBranch, /hasExtraReasons \? -228 : -198, 20, UI_COLOR\.text/);
-  assert.match(sceneBranch, /hasExtraReasons \? -270 : -238, PIXEL_FONT\.caption, UI_COLOR\.muted/);
+  assert.match(sceneBranch, /const L = P16_SETTLEMENT_LAYOUT/);
+  assert.match(sceneBranch, /this\.makePanel\(this\.uiRoot, L\.panel\.x, L\.panel\.y, L\.panel\.width, L\.panel\.height\)/);
+  assert.match(sceneBranch, /this\.makePanel\(this\.uiRoot, L\.breakdown\.x, L\.breakdown\.y, L\.breakdown\.width, L\.breakdown\.height\)/);
+  assert.match(sceneBranch, /const breakdown = result\.breakdown \?\? \[\]/);
+  assert.match(sceneBranch, /breakdown\.forEach\(\(item, index\)/);
+  assert.match(sceneBranch, /封顶 " \+ COMBO_SCORE_CAP/);
+  assert.doesNotMatch(sceneBranch, /details\.sceneCompleted|details\.equipmentLabel|sys\.scene\.resultComplete/, "the two bottom status/equipment lines were removed by request");
+  assert.match(sceneBranch, /this\.makeButton\(MVP_TEXT\["sys\.result\.share"\], L\.share\.x, L\.share\.y, L\.share\.width, L\.share\.height/);
   assert.match(sceneBranch, /"compact:paper", "compact", "md", true/);
   assert.match(sceneBranch, /const continueSceneId = order\.sceneId/);
-  assert.match(sceneBranch, /this\.makeButton\("继续", 0, -456, 460, 96, \(\) => this\.command\(\{ type: "OPEN_SCENE_ORDERS", sceneId: continueSceneId \}\), true, 25\)/);
-  assert.match(sceneBranch, /this\.makeButton\("返回首页", 0, -584, 460, 96, \(\) => this\.command\(\{ type: "BACK_TO_SHOP" \}\), false, 23\)/);
+  assert.match(sceneBranch, /this\.makeButton\("继续", L\.primary\.x, L\.primary\.y, L\.primary\.width, L\.primary\.height, \(\) => this\.command\(\{ type: "OPEN_SCENE_ORDERS", sceneId: continueSceneId \}\), true, 25\)/);
+  assert.match(sceneBranch, /this\.makeButton\("返回首页", L\.secondary\.x, L\.secondary\.y, L\.secondary\.width, L\.secondary\.height, \(\) => this\.command\(\{ type: "BACK_TO_SHOP" \}\), false, 23\)/);
   assert.doesNotMatch(sceneBranch, /重玩本单|立即重打|RETRY_SCENE_ORDER/);
-  const primaryTop = -456 + 48;
-  const primaryBottom = -456 - 48;
-  const secondaryTop = -584 + 48;
-  assert.equal((-390) - primaryTop, 18, "primary button clears the main panel");
-  assert.equal(primaryBottom - secondaryTop, 32, "bottom actions use the lg logical gap");
-  const failExtra = -160;
-  assert.ok(failExtra - 12 > -198, "fifth failure reason fits inside the taller customer strip");
-  assert.ok(-368 - (-390) >= 20, "share control keeps bottom padding");
+  // 结算页垂直分层：大框、内容、三个按钮之间都有明确间隙。
+  const layout = source.match(/const P16_SETTLEMENT_LAYOUT = \{([\s\S]*?)\} as const;/)?.[1] ?? "";
+  assert.match(layout, /panel: \{ x: 0, y: 90, width: 640, height: 900 \}/);
+  assert.match(layout, /wareY: 394/);
+  assert.match(layout, /titleY: 250/);
+  assert.match(layout, /starsY: 204/);
+  assert.match(layout, /score: \{ leftX: -150, rightX: 150, y: 130, width: 280, height: 108 \}/);
+  assert.match(layout, /breakdown: \{ x: 0, y: -36, width: 580, height: 196 \}/);
+  assert.match(layout, /customer: \{ x: 0, y: -242, width: 580, height: 140 \}/);
+  assert.doesNotMatch(layout, /statusY|equipmentY/);
+  assert.match(layout, /share: \{ x: 0, y: -396, width: 260, height: 56 \}/);
+  assert.match(layout, /primary: \{ x: 0, y: -476, width: 460, height: 92 \}/);
+  assert.match(layout, /secondary: \{ x: 0, y: -572, width: 460, height: 88 \}/);
+  const panelTop = 90 + 450;
+  const panelBottom = 90 - 450;
+  assert.ok(panelTop - (394 + 96) >= 40, "order ware has top padding inside the panel");
+  assert.ok(394 - 96 - (250 + 28) >= 16, "title clears the ware");
+  assert.ok(250 - 28 - (204 + 12) >= 4, "stars clear the title");
+  assert.ok(204 - 12 - (130 + 54) >= 6, "score panels clear the stars");
+  assert.ok(130 - 54 - (-36 + 98) >= 12, "breakdown panel clears the score panels");
+  assert.ok(-36 - 98 - (-242 + 70) >= 20, "customer strip clears the breakdown panel");
+  assert.ok(-242 - 70 >= panelBottom + 24, "customer strip stays inside the panel bottom with margin");
+  assert.ok(panelBottom - (-396 + 28) >= 6, "share control sits below the panel without overlapping its frame");
+  assert.ok(-396 - 28 - (-476 + 46) >= 4, "primary button clears the share control");
+  assert.ok(-476 - 46 - (-572 + 44) >= 4, "secondary button clears the primary button");
+  assert.ok(-572 - 44 >= -640 + 20, "bottom action stays inside the safe bottom");
 });
 
 test("A07/A13 P17 title and detail copy fit inside readable paper surfaces", () => {
@@ -186,7 +204,7 @@ test("A07/A13 P17 title and detail copy fit inside readable paper surfaces", () 
   assert.equal(helpBottom - bottom, 38, "detail help keeps a visible bottom margin");
 });
 
-test("B01 P07 commission keeps 灯钩 together and the rule box gives heading/body equal inset", () => {
+test("B01 P07 commission keeps 灯钩 together and the removed rules box leaves room for the reflowed layout", () => {
   const intro = methodSource("showOrderIntro");
   assert.match(intro, /this\.breakOrderRequest\(order\.requestText \?\? orderText\(order, "reason"\)\)/);
   const helper = methodSource("breakOrderRequest");
@@ -198,13 +216,8 @@ test("B01 P07 commission keeps 灯钩 together and the rule box gives heading/bo
   assert.equal(index, 10);
   assert.equal(sample.slice(0, index), "给崔掌柜的孙女打一枚");
   assert.equal(sample.slice(index), "能挂街灯的灯钩。");
-  assert.match(intro, /"交货规则", rules\.x, rules\.y \+ 52, 24, UI_COLOR\.text, rules\.width - 48, 32/);
-  assert.match(intro, /rules\.x, rules\.y - 20, 24, UI_COLOR\.text, rules\.width - 48, 96/);
-  const rulesCenter = 640 - (432 + 86 / 2) * 2;
-  const top = rulesCenter + 86;
-  const bottom = rulesCenter - 86;
-  assert.equal(top - (-258 + 16), 18);
-  assert.equal((-330 - 48) - bottom, 18);
+  // 2026-12-17 用户要求删掉无用的交货规则文字框，委托框与信息框重新分层。
+  assert.doesNotMatch(intro, /交货规则|rulesText|makeTicketPanel/);
 });
 
 test("C01 and combat legacy scope stay intact while compact controls are limited to A/B targets", () => {
