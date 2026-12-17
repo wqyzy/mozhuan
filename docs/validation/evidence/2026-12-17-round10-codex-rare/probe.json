@@ -1,0 +1,19 @@
+{
+  "probeA": {
+    "screen": "Codex",
+    "effects": 17,
+    "kinds": {
+      "cell": 15,
+      "detail": 1,
+      "slot": 1
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "shots": [
+    "01-codex-rare-grid.png",
+    "02-codex-rare-grid-second-frame.png",
+    "03-codex-selected-normal-with-rare-grid.png",
+    "04-codex-selected-epic.png"
+  ]
+}
