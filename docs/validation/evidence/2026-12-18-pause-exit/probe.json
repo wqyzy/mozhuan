@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-17T20:30:29.598Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-pause-overlay-with-exit": "docs/validation/evidence/2026-12-18-pause-exit/01-pause-overlay-with-exit.png",
+    "02-resumed-after-continue": "docs/validation/evidence/2026-12-18-pause-exit/02-resumed-after-continue.png",
+    "03-pause-before-exit": "docs/validation/evidence/2026-12-18-pause-exit/03-pause-before-exit.png",
+    "04-home-after-exit": "docs/validation/evidence/2026-12-18-pause-exit/04-home-after-exit.png",
+    "05-restart-round-after-exit": "docs/validation/evidence/2026-12-18-pause-exit/05-restart-round-after-exit.png"
+  },
+  "pausedProbe": {
+    "active": true,
+    "pausedFlag": true,
+    "buttons": [
+      {
+        "label": "继续游戏",
+        "y": -14,
+        "x": 0,
+        "w": 420,
+        "h": 96
+      },
+      {
+        "label": "退出游戏",
+        "y": -134,
+        "x": 0,
+        "w": 420,
+        "h": 96
+      }
+    ],
+    "panel": {
+      "w": 560,
+      "h": 500
+    }
+  },
+  "screenWhilePaused": "Round",
+  "stateWhilePaused": "RoundStart",
+  "afterResume": {
+    "screen": "Round",
+    "overlay": {
+      "active": false
+    },
+    "state": "Playing"
+  },
+  "exitButton": {
+    "x": 195,
+    "y": 494.5833333333333,
+    "worldX": 0,
+    "worldY": -134
+  },
+  "afterExit": {
+    "screen": "Home",
+    "overlay": {
+      "active": false
+    },
+    "state": null,
+    "pendingSettlement": null,
+    "coins": 500,
+    "completedOrders": [],
+    "labels": [
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "炉火不熄",
+      "你是陶阿烬，半间炉的年轻炼器师。",
+      "从今天起，接手半间炉。",
+      "开始营业",
+      "玩法说明"
+    ],
+    "buttons": [
+      "开始营业",
+      "玩法说明"
+    ]
+  },
+  "reEnter": {
+    "screen": "Round",
+    "state": "RoundStart"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
