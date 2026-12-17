@@ -1,0 +1,120 @@
+{
+  "unlockedProbe": {
+    "texts": [
+      "上元灯器  3/3",
+      "条件已完成",
+      "流金器坯  5/5",
+      "条件已完成",
+      "不熄炉心  5/5",
+      "奖励：炼器核心特效·不熄炉心",
+      "条件已完成",
+      "当前挡板外观：默认",
+      "已装备：默认",
+      "不熄炉心"
+    ],
+    "chips": [
+      {
+        "label": "默认",
+        "disabled": false
+      },
+      {
+        "label": "余火纹",
+        "disabled": false
+      },
+      {
+        "label": "流金",
+        "disabled": false
+      },
+      {
+        "label": "不熄炉心",
+        "disabled": false
+      }
+    ],
+    "unlockedSetIds": [
+      "shangyuan-lamps",
+      "liujin",
+      "buxi"
+    ],
+    "paddleLook": "default"
+  },
+  "lockedProbe": {
+    "texts": [
+      "上元灯器  3/3",
+      "条件已完成",
+      "流金器坯  2/5",
+      "未解锁 · 奖励：余火球拖尾·流金",
+      "还差：灯罩托、提灯环、走马灯架",
+      "不熄炉心  0/5",
+      "未解锁 · 奖励：炼器核心特效·不熄炉心",
+      "还差：5 个场景尚未出神品",
+      "当前挡板外观：默认",
+      "已装备：默认",
+      "不熄炉心"
+    ],
+    "chips": [
+      {
+        "label": "默认",
+        "disabled": false
+      },
+      {
+        "label": "余火纹",
+        "disabled": false
+      },
+      {
+        "label": "流金",
+        "disabled": true
+      },
+      {
+        "label": "不熄炉心",
+        "disabled": true
+      }
+    ],
+    "unlockedSetIds": [
+      "shangyuan-lamps"
+    ],
+    "paddleLook": "default"
+  },
+  "lockedChoose": {
+    "before": "default",
+    "beforeLook": "default"
+  },
+  "liujinProbe": {
+    "texts": [
+      "上元灯器  3/3",
+      "条件已完成",
+      "流金器坯  5/5",
+      "条件已完成",
+      "不熄炉心  0/5",
+      "未解锁 · 奖励：炼器核心特效·不熄炉心",
+      "还差：5 个场景尚未出神品",
+      "当前挡板外观：默认",
+      "已装备：默认",
+      "不熄炉心"
+    ],
+    "chips": [
+      {
+        "label": "默认",
+        "disabled": false
+      },
+      {
+        "label": "余火纹",
+        "disabled": false
+      },
+      {
+        "label": "流金",
+        "disabled": false
+      },
+      {
+        "label": "不熄炉心",
+        "disabled": true
+      }
+    ],
+    "unlockedSetIds": [
+      "shangyuan-lamps",
+      "liujin"
+    ],
+    "paddleLook": "default"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
