@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-18T08:07:14.421Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-normal-default-paddle": "docs/validation/evidence/2026-12-18-round18-paddle/01-normal-default-paddle.png",
+    "02-inventory-mythic-paddle": "docs/validation/evidence/2026-12-18-round18-paddle/02-inventory-mythic-paddle.png",
+    "03-mythic-lava-paddle-battle": "docs/validation/evidence/2026-12-18-round18-paddle/03-mythic-lava-paddle-battle.png",
+    "04-mythic-lava-paddle-moving": "docs/validation/evidence/2026-12-18-round18-paddle/04-mythic-lava-paddle-moving.png"
+  },
+  "records": [
+    {
+      "name": "orderBrickAudit",
+      "value": {
+        "normal": {
+          "rarity": "normal",
+          "bricksRemaining": 260,
+          "bumpers": 5,
+          "paddleLook": "default",
+          "paddleItemId": null
+        },
+        "mythic": {
+          "rarity": "mythic",
+          "bricksRemaining": 260,
+          "bumpers": 18,
+          "paddleLook": "default",
+          "paddleItemId": null
+        }
+      }
+    },
+    {
+      "name": "afterEquipMythicPaddle",
+      "value": {
+        "paddleLook": "undying-heart",
+        "selectedSkin": "default",
+        "paddleItemId": "paddle-heart"
+      }
+    },
+    {
+      "name": "mythicPaddleBattleState",
+      "value": {
+        "rarity": "mythic",
+        "bricksRemaining": 260,
+        "bumpers": 18,
+        "paddleLook": "undying-heart",
+        "paddleItemId": "paddle-heart"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

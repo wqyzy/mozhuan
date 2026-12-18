@@ -14,14 +14,43 @@ export interface RarityConfig {
   timeLimitSoft: number;
   timeLimitHard: number;
   weight: number;
+  /** 基础球速（世界像素/秒）；神话为当前最高难度 500。 */
+  ballSpeed: number;
+  /** 每击碎 10 块砖增加的球速系数；神话为当前 0.025。 */
+  speedAccelStep: number;
+  /** 该品级球速上限；神话为当前 680。 */
+  maxBallSpeed: number;
+  /** 场景订单以神话为 1.0 的无法击碎铁块（回弹砖）数量倍率；可击碎砖块数量各品级一致。 */
+  sceneBumperRatio: number;
+  /** 场景订单以神话为 1.0 的核心目标倍率。 */
+  sceneCoreRatio: number;
+  /** 场景订单以神话为 1.0 的炉钱倍率。 */
+  scenePriceRatio: number;
 }
 
 export const RARITY_CONFIG: Record<OrderRarity, RarityConfig> = {
-  normal: { label: "普通", brickCount: 260, bumperCount: 9, coreMaxHp: 20, basePrice: 12, timeLimitSoft: 120, timeLimitHard: 180, weight: 45 },
-  fine: { label: "精良", brickCount: 300, bumperCount: 11, coreMaxHp: 25, basePrice: 20, timeLimitSoft: 130, timeLimitHard: 190, weight: 30 },
-  rare: { label: "稀有", brickCount: 340, bumperCount: 13, coreMaxHp: 30, basePrice: 32, timeLimitSoft: 140, timeLimitHard: 200, weight: 18 },
-  epic: { label: "史诗", brickCount: 380, bumperCount: 15, coreMaxHp: 36, basePrice: 50, timeLimitSoft: 150, timeLimitHard: 210, weight: 6 },
-  mythic: { label: "神话", brickCount: 420, bumperCount: 17, coreMaxHp: 42, basePrice: 80, timeLimitSoft: 160, timeLimitHard: 220, weight: 6 },
+  // coreMaxHp is the number of core hits needed, now about half of the former 20/25/30/36/42.
+  normal: {
+    label: "普通", brickCount: 260, bumperCount: 9, coreMaxHp: 10, basePrice: 12, timeLimitSoft: 120, timeLimitHard: 180, weight: 45,
+    // 2026-12-18 修正：减少的是无法打碎的铁块（回弹砖），普通为神话基准 1/4，普通→神话均匀递增 0.1875；可击碎砖块不变。
+    ballSpeed: 350, speedAccelStep: 0.006, maxBallSpeed: 470, sceneBumperRatio: 0.25, sceneCoreRatio: 0.75, scenePriceRatio: 0.8,
+  },
+  fine: {
+    label: "精良", brickCount: 300, bumperCount: 11, coreMaxHp: 13, basePrice: 20, timeLimitSoft: 130, timeLimitHard: 190, weight: 30,
+    ballSpeed: 390, speedAccelStep: 0.007, maxBallSpeed: 505, sceneBumperRatio: 0.4375, sceneCoreRatio: 0.82, scenePriceRatio: 0.9,
+  },
+  rare: {
+    label: "稀有", brickCount: 340, bumperCount: 13, coreMaxHp: 15, basePrice: 32, timeLimitSoft: 140, timeLimitHard: 200, weight: 18,
+    ballSpeed: 430, speedAccelStep: 0.009, maxBallSpeed: 540, sceneBumperRatio: 0.625, sceneCoreRatio: 0.9, scenePriceRatio: 1.0,
+  },
+  epic: {
+    label: "史诗", brickCount: 380, bumperCount: 15, coreMaxHp: 18, basePrice: 50, timeLimitSoft: 150, timeLimitHard: 210, weight: 6,
+    ballSpeed: 465, speedAccelStep: 0.011, maxBallSpeed: 575, sceneBumperRatio: 0.8125, sceneCoreRatio: 0.95, scenePriceRatio: 1.1,
+  },
+  mythic: {
+    label: "神话", brickCount: 420, bumperCount: 17, coreMaxHp: 21, basePrice: 80, timeLimitSoft: 160, timeLimitHard: 220, weight: 6,
+    ballSpeed: 500, speedAccelStep: 0.012, maxBallSpeed: 620, sceneBumperRatio: 1.0, sceneCoreRatio: 1.0, scenePriceRatio: 1.25,
+  },
 };
 
 export const RARITY_ORDER: OrderRarity[] = ["normal", "fine", "rare", "epic", "mythic"];
@@ -52,6 +81,7 @@ const ARTIFACTS: ArtifactSeed[] = [
 
 /** 25 deterministic order rows: five artifacts across five rarities. */
 export const V05_ORDERS: OrderDefinition[] = [];
+let v05LayoutIndex = 0;
 for (const rarity of RARITY_ORDER) {
   const config = RARITY_CONFIG[rarity];
   for (const artifact of ARTIFACTS) {
@@ -70,6 +100,7 @@ for (const rarity of RARITY_ORDER) {
       bumperCount: config.bumperCount,
       coreMaxHp: config.coreMaxHp,
       skinId: `skin-${artifact.codexId}-${rarity}`,
+      layoutIndex: v05LayoutIndex++,
       procedural: true,
       seed: `${V05_CONTENT_VERSION}:${artifact.id}:${rarity}`,
     });
