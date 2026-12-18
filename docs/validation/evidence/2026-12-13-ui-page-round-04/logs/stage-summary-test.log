@@ -1,0 +1,1439 @@
+﻿TAP version 13
+# (node:5664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-bundles-b01-b06.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# B01_B06_REPORT {"decision":"pass-with-known-gaps","tests":{"total":22,"passed":22,"failed":0},"writtenFiles":399}
+# Subtest: B01 manifest, resource mapping, PNG metadata and pixel checks
+ok 1 - B01 manifest, resource mapping, PNG metadata and pixel checks
+  ---
+  duration_ms: 1107.7771
+  type: 'test'
+  ...
+# Subtest: B02 manifest, resource mapping, PNG metadata and pixel checks
+ok 2 - B02 manifest, resource mapping, PNG metadata and pixel checks
+  ---
+  duration_ms: 665.4826
+  type: 'test'
+  ...
+# Subtest: B03 manifest, resource mapping, PNG metadata and pixel checks
+ok 3 - B03 manifest, resource mapping, PNG metadata and pixel checks
+  ---
+  duration_ms: 100.5797
+  type: 'test'
+  ...
+# Subtest: B06 manifest, resource mapping, PNG metadata and pixel checks
+ok 4 - B06 manifest, resource mapping, PNG metadata and pixel checks
+  ---
+  duration_ms: 78.7369
+  type: 'test'
+  ...
+# Subtest: B01/B02/B03/B06 module metadata and global counts
+ok 5 - B01/B02/B03/B06 module metadata and global counts
+  ---
+  duration_ms: 2.6557
+  type: 'test'
+  ...
+# (node:19576) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: scene cards use dedicated B01 landscape thumbnails instead of stretched portraits
+ok 6 - scene cards use dedicated B01 landscape thumbnails instead of stretched portraits
+  ---
+  duration_ms: 22.5227
+  type: 'test'
+  ...
+# (node:5788) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B05 resource manifest registers every badge, star and status asset
+ok 7 - B05 resource manifest registers every badge, star and status asset
+  ---
+  duration_ms: 1.4489
+  type: 'test'
+  ...
+# Subtest: B05 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 8 - B05 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 106.082
+  type: 'test'
+  ...
+# (node:2964) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B07 keeps stable ware, codex, tool and core resource ids
+ok 9 - B07 keeps stable ware, codex, tool and core resource ids
+  ---
+  duration_ms: 23.5115
+  type: 'test'
+  ...
+# Subtest: B07 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 10 - B07 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 62.5685
+  type: 'test'
+  ...
+# (node:25064) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B08 keeps stable scene-order resource ids
+ok 11 - B08 keeps stable scene-order resource ids
+  ---
+  duration_ms: 2.3599
+  type: 'test'
+  ...
+# Subtest: B08 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 12 - B08 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 41.601
+  type: 'test'
+  ...
+# (node:2080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B09 keeps stable scene-order and blank resource ids
+ok 13 - B09 keeps stable scene-order and blank resource ids
+  ---
+  duration_ms: 1.7052
+  type: 'test'
+  ...
+# Subtest: B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 14 - B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 90.7685
+  type: 'test'
+  ...
+# (node:6996) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B10 keeps stable customer ids and maps all ten characters
+ok 15 - B10 keeps stable customer ids and maps all ten characters
+  ---
+  duration_ms: 1.8314
+  type: 'test'
+  ...
+# Subtest: B10 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 16 - B10 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 52.6631
+  type: 'test'
+  ...
+# (node:8444) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-bundles-b11-b16.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B11-B16 report accounts for 55 visible objects and 168 engine PNGs
+ok 17 - B11-B16 report accounts for 55 visible objects and 168 engine PNGs
+  ---
+  duration_ms: 2.9852
+  type: 'test'
+  ...
+# Subtest: resource mapping and fallbacks cover every stable id
+ok 18 - resource mapping and fallbacks cover every stable id
+  ---
+  duration_ms: 1.2855
+  type: 'test'
+  ...
+# Subtest: calibrated object semantics match visible source objects
+ok 19 - calibrated object semantics match visible source objects
+  ---
+  duration_ms: 0.532
+  type: 'test'
+  ...
+# Subtest: all PNG variants have correct dimensions and RGBA color type
+ok 20 - all PNG variants have correct dimensions and RGBA color type
+  ---
+  duration_ms: 198.9837
+  type: 'test'
+  ...
+# Subtest: engine PNGs are paired with nearest-filtered Cocos metadata
+ok 21 - engine PNGs are paired with nearest-filtered Cocos metadata
+  ---
+  duration_ms: 40.2365
+  type: 'test'
+  ...
+# Subtest: processed copies match engine files and source boxes stay in bounds
+ok 22 - processed copies match engine files and source boxes stay in bounds
+  ---
+  duration_ms: 280.4168
+  type: 'test'
+  ...
+# Subtest: three page-scale assets expose 720x1280 backgrounds
+ok 23 - three page-scale assets expose 720x1280 backgrounds
+  ---
+  duration_ms: 0.8229
+  type: 'test'
+  ...
+# (node:22536) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B12 maps combat and boss resource ids to the legacy asset set
+ok 24 - B12 maps combat and boss resource ids to the legacy asset set
+  ---
+  duration_ms: 1.6335
+  type: 'test'
+  ...
+# Subtest: B12 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 25 - B12 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 35.9535
+  type: 'test'
+  ...
+# (node:21624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-bundles-b17-b18.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B17/B18 expose 20 stable ids across balls, paddles and effects
+ok 26 - B17/B18 expose 20 stable ids across balls, paddles and effects
+  ---
+  duration_ms: 3.4834
+  type: 'test'
+  ...
+# Subtest: B17/B18 paths use formal 128px assets and every fallback resolves
+ok 27 - B17/B18 paths use formal 128px assets and every fallback resolves
+  ---
+  duration_ms: 8.1688
+  type: 'test'
+  ...
+# Subtest: all 60 formal PNG variants have correct dimensions, alpha and <=96 colors
+ok 28 - all 60 formal PNG variants have correct dimensions, alpha and <=96 colors
+  ---
+  duration_ms: 138.0664
+  type: 'test'
+  ...
+# Subtest: processed source PNGs are byte-identical to formal Cocos PNGs
+ok 29 - processed source PNGs are byte-identical to formal Cocos PNGs
+  ---
+  duration_ms: 59.5117
+  type: 'test'
+  ...
+# Subtest: 60 texture metas are unique, alpha-enabled and nearest filtered
+ok 30 - 60 texture metas are unique, alpha-enabled and nearest filtered
+  ---
+  duration_ms: 8.5022
+  type: 'test'
+  ...
+# Subtest: B18 label areas are excluded and B17 lower-row mapping follows visible objects
+ok 31 - B18 label areas are excluded and B17 lower-row mapping follows visible objects
+  ---
+  duration_ms: 1.3109
+  type: 'test'
+  ...
+# Subtest: folder metadata, TypeScript metadata, contact sheets and manifests exist
+ok 32 - folder metadata, TypeScript metadata, contact sheets and manifests exist
+  ---
+  duration_ms: 1.129
+  type: 'test'
+  ...
+# Subtest: JSON report reconciles counts, mapping corrections, gaps and written files
+ok 33 - JSON report reconciles counts, mapping corrections, gaps and written files
+  ---
+  duration_ms: 9.8336
+  type: 'test'
+  ...
+# (node:24000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/combat-visuals.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: combat palette keeps the ball and brick types readable on the workbench background
+ok 34 - combat palette keeps the ball and brick types readable on the workbench background
+  ---
+  duration_ms: 3.8975
+  type: 'test'
+  ...
+# Subtest: ball visual radius matches collision radius
+ok 35 - ball visual radius matches collision radius
+  ---
+  duration_ms: 0.9253
+  type: 'test'
+  ...
+# Subtest: comfort and strong feedback share hard particle and trail budgets
+ok 36 - comfort and strong feedback share hard particle and trail budgets
+  ---
+  duration_ms: 0.5143
+  type: 'test'
+  ...
+# Subtest: comfort disables shake while strong feedback stays within two pixels and eighty milliseconds
+ok 37 - comfort disables shake while strong feedback stays within two pixels and eighty milliseconds
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+# Subtest: only core and heavy hits use hit-stop, and only reserved events use shake
+ok 38 - only core and heavy hits use hit-stop, and only reserved events use shake
+  ---
+  duration_ms: 0.3931
+  type: 'test'
+  ...
+# (node:26040) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: corrupt JSON falls back to an initial save with an explainable diagnostic
+ok 39 - corrupt JSON falls back to an initial save with an explainable diagnostic
+  ---
+  duration_ms: 13.8481
+  type: 'test'
+  ...
+# Subtest: v1 migration is additive and preserves historical progress
+ok 40 - v1 migration is additive and preserves historical progress
+  ---
+  duration_ms: 1.7747
+  type: 'test'
+  ...
+# Subtest: future and invalid root schemas restore initial data with diagnostics
+ok 41 - future and invalid root schemas restore initial data with diagnostics
+  ---
+  duration_ms: 1.0641
+  type: 'test'
+  ...
+# Subtest: duplicate roundId is idempotent for coins, codex and ledger
+ok 42 - duplicate roundId is idempotent for coins, codex and ledger
+  ---
+  duration_ms: 7.8562
+  type: 'test'
+  ...
+# Subtest: different rounds accumulate rewards and failed deliveries still add codex progress
+ok 43 - different rounds accumulate rewards and failed deliveries still add codex progress
+  ---
+  duration_ms: 1.7988
+  type: 'test'
+  ...
+# Subtest: roundLedger retains only the latest 200 entries after 1000 rounds
+ok 44 - roundLedger retains only the latest 200 entries after 1000 rounds
+  ---
+  duration_ms: 1173.6064
+  type: 'test'
+  ...
+# Subtest: sanitize caps an oversized roundLedger to the latest 200 entries
+ok 45 - sanitize caps an oversized roundLedger to the latest 200 entries
+  ---
+  duration_ms: 2.0988
+  type: 'test'
+  ...
+# Subtest: round results use codex id and record best elapsed time
+ok 46 - round results use codex id and record best elapsed time
+  ---
+  duration_ms: 0.8025
+  type: 'test'
+  ...
+# Subtest: sanitize cleans NaN, negative and malformed values while retaining valid fields
+ok 47 - sanitize cleans NaN, negative and malformed values while retaining valid fields
+  ---
+  duration_ms: 1.0569
+  type: 'test'
+  ...
+# Subtest: serialize omits diagnostics and deserialize restores a clean save
+ok 48 - serialize omits diagnostics and deserialize restores a clean save
+  ---
+  duration_ms: 0.7861
+  type: 'test'
+  ...
+# Subtest: content validation checks duplicate ids, versions, finite numbers and references
+ok 49 - content validation checks duplicate ids, versions, finite numbers and references
+  ---
+  duration_ms: 1.8125
+  type: 'test'
+  ...
+# Subtest: content validation supports optional references and rejects negative configured minima
+ok 50 - content validation supports optional references and rejects negative configured minima
+  ---
+  duration_ms: 0.815
+  type: 'test'
+  ...
+# Subtest: content validation consumes one-shot iterable reference ids only once
+ok 51 - content validation consumes one-shot iterable reference ids only once
+  ---
+  duration_ms: 0.4131
+  type: 'test'
+  ...
+# Subtest: local platform uses memory by default and supports save/load/clear
+ok 52 - local platform uses memory by default and supports save/load/clear
+  ---
+  duration_ms: 1.1483
+  type: 'test'
+  ...
+# Subtest: local platform can inject localStorage and exposes controllable fake services
+ok 53 - local platform can inject localStorage and exposes controllable fake services
+  ---
+  duration_ms: 0.5558
+  type: 'test'
+  ...
+# Subtest: local lifecycle listeners fire and unbind independently
+ok 54 - local lifecycle listeners fire and unbind independently
+  ---
+  duration_ms: 0.2329
+  type: 'test'
+  ...
+# Subtest: missing Douyin API safely degrades with explicit storage errors and diagnostics
+ok 55 - missing Douyin API safely degrades with explicit storage errors and diagnostics
+  ---
+  duration_ms: 2.1253
+  type: 'test'
+  ...
+# Subtest: daily order selection locks and pending settlement survives restart before checkout
+ok 56 - daily order selection locks and pending settlement survives restart before checkout
+  ---
+  duration_ms: 1.9853
+  type: 'test'
+  ...
+# Subtest: checkout is idempotent across repeated clicks and restart
+ok 57 - checkout is idempotent across repeated clicks and restart
+  ---
+  duration_ms: 0.8715
+  type: 'test'
+  ...
+# Subtest: failed rounds pay coarse half price and record only scorch progress
+ok 58 - failed rounds pay coarse half price and record only scorch progress
+  ---
+  duration_ms: 0.3709
+  type: 'test'
+  ...
+# Subtest: a clear result without a defeated core is normalized to failed half-price settlement
+ok 59 - a clear result without a defeated core is normalized to failed half-price settlement
+  ---
+  duration_ms: 0.1679
+  type: 'test'
+  ...
+# Subtest: codex set rewards require the specified successful rarity thresholds
+ok 60 - codex set rewards require the specified successful rarity thresholds
+  ---
+  duration_ms: 1.0944
+  type: 'test'
+  ...
+# Subtest: skin selection is locked by set rewards and changes presentation only
+ok 61 - skin selection is locked by set rewards and changes presentation only
+  ---
+  duration_ms: 0.7676
+  type: 'test'
+  ...
+# Subtest: sanitize validates v0.5 daily, pending settlement and skin fields
+ok 62 - sanitize validates v0.5 daily, pending settlement and skin fields
+  ---
+  duration_ms: 0.3841
+  type: 'test'
+  ...
+# Subtest: v2 to v4 migration is additive, preserves old fields and does not mutate input
+ok 63 - v2 to v4 migration is additive, preserves old fields and does not mutate input
+  ---
+  duration_ms: 0.3943
+  type: 'test'
+  ...
+# Subtest: initial and deserialized saves always contain campaign, codex discovery and onboarding fields
+ok 64 - initial and deserialized saves always contain campaign, codex discovery and onboarding fields
+  ---
+  duration_ms: 0.234
+  type: 'test'
+  ...
+# Subtest: sanitize cleans campaign index, ids and boolean with diagnostics
+ok 65 - sanitize cleans campaign index, ids and boolean with diagnostics
+  ---
+  duration_ms: 0.221
+  type: 'test'
+  ...
+# Subtest: campaign advances only on clear with advanceCampaign and never moves backwards
+ok 66 - campaign advances only on clear with advanceCampaign and never moves backwards
+  ---
+  duration_ms: 0.4908
+  type: 'test'
+  ...
+# Subtest: campaign supports omitted orderIndex without inventing progress
+ok 67 - campaign supports omitted orderIndex without inventing progress
+  ---
+  duration_ms: 0.1768
+  type: 'test'
+  ...
+# Subtest: all five P0 clears complete the chapter exactly once
+ok 68 - all five P0 clears complete the chapter exactly once
+  ---
+  duration_ms: 0.4749
+  type: 'test'
+  ...
+# Subtest: three cleared lamp codex entries automatically unlock shangyuan-lamps once
+ok 69 - three cleared lamp codex entries automatically unlock shangyuan-lamps once
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: fails alone do not unlock the lamp bond
+ok 70 - fails alone do not unlock the lamp bond
+  ---
+  duration_ms: 0.2617
+  type: 'test'
+  ...
+# Subtest: purchaseTool deducts coins and unlocks one tool without mutating input
+ok 71 - purchaseTool deducts coins and unlocks one tool without mutating input
+  ---
+  duration_ms: 0.2105
+  type: 'test'
+  ...
+# Subtest: purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically
+ok 72 - purchaseTool repeat purchase and insufficient coins return cleaned save unchanged economically
+  ---
+  duration_ms: 0.1234
+  type: 'test'
+  ...
+# Subtest: purchaseTool rejects invalid ids and prices with explicit TypeError
+ok 73 - purchaseTool rejects invalid ids and prices with explicit TypeError
+  ---
+  duration_ms: 0.5039
+  type: 'test'
+  ...
+# Subtest: Douyin adapter writes and reads storage and unbinds lifecycle listeners
+ok 74 - Douyin adapter writes and reads storage and unbinds lifecycle listeners
+  ---
+  duration_ms: 2.0357
+  type: 'test'
+  ...
+# Subtest: Douyin collision sfx use a bounded two-voice pool and seek instead of stop-play churn
+ok 75 - Douyin collision sfx use a bounded two-voice pool and seek instead of stop-play churn
+  ---
+  duration_ms: 0.5012
+  type: 'test'
+  ...
+# (node:20632) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/scenes.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: scene order customer overrides and sickle copy are corrected
+ok 76 - scene order customer overrides and sickle copy are corrected
+  ---
+  duration_ms: 1.7544
+  type: 'test'
+  ...
+# Subtest: scene orders without overrides retain their scene host customer
+ok 77 - scene orders without overrides retain their scene host customer
+  ---
+  duration_ms: 1.103
+  type: 'test'
+  ...
+# Subtest: all ten character identities are explicit in both expression prompts
+ok 78 - all ten character identities are explicit in both expression prompts
+  ---
+  duration_ms: 3.7527
+  type: 'test'
+  ...
+# Subtest: each character pair changes only the expression
+ok 79 - each character pair changes only the expression
+  ---
+  duration_ms: 0.9613
+  type: 'test'
+  ...
+# (node:7612) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/presentation/theme/tokens.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pixel theme exposes the required primitive groups
+ok 80 - pixel theme exposes the required primitive groups
+  ---
+  duration_ms: 2.3465
+  type: 'test'
+  ...
+# Subtest: v3 palette preserves legacy colors and exposes the 23 documented required colors
+ok 81 - v3 palette preserves legacy colors and exposes the 23 documented required colors
+  ---
+  duration_ms: 0.5941
+  type: 'test'
+  ...
+# Subtest: v3 semantic keys map the documented UI roles without replacing legacy keys
+ok 82 - v3 semantic keys map the documented UI roles without replacing legacy keys
+  ---
+  duration_ms: 0.3215
+  type: 'test'
+  ...
+# Subtest: semantic colors map every UI role
+ok 83 - semantic colors map every UI role
+  ---
+  duration_ms: 1.5138
+  type: 'test'
+  ...
+# Subtest: component specs stay within readable and tappable bounds
+ok 84 - component specs stay within readable and tappable bounds
+  ---
+  duration_ms: 0.2814
+  type: 'test'
+  ...
+# Subtest: button size variants keep icon, text and gap proportional
+ok 85 - button size variants keep icon, text and gap proportional
+  ---
+  duration_ms: 0.1959
+  type: 'test'
+  ...
+# Subtest: UI slice insets preserve panels, buttons and legacy nine-patch assets
+ok 86 - UI slice insets preserve panels, buttons and legacy nine-patch assets
+  ---
+  duration_ms: 1.3978
+  type: 'test'
+  ...
+# Subtest: A direction text and actions meet contrast thresholds
+ok 87 - A direction text and actions meet contrast thresholds
+  ---
+  duration_ms: 0.5297
+  type: 'test'
+  ...
+# (node:13620) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/presentation/theme/components.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: display spec provides the four ware and two customer production-aligned sizes
+ok 88 - display spec provides the four ware and two customer production-aligned sizes
+  ---
+  duration_ms: 3.7086
+  type: 'test'
+  ...
+# Subtest: brick display is 32x22 and centered inside the unchanged 33x22 collision box
+ok 89 - brick display is 32x22 and centered inside the unchanged 33x22 collision box
+  ---
+  duration_ms: 0.365
+  type: 'test'
+  ...
+# Subtest: both ball states display 34x34 while collision radius remains 12
+ok 90 - both ball states display 34x34 while collision radius remains 12
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: page mapping matches the approved P07 P08 P16 P17 sizes
+ok 91 - page mapping matches the approved P07 P08 P16 P17 sizes
+  ---
+  duration_ms: 0.3377
+  type: 'test'
+  ...
+# Subtest: GrayboxView imports the centralized display spec
+ok 92 - GrayboxView imports the centralized display spec
+  ---
+  duration_ms: 0.4251
+  type: 'test'
+  ...
+# Subtest: P07 order intro uses 112 customer and 192 ware for asset and fallback paths
+ok 93 - P07 order intro uses 112 customer and 192 ware for asset and fallback paths
+  ---
+  duration_ms: 0.6847
+  type: 'test'
+  ...
+# Subtest: P08 tool selection uses 96 customer, 96 ware and 128 empty-state ware
+ok 94 - P08 tool selection uses 96 customer, 96 ware and 128 empty-state ware
+  ---
+  duration_ms: 0.5612
+  type: 'test'
+  ...
+# Subtest: P10 battle remains free of customer sprites
+ok 95 - P10 battle remains free of customer sprites
+  ---
+  duration_ms: 0.5907
+  type: 'test'
+  ...
+# Subtest: P16 scene settlement uses 192 result art and 112 customer without changing legacy settlement
+ok 96 - P16 scene settlement uses 192 result art and 112 customer without changing legacy settlement
+  ---
+  duration_ms: 0.7771
+  type: 'test'
+  ...
+# Subtest: P17 codex detail uses 96 ware for asset and fallback paths
+ok 97 - P17 codex detail uses 96 ware for asset and fallback paths
+  ---
+  duration_ms: 0.9355
+  type: 'test'
+  ...
+# Subtest: brick renderer uses the approved 2026-12-09 code-drawn fixed dimensions
+ok 98 - brick renderer uses the approved 2026-12-09 code-drawn fixed dimensions
+  ---
+  duration_ms: 0.8091
+  type: 'test'
+  ...
+# Subtest: ball renderer uses the approved 2026-12-09 visual radius for both states
+ok 99 - ball renderer uses the approved 2026-12-09 visual radius for both states
+  ---
+  duration_ms: 0.53
+  type: 'test'
+  ...
+# Subtest: Boss core dimensions and homepage layout are outside this size change
+ok 100 - Boss core dimensions and homepage layout are outside this size change
+  ---
+  duration_ms: 0.467
+  type: 'test'
+  ...
+# Subtest: legacy quick-order lines keep their original 130 customer and default ware sizes
+ok 101 - legacy quick-order lines keep their original 130 customer and default ware sizes
+  ---
+  duration_ms: 0.5095
+  type: 'test'
+  ...
+# (node:18220) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grade thresholds match v0.4 contract
+ok 102 - grade thresholds match v0.4 contract
+  ---
+  duration_ms: 1.7305
+  type: 'test'
+  ...
+# Subtest: successful clear with no bonuses is at least good
+ok 103 - successful clear with no bonuses is at least good
+  ---
+  duration_ms: 0.5345
+  type: 'test'
+  ...
+# Subtest: failure produces coarse grade and half price
+ok 104 - failure produces coarse grade and half price
+  ---
+  duration_ms: 0.4313
+  type: 'test'
+  ...
+# Subtest: orders, tools and cards have unique ids
+ok 105 - orders, tools and cards have unique ids
+  ---
+  duration_ms: 0.6607
+  type: 'test'
+  ...
+# Subtest: seeded random is deterministic
+ok 106 - seeded random is deterministic
+  ---
+  duration_ms: 0.5504
+  type: 'test'
+  ...
+# Subtest: v0.5 order and codex asset ids resolve through rarity suffixes
+ok 107 - v0.5 order and codex asset ids resolve through rarity suffixes
+  ---
+  duration_ms: 0.8561
+  type: 'test'
+  ...
+# Subtest: v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct
+ok 108 - v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct
+  ---
+  duration_ms: 0.3428
+  type: 'test'
+  ...
+# Subtest: geometry helpers detect circle-rect overlap
+ok 109 - geometry helpers detect circle-rect overlap
+  ---
+  duration_ms: 0.3523
+  type: 'test'
+  ...
+# (node:21592) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P02 arrow glyphs point away from the centered card
+ok 110 - P02 arrow glyphs point away from the centered card
+  ---
+  duration_ms: 2.6068
+  type: 'test'
+  ...
+# Subtest: P02 layout constants match the approved 360x640 baseline
+ok 111 - P02 layout constants match the approved 360x640 baseline
+  ---
+  duration_ms: 1.6342
+  type: 'test'
+  ...
+# Subtest: P02 logical rectangles convert to the expected 720x1280 design coordinates
+ok 112 - P02 logical rectangles convert to the expected 720x1280 design coordinates
+  ---
+  duration_ms: 1.1401
+  type: 'test'
+  ...
+# Subtest: P02 card click region matches the visible card boundaries
+ok 113 - P02 card click region matches the visible card boundaries
+  ---
+  duration_ms: 2.2773
+  type: 'test'
+  ...
+# Subtest: P02 arrow hit areas expand the 24x30 visuals to 96x96 screen pixels
+ok 114 - P02 arrow hit areas expand the 24x30 visuals to 96x96 screen pixels
+  ---
+  duration_ms: 0.7194
+  type: 'test'
+  ...
+# Subtest: P02 resource bars name both currencies and the counter covers the background
+ok 115 - P02 resource bars name both currencies and the counter covers the background
+  ---
+  duration_ms: 0.5508
+  type: 'test'
+  ...
+# Subtest: P02 scene artwork shows the complete scene inside the floating label
+ok 116 - P02 scene artwork shows the complete scene inside the floating label
+  ---
+  duration_ms: 0.5238
+  type: 'test'
+  ...
+# Subtest: P02 homepage restores the frozen title, resource bars, and component positions
+ok 117 - P02 homepage restores the frozen title, resource bars, and component positions
+  ---
+  duration_ms: 0.7045
+  type: 'test'
+  ...
+# Subtest: P02 restores the approved background crop and uses full scene art
+ok 118 - P02 restores the approved background crop and uses full scene art
+  ---
+  duration_ms: 0.8965
+  type: 'test'
+  ...
+# Subtest: P02 carousel no longer scales or fades adjacent cards
+ok 119 - P02 carousel no longer scales or fades adjacent cards
+  ---
+  duration_ms: 0.8391
+  type: 'test'
+  ...
+# Subtest: P02 carousel animation and swipe preserve the approved card vertical position
+ok 120 - P02 carousel animation and swipe preserve the approved card vertical position
+  ---
+  duration_ms: 1.3245
+  type: 'test'
+  ...
+# Subtest: P02 touch routing checks expanded arrows before the corrected card hitbox
+ok 121 - P02 touch routing checks expanded arrows before the corrected card hitbox
+  ---
+  duration_ms: 0.479
+  type: 'test'
+  ...
+# Subtest: P02 compact visuals retain the baseline secondary-button height
+ok 122 - P02 compact visuals retain the baseline secondary-button height
+  ---
+  duration_ms: 0.6029
+  type: 'test'
+  ...
+# Subtest: P02 preserves button count and leaves A-3 routing unchanged
+ok 123 - P02 preserves button count and leaves A-3 routing unchanged
+  ---
+  duration_ms: 0.4349
+  type: 'test'
+  ...
+# Subtest: P02 task card records the user decision and active status
+ok 124 - P02 task card records the user decision and active status
+  ---
+  duration_ms: 0.8843
+  type: 'test'
+  ...
+# (node:24792) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P05 layout matches the approved one-screen ticket skeleton
+ok 125 - P05 layout matches the approved one-screen ticket skeleton
+  ---
+  duration_ms: 2.4292
+  type: 'test'
+  ...
+# Subtest: P05 screen rectangles stay inside the 720x1280 safe area
+ok 126 - P05 screen rectangles stay inside the 720x1280 safe area
+  ---
+  duration_ms: 0.5111
+  type: 'test'
+  ...
+# Subtest: P05 uses v3 tickets and never uses the C03 inventory sheet as a page background
+ok 127 - P05 uses v3 tickets and never uses the C03 inventory sheet as a page background
+  ---
+  duration_ms: 0.7311
+  type: 'test'
+  ...
+# Subtest: P05 order cards show 96px ware, status and price without overflow
+ok 128 - P05 order cards show 96px ware, status and price without overflow
+  ---
+  duration_ms: 1.2699
+  type: 'test'
+  ...
+# Subtest: P05 chest entries own the threshold copy and the title does not repeat it
+ok 129 - P05 chest entries own the threshold copy and the title does not repeat it
+  ---
+  duration_ms: 0.52
+  type: 'test'
+  ...
+# Subtest: frozen palette contains exactly 80 unique consistent colors and all 23 required colors
+ok 130 - frozen palette contains exactly 80 unique consistent colors and all 23 required colors
+  ---
+  duration_ms: 2.0685
+  type: 'test'
+  ...
+# Subtest: frozen color values match the user-approved candidate and swatch hash is valid
+ok 131 - frozen color values match the user-approved candidate and swatch hash is valid
+  ---
+  duration_ms: 9.0002
+  type: 'test'
+  ...
+# Subtest: batch script references the fixed palette and never performs per-image color extraction
+ok 132 - batch script references the fixed palette and never performs per-image color extraction
+  ---
+  duration_ms: 0.463
+  type: 'test'
+  ...
+# Subtest: --check-palette validates without a batch and quantizer preserves alpha and fixed color identity
+ok 133 - --check-palette validates without a batch and quantizer preserves alpha and fixed color identity
+  ---
+  duration_ms: 980.962
+  type: 'test'
+  ...
+# (node:18080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: main page backgrounds stay on the previous art while scene cards use B01
+ok 134 - main page backgrounds stay on the previous art while scene cards use B01
+  ---
+  duration_ms: 1.1064
+  type: 'test'
+  ...
+# Subtest: remaining asset bundle paths are not overwritten by legacy assignments
+ok 135 - remaining asset bundle paths are not overwritten by legacy assignments
+  ---
+  duration_ms: 0.534
+  type: 'test'
+  ...
+# (node:14080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: scene content has five scenes and twenty-five deterministic orders
+ok 136 - scene content has five scenes and twenty-five deterministic orders
+  ---
+  duration_ms: 6.7885
+  type: 'test'
+  ...
+# Subtest: v6 initial save contains scene, chest and equipment state
+ok 137 - v6 initial save contains scene, chest and equipment state
+  ---
+  duration_ms: 6.062
+  type: 'test'
+  ...
+# Subtest: tutorial hints are idempotent and sanitized to the supported set
+ok 138 - tutorial hints are idempotent and sanitized to the supported set
+  ---
+  duration_ms: 1.2372
+  type: 'test'
+  ...
+# Subtest: scene orders unlock sequentially and completed scenes unlock the next scene
+ok 139 - scene orders unlock sequentially and completed scenes unlock the next scene
+  ---
+  duration_ms: 2.7064
+  type: 'test'
+  ...
+# Subtest: replays only replace best time for a higher or equal score
+ok 140 - replays only replace best time for a higher or equal score
+  ---
+  duration_ms: 1.7946
+  type: 'test'
+  ...
+# Subtest: practice toggle and record equipment marker persist
+ok 141 - practice toggle and record equipment marker persist
+  ---
+  duration_ms: 5.3226
+  type: 'test'
+  ...
+# Subtest: scene chest thresholds are claimable once and respect pity
+ok 142 - scene chest thresholds are claimable once and respect pity
+  ---
+  duration_ms: 1.5511
+  type: 'test'
+  ...
+# Subtest: duplicate chest items convert to fragments and equipment requires ownership
+ok 143 - duplicate chest items convert to fragments and equipment requires ownership
+  ---
+  duration_ms: 2.9426
+  type: 'test'
+  ...
+# Subtest: v5 migration preserves assets and settles a pending legacy delivery once
+ok 144 - v5 migration preserves assets and settles a pending legacy delivery once
+  ---
+  duration_ms: 0.6315
+  type: 'test'
+  ...
+# Subtest: all configured chest thresholds are exported
+ok 145 - all configured chest thresholds are exported
+  ---
+  duration_ms: 0.3733
+  type: 'test'
+  ...
+# (node:22848) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: content rows are versioned and model re-exports the same arrays
+ok 146 - content rows are versioned and model re-exports the same arrays
+  ---
+  duration_ms: 2.1507
+  type: 'test'
+  ...
+# Subtest: ask-help is the versioned fourth fixed bond card
+ok 147 - ask-help is the versioned fourth fixed bond card
+  ---
+  duration_ms: 1.2532
+  type: 'test'
+  ...
+# Subtest: high metrics still lock failed delivery to coarse before half pricing
+ok 148 - high metrics still lock failed delivery to coarse before half pricing
+  ---
+  duration_ms: 0.775
+  type: 'test'
+  ...
+# Subtest: NaN and invalid numeric inputs degrade to finite coarse settlement
+ok 149 - NaN and invalid numeric inputs degrade to finite coarse settlement
+  ---
+  duration_ms: 0.8142
+  type: 'test'
+  ...
+# Subtest: quality ratios clamp and grade multipliers remain deterministic
+ok 150 - quality ratios clamp and grade multipliers remain deterministic
+  ---
+  duration_ms: 0.362
+  type: 'test'
+  ...
+# Subtest: v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges
+ok 151 - v0.4 state graph includes layout, boss and failure settlement and rejects illegal edges
+  ---
+  duration_ms: 0.9837
+  type: 'test'
+  ...
+# Subtest: swept collision reports contact normal and separates current overlap
+ok 152 - swept collision reports contact normal and separates current overlap
+  ---
+  duration_ms: 0.8572
+  type: 'test'
+  ...
+# (node:9552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# R06 5订单×5炉具矩阵（clear 时为毫秒用时）：
+# ┌─────────┬─────────────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────┐
+# │ (index) │ order               │ 无炉具        │ 分光锤        │ 错金錾        │ 官模          │ 风箱          │
+# ├─────────┼─────────────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
+# │ 0       │ 'manual-light-hook' │ '61300ms/3火' │ '47617ms/3火' │ '64833ms/3火' │ '65367ms/3火' │ '83217ms/3火' │
+# │ 1       │ 'light-rack'        │ '64233ms/3火' │ '62833ms/3火' │ '26217ms/3火' │ '45067ms/3火' │ '86800ms/3火' │
+# │ 2       │ 'shade-holder'      │ '78650ms/3火' │ '45167ms/3火' │ '29267ms/3火' │ '54300ms/3火' │ '44850ms/3火' │
+# │ 3       │ 'plowshare'         │ '73000ms/3火' │ '49183ms/3火' │ '43267ms/3火' │ '48117ms/3火' │ '93200ms/3火' │
+# │ 4       │ 'small-bronze-bell' │ '41567ms/3火' │ '45633ms/3火' │ '41567ms/3火' │ '39917ms/3火' │ '31200ms/3火' │
+# └─────────┴─────────────────────┴───────────────┴───────────────┴───────────────┴───────────────┴───────────────┘
+# Subtest: swept AABB broadphase never rejects an exact circle-rectangle sweep
+ok 153 - swept AABB broadphase never rejects an exact circle-rectangle sweep
+  ---
+  duration_ms: 10.2514
+  type: 'test'
+  ...
+# Subtest: mythic six-ball overdrive stays deterministic through the broadphase
+ok 154 - mythic six-ball overdrive stays deterministic through the broadphase
+  ---
+  duration_ms: 78.0535
+  type: 'test'
+  ...
+# Subtest: RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps
+ok 155 - RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps
+  ---
+  duration_ms: 1.0698
+  type: 'test'
+  ...
+# Subtest: 90 seconds freezes score; 120 seconds fails with coarse half-price settlement
+ok 156 - 90 seconds freezes score; 120 seconds fails with coarse half-price settlement
+  ---
+  duration_ms: 40.4928
+  type: 'test'
+  ...
+# Subtest: Choice pauses physics and clock for three seconds then defaults to the first card
+ok 157 - Choice pauses physics and clock for three seconds then defaults to the first card
+  ---
+  duration_ms: 103.2508
+  type: 'test'
+  ...
+# Subtest: all three card effects apply and only Choice accepts a card
+ok 158 - all three card effects apply and only Choice accepts a card
+  ---
+  duration_ms: 34.456
+  type: 'test'
+  ...
+# Subtest: bond fourth card appears and applies one ball plus combo window at five percent speed cost
+ok 159 - bond fourth card appears and applies one ball plus combo window at five percent speed cost
+  ---
+  duration_ms: 1.3858
+  type: 'test'
+  ...
+# Subtest: extra card ids are deduplicated against the base three and each other
+ok 160 - extra card ids are deduplicated against the base three and each other
+  ---
+  duration_ms: 0.7674
+  type: 'test'
+  ...
+# Subtest: boss snapshot keeps phase one through shields and switches to phase two when the core is revealed
+ok 161 - boss snapshot keeps phase one through shields and switches to phase two when the core is revealed
+  ---
+  duration_ms: 2.0994
+  type: 'test'
+  ...
+# Subtest: 2HP brick takes one hit per fixed tick across physics substeps
+ok 162 - 2HP brick takes one hit per fixed tick across physics substeps
+  ---
+  duration_ms: 1.9309
+  type: 'test'
+  ...
+# Subtest: same seed and same commands produce identical snapshots, render state and events
+ok 163 - same seed and same commands produce identical snapshots, render state and events
+  ---
+  duration_ms: 72.1454
+  type: 'test'
+  ...
+# Subtest: four tools change the intended rule and tradeoff
+ok 164 - four tools change the intended rule and tradeoff
+  ---
+  duration_ms: 1.9664
+  type: 'test'
+  ...
+# Subtest: gold chisel keeps normal bricks at one hit but suppresses their drops
+ok 165 - gold chisel keeps normal bricks at one hit but suppresses their drops
+  ---
+  duration_ms: 0.9995
+  type: 'test'
+  ...
+# Subtest: rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six
+ok 166 - rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six
+  ---
+  duration_ms: 0.7331
+  type: 'test'
+  ...
+# Subtest: render state and snapshot are read-only copies and illegal commands do not change state
+ok 167 - render state and snapshot are read-only copies and illegal commands do not change state
+  ---
+  duration_ms: 1.3922
+  type: 'test'
+  ...
+# Subtest: boss flow exposes BossIntro and Boss and core destruction clears the round
+ok 168 - boss flow exposes BossIntro and Boss and core destruction clears the round
+  ---
+  duration_ms: 0.9428
+  type: 'test'
+  ...
+# Subtest: Boss timeout clock crosses Playing, Choice, and BossIntro
+ok 169 - Boss timeout clock crosses Playing, Choice, and BossIntro
+  ---
+  duration_ms: 1.3123
+  type: 'test'
+  ...
+# Subtest: center-tracking paddle policy still clears light-hook within 120 seconds
+ok 170 - center-tracking paddle policy still clears light-hook within 120 seconds
+  ---
+  duration_ms: 88.2566
+  type: 'test'
+  ...
+# Subtest: all orders including the procedural variant and Boss are winnable within 120 seconds
+ok 171 - all orders including the procedural variant and Boss are winnable within 120 seconds
+  ---
+  duration_ms: 169.0906
+  type: 'test'
+  ...
+# Subtest: five orders by five furnace tools stay winnable and split-hammer is not universally dominant
+ok 172 - five orders by five furnace tools stay winnable and split-hammer is not universally dominant
+  ---
+  duration_ms: 338.7358
+  type: 'test'
+  ...
+# Subtest: losing one of multiple balls only removes that ball
+ok 173 - losing one of multiple balls only removes that ball
+  ---
+  duration_ms: 0.282
+  type: 'test'
+  ...
+# Subtest: last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds
+ok 174 - last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds
+  ---
+  duration_ms: 0.5309
+  type: 'test'
+  ...
+# Subtest: respawn wait pauses during Choice and BossIntro
+ok 175 - respawn wait pauses during Choice and BossIntro
+  ---
+  duration_ms: 0.4503
+  type: 'test'
+  ...
+# Subtest: respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately
+ok 176 - respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately
+  ---
+  duration_ms: 0.2339
+  type: 'test'
+  ...
+# Subtest: shield consumes only on last-ball fire loss and expires after twelve seconds
+ok 177 - shield consumes only on last-ball fire loss and expires after twelve seconds
+  ---
+  duration_ms: 21.7639
+  type: 'test'
+  ...
+# Subtest: sixth consecutive breakable brick guarantees a drop and eye always drops
+ok 178 - sixth consecutive breakable brick guarantees a drop and eye always drops
+  ---
+  duration_ms: 0.4649
+  type: 'test'
+  ...
+# Subtest: drop capacity skips new drops without replacing existing ones
+ok 179 - drop capacity skips new drops without replacing existing ones
+  ---
+  duration_ms: 0.1558
+  type: 'test'
+  ...
+# Subtest: drops expire after ten seconds and Choice pauses their lifetime
+ok 180 - drops expire after ten seconds and Choice pauses their lifetime
+  ---
+  duration_ms: 3.3811
+  type: 'test'
+  ...
+# Subtest: timed buffs refresh without stacking and pause during Choice and BossIntro
+ok 181 - timed buffs refresh without stacking and pause during Choice and BossIntro
+  ---
+  duration_ms: 5.3585
+  type: 'test'
+  ...
+# Subtest: multi, slow and wide drops apply their real in-round effects
+ok 182 - multi, slow and wide drops apply their real in-round effects
+  ---
+  duration_ms: 3.4362
+  type: 'test'
+  ...
+# Subtest: snapshot exposes independent active buff copies and reset clears them
+ok 183 - snapshot exposes independent active buff copies and reset clears them
+  ---
+  duration_ms: 0.3888
+  type: 'test'
+  ...
+# Subtest: overdrive snapshot starts empty and resets between rounds
+ok 184 - overdrive snapshot starts empty and resets between rounds
+  ---
+  duration_ms: 0.4053
+  type: 'test'
+  ...
+# Subtest: destroying each brick type adds its specified heat
+ok 185 - destroying each brick type adds its specified heat
+  ---
+  duration_ms: 0.3446
+  type: 'test'
+  ...
+# Subtest: full heat triggers eight-second overdrive and zeroes heat until it ends
+ok 186 - full heat triggers eight-second overdrive and zeroes heat until it ends
+  ---
+  duration_ms: 4.3188
+  type: 'test'
+  ...
+# Subtest: overdrive moves balls eight percent faster and pauses during Choice
+ok 187 - overdrive moves balls eight percent faster and pauses during Choice
+  ---
+  duration_ms: 0.7418
+  type: 'test'
+  ...
+# Subtest: overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds
+ok 188 - overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds
+  ---
+  duration_ms: 1.2593
+  type: 'test'
+  ...
+# Subtest: one overdrive sweep can penetrate multiple bricks without changing direction
+ok 189 - one overdrive sweep can penetrate multiple bricks without changing direction
+  ---
+  duration_ms: 0.4987
+  type: 'test'
+  ...
+# Subtest: overdrive doubles break score and random drop rate
+ok 190 - overdrive doubles break score and random drop rate
+  ---
+  duration_ms: 0.3201
+  type: 'test'
+  ...
+# Subtest: center paddle hit adds six heat and emits perfect feedback
+ok 191 - center paddle hit adds six heat and emits perfect feedback
+  ---
+  duration_ms: 0.7141
+  type: 'test'
+  ...
+# Subtest: center paddle hits alternate direction and never rebound below 70 px/s horizontally
+ok 192 - center paddle hits alternate direction and never rebound below 70 px/s horizontally
+  ---
+  duration_ms: 0.2505
+  type: 'test'
+  ...
+# Subtest: ten seconds without a brick break nudges every active ball angle while preserving speed
+ok 193 - ten seconds without a brick break nudges every active ball angle while preserving speed
+  ---
+  duration_ms: 0.2365
+  type: 'test'
+  ...
+# Subtest: expanded events expose coordinates types HP and combo milestones
+ok 194 - expanded events expose coordinates types HP and combo milestones
+  ---
+  duration_ms: 0.7777
+  type: 'test'
+  ...
+# Subtest: normal orders expand to forty to fifty bricks while preserving layouts and Boss
+ok 195 - normal orders expand to forty to fifty bricks while preserving layouts and Boss
+  ---
+  duration_ms: 1.4405
+  type: 'test'
+  ...
+# Subtest: v0.5 daily offers are deterministic, unique and advance with the game day
+ok 196 - v0.5 daily offers are deterministic, unique and advance with the game day
+  ---
+  duration_ms: 1.5483
+  type: 'test'
+  ...
+# Subtest: v0.5 rarity rows have exact brick, bumper, core and reward scaling
+ok 197 - v0.5 rarity rows have exact brick, bumper, core and reward scaling
+  ---
+  duration_ms: 5.4871
+  type: 'test'
+  ...
+# Subtest: real-device tuning keeps the ball compact, paddle low and speed bounded
+ok 198 - real-device tuning keeps the ball compact, paddle low and speed bounded
+  ---
+  duration_ms: 2.485
+  type: 'test'
+  ...
+# Subtest: v0.5 compact grid keeps the requested bounds and core-relative blockers
+ok 199 - v0.5 compact grid keeps the requested bounds and core-relative blockers
+  ---
+  duration_ms: 2.0762
+  type: 'test'
+  ...
+# Subtest: v0.5 core victory allows remaining bricks and reports coreDefeated
+ok 200 - v0.5 core victory allows remaining bricks and reports coreDefeated
+  ---
+  duration_ms: 0.7459
+  type: 'test'
+  ...
+# Subtest: v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball
+ok 201 - v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball
+  ---
+  duration_ms: 0.8949
+  type: 'test'
+  ...
+# Subtest: v0.5 Choice waits for a click at half core HP and never auto-selects
+ok 202 - v0.5 Choice waits for a click at half core HP and never auto-selects
+  ---
+  duration_ms: 1.2916
+  type: 'test'
+  ...
+# Subtest: v0.5 small bell keeps twelve shields before the core can be damaged
+ok 203 - v0.5 small bell keeps twelve shields before the core can be damaged
+  ---
+  duration_ms: 1.3657
+  type: 'test'
+  ...
+# Subtest: v0.5 core contact cooldown prevents duplicate damage across nearby ticks
+ok 204 - v0.5 core contact cooldown prevents duplicate damage across nearby ticks
+  ---
+  duration_ms: 2.1175
+  type: 'test'
+  ...
+# Subtest: starfire ball splits once on the first paddle hit and respects practice mode
+ok 205 - starfire ball splits once on the first paddle hit and respects practice mode
+  ---
+  duration_ms: 0.7051
+  type: 'test'
+  ...
+# Subtest: hear-fire paddle and echo ball extend only their matching combo windows
+ok 206 - hear-fire paddle and echo ball extend only their matching combo windows
+  ---
+  duration_ms: 0.8883
+  type: 'test'
+  ...
+# Subtest: undying ball shields only the first true fire loss
+ok 207 - undying ball shields only the first true fire loss
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: characters dry-run shares one seed for each of the 10 two-state characters
+ok 208 - characters dry-run shares one seed for each of the 10 two-state characters
+  ---
+  duration_ms: 474.16
+  type: 'test'
+  ...
+# Subtest: characters --only filters preserve seeds from the complete batch
+ok 209 - characters --only filters preserve seeds from the complete batch
+  ---
+  duration_ms: 4686.6551
+  type: 'test'
+  ...
+# Subtest: wares dry-run keeps its original unique per-item seed sequence
+ok 210 - wares dry-run keeps its original unique per-item seed sequence
+  ---
+  duration_ms: 410.3176
+  type: 'test'
+  ...
+# (node:26592) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared buttons preserve original icon colors
+ok 211 - shared buttons preserve original icon colors
+  ---
+  duration_ms: 2.2482
+  type: 'test'
+  ...
+# Subtest: P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+ok 212 - P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+  ---
+  duration_ms: 2.7113
+  type: 'test'
+  ...
+# Subtest: P01 uses dark text on paper, a full third-scene background and no third-scene skip
+ok 213 - P01 uses dark text on paper, a full third-scene background and no third-scene skip
+  ---
+  duration_ms: 0.7564
+  type: 'test'
+  ...
+# Subtest: P07 layout separates commission, information, rules and the only primary action
+ok 214 - P07 layout separates commission, information, rules and the only primary action
+  ---
+  duration_ms: 4.1043
+  type: 'test'
+  ...
+# Subtest: P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+ok 215 - P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+  ---
+  duration_ms: 0.8549
+  type: 'test'
+  ...
+# Subtest: P10 matches the approved 2026-12-09 code-drawn combat visuals while retaining HUD fixes
+ok 216 - P10 matches the approved 2026-12-09 code-drawn combat visuals while retaining HUD fixes
+  ---
+  duration_ms: 2.8822
+  type: 'test'
+  ...
+# Subtest: P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+ok 217 - P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+  ---
+  duration_ms: 2.2945
+  type: 'test'
+  ...
+# Subtest: every generated nine-patch asset has PNG, sidecar and runtime path
+ok 218 - every generated nine-patch asset has PNG, sidecar and runtime path
+  ---
+  duration_ms: 7.1662
+  type: 'test'
+  ...
+# Subtest: sidecars use explicit even insets and matching stretch rectangles
+ok 219 - sidecars use explicit even insets and matching stretch rectangles
+  ---
+  duration_ms: 21.4573
+  type: 'test'
+  ...
+# Subtest: AssetCatalog loads JsonAsset sidecars and exposes resolved insets
+ok 220 - AssetCatalog loads JsonAsset sidecars and exposes resolved insets
+  ---
+  duration_ms: 0.4956
+  type: 'test'
+  ...
+# Subtest: GrayboxView only slices assets with resolved nine-patch metadata
+ok 221 - GrayboxView only slices assets with resolved nine-patch metadata
+  ---
+  duration_ms: 2.541
+  type: 'test'
+  ...
+# Subtest: target shared components use v3 nine-patch IDs instead of B02 and C03
+ok 222 - target shared components use v3 nine-patch IDs instead of B02 and C03
+  ---
+  duration_ms: 1.3865
+  type: 'test'
+  ...
+1..222
+# tests 222
+# suites 0
+# pass 222
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7018.5727

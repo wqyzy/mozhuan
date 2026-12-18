@@ -1,0 +1,132 @@
+TAP version 13
+# (node:25868) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P02 arrow medallion sprites are registered transparent 128px pixel PNGs with meta pairs
+ok 1 - P02 arrow medallion sprites are registered transparent 128px pixel PNGs with meta pairs
+  ---
+  duration_ms: 5.0256
+  type: 'test'
+  ...
+# Subtest: P02 arrow buttons use the new medallions and flip the carousel from their own touch end
+ok 2 - P02 arrow buttons use the new medallions and flip the carousel from their own touch end
+  ---
+  duration_ms: 0.6652
+  type: 'test'
+  ...
+# Subtest: P02 arrow buttons dim at the carousel boundary and stay pressable when enabled
+ok 3 - P02 arrow buttons dim at the carousel boundary and stay pressable when enabled
+  ---
+  duration_ms: 0.374
+  type: 'test'
+  ...
+# Subtest: P02 touch hit testing uses UI coordinates shared with visible size and a positive world Y
+ok 4 - P02 touch hit testing uses UI coordinates shared with visible size and a positive world Y
+  ---
+  duration_ms: 1.1499
+  type: 'test'
+  ...
+# Subtest: P02 layout constants carry the larger arrow medallions and the 2×2 shortcut grid
+ok 5 - P02 layout constants carry the larger arrow medallions and the 2×2 shortcut grid
+  ---
+  duration_ms: 1.169
+  type: 'test'
+  ...
+# Subtest: P02 logical rectangles convert to the expected 720x1280 design coordinates
+ok 6 - P02 logical rectangles convert to the expected 720x1280 design coordinates
+  ---
+  duration_ms: 0.4109
+  type: 'test'
+  ...
+# Subtest: P02 card click region matches the visible card boundaries
+ok 7 - P02 card click region matches the visible card boundaries
+  ---
+  duration_ms: 0.3083
+  type: 'test'
+  ...
+# Subtest: P02 arrow hit areas keep a 96x96 screen-pixel target around the larger medallions
+ok 8 - P02 arrow hit areas keep a 96x96 screen-pixel target around the larger medallions
+  ---
+  duration_ms: 0.3105
+  type: 'test'
+  ...
+# Subtest: P02 resource bars name both currencies and use compact drawn surfaces instead of the oversized counter
+ok 9 - P02 resource bars name both currencies and use compact drawn surfaces instead of the oversized counter
+  ---
+  duration_ms: 0.6906
+  type: 'test'
+  ...
+# Subtest: P02 resource bars use one shared component spec
+ok 10 - P02 resource bars use one shared component spec
+  ---
+  duration_ms: 0.7445
+  type: 'test'
+  ...
+# Subtest: P02 resource icons normalize visible height and center their alpha bounds
+ok 11 - P02 resource icons normalize visible height and center their alpha bounds
+  ---
+  duration_ms: 0.2862
+  type: 'test'
+  ...
+# Subtest: P02 scene artwork shows the complete scene inside the floating label
+ok 12 - P02 scene artwork shows the complete scene inside the floating label
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: P02 scene card paper background gets deterministic pale pixel dust behind the content
+ok 13 - P02 scene card paper background gets deterministic pale pixel dust behind the content
+  ---
+  duration_ms: 0.4429
+  type: 'test'
+  ...
+# Subtest: P02 homepage restores the frozen title, resource bars, and component positions
+ok 14 - P02 homepage restores the frozen title, resource bars, and component positions
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: P02 restores the approved background crop and uses full scene art
+ok 15 - P02 restores the approved background crop and uses full scene art
+  ---
+  duration_ms: 1.3482
+  type: 'test'
+  ...
+# Subtest: P02 carousel no longer scales or fades adjacent cards
+ok 16 - P02 carousel no longer scales or fades adjacent cards
+  ---
+  duration_ms: 0.3018
+  type: 'test'
+  ...
+# Subtest: P02 carousel animation and swipe preserve the approved card vertical position
+ok 17 - P02 carousel animation and swipe preserve the approved card vertical position
+  ---
+  duration_ms: 1.0952
+  type: 'test'
+  ...
+# Subtest: P02 bottom restores four distinct shortcuts and removes only the duplicate record entries
+ok 18 - P02 bottom restores four distinct shortcuts and removes only the duplicate record entries
+  ---
+  duration_ms: 0.9275
+  type: 'test'
+  ...
+# Subtest: P02 preserves two arrow buttons and one deduplicated codex shortcut among the four
+ok 19 - P02 preserves two arrow buttons and one deduplicated codex shortcut among the four
+  ---
+  duration_ms: 0.2566
+  type: 'test'
+  ...
+# Subtest: P02 task card records the updated user decision and active status
+ok 20 - P02 task card records the updated user decision and active status
+  ---
+  duration_ms: 1.2409
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 309.6017

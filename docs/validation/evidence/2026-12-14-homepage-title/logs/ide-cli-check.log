@@ -1,0 +1,7 @@
+Command: douyinide check-ide-status -c DeepSeek
+Result: command not found in PowerShell.
+
+Recovery attempted once: Start-Process "bytedanceide://"
+Follow-up: Get-Command douyinide still returned no command.
+
+Conclusion: IDE CLI is unavailable in this session; platform compile and preview were not executed.

@@ -1,0 +1,26 @@
+node : (node:24908) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competi
+tion-mvp/game/assets/scripts/data/scenes.ts is not specified and it doesn't parse as CommonJS.
+所在位置 行:1 字符: 129
++ ... ew($false); node --import ./tests/register-ts-loader.mjs scripts/capt ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:24908) [M...se as CommonJS.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to D:\ccproject\douyin-minigame-competition-mvp\game\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+p10-level01-double-lantern.png 双灯照壁 余时 | 02:59 | 余命 | ● ● ● | 任一达成即胜 | 清砖 259/260 | 击核 0/10
+p10-level06-hourglass.png 沙漏 余时 | 03:08 | 余命 | ● ● ● | 任一达成即胜 | 清砖 279/280 | 击核 0/12
+p10-level10-boss-twin-towers.png 双塔 余时 | 03:16 | 余命 | ● ● ● | 任一达成即胜 | 清砖 309/309 | 击核 0/14
+p10-level17-gatehouse.png 城门 余时 | 03:30 | 余命 | ● ● ● | 任一达成即胜 | 清砖 324/326 | 击核 0/17
+p10-level25-final-furnace.png 终局炉阵 余时 | 03:38 | 余命 | ● ● ● | 任一达成即胜 | 清砖 359/360 | 击核 0/21
+p10-urgent-low-lives.png 余时:#c46b4e | 00:23:#c46b4e | 余命:#c46b4e | ● ○ ○:#c46b4e | 任一达成即胜:#fff7e8 | 清砖 305/305:#fff7e8 | 击核 0/15:#fff7e8
+p07-order-rules.png 目标：清空全部砖块，或击核 10 次 | 清空全部砖块，或击核达标
+任一达成即交差，失败可重打
+已完成订单可重玩刷新纪录
+p07-boss-rules.png 目标：破尽 12 护盾，清空砖块或击核 14 次 | 先破 12 块护盾，再清空砖块
+清砖或击核达标，任一即交差
+失败可立即重打，不推进场景
+settlement Settlement clear 10 20
+consoleErrors 0 exceptions 0
+captured 9 screens -> D:\ccproject\douyin-minigame-competition-mvp\docs\validation\evidence\2026-12-15-combat-rework\pages

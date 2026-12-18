@@ -1,0 +1,174 @@
+﻿TAP version 13
+# (node:20024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: combat background is back on the pure-color grid and the generated night backdrop is not registered
+ok 1 - combat background is back on the pure-color grid and the generated night backdrop is not registered
+  ---
+  duration_ms: 4.1576
+  type: 'test'
+  ...
+# Subtest: battle rendering uses only the pure-color code-drawn backdrop again
+ok 2 - battle rendering uses only the pure-color code-drawn backdrop again
+  ---
+  duration_ms: 1.9842
+  type: 'test'
+  ...
+# (node:3064) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: campaign ships 25 distinct formations whose density and brick mix rise
+ok 3 - campaign ships 25 distinct formations whose density and brick mix rise
+  ---
+  duration_ms: 67.966
+  type: 'test'
+  ...
+# Subtest: core hit targets are roughly half of the former 20-to-42 range
+ok 4 - core hit targets are roughly half of the former 20-to-42 range
+  ---
+  duration_ms: 2.1504
+  type: 'test'
+  ...
+# Subtest: hitting the reduced core target wins even when bricks remain
+ok 5 - hitting the reduced core target wins even when bricks remain
+  ---
+  duration_ms: 5.6504
+  type: 'test'
+  ...
+# Subtest: clearing every destructible brick also wins without touching the core
+ok 6 - clearing every destructible brick also wins without touching the core
+  ---
+  duration_ms: 7.2199
+  type: 'test'
+  ...
+# Subtest: boss shields count toward all bricks and the total brick target
+ok 7 - boss shields count toward all bricks and the total brick target
+  ---
+  duration_ms: 1.2267
+  type: 'test'
+  ...
+# Subtest: snapshot exposes remaining time, remaining lives and both brick goals for the HUD
+ok 8 - snapshot exposes remaining time, remaining lives and both brick goals for the HUD
+  ---
+  duration_ms: 19.792
+  type: 'test'
+  ...
+# Subtest: compact HUD strip and hint stay outside the brick field
+ok 9 - compact HUD strip and hint stay outside the brick field
+  ---
+  duration_ms: 0.2123
+  type: 'test'
+  ...
+# (node:20716) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: grade thresholds match v0.4 contract
+ok 10 - grade thresholds match v0.4 contract
+  ---
+  duration_ms: 1.5632
+  type: 'test'
+  ...
+# Subtest: successful clear with no bonuses is at least good
+ok 11 - successful clear with no bonuses is at least good
+  ---
+  duration_ms: 0.6968
+  type: 'test'
+  ...
+# Subtest: failure produces coarse grade and half price
+ok 12 - failure produces coarse grade and half price
+  ---
+  duration_ms: 0.4756
+  type: 'test'
+  ...
+# Subtest: orders, tools and cards have unique ids
+ok 13 - orders, tools and cards have unique ids
+  ---
+  duration_ms: 0.5347
+  type: 'test'
+  ...
+# Subtest: seeded random is deterministic
+ok 14 - seeded random is deterministic
+  ---
+  duration_ms: 3.1093
+  type: 'test'
+  ...
+# Subtest: v0.5 order and codex asset ids resolve through rarity suffixes
+ok 15 - v0.5 order and codex asset ids resolve through rarity suffixes
+  ---
+  duration_ms: 1.1032
+  type: 'test'
+  ...
+# Subtest: v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct
+ok 16 - v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct
+  ---
+  duration_ms: 0.3439
+  type: 'test'
+  ...
+# Subtest: geometry helpers detect circle-rect overlap
+ok 17 - geometry helpers detect circle-rect overlap
+  ---
+  duration_ms: 0.3392
+  type: 'test'
+  ...
+# (node:20876) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+ok 18 - shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+  ---
+  duration_ms: 2.5009
+  type: 'test'
+  ...
+# Subtest: P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+ok 19 - P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+  ---
+  duration_ms: 8.9762
+  type: 'test'
+  ...
+# Subtest: P01 uses dark text on paper, a full third-scene background and no third-scene skip
+ok 20 - P01 uses dark text on paper, a full third-scene background and no third-scene skip
+  ---
+  duration_ms: 1.4035
+  type: 'test'
+  ...
+# Subtest: P07 layout separates commission, information, rules and the only primary action
+ok 21 - P07 layout separates commission, information, rules and the only primary action
+  ---
+  duration_ms: 3.8449
+  type: 'test'
+  ...
+# Subtest: P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+ok 22 - P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+  ---
+  duration_ms: 1.2677
+  type: 'test'
+  ...
+# Subtest: P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+ok 23 - P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+  ---
+  duration_ms: 10.0549
+  type: 'test'
+  ...
+# Subtest: P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+ok 24 - P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+  ---
+  duration_ms: 0.9301
+  type: 'test'
+  ...
+# Subtest: P04 settings removes broken decorative art and keeps the saved notice as plain text
+ok 25 - P04 settings removes broken decorative art and keeps the saved notice as plain text
+  ---
+  duration_ms: 0.8255
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 854.7581

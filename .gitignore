@@ -10,8 +10,9 @@ Desktop.ini
 *.key
 *.pem
 
-# Logs
+# Logs (validation evidence logs are archived alongside the evidence they support)
 *.log
+!docs/validation/evidence/**/*.log
 
 # Temp
 _temp/*

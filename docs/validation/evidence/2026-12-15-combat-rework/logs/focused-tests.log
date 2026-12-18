@@ -1,0 +1,558 @@
+﻿TAP version 13
+# (node:23100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: campaign ships 25 distinct formations whose density and brick mix rise
+ok 1 - campaign ships 25 distinct formations whose density and brick mix rise
+  ---
+  duration_ms: 99.7388
+  type: 'test'
+  ...
+# Subtest: core hit targets are roughly half of the former 20-to-42 range
+ok 2 - core hit targets are roughly half of the former 20-to-42 range
+  ---
+  duration_ms: 2.1759
+  type: 'test'
+  ...
+# Subtest: hitting the reduced core target wins even when bricks remain
+ok 3 - hitting the reduced core target wins even when bricks remain
+  ---
+  duration_ms: 5.1065
+  type: 'test'
+  ...
+# Subtest: clearing every destructible brick also wins without touching the core
+ok 4 - clearing every destructible brick also wins without touching the core
+  ---
+  duration_ms: 9.88
+  type: 'test'
+  ...
+# Subtest: boss shields count toward all bricks and the total brick target
+ok 5 - boss shields count toward all bricks and the total brick target
+  ---
+  duration_ms: 2.2256
+  type: 'test'
+  ...
+# Subtest: snapshot exposes remaining time, remaining lives and both brick goals for the HUD
+ok 6 - snapshot exposes remaining time, remaining lives and both brick goals for the HUD
+  ---
+  duration_ms: 31.7445
+  type: 'test'
+  ...
+# Subtest: compact HUD strip and hint stay outside the brick field
+ok 7 - compact HUD strip and hint stay outside the brick field
+  ---
+  duration_ms: 0.2111
+  type: 'test'
+  ...
+# (node:5412) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P07 layout keeps the approved skeleton and gives the back button a 48dp hit area
+ok 8 - P07 layout keeps the approved skeleton and gives the back button a 48dp hit area
+  ---
+  duration_ms: 19.8112
+  type: 'test'
+  ...
+# Subtest: P07 screen rectangles stay inside the safe area and do not overlap
+ok 9 - P07 screen rectangles stay inside the safe area and do not overlap
+  ---
+  duration_ms: 2.8761
+  type: 'test'
+  ...
+# Subtest: P07 request, price, goal, playstyle and rules all use the approved body size
+ok 10 - P07 request, price, goal, playstyle and rules all use the approved body size
+  ---
+  duration_ms: 3.0941
+  type: 'test'
+  ...
+# Subtest: P07 long commission copy breaks before its object so the ware name stays together
+ok 11 - P07 long commission copy breaks before its object so the ware name stays together
+  ---
+  duration_ms: 0.5623
+  type: 'test'
+  ...
+# Subtest: P07 labels the playstyle in plain language instead of showing jargon alone
+ok 12 - P07 labels the playstyle in plain language instead of showing jargon alone
+  ---
+  duration_ms: 20.7709
+  type: 'test'
+  ...
+# Subtest: P07 rules explain the two v0.5 win routes and the Boss shield gate
+ok 13 - P07 rules explain the two v0.5 win routes and the Boss shield gate
+  ---
+  duration_ms: 0.6305
+  type: 'test'
+  ...
+# Subtest: P07 keeps one primary action and a full-size return hit area
+ok 14 - P07 keeps one primary action and a full-size return hit area
+  ---
+  duration_ms: 0.9329
+  type: 'test'
+  ...
+# (node:27856) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/save.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: scene content has five scenes and twenty-five deterministic orders
+ok 15 - scene content has five scenes and twenty-five deterministic orders
+  ---
+  duration_ms: 3.5724
+  type: 'test'
+  ...
+# Subtest: v6 initial save contains scene, chest and equipment state
+ok 16 - v6 initial save contains scene, chest and equipment state
+  ---
+  duration_ms: 11.1658
+  type: 'test'
+  ...
+# Subtest: tutorial hints are idempotent and sanitized to the supported set
+ok 17 - tutorial hints are idempotent and sanitized to the supported set
+  ---
+  duration_ms: 1.0859
+  type: 'test'
+  ...
+# Subtest: scene orders unlock sequentially and completed scenes unlock the next scene
+ok 18 - scene orders unlock sequentially and completed scenes unlock the next scene
+  ---
+  duration_ms: 5.9761
+  type: 'test'
+  ...
+# Subtest: replays only replace best time for a higher or equal score
+ok 19 - replays only replace best time for a higher or equal score
+  ---
+  duration_ms: 2.1865
+  type: 'test'
+  ...
+# Subtest: practice toggle and record equipment marker persist
+ok 20 - practice toggle and record equipment marker persist
+  ---
+  duration_ms: 5.0471
+  type: 'test'
+  ...
+# Subtest: scene chest thresholds are claimable once and respect pity
+ok 21 - scene chest thresholds are claimable once and respect pity
+  ---
+  duration_ms: 2.0337
+  type: 'test'
+  ...
+# Subtest: duplicate chest items convert to fragments and equipment requires ownership
+ok 22 - duplicate chest items convert to fragments and equipment requires ownership
+  ---
+  duration_ms: 11.2285
+  type: 'test'
+  ...
+# Subtest: v5 migration preserves assets and settles a pending legacy delivery once
+ok 23 - v5 migration preserves assets and settles a pending legacy delivery once
+  ---
+  duration_ms: 0.6129
+  type: 'test'
+  ...
+# Subtest: all configured chest thresholds are exported
+ok 24 - all configured chest thresholds are exported
+  ---
+  duration_ms: 0.4304
+  type: 'test'
+  ...
+# (node:27708) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/core/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# R06 5订单×5炉具矩阵（clear 时为毫秒用时）：
+# ┌─────────┬─────────────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────┐
+# │ (index) │ order               │ 无炉具        │ 分光锤        │ 错金錾        │ 官模          │ 风箱          │
+# ├─────────┼─────────────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
+# │ 0       │ 'manual-light-hook' │ '61300ms/3火' │ '47617ms/3火' │ '64833ms/3火' │ '65367ms/3火' │ '83217ms/3火' │
+# │ 1       │ 'light-rack'        │ '64233ms/3火' │ '62833ms/3火' │ '26217ms/3火' │ '45067ms/3火' │ '86800ms/3火' │
+# │ 2       │ 'shade-holder'      │ '78650ms/3火' │ '45167ms/3火' │ '29267ms/3火' │ '54300ms/3火' │ '44850ms/3火' │
+# │ 3       │ 'plowshare'         │ '73000ms/3火' │ '49183ms/3火' │ '43267ms/3火' │ '48117ms/3火' │ '93200ms/3火' │
+# │ 4       │ 'small-bronze-bell' │ '41567ms/3火' │ '45633ms/3火' │ '41567ms/3火' │ '39917ms/3火' │ '31200ms/3火' │
+# └─────────┴─────────────────────┴───────────────┴───────────────┴───────────────┴───────────────┴───────────────┘
+# Subtest: swept AABB broadphase never rejects an exact circle-rectangle sweep
+ok 25 - swept AABB broadphase never rejects an exact circle-rectangle sweep
+  ---
+  duration_ms: 20.2069
+  type: 'test'
+  ...
+# Subtest: mythic six-ball overdrive stays deterministic through the broadphase
+ok 26 - mythic six-ball overdrive stays deterministic through the broadphase
+  ---
+  duration_ms: 147.6678
+  type: 'test'
+  ...
+# Subtest: RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps
+ok 27 - RoundStart auto-launches after 2.5 seconds and advance caps catch-up at five steps
+  ---
+  duration_ms: 1.3784
+  type: 'test'
+  ...
+# Subtest: 90 seconds freezes score; 120 seconds fails with coarse half-price settlement
+ok 28 - 90 seconds freezes score; 120 seconds fails with coarse half-price settlement
+  ---
+  duration_ms: 65.2518
+  type: 'test'
+  ...
+# Subtest: Choice pauses physics and clock for three seconds then defaults to the first card
+ok 29 - Choice pauses physics and clock for three seconds then defaults to the first card
+  ---
+  duration_ms: 186.5656
+  type: 'test'
+  ...
+# Subtest: all three card effects apply and only Choice accepts a card
+ok 30 - all three card effects apply and only Choice accepts a card
+  ---
+  duration_ms: 62.5181
+  type: 'test'
+  ...
+# Subtest: bond fourth card appears and applies one ball plus combo window at five percent speed cost
+ok 31 - bond fourth card appears and applies one ball plus combo window at five percent speed cost
+  ---
+  duration_ms: 1.5155
+  type: 'test'
+  ...
+# Subtest: extra card ids are deduplicated against the base three and each other
+ok 32 - extra card ids are deduplicated against the base three and each other
+  ---
+  duration_ms: 0.9328
+  type: 'test'
+  ...
+# Subtest: boss snapshot keeps phase one through shields and switches to phase two when the core is revealed
+ok 33 - boss snapshot keeps phase one through shields and switches to phase two when the core is revealed
+  ---
+  duration_ms: 5.8096
+  type: 'test'
+  ...
+# Subtest: 2HP brick takes one hit per fixed tick across physics substeps
+ok 34 - 2HP brick takes one hit per fixed tick across physics substeps
+  ---
+  duration_ms: 1.5625
+  type: 'test'
+  ...
+# Subtest: same seed and same commands produce identical snapshots, render state and events
+ok 35 - same seed and same commands produce identical snapshots, render state and events
+  ---
+  duration_ms: 92.2601
+  type: 'test'
+  ...
+# Subtest: four tools change the intended rule and tradeoff
+ok 36 - four tools change the intended rule and tradeoff
+  ---
+  duration_ms: 5.4117
+  type: 'test'
+  ...
+# Subtest: gold chisel keeps normal bricks at one hit but suppresses their drops
+ok 37 - gold chisel keeps normal bricks at one hit but suppresses their drops
+  ---
+  duration_ms: 3.9479
+  type: 'test'
+  ...
+# Subtest: rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six
+ok 38 - rule bricks stay out of progress, eyes are counted, drops cap at two and balls cap at six
+  ---
+  duration_ms: 0.9604
+  type: 'test'
+  ...
+# Subtest: render state and snapshot are read-only copies and illegal commands do not change state
+ok 39 - render state and snapshot are read-only copies and illegal commands do not change state
+  ---
+  duration_ms: 1.0522
+  type: 'test'
+  ...
+# Subtest: boss flow exposes BossIntro and Boss and core destruction clears the round
+ok 40 - boss flow exposes BossIntro and Boss and core destruction clears the round
+  ---
+  duration_ms: 0.7248
+  type: 'test'
+  ...
+# Subtest: Boss timeout clock crosses Playing, Choice, and BossIntro
+ok 41 - Boss timeout clock crosses Playing, Choice, and BossIntro
+  ---
+  duration_ms: 1.1403
+  type: 'test'
+  ...
+# Subtest: center-tracking paddle policy still clears light-hook within 120 seconds
+ok 42 - center-tracking paddle policy still clears light-hook within 120 seconds
+  ---
+  duration_ms: 100.7846
+  type: 'test'
+  ...
+# Subtest: all orders including the procedural variant and Boss are winnable within 120 seconds
+ok 43 - all orders including the procedural variant and Boss are winnable within 120 seconds
+  ---
+  duration_ms: 230.3038
+  type: 'test'
+  ...
+# Subtest: five orders by five furnace tools stay winnable and split-hammer is not universally dominant
+ok 44 - five orders by five furnace tools stay winnable and split-hammer is not universally dominant
+  ---
+  duration_ms: 496.113
+  type: 'test'
+  ...
+# Subtest: losing one of multiple balls only removes that ball
+ok 45 - losing one of multiple balls only removes that ball
+  ---
+  duration_ms: 0.3859
+  type: 'test'
+  ...
+# Subtest: last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds
+ok 46 - last ball loss costs one fire and combo, emits once, then respawns after 0.8 seconds
+  ---
+  duration_ms: 0.5343
+  type: 'test'
+  ...
+# Subtest: respawn wait pauses during Choice and BossIntro
+ok 47 - respawn wait pauses during Choice and BossIntro
+  ---
+  duration_ms: 0.4842
+  type: 'test'
+  ...
+# Subtest: respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately
+ok 48 - respawn wait advances its timer and the round clock while multi-ball pickup cancels it immediately
+  ---
+  duration_ms: 0.2751
+  type: 'test'
+  ...
+# Subtest: shield consumes only on last-ball fire loss and expires after twelve seconds
+ok 49 - shield consumes only on last-ball fire loss and expires after twelve seconds
+  ---
+  duration_ms: 35.4852
+  type: 'test'
+  ...
+# Subtest: sixth consecutive breakable brick guarantees a drop and eye always drops
+ok 50 - sixth consecutive breakable brick guarantees a drop and eye always drops
+  ---
+  duration_ms: 0.4254
+  type: 'test'
+  ...
+# Subtest: drop capacity skips new drops without replacing existing ones
+ok 51 - drop capacity skips new drops without replacing existing ones
+  ---
+  duration_ms: 0.1541
+  type: 'test'
+  ...
+# Subtest: drops expire after ten seconds and Choice pauses their lifetime
+ok 52 - drops expire after ten seconds and Choice pauses their lifetime
+  ---
+  duration_ms: 4.1961
+  type: 'test'
+  ...
+# Subtest: timed buffs refresh without stacking and pause during Choice and BossIntro
+ok 53 - timed buffs refresh without stacking and pause during Choice and BossIntro
+  ---
+  duration_ms: 11.194
+  type: 'test'
+  ...
+# Subtest: multi, slow and wide drops apply their real in-round effects
+ok 54 - multi, slow and wide drops apply their real in-round effects
+  ---
+  duration_ms: 4.0175
+  type: 'test'
+  ...
+# Subtest: snapshot exposes independent active buff copies and reset clears them
+ok 55 - snapshot exposes independent active buff copies and reset clears them
+  ---
+  duration_ms: 0.32
+  type: 'test'
+  ...
+# Subtest: overdrive snapshot starts empty and resets between rounds
+ok 56 - overdrive snapshot starts empty and resets between rounds
+  ---
+  duration_ms: 0.3648
+  type: 'test'
+  ...
+# Subtest: destroying each brick type adds its specified heat
+ok 57 - destroying each brick type adds its specified heat
+  ---
+  duration_ms: 0.6129
+  type: 'test'
+  ...
+# Subtest: full heat triggers eight-second overdrive and zeroes heat until it ends
+ok 58 - full heat triggers eight-second overdrive and zeroes heat until it ends
+  ---
+  duration_ms: 9.969
+  type: 'test'
+  ...
+# Subtest: overdrive moves balls eight percent faster and pauses during Choice
+ok 59 - overdrive moves balls eight percent faster and pauses during Choice
+  ---
+  duration_ms: 0.3947
+  type: 'test'
+  ...
+# Subtest: overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds
+ok 60 - overdrive penetrates bricks without reflecting and hits each brick once per 0.35 seconds
+  ---
+  duration_ms: 0.5535
+  type: 'test'
+  ...
+# Subtest: one overdrive sweep can penetrate multiple bricks without changing direction
+ok 61 - one overdrive sweep can penetrate multiple bricks without changing direction
+  ---
+  duration_ms: 0.2433
+  type: 'test'
+  ...
+# Subtest: overdrive doubles break score and random drop rate
+ok 62 - overdrive doubles break score and random drop rate
+  ---
+  duration_ms: 0.3161
+  type: 'test'
+  ...
+# Subtest: center paddle hit adds six heat and emits perfect feedback
+ok 63 - center paddle hit adds six heat and emits perfect feedback
+  ---
+  duration_ms: 0.3112
+  type: 'test'
+  ...
+# Subtest: center paddle hits alternate direction and never rebound below 70 px/s horizontally
+ok 64 - center paddle hits alternate direction and never rebound below 70 px/s horizontally
+  ---
+  duration_ms: 0.5641
+  type: 'test'
+  ...
+# Subtest: ten seconds without a brick break nudges every active ball angle while preserving speed
+ok 65 - ten seconds without a brick break nudges every active ball angle while preserving speed
+  ---
+  duration_ms: 0.2695
+  type: 'test'
+  ...
+# Subtest: expanded events expose coordinates types HP and combo milestones
+ok 66 - expanded events expose coordinates types HP and combo milestones
+  ---
+  duration_ms: 0.3341
+  type: 'test'
+  ...
+# Subtest: normal orders expand to forty to fifty bricks while preserving layouts and Boss
+ok 67 - normal orders expand to forty to fifty bricks while preserving layouts and Boss
+  ---
+  duration_ms: 0.6553
+  type: 'test'
+  ...
+# Subtest: v0.5 daily offers are deterministic, unique and advance with the game day
+ok 68 - v0.5 daily offers are deterministic, unique and advance with the game day
+  ---
+  duration_ms: 1.288
+  type: 'test'
+  ...
+# Subtest: v0.5 rarity rows have exact brick, bumper, core and reward scaling
+ok 69 - v0.5 rarity rows have exact brick, bumper, core and reward scaling
+  ---
+  duration_ms: 14.3997
+  type: 'test'
+  ...
+# Subtest: real-device tuning keeps the ball compact, paddle low and speed bounded
+ok 70 - real-device tuning keeps the ball compact, paddle low and speed bounded
+  ---
+  duration_ms: 2.5165
+  type: 'test'
+  ...
+# Subtest: v0.5 compact grid keeps the requested bounds and core-relative blockers
+ok 71 - v0.5 compact grid keeps the requested bounds and core-relative blockers
+  ---
+  duration_ms: 8.4196
+  type: 'test'
+  ...
+# Subtest: v0.5 core-hit victory allows remaining bricks and reports contract completion
+ok 72 - v0.5 core-hit victory allows remaining bricks and reports contract completion
+  ---
+  duration_ms: 1.9075
+  type: 'test'
+  ...
+# Subtest: v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball
+ok 73 - v0.5 rebound bricks are indestructible, excluded from progress and reflect the ball
+  ---
+  duration_ms: 1.1324
+  type: 'test'
+  ...
+# Subtest: v0.5 Choice waits for a click at half the reduced core target and never auto-selects
+ok 74 - v0.5 Choice waits for a click at half the reduced core target and never auto-selects
+  ---
+  duration_ms: 2.0337
+  type: 'test'
+  ...
+# Subtest: v0.5 small bell keeps twelve shields before the core can be damaged
+ok 75 - v0.5 small bell keeps twelve shields before the core can be damaged
+  ---
+  duration_ms: 2.3371
+  type: 'test'
+  ...
+# Subtest: v0.5 core contact cooldown prevents duplicate damage across nearby ticks
+ok 76 - v0.5 core contact cooldown prevents duplicate damage across nearby ticks
+  ---
+  duration_ms: 9.3363
+  type: 'test'
+  ...
+# Subtest: starfire ball splits once on the first paddle hit and respects practice mode
+ok 77 - starfire ball splits once on the first paddle hit and respects practice mode
+  ---
+  duration_ms: 0.878
+  type: 'test'
+  ...
+# Subtest: hear-fire paddle and echo ball extend only their matching combo windows
+ok 78 - hear-fire paddle and echo ball extend only their matching combo windows
+  ---
+  duration_ms: 0.978
+  type: 'test'
+  ...
+# Subtest: undying ball shields only the first true fire loss
+ok 79 - undying ball shields only the first true fire loss
+  ---
+  duration_ms: 0.242
+  type: 'test'
+  ...
+# (node:27412) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+ok 80 - shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+  ---
+  duration_ms: 8.6713
+  type: 'test'
+  ...
+# Subtest: P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+ok 81 - P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+  ---
+  duration_ms: 0.6585
+  type: 'test'
+  ...
+# Subtest: P01 uses dark text on paper, a full third-scene background and no third-scene skip
+ok 82 - P01 uses dark text on paper, a full third-scene background and no third-scene skip
+  ---
+  duration_ms: 1.2005
+  type: 'test'
+  ...
+# Subtest: P07 layout separates commission, information, rules and the only primary action
+ok 83 - P07 layout separates commission, information, rules and the only primary action
+  ---
+  duration_ms: 2.1649
+  type: 'test'
+  ...
+# Subtest: P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+ok 84 - P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+  ---
+  duration_ms: 2.2909
+  type: 'test'
+  ...
+# Subtest: P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+ok 85 - P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+  ---
+  duration_ms: 7.1407
+  type: 'test'
+  ...
+# Subtest: P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+ok 86 - P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+  ---
+  duration_ms: 1.4128
+  type: 'test'
+  ...
+# Subtest: P04 settings removes broken decorative art and keeps the saved notice as plain text
+ok 87 - P04 settings removes broken decorative art and keeps the saved notice as plain text
+  ---
+  duration_ms: 0.5686
+  type: 'test'
+  ...
+1..87
+# tests 87
+# suites 0
+# pass 87
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2573.3038

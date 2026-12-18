@@ -1,3 +1,13 @@
+---
+title: 第一性原理：打砖块的上瘾公式与《炉火不熄》的缺口
+status: archived
+owner: AI
+created: 2026-12-16
+updated: 2026-12-16
+source: 2026-12-16 炉火不熄规则与留存评审 lead 席位记录
+tags: [analysis, furnace-fire, review, retention]
+---
+
 # 第一性原理：打砖块的上瘾公式与《炉火不熄》的缺口（lead 自写，待与三席合并）
 
 ## 1. 上瘾公式

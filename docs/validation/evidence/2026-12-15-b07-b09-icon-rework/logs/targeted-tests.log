@@ -1,0 +1,58 @@
+TAP version 13
+# (node:26696) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B07 keeps stable ware, codex, tool and core resource ids
+ok 1 - B07 keeps stable ware, codex, tool and core resource ids
+  ---
+  duration_ms: 1.413
+  type: 'test'
+  ...
+# Subtest: B07 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 2 - B07 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 55.2424
+  type: 'test'
+  ...
+# (node:18320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B08 keeps stable scene-order resource ids
+ok 3 - B08 keeps stable scene-order resource ids
+  ---
+  duration_ms: 1.3849
+  type: 'test'
+  ...
+# Subtest: B08 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 4 - B08 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 54.9078
+  type: 'test'
+  ...
+# (node:14456) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B09 keeps stable scene-order and blank resource ids
+ok 5 - B09 keeps stable scene-order and blank resource ids
+  ---
+  duration_ms: 1.238
+  type: 'test'
+  ...
+# Subtest: B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 6 - B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 56.6325
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 563.3161

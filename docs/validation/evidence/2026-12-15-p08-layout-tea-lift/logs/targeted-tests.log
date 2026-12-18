@@ -1,0 +1,354 @@
+TAP version 13
+# (node:10344) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/ccproject/douyin-minigame-competition-mvp/game/assets/scripts/data/asset-manifest.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\ccproject\\douyin-minigame-competition-mvp\\game\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: B09 keeps stable scene-order and blank resource ids
+ok 1 - B09 keeps stable scene-order and blank resource ids
+  ---
+  duration_ms: 7.1381
+  type: 'test'
+  ...
+# Subtest: B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+ok 2 - B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels
+  ---
+  duration_ms: 274.675
+  type: 'test'
+  ...
+# (node:26400) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P02 arrow medallion sprites are registered transparent 128px pixel PNGs with meta pairs
+ok 3 - P02 arrow medallion sprites are registered transparent 128px pixel PNGs with meta pairs
+  ---
+  duration_ms: 15.5319
+  type: 'test'
+  ...
+# Subtest: P02 arrow buttons use the new medallions and flip the carousel from their own touch end
+ok 4 - P02 arrow buttons use the new medallions and flip the carousel from their own touch end
+  ---
+  duration_ms: 1.2245
+  type: 'test'
+  ...
+# Subtest: P02 arrow buttons dim at the carousel boundary and stay pressable when enabled
+ok 5 - P02 arrow buttons dim at the carousel boundary and stay pressable when enabled
+  ---
+  duration_ms: 0.4161
+  type: 'test'
+  ...
+# Subtest: P02 touch hit testing uses UI coordinates shared with visible size and a positive world Y
+ok 6 - P02 touch hit testing uses UI coordinates shared with visible size and a positive world Y
+  ---
+  duration_ms: 1.0911
+  type: 'test'
+  ...
+# Subtest: P02 layout constants carry the larger arrow medallions and the 2×2 shortcut grid
+ok 7 - P02 layout constants carry the larger arrow medallions and the 2×2 shortcut grid
+  ---
+  duration_ms: 3.8128
+  type: 'test'
+  ...
+# Subtest: P02 logical rectangles convert to the expected 720x1280 design coordinates
+ok 8 - P02 logical rectangles convert to the expected 720x1280 design coordinates
+  ---
+  duration_ms: 1.0305
+  type: 'test'
+  ...
+# Subtest: P02 card click region matches the visible card boundaries
+ok 9 - P02 card click region matches the visible card boundaries
+  ---
+  duration_ms: 0.7812
+  type: 'test'
+  ...
+# Subtest: P02 arrow hit areas keep a 96x96 screen-pixel target around the larger medallions
+ok 10 - P02 arrow hit areas keep a 96x96 screen-pixel target around the larger medallions
+  ---
+  duration_ms: 0.9692
+  type: 'test'
+  ...
+# Subtest: P02 resource bars name both currencies and use compact drawn surfaces instead of the oversized counter
+ok 11 - P02 resource bars name both currencies and use compact drawn surfaces instead of the oversized counter
+  ---
+  duration_ms: 1.0258
+  type: 'test'
+  ...
+# Subtest: P02 resource bars use one shared component spec
+ok 12 - P02 resource bars use one shared component spec
+  ---
+  duration_ms: 1.1267
+  type: 'test'
+  ...
+# Subtest: P02 resource icons normalize visible height and center their alpha bounds
+ok 13 - P02 resource icons normalize visible height and center their alpha bounds
+  ---
+  duration_ms: 0.465
+  type: 'test'
+  ...
+# Subtest: P02 scene artwork shows the complete scene inside the floating label
+ok 14 - P02 scene artwork shows the complete scene inside the floating label
+  ---
+  duration_ms: 0.3831
+  type: 'test'
+  ...
+# Subtest: P02 scene card paper background gets deterministic pale pixel dust behind the content
+ok 15 - P02 scene card paper background gets deterministic pale pixel dust behind the content
+  ---
+  duration_ms: 0.7394
+  type: 'test'
+  ...
+# Subtest: P02 homepage restores the frozen title, resource bars, and component positions
+ok 16 - P02 homepage restores the frozen title, resource bars, and component positions
+  ---
+  duration_ms: 1.4148
+  type: 'test'
+  ...
+# Subtest: P02 restores the approved background crop and uses full scene art
+ok 17 - P02 restores the approved background crop and uses full scene art
+  ---
+  duration_ms: 0.9668
+  type: 'test'
+  ...
+# Subtest: P02 carousel no longer scales or fades adjacent cards
+ok 18 - P02 carousel no longer scales or fades adjacent cards
+  ---
+  duration_ms: 1.2597
+  type: 'test'
+  ...
+# Subtest: P02 carousel animation and swipe preserve the approved card vertical position
+ok 19 - P02 carousel animation and swipe preserve the approved card vertical position
+  ---
+  duration_ms: 4.7236
+  type: 'test'
+  ...
+# Subtest: P02 bottom restores four distinct shortcuts and removes only the duplicate record entries
+ok 20 - P02 bottom restores four distinct shortcuts and removes only the duplicate record entries
+  ---
+  duration_ms: 1.7739
+  type: 'test'
+  ...
+# Subtest: P02 preserves two arrow buttons and one deduplicated codex shortcut among the four
+ok 21 - P02 preserves two arrow buttons and one deduplicated codex shortcut among the four
+  ---
+  duration_ms: 0.9769
+  type: 'test'
+  ...
+# Subtest: P02 task card records the updated user decision and active status
+ok 22 - P02 task card records the updated user decision and active status
+  ---
+  duration_ms: 2.4368
+  type: 'test'
+  ...
+# (node:23776) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P05 layout matches the approved one-screen ticket skeleton
+ok 23 - P05 layout matches the approved one-screen ticket skeleton
+  ---
+  duration_ms: 6.5622
+  type: 'test'
+  ...
+# Subtest: P05 screen rectangles stay inside the 720x1280 safe area
+ok 24 - P05 screen rectangles stay inside the 720x1280 safe area
+  ---
+  duration_ms: 0.7508
+  type: 'test'
+  ...
+# Subtest: P05 uses v3 tickets and never uses the C03 inventory sheet as a page background
+ok 25 - P05 uses v3 tickets and never uses the C03 inventory sheet as a page background
+  ---
+  duration_ms: 0.9047
+  type: 'test'
+  ...
+# Subtest: P05 order cards show 96px ware, status and price without overflow
+ok 26 - P05 order cards show 96px ware, status and price without overflow
+  ---
+  duration_ms: 1.2055
+  type: 'test'
+  ...
+# Subtest: P05 chest entries own the threshold copy and the title does not repeat it
+ok 27 - P05 chest entries own the threshold copy and the title does not repeat it
+  ---
+  duration_ms: 0.8198
+  type: 'test'
+  ...
+# Subtest: P05 chest buttons load all six tier-state sprites and disable finished or locked chests
+ok 28 - P05 chest buttons load all six tier-state sprites and disable finished or locked chests
+  ---
+  duration_ms: 0.4377
+  type: 'test'
+  ...
+# Subtest: P05 progress row sits above the ticket list instead of behind it
+ok 29 - P05 progress row sits above the ticket list instead of behind it
+  ---
+  duration_ms: 0.7379
+  type: 'test'
+  ...
+# Subtest: P05 playstyle tags use plain-language copy
+ok 30 - P05 playstyle tags use plain-language copy
+  ---
+  duration_ms: 2.1123
+  type: 'test'
+  ...
+# Subtest: P08 empty-state back action is a full-size 返回 without an icon
+ok 31 - P08 empty-state back action is a full-size 返回 without an icon
+  ---
+  duration_ms: 2.1462
+  type: 'test'
+  ...
+# (node:6436) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P08 layout puts 开炉 directly under the order panel and a full-width tool box below it
+ok 32 - P08 layout puts 开炉 directly under the order panel and a full-width tool box below it
+  ---
+  duration_ms: 5.6646
+  type: 'test'
+  ...
+# Subtest: P08 开炉, order panel and tool box share the same width and centre
+ok 33 - P08 开炉, order panel and tool box share the same width and centre
+  ---
+  duration_ms: 0.4636
+  type: 'test'
+  ...
+# Subtest: P08 screen rectangles stack without overlap and stay inside the safe area
+ok 34 - P08 screen rectangles stack without overlap and stay inside the safe area
+  ---
+  duration_ms: 0.8271
+  type: 'test'
+  ...
+# Subtest: P08 empty state shrinks its panel and moves the action group together without overlap
+ok 35 - P08 empty state shrinks its panel and moves the action group together without overlap
+  ---
+  duration_ms: 0.5525
+  type: 'test'
+  ...
+# Subtest: P08 summary panel leaves visible padding around the 96px customer avatar
+ok 36 - P08 summary panel leaves visible padding around the 96px customer avatar
+  ---
+  duration_ms: 0.2839
+  type: 'test'
+  ...
+# Subtest: P08 tool rows sit inside the box with fixed icon and text columns
+ok 37 - P08 tool rows sit inside the box with fixed icon and text columns
+  ---
+  duration_ms: 0.8882
+  type: 'test'
+  ...
+# Subtest: P08 开炉 is the only orange primary action and shows the chosen tool
+ok 38 - P08 开炉 is the only orange primary action and shows the chosen tool
+  ---
+  duration_ms: 2.818
+  type: 'test'
+  ...
+# Subtest: P08 selected tool row is marked with a copper-orange outline and 已选 tag
+ok 39 - P08 selected tool row is marked with a copper-orange outline and 已选 tag
+  ---
+  duration_ms: 0.8963
+  type: 'test'
+  ...
+# Subtest: P08 summary and tool tradeoffs keep the approved body size and copy
+ok 40 - P08 summary and tool tradeoffs keep the approved body size and copy
+  ---
+  duration_ms: 1.3967
+  type: 'test'
+  ...
+# Subtest: P08 empty-state secondary action is a full-size 返回 that goes back to the order list
+ok 41 - P08 empty-state secondary action is a full-size 返回 that goes back to the order list
+  ---
+  duration_ms: 1.3325
+  type: 'test'
+  ...
+# (node:16904) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: multiline width is measured by the widest line, not by newline glyphs
+ok 42 - multiline width is measured by the widest line, not by newline glyphs
+  ---
+  duration_ms: 1.7378
+  type: 'test'
+  ...
+# Subtest: four homepage shortcuts share the same icon centre and text left edge
+ok 43 - four homepage shortcuts share the same icon centre and text left edge
+  ---
+  duration_ms: 0.5591
+  type: 'test'
+  ...
+# Subtest: choice cards keep fixed icon and text columns for three and four cards
+ok 44 - choice cards keep fixed icon and text columns for three and four cards
+  ---
+  duration_ms: 2.5259
+  type: 'test'
+  ...
+# Subtest: homepage and choice screens pass fixed column overrides into the shared button factory
+ok 45 - homepage and choice screens pass fixed column overrides into the shared button factory
+  ---
+  duration_ms: 1.3062
+  type: 'test'
+  ...
+# Subtest: every order explains its own score, full marks, gap or unscored state
+ok 46 - every order explains its own score, full marks, gap or unscored state
+  ---
+  duration_ms: 1.052
+  type: 'test'
+  ...
+# Subtest: order tickets place the score in a third aligned row without colliding with the right column
+ok 47 - order tickets place the score in a third aligned row without colliding with the right column
+  ---
+  duration_ms: 3.3751
+  type: 'test'
+  ...
+# (node:23056) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+ok 48 - shared sprite buttons tint icons light on dark frames while paper cards keep original icon colors
+  ---
+  duration_ms: 1.9164
+  type: 'test'
+  ...
+# Subtest: P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+ok 49 - P03 shop uses a clean plaque, readable resources, sorted tools and visible effects
+  ---
+  duration_ms: 1.0738
+  type: 'test'
+  ...
+# Subtest: P01 uses dark text on paper, a full third-scene background and no third-scene skip
+ok 50 - P01 uses dark text on paper, a full third-scene background and no third-scene skip
+  ---
+  duration_ms: 0.5675
+  type: 'test'
+  ...
+# Subtest: P07 layout separates commission, information, rules and the only primary action
+ok 51 - P07 layout separates commission, information, rules and the only primary action
+  ---
+  duration_ms: 1.7278
+  type: 'test'
+  ...
+# Subtest: P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+ok 52 - P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary action
+  ---
+  duration_ms: 3.0388
+  type: 'test'
+  ...
+# Subtest: P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+ok 53 - P10 keeps the approved code-drawn combat visuals and uses the compact decisive-factors HUD
+  ---
+  duration_ms: 2.4765
+  type: 'test'
+  ...
+# Subtest: P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+ok 54 - P17 uses image cells, tabs, a bounded detail panel and no C03 page background
+  ---
+  duration_ms: 0.7689
+  type: 'test'
+  ...
+# Subtest: P04 settings removes broken decorative art and keeps the saved notice as plain text
+ok 55 - P04 settings removes broken decorative art and keeps the saved notice as plain text
+  ---
+  duration_ms: 0.4225
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 989.4961
