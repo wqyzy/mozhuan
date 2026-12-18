@@ -3,7 +3,7 @@ title: 资产台账
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-08
+updated: 2026-12-15
 source: furnace-fire P0 引擎可用素材包与字体子集清单
 tags: [assets, register, p0, furnace-fire]
 ---
@@ -36,6 +36,9 @@ tags: [assets, register, p0, furnace-fire]
 | V05-CODEX-LOGIC | 图鉴发现/收集/品级/套装进度 | 程序绘制 UI | 项目原创 Graphics | 项目 | 项目原创 | GrayboxView.ts 与 schema v5 | 器物图鉴 | 已接入 |
 | V05-ONBOARDING | 首次过场与铁匠店铺首页 | 程序绘制 UI | 项目原创 Graphics | 项目 | 项目原创 | GrayboxView.ts 与 introSeen | 首次启动、店铺首页 | 已接入 |
 | SCENE-ORDERS-20261208 | 20 件场景器物图标 + 5 张场景横幅 | PNG 25 项 / 22,948 字节 | 项目原创确定性 Pillow 像素绘制 | 项目 | LicenseRef-FurnaceFire-Original | `assets-source/furnace-fire/assets/scene-orders-20261208/manifest.json` | assets-source/furnace-fire/assets/scene-orders-20261208 与 game/assets/v05/formal | 已生成并接入；前两场景细节 2 级，后三场景细节 1 级 |
+| USER-UI-20261214 | 首页大页 v3 + 订单小页原版对话框/按钮 | 原始 11 文件 + 全页面运行 24 项 | 用户提供 | 用户/素材制作方 | 用户提供；正式提交前确认授权声明 | `assets-source/furnace-fire/ui/user-provided-20261214/full-manifest.json` | P01–P17 全部玩家页面 | 全页面接入完成，等待用户最终视觉确认 |
+| COMBAT-BG-20261215 | 炉城夜巷战斗背景（已回退） | 原始 1 + 处理 1 + 游戏未引用副本 1 | 商汤 `sensenova-u1.6-lite` 生图（任务 855c4cb0-0ed8-4959-a5f2-12e593e21f9e）+ Pillow 压暗/降饱和/量化 | 项目 / 商汤 | 按项目既有 AI 素材口径，提交前统一确认 | `assets-source/furnace-fire/assets/combat-bg-20261215/raw/metadata.json`；原始 SHA-256 `E55F9E80…63D5A`；游戏副本 SHA-256 `DFF1AF2A…320FB1` | 未进入运行时与本次 Release | 用户已要求换回纯色背景；来源与实验记录留档，游戏目录副本未引用、未进包，为清理候选 |
+| SCENE-CHESTS-20261215 | 青铜/白银/黄金三档宝箱（各关闭/打开） | PNG 6 张 × 288×240 RGBA / 16,797 B | 项目原创确定性 Pillow 像素绘制（72×60 网格 ×4 最近邻） | 项目 | LicenseRef-FurnaceFire-Original | `assets-source/furnace-fire/ui/scene-chests-20261215/manifest.json`、`contact-sheet.png` | `game/assets/v05/formal/chests-b19/`，v05 分包 6 PNG + 6 meta | 已生成、校验并接入订单页三态；进入 rc.30 Release |
 
 ## 源文件与校验
 
@@ -53,3 +56,5 @@ tags: [assets, register, p0, furnace-fire]
 - 分包：game/assets/v05 与 game/assets/p0 为独立 Asset Bundle；Release 主包 1,953,721 字节，总包 6,658,210 字节。
 - 2026-12-03 真机反馈修复后：Release 主包 1,963,130 字节，总包 6,667,619 字节；新增票券与纹章为 Graphics 程序绘制，不增加外部素材文件。
 - 正式美术待补清单见 [MVP 逐页视觉审计待补充素材清单](../../docs/design/analysis/2026-12-03-mvp-asset-gap-list.md)。
+| TITLE-REF2-20261218 | 「炉火不熄」火焰战徽标题（用户参考图 2） | 原始 1 + 游戏标题 1（1280×720 RGBA） | 用户提供参考图 + Pillow 去白底/柔化/烘焙副标题 | 用户 / 项目二次处理 | 用户提供；正式提交前确认素材授权与生成声明 | `assets-source/furnace-fire/assets/2026-12-18-title-ref2/炉火不熄-参考图2-原始.png`；生成脚本 `scripts/generate-fire-title-asset.py`；游戏文件 `game/assets/v05/formal/title/fire-emblem-title-1280x720.png` | 首页与首幕标题 | 已接入；右下角生成水印已裁除，正式提交前请确认无角标源文件 |
+| CALLOGRAPHY-20261219 | 「炉火不熄」书法题字（场景预告卡落款） | 原始 1 + 游戏题字 1（592×260 RGBA） | 用户提供书法字图片 + 脚本去水印/裁切/预乘缩放/边缘淡出 | 用户 / 项目二次处理 | 用户提供；正式提交前确认素材授权与生成声明 | `assets-source/furnace-fire/assets/2026-12-19-scene-card-calligraphy/炉火不熄-书法字-用户原图.png`；生成脚本 `scripts/generate-scene-card-calligraphy-asset.py`；游戏文件 `game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png` | 场景大厅最后一张「敬请期待」预告卡底部山水题字 | 已接入；原图右下角「豆包AI生成」水印已去除，正式提交前请确认无角标源文件 |

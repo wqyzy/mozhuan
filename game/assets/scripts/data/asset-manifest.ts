@@ -1,6 +1,9 @@
 import { B01_B06_RESOURCE_PATHS, B01_B06_FALLBACKS, B01_SCENE_CARD_PATHS, B01_SCENE_CARD_FALLBACKS } from "./asset-bundles-b01-b06";
 import { B11_B16_RESOURCE_PATHS, B11_B16_FALLBACKS } from "./asset-bundles-b11-b16";
 import { B17_B18_RESOURCE_PATHS, B17_B18_FALLBACKS } from "./asset-bundles-b17-b18";
+import { UI_NINEPATCH_RESOURCE_PATHS } from "./ui-ninepatch-manifest";
+import { UI_USER_PILOT_RESOURCE_PATHS } from "./ui-user-pilot-manifest";
+import { UI_USER_FULL_RESOURCE_PATHS } from "./ui-user-full-manifest";
 
 export type P0AssetKind = "background" | "illustration" | "icon" | "audio" | "font";
 
@@ -73,12 +76,13 @@ export const P0_RESOURCE_PATHS = {
   "customer_npc_louxiazi": "p0/content/npc_louxiazi",
   "customer_npc_heisan": "p0/content/npc_heisan",
   "customer_npc_zhupopo": "p0/content/npc_zhupopo",
-  "font.body": "p0/fonts/NotoSansSC-Subset-Regular-cocos",
+  "font.body": "p0/fonts/LXGWWenKaiSC-Subset-Regular-cocos",
   "font.title": "p0/fonts/NotoSerifSC-Subset-Bold-cocos",
+  "font.button": "p0/fonts/NotoSerifSC-Subset-Bold-cocos",
 } as const;
 
 export type P0ResourceId = keyof typeof P0_RESOURCE_PATHS;
-export const P0_FONT_IDS: readonly P0ResourceId[] = ["font.body", "font.title"];
+export const P0_FONT_IDS: readonly P0ResourceId[] = ["font.body", "font.title", "font.button"];
 
 export const P0_ORDER_ASSETS: Readonly<Record<string, P0ResourceId>> = {
   "manual-light-hook": "ware_denggou",
@@ -184,9 +188,11 @@ const V05_PATHS: Record<string, string> = {
   "v05.bg.town": "v0.5/formal/backgrounds/art-005-shop-720x1280",
   "v05.bg.storefront": "v0.5/backgrounds/d03-shop-720x1280",
   "v05.bg.shopInterior": "v0.5/formal/backgrounds/art-006-battle-720x1280",
-  "v05.font.body": "v0.5/fonts/NotoSansSC-Subset-Regular-cocos",
+  "v05.font.body": "v0.5/fonts/LXGWWenKaiSC-Subset-Regular-cocos",
   "v05.font.title": "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos",
+  "v05.font.button": "v0.5/fonts/NotoSerifSC-Subset-Bold-cocos",
   "v05.ui.panel": "v0.5/ui/c01",
+  "v05.ui.panel.main.compact": "v0.5/formal/b02/panel-main-128h",
   "v05.ui.button.normal": "v0.5/ui/c02-normal",
   "v05.ui.button.pressed": "v0.5/ui/c02-pressed",
   "v05.ui.button.disabled": "v0.5/ui/c02-disabled",
@@ -212,6 +218,14 @@ const V05_PATHS: Record<string, string> = {
   "v05.ui.icon.record": "v0.5/formal/icons-b04/icon-record-128",
   "v05.ui.icon.map": "v0.5/formal/icons-b04/icon-map-128",
   "v05.ui.icon.chest": "v0.5/formal/icons-b04/icon-chest-128",
+  "v05.ui.chest.bronze.closed": "v0.5/formal/chests-b19/scene-chest-bronze-closed",
+  "v05.ui.chest.bronze.open": "v0.5/formal/chests-b19/scene-chest-bronze-open",
+  "v05.ui.chest.silver.closed": "v0.5/formal/chests-b19/scene-chest-silver-closed",
+  "v05.ui.chest.silver.open": "v0.5/formal/chests-b19/scene-chest-silver-open",
+  "v05.ui.chest.gold.closed": "v0.5/formal/chests-b19/scene-chest-gold-closed",
+  "v05.ui.chest.gold.open": "v0.5/formal/chests-b19/scene-chest-gold-open",
+  "v05.ui.icon.arrowLeft": "v0.5/formal/icons-b04/icon-arrow-left-128",
+  "v05.ui.icon.arrowRight": "v0.5/formal/icons-b04/icon-arrow-right-128",
   "v05.ui.badge.normal": "v0.5/formal/badges-b05/badge-normal-128",
   "v05.ui.badge.fine": "v0.5/formal/badges-b05/badge-fine-128",
   "v05.ui.badge.rare": "v0.5/formal/badges-b05/badge-rare-128",
@@ -230,7 +244,29 @@ const V05_PATHS: Record<string, string> = {
   "v05.set.liujin": "v0.5/ui/c05-order-tier-2",
   "v05.set.buxi": "v0.5/ui/c05-order-tier-3",
 };
-Object.assign(V05_PATHS, B01_B06_RESOURCE_PATHS, B01_SCENE_CARD_PATHS, B11_B16_RESOURCE_PATHS, B17_B18_RESOURCE_PATHS);
+Object.assign(V05_PATHS, B01_B06_RESOURCE_PATHS, B01_SCENE_CARD_PATHS, B11_B16_RESOURCE_PATHS, B17_B18_RESOURCE_PATHS, UI_NINEPATCH_RESOURCE_PATHS, UI_USER_PILOT_RESOURCE_PATHS, UI_USER_FULL_RESOURCE_PATHS);
+// 2026-12-17：宝箱「余火纹挡板」拆出独立图标，不再复用套装「余火纹」图标。
+V05_PATHS["v05.paddle.chest-ember"] = "v0.5/formal/b18/paddle-chest-ember-128";
+// 2026-12-17：新增五彩流光球、五彩流光挡板与回响（粉）挡板资源。
+V05_PATHS["v05.ball.prism"] = "v0.5/formal/b17/ball-prism-128";
+// 2026-12-18：新皮肤包（余火球/挡板/砖块/核心）资源路径；旧皮肤全部保留，新皮肤追加在 skin-pack。
+for (const slug of ["rough-stone", "bronze-jade", "cinnabar-cloud", "iron-starfire", "chaos-taiji", "bamboo-dust", "copper-furnace", "sea-cloud", "qilin-flame", "azure-dragon"]) {
+  V05_PATHS["v05.ball.skin." + slug] = "v0.5/formal/skin-pack/ball-" + slug + "-128";
+}
+for (const slug of ["rough-stone", "bronze-beast", "vermilion-cloud", "iron-thunder", "taiji-heaven", "bamboo-dust", "copper-furnace", "sea-cloud", "qilin-flame", "azure-dragon"]) {
+  V05_PATHS["v05.paddle.skin." + slug] = "v0.5/formal/skin-pack/paddle-" + slug + "-128";
+}
+V05_PATHS["v05.brick.skin.normal"] = "v0.5/formal/skin-pack/brick-normal-132";
+V05_PATHS["v05.brick.skin.eye"] = "v0.5/formal/skin-pack/brick-eye-132";
+V05_PATHS["v05.brick.skin.heavy"] = "v0.5/formal/skin-pack/brick-heavy-132";
+V05_PATHS["v05.brick.skin.rebound"] = "v0.5/formal/skin-pack/brick-rebound-132";
+V05_PATHS["v05.core.fireball"] = "v0.5/formal/skin-pack/core-fireball-256";
+V05_PATHS["v05.paddle.prism"] = "v0.5/formal/b18/paddle-prism-128";
+V05_PATHS["v05.paddle.echo"] = "v0.5/formal/b18/paddle-echo-128";
+// 2026-12-18：标题定为「炉火不熄」火焰战徽（右下角副标题「超级打砖块」），2 倍图，运行时显示 660×372。
+V05_PATHS["v05.ui.title.ink"] = "v0.5/formal/title/fire-emblem-title-1280x720";
+// 2026-12-19：用户提供的「炉火不熄」书法字，作场景大厅「敬请期待」预告卡底部的山水题字与落款。
+V05_PATHS["v05.ui.title.calligraphy"] = "v0.5/formal/title/fire-calligraphy-ink-592x260";
 V05_PATHS["v05.ui.button.primary"] = B01_B06_RESOURCE_PATHS["v05.ui.button.primary.normal"];
 V05_PATHS["v05.ui.button.secondary"] = B01_B06_RESOURCE_PATHS["v05.ui.button.secondary.normal"];
 V05_PATHS["v05.bg.storefront"] = "v0.5/backgrounds/d03-shop-720x1280";
@@ -255,10 +291,9 @@ for (const ware of ["denggou", "dengjia", "dengzhaotuo", "lihua", "xiaotongzhong
 for (const itemId of ["carry-lantern-ring", "carousel-lamp-rack", "bell-clapper", "qing-striker", "incense-burner", "buddhist-lamp-stand", "hoe", "sickle", "rake", "sluice-hook"]) {
   V05_PATHS["v05.ware.scene-order-" + itemId] = "v0.5/formal/b08-scene-wares/" + itemId + "-128";
 }
-for (const itemId of ["thread-scissors", "flower-scissors", "hand-mirror", "hairpin-ring", "double-happiness-mirror", "kettle-hook", "cable-ring", "anchor-chain", "anchor-hook"]) {
+for (const itemId of ["thread-scissors", "flower-scissors", "hand-mirror", "hairpin-ring", "double-happiness-mirror", "tea-lift", "kettle-hook", "cable-ring", "anchor-chain", "anchor-hook"]) {
   V05_PATHS["v05.ware.scene-order-" + itemId] = "v0.5/formal/b09-scene-wares/" + itemId + "-128";
 }
-V05_PATHS["v05.ware.scene-order-tea-lift"] = "v0.5/formal/wares/scene-order-tea-lift";
 V05_PATHS["v05.ware.blank"] = "v0.5/formal/b09-scene-wares/ware-blank-128";
 const B10_CUSTOMER_SLUGS: Readonly<Record<string, string>> = {
   cui: "cui",
@@ -273,7 +308,8 @@ const B10_CUSTOMER_SLUGS: Readonly<Record<string, string>> = {
   "liu-xianzi": "liu-xianzi",
 };
 for (const [customer, slug] of Object.entries(B10_CUSTOMER_SLUGS)) V05_PATHS["v05.customer." + customer] = "v0.5/formal/b10-characters/" + slug + "-128";
-for (const tool of ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui"]) V05_PATHS["v05.tool." + tool] = "v0.5/formal/b07-wares-tools/tool-" + tool + "-128";
+V05_PATHS["v05.customer.cui"] = "v0.5/formal/b10-characters/cui-128";
+for (const tool of ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui", "tongjing", "tanjiang", "changmingdeng", "pohezhu"]) V05_PATHS["v05.tool." + tool] = "v0.5/formal/b07-wares-tools/tool-" + tool + "-128";
 V05_PATHS["v05.core.furnace"] = "v0.5/formal/b07-wares-tools/core-furnace-128";
 V05_PATHS["v05.combat.ball.ember"] = "v0.5/formal/b12-combat/ball-ember-128";
 V05_PATHS["v05.combat.paddle.tongs"] = "v0.5/formal/b12-combat/paddle-tongs-128";
@@ -297,7 +333,9 @@ for (const phase of [1, 2]) {
 const V05_FRAME_FILES: Record<string, string[]> = {
   A01: ["frame_00_待机_A.png", "frame_01_待机_B.png", "frame_02_移动_A.png", "frame_03_移动_B.png", "frame_04_挤压.png", "frame_05_命中.png", "frame_06_白热.png", "frame_07_消失.png"],
   A02: ["frame_00_待机_A.png", "frame_01_待机_B.png", "frame_02_左移.png", "frame_03_右移.png", "frame_04_命中回弹.png", "frame_05_护盾.png", "frame_06_白热.png", "frame_07_回稳.png"],
-  A03: ["frame_00_余火纹.png", "frame_01_流金.png", "frame_02_不熄炉心.png"],
+  A03: ["frame_00_余火纹.png", "frame_01_流金.png", "frame_02_不熄炉心.png", "frame_03_听火.png", "frame_04_玄铁.png", "frame_05_余火纹挡板.png", "frame_06_五彩流光.png", "frame_07_回响.png"],
+  // 2026-12-18：新增 10 款新皮肤挡板帧（独立 5 档 + 套装 5 档），与旧 A03 并存。
+  A12: ["frame_00_粗木简石.png", "frame_01_青铜兽纹.png", "frame_02_瑞云朱漆.png", "frame_03_玄铁天雷.png", "frame_04_太极乾坤.png", "frame_05_竹韵凡尘.png", "frame_06_红铜炉火.png", "frame_07_沧海流云.png", "frame_08_麒麟瑞炎.png", "frame_09_苍龙乾坤.png"],
   A04: ["frame_00_料砖.png"],
   A05: ["frame_00_完整.png", "frame_01_裂纹_1.png", "frame_02_裂纹_2.png"],
   A06: ["frame_00_官模砖.png"],
@@ -318,6 +356,10 @@ for (const group of Object.keys(V05_FRAME_FILES)) {
   V05_PATHS["v05.sheet." + group] = "v0.5/core/" + group + "/sprite-sheet";
   V05_FRAME_FILES[group].forEach((file, index) => { V05_PATHS["v05." + group + "." + index] = "v0.5/core/" + group + "/frames/" + file.replace(/\.png$/, ""); });
 }
+for (const [id, resourcePath] of Object.entries(V05_PATHS)) {
+  if (!id.startsWith("v05.ware.") || id.endsWith(".medium") || !resourcePath.includes("/formal/")) continue;
+  V05_PATHS[id + ".medium"] = resourcePath.endsWith("-128") ? resourcePath.slice(0, -4) + "-48" : resourcePath + "-48";
+}
 export const V05_RESOURCE_PATHS: Readonly<Record<string, string>> = Object.freeze(V05_PATHS);
 const V05_ANIMATION_FRAME_MAP: Record<string, readonly string[]> = {};
 for (const group of Object.keys(V05_FRAME_FILES)) V05_ANIMATION_FRAME_MAP[group] = Object.freeze(V05_FRAME_FILES[group].map((_file, index) => "v05." + group + "." + index));
@@ -325,7 +367,8 @@ export const V05_ANIMATION_FRAMES: Readonly<Record<string, readonly string[]>> =
 export const V05_SHEET_RECTS: Readonly<Record<string, readonly (readonly [number, number, number, number])[]>> = Object.freeze({
   A01: [[0,0,128,128],[128,0,128,128],[256,0,128,128],[384,0,128,128],[0,128,128,128],[128,128,128,128],[256,128,128,128],[384,128,128,128]],
   A02: [[0,0,256,128],[256,0,256,128],[512,0,256,128],[768,0,256,128],[0,128,256,128],[256,128,256,128],[512,128,256,128],[768,128,256,128]],
-  A03: [[0,0,256,128],[256,0,256,128],[512,0,256,128]],
+  A03: [[0,0,256,128],[256,0,256,128],[512,0,256,128],[768,0,256,128],[1024,0,256,128],[1280,0,256,128],[1536,0,256,128],[1792,0,256,128]],
+  A12: [[0,0,256,128],[256,0,256,128],[512,0,256,128],[768,0,256,128],[1024,0,256,128],[1280,0,256,128],[1536,0,256,128],[1792,0,256,128],[2048,0,256,128],[2304,0,256,128]],
   A04: [[0,0,96,48]],
   A05: [[0,0,96,56],[96,0,96,56],[192,0,96,56]],
   A06: [[0,0,96,48]],
@@ -338,18 +381,17 @@ export const V05_SHEET_RECTS: Readonly<Record<string, readonly (readonly [number
 export const V05_FRAME_MS: Readonly<Record<string, number>> = Object.freeze({ A01: 128, A02: 120, A03: 120, A04: 120, A05: 140, A06: 120, A07: 140, A08: 140, A09: 140, A10: 140, A11: 140, B01: 100, B02: 160, B03: 120, B04: 90, B05: 90, B06: 100, B07: 120 });
 export const V05_FALLBACK_SPRITES: Readonly<Record<string, string>> = Object.freeze({
   "v05.bg.daily": "bg_shop", "v05.bg.battle": "bg_gameplay", "v05.bg.shop": "bg_shop", "v05.bg.town": "bg_shop", "v05.bg.shopInterior": "bg_gameplay",
-  "v05.ui.panel": "panel_frame", "v05.ui.button.normal": "button_secondary", "v05.ui.button.primary": "button_primary", "v05.ui.button.secondary": "button_secondary",
+  "v05.ui.panel": "panel_frame", "v05.ui.panel.main.compact": "panel_frame", "v05.ui.button.normal": "button_secondary", "v05.ui.button.primary": "button_primary", "v05.ui.button.secondary": "button_secondary",
   "v05.ui.card": "scroll_page", "v05.ui.coreProgress": "progress_fill", "v05.ui.icon.fire": "icon_fire", "v05.ui.icon.coin": "icon_coin", "v05.ui.icon.settings": "icon_settings", "v05.ui.icon.codex": "fire_mark_full", "v05.ui.icon.furnace": "icon_fire", "v05.ui.icon.share": "icon_coin", "v05.ui.icon.back": "panel_frame", "v05.ui.icon.calendar": "lantern_on",
   "v05.ui.badge.normal": "grade_coarse", "v05.ui.badge.fine": "grade_good", "v05.ui.badge.rare": "grade_fine", "v05.ui.badge.epic": "grade_divine", "v05.ui.badge.mythic": "grade_divine",
   "v05.ui.badge.star.standard.filled": "grade_good", "v05.ui.badge.star.standard.empty": "grade_coarse", "v05.ui.badge.star.premium.filled": "grade_fine", "v05.ui.badge.star.premium.empty": "grade_good",
   "v05.ui.badge.status.locked": "lantern_off", "v05.ui.badge.status.complete": "lantern_on", "v05.ui.badge.nameplate": "panel_frame",
   "v05.ware.denggou": "ware_denggou", "v05.ware.dengjia": "ware_dengjia", "v05.ware.dengzhaotuo": "ware_dengzhaotuo", "v05.ware.lihua": "ware_lihua", "v05.ware.xiaotongzhong": "ware_xiaotongzhong",
   "v05.tool.fengxiang": "tool_fengxiang", "v05.tool.cuojinzhan": "tool_cuojinzhan", "v05.tool.guanmo": "tool_guanmo", "v05.tool.fenguangchui": "tool_fenguangchui",
+  "v05.tool.tongjing": "tool_tongjing", "v05.tool.tanjiang": "tool_tanjiang", "v05.tool.changmingdeng": "tool_changmingdeng", "v05.tool.pohezhu": "tool_pohezhu",
   "v05.core.furnace": "boss_core",
   "v05.combat.ball.ember": "icon_fire", "v05.combat.paddle.tongs": "tool_fengxiang",
   "v05.combat.brick.normal": "brick_normal", "v05.combat.brick.heavy": "brick_heavy", "v05.combat.brick.eye": "brick_eye", "v05.combat.brick.rebound": "brick_normal", "v05.combat.brick.shield": "boss_shield",
-  "v05.customer.cui": "customer_cui", "v05.customer.tie": "customer_npc_ajin", "v05.customer.monastery": "customer_zhishi", "v05.customer.alu": "customer_alu", "v05.customer.tongbo": "customer_tongbo", "v05.customer.zhishi": "customer_npc_xinbo",
-  "v05.customer.lao-kan": "customer_npc_heisan", "v05.customer.ding-jiu": "customer_npc_louxiazi", "v05.customer.su-er": "customer_alu", "v05.customer.liu-xianzi": "customer_npc_xinbo",
   "v05.ui.ticket.wide.normal": "button_secondary", "v05.ui.ticket.wide.selected": "button_primary", "v05.ui.ticket.wide.locked": "button_secondary",
   "v05.ui.ticket.tall.normal": "panel_frame", "v05.ui.ticket.tall.selected": "panel_frame", "v05.ui.ticket.tall.locked": "panel_frame",
   "v05.boss.bell.phase1": "boss_bell", "v05.boss.bell.phase2": "boss_bell", "v05.boss.core.phase1": "boss_core", "v05.boss.core.phase2": "boss_core", "v05.boss.shield.phase1": "boss_shield", "v05.boss.shield.phase2": "boss_shield",
@@ -362,6 +404,10 @@ export const V05_FALLBACK_SPRITES: Readonly<Record<string, string>> = Object.fre
   ...B01_SCENE_CARD_FALLBACKS,
   ...B11_B16_FALLBACKS,
   ...B17_B18_FALLBACKS,
+  "v05.paddle.chest-ember": "v05.combat.paddle.tongs",
+  "v05.ball.prism": "v05.combat.ball.ember",
+  "v05.paddle.prism": "v05.combat.paddle.tongs",
+  "v05.paddle.echo": "v05.combat.paddle.tongs",
 });
 export const V05_PADDLE_COLLISION_RECT = [28, 46, 200, 24] as const;
 
@@ -385,8 +431,9 @@ export const P0_ASSET_MANIFEST: readonly P0AssetEntry[] = Object.freeze([
   { id: "sfx.round-fail", kind: "audio", placeholder: "procedural Web Audio fail tone", futurePath: "game/assets/resources/p0/sfx_round_fail.mp3", status: "placeholder" },
   { id: "bgm.shop", kind: "audio", placeholder: "silent / not yet authored", futurePath: "game/assets/resources/p0/bgm_shop.mp3", status: "placeholder" },
   { id: "bgm.round", kind: "audio", placeholder: "silent / not yet authored", futurePath: "game/assets/resources/p0/bgm_round.mp3", status: "placeholder" },
-  { id: "font.body", kind: "font", placeholder: "Cocos system font", futurePath: "game/assets/resources/p0/fonts/NotoSansSC-Subset-Regular.otf", status: "ready" },
-  { id: "font.title", kind: "font", placeholder: "Cocos system font", futurePath: "game/assets/resources/p0/fonts/NotoSerifSC-Subset-Bold.otf", status: "ready" },
+  { id: "font.body", kind: "font", placeholder: "LXGW WenKai (SIL OFL 1.1)", futurePath: "game/assets/p0/fonts/LXGWWenKaiSC-Subset-Regular.otf", status: "ready" },
+  { id: "font.title", kind: "font", placeholder: "Source Han Serif / Noto Serif CJK (SIL OFL 1.1)", futurePath: "game/assets/p0/fonts/NotoSerifSC-Subset-Bold.otf", status: "ready" },
+  { id: "font.button", kind: "font", placeholder: "Source Han Serif / Noto Serif CJK (SIL OFL 1.1)", futurePath: "game/assets/p0/fonts/NotoSerifSC-Subset-Bold.otf", status: "ready" },
 ]);
 
 export function getP0AssetById(id: string): P0AssetEntry | undefined {
