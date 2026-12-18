@@ -7,8 +7,10 @@ import {
   ORDER_RARITIES,
   applyRoundResult,
   checkout,
+  completeSceneOrder,
   createInitialSaveData,
   deserialize,
+  getSetProgress,
   getUnlockedSetIds,
   migrateSaveData,
   purchaseTool,
@@ -20,6 +22,7 @@ import {
   setDailyOffers,
 } from "../game/assets/scripts/core/save.ts";
 import { validateContentCollection } from "../game/assets/scripts/core/content-validation.ts";
+import { SCENE_ORDERS } from "../game/assets/scripts/data/scenes.ts";
 
 // Cocos resolves extensionless TS imports; Node ESM needs a test-only hook.
 registerHooks({
@@ -464,36 +467,98 @@ test("a clear result without a defeated core is normalized to failed half-price 
   assert.deepEqual(checkedOut.unlockedSetIds, []);
 });
 
-test("codex set rewards require the specified successful rarity thresholds", () => {
+test("codex set rewards use the 2026-12-16 reachable scene-based conditions", () => {
   let save = createInitialSaveData();
-  const succeed = (artifactId, rarity, roundId) => {
-    save = completeV05Round(save, {
+  const complete = (order, roundId, score) => {
+    save = completeSceneOrder(save, {
       roundId,
-      orderId: artifactId,
-      artifactId,
-      rarity,
-      result: quality({ price: 20 }),
-      basePrice: 20,
-      coreDefeated: true,
+      orderId: order.id,
+      rarity: order.rarity ?? "normal",
+      score,
+      price: 10,
+      elapsedMs: 60000,
     });
   };
+  const lantern = SCENE_ORDERS.filter((order) => order.sceneId === "lantern-street");
+  complete(lantern[0], "set-l1", 90);
+  assert.deepEqual(save.unlockedSetIds, []);
+  for (const [index, order] of lantern.entries()) {
+    if (index === 0) continue;
+    complete(order, "set-l" + (index + 1), 55);
+  }
+  assert.ok(save.unlockedSetIds.includes("liujin"), "lantern street five good clears unlock liujin");
+  assert.ok(!save.unlockedSetIds.includes("buxi"));
 
-  succeed("manual-light-hook", "normal", "set-1");
-  succeed("light-rack", "normal", "set-2");
-  assert.deepEqual(getUnlockedSetIds(save.codex), []);
-  succeed("shade-holder", "normal", "set-3");
-  assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps"]);
-
-  succeed("manual-light-hook", "rare", "set-4");
-  succeed("light-rack", "rare", "set-5");
-  succeed("shade-holder", "rare", "set-6");
-  succeed("plowshare", "rare", "set-7");
-  assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps", "liujin"]);
-
-  for (const [index, artifactId] of CODEX_ARTIFACT_IDS.entries()) succeed(artifactId, "epic", "set-epic-" + index);
+  const scenes = ["ancient-temple", "farmstead", "embroidery-workshop", "ferry-crossing"];
+  for (const [sceneIndex, sceneId] of scenes.entries()) {
+    const orders = SCENE_ORDERS.filter((order) => order.sceneId === sceneId);
+    for (const [index, order] of orders.entries()) {
+      complete(order, "set-s" + sceneIndex + "-" + index, index === 0 ? 90 : 60);
+    }
+  }
   assert.deepEqual(save.unlockedSetIds, ["shangyuan-lamps", "liujin", "buxi"]);
-  assert.equal(save.codex["manual-light-hook"].highestRarity, "epic");
-  assert.equal(save.codex["small-bronze-bell"].highestRarity, "epic");
+});
+
+test("codex set progress uses the same conditions as set unlock", () => {
+  let save = createInitialSaveData();
+  const lantern = SCENE_ORDERS.filter((order) => order.sceneId === "lantern-street");
+  save = completeSceneOrder(save, {
+    roundId: "progress-l1",
+    orderId: lantern[0].id,
+    rarity: lantern[0].rarity ?? "normal",
+    score: 55,
+    price: 10,
+    elapsedMs: 60000,
+  });
+  let liujin = getSetProgress(save.codex, save.sceneProgress).find((entry) => entry.id === "liujin");
+  assert.equal(liujin.current, 1);
+  assert.equal(liujin.target, lantern.length);
+  assert.deepEqual(liujin.missingIds, lantern.slice(1).map((order) => order.id));
+  assert.ok(!getUnlockedSetIds(save.codex, save.sceneProgress).includes("liujin"));
+  for (const [index, order] of lantern.entries()) {
+    if (index === 0) continue;
+    save = completeSceneOrder(save, {
+      roundId: "progress-l" + (index + 1),
+      orderId: order.id,
+      rarity: order.rarity ?? "normal",
+      score: 55,
+      price: 10,
+      elapsedMs: 60000,
+    });
+  }
+  liujin = getSetProgress(save.codex, save.sceneProgress).find((entry) => entry.id === "liujin");
+  assert.equal(liujin.current, liujin.target);
+  assert.deepEqual(liujin.missingIds, []);
+  assert.ok(getUnlockedSetIds(save.codex, save.sceneProgress).includes("liujin"));
+  save = completeSceneOrder(save, {
+    roundId: "progress-l-divine",
+    orderId: lantern[0].id,
+    rarity: lantern[0].rarity ?? "normal",
+    score: 90,
+    price: 10,
+    elapsedMs: 60000,
+  });
+  let buxi = getSetProgress(save.codex, save.sceneProgress).find((entry) => entry.id === "buxi");
+  assert.equal(buxi.current, 1);
+  assert.equal(buxi.missingIds.length, buxi.target - 1);
+  assert.ok(!getUnlockedSetIds(save.codex, save.sceneProgress).includes("buxi"));
+  for (const [sceneIndex, sceneId] of ["ancient-temple", "farmstead", "embroidery-workshop", "ferry-crossing"].entries()) {
+    const orders = SCENE_ORDERS.filter((order) => order.sceneId === sceneId);
+    for (const [orderIndex, order] of orders.entries()) {
+      save = completeSceneOrder(save, {
+        roundId: "progress-b" + sceneIndex + "-" + orderIndex,
+        orderId: order.id,
+        rarity: order.rarity ?? "normal",
+        score: orderIndex === 0 ? 90 : 60,
+        price: 10,
+        elapsedMs: 60000,
+      });
+    }
+  }
+  buxi = getSetProgress(save.codex, save.sceneProgress).find((entry) => entry.id === "buxi");
+  assert.equal(buxi.current, buxi.target);
+  assert.deepEqual(buxi.missingIds, []);
+  assert.ok(getUnlockedSetIds(save.codex, save.sceneProgress).includes("buxi"));
 });
 
 test("skin selection is locked by set rewards and changes presentation only", () => {
@@ -572,7 +637,7 @@ test("v2 to v4 migration is additive, preserves old fields and does not mutate i
 });
 
 test("initial and deserialized saves always contain campaign, codex discovery and onboarding fields", () => {
-  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 6);
+  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 7);
   assert.equal(CODEX_ARTIFACT_IDS.length * ORDER_RARITIES.length, 25);
   const initial = createInitialSaveData();
   assert.deepEqual(initial.campaign, { currentOrderIndex: 0, clearedOrderIds: [], chapterCompleted: false });
