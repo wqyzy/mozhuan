@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-12-18T09:47:07.431Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-battle-initial": "docs/validation/evidence/2026-12-18-round20-hud/01-battle-initial.png",
+    "02-battle-heat-combo": "docs/validation/evidence/2026-12-18-round20-hud/02-battle-heat-combo.png",
+    "03-battle-overdrive": "docs/validation/evidence/2026-12-18-round20-hud/03-battle-overdrive.png",
+    "04-battle-after-overdrive": "docs/validation/evidence/2026-12-18-round20-hud/04-battle-after-overdrive.png"
+  },
+  "records": [
+    {
+      "name": "initial",
+      "value": {
+        "screen": "Round",
+        "state": "RoundStart",
+        "heat": 0,
+        "overdriveActive": false,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 0,
+        "maxCombo": 0,
+        "comboCap": 5,
+        "score": 0,
+        "bricksRemaining": 260
+      }
+    },
+    {
+      "name": "progress-1",
+      "value": {
+        "screen": "Round",
+        "state": "RoundStart",
+        "heat": 0,
+        "overdriveActive": false,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 0,
+        "maxCombo": 0,
+        "comboCap": 5,
+        "score": 0,
+        "bricksRemaining": 260
+      }
+    },
+    {
+      "name": "progress-2",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "heat": 0,
+        "overdriveActive": false,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 0,
+        "maxCombo": 0,
+        "comboCap": 5,
+        "score": 0,
+        "bricksRemaining": 260
+      }
+    },
+    {
+      "name": "progress-3",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "heat": 4,
+        "overdriveActive": false,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 1,
+        "maxCombo": 1,
+        "comboCap": 5,
+        "score": 100,
+        "bricksRemaining": 259
+      }
+    },
+    {
+      "name": "overdrive",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "heat": 0,
+        "overdriveActive": true,
+        "overdriveRemainingMs": 7017,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 11,
+        "maxCombo": 11,
+        "comboCap": 5,
+        "score": 3800,
+        "bricksRemaining": 245
+      }
+    },
+    {
+      "name": "after-overdrive-2s",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "heat": 0,
+        "overdriveActive": true,
+        "overdriveRemainingMs": 4650,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "combo": 27,
+        "maxCombo": 27,
+        "comboCap": 5,
+        "score": 19300,
+        "bricksRemaining": 229
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
