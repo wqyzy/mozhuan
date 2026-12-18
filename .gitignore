@@ -41,3 +41,16 @@ node_modules/
 
 # Deep research cloned repositories (keep reports and evidence, exclude embedded git repos)
 deep-research-reports/**/repos/
+deep-research-reports/**/_temp/
+deep-research-reports/**/.workbench/
+deep-research-reports/**/_fix_evidence*.py
+deep-research-reports/**/_update_evidence.py
+
+# Validation browser profiles & transient caches (evidence only keeps screenshots/logs)
+docs/validation/evidence/**/chrome-profile/
+**/__pycache__/
+*.pyc
+
+# Local agent memory notes (session logs, not project deliverables)
+.workbuddy/memory/
+.workbuddy-ai/
