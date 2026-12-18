@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-18T07:44:02.082Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-home-fullpage": "docs/validation/evidence/2026-12-18-round17-title/01-home-fullpage.png",
+    "02-intro-scene1": "docs/validation/evidence/2026-12-18-round17-title/02-intro-scene1.png"
+  },
+  "records": [
+    {
+      "name": "home",
+      "value": {
+        "labels": [
+          {
+            "text": "你是陶阿烬，半间炉的年轻炼器师。",
+            "y": 1509,
+            "fontSize": 24
+          },
+          {
+            "text": "从今天起，接手半间炉。",
+            "y": 1394,
+            "fontSize": 24
+          },
+          {
+            "text": "开始营业",
+            "y": 923,
+            "fontSize": 24
+          },
+          {
+            "text": "玩法说明",
+            "y": 692,
+            "fontSize": 24
+          }
+        ],
+        "flameTitleCount": 0
+      }
+    },
+    {
+      "name": "introScene0",
+      "value": {
+        "labels": [
+          {
+            "text": "你是陶阿烬，半间炉的年轻炼器师。",
+            "y": 1509,
+            "fontSize": 24
+          },
+          {
+            "text": "从今天起，接手半间炉。",
+            "y": 1394,
+            "fontSize": 24
+          },
+          {
+            "text": "点击继续",
+            "y": 923,
+            "fontSize": 24
+          }
+        ],
+        "flameTitleCount": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
