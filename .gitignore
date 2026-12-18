@@ -34,6 +34,15 @@ node_modules/
 
 # Local tool caches
 .cache/
+.stepcode/
+**/__pycache__/
+*.pyc
+
+# Local agent memory notes (session logs, not project deliverables)
+.workbuddy/memory/
+.workbuddy-ai/
 
 # Deep research cloned repositories (keep reports and evidence, exclude embedded git repos)
 deep-research-reports/**/repos/
+deep-research-reports/**/_temp/
+deep-research-reports/**/.workbench/
