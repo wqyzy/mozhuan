@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-18T15:08:45.401Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-old-skins-preserved": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/01-old-skins-preserved.png",
+    "02-new-mythic-taiji": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/02-new-mythic-taiji.png",
+    "03-new-set-dragon": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/03-new-set-dragon.png",
+    "04-new-epic-thunder": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/04-new-epic-thunder.png",
+    "05-new-set-sea": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/05-new-set-sea.png",
+    "06-new-set-bamboo": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/06-new-set-bamboo.png",
+    "07-inventory-top-old-skins": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/07-inventory-top-old-skins.png",
+    "08-inventory-bottom-new-skins": "docs/validation/evidence/2026-12-18-round27-new-skin-sets/08-inventory-bottom-new-skins.png"
+  },
+  "records": [
+    {
+      "name": "01-old-skins-preserved",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-undying",
+        "paddleItemId": "paddle-heart",
+        "paddleLook": "undying-heart",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "02-new-mythic-taiji",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-chaos-taiji",
+        "paddleItemId": "paddle-taiji-heaven",
+        "paddleLook": "paddle-taiji-heaven",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "03-new-set-dragon",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-azure-dragon",
+        "paddleItemId": "paddle-azure-dragon",
+        "paddleLook": "paddle-azure-dragon",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "04-new-epic-thunder",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-iron-starfire",
+        "paddleItemId": "paddle-iron-thunder",
+        "paddleLook": "paddle-iron-thunder",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "05-new-set-sea",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-sea-cloud",
+        "paddleItemId": "paddle-sea-cloud",
+        "paddleLook": "paddle-sea-cloud",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "06-new-set-bamboo",
+      "value": {
+        "state": "Playing",
+        "bricksRemaining": 260,
+        "ballItemId": "ball-bamboo-dust",
+        "paddleItemId": "paddle-bamboo-dust",
+        "paddleLook": "paddle-bamboo-dust",
+        "heat": 0,
+        "combo": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

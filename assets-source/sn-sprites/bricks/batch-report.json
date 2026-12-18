@@ -1,0 +1,86 @@
+[
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 87,
+    "semiTransparentPixels": 0,
+    "colorCount": 17,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "料砖",
+    "file": "assets-source\\sn-sprites\\bricks\\料砖-16x11.png",
+    "passed": true
+  },
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 148,
+    "semiTransparentPixels": 0,
+    "colorCount": 19,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "夹灰器坯",
+    "file": "assets-source\\sn-sprites\\bricks\\夹灰器坯-16x11.png",
+    "passed": true
+  },
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 126,
+    "semiTransparentPixels": 0,
+    "colorCount": 17,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "火眼器坯",
+    "file": "assets-source\\sn-sprites\\bricks\\火眼器坯-16x11.png",
+    "passed": true
+  },
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 98,
+    "semiTransparentPixels": 0,
+    "colorCount": 9,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "回弹砖",
+    "file": "assets-source\\sn-sprites\\bricks\\回弹砖-16x11.png",
+    "passed": true
+  },
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 111,
+    "semiTransparentPixels": 0,
+    "colorCount": 25,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "护盾砖",
+    "file": "assets-source\\sn-sprites\\bricks\\护盾砖-16x11.png",
+    "passed": true
+  },
+  {
+    "size": [
+      16,
+      11
+    ],
+    "opaquePixels": 124,
+    "semiTransparentPixels": 0,
+    "colorCount": 18,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "官模砖",
+    "file": "assets-source\\sn-sprites\\bricks\\官模砖-16x11.png",
+    "passed": true
+  }
+]

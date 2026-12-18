@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "checked": 11,
+  "failed": 0,
+  "results": [
+    {
+      "file": "b08-scene-wares/carousel-lamp-rack-128.png",
+      "nearWhiteRatio": 0.0016,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b08-scene-wares/carry-lantern-ring-128.png",
+      "nearWhiteRatio": 0.0015,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b08-scene-wares/qing-striker-128.png",
+      "nearWhiteRatio": 0.0025,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b08-scene-wares/sickle-128.png",
+      "nearWhiteRatio": 0.0005,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b08-scene-wares/buddhist-lamp-stand-128.png",
+      "nearWhiteRatio": 0.0,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b07-wares-tools/ware-xiaotongzhong-128.png",
+      "nearWhiteRatio": 0.0003,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b07-wares-tools/core-furnace-128.png",
+      "nearWhiteRatio": 0.0006,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b12-combat/core-furnace-128.png",
+      "nearWhiteRatio": 0.0008,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b07-wares-tools/tool-fenguangchui-128.png",
+      "nearWhiteRatio": 0.0007,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b09-scene-wares/cable-ring-128.png",
+      "nearWhiteRatio": 0.0003,
+      "edgeColumns": 0,
+      "errors": []
+    },
+    {
+      "file": "b09-scene-wares/hairpin-ring-128.png",
+      "nearWhiteRatio": 0.0,
+      "edgeColumns": 0,
+      "errors": []
+    }
+  ]
+}

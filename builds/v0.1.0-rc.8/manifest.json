@@ -1,0 +1,55 @@
+{
+  "version": "v0.1.0-rc.8",
+  "commit": "3464c3d",
+  "branch": "feature/mvp-framework",
+  "working_tree": "dirty",
+  "platform": "bytedance-mini-game",
+  "appid": "tt92ade4100cde33e202",
+  "engine_version": "3.8.8",
+  "build_mode": "Release",
+  "build_exit_code": 36,
+  "build_finished": true,
+  "main_bytes": 1978532,
+  "total_bytes": 7234090,
+  "subpackages": {
+    "assets/v05": 3290547,
+    "assets/p0": 1965011
+  },
+  "archive_bytes": 5234731,
+  "archive_sha256": "7B424E3ED70B6AB5E3F7B93F5E884DEA7FAF51FEAFFFA02F2059DB883C38EB8A",
+  "main_js_sha256": "1CD5A1AA18FD305168020E2293AB0176D47DF510A9D11850BE977CB8955DED79",
+  "automation_api": "stripped",
+  "js_syntax": "pass",
+  "node_tests": "103/103",
+  "typescript": "pass",
+  "architecture": "pass",
+  "cocos_compat": "pass",
+  "workspace_validator": "pass",
+  "douyin_ide_compile": "pass",
+  "visual_audit": "8 pages/states",
+  "save_schema": 5,
+  "features": [
+    "ticket rarity tag and readable selected state",
+    "mythic rainbow glow and fifth-day guarantee",
+    "codex discovery, collection, rarity slots and set progress",
+    "first-launch intro and storefront home"
+  ],
+  "preview_schema": null,
+  "preview_status": "not-generated",
+  "evidence": {
+    "validation": "docs/validation/2026-12-03-third-round-fixes-validation.md",
+    "contact_sheet": "docs/validation/evidence/2026-12-03-third-round-fixes/contact-sheet.png",
+    "build_validation": "docs/validation/evidence/2026-12-03-third-round-fixes/release-build-validation.json",
+    "package_size": "docs/validation/evidence/2026-12-03-third-round-fixes/package-size.json",
+    "build_stdout": "docs/validation/evidence/2026-12-03-third-round-fixes/release-build.stdout.log",
+    "build_stderr": "docs/validation/evidence/2026-12-03-third-round-fixes/release-build.stderr.log",
+    "automation_probe": "docs/validation/evidence/2026-12-03-third-round-fixes/release-automation-probe.json",
+    "ide_compile": "docs/validation/evidence/2026-12-03-third-round-fixes/release-ide-compile.json"
+  },
+  "known_issues": [
+    "iOS/Android 真机矩阵、30 分钟稳定性、20 次前后台切换与 5 人盲测未完成",
+    "控制台仍有 v05 Bundle 路径回退警告，但最终 failures=0",
+    "过场与店铺首页已完成模拟器验证，真机首启与音频仍需复测"
+  ],
+  "created_at": "2026-12-03T18:50:00+08:00"
+}

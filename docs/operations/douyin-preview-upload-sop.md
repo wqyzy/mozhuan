@@ -65,6 +65,7 @@ tags: [operations, douyin, preview, upload, release, sidebar]
 
 ### 4.3 Release 构建
 
+- [ ] 重建前先关闭抖音开发者工具里已打开的 `game/build/bytedance-mini-game` 项目窗口；Cocos 构建会先清空输出目录，IDE 在构建期间刷新会报 `project.config.json` 不存在，构建完成后重新打开或点「编译」即可恢复。
 - [ ] 使用正式 AppID。
 - [ ] 分包配置正确，主包和总包在限制内。
 - [ ] 自动化测试接口已裁剪。

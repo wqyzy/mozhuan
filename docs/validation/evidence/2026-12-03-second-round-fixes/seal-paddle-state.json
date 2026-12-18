@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.simulate(10,false,false,true);a.setPaused(true);return JSON.stringify({state:a.getState().state,paddleWidth:a.getRenderState().paddleWidth,activeBuffs:a.getState().activeBuffs,drops:a.getRenderState().drops,fireLeft:a.getState().fireLeft});})() success",
+    "returnValue": "{\"state\":\"Playing\",\"paddleWidth\":192,\"activeBuffs\":{\"slowRemainingMs\":0,\"wideRemainingMs\":0,\"shieldRemainingMs\":0,\"shieldCharges\":0},\"drops\":[{\"id\":21,\"x\":95,\"y\":-292.5,\"type\":\"slow\"},{\"id\":22,\"x\":-321,\"y\":-128.5,\"type\":\"multi\"}],\"fireLeft\":3}"
+  }
+}

@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(115,109,97,108,108,45,98,114,111,110,122,101,45,98,101,108,108,45,114,97,114,101),String.fromCharCode(103,111,108,100,45,99,104,105,115,101,108),String.fromCharCode(98,111,115,115));let steps=0;while(a.getState().state!==String.fromCharCode(66,111,115,115)&&steps<180){a.simulate(1,true,false,false);steps++;}a.setPaused(true);return JSON.stringify({state:a.getState().state,phase:a.getState().bossPhase,shields:a.getState().shieldsRemaining,coreHp:a.getState().coreHp,coreMaxHp:a.getState().coreMaxHp,steps});})() success",
+    "returnValue": "{\"state\":\"Boss\",\"phase\":2,\"shields\":0,\"coreHp\":30,\"coreMaxHp\":30,\"steps\":42}"
+  }
+}

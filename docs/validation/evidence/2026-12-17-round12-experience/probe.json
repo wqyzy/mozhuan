@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-12-17T15:58:39.897Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-inventory-top": "docs\\validation\\evidence\\2026-12-17-round12-experience\\01-inventory-top.png",
+    "02-inventory-scrolled-new-skins": "docs\\validation\\evidence\\2026-12-17-round12-experience\\02-inventory-scrolled-new-skins.png",
+    "03-battle-prism-skin": "docs\\validation\\evidence\\2026-12-17-round12-experience\\03-battle-prism-skin.png",
+    "04-battle-echo-pink-skin": "docs\\validation\\evidence\\2026-12-17-round12-experience\\04-battle-echo-pink-skin.png",
+    "05-battle-layout-tall-screen": "docs\\validation\\evidence\\2026-12-17-round12-experience\\05-battle-layout-tall-screen.png",
+    "06-finale-overlay": "docs\\validation\\evidence\\2026-12-17-round12-experience\\06-finale-overlay.png",
+    "07-after-finale-first-tap": "docs\\validation\\evidence\\2026-12-17-round12-experience\\07-after-finale-first-tap.png"
+  },
+  "records": [
+    {
+      "name": "assetInfo",
+      "value": {
+        "a03Frames": 8,
+        "sprites": [
+          [
+            "v05.ball.prism",
+            true
+          ],
+          [
+            "v05.paddle.prism",
+            true
+          ],
+          [
+            "v05.paddle.echo",
+            true
+          ],
+          [
+            "v05.ball.echo",
+            true
+          ]
+        ],
+        "a03FrameNames": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "name": "inventoryScroll",
+      "value": {
+        "before": {
+          "offset": 0,
+          "maxOffset": 260,
+          "dragging": false,
+          "velocity": 0
+        },
+        "after": {
+          "offset": 260,
+          "maxOffset": 260,
+          "dragging": false,
+          "velocity": 0
+        }
+      }
+    },
+    {
+      "name": "inventoryEquipmentAfterDrag",
+      "value": {
+        "ball": null,
+        "paddle": null
+      }
+    },
+    {
+      "name": "prismBattle",
+      "value": {
+        "ballItemId": "ball-prism",
+        "paddleLook": "paddle-prism",
+        "paddleY": -490,
+        "paddleX": 0,
+        "paddleFrame": 6,
+        "paddleSize": [
+          179,
+          90
+        ],
+        "ballSprites": [
+          {
+            "frame": ""
+          }
+        ],
+        "trailSegments": 16
+      }
+    },
+    {
+      "name": "echoBattle",
+      "value": {
+        "ballItemId": "ball-echo",
+        "paddleLook": "paddle-echo",
+        "paddleY": -490,
+        "paddleX": 0,
+        "paddleFrame": 7,
+        "paddleSize": [
+          179,
+          90
+        ],
+        "ballSprites": [
+          {
+            "frame": ""
+          }
+        ],
+        "trailSegments": 11
+      }
+    },
+    {
+      "name": "layoutBattle",
+      "value": {
+        "battle": {
+          "ballItemId": "ball-prism",
+          "paddleLook": "paddle-prism",
+          "paddleY": -490,
+          "paddleX": 0,
+          "paddleFrame": 6,
+          "paddleSize": [
+            179,
+            90
+          ],
+          "ballSprites": [],
+          "trailSegments": 0
+        },
+        "canvas": {
+          "w": 390,
+          "h": 844
+        }
+      }
+    },
+    {
+      "name": "finaleClickThrough",
+      "value": {
+        "before": {
+          "active": true,
+          "elapsed": 0.97
+        },
+        "returnButton": {
+          "x": 195,
+          "y": 731.8333333333334,
+          "world": [
+            0,
+            -572
+          ]
+        },
+        "afterFirstClick": {
+          "active": false
+        },
+        "screenAfterFirstClick": "Settlement",
+        "screenAfterSecondClick": "Home"
+      }
+    }
+  ],
+  "inventoryTexts": [
+    "余火球 · 未装备",
+    "挡板 · 未装备",
+    "余火球",
+    "挡板",
+    "青石余火球",
+    "暖铜余火球",
+    "鎏金余火球",
+    "星火余火球",
+    "回响余火球",
+    "五彩流光球",
+    "不熄余火球",
+    "旧木挡板",
+    "余火纹挡板",
+    "听火挡板",
+    "玄铁挡板",
+    "五彩流光挡板",
+    "回响挡板",
+    "炉心挡板"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

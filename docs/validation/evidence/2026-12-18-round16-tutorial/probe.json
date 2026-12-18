@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-18T07:19:07.153Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-scene-orders-normal-first-order": "docs/validation/evidence/2026-12-18-round16-tutorial/01-scene-orders-normal-first-order.png",
+    "02-scene-round-tutorial-hint": "docs/validation/evidence/2026-12-18-round16-tutorial/02-scene-round-tutorial-hint.png",
+    "03-scene-round-after-hint": "docs/validation/evidence/2026-12-18-round16-tutorial/03-scene-round-after-hint.png"
+  },
+  "records": [
+    {
+      "name": "firstOrderBricksByRarity",
+      "value": {
+        "normal": {
+          "rarity": "normal",
+          "brickCount": 65
+        },
+        "fine": {
+          "rarity": "fine",
+          "brickCount": 114
+        },
+        "rare": {
+          "rarity": "rare",
+          "brickCount": 163
+        },
+        "epic": {
+          "rarity": "epic",
+          "brickCount": 211
+        },
+        "mythic": {
+          "rarity": "mythic",
+          "brickCount": 260
+        }
+      }
+    },
+    {
+      "name": "firstOrderRatios",
+      "value": {
+        "normal": 0.25,
+        "fine": 0.4385,
+        "rare": 0.6269,
+        "epic": 0.8115,
+        "mythic": 1
+      }
+    },
+    {
+      "name": "tutorialHint",
+      "value": {
+        "textsAtStart": [
+          "拖动挡板接住余火球 · 点击提前发球",
+          "左右拖动挡板，接住余火球"
+        ],
+        "hintLabel": {
+          "string": "左右拖动挡板，接住余火球",
+          "fontSize": 26,
+          "isBold": true,
+          "outlineWidth": 6,
+          "outlineColor": [
+            38,
+            24,
+            16
+          ],
+          "color": [
+            255,
+            242,
+            170
+          ],
+          "worldY": 883.6923076923078
+        },
+        "arrowsActive": true,
+        "snapshotKeys": [
+          "state",
+          "orderId",
+          "orderName",
+          "toolId",
+          "layoutId",
+          "brickPatternId",
+          "brickPatternName",
+          "rarity",
+          "skinId",
+          "paddleLook",
+          "ballItemId",
+          "paddleItemId",
+          "itemEffectsEnabled",
+          "fireLeft",
+          "maxFire",
+          "heat",
+          "overdriveRemainingMs",
+          "overdriveActive",
+          "score",
+          "combo",
+          "maxCombo",
+          "progress",
+          "bricksRemaining",
+          "bricksTotal",
+          "bumpers",
+          "shieldsRemaining",
+          "coreHp",
+          "coreMaxHp",
+          "coreHits",
+          "coreHitTarget",
+          "coreDefeated",
+          "coreBroken",
+          "finalePending",
+          "timeLimitMs",
+          "timeRemainingMs",
+          "balls",
+          "elapsedMs",
+          "revealDelayMs",
+          "choiceRemainingMs",
+          "offeredCardIds"
+        ],
+        "totalBreakable": null,
+        "totalEyes": null,
+        "brickTypes": {
+          "rebound": 5,
+          "eye": 1,
+          "normal": 49,
+          "heavy": 15,
+          "core": 1
+        }
+      }
+    },
+    {
+      "name": "tutorialHintGoneAfterTimeout",
+      "value": true
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

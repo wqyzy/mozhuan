@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-18T05:28:51.224Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-home-v3-title": "docs/validation/evidence/2026-12-18-round14-polish/01-home-v3-title.png",
+    "02-scene-hub-buttons-lower": "docs/validation/evidence/2026-12-18-round14-polish/02-scene-hub-buttons-lower.png",
+    "03-scene-orders-renamed-buttons": "docs/validation/evidence/2026-12-18-round14-polish/03-scene-orders-renamed-buttons.png",
+    "04-codex-tiered-mythic-gold": "docs/validation/evidence/2026-12-18-round14-polish/04-codex-tiered-mythic-gold.png",
+    "05-inventory-chest-odds": "docs/validation/evidence/2026-12-18-round14-polish/05-inventory-chest-odds.png"
+  },
+  "records": [
+    {
+      "name": "homeTitle",
+      "value": {
+        "inkLoaded": true,
+        "flameTitle": true
+      }
+    },
+    {
+      "name": "sceneHub",
+      "value": {
+        "buttons": [
+          {
+            "label": "炉具",
+            "x": -243,
+            "y": -500,
+            "w": 150,
+            "h": 96,
+            "fontSize": 24
+          },
+          {
+            "label": "宝箱",
+            "x": -81,
+            "y": -500,
+            "w": 150,
+            "h": 96,
+            "fontSize": 24
+          },
+          {
+            "label": "查看场景订单",
+            "x": 0,
+            "y": -352,
+            "w": 540,
+            "h": 96,
+            "fontSize": 24
+          },
+          {
+            "label": "图鉴",
+            "x": 81,
+            "y": -500,
+            "w": 150,
+            "h": 96,
+            "fontSize": 24
+          },
+          {
+            "label": "设置",
+            "x": 243,
+            "y": -500,
+            "w": 150,
+            "h": 96,
+            "fontSize": 24
+          }
+        ],
+        "hubTitle": "炉火不熄"
+      }
+    },
+    {
+      "name": "sceneOrdersButtons",
+      "value": [
+        {
+          "label": "炉具",
+          "x": -168,
+          "y": -540,
+          "w": 300,
+          "h": 80,
+          "fontSize": 24,
+          "labelOffsetX": 30,
+          "labelWidth": 52
+        },
+        {
+          "label": "宝箱",
+          "x": 168,
+          "y": -540,
+          "w": 300,
+          "h": 80,
+          "fontSize": 24,
+          "labelOffsetX": 30,
+          "labelWidth": 52
+        }
+      ]
+    },
+    {
+      "name": "sceneOrdersTexts",
+      "value": [
+        "250 分解锁",
+        "350 分解锁",
+        "450 分解锁",
+        "炉具",
+        "宝箱"
+      ]
+    },
+    {
+      "name": "codexGlows",
+      "value": {
+        "glowCount": 8,
+        "kinds": [
+          "epic:cell",
+          "fine:cell",
+          "mythic:cell",
+          "normal:cell",
+          "normal:detail",
+          "normal:slot",
+          "rare:cell"
+        ],
+        "hasDraw": true
+      }
+    },
+    {
+      "name": "inventoryTexts",
+      "value": [
+        "神话概率：青铜1% · 白银3% · 黄金8%\n5 箱保底史诗或更好 · 15 箱保底神话 · 重复转化碎片"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

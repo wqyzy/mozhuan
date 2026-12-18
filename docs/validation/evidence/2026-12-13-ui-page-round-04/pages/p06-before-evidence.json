@@ -1,0 +1,25 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "mode": "before",
+  "variant": "fresh",
+  "state": {
+    "screen": "SceneInventory",
+    "fragments": 0,
+    "ball": null,
+    "paddle": null,
+    "itemEffectsEnabled": true,
+    "inventory": []
+  },
+  "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p06-before.png",
+  "consoleErrors": [],
+  "exceptions": []
+}

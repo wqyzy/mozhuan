@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "batch": "B14",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B14-batch-sheet.png",
+  "sourceSha256": "12ef45ac12dd6e5d1e30d60bce5f75c47cd4e30fa888bf8414fc0c5a5fef7d41",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill threshold 42",
+  "logicalAssets": 10,
+  "files": [
+    {
+      "id": "v05.result.success",
+      "batch": "B14",
+      "slug": "result-success",
+      "size": 32,
+      "width": 32,
+      "height": 57,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-32.png",
+      "game": "game/assets/v05/formal/b14/result-success-32.png",
+      "bytes": 2121,
+      "sha256": "c42eca9929e5e9604785a7dd5083363ee7f7ecc98803c6280895df7d0e92d71e"
+    },
+    {
+      "id": "v05.result.success",
+      "batch": "B14",
+      "slug": "result-success",
+      "size": 64,
+      "width": 64,
+      "height": 114,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-64.png",
+      "game": "game/assets/v05/formal/b14/result-success-64.png",
+      "bytes": 2239,
+      "sha256": "76d6f68f5bd86e12190b34f63f9ebb6f0f5234713767fc1afa1fdefff4caaccb"
+    },
+    {
+      "id": "v05.result.success",
+      "batch": "B14",
+      "slug": "result-success",
+      "size": 128,
+      "width": 128,
+      "height": 228,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-128.png",
+      "game": "game/assets/v05/formal/b14/result-success-128.png",
+      "bytes": 2446,
+      "sha256": "dcd74e494558563875d48a3d74adf55544707c0fef8f11ac65e93e3f5f886c24"
+    },
+    {
+      "id": "v05.result.success",
+      "batch": "B14",
+      "slug": "result-success",
+      "size": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-720x1280.png",
+      "game": "game/assets/v05/formal/b14/result-success-720x1280.png",
+      "bytes": 6105,
+      "sha256": "21bae7d1bd54e74bac168bc954e7e0419839f36dbfdb259f1af11680186b8dff"
+    },
+    {
+      "id": "v05.result.fail",
+      "batch": "B14",
+      "slug": "result-fail",
+      "size": 32,
+      "width": 32,
+      "height": 57,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-32.png",
+      "game": "game/assets/v05/formal/b14/result-fail-32.png",
+      "bytes": 1738,
+      "sha256": "76826bb80f6562f6bf308d899ea4841db24933efa4067884d2dc3f61860b6553"
+    },
+    {
+      "id": "v05.result.fail",
+      "batch": "B14",
+      "slug": "result-fail",
+      "size": 64,
+      "width": 64,
+      "height": 114,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-64.png",
+      "game": "game/assets/v05/formal/b14/result-fail-64.png",
+      "bytes": 1844,
+      "sha256": "6772944ff8d9d2a5c2e9bca2c92b4283b027c57396f3862b03fdc43bf3f28535"
+    },
+    {
+      "id": "v05.result.fail",
+      "batch": "B14",
+      "slug": "result-fail",
+      "size": 128,
+      "width": 128,
+      "height": 228,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-128.png",
+      "game": "game/assets/v05/formal/b14/result-fail-128.png",
+      "bytes": 2046,
+      "sha256": "ef4a54850b194260c2d76cebd7dc3f4950d5f722a6308fbe896ee47ae7af8147"
+    },
+    {
+      "id": "v05.result.fail",
+      "batch": "B14",
+      "slug": "result-fail",
+      "size": "720x1280",
+      "width": 720,
+      "height": 1280,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-720x1280.png",
+      "game": "game/assets/v05/formal/b14/result-fail-720x1280.png",
+      "bytes": 5671,
+      "sha256": "94b3c9f653d5facd843c3abb619eafbbe769cbecf9995fce6c415a470b2cb09c"
+    },
+    {
+      "id": "v05.tutorial.drag",
+      "batch": "B14",
+      "slug": "tutorial-drag",
+      "size": 32,
+      "width": 32,
+      "height": 54,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-32.png",
+      "game": "game/assets/v05/formal/b14/tutorial-drag-32.png",
+      "bytes": 1422,
+      "sha256": "812faa812b9bdd7539a2f186188679bd4d3d782a92bc2f095daa42a13ed21128"
+    },
+    {
+      "id": "v05.tutorial.drag",
+      "batch": "B14",
+      "slug": "tutorial-drag",
+      "size": 64,
+      "width": 64,
+      "height": 108,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-64.png",
+      "game": "game/assets/v05/formal/b14/tutorial-drag-64.png",
+      "bytes": 3452,
+      "sha256": "387c2af1d3be7784d638570d3d28b9c78aaa28ab4d879fabebe8097b5250eca0"
+    },
+    {
+      "id": "v05.tutorial.drag",
+      "batch": "B14",
+      "slug": "tutorial-drag",
+      "size": 128,
+      "width": 128,
+      "height": 215,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-128.png",
+      "game": "game/assets/v05/formal/b14/tutorial-drag-128.png",
+      "bytes": 9147,
+      "sha256": "23429319e164ab41cd2f2772a102e6ff956a5a04f441345a2627b68961e388d3"
+    },
+    {
+      "id": "v05.tutorial.core",
+      "batch": "B14",
+      "slug": "tutorial-core",
+      "size": 32,
+      "width": 32,
+      "height": 57,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-32.png",
+      "game": "game/assets/v05/formal/b14/tutorial-core-32.png",
+      "bytes": 2751,
+      "sha256": "ddd5c24afabfccfc7c480124097d91fa78f7aa15791db6f9f1334de455730f7d"
+    },
+    {
+      "id": "v05.tutorial.core",
+      "batch": "B14",
+      "slug": "tutorial-core",
+      "size": 64,
+      "width": 64,
+      "height": 114,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-64.png",
+      "game": "game/assets/v05/formal/b14/tutorial-core-64.png",
+      "bytes": 7616,
+      "sha256": "8677115940e40e912561d8c9e8f082b429b429ed9a71d90072f4f2ba27f59764"
+    },
+    {
+      "id": "v05.tutorial.core",
+      "batch": "B14",
+      "slug": "tutorial-core",
+      "size": 128,
+      "width": 128,
+      "height": 227,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-128.png",
+      "game": "game/assets/v05/formal/b14/tutorial-core-128.png",
+      "bytes": 19348,
+      "sha256": "2fdd495699f11c91c7dd3522a7e3befacfa8c77f60070209d68026a464823399"
+    },
+    {
+      "id": "v05.tutorial.cards",
+      "batch": "B14",
+      "slug": "tutorial-cards",
+      "size": 32,
+      "width": 32,
+      "height": 50,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-32.png",
+      "game": "game/assets/v05/formal/b14/tutorial-cards-32.png",
+      "bytes": 1616,
+      "sha256": "931101b6364e53d5bd839819db12afd8de91b302ba5d62634f54950ea87b6311"
+    },
+    {
+      "id": "v05.tutorial.cards",
+      "batch": "B14",
+      "slug": "tutorial-cards",
+      "size": 64,
+      "width": 64,
+      "height": 99,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-64.png",
+      "game": "game/assets/v05/formal/b14/tutorial-cards-64.png",
+      "bytes": 3999,
+      "sha256": "faed000e0eb1f5da51ffba85da7832372a4fe33e022b4d766815de9a4642a874"
+    },
+    {
+      "id": "v05.tutorial.cards",
+      "batch": "B14",
+      "slug": "tutorial-cards",
+      "size": 128,
+      "width": 128,
+      "height": 198,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-128.png",
+      "game": "game/assets/v05/formal/b14/tutorial-cards-128.png",
+      "bytes": 10168,
+      "sha256": "db0a058b1c86ac2a7d15e85e6dbd733a9bdb05a532cd8d6373a4be99485f63cd"
+    },
+    {
+      "id": "v05.layout.wall",
+      "batch": "B14",
+      "slug": "layout-wall",
+      "size": 32,
+      "width": 32,
+      "height": 56,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-32.png",
+      "game": "game/assets/v05/formal/b14/layout-wall-32.png",
+      "bytes": 2315,
+      "sha256": "df3e0092fc2bcacd522a68ed8b00b254039484c11a8ab74ad0e06dee9155fa96"
+    },
+    {
+      "id": "v05.layout.wall",
+      "batch": "B14",
+      "slug": "layout-wall",
+      "size": 64,
+      "width": 64,
+      "height": 111,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-64.png",
+      "game": "game/assets/v05/formal/b14/layout-wall-64.png",
+      "bytes": 6041,
+      "sha256": "48a9029f7be3acd4e9b202017eb96c49354f99bf0233c7003b1cb77f59fa84c9"
+    },
+    {
+      "id": "v05.layout.wall",
+      "batch": "B14",
+      "slug": "layout-wall",
+      "size": 128,
+      "width": 128,
+      "height": 222,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-128.png",
+      "game": "game/assets/v05/formal/b14/layout-wall-128.png",
+      "bytes": 16061,
+      "sha256": "b9e744241f214a1c66615107fc562249e8e4e698d7f372a4b628849a92666709"
+    },
+    {
+      "id": "v05.layout.gate",
+      "batch": "B14",
+      "slug": "layout-gate",
+      "size": 32,
+      "width": 32,
+      "height": 54,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-32.png",
+      "game": "game/assets/v05/formal/b14/layout-gate-32.png",
+      "bytes": 1807,
+      "sha256": "329000ef4990ebeb830047019c1c5b311a7b67fd9f8e96322f9f191981c6ccd8"
+    },
+    {
+      "id": "v05.layout.gate",
+      "batch": "B14",
+      "slug": "layout-gate",
+      "size": 64,
+      "width": 64,
+      "height": 108,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-64.png",
+      "game": "game/assets/v05/formal/b14/layout-gate-64.png",
+      "bytes": 4467,
+      "sha256": "9f18fa8bc271e5bf1e8f3c2ac3d4061ea504e6df1cd5e8dc87903e93154c4fb8"
+    },
+    {
+      "id": "v05.layout.gate",
+      "batch": "B14",
+      "slug": "layout-gate",
+      "size": 128,
+      "width": 128,
+      "height": 215,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-128.png",
+      "game": "game/assets/v05/formal/b14/layout-gate-128.png",
+      "bytes": 11554,
+      "sha256": "5c33b06ab87e1828ef41eacae6d59eb65c813d280120a4b58e11afe2282de1c2"
+    },
+    {
+      "id": "v05.layout.spiral",
+      "batch": "B14",
+      "slug": "layout-spiral",
+      "size": 32,
+      "width": 32,
+      "height": 54,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-32.png",
+      "game": "game/assets/v05/formal/b14/layout-spiral-32.png",
+      "bytes": 3348,
+      "sha256": "85dada434d72138b4744cec23eeef353e4754a59db0c3433ae0fd1464ed8ed4d"
+    },
+    {
+      "id": "v05.layout.spiral",
+      "batch": "B14",
+      "slug": "layout-spiral",
+      "size": 64,
+      "width": 64,
+      "height": 107,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-64.png",
+      "game": "game/assets/v05/formal/b14/layout-spiral-64.png",
+      "bytes": 9190,
+      "sha256": "deb1485348c13260c7b942258d20637a5a37e7242020bc838ac54ec95c70da5c"
+    },
+    {
+      "id": "v05.layout.spiral",
+      "batch": "B14",
+      "slug": "layout-spiral",
+      "size": 128,
+      "width": 128,
+      "height": 214,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-128.png",
+      "game": "game/assets/v05/formal/b14/layout-spiral-128.png",
+      "bytes": 23867,
+      "sha256": "929688b585d0c3c6c74e1e5619c71990914c236ec8d12c2fc594056a1294a7b3"
+    },
+    {
+      "id": "v05.banner.chapter",
+      "batch": "B14",
+      "slug": "banner-chapter",
+      "size": 32,
+      "width": 32,
+      "height": 20,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-32.png",
+      "game": "game/assets/v05/formal/b14/banner-chapter-32.png",
+      "bytes": 769,
+      "sha256": "9c7a60e4ad537d5efd61e98badd77bf7155201bafd25087360d85547eb5028bb"
+    },
+    {
+      "id": "v05.banner.chapter",
+      "batch": "B14",
+      "slug": "banner-chapter",
+      "size": 64,
+      "width": 64,
+      "height": 40,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-64.png",
+      "game": "game/assets/v05/formal/b14/banner-chapter-64.png",
+      "bytes": 2045,
+      "sha256": "7bae192b5a3dfcf8afa109fedf8f948c2e84bb9f438e73528a5646ae383c9d59"
+    },
+    {
+      "id": "v05.banner.chapter",
+      "batch": "B14",
+      "slug": "banner-chapter",
+      "size": 128,
+      "width": 128,
+      "height": 79,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-128.png",
+      "game": "game/assets/v05/formal/b14/banner-chapter-128.png",
+      "bytes": 5363,
+      "sha256": "29c4aaf71c9e45fa3167d3d1ab3611ca319d3121471cfd838a6e402908826fe1"
+    },
+    {
+      "id": "v05.banner.lamps",
+      "batch": "B14",
+      "slug": "banner-lamps",
+      "size": 32,
+      "width": 32,
+      "height": 26,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-32.png",
+      "game": "game/assets/v05/formal/b14/banner-lamps-32.png",
+      "bytes": 1499,
+      "sha256": "5d82480f30d77d1ab2db221b76259d01c35030203907d40b41272377689b5e3b"
+    },
+    {
+      "id": "v05.banner.lamps",
+      "batch": "B14",
+      "slug": "banner-lamps",
+      "size": 64,
+      "width": 64,
+      "height": 52,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-64.png",
+      "game": "game/assets/v05/formal/b14/banner-lamps-64.png",
+      "bytes": 4156,
+      "sha256": "4ee4fcceeb9e483e4793c81b6e545a8207d73059fcc55982d528730e9c0c4037"
+    },
+    {
+      "id": "v05.banner.lamps",
+      "batch": "B14",
+      "slug": "banner-lamps",
+      "size": 128,
+      "width": 128,
+      "height": 105,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-128.png",
+      "game": "game/assets/v05/formal/b14/banner-lamps-128.png",
+      "bytes": 10411,
+      "sha256": "6e67f2dec62aa4465f1ca62f20173dce6568bcdf533673e5b45fe3a49d9a1c1d"
+    }
+  ],
+  "assets": [
+    {
+      "id": "v05.result.success",
+      "batch": "B14",
+      "slug": "result-success",
+      "label": "成功结算插画",
+      "shape": "background",
+      "fallback": "bg_shop",
+      "sourceCell": 1,
+      "sourceBox": [
+        84,
+        103,
+        415,
+        745
+      ],
+      "derivation": "B14 cell 1 visible object",
+      "suggestedIntegration": "成功结算页背景/主视觉层",
+      "knownGap": "透明 720x1280 页面画布；器物居中，不拉伸。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 57,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-32.png",
+          "game": "game/assets/v05/formal/b14/result-success-32.png",
+          "bytes": 2121,
+          "sha256": "c42eca9929e5e9604785a7dd5083363ee7f7ecc98803c6280895df7d0e92d71e"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 114,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-64.png",
+          "game": "game/assets/v05/formal/b14/result-success-64.png",
+          "bytes": 2239,
+          "sha256": "76d6f68f5bd86e12190b34f63f9ebb6f0f5234713767fc1afa1fdefff4caaccb"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 228,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-128.png",
+          "game": "game/assets/v05/formal/b14/result-success-128.png",
+          "bytes": 2446,
+          "sha256": "dcd74e494558563875d48a3d74adf55544707c0fef8f11ac65e93e3f5f886c24"
+        },
+        {
+          "size": "720x1280",
+          "width": 720,
+          "height": 1280,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-success-720x1280.png",
+          "game": "game/assets/v05/formal/b14/result-success-720x1280.png",
+          "bytes": 6105,
+          "sha256": "21bae7d1bd54e74bac168bc954e7e0419839f36dbfdb259f1af11680186b8dff"
+        }
+      ]
+    },
+    {
+      "id": "v05.result.fail",
+      "batch": "B14",
+      "slug": "result-fail",
+      "label": "失败结算插画",
+      "shape": "background",
+      "fallback": "bg_gameplay",
+      "sourceCell": 2,
+      "sourceBox": [
+        583,
+        103,
+        914,
+        745
+      ],
+      "derivation": "B14 cell 2 visible object",
+      "suggestedIntegration": "失败结算页背景/主视觉层",
+      "knownGap": "透明 720x1280 页面画布；冷炉与烟居中，不拉伸。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 57,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-32.png",
+          "game": "game/assets/v05/formal/b14/result-fail-32.png",
+          "bytes": 1738,
+          "sha256": "76826bb80f6562f6bf308d899ea4841db24933efa4067884d2dc3f61860b6553"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 114,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-64.png",
+          "game": "game/assets/v05/formal/b14/result-fail-64.png",
+          "bytes": 1844,
+          "sha256": "6772944ff8d9d2a5c2e9bca2c92b4283b027c57396f3862b03fdc43bf3f28535"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 228,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-128.png",
+          "game": "game/assets/v05/formal/b14/result-fail-128.png",
+          "bytes": 2046,
+          "sha256": "ef4a54850b194260c2d76cebd7dc3f4950d5f722a6308fbe896ee47ae7af8147"
+        },
+        {
+          "size": "720x1280",
+          "width": 720,
+          "height": 1280,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/result-fail-720x1280.png",
+          "game": "game/assets/v05/formal/b14/result-fail-720x1280.png",
+          "bytes": 5671,
+          "sha256": "94b3c9f653d5facd843c3abb619eafbbe769cbecf9995fce6c415a470b2cb09c"
+        }
+      ]
+    },
+    {
+      "id": "v05.tutorial.drag",
+      "batch": "B14",
+      "slug": "tutorial-drag",
+      "label": "拖动引导",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 3,
+      "sourceBox": [
+        1082,
+        103,
+        1413,
+        745
+      ],
+      "derivation": "B14 cell 3 visible object",
+      "suggestedIntegration": "首次战斗拖动引导",
+      "knownGap": "手指与轨迹提示。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 54,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-32.png",
+          "game": "game/assets/v05/formal/b14/tutorial-drag-32.png",
+          "bytes": 1422,
+          "sha256": "812faa812b9bdd7539a2f186188679bd4d3d782a92bc2f095daa42a13ed21128"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 108,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-64.png",
+          "game": "game/assets/v05/formal/b14/tutorial-drag-64.png",
+          "bytes": 3452,
+          "sha256": "387c2af1d3be7784d638570d3d28b9c78aaa28ab4d879fabebe8097b5250eca0"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 215,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-drag-128.png",
+          "game": "game/assets/v05/formal/b14/tutorial-drag-128.png",
+          "bytes": 9147,
+          "sha256": "23429319e164ab41cd2f2772a102e6ff956a5a04f441345a2627b68961e388d3"
+        }
+      ]
+    },
+    {
+      "id": "v05.tutorial.core",
+      "batch": "B14",
+      "slug": "tutorial-core",
+      "label": "击核引导",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 4,
+      "sourceBox": [
+        1581,
+        103,
+        1912,
+        745
+      ],
+      "derivation": "B14 cell 4 visible object",
+      "suggestedIntegration": "首次战斗击核引导",
+      "knownGap": "手指点击炉心星芒。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 57,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-32.png",
+          "game": "game/assets/v05/formal/b14/tutorial-core-32.png",
+          "bytes": 2751,
+          "sha256": "ddd5c24afabfccfc7c480124097d91fa78f7aa15791db6f9f1334de455730f7d"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 114,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-64.png",
+          "game": "game/assets/v05/formal/b14/tutorial-core-64.png",
+          "bytes": 7616,
+          "sha256": "8677115940e40e912561d8c9e8f082b429b429ed9a71d90072f4f2ba27f59764"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 227,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-core-128.png",
+          "game": "game/assets/v05/formal/b14/tutorial-core-128.png",
+          "bytes": 19348,
+          "sha256": "2fdd495699f11c91c7dd3522a7e3befacfa8c77f60070209d68026a464823399"
+        }
+      ]
+    },
+    {
+      "id": "v05.tutorial.cards",
+      "batch": "B14",
+      "slug": "tutorial-cards",
+      "label": "改炉引导",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 5,
+      "sourceBox": [
+        2080,
+        103,
+        2411,
+        745
+      ],
+      "derivation": "B14 cell 5 visible object",
+      "suggestedIntegration": "首次改炉引导",
+      "knownGap": "炉具替换箭头。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 50,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-32.png",
+          "game": "game/assets/v05/formal/b14/tutorial-cards-32.png",
+          "bytes": 1616,
+          "sha256": "931101b6364e53d5bd839819db12afd8de91b302ba5d62634f54950ea87b6311"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 99,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-64.png",
+          "game": "game/assets/v05/formal/b14/tutorial-cards-64.png",
+          "bytes": 3999,
+          "sha256": "faed000e0eb1f5da51ffba85da7832372a4fe33e022b4d766815de9a4642a874"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 198,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/tutorial-cards-128.png",
+          "game": "game/assets/v05/formal/b14/tutorial-cards-128.png",
+          "bytes": 10168,
+          "sha256": "db0a058b1c86ac2a7d15e85e6dbd733a9bdb05a532cd8d6373a4be99485f63cd"
+        }
+      ]
+    },
+    {
+      "id": "v05.layout.wall",
+      "batch": "B14",
+      "slug": "layout-wall",
+      "label": "墙布局缩略图",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 6,
+      "sourceBox": [
+        84,
+        951,
+        415,
+        1593
+      ],
+      "derivation": "B14 cell 6 visible object; largest connected room object, sheet artifacts removed",
+      "suggestedIntegration": "关卡选择/战斗预览",
+      "knownGap": "可见砖阵墙布局。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 56,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-32.png",
+          "game": "game/assets/v05/formal/b14/layout-wall-32.png",
+          "bytes": 2315,
+          "sha256": "df3e0092fc2bcacd522a68ed8b00b254039484c11a8ab74ad0e06dee9155fa96"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 111,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-64.png",
+          "game": "game/assets/v05/formal/b14/layout-wall-64.png",
+          "bytes": 6041,
+          "sha256": "48a9029f7be3acd4e9b202017eb96c49354f99bf0233c7003b1cb77f59fa84c9"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 222,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-wall-128.png",
+          "game": "game/assets/v05/formal/b14/layout-wall-128.png",
+          "bytes": 16061,
+          "sha256": "b9e744241f214a1c66615107fc562249e8e4e698d7f372a4b628849a92666709"
+        }
+      ]
+    },
+    {
+      "id": "v05.layout.gate",
+      "batch": "B14",
+      "slug": "layout-gate",
+      "label": "门布局缩略图",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 7,
+      "sourceBox": [
+        583,
+        951,
+        914,
+        1593
+      ],
+      "derivation": "B14 cell 7 visible object; largest connected room object, sheet artifacts removed",
+      "suggestedIntegration": "关卡选择/战斗预览",
+      "knownGap": "可见门洞砖阵。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 54,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-32.png",
+          "game": "game/assets/v05/formal/b14/layout-gate-32.png",
+          "bytes": 1807,
+          "sha256": "329000ef4990ebeb830047019c1c5b311a7b67fd9f8e96322f9f191981c6ccd8"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 108,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-64.png",
+          "game": "game/assets/v05/formal/b14/layout-gate-64.png",
+          "bytes": 4467,
+          "sha256": "9f18fa8bc271e5bf1e8f3c2ac3d4061ea504e6df1cd5e8dc87903e93154c4fb8"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 215,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-gate-128.png",
+          "game": "game/assets/v05/formal/b14/layout-gate-128.png",
+          "bytes": 11554,
+          "sha256": "5c33b06ab87e1828ef41eacae6d59eb65c813d280120a4b58e11afe2282de1c2"
+        }
+      ]
+    },
+    {
+      "id": "v05.layout.spiral",
+      "batch": "B14",
+      "slug": "layout-spiral",
+      "label": "旋布局缩略图",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 8,
+      "sourceBox": [
+        1082,
+        951,
+        1413,
+        1593
+      ],
+      "derivation": "B14 cell 8 visible object; largest connected room object, sheet artifacts removed",
+      "suggestedIntegration": "关卡选择/战斗预览",
+      "knownGap": "可见圆形旋涡砖阵。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 54,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-32.png",
+          "game": "game/assets/v05/formal/b14/layout-spiral-32.png",
+          "bytes": 3348,
+          "sha256": "85dada434d72138b4744cec23eeef353e4754a59db0c3433ae0fd1464ed8ed4d"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 107,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-64.png",
+          "game": "game/assets/v05/formal/b14/layout-spiral-64.png",
+          "bytes": 9190,
+          "sha256": "deb1485348c13260c7b942258d20637a5a37e7242020bc838ac54ec95c70da5c"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 214,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/layout-spiral-128.png",
+          "game": "game/assets/v05/formal/b14/layout-spiral-128.png",
+          "bytes": 23867,
+          "sha256": "929688b585d0c3c6c74e1e5619c71990914c236ec8d12c2fc594056a1294a7b3"
+        }
+      ]
+    },
+    {
+      "id": "v05.banner.chapter",
+      "batch": "B14",
+      "slug": "banner-chapter",
+      "label": "章节横幅",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 9,
+      "sourceBox": [
+        1581,
+        951,
+        1912,
+        1593
+      ],
+      "derivation": "B14 cell 9 visible object; upper/lower banner",
+      "suggestedIntegration": "章节过场页头",
+      "knownGap": "第9格上半横幅；与第10格原提示对象分离。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 20,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-32.png",
+          "game": "game/assets/v05/formal/b14/banner-chapter-32.png",
+          "bytes": 769,
+          "sha256": "9c7a60e4ad537d5efd61e98badd77bf7155201bafd25087360d85547eb5028bb"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 40,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-64.png",
+          "game": "game/assets/v05/formal/b14/banner-chapter-64.png",
+          "bytes": 2045,
+          "sha256": "7bae192b5a3dfcf8afa109fedf8f948c2e84bb9f438e73528a5646ae383c9d59"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 79,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-chapter-128.png",
+          "game": "game/assets/v05/formal/b14/banner-chapter-128.png",
+          "bytes": 5363,
+          "sha256": "29c4aaf71c9e45fa3167d3d1ab3611ca319d3121471cfd838a6e402908826fe1"
+        }
+      ]
+    },
+    {
+      "id": "v05.banner.lamps",
+      "batch": "B14",
+      "slug": "banner-lamps",
+      "label": "灯市横幅",
+      "shape": "wide",
+      "fallback": "panel_frame",
+      "sourceCell": 9,
+      "sourceBox": [
+        1581,
+        951,
+        1912,
+        1593
+      ],
+      "derivation": "B14 cell 9 visible object; upper/lower banner",
+      "suggestedIntegration": "灯市街过场页头",
+      "knownGap": "第9格下半横幅；样张将两张横幅合并在一格。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 26,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-32.png",
+          "game": "game/assets/v05/formal/b14/banner-lamps-32.png",
+          "bytes": 1499,
+          "sha256": "5d82480f30d77d1ab2db221b76259d01c35030203907d40b41272377689b5e3b"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 52,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-64.png",
+          "game": "game/assets/v05/formal/b14/banner-lamps-64.png",
+          "bytes": 4156,
+          "sha256": "4ee4fcceeb9e483e4793c81b6e545a8207d73059fcc55982d528730e9c0c4037"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 105,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b14/banner-lamps-128.png",
+          "game": "game/assets/v05/formal/b14/banner-lamps-128.png",
+          "bytes": 10411,
+          "sha256": "6e67f2dec62aa4465f1ca62f20173dce6568bcdf533673e5b45fe3a49d9a1c1d"
+        }
+      ]
+    }
+  ],
+  "mappingCalibration": "Visible object is authoritative over prompt labels; composites split only where separately useful."
+}

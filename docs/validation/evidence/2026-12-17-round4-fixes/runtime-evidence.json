@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-12-16T17:25:59.309Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-ancient-temple-card": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\01-ancient-temple-card.png",
+    "02-choice-four-cards": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\02-choice-four-cards.png",
+    "03-chest-reward-popup-new": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\03-chest-reward-popup-new.png",
+    "04-chest-reward-popup-duplicate": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\04-chest-reward-popup-duplicate.png",
+    "05-codex-locked-sets": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\05-codex-locked-sets.png",
+    "06-inventory-paddle-icons": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\06-inventory-paddle-icons.png",
+    "07-battle-default-ball": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\07-battle-default-ball.png",
+    "08-battle-hot-undying-skin": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\08-battle-hot-undying-skin.png",
+    "09-battle-paddle-paddle-old-wood": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\09-battle-paddle-paddle-old-wood.png",
+    "09-battle-paddle-paddle-hear-fire": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\09-battle-paddle-paddle-hear-fire.png",
+    "09-battle-paddle-paddle-iron": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\09-battle-paddle-paddle-iron.png",
+    "09-battle-paddle-paddle-heart": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\09-battle-paddle-paddle-heart.png",
+    "10-battle-time-drop": "docs\\validation\\evidence\\2026-12-17-round4-fixes\\10-battle-time-drop.png"
+  },
+  "records": [
+    {
+      "name": "sceneCardTexts",
+      "value": [
+        "场景总分 0/500",
+        "古寺",
+        "让古寺的钟声重新响起来",
+        "场景总分 0/500",
+        "场景总分 0/500",
+        "场景总分 0/500",
+        "场景总分 0/500"
+      ]
+    },
+    {
+      "name": "choiceFourCards",
+      "value": {
+        "offeredCardIds": [
+          "heat-boost",
+          "change-water",
+          "ask-help",
+          "seal-furnace"
+        ],
+        "cards": [
+          {
+            "y": 196,
+            "active": true,
+            "icon": {
+              "asset": "asset:v05.card.tiantan",
+              "size": 48
+            },
+            "labels": [
+              {
+                "text": "炉热获取 +30%",
+                "fontSize": 24,
+                "x": 54,
+                "y": 29,
+                "w": 460,
+                "h": 32
+              },
+              {
+                "text": "击砖、命中核心、正中接球所得炉热 ×1.3｜球速 +5%",
+                "fontSize": 17,
+                "x": 54,
+                "y": -20,
+                "w": 460,
+                "h": 32
+              }
+            ]
+          },
+          {
+            "y": 64,
+            "active": true,
+            "icon": {
+              "asset": "asset:v05.card.huanshui",
+              "size": 48
+            },
+            "labels": [
+              {
+                "text": "威力 +1",
+                "fontSize": 24,
+                "x": 54,
+                "y": 29,
+                "w": 460,
+                "h": 32
+              },
+              {
+                "text": "击碎一块砖时溅射最近另一块砖 1 点伤害｜选后 1.5 秒砖阵几乎隐去（仅视觉）",
+                "fontSize": 17,
+                "x": 54,
+                "y": -20,
+                "w": 460,
+                "h": 56
+              }
+            ]
+          },
+          {
+            "y": -68,
+            "active": true,
+            "icon": {
+              "asset": "asset:v05.card.qingbangshou",
+              "size": 48
+            },
+            "labels": [
+              {
+                "text": "球数 +1 · 连击窗口 +1 秒",
+                "fontSize": 24,
+                "x": 54,
+                "y": 29,
+                "w": 460,
+                "h": 32
+              },
+              {
+                "text": "立刻多 1 颗球；连击窗口 +1 秒｜球速 +5%；挡板宽度 -10%",
+                "fontSize": 17,
+                "x": 54,
+                "y": -20,
+                "w": 460,
+                "h": 32
+              }
+            ]
+          },
+          {
+            "y": -200,
+            "active": true,
+            "icon": {
+              "asset": "asset:v05.card.fenglu",
+              "size": 48
+            },
+            "labels": [
+              {
+                "text": "挡板长度 +20%",
+                "fontSize": 24,
+                "x": 54,
+                "y": 29,
+                "w": 460,
+                "h": 32
+              },
+              {
+                "text": "挡板宽度 ×1.2 到终局｜连击倍率上限 -1 档",
+                "fontSize": 17,
+                "x": 54,
+                "y": -20,
+                "w": 460,
+                "h": 32
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "chestPopupNew",
+      "value": {
+        "active": true,
+        "cardY": 10,
+        "icon": "asset:v05.paddle.fire-listener",
+        "labels": [
+          "宝箱开启",
+          "听火挡板",
+          "稀有",
+          "完美挡板命中时连击窗口 +0.5 秒。",
+          "获得新道具",
+          "收下"
+        ]
+      }
+    },
+    {
+      "name": "chestPopupVisual",
+      "value": [
+        "宝箱开启",
+        "获得新道具"
+      ]
+    },
+    {
+      "name": "chestPopupAfterConfirm",
+      "value": false
+    },
+    {
+      "name": "chestPopupDuplicateLabels",
+      "value": [
+        "碎片 11",
+        "普通45% · 精良30% · 稀有18% · 史诗6% · 神话1%\n5 箱保底史诗或更好 · 15 箱保底神话 · 重复转化碎片",
+        "宝箱开启",
+        "重复道具 · 转化为碎片 +8"
+      ]
+    },
+    {
+      "name": "codexLockedBefore",
+      "value": {
+        "tab": "sets",
+        "selectedSkin": "default",
+        "saveSkin": "default",
+        "rows": [
+          {
+            "bg": "v05.ui.user.homepage-v3.ticket.locked",
+            "disabled": true,
+            "hasPointer": true,
+            "labels": [
+              {
+                "text": "上元灯器  0/3",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "未解锁 · 奖励：挡板皮肤·余火纹",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "还差：灯钩、灯架、灯罩托",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              }
+            ]
+          },
+          {
+            "bg": "v05.ui.user.homepage-v3.ticket.locked",
+            "disabled": true,
+            "hasPointer": true,
+            "labels": [
+              {
+                "text": "流金器坯  0/4",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "未解锁 · 奖励：余火球拖尾·流金",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "还差：灯钩、灯架、灯罩托、犁铧",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              }
+            ]
+          },
+          {
+            "bg": "v05.ui.user.homepage-v3.ticket.locked",
+            "disabled": true,
+            "hasPointer": true,
+            "labels": [
+              {
+                "text": "不熄炉心  0/5",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "未解锁 · 奖励：炼器核心特效·不熄炉心",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              },
+              {
+                "text": "还差：灯钩、灯架、灯罩托、犁铧、小铜钟",
+                "color": [
+                  94,
+                  90,
+                  88
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "codexLockedAfterTap",
+      "value": {
+        "tab": "sets",
+        "selectedSkin": "default",
+        "saveSkin": "default",
+        "selectLockedResult": false
+      }
+    },
+    {
+      "name": "inventoryPaddleIcons",
+      "value": [
+        {
+          "asset": "v05.paddle.wooden-tongs",
+          "w": 46,
+          "h": 46
+        },
+        {
+          "asset": "v05.paddle.skin.ember-rune",
+          "w": 46,
+          "h": 46
+        },
+        {
+          "asset": "v05.paddle.fire-listener",
+          "w": 46,
+          "h": 46
+        },
+        {
+          "asset": "v05.paddle.ember-rune",
+          "w": 46,
+          "h": 46
+        },
+        {
+          "asset": "v05.paddle.skin.undying-heart",
+          "w": 46,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "name": "battleDefaultBall",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "balls": 1,
+        "ballItemId": null,
+        "hot": false,
+        "trailCount": 0,
+        "maxTrail": 0,
+        "skins": []
+      }
+    },
+    {
+      "name": "ballSkinTiers",
+      "value": [
+        {
+          "ballItemId": "ball-clean-stone",
+          "tier": 1,
+          "maxTrail": 3,
+          "frame": "",
+          "size": 26
+        },
+        {
+          "ballItemId": "ball-warm-copper",
+          "tier": 2,
+          "maxTrail": 6,
+          "frame": "",
+          "size": 24
+        },
+        {
+          "ballItemId": "ball-liquid-gold",
+          "tier": 3,
+          "maxTrail": 9,
+          "frame": "",
+          "size": 34
+        },
+        {
+          "ballItemId": "ball-starfire",
+          "tier": 4,
+          "maxTrail": 12,
+          "frame": "",
+          "size": 36
+        },
+        {
+          "ballItemId": "ball-echo",
+          "tier": 4,
+          "maxTrail": 12,
+          "frame": "",
+          "size": 38
+        },
+        {
+          "ballItemId": "ball-undying",
+          "tier": 5,
+          "maxTrail": 10,
+          "frame": "",
+          "size": 24
+        }
+      ]
+    },
+    {
+      "name": "battleHotUndyingSkin",
+      "value": {
+        "screen": "Round",
+        "state": "Playing",
+        "balls": 1,
+        "ballItemId": "ball-undying",
+        "hot": true,
+        "trailCount": 1,
+        "maxTrail": 16,
+        "skins": [
+          {
+            "frame": "",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      }
+    },
+    {
+      "name": "paddleSkinTiers",
+      "value": [
+        {
+          "paddleItemId": null,
+          "expectedTier": 0,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": -1,
+          "a02FrameIndex": 1,
+          "tier": 0
+        },
+        {
+          "paddleItemId": "paddle-old-wood",
+          "expectedTier": 1,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": -1,
+          "a02FrameIndex": 0,
+          "tier": 1
+        },
+        {
+          "paddleItemId": "paddle-ember-pattern",
+          "expectedTier": 2,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": 0,
+          "a02FrameIndex": -1,
+          "tier": 2
+        },
+        {
+          "paddleItemId": "paddle-hear-fire",
+          "expectedTier": 3,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": 3,
+          "a02FrameIndex": -1,
+          "tier": 3
+        },
+        {
+          "paddleItemId": "paddle-iron",
+          "expectedTier": 4,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": 4,
+          "a02FrameIndex": -1,
+          "tier": 4
+        },
+        {
+          "paddleItemId": "paddle-heart",
+          "expectedTier": 5,
+          "paddleWidth": 140,
+          "spriteWidth": 179.2,
+          "spriteHeight": 89.6,
+          "a03FrameIndex": 2,
+          "a02FrameIndex": -1,
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "name": "timeDrop",
+      "value": {
+        "beforeLimitMs": 245000,
+        "afterLimitMs": 255000,
+        "beforeRemainingMs": 245000,
+        "afterRemainingMs": 255000,
+        "deltaLimitMs": 10000,
+        "deltaRemainingMs": 10000
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

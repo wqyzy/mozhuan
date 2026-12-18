@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "A08",
+  "name": "回弹砖",
+  "seed": 20261210,
+  "nativeSize": [
+    48,
+    24
+  ],
+  "frameSize": [
+    96,
+    48
+  ],
+  "columns": 4,
+  "rows": 1,
+  "frameCount": 4,
+  "sheet": "A08/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "待机_A",
+      "durationMs": 120,
+      "file": "A08/frames/frame_00_待机_A.png",
+      "rect": [
+        0,
+        0,
+        96,
+        48
+      ],
+      "seed": 20261210
+    },
+    {
+      "index": 1,
+      "label": "待机_B",
+      "durationMs": 120,
+      "file": "A08/frames/frame_01_待机_B.png",
+      "rect": [
+        96,
+        0,
+        96,
+        48
+      ],
+      "seed": 20262219
+    },
+    {
+      "index": 2,
+      "label": "待机_C",
+      "durationMs": 120,
+      "file": "A08/frames/frame_02_待机_C.png",
+      "rect": [
+        192,
+        0,
+        96,
+        48
+      ],
+      "seed": 20263228
+    },
+    {
+      "index": 3,
+      "label": "命中",
+      "durationMs": 120,
+      "file": "A08/frames/frame_03_命中.png",
+      "rect": [
+        288,
+        0,
+        96,
+        48
+      ],
+      "seed": 20264237
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

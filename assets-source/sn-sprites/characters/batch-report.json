@@ -1,0 +1,86 @@
+[
+  {
+    "size": [
+      48,
+      48
+    ],
+    "opaquePixels": 1077,
+    "semiTransparentPixels": 0,
+    "colorCount": 58,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-期待",
+    "file": "assets-source\\sn-sprites\\characters\\cui-期待-48.png",
+    "passed": true
+  },
+  {
+    "size": [
+      56,
+      56
+    ],
+    "opaquePixels": 1475,
+    "semiTransparentPixels": 0,
+    "colorCount": 59,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-期待",
+    "file": "assets-source\\sn-sprites\\characters\\cui-期待-56.png",
+    "passed": true
+  },
+  {
+    "size": [
+      128,
+      128
+    ],
+    "opaquePixels": 7660,
+    "semiTransparentPixels": 0,
+    "colorCount": 62,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-期待",
+    "file": "assets-source\\sn-sprites\\characters\\cui-期待-128.png",
+    "passed": true
+  },
+  {
+    "size": [
+      48,
+      48
+    ],
+    "opaquePixels": 1110,
+    "semiTransparentPixels": 0,
+    "colorCount": 59,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-满意",
+    "file": "assets-source\\sn-sprites\\characters\\cui-满意-48.png",
+    "passed": true
+  },
+  {
+    "size": [
+      56,
+      56
+    ],
+    "opaquePixels": 1524,
+    "semiTransparentPixels": 0,
+    "colorCount": 57,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-满意",
+    "file": "assets-source\\sn-sprites\\characters\\cui-满意-56.png",
+    "passed": true
+  },
+  {
+    "size": [
+      128,
+      128
+    ],
+    "opaquePixels": 7891,
+    "semiTransparentPixels": 0,
+    "colorCount": 62,
+    "outOfPaletteColorCount": 0,
+    "problems": [],
+    "name": "cui-满意",
+    "file": "assets-source\\sn-sprites\\characters\\cui-满意-128.png",
+    "passed": true
+  }
+]

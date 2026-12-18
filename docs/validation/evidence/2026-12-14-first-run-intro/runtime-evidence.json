@@ -1,0 +1,303 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "actions": [
+    {
+      "name": "new-save-intro-scene-0",
+      "pass": true,
+      "state": {
+        "screen": "Intro",
+        "save": {
+          "introSeen": false,
+          "coins": 0
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续"
+        ],
+        "buttons": [
+          {
+            "label": "点击继续",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\01-intro-scene-0.png"
+    },
+    {
+      "name": "intro-scene-1",
+      "pass": true,
+      "state": {
+        "screen": "Intro",
+        "save": {
+          "introSeen": false,
+          "coins": 0
+        },
+        "labels": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。",
+          "点击继续"
+        ],
+        "buttons": [
+          {
+            "label": "点击继续",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\02-intro-scene-1.png"
+    },
+    {
+      "name": "intro-scene-2",
+      "pass": true,
+      "state": {
+        "screen": "Intro",
+        "save": {
+          "introSeen": false,
+          "coins": 0
+        },
+        "labels": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\03-intro-scene-2.png"
+    },
+    {
+      "name": "intro-complete-enters-hub",
+      "pass": true,
+      "state": {
+        "screen": "SceneHub",
+        "save": {
+          "introSeen": true,
+          "coins": 0
+        },
+        "labels": [
+          "炉火不熄",
+          "炉钱",
+          "0",
+          "碎片",
+          "0",
+          "灯市街",
+          "上元前让灯市街重新亮起来",
+          "已完成 0/5",
+          "场景总分 0/500",
+          "未解锁",
+          "完成前一处场景后开启",
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "buttons": [
+          {
+            "label": "查看场景订单",
+            "x": 0,
+            "y": -314,
+            "width": 560,
+            "height": 96
+          },
+          {
+            "label": "重玩纪录",
+            "x": -165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "场景宝箱",
+            "x": 165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "炉具铺",
+            "x": -243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "图鉴",
+            "x": -81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "纪录",
+            "x": 81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "设置",
+            "x": 243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\04-after-intro-scene-hub.png"
+    },
+    {
+      "name": "returning-player-home",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "save": {
+          "introSeen": true,
+          "coins": 123
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\05-returning-player-home.png"
+    },
+    {
+      "name": "reset-save-requires-intro",
+      "pass": true,
+      "state": {
+        "screen": "Intro",
+        "save": {
+          "introSeen": false,
+          "coins": 0
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续"
+        ],
+        "buttons": [
+          {
+            "label": "点击继续",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-first-run-intro\\pages\\06-reset-save-intro.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

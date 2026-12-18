@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "window_id": 4,
+  "client": "DeepSeek",
+  "probe": {
+    "automation": false,
+    "audit": false,
+    "ttAutomation": false
+  }
+}

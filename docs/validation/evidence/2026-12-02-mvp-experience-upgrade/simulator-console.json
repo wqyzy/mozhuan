@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "column": 5973,
+      "level": "info",
+      "line": 1,
+      "messageText": "[TMG] use engine:  helium",
+      "stackTrace": "    at <anonymous> (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:5973)\n    at <anonymous> (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:1625635)\n    at 2 (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:1632943)",
+      "type": "info",
+      "url": "http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210791)\n    at ve (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210188)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210791)\n    at ve (blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c:1:210188)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7044/b0ae9523-d789-402d-a649-eb5e7d6c656c"
+    },
+    {
+      "column": 83,
+      "level": "info",
+      "line": 3041,
+      "messageText": "{\"language\":\"zh_CN\",\"version\":\"6.6.3\",\"brand\":\"iPhone\",\"fontSizeSetting\":\"16\",\"platform\":\"devtools\"} …",
+      "stackTrace": "    at 30../util/index.js (web-adapter.js:3041:83)\n    at u (web-adapter.js:12:23)\n    at eval (web-adapter.js:13:23)",
+      "type": "log",
+      "url": "web-adapter.js"
+    },
+    {
+      "column": 652703,
+      "level": "info",
+      "line": 1,
+      "messageText": "LoadScene db://assets/main.scene: 18.465087890625 ms",
+      "stackTrace": "    at eval (cocos-js/cc.js:1:652703)",
+      "type": "timeEnd",
+      "url": "cocos-js/cc.js"
+    }
+  ]
+}

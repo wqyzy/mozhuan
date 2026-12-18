@@ -1,0 +1,37 @@
+[
+  {
+    "dimension": "d1",
+    "mode": "supplement",
+    "claims": 14,
+    "sources": 25,
+    "key_findings": 5
+  },
+  {
+    "dimension": "d2",
+    "mode": "supplement",
+    "claims": 30,
+    "sources": 31,
+    "key_findings": 6
+  },
+  {
+    "dimension": "d3",
+    "mode": "supplement",
+    "claims": 19,
+    "sources": 26,
+    "key_findings": 7
+  },
+  {
+    "dimension": "d4",
+    "mode": "supplement",
+    "claims": 27,
+    "sources": 36,
+    "key_findings": 6
+  },
+  {
+    "dimension": "d5",
+    "mode": "supplement",
+    "claims": 24,
+    "sources": 33,
+    "key_findings": 5
+  }
+]

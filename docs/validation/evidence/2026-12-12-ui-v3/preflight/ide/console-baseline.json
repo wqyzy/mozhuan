@@ -1,0 +1,2982 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b09-scene-wares/kettle-hook-128/texture (Bundle resources doesn't contain v0.5/formal/b09-scene-wares/kettle-hook-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b09-scene-wares/cable-ring-128/texture (Bundle resources doesn't contain v0.5/formal/b09-scene-wares/cable-ring-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b09-scene-wares/anchor-chain-128/texture (Bundle resources doesn't contain v0.5/formal/b09-scene-wares/anchor-chain-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b09-scene-wares/anchor-hook-128/texture (Bundle resources doesn't contain v0.5/formal/b09-scene-wares/anchor-hook-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/wares/scene-order-tea-lift/texture (Bundle resources doesn't contain v0.5/formal/wares/scene-order-tea-lift/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b09-scene-wares/ware-blank-128/texture (Bundle resources doesn't contain v0.5/formal/b09-scene-wares/ware-blank-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/cui-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/cui-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/apprentice-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/apprentice-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/monastery-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/monastery-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/alu-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/alu-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/tongbo-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/tongbo-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/weaver-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/weaver-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/lao-kan-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/lao-kan-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/ding-jiu-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/ding-jiu-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/su-er-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/su-er-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b10-characters/liu-xianzi-128/texture (Bundle resources doesn't contain v0.5/formal/b10-characters/liu-xianzi-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b07-wares-tools/tool-fengxiang-128/texture (Bundle resources doesn't contain v0.5/formal/b07-wares-tools/tool-fengxiang-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b07-wares-tools/tool-cuojinzhan-128/texture (Bundle resources doesn't contain v0.5/formal/b07-wares-tools/tool-cuojinzhan-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b07-wares-tools/tool-guanmo-128/texture (Bundle resources doesn't contain v0.5/formal/b07-wares-tools/tool-guanmo-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b07-wares-tools/tool-fenguangchui-128/texture (Bundle resources doesn't contain v0.5/formal/b07-wares-tools/tool-fenguangchui-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b07-wares-tools/core-furnace-128/texture (Bundle resources doesn't contain v0.5/formal/b07-wares-tools/core-furnace-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/ball-ember-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/ball-ember-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/paddle-tongs-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/paddle-tongs-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/brick-normal-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/brick-normal-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/brick-heavy-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/brick-heavy-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/brick-eye-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/brick-eye-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/brick-rebound-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/brick-rebound-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/brick-shield-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/brick-shield-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/core-furnace-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/core-furnace-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-wide-normal/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-wide-normal/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-tall-normal/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-tall-normal/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-wide-selected/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-wide-selected/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-tall-selected/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-tall-selected/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-wide-locked/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-wide-locked/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/ui/art-001_ticket-tall-locked/texture (Bundle resources doesn't contain v0.5/formal/ui/art-001_ticket-tall-locked/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/boss-bell-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/boss-bell-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/core-furnace-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/core-furnace-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/boss-shield-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/boss-shield-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/boss-bell-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/boss-bell-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/core-furnace-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/core-furnace-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/formal/b12-combat/boss-shield-128/texture (Bundle resources doesn't contain v0.5/formal/b12-combat/boss-shield-128/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A01/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A01/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A02/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A02/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A03/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A03/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A04/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A04/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A05/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A05/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A06/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A06/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A07/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A07/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A08/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A08/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A09/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A09/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A10/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A10/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/A11/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/A11/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B01/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B01/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B02/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B02/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B03/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B03/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B04/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B04/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B05/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B05/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B06/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B06/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: v0.5/core/B07/sprite-sheet/texture (Bundle resources doesn't contain v0.5/core/B07/sprite-sheet/texture)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 55,
+      "level": "info",
+      "line": 4472,
+      "messageText": "[FurnaceFire] P0 assets ready; failures=266",
+      "stackTrace": "    at eval (assets/main/index.js:4472:55)\n    at r (src/chunks/bundle.js:9:44)\n    at u (src/chunks/bundle.js:84:44)",
+      "type": "log",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 0,
+      "level": "warning",
+      "line": 0,
+      "messageText": " 编译警告 es6转换es5会忽略大于500kb的文件，文件路径：cocos-js\\cc.js",
+      "type": "warning"
+    },
+    {
+      "column": 5973,
+      "level": "info",
+      "line": 1,
+      "messageText": "[TMG] use engine:  helium",
+      "stackTrace": "    at <anonymous> (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:5973)\n    at <anonymous> (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:1625635)\n    at 2 (http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js:1:1632943)",
+      "type": "info",
+      "url": "http://127.0.0.1:7044/core/4.33.0.1/tmg-core.js"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210791)\n    at ve (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210188)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210806)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210791)\n    at ve (blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704:1:210188)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7044/25846a5d-3b0a-47ec-846a-802ccb945704"
+    },
+    {
+      "column": 83,
+      "level": "info",
+      "line": 3041,
+      "messageText": "{\"language\":\"zh_CN\",\"version\":\"6.6.3\",\"brand\":\"iPhone\",\"fontSizeSetting\":\"16\",\"platform\":\"devtools\"} …",
+      "stackTrace": "    at 30../util/index.js (web-adapter.js:3041:83)\n    at u (web-adapter.js:12:23)\n    at eval (web-adapter.js:13:23)",
+      "type": "log",
+      "url": "web-adapter.js"
+    },
+    {
+      "column": 652703,
+      "level": "info",
+      "line": 1,
+      "messageText": "LoadScene db://assets/main.scene: 17.345947265625 ms",
+      "stackTrace": "    at eval (cocos-js/cc.js:1:652703)",
+      "type": "timeEnd",
+      "url": "cocos-js/cc.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/backgrounds/art-005-shop-720x1280 (Bundle v05 doesn't contain formal/backgrounds/art-005-shop-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: backgrounds/d02-720x1280 (Bundle v05 doesn't contain backgrounds/d02-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/backgrounds/art-005-shop-720x1280 (Bundle v05 doesn't contain formal/backgrounds/art-005-shop-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/backgrounds/art-005-shop-720x1280 (Bundle v05 doesn't contain formal/backgrounds/art-005-shop-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: backgrounds/d03-shop-720x1280 (Bundle v05 doesn't contain backgrounds/d03-shop-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/backgrounds/art-006-battle-720x1280 (Bundle v05 doesn't contain formal/backgrounds/art-006-battle-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c01 (Bundle v05 doesn't contain ui/c01)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-main-128h (Bundle v05 doesn't contain formal/b02/panel-main-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c02-normal (Bundle v05 doesn't contain ui/c02-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c02-pressed (Bundle v05 doesn't contain ui/c02-pressed)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c02-disabled (Bundle v05 doesn't contain ui/c02-disabled)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-primary-normal-128h (Bundle v05 doesn't contain formal/b03/button-primary-normal-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-primary-pressed-128h (Bundle v05 doesn't contain formal/b03/button-primary-pressed-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-primary-disabled-128h (Bundle v05 doesn't contain formal/b03/button-primary-disabled-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-secondary-normal-128h (Bundle v05 doesn't contain formal/b03/button-secondary-normal-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-secondary-pressed-128h (Bundle v05 doesn't contain formal/b03/button-secondary-pressed-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-secondary-disabled-128h (Bundle v05 doesn't contain formal/b03/button-secondary-disabled-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-ghost-128h (Bundle v05 doesn't contain formal/b03/button-ghost-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c02-ghost-pressed (Bundle v05 doesn't contain ui/c02-ghost-pressed)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c02-ghost-disabled (Bundle v05 doesn't contain ui/c02-ghost-disabled)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c03 (Bundle v05 doesn't contain ui/c03)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c04-core-progress (Bundle v05 doesn't contain ui/c04-core-progress)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-fire-128 (Bundle v05 doesn't contain formal/icons-b04/icon-fire-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-coin-128 (Bundle v05 doesn't contain formal/icons-b04/icon-coin-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-settings-128 (Bundle v05 doesn't contain formal/icons-b04/icon-settings-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-codex-128 (Bundle v05 doesn't contain formal/icons-b04/icon-codex-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-furnace-128 (Bundle v05 doesn't contain formal/icons-b04/icon-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-share-128 (Bundle v05 doesn't contain formal/icons-b04/icon-share-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-back-128 (Bundle v05 doesn't contain formal/icons-b04/icon-back-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-calendar-128 (Bundle v05 doesn't contain formal/icons-b04/icon-calendar-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-record-128 (Bundle v05 doesn't contain formal/icons-b04/icon-record-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-map-128 (Bundle v05 doesn't contain formal/icons-b04/icon-map-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/icons-b04/icon-chest-128 (Bundle v05 doesn't contain formal/icons-b04/icon-chest-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/badge-normal-128 (Bundle v05 doesn't contain formal/badges-b05/badge-normal-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/badge-fine-128 (Bundle v05 doesn't contain formal/badges-b05/badge-fine-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/badge-rare-128 (Bundle v05 doesn't contain formal/badges-b05/badge-rare-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/badge-epic-128 (Bundle v05 doesn't contain formal/badges-b05/badge-epic-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/badge-mythic-128 (Bundle v05 doesn't contain formal/badges-b05/badge-mythic-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/stars-standard-128 (Bundle v05 doesn't contain formal/badges-b05/stars-standard-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/stars-premium-128 (Bundle v05 doesn't contain formal/badges-b05/stars-premium-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/star-standard-filled-128 (Bundle v05 doesn't contain formal/badges-b05/star-standard-filled-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/star-standard-empty-128 (Bundle v05 doesn't contain formal/badges-b05/star-standard-empty-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/star-premium-filled-128 (Bundle v05 doesn't contain formal/badges-b05/star-premium-filled-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/star-premium-empty-128 (Bundle v05 doesn't contain formal/badges-b05/star-premium-empty-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/status-locked-128 (Bundle v05 doesn't contain formal/badges-b05/status-locked-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/status-complete-128 (Bundle v05 doesn't contain formal/badges-b05/status-complete-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/badges-b05/nameplate-128 (Bundle v05 doesn't contain formal/badges-b05/nameplate-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-1 (Bundle v05 doesn't contain ui/c05-order-tier-1)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-2 (Bundle v05 doesn't contain ui/c05-order-tier-2)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-3 (Bundle v05 doesn't contain ui/c05-order-tier-3)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/shop-interior-720x1280 (Bundle v05 doesn't contain formal/b01/shop-interior-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/town-atlas-720x1280 (Bundle v05 doesn't contain formal/b01/town-atlas-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/lantern-street-day-720x1280 (Bundle v05 doesn't contain formal/b01/lantern-street-day-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/ancient-temple-720x1280 (Bundle v05 doesn't contain formal/b01/ancient-temple-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/farmstead-720x1280 (Bundle v05 doesn't contain formal/b01/farmstead-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/lantern-street-night-720x1280 (Bundle v05 doesn't contain formal/b01/lantern-street-night-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/embroidery-workshop-720x1280 (Bundle v05 doesn't contain formal/b01/embroidery-workshop-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/ferry-crossing-720x1280 (Bundle v05 doesn't contain formal/b01/ferry-crossing-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/chapter-transition-720x1280 (Bundle v05 doesn't contain formal/b01/chapter-transition-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-main-720w (Bundle v05 doesn't contain formal/b02/panel-main-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-card-720w (Bundle v05 doesn't contain formal/b02/panel-card-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/ticket-tall-720w (Bundle v05 doesn't contain formal/b02/ticket-tall-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/ticket-wide-720w (Bundle v05 doesn't contain formal/b02/ticket-wide-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-combat-hud-720w (Bundle v05 doesn't contain formal/b02/panel-combat-hud-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-dialog-720w (Bundle v05 doesn't contain formal/b02/panel-dialog-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-codex-720w (Bundle v05 doesn't contain formal/b02/panel-codex-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-reward-720w (Bundle v05 doesn't contain formal/b02/panel-reward-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-inventory-720w (Bundle v05 doesn't contain formal/b02/panel-inventory-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b02/panel-pause-720w (Bundle v05 doesn't contain formal/b02/panel-pause-720w)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-primary-normal-128h (Bundle v05 doesn't contain formal/b03/button-primary-normal-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-secondary-normal-128h (Bundle v05 doesn't contain formal/b03/button-secondary-normal-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-selected-128h (Bundle v05 doesn't contain formal/b03/button-selected-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-arrow-left-128h (Bundle v05 doesn't contain formal/b03/button-arrow-left-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b03/button-arrow-right-128h (Bundle v05 doesn't contain formal/b03/button-arrow-right-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-heat-128h (Bundle v05 doesn't contain formal/b06/hud-heat-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-core-hp-128h (Bundle v05 doesn't contain formal/b06/hud-core-hp-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-scene-progress-128h (Bundle v05 doesn't contain formal/b06/hud-scene-progress-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-chest-threshold-128h (Bundle v05 doesn't contain formal/b06/hud-chest-threshold-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-combo-128h (Bundle v05 doesn't contain formal/b06/hud-combo-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-timer-128h (Bundle v05 doesn't contain formal/b06/hud-timer-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-shield-128h (Bundle v05 doesn't contain formal/b06/hud-shield-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-overdrive-128h (Bundle v05 doesn't contain formal/b06/hud-overdrive-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-notification-128h (Bundle v05 doesn't contain formal/b06/hud-notification-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b06/hud-tutorial-128h (Bundle v05 doesn't contain formal/b06/hud-tutorial-128h)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-lantern-street-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-lantern-street-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-ancient-temple-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-ancient-temple-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-farmstead-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-farmstead-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-embroidery-workshop-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-embroidery-workshop-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-ferry-crossing-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-ferry-crossing-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/card-coal-128 (Bundle v05 doesn't contain formal/b11/card-coal-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/card-water-128 (Bundle v05 doesn't contain formal/b11/card-water-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/card-seal-128 (Bundle v05 doesn't contain formal/b11/card-seal-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/card-helper-128 (Bundle v05 doesn't contain formal/b11/card-helper-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/drop-multiball-128 (Bundle v05 doesn't contain formal/b11/drop-multiball-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/drop-delay-128 (Bundle v05 doesn't contain formal/b11/drop-delay-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/drop-shield-128 (Bundle v05 doesn't contain formal/b11/drop-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/drop-wide-128 (Bundle v05 doesn't contain formal/b11/drop-wide-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-ember-group-128 (Bundle v05 doesn't contain formal/b11/item-ember-group-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-ember-core-128 (Bundle v05 doesn't contain formal/b11/item-ember-core-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-ember-sparks-128 (Bundle v05 doesn't contain formal/b11/item-ember-sparks-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-tongs-group-128 (Bundle v05 doesn't contain formal/b11/item-tongs-group-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-tongs-left-128 (Bundle v05 doesn't contain formal/b11/item-tongs-left-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b11/item-tongs-right-128 (Bundle v05 doesn't contain formal/b11/item-tongs-right-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/particle-spark-128 (Bundle v05 doesn't contain formal/b13/particle-spark-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/particle-smoke-128 (Bundle v05 doesn't contain formal/b13/particle-smoke-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/particle-debris-128 (Bundle v05 doesn't contain formal/b13/particle-debris-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/trail-ember-128 (Bundle v05 doesn't contain formal/b13/trail-ember-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/hit-star-128 (Bundle v05 doesn't contain formal/b13/hit-star-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/whitehot-edge-128 (Bundle v05 doesn't contain formal/b13/whitehot-edge-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/overdrive-ring-128 (Bundle v05 doesn't contain formal/b13/overdrive-ring-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/furnace-collapse-128 (Bundle v05 doesn't contain formal/b13/furnace-collapse-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/boss-flash-128 (Bundle v05 doesn't contain formal/b13/boss-flash-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b13/drop-ring-128 (Bundle v05 doesn't contain formal/b13/drop-ring-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/result-success-720x1280 (Bundle v05 doesn't contain formal/b14/result-success-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/result-fail-720x1280 (Bundle v05 doesn't contain formal/b14/result-fail-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/tutorial-drag-128 (Bundle v05 doesn't contain formal/b14/tutorial-drag-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/tutorial-core-128 (Bundle v05 doesn't contain formal/b14/tutorial-core-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/tutorial-cards-128 (Bundle v05 doesn't contain formal/b14/tutorial-cards-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/layout-wall-128 (Bundle v05 doesn't contain formal/b14/layout-wall-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/layout-gate-128 (Bundle v05 doesn't contain formal/b14/layout-gate-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/layout-spiral-128 (Bundle v05 doesn't contain formal/b14/layout-spiral-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/banner-chapter-128 (Bundle v05 doesn't contain formal/b14/banner-chapter-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b14/banner-lamps-128 (Bundle v05 doesn't contain formal/b14/banner-lamps-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/codex-denggou-128 (Bundle v05 doesn't contain formal/b15/codex-denggou-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/codex-dengjia-128 (Bundle v05 doesn't contain formal/b15/codex-dengjia-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/codex-dengzhaotuo-128 (Bundle v05 doesn't contain formal/b15/codex-dengzhaotuo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/codex-lihua-128 (Bundle v05 doesn't contain formal/b15/codex-lihua-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/codex-xiaotongzhong-128 (Bundle v05 doesn't contain formal/b15/codex-xiaotongzhong-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/fire-mark-full-128 (Bundle v05 doesn't contain formal/b15/fire-mark-full-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/fire-mark-shallow-128 (Bundle v05 doesn't contain formal/b15/fire-mark-shallow-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/skin-ember-128 (Bundle v05 doesn't contain formal/b15/skin-ember-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/skin-gold-128 (Bundle v05 doesn't contain formal/b15/skin-gold-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b15/skin-heart-128 (Bundle v05 doesn't contain formal/b15/skin-heart-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/share-card-720x1280 (Bundle v05 doesn't contain formal/b16/share-card-720x1280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/title-stamp-128 (Bundle v05 doesn't contain formal/b16/title-stamp-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/header-scenes-128 (Bundle v05 doesn't contain formal/b16/header-scenes-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/header-furnace-128 (Bundle v05 doesn't contain formal/b16/header-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/setting-sound-128 (Bundle v05 doesn't contain formal/b16/setting-sound-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/setting-vibration-128 (Bundle v05 doesn't contain formal/b16/setting-vibration-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/setting-feedback-128 (Bundle v05 doesn't contain formal/b16/setting-feedback-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/panel-help-128 (Bundle v05 doesn't contain formal/b16/panel-help-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/notice-warning-128 (Bundle v05 doesn't contain formal/b16/notice-warning-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/notice-error-128 (Bundle v05 doesn't contain formal/b16/notice-error-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b16/empty-state-128 (Bundle v05 doesn't contain formal/b16/empty-state-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-ember-128 (Bundle v05 doesn't contain formal/b17/ball-ember-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-bluestone-128 (Bundle v05 doesn't contain formal/b17/ball-bluestone-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-gold-128 (Bundle v05 doesn't contain formal/b17/ball-gold-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-starfire-128 (Bundle v05 doesn't contain formal/b17/ball-starfire-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-echo-128 (Bundle v05 doesn't contain formal/b17/ball-echo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/ball-undying-128 (Bundle v05 doesn't contain formal/b17/ball-undying-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/fx-split-128 (Bundle v05 doesn't contain formal/b17/fx-split-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/fx-echo-combo-128 (Bundle v05 doesn't contain formal/b17/fx-echo-combo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/fx-first-shield-128 (Bundle v05 doesn't contain formal/b17/fx-first-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b17/fx-ball-trail-aura-128 (Bundle v05 doesn't contain formal/b17/fx-ball-trail-aura-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-wooden-tongs-128 (Bundle v05 doesn't contain formal/b18/paddle-wooden-tongs-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-ember-rune-128 (Bundle v05 doesn't contain formal/b18/paddle-ember-rune-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-fire-listener-128 (Bundle v05 doesn't contain formal/b18/paddle-fire-listener-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-skin-ember-rune-128 (Bundle v05 doesn't contain formal/b18/paddle-skin-ember-rune-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-skin-gold-128 (Bundle v05 doesn't contain formal/b18/paddle-skin-gold-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/paddle-skin-undying-heart-128 (Bundle v05 doesn't contain formal/b18/paddle-skin-undying-heart-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/fx-paddle-perfect-128 (Bundle v05 doesn't contain formal/b18/fx-paddle-perfect-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/fx-paddle-shield-128 (Bundle v05 doesn't contain formal/b18/fx-paddle-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/fx-paddle-wide-128 (Bundle v05 doesn't contain formal/b18/fx-paddle-wide-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b18/fx-paddle-hit-recover-128 (Bundle v05 doesn't contain formal/b18/fx-paddle-hit-recover-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-lantern-street-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-lantern-street-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-ancient-temple-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-ancient-temple-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-farmstead-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-farmstead-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-embroidery-workshop-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-embroidery-workshop-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b01/scene-card-ferry-crossing-880x280 (Bundle v05 doesn't contain formal/b01/scene-card-ferry-crossing-880x280)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-1 (Bundle v05 doesn't contain ui/c05-order-tier-1)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-2 (Bundle v05 doesn't contain ui/c05-order-tier-2)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-3 (Bundle v05 doesn't contain ui/c05-order-tier-3)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-4 (Bundle v05 doesn't contain ui/c05-order-tier-4)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c05-order-tier-5 (Bundle v05 doesn't contain ui/c05-order-tier-5)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c07-normal (Bundle v05 doesn't contain ui/c07-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c08-normal (Bundle v05 doesn't contain ui/c08-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c07-selected (Bundle v05 doesn't contain ui/c07-selected)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c08-selected (Bundle v05 doesn't contain ui/c08-selected)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c07-locked (Bundle v05 doesn't contain ui/c07-locked)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c08-locked (Bundle v05 doesn't contain ui/c08-locked)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c09-normal (Bundle v05 doesn't contain ui/c09-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c09-selected (Bundle v05 doesn't contain ui/c09-selected)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c09-codex-locked (Bundle v05 doesn't contain ui/c09-codex-locked)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c09-codex-discovered (Bundle v05 doesn't contain ui/c09-codex-discovered)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: ui/c09-codex-mythic (Bundle v05 doesn't contain ui/c09-codex-mythic)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/ware-denggou-128 (Bundle v05 doesn't contain formal/b07-wares-tools/ware-denggou-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/ware-dengjia-128 (Bundle v05 doesn't contain formal/b07-wares-tools/ware-dengjia-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/ware-dengzhaotuo-128 (Bundle v05 doesn't contain formal/b07-wares-tools/ware-dengzhaotuo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/ware-lihua-128 (Bundle v05 doesn't contain formal/b07-wares-tools/ware-lihua-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/ware-xiaotongzhong-128 (Bundle v05 doesn't contain formal/b07-wares-tools/ware-xiaotongzhong-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/carry-lantern-ring-128 (Bundle v05 doesn't contain formal/b08-scene-wares/carry-lantern-ring-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/carousel-lamp-rack-128 (Bundle v05 doesn't contain formal/b08-scene-wares/carousel-lamp-rack-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/bell-clapper-128 (Bundle v05 doesn't contain formal/b08-scene-wares/bell-clapper-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/qing-striker-128 (Bundle v05 doesn't contain formal/b08-scene-wares/qing-striker-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/incense-burner-128 (Bundle v05 doesn't contain formal/b08-scene-wares/incense-burner-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/buddhist-lamp-stand-128 (Bundle v05 doesn't contain formal/b08-scene-wares/buddhist-lamp-stand-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/hoe-128 (Bundle v05 doesn't contain formal/b08-scene-wares/hoe-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/sickle-128 (Bundle v05 doesn't contain formal/b08-scene-wares/sickle-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/rake-128 (Bundle v05 doesn't contain formal/b08-scene-wares/rake-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b08-scene-wares/sluice-hook-128 (Bundle v05 doesn't contain formal/b08-scene-wares/sluice-hook-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/thread-scissors-128 (Bundle v05 doesn't contain formal/b09-scene-wares/thread-scissors-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/flower-scissors-128 (Bundle v05 doesn't contain formal/b09-scene-wares/flower-scissors-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/hand-mirror-128 (Bundle v05 doesn't contain formal/b09-scene-wares/hand-mirror-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/hairpin-ring-128 (Bundle v05 doesn't contain formal/b09-scene-wares/hairpin-ring-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/double-happiness-mirror-128 (Bundle v05 doesn't contain formal/b09-scene-wares/double-happiness-mirror-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/kettle-hook-128 (Bundle v05 doesn't contain formal/b09-scene-wares/kettle-hook-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/cable-ring-128 (Bundle v05 doesn't contain formal/b09-scene-wares/cable-ring-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/anchor-chain-128 (Bundle v05 doesn't contain formal/b09-scene-wares/anchor-chain-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/anchor-hook-128 (Bundle v05 doesn't contain formal/b09-scene-wares/anchor-hook-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/wares/scene-order-tea-lift (Bundle v05 doesn't contain formal/wares/scene-order-tea-lift)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b09-scene-wares/ware-blank-128 (Bundle v05 doesn't contain formal/b09-scene-wares/ware-blank-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/cui-128 (Bundle v05 doesn't contain formal/b10-characters/cui-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/apprentice-128 (Bundle v05 doesn't contain formal/b10-characters/apprentice-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/monastery-128 (Bundle v05 doesn't contain formal/b10-characters/monastery-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/alu-128 (Bundle v05 doesn't contain formal/b10-characters/alu-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/tongbo-128 (Bundle v05 doesn't contain formal/b10-characters/tongbo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/weaver-128 (Bundle v05 doesn't contain formal/b10-characters/weaver-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/lao-kan-128 (Bundle v05 doesn't contain formal/b10-characters/lao-kan-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/ding-jiu-128 (Bundle v05 doesn't contain formal/b10-characters/ding-jiu-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/su-er-128 (Bundle v05 doesn't contain formal/b10-characters/su-er-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b10-characters/liu-xianzi-128 (Bundle v05 doesn't contain formal/b10-characters/liu-xianzi-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/tool-fengxiang-128 (Bundle v05 doesn't contain formal/b07-wares-tools/tool-fengxiang-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/tool-cuojinzhan-128 (Bundle v05 doesn't contain formal/b07-wares-tools/tool-cuojinzhan-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/tool-guanmo-128 (Bundle v05 doesn't contain formal/b07-wares-tools/tool-guanmo-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/tool-fenguangchui-128 (Bundle v05 doesn't contain formal/b07-wares-tools/tool-fenguangchui-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b07-wares-tools/core-furnace-128 (Bundle v05 doesn't contain formal/b07-wares-tools/core-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/ball-ember-128 (Bundle v05 doesn't contain formal/b12-combat/ball-ember-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/paddle-tongs-128 (Bundle v05 doesn't contain formal/b12-combat/paddle-tongs-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/brick-normal-128 (Bundle v05 doesn't contain formal/b12-combat/brick-normal-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/brick-heavy-128 (Bundle v05 doesn't contain formal/b12-combat/brick-heavy-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/brick-eye-128 (Bundle v05 doesn't contain formal/b12-combat/brick-eye-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/brick-rebound-128 (Bundle v05 doesn't contain formal/b12-combat/brick-rebound-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/brick-shield-128 (Bundle v05 doesn't contain formal/b12-combat/brick-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/core-furnace-128 (Bundle v05 doesn't contain formal/b12-combat/core-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-wide-normal (Bundle v05 doesn't contain formal/ui/art-001_ticket-wide-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-tall-normal (Bundle v05 doesn't contain formal/ui/art-001_ticket-tall-normal)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-wide-selected (Bundle v05 doesn't contain formal/ui/art-001_ticket-wide-selected)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-tall-selected (Bundle v05 doesn't contain formal/ui/art-001_ticket-tall-selected)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-wide-locked (Bundle v05 doesn't contain formal/ui/art-001_ticket-wide-locked)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/ui/art-001_ticket-tall-locked (Bundle v05 doesn't contain formal/ui/art-001_ticket-tall-locked)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/boss-bell-128 (Bundle v05 doesn't contain formal/b12-combat/boss-bell-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/core-furnace-128 (Bundle v05 doesn't contain formal/b12-combat/core-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/boss-shield-128 (Bundle v05 doesn't contain formal/b12-combat/boss-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/boss-bell-128 (Bundle v05 doesn't contain formal/b12-combat/boss-bell-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/core-furnace-128 (Bundle v05 doesn't contain formal/b12-combat/core-furnace-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: formal/b12-combat/boss-shield-128 (Bundle v05 doesn't contain formal/b12-combat/boss-shield-128)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A01/sprite-sheet (Bundle v05 doesn't contain core/A01/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A02/sprite-sheet (Bundle v05 doesn't contain core/A02/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A03/sprite-sheet (Bundle v05 doesn't contain core/A03/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A04/sprite-sheet (Bundle v05 doesn't contain core/A04/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A05/sprite-sheet (Bundle v05 doesn't contain core/A05/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A06/sprite-sheet (Bundle v05 doesn't contain core/A06/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A07/sprite-sheet (Bundle v05 doesn't contain core/A07/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A08/sprite-sheet (Bundle v05 doesn't contain core/A08/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A09/sprite-sheet (Bundle v05 doesn't contain core/A09/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A10/sprite-sheet (Bundle v05 doesn't contain core/A10/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/A11/sprite-sheet (Bundle v05 doesn't contain core/A11/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B01/sprite-sheet (Bundle v05 doesn't contain core/B01/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B02/sprite-sheet (Bundle v05 doesn't contain core/B02/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B03/sprite-sheet (Bundle v05 doesn't contain core/B03/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B04/sprite-sheet (Bundle v05 doesn't contain core/B04/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B05/sprite-sheet (Bundle v05 doesn't contain core/B05/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B06/sprite-sheet (Bundle v05 doesn't contain core/B06/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 56,
+      "level": "warning",
+      "line": 1448,
+      "messageText": "[FurnaceFire] asset unavailable: core/B07/sprite-sheet (Bundle v05 doesn't contain core/B07/sprite-sheet)",
+      "stackTrace": "    at eval (assets/main/index.js:1448:56)\n    at eval (cocos-js/cc.js:1:434004)\n    at eval (cocos-js/cc.js:1:30667)",
+      "type": "warning",
+      "url": "assets/main/index.js"
+    },
+    {
+      "column": 55,
+      "level": "info",
+      "line": 4472,
+      "messageText": "[FurnaceFire] P0 assets ready; failures=0",
+      "stackTrace": "    at eval (assets/main/index.js:4472:55)\n    at r (src/chunks/bundle.js:9:44)\n    at u (src/chunks/bundle.js:84:44)",
+      "type": "log",
+      "url": "assets/main/index.js"
+    }
+  ]
+}

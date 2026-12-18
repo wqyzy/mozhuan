@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.user.order-original.panel.dialog",
+  "state": "normal",
+  "group": "panel",
+  "image": "panel-dialog-normal.png",
+  "width": 416,
+  "height": 152,
+  "insets": [
+    40,
+    40,
+    40,
+    40
+  ],
+  "stretch": [
+    40,
+    40,
+    376,
+    112
+  ],
+  "content": [
+    40,
+    40,
+    376,
+    112
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

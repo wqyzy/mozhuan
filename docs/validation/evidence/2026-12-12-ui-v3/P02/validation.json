@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "page": "P02",
+  "status": "passed-with-pending-real-device-confirmation-and-cleanup",
+  "userDecision": "标题与布局按基准图；按钮数量、四格柜台和场景卡配图保持；只修 A-1/A-2；A-3 不改编",
+  "changes": [
+    "Restored frozen title, resource bars, scene card, arrows, primary/secondary buttons and dock coordinates.",
+    "Applied center crop background and preserved existing scene artwork source.",
+    "Fixed carousel vertical position in animation and swipe paths; removed scale/fade.",
+    "Expanded arrow hit areas to 80x80 screen pixels and matched card hitbox to visible bounds.",
+    "Kept A-3 routing unchanged."
+  ],
+  "automatedValidation": [
+    {
+      "command": "node --import ./tests/register-ts-loader.mjs --test tests/*.test.mjs",
+      "result": "202/202 passed"
+    },
+    {
+      "command": "node scripts/check-ui-spec.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "node scripts/check-architecture.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "node scripts/check-cocos-compat.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "python -B scripts/sn-sprite-batch.py --check-palette",
+      "result": "passed"
+    },
+    {
+      "command": "& ./scripts/validate-workspace.ps1",
+      "result": "failed: unexpected empty root file ({w created during IDE coordinate debugging; awaiting user deletion confirmation"
+    }
+  ],
+  "build": {
+    "finishedMarker": "_temp/build-ui-v3-p02-20261212/cocos-stdout.log:1195",
+    "mainJsSha256": "EA9270E9A23D924E92988636CBFA7F57C69919031FFC05BE5F584FE713080942",
+    "mainBytes": 2080299,
+    "totalBytes": 14196924,
+    "releaseValidation": "ok=true",
+    "packageSizeValidation": "ok=true"
+  },
+  "ide": {
+    "windowId": 2,
+    "compile": "ok=true",
+    "screenshot": "docs/validation/evidence/2026-12-12-ui-v3/P02/home.png",
+    "console": "docs/validation/evidence/2026-12-12-ui-v3/P02/console.json",
+    "consoleErrors": 0,
+    "consoleWarnings": 265,
+    "note": "Warnings are existing asset-bundle path noise; final P0 assets line reports failures=0."
+  },
+  "preview": {
+    "link": "https://t.zijieimg.com/i4FuKKRg/",
+    "qrCode": "docs/validation/evidence/2026-12-12-ui-v3/P02/preview-qrcode.png"
+  },
+  "pending": [
+    "User confirmation to delete the accidental empty root file ({w, then rerun workspace validator.",
+    "User real-device visual confirmation of P02.",
+    "User real-device swipe and arrow navigation confirmation; IDE coordinate automation did not reliably reproduce the carousel swipe."
+  ]
+}

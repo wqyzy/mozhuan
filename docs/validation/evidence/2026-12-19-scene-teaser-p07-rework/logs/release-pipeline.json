@@ -1,0 +1,60 @@
+﻿{
+    "Attributes":  [
+
+                   ],
+    "File":  null,
+    "IsFilter":  false,
+    "IsConfiguration":  false,
+    "Module":  null,
+    "StartPosition":  {
+                          "Content":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }",
+                          "Type":  19,
+                          "Start":  2176,
+                          "Length":  373,
+                          "StartLine":  15,
+                          "StartColumn":  1534,
+                          "EndLine":  15,
+                          "EndColumn":  1907
+                      },
+    "DebuggerHidden":  false,
+    "Id":  "72697ef8-acb3-4376-8ed9-cef666d3e6ee",
+    "Ast":  {
+                "Attributes":  [
+
+                               ],
+                "UsingStatements":  [
+
+                                    ],
+                "ParamBlock":  null,
+                "BeginBlock":  null,
+                "ProcessBlock":  null,
+                "EndBlock":  {
+                                 "Unnamed":  true,
+                                 "BlockKind":  130,
+                                 "Statements":  "ok = $true appid = \"tt92ade4100cde33e202\" files = 2499 totalBytes = 20182487 mainBytes = 2232993 v05Bytes = 14659733 p0Bytes = 3289761 mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\" assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\" assetBytes = 274305 assetSize = @(592, 260) watermarkAlphaMax = 0",
+                                 "Traps":  null,
+                                 "Extent":  "ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0",
+                                 "Parent":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }"
+                             },
+                "DynamicParamBlock":  null,
+                "ScriptRequirements":  null,
+                "Extent":  {
+                               "File":  null,
+                               "StartScriptPosition":  "System.Management.Automation.Language.InternalScriptPosition",
+                               "EndScriptPosition":  "System.Management.Automation.Language.InternalScriptPosition",
+                               "StartLineNumber":  15,
+                               "StartColumnNumber":  1534,
+                               "EndLineNumber":  15,
+                               "EndColumnNumber":  1907,
+                               "Text":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }",
+                               "StartOffset":  2176,
+                               "EndOffset":  2549
+                           },
+                "Parent":  {
+                               "ScriptBlock":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }",
+                               "StaticType":  "scriptblock",
+                               "Extent":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }",
+                               "Parent":  "{ ok = $true; appid = \"tt92ade4100cde33e202\"; files = 2499; totalBytes = 20182487; mainBytes = 2232993; v05Bytes = 14659733; p0Bytes = 3289761; mainJsSha256 = \"18EFBB377FCEE12B7D045C68D443870B1325FB462064310E6F61A5AFEA1381A4\"; assetFile = \"game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png\"; assetBytes = 274305; assetSize = @(592, 260); watermarkAlphaMax = 0 }"
+                           }
+            }
+}

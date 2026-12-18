@@ -1,0 +1,600 @@
+﻿diff --git a/game/assets/v05/asset-manifest.json b/game/assets/v05/asset-manifest.json
+index 58c6f89..96cfecd 100644
+--- a/game/assets/v05/asset-manifest.json
++++ b/game/assets/v05/asset-manifest.json
+@@ -2,8 +2,8 @@
+   "schemaVersion": 1,
+   "designVersion": "v0.5",
+   "source": "engine-ready-manifest.json",
+-  "fileCount": 215,
+-  "totalBytes": 2641885,
++  "fileCount": 296,
++  "totalBytes": 3168287,
+   "files": [
+     {
+       "path": "audio/v05_F01_碰撞_金属短击_木柄闷响.mp3",
+@@ -792,19 +792,21 @@
+     },
+     {
+       "path": "fonts/NotoSansSC-Subset-Regular.otf",
+-      "bytes": 279556,
+-      "sha256": "ad45bfc8e51e6d5894ad1ffeebd736404625ff5d0dbe58eec4c7639357030bc2",
+-      "sourceSha256": "b36ba02274ff08d66e0c688628ecbf3231e48579ee3e48464b222b35b2c5d2b8",
++      "bytes": 372680,
++      "sha256": "95d43804cc8e2b7fcd5041ba24a8b6933bc22fa55ce511f3147493c6e0acf186",
++      "sourceSha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+       "transform": "engine-glyph-subset",
+-      "glyphCount": 698
++      "glyphCount": 893,
++      "source": "_temp/p0-assets/fonts/NotoSansCJKsc-Regular.otf"
+     },
+     {
+       "path": "fonts/NotoSerifSC-Subset-Bold.otf",
+-      "bytes": 404244,
+-      "sha256": "6faec0aac7cce56ef3640c5dc561bda7e9ba4e6a6029a6bb75f22d71809b7de4",
+-      "sourceSha256": "1e8aa7ed3dcd501f7408d191587d23c042a4c287ec06e6a90c4ecad19a6242ab",
++      "bytes": 540652,
++      "sha256": "3113b9c1546e7b0778fc96fdbbf2158c34c2c8cb380d8a4cb86b4f1738daed4a",
++      "sourceSha256": "8af07d4b6c2e82bcc72a30e066eaf295f11b9424f4aad2eaa9fe0e9c3b38fc73",
+       "transform": "engine-glyph-subset",
+-      "glyphCount": 698
++      "glyphCount": 893,
++      "source": "_temp/p0-assets/fonts/NotoSerifCJKsc-Bold.otf"
+     },
+     {
+       "path": "ui/c01.png",
+@@ -1294,17 +1296,544 @@
+     },
+     {
+       "path": "fonts/NotoSansSC-Subset-Regular-cocos.ttf",
+-      "bytes": 279556,
+-      "sha256": "ad45bfc8e51e6d5894ad1ffeebd736404625ff5d0dbe58eec4c7639357030bc2",
+-      "sourceSha256": "ad45bfc8e51e6d5894ad1ffeebd736404625ff5d0dbe58eec4c7639357030bc2",
+-      "transform": "ttf-engine-copy"
++      "bytes": 372680,
++      "sha256": "95d43804cc8e2b7fcd5041ba24a8b6933bc22fa55ce511f3147493c6e0acf186",
++      "sourceSha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
++      "transform": "ttf-engine-copy",
++      "source": "_temp/p0-assets/fonts/NotoSansCJKsc-Regular.otf",
++      "glyphCount": 893
+     },
+     {
+       "path": "fonts/NotoSerifSC-Subset-Bold-cocos.ttf",
+-      "bytes": 404244,
+-      "sha256": "6faec0aac7cce56ef3640c5dc561bda7e9ba4e6a6029a6bb75f22d71809b7de4",
+-      "sourceSha256": "6faec0aac7cce56ef3640c5dc561bda7e9ba4e6a6029a6bb75f22d71809b7de4",
+-      "transform": "ttf-engine-copy"
++      "bytes": 540652,
++      "sha256": "3113b9c1546e7b0778fc96fdbbf2158c34c2c8cb380d8a4cb86b4f1738daed4a",
++      "sourceSha256": "8af07d4b6c2e82bcc72a30e066eaf295f11b9424f4aad2eaa9fe0e9c3b38fc73",
++      "transform": "ttf-engine-copy",
++      "source": "_temp/p0-assets/fonts/NotoSerifCJKsc-Bold.otf",
++      "glyphCount": 893
++    },
++    {
++      "path": "ui/v3/button-primary-normal.png",
++      "bytes": 657,
++      "sha256": "92289e330534d0555a74ae69be96138b49d3c7e345499b178aae65deb0e9c14b",
++      "sourceSha256": "92289e330534d0555a74ae69be96138b49d3c7e345499b178aae65deb0e9c14b"
++    },
++    {
++      "path": "ui/v3/button-primary-normal.nine-patch.json",
++      "bytes": 464,
++      "sha256": "052c19e89c2448a39b62df130cc49453dc1c9f1cef4bfdcb188dda5fdbf5e352",
++      "sourceSha256": "052c19e89c2448a39b62df130cc49453dc1c9f1cef4bfdcb188dda5fdbf5e352"
++    },
++    {
++      "path": "ui/v3/button-primary-pressed.png",
++      "bytes": 621,
++      "sha256": "a3802fbb3b2ca78d16e87ef85a3413793a14428925108d85d96f6d68db5081e5",
++      "sourceSha256": "a3802fbb3b2ca78d16e87ef85a3413793a14428925108d85d96f6d68db5081e5"
++    },
++    {
++      "path": "ui/v3/button-primary-pressed.nine-patch.json",
++      "bytes": 474,
++      "sha256": "04c37818a82d770e4a2f9600753181db267092afc52c6c46acdc124b3dc6c7ed",
++      "sourceSha256": "04c37818a82d770e4a2f9600753181db267092afc52c6c46acdc124b3dc6c7ed"
++    },
++    {
++      "path": "ui/v3/button-primary-disabled.png",
++      "bytes": 568,
++      "sha256": "ee3b2550e7e7ea40723a704edacbe303378b346fed6c01c0191665c3e3c29f94",
++      "sourceSha256": "ee3b2550e7e7ea40723a704edacbe303378b346fed6c01c0191665c3e3c29f94"
++    },
++    {
++      "path": "ui/v3/button-primary-disabled.nine-patch.json",
++      "bytes": 477,
++      "sha256": "5a47f0d73f65eb0239be4091b5b7e883930c45b2a9a481315d61f35be289c2e2",
++      "sourceSha256": "5a47f0d73f65eb0239be4091b5b7e883930c45b2a9a481315d61f35be289c2e2"
++    },
++    {
++      "path": "ui/v3/button-secondary-normal.png",
++      "bytes": 664,
++      "sha256": "14964468c37baf11e86b2397c7296d49ec4b5368a7c03e8b6870372eaed93c66",
++      "sourceSha256": "14964468c37baf11e86b2397c7296d49ec4b5368a7c03e8b6870372eaed93c66"
++    },
++    {
++      "path": "ui/v3/button-secondary-normal.nine-patch.json",
++      "bytes": 468,
++      "sha256": "cb13c51e8b14dab4106369262bd6921bb171dcd926f55a6812f85df82ab6fc28",
++      "sourceSha256": "cb13c51e8b14dab4106369262bd6921bb171dcd926f55a6812f85df82ab6fc28"
++    },
++    {
++      "path": "ui/v3/button-secondary-pressed.png",
++      "bytes": 600,
++      "sha256": "1192003a8d1a2ab939033e17f2ed3f839f87b0bb06b1760ff077c0902f78c39f",
++      "sourceSha256": "1192003a8d1a2ab939033e17f2ed3f839f87b0bb06b1760ff077c0902f78c39f"
++    },
++    {
++      "path": "ui/v3/button-secondary-pressed.nine-patch.json",
++      "bytes": 478,
++      "sha256": "f495f7ae8af978ba1837eb205d10f3d7e9b744710563185b7b11939518599c9a",
++      "sourceSha256": "f495f7ae8af978ba1837eb205d10f3d7e9b744710563185b7b11939518599c9a"
++    },
++    {
++      "path": "ui/v3/button-secondary-disabled.png",
++      "bytes": 573,
++      "sha256": "a5dca12772609d281ad8785b8483b1ac596a8b9468e23bf743a4784d2fbcaffe",
++      "sourceSha256": "a5dca12772609d281ad8785b8483b1ac596a8b9468e23bf743a4784d2fbcaffe"
++    },
++    {
++      "path": "ui/v3/button-secondary-disabled.nine-patch.json",
++      "bytes": 481,
++      "sha256": "ae98dde61ced1f9af8a5cb05b7567ab9175e92a06b448c01172187fd2be3b9a6",
++      "sourceSha256": "ae98dde61ced1f9af8a5cb05b7567ab9175e92a06b448c01172187fd2be3b9a6"
++    },
++    {
++      "path": "ui/v3/button-ghost-normal.png",
++      "bytes": 449,
++      "sha256": "185f972d4e26e93f39c74047d6efcc5fc09a9651583c2e02696541aa623f3d55",
++      "sourceSha256": "185f972d4e26e93f39c74047d6efcc5fc09a9651583c2e02696541aa623f3d55"
++    },
++    {
++      "path": "ui/v3/button-ghost-normal.nine-patch.json",
++      "bytes": 460,
++      "sha256": "872acde6dad5f0f33d723a74ae0a23abccc95745035c67ab08cb980d25667fa4",
++      "sourceSha256": "872acde6dad5f0f33d723a74ae0a23abccc95745035c67ab08cb980d25667fa4"
++    },
++    {
++      "path": "ui/v3/button-ghost-pressed.png",
++      "bytes": 450,
++      "sha256": "b85b46de58f63af973f6693f998d71ab58be52986b0fc35597333f454e385663",
++      "sourceSha256": "b85b46de58f63af973f6693f998d71ab58be52986b0fc35597333f454e385663"
++    },
++    {
++      "path": "ui/v3/button-ghost-pressed.nine-patch.json",
++      "bytes": 470,
++      "sha256": "f67c0e25252376bd2c5f55b2d55a69ec98227e4f83f73616f1b83b0adb0628ef",
++      "sourceSha256": "f67c0e25252376bd2c5f55b2d55a69ec98227e4f83f73616f1b83b0adb0628ef"
++    },
++    {
++      "path": "ui/v3/button-ghost-disabled.png",
++      "bytes": 449,
++      "sha256": "185f972d4e26e93f39c74047d6efcc5fc09a9651583c2e02696541aa623f3d55",
++      "sourceSha256": "185f972d4e26e93f39c74047d6efcc5fc09a9651583c2e02696541aa623f3d55"
++    },
++    {
++      "path": "ui/v3/button-ghost-disabled.nine-patch.json",
++      "bytes": 473,
++      "sha256": "862ee9f27e49b87a24470aa0dcd6c92c4ae1ee8d129097ceb4b90f40be62deea",
++      "sourceSha256": "862ee9f27e49b87a24470aa0dcd6c92c4ae1ee8d129097ceb4b90f40be62deea"
++    },
++    {
++      "path": "ui/v3/button-disabled-normal.png",
++      "bytes": 492,
++      "sha256": "6efeedfa1cc16f5da2dd1e49bbbd4a68446bf75428482f38cde5f819614ec454",
++      "sourceSha256": "6efeedfa1cc16f5da2dd1e49bbbd4a68446bf75428482f38cde5f819614ec454"
++    },
++    {
++      "path": "ui/v3/button-disabled-normal.nine-patch.json",
++      "bytes": 466,
++      "sha256": "bdec58fa2a5a2e21984a89cb26e79be1e7e068ab98fc955c9651600aa8c8b815",
++      "sourceSha256": "bdec58fa2a5a2e21984a89cb26e79be1e7e068ab98fc955c9651600aa8c8b815"
++    },
++    {
++      "path": "ui/v3/button-disabled-pressed.png",
++      "bytes": 465,
++      "sha256": "833e59848d603a542ced0393e763170d332976696283cb65f38e0650b8cae784",
++      "sourceSha256": "833e59848d603a542ced0393e763170d332976696283cb65f38e0650b8cae784"
++    },
++    {
++      "path": "ui/v3/button-disabled-pressed.nine-patch.json",
++      "bytes": 476,
++      "sha256": "2b77553df8fa76ebf271541155fcc9a99562372b01ee7bc3f9b3bc41a64f2679",
++      "sourceSha256": "2b77553df8fa76ebf271541155fcc9a99562372b01ee7bc3f9b3bc41a64f2679"
++    },
++    {
++      "path": "ui/v3/button-disabled-disabled.png",
++      "bytes": 464,
++      "sha256": "3f98cc573f1c5705715b6166a1e867e08b7664e5d8a5685df5bc3fc1ec8d50c2",
++      "sourceSha256": "3f98cc573f1c5705715b6166a1e867e08b7664e5d8a5685df5bc3fc1ec8d50c2"
++    },
++    {
++      "path": "ui/v3/button-disabled-disabled.nine-patch.json",
++      "bytes": 479,
++      "sha256": "8b8037f17b7c6326cecf5b239de3f7cc4fa6989e4e0ccefa6837adbe5654608c",
++      "sourceSha256": "8b8037f17b7c6326cecf5b239de3f7cc4fa6989e4e0ccefa6837adbe5654608c"
++    },
++    {
++      "path": "ui/v3/panel-dialog.png",
++      "bytes": 1078,
++      "sha256": "9994ce6ff4a27313aa990493301a4fff00caccdb6e2f7060887fffa46b7f0bee",
++      "sourceSha256": "9994ce6ff4a27313aa990493301a4fff00caccdb6e2f7060887fffa46b7f0bee"
++    },
++    {
++      "path": "ui/v3/panel-dialog.nine-patch.json",
++      "bytes": 455,
++      "sha256": "129aabecad90af1df9e0744c339e33c25c3ca350d40ce9d118e2cf2e7ecaa112",
++      "sourceSha256": "129aabecad90af1df9e0744c339e33c25c3ca350d40ce9d118e2cf2e7ecaa112"
++    },
++    {
++      "path": "ui/v3/panel-card.png",
++      "bytes": 766,
++      "sha256": "e5e0fdb8ddfaf605458584d0c9660c29373ca8a337ad6b9c9d61bf2c9cddd72c",
++      "sourceSha256": "e5e0fdb8ddfaf605458584d0c9660c29373ca8a337ad6b9c9d61bf2c9cddd72c"
++    },
++    {
++      "path": "ui/v3/panel-card.nine-patch.json",
++      "bytes": 451,
++      "sha256": "fdf4982ebd7b3d5d911709857d1f381367b6e0dc61086f4a10957b4517deb594",
++      "sourceSha256": "fdf4982ebd7b3d5d911709857d1f381367b6e0dc61086f4a10957b4517deb594"
++    },
++    {
++      "path": "ui/v3/panel-hud.png",
++      "bytes": 575,
++      "sha256": "bde02cfa2a6810eb5da275930b736647a89481f83a378c00d2acb80a3f0f45c0",
++      "sourceSha256": "bde02cfa2a6810eb5da275930b736647a89481f83a378c00d2acb80a3f0f45c0"
++    },
++    {
++      "path": "ui/v3/panel-hud.nine-patch.json",
++      "bytes": 447,
++      "sha256": "ec13e748fb87afd1eea59cd88041b8645afef60bff282013ab28f0fd201604b9",
++      "sourceSha256": "ec13e748fb87afd1eea59cd88041b8645afef60bff282013ab28f0fd201604b9"
++    },
++    {
++      "path": "ui/v3/ticket-normal.png",
++      "bytes": 683,
++      "sha256": "139b0c63951d242a7297732e6a688a8675190df543c08d24ad1ff0219d4321b9",
++      "sourceSha256": "139b0c63951d242a7297732e6a688a8675190df543c08d24ad1ff0219d4321b9"
++    },
++    {
++      "path": "ui/v3/ticket-normal.nine-patch.json",
++      "bytes": 458,
++      "sha256": "d86dae8bebe2e3081bf9ee856d0b3029491b73a3f7f5b6704c0025076c16ef51",
++      "sourceSha256": "d86dae8bebe2e3081bf9ee856d0b3029491b73a3f7f5b6704c0025076c16ef51"
++    },
++    {
++      "path": "ui/v3/ticket-selected.png",
++      "bytes": 673,
++      "sha256": "2faafec46412df9f1634916c76541a5004b3d868ddb7193eb3ce3edab5d54507",
++      "sourceSha256": "2faafec46412df9f1634916c76541a5004b3d868ddb7193eb3ce3edab5d54507"
++    },
++    {
++      "path": "ui/v3/ticket-selected.nine-patch.json",
++      "bytes": 464,
++      "sha256": "014150ca1859ad03c8f2c15a51a54bd85bb9c1e47d210f69346ef715186343b1",
++      "sourceSha256": "014150ca1859ad03c8f2c15a51a54bd85bb9c1e47d210f69346ef715186343b1"
++    },
++    {
++      "path": "ui/v3/ticket-locked.png",
++      "bytes": 683,
++      "sha256": "a91780651c7ff518ae6ddddc3be9fa84580eb88c4da7b9b080cf17813c5d65df",
++      "sourceSha256": "a91780651c7ff518ae6ddddc3be9fa84580eb88c4da7b9b080cf17813c5d65df"
++    },
++    {
++      "path": "ui/v3/ticket-locked.nine-patch.json",
++      "bytes": 458,
++      "sha256": "16be67244f53d787531ba13ef6bbe262192ed5934d9259bf49ff07af8c5fe158",
++      "sourceSha256": "16be67244f53d787531ba13ef6bbe262192ed5934d9259bf49ff07af8c5fe158"
++    },
++    {
++      "path": "ui/v3/plaque.png",
++      "bytes": 513,
++      "sha256": "bed6402f609fd115fe3cbf5a44cb1ecde0643f572319ddf4d065396aecaadea3",
++      "sourceSha256": "bed6402f609fd115fe3cbf5a44cb1ecde0643f572319ddf4d065396aecaadea3"
++    },
++    {
++      "path": "ui/v3/plaque.nine-patch.json",
++      "bytes": 438,
++      "sha256": "e12e8de7531c721c0fcc0046a639129a9c264c9b902d7797f2344b54788cb73f",
++      "sourceSha256": "e12e8de7531c721c0fcc0046a639129a9c264c9b902d7797f2344b54788cb73f"
++    },
++    {
++      "path": "ui/v3/counter.png",
++      "bytes": 551,
++      "sha256": "0aab8b38a6d7b0cd5c65c06b2f08461f6ea5883b267d74db5f1917a05053ad6e",
++      "sourceSha256": "0aab8b38a6d7b0cd5c65c06b2f08461f6ea5883b267d74db5f1917a05053ad6e"
++    },
++    {
++      "path": "ui/v3/counter.nine-patch.json",
++      "bytes": 444,
++      "sha256": "bd957a6469d7969b96f237401278331550ed95928c46fecf3eb8c042900610d9",
++      "sourceSha256": "bd957a6469d7969b96f237401278331550ed95928c46fecf3eb8c042900610d9"
++    },
++    {
++      "path": "ui/v3/progress-track.png",
++      "bytes": 221,
++      "sha256": "c1cac13fd8315a6145a7130d0a7cb57356532af24ac3ca55a6da03d79acb8799",
++      "sourceSha256": "c1cac13fd8315a6145a7130d0a7cb57356532af24ac3ca55a6da03d79acb8799"
++    },
++    {
++      "path": "ui/v3/progress-track.nine-patch.json",
++      "bytes": 445,
++      "sha256": "93e4d00e5e5c1fc4857a69e786efe2fa18cac52204ebf88f8de57daa6bd1dc17",
++      "sourceSha256": "93e4d00e5e5c1fc4857a69e786efe2fa18cac52204ebf88f8de57daa6bd1dc17"
++    },
++    {
++      "path": "ui/v3/nameplate.png",
++      "bytes": 322,
++      "sha256": "707e985f20524761aca19ce379142bd4586613fa825574424245332d916107b5",
++      "sourceSha256": "707e985f20524761aca19ce379142bd4586613fa825574424245332d916107b5"
++    },
++    {
++      "path": "ui/v3/nameplate.nine-patch.json",
++      "bytes": 447,
++      "sha256": "551d95ab51a69b34dbac97c031bc2d64e7784b523e4fc503ee0c8f485b8bfbdf",
++      "sourceSha256": "551d95ab51a69b34dbac97c031bc2d64e7784b523e4fc503ee0c8f485b8bfbdf"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-normal-16.png",
++      "bytes": 354,
++      "sha256": "6da81ad968f155b52468cb1ef24b3432e820b1babcd67e419da75b3cb97eec65",
++      "sourceSha256": "6da81ad968f155b52468cb1ef24b3432e820b1babcd67e419da75b3cb97eec65",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-heavy-16.png",
++      "bytes": 331,
++      "sha256": "7c5b82b1404b71998714a4b81866d902bce1e92fde465fac01219ecc15391ed4",
++      "sourceSha256": "7c5b82b1404b71998714a4b81866d902bce1e92fde465fac01219ecc15391ed4",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-eye-16.png",
++      "bytes": 391,
++      "sha256": "10665db43a12f1f384e8182de7b9bf3d0e71f75f27e98846b1c95e7ff5842daa",
++      "sourceSha256": "10665db43a12f1f384e8182de7b9bf3d0e71f75f27e98846b1c95e7ff5842daa",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-rebound-16.png",
++      "bytes": 292,
++      "sha256": "60dcc0bbf848402be2a0dc3cc4026c0093449500277f782cd1a13548892ac1bb",
++      "sourceSha256": "60dcc0bbf848402be2a0dc3cc4026c0093449500277f782cd1a13548892ac1bb",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-shield-16.png",
++      "bytes": 470,
++      "sha256": "347605585470235e2a7329e70b1724e44cfca72b3040132a02959771f2508541",
++      "sourceSha256": "347605585470235e2a7329e70b1724e44cfca72b3040132a02959771f2508541",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b12-combat/brick-v3-rule-16.png",
++      "bytes": 360,
++      "sha256": "8c77ee9235ef5a4e96f1b167c0d43bd7413f2fafe5b5054c1e6f68268848cff7",
++      "sourceSha256": "8c77ee9235ef5a4e96f1b167c0d43bd7413f2fafe5b5054c1e6f68268848cff7",
++      "transform": "sensenova-16x11-fixed-palette"
++    },
++    {
++      "path": "formal/b07-wares-tools/core-furnace-48.png",
++      "bytes": 2684,
++      "sha256": "8948fdc2506576718d1c50c536aad63468828bd6ad3f22e28643e37139447bed",
++      "sourceSha256": "8948fdc2506576718d1c50c536aad63468828bd6ad3f22e28643e37139447bed",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/tool-cuojinzhan-48.png",
++      "bytes": 1198,
++      "sha256": "ad1c0c436d5625a50f14d602d36cace3453a047ee36fe3e86d40e264c834f835",
++      "sourceSha256": "ad1c0c436d5625a50f14d602d36cace3453a047ee36fe3e86d40e264c834f835",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/tool-fenguangchui-48.png",
++      "bytes": 1719,
++      "sha256": "848aa543958c6b8973e3971e26140cce4c7681259c84d6279890758b3e390acd",
++      "sourceSha256": "848aa543958c6b8973e3971e26140cce4c7681259c84d6279890758b3e390acd",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/tool-fengxiang-48.png",
++      "bytes": 1219,
++      "sha256": "41f70b883749af6309182ea50e7fe9b6e0a15b760e051972e974c1dd354b5a3f",
++      "sourceSha256": "41f70b883749af6309182ea50e7fe9b6e0a15b760e051972e974c1dd354b5a3f",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/tool-guanmo-48.png",
++      "bytes": 1975,
++      "sha256": "5e1adbc86eef6da6d7684854feb5a362a6129ac9d21ecb3256f51642ecfa17e6",
++      "sourceSha256": "5e1adbc86eef6da6d7684854feb5a362a6129ac9d21ecb3256f51642ecfa17e6",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/ware-denggou-48.png",
++      "bytes": 1467,
++      "sha256": "53bac8c9baba6a4e0a2a2e6cbd6d7329fbe4d998ce929b7cbde91fb8139dee89",
++      "sourceSha256": "53bac8c9baba6a4e0a2a2e6cbd6d7329fbe4d998ce929b7cbde91fb8139dee89",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/ware-dengjia-48.png",
++      "bytes": 2285,
++      "sha256": "26573089f4b5759b3c010266207fc0c307899c9972600cab5897fe72df108ff2",
++      "sourceSha256": "26573089f4b5759b3c010266207fc0c307899c9972600cab5897fe72df108ff2",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/ware-dengzhaotuo-48.png",
++      "bytes": 1857,
++      "sha256": "8465b7faa9457fc58372ec615da4cbc2af3565e4728bf966a7802a477c70b711",
++      "sourceSha256": "8465b7faa9457fc58372ec615da4cbc2af3565e4728bf966a7802a477c70b711",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/ware-lihua-48.png",
++      "bytes": 1904,
++      "sha256": "c06dfdbb029b324378dd42ce56b92781e386c22fcda1663518bb05106e9f4993",
++      "sourceSha256": "c06dfdbb029b324378dd42ce56b92781e386c22fcda1663518bb05106e9f4993",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b07-wares-tools/ware-xiaotongzhong-48.png",
++      "bytes": 1539,
++      "sha256": "93c602ed3c29da0a64cd059d1fd183a117ef7ce86800262f0be307dcd8239ef3",
++      "sourceSha256": "93c602ed3c29da0a64cd059d1fd183a117ef7ce86800262f0be307dcd8239ef3",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/bell-clapper-48.png",
++      "bytes": 1060,
++      "sha256": "13b36fb9f5ad242fd87cb594e1d8637abf5cf89287f4a130fbe5cf0aadc705a6",
++      "sourceSha256": "13b36fb9f5ad242fd87cb594e1d8637abf5cf89287f4a130fbe5cf0aadc705a6",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/buddhist-lamp-stand-48.png",
++      "bytes": 975,
++      "sha256": "4dfbe52dd04395087fa51be4a3c1251331cc0260af7d5ca804efc53e882ed8d6",
++      "sourceSha256": "4dfbe52dd04395087fa51be4a3c1251331cc0260af7d5ca804efc53e882ed8d6",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/carousel-lamp-rack-48.png",
++      "bytes": 1385,
++      "sha256": "4f86ccc7d079d85c9e02e8d5fd9b54584766030a6175db205db660b9aa11b2a7",
++      "sourceSha256": "4f86ccc7d079d85c9e02e8d5fd9b54584766030a6175db205db660b9aa11b2a7",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/carry-lantern-ring-48.png",
++      "bytes": 1359,
++      "sha256": "5b837ea0f5dbec3072279dca1e84b2fc3ff37180bf70ffe95196fa415b6ea55f",
++      "sourceSha256": "5b837ea0f5dbec3072279dca1e84b2fc3ff37180bf70ffe95196fa415b6ea55f",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/hoe-48.png",
++      "bytes": 1239,
++      "sha256": "e52564adfbf6349d756ff7e7274ec75abc4b506b2b42730571c595dc44da22fc",
++      "sourceSha256": "e52564adfbf6349d756ff7e7274ec75abc4b506b2b42730571c595dc44da22fc",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/incense-burner-48.png",
++      "bytes": 1625,
++      "sha256": "bd0dccaceecc6ad25e27bb6c3c672178a580d47607284abf479b0e711f87a5c7",
++      "sourceSha256": "bd0dccaceecc6ad25e27bb6c3c672178a580d47607284abf479b0e711f87a5c7",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/qing-striker-48.png",
++      "bytes": 852,
++      "sha256": "f281c7942d9196092c9f4f515a63c535e87e50e3cb035d4630ec973878b764d4",
++      "sourceSha256": "f281c7942d9196092c9f4f515a63c535e87e50e3cb035d4630ec973878b764d4",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/rake-48.png",
++      "bytes": 1022,
++      "sha256": "2162fe46c4ecc1184372643b88be1bbaa72eb8c64054039ba10b63bd63657c82",
++      "sourceSha256": "2162fe46c4ecc1184372643b88be1bbaa72eb8c64054039ba10b63bd63657c82",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/sickle-48.png",
++      "bytes": 974,
++      "sha256": "ff8f89200d30fb570ca8850116016ee5c0dbc97fd88f53301c956050077507b0",
++      "sourceSha256": "ff8f89200d30fb570ca8850116016ee5c0dbc97fd88f53301c956050077507b0",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b08-scene-wares/sluice-hook-48.png",
++      "bytes": 887,
++      "sha256": "69f17c628ed73b113b726fbf5c5a299899a62abaaed2806cf716398312ca6908",
++      "sourceSha256": "69f17c628ed73b113b726fbf5c5a299899a62abaaed2806cf716398312ca6908",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/anchor-chain-48.png",
++      "bytes": 1044,
++      "sha256": "aa9e9a1bfa7b6b9c1bb3a9c92092f325b1475c8f8e25b3d93bc2a796e0b30d5e",
++      "sourceSha256": "aa9e9a1bfa7b6b9c1bb3a9c92092f325b1475c8f8e25b3d93bc2a796e0b30d5e",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/anchor-hook-48.png",
++      "bytes": 1163,
++      "sha256": "531a155f12ebbc2897a6d2f5016a3562c59e6090fbc6d8c2621a9e13885a4018",
++      "sourceSha256": "531a155f12ebbc2897a6d2f5016a3562c59e6090fbc6d8c2621a9e13885a4018",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/cable-ring-48.png",
++      "bytes": 1413,
++      "sha256": "9007a4d45fa3f2095fb1ea154414d307b1a4cb7e526f7e8014a0867130f76833",
++      "sourceSha256": "9007a4d45fa3f2095fb1ea154414d307b1a4cb7e526f7e8014a0867130f76833",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/double-happiness-mirror-48.png",
++      "bytes": 1556,
++      "sha256": "c3d2a5909f19be4ad0b394dab010a13a23b8763e570529768e974dfe7bf35b0b",
++      "sourceSha256": "c3d2a5909f19be4ad0b394dab010a13a23b8763e570529768e974dfe7bf35b0b",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/flower-scissors-48.png",
++      "bytes": 1329,
++      "sha256": "7ef036cd281c10f43731d026f8d86ab506e2a49db77c6fcdb724d7b061e1556a",
++      "sourceSha256": "7ef036cd281c10f43731d026f8d86ab506e2a49db77c6fcdb724d7b061e1556a",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/hairpin-ring-48.png",
++      "bytes": 1158,
++      "sha256": "5964ac036f55c0e40afa84671c2922fc86a68c1e1665d598b4368c01418d84ea",
++      "sourceSha256": "5964ac036f55c0e40afa84671c2922fc86a68c1e1665d598b4368c01418d84ea",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/hand-mirror-48.png",
++      "bytes": 1470,
++      "sha256": "9ca508f959504b3d6b16ebbe5932bf5e29f721046eea63dad27df68237670264",
++      "sourceSha256": "9ca508f959504b3d6b16ebbe5932bf5e29f721046eea63dad27df68237670264",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/kettle-hook-48.png",
++      "bytes": 1029,
++      "sha256": "028b78dc849de5e826c769f0bf0c86940a05963fe95d9d460db9073acd75e9e7",
++      "sourceSha256": "028b78dc849de5e826c769f0bf0c86940a05963fe95d9d460db9073acd75e9e7",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/thread-scissors-48.png",
++      "bytes": 1477,
++      "sha256": "3bfdbdbc145e7027b47ad16fb33130b35b85a1f135cc28f23761b816aa76413c",
++      "sourceSha256": "3bfdbdbc145e7027b47ad16fb33130b35b85a1f135cc28f23761b816aa76413c",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/b09-scene-wares/ware-blank-48.png",
++      "bytes": 1272,
++      "sha256": "12fa57d4d9ebafdf7ba6827ba9acb7aec7000ec388ebf0558145f11cdd755499",
++      "sourceSha256": "12fa57d4d9ebafdf7ba6827ba9acb7aec7000ec388ebf0558145f11cdd755499",
++      "transform": "nearest-48-production"
++    },
++    {
++      "path": "formal/wares/scene-order-tea-lift-48.png",
++      "bytes": 314,
++      "sha256": "03bc84ce75b8de001f2a4ae5949ea9a9ad25671470197692b7c0357c7ff0c3ee",
++      "sourceSha256": "03bc84ce75b8de001f2a4ae5949ea9a9ad25671470197692b7c0357c7ff0c3ee",
++      "transform": "nearest-48-production"
+     }
+   ]
+-}
+\ No newline at end of file
++}

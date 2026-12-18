@@ -1,0 +1,457 @@
+{
+  "shots": {
+    "01-guide-tabs-moved-down": "docs/validation/evidence/2026-12-17-round7-experience/01-guide-tabs-moved-down.png",
+    "02-guide-tools-tab": "docs/validation/evidence/2026-12-17-round7-experience/02-guide-tools-tab.png",
+    "03-codex-sets-only-set-skins": "docs/validation/evidence/2026-12-17-round7-experience/03-codex-sets-only-set-skins.png",
+    "04-codex-sets-preview-ember": "docs/validation/evidence/2026-12-17-round7-experience/04-codex-sets-preview-ember.png",
+    "05-codex-sets-equipped-ember": "docs/validation/evidence/2026-12-17-round7-experience/05-codex-sets-equipped-ember.png",
+    "06-codex-sets-unequipped": "docs/validation/evidence/2026-12-17-round7-experience/06-codex-sets-unequipped.png",
+    "07-codex-sets-locked-skin-blocked": "docs/validation/evidence/2026-12-17-round7-experience/07-codex-sets-locked-skin-blocked.png",
+    "08-chest-equipment-look-line": "docs/validation/evidence/2026-12-17-round7-experience/08-chest-equipment-look-line.png",
+    "09-battle-buff-arcs-full": "docs/validation/evidence/2026-12-17-round7-experience/09-battle-buff-arcs-full.png",
+    "10-battle-buff-arcs-shortening": "docs/validation/evidence/2026-12-17-round7-experience/10-battle-buff-arcs-shortening.png",
+    "11-battle-speed-check": "docs/validation/evidence/2026-12-17-round7-experience/11-battle-speed-check.png",
+    "12-chest-after-set-skin": "docs/validation/evidence/2026-12-17-round7-experience/12-chest-after-set-skin.png",
+    "13-chest-after-equip-hear-fire": "docs/validation/evidence/2026-12-17-round7-experience/13-chest-after-equip-hear-fire.png"
+  },
+  "records": [
+    {
+      "name": "guideLayout",
+      "value": {
+        "plaque": {
+          "name": "PixelPanel",
+          "label": "",
+          "x": 0,
+          "y": 586,
+          "w": 380,
+          "h": 70,
+          "top": 621,
+          "bottom": 551
+        },
+        "body": {
+          "name": "PixelPanel",
+          "label": "",
+          "x": 0,
+          "y": 60,
+          "w": 660,
+          "h": 540,
+          "top": 330,
+          "bottom": -210
+        },
+        "tabs": [
+          {
+            "name": "PixelButton",
+            "label": "怎么赢",
+            "x": -156,
+            "y": 489,
+            "w": 300,
+            "h": 72,
+            "top": 525,
+            "bottom": 453
+          },
+          {
+            "name": "PixelButton",
+            "label": "砖块与落物",
+            "x": 156,
+            "y": 489,
+            "w": 300,
+            "h": 72,
+            "top": 525,
+            "bottom": 453
+          },
+          {
+            "name": "PixelButton",
+            "label": "连击与得分",
+            "x": -156,
+            "y": 392,
+            "w": 300,
+            "h": 72,
+            "top": 428,
+            "bottom": 356
+          },
+          {
+            "name": "PixelButton",
+            "label": "炉具与改炉卡",
+            "x": 156,
+            "y": 392,
+            "w": 300,
+            "h": 72,
+            "top": 428,
+            "bottom": 356
+          }
+        ],
+        "tabGapAbove": 26,
+        "tabGapBelow": 26
+      }
+    },
+    {
+      "name": "guideTabAfterTap",
+      "value": "tools"
+    },
+    {
+      "name": "setsBefore",
+      "value": {
+        "saveLook": "default",
+        "selectedLook": "default",
+        "viewLook": "default",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "已卸下",
+            "disabled": true
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "setsTexts",
+      "value": [
+        "当前挡板外观：默认",
+        "已装备：默认",
+        "来源：初始默认外观"
+      ]
+    },
+    {
+      "name": "setsAfterPickEmber",
+      "value": {
+        "saveLook": "default",
+        "selectedLook": "ember-pattern",
+        "viewLook": "default",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "装备",
+            "disabled": false
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "setsAfterPickEmberTexts",
+      "value": [
+        "当前挡板外观：默认",
+        "预览：余火纹",
+        "来源：上元灯器套装 / 余火纹挡板"
+      ]
+    },
+    {
+      "name": "setsAfterEquip",
+      "value": {
+        "saveLook": "ember-pattern",
+        "selectedLook": "ember-pattern",
+        "viewLook": "ember-pattern",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "卸下",
+            "disabled": false
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "setsAfterUnequip",
+      "value": {
+        "saveLook": "default",
+        "selectedLook": "default",
+        "viewLook": "default",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "已卸下",
+            "disabled": true
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "lockedSetSkin",
+      "value": {
+        "saveLook": "undying-heart",
+        "selectedLook": "undying-heart",
+        "viewLook": "undying-heart",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "卸下",
+            "disabled": false
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "lockedSetSkinTexts",
+      "value": [
+        "当前挡板外观：不熄炉心",
+        "已装备：不熄炉心"
+      ]
+    },
+    {
+      "name": "lockedSetSkinAfterTap",
+      "value": {
+        "saveLook": "undying-heart",
+        "selectedLook": "undying-heart",
+        "viewLook": "undying-heart",
+        "chips": [
+          {
+            "label": "默认",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "余火纹",
+            "y": -466,
+            "disabled": false
+          },
+          {
+            "label": "流金",
+            "y": -466,
+            "disabled": true
+          },
+          {
+            "label": "不熄炉心",
+            "y": -466,
+            "disabled": true
+          }
+        ],
+        "actions": [
+          {
+            "label": "卸下",
+            "disabled": false
+          }
+        ],
+        "texts": []
+      }
+    },
+    {
+      "name": "chestLookTexts",
+      "value": [
+        "挡板 · 未装备",
+        "外观 · 余火纹"
+      ]
+    },
+    {
+      "name": "battleBuffsFresh",
+      "value": {
+        "activeBuffs": {
+          "slowRemainingMs": 8000,
+          "slowMaxMs": 24000,
+          "slowAnchorMs": 8000,
+          "wideRemainingMs": 10000,
+          "wideMaxMs": 30000,
+          "wideAnchorMs": 10000,
+          "shieldRemainingMs": 12000,
+          "shieldAnchorMs": 12000,
+          "shieldCharges": 1,
+          "shieldMaxCharges": 2
+        },
+        "ballSpeed": 0
+      }
+    },
+    {
+      "name": "battleBuffsHalf",
+      "value": {
+        "activeBuffs": {
+          "slowRemainingMs": 4883,
+          "slowMaxMs": 24000,
+          "slowAnchorMs": 8000,
+          "wideRemainingMs": 6883,
+          "wideMaxMs": 30000,
+          "wideAnchorMs": 10000,
+          "shieldRemainingMs": 0,
+          "shieldAnchorMs": 0,
+          "shieldCharges": 0,
+          "shieldMaxCharges": 2
+        },
+        "ballSpeed": 0
+      }
+    },
+    {
+      "name": "speedLaunch",
+      "value": {
+        "baseSpeed": 350,
+        "maxSpeed": 470,
+        "ballSpeed": null,
+        "cleared": 0
+      }
+    },
+    {
+      "name": "speedAfterTenBricks",
+      "value": {
+        "baseSpeed": 352,
+        "maxSpeed": 470,
+        "ballSpeed": null,
+        "cleared": 10
+      }
+    },
+    {
+      "name": "speedAfterHundredBricks",
+      "value": {
+        "baseSpeed": 371,
+        "maxSpeed": 470,
+        "ballSpeed": null,
+        "cleared": 100
+      }
+    },
+    {
+      "name": "speedOverdriveMultiplier",
+      "value": false
+    },
+    {
+      "name": "crossPageBefore",
+      "value": {
+        "saveLook": "ember-pattern",
+        "paddleItemId": null,
+        "header": [
+          "挡板 · 未装备",
+          "外观 · 余火纹"
+        ],
+        "hearFire": {
+          "label": "装备",
+          "disabled": false
+        },
+        "oldWood": {
+          "label": "装备",
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "crossPageAfterEquipHearFire",
+      "value": {
+        "saveLook": "paddle-hear-fire",
+        "paddleItemId": "paddle-hear-fire",
+        "header": [
+          "挡板 · 听火挡板",
+          "外观 · 听火"
+        ],
+        "hearFire": {
+          "label": "卸下",
+          "disabled": false
+        },
+        "oldWood": {
+          "label": "装备",
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "consoleErrors",
+      "value": []
+    },
+    {
+      "name": "exceptions",
+      "value": 0
+    }
+  ]
+}

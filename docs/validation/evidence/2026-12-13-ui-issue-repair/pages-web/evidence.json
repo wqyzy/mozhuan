@@ -1,0 +1,1547 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "actions": [
+    {
+      "name": "intro",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\01-intro.png"
+    },
+    {
+      "name": "scene-hub",
+      "state": {
+        "screen": "SceneHub",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "core",
+            "card",
+            "heavy",
+            "eye",
+            "rebound",
+            "drop"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\02-scene-hub.png"
+    },
+    {
+      "name": "shop",
+      "state": {
+        "screen": "Shop",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "core",
+            "card",
+            "heavy",
+            "eye",
+            "rebound",
+            "drop"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\02b-shop.png"
+    },
+    {
+      "name": "current-scene-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "core",
+            "card",
+            "heavy",
+            "eye",
+            "rebound",
+            "drop"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\02c-current-scene-orders.png"
+    },
+    {
+      "name": "scene-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\03-scene-orders.png"
+    },
+    {
+      "name": "order-intro",
+      "value": true,
+      "state": {
+        "screen": "OrderIntro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\04-order-intro.png"
+    },
+    {
+      "name": "tool-select",
+      "value": true,
+      "state": {
+        "screen": "ToolSelect",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\05-tool-select.png"
+    },
+    {
+      "name": "round-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 0,
+          "score": 0,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0.30303030303030304,
+          "maxRenderMs": 3,
+          "performanceMode": false,
+          "brickSprites": 278,
+          "brickSpritePool": 202,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\06-round-start.png"
+    },
+    {
+      "name": "battle-playing",
+      "value": {
+        "state": "Playing",
+        "orderId": "scene-lantern-street-1-light-hook",
+        "orderName": "灯钩",
+        "toolId": null,
+        "layoutId": "wall",
+        "rarity": "normal",
+        "skinId": "default",
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true,
+        "fireLeft": 3,
+        "heat": 12,
+        "overdriveRemainingMs": 0,
+        "overdriveActive": false,
+        "score": 300,
+        "combo": 2,
+        "maxCombo": 2,
+        "progress": 0,
+        "bricksRemaining": 258,
+        "bumpers": 18,
+        "shieldsRemaining": 0,
+        "coreHp": 20,
+        "coreMaxHp": 20,
+        "coreDefeated": false,
+        "balls": 1,
+        "elapsedMs": 3300,
+        "revealDelayMs": 0,
+        "choiceRemainingMs": 0,
+        "offeredCardIds": [],
+        "bossPhase": 0,
+        "bossHp": 20,
+        "bossMaxHp": 20,
+        "softTimeoutReached": false,
+        "activeBuffs": {
+          "slowRemainingMs": 0,
+          "wideRemainingMs": 0,
+          "shieldRemainingMs": 0,
+          "shieldCharges": 0
+        },
+        "grade": null,
+        "price": null,
+        "result": null
+      },
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 1,
+          "score": 300,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 1,
+          "avgRenderMs": 0.14166666666666666,
+          "maxRenderMs": 1,
+          "performanceMode": false,
+          "brickSprites": 276,
+          "brickSpritePool": 204,
+          "activeParticles": 1,
+          "trailSegments": 1,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\07-battle-playing.png"
+    },
+    {
+      "name": "paused",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 1,
+          "score": 300,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 1,
+          "avgRenderMs": 0.15833333333333333,
+          "maxRenderMs": 1,
+          "performanceMode": false,
+          "brickSprites": 276,
+          "brickSpritePool": 204,
+          "activeParticles": 0,
+          "trailSegments": 1,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\07b-paused.png"
+    },
+    {
+      "name": "resumed",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 0,
+          "score": 300,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 1,
+          "avgRenderMs": 0.25833333333333336,
+          "maxRenderMs": 1,
+          "performanceMode": false,
+          "brickSprites": 276,
+          "brickSpritePool": 204,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\07c-resumed.png"
+    },
+    {
+      "name": "choice",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Choice",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0.5,
+          "coreHp": 10,
+          "coreMaxHp": 20,
+          "balls": 3,
+          "score": 294050,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy",
+            "drop",
+            "rebound",
+            "core",
+            "card"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 43,
+          "brickSpritePool": 437,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\08-choice.png"
+    },
+    {
+      "name": "after-choice",
+      "value": {
+        "state": "Playing",
+        "orderId": "scene-lantern-street-1-light-hook",
+        "orderName": "灯钩",
+        "toolId": null,
+        "layoutId": "wall",
+        "rarity": "normal",
+        "skinId": "default",
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true,
+        "fireLeft": 2,
+        "heat": 36,
+        "overdriveRemainingMs": 0,
+        "overdriveActive": false,
+        "score": 336300,
+        "combo": 266,
+        "maxCombo": 266,
+        "progress": 0.95,
+        "bricksRemaining": 8,
+        "bumpers": 18,
+        "shieldsRemaining": 0,
+        "coreHp": 1,
+        "coreMaxHp": 20,
+        "coreDefeated": false,
+        "balls": 6,
+        "elapsedMs": 61850,
+        "revealDelayMs": 0,
+        "choiceRemainingMs": 0,
+        "offeredCardIds": [
+          "add-coal",
+          "change-water",
+          "seal-furnace"
+        ],
+        "bossPhase": 0,
+        "bossHp": 1,
+        "bossMaxHp": 20,
+        "softTimeoutReached": false,
+        "activeBuffs": {
+          "slowRemainingMs": 0,
+          "wideRemainingMs": 0,
+          "shieldRemainingMs": 5733,
+          "shieldCharges": 1
+        },
+        "grade": null,
+        "price": null,
+        "result": null
+      },
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0.95,
+          "coreHp": 1,
+          "coreMaxHp": 20,
+          "balls": 6,
+          "score": 337050,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy",
+            "drop",
+            "rebound",
+            "core",
+            "card"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0.09166666666666666,
+          "maxRenderMs": 1,
+          "performanceMode": false,
+          "brickSprites": 25,
+          "brickSpritePool": 455,
+          "activeParticles": 16,
+          "trailSegments": 12,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09-after-choice.png"
+    },
+    {
+      "name": "settlement",
+      "state": {
+        "screen": "Settlement",
+        "state": {
+          "state": "GradeSettlement",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 1,
+          "coreHp": 0,
+          "coreMaxHp": 20,
+          "balls": 6,
+          "score": 338300,
+          "result": "clear"
+        },
+        "save": {
+          "coins": 18,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "drag",
+            "eye",
+            "heavy",
+            "drop",
+            "rebound",
+            "core",
+            "card"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09b-settlement.png"
+    },
+    {
+      "name": "fail-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09c-fail-orders.png"
+    },
+    {
+      "name": "fail-order-intro",
+      "value": true,
+      "state": {
+        "screen": "OrderIntro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09d-fail-order-intro.png"
+    },
+    {
+      "name": "fail-tool-select",
+      "value": true,
+      "state": {
+        "screen": "ToolSelect",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09e-fail-tool-select.png"
+    },
+    {
+      "name": "fail-round-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 0,
+          "score": 0,
+          "result": null
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0.12121212121212122,
+          "maxRenderMs": 2,
+          "performanceMode": false,
+          "brickSprites": 278,
+          "brickSpritePool": 202,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09f-fail-round-start.png"
+    },
+    {
+      "name": "fail-settlement",
+      "state": {
+        "screen": "Settlement",
+        "state": {
+          "state": "FailSettlement",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 0,
+          "score": 200,
+          "result": "fail"
+        },
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "currentSceneId": "lantern-street",
+          "unlockedSceneIds": [
+            "lantern-street"
+          ],
+          "completedOrderIds": [],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": [
+            "heavy",
+            "drag",
+            "rebound"
+          ]
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\09g-fail-settlement.png"
+    },
+    {
+      "name": "next-scene-unlocked",
+      "state": {
+        "screen": "SceneHub",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\10-next-scene-unlocked.png"
+    },
+    {
+      "name": "scene-orders-complete",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\11-scene-orders-complete.png"
+    },
+    {
+      "name": "inventory",
+      "state": {
+        "screen": "SceneInventory",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\12-inventory.png"
+    },
+    {
+      "name": "chest-opened",
+      "value": true,
+      "state": {
+        "screen": "SceneInventory",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 3,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [
+            "lantern-street:375"
+          ],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\13-chest-opened.png"
+    },
+    {
+      "name": "equipped",
+      "value": true,
+      "state": {
+        "screen": "SceneInventory",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 3,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [
+            "lantern-street:375"
+          ],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": "paddle-ember-pattern"
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\13b-equipped.png"
+    },
+    {
+      "name": "codex-25",
+      "state": {
+        "screen": "Codex",
+        "state": null,
+        "save": {
+          "coins": 50,
+          "fragments": 3,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack"
+          ],
+          "chestClaims": [
+            "lantern-street:375"
+          ],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": "paddle-ember-pattern"
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\14-codex-25.png"
+    },
+    {
+      "name": "boss-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "save": {
+          "coins": 90,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack",
+            "scene-ancient-temple-1-bell-clapper",
+            "scene-ancient-temple-2-qing-striker",
+            "scene-ancient-temple-3-incense-burner",
+            "scene-ancient-temple-4-buddhist-lamp-stand"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\15-boss-orders.png"
+    },
+    {
+      "name": "boss-order-intro",
+      "value": true,
+      "state": {
+        "screen": "OrderIntro",
+        "state": null,
+        "save": {
+          "coins": 90,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack",
+            "scene-ancient-temple-1-bell-clapper",
+            "scene-ancient-temple-2-qing-striker",
+            "scene-ancient-temple-3-incense-burner",
+            "scene-ancient-temple-4-buddhist-lamp-stand"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\16-boss-order-intro.png"
+    },
+    {
+      "name": "boss-tool-select",
+      "value": true,
+      "state": {
+        "screen": "ToolSelect",
+        "state": null,
+        "save": {
+          "coins": 90,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack",
+            "scene-ancient-temple-1-bell-clapper",
+            "scene-ancient-temple-2-qing-striker",
+            "scene-ancient-temple-3-incense-burner",
+            "scene-ancient-temple-4-buddhist-lamp-stand"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0,
+          "maxRenderMs": 0,
+          "performanceMode": false,
+          "brickSprites": 0,
+          "brickSpritePool": 480,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\17-boss-tool-select.png"
+    },
+    {
+      "name": "boss-round-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-ancient-temple-5-small-bronze-bell",
+          "progress": 0,
+          "coreHp": 28,
+          "coreMaxHp": 28,
+          "balls": 0,
+          "score": 0,
+          "result": null
+        },
+        "save": {
+          "coins": 90,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack",
+            "scene-ancient-temple-1-bell-clapper",
+            "scene-ancient-temple-2-qing-striker",
+            "scene-ancient-temple-3-incense-burner",
+            "scene-ancient-temple-4-buddhist-lamp-stand"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0.23529411764705882,
+          "maxRenderMs": 2,
+          "performanceMode": false,
+          "brickSprites": 359,
+          "brickSpritePool": 121,
+          "activeParticles": 0,
+          "trailSegments": 0,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\18-boss-round-start.png"
+    },
+    {
+      "name": "boss-peak",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Boss",
+          "orderId": "scene-ancient-temple-5-small-bronze-bell",
+          "progress": 0.0357142857142857,
+          "coreHp": 27,
+          "coreMaxHp": 28,
+          "balls": 2,
+          "score": 196100,
+          "result": null
+        },
+        "save": {
+          "coins": 90,
+          "fragments": 0,
+          "currentSceneId": "ancient-temple",
+          "unlockedSceneIds": [
+            "lantern-street",
+            "ancient-temple"
+          ],
+          "completedOrderIds": [
+            "scene-lantern-street-1-light-hook",
+            "scene-lantern-street-2-light-rack",
+            "scene-lantern-street-3-shade-holder",
+            "scene-lantern-street-4-carry-lantern-ring",
+            "scene-lantern-street-5-carousel-lamp-rack",
+            "scene-ancient-temple-1-bell-clapper",
+            "scene-ancient-temple-2-qing-striker",
+            "scene-ancient-temple-3-incense-burner",
+            "scene-ancient-temple-4-buddhist-lamp-stand"
+          ],
+          "chestClaims": [],
+          "equipment": {
+            "ballItemId": null,
+            "paddleItemId": null
+          },
+          "tutorialHintsSeen": []
+        },
+        "performance": {
+          "lastRenderMs": 0,
+          "avgRenderMs": 0.44,
+          "maxRenderMs": 1,
+          "performanceMode": false,
+          "brickSprites": 178,
+          "brickSpritePool": 302,
+          "activeParticles": 53,
+          "trailSegments": 2,
+          "feedbackMode": "comfort",
+          "particleCap": 80,
+          "trailNodeCap": 3,
+          "shakeEnabled": false
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-issue-repair\\pages-web\\19-boss-peak.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "final": {
+    "screen": "Round",
+    "state": {
+      "state": "Boss",
+      "orderId": "scene-ancient-temple-5-small-bronze-bell",
+      "progress": 0.0357142857142857,
+      "coreHp": 27,
+      "coreMaxHp": 28,
+      "balls": 1,
+      "score": 209100,
+      "result": null
+    },
+    "save": {
+      "coins": 90,
+      "fragments": 0,
+      "currentSceneId": "ancient-temple",
+      "unlockedSceneIds": [
+        "lantern-street",
+        "ancient-temple"
+      ],
+      "completedOrderIds": [
+        "scene-lantern-street-1-light-hook",
+        "scene-lantern-street-2-light-rack",
+        "scene-lantern-street-3-shade-holder",
+        "scene-lantern-street-4-carry-lantern-ring",
+        "scene-lantern-street-5-carousel-lamp-rack",
+        "scene-ancient-temple-1-bell-clapper",
+        "scene-ancient-temple-2-qing-striker",
+        "scene-ancient-temple-3-incense-burner",
+        "scene-ancient-temple-4-buddhist-lamp-stand"
+      ],
+      "chestClaims": [],
+      "equipment": {
+        "ballItemId": null,
+        "paddleItemId": null
+      },
+      "tutorialHintsSeen": []
+    },
+    "performance": {
+      "lastRenderMs": 0,
+      "avgRenderMs": 0.40540540540540543,
+      "maxRenderMs": 1,
+      "performanceMode": false,
+      "brickSprites": 169,
+      "brickSpritePool": 311,
+      "activeParticles": 80,
+      "trailSegments": 1,
+      "feedbackMode": "comfort",
+      "particleCap": 80,
+      "trailNodeCap": 3,
+      "shakeEnabled": false
+    }
+  }
+}

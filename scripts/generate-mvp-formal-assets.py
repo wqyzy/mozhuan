@@ -16,8 +16,51 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets-source/furnace-fire/assets/mvp-formal-20261203"
-TOKENS_PATH = ROOT / "assets-source/furnace-fire/assets/v0.5/style-tokens.json"
-T = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
+STYLE_BIBLE_PATH = ROOT / "assets-source/furnace-fire/prompts/style-bible.json"
+
+# The existing batch predates the style-bible schema. Keep its generator contract
+# stable while making prompts/style-bible.json the single upstream source.
+LEGACY_PALETTE_ALIASES = {
+    "mountains": "mountain",
+    "walls": "wall",
+    "roofs": "roof",
+    "timber": "wood",
+}
+LEGACY_PALETTE_EXTENSIONS = {
+    "paper": ["#FFF4DD", "#FFF7D6"],
+    "brass": ["#D9A66C", "#F2C66D"],
+    "clay": ["#B94E3B"],
+    "jade": ["#2F9E8F"],
+    "iron": ["#454B4D"],
+    "plum": ["#6B4E71"],
+}
+
+
+def load_style_tokens(path=STYLE_BIBLE_PATH):
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    palette = dict(raw.get("palette", {}))
+    for legacy_key, current_key in LEGACY_PALETTE_ALIASES.items():
+        if legacy_key not in palette and current_key in palette:
+            palette[legacy_key] = palette[current_key]
+    for key, value in LEGACY_PALETTE_EXTENSIONS.items():
+        palette.setdefault(key, value)
+    required = [
+        "outline", "paper", "sky", "snow", "water", "grass", "mountains",
+        "walls", "roofs", "stone", "timber", "lantern", "furnace", "brass",
+        "clay", "jade", "iron", "plum",
+    ]
+    missing = [key for key in required if key not in palette]
+    if missing:
+        raise ValueError(f"style-bible palette missing required keys: {', '.join(missing)}")
+    return {
+        "styleId": raw["id"],
+        "name": raw["style"]["name"],
+        "author": raw.get("author", "项目内部 AI 协作生成"),
+        "palette": palette,
+    }
+
+
+T = load_style_tokens()
 P = T["palette"]
 O = P["outline"][0]
 PAPER, PAPER2 = P["paper"]

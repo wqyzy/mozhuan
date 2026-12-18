@@ -1,0 +1,67 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "actions": [
+    {
+      "name": "p10-round-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 0,
+          "score": 0
+        },
+        "labels": []
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p10-baseline\\p10-round-start.png"
+    },
+    {
+      "name": "p10-battle-playing",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 1,
+          "score": 200
+        },
+        "labels": []
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p10-baseline\\p10-battle-playing.png"
+    },
+    {
+      "name": "p10-paused",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "progress": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "balls": 1,
+          "score": 200
+        },
+        "labels": []
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-ui-next\\p10-baseline\\p10-paused.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

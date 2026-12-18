@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-12-18T14:27:30.717Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-battle-default-new-bricks-core": "docs/validation/evidence/2026-12-18-round26-skin-pack/01-battle-default-new-bricks-core.png",
+    "02-battle-mythic-ball-paddle": "docs/validation/evidence/2026-12-18-round26-skin-pack/02-battle-mythic-ball-paddle.png",
+    "03-core-cracked-1": "docs/validation/evidence/2026-12-18-round26-skin-pack/03-core-cracked-1.png",
+    "04-core-cracked-half": "docs/validation/evidence/2026-12-18-round26-skin-pack/04-core-cracked-half.png",
+    "05-core-shattered": "docs/validation/evidence/2026-12-18-round26-skin-pack/05-core-shattered.png",
+    "06-battle-set-skin-bamboo": "docs/validation/evidence/2026-12-18-round26-skin-pack/06-battle-set-skin-bamboo.png",
+    "07-scene-inventory": "docs/validation/evidence/2026-12-18-round26-skin-pack/07-scene-inventory.png"
+  },
+  "records": [
+    {
+      "name": "defaultBattle",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 11,
+        "coreMaxHp": 11,
+        "coreHits": 0,
+        "bricksRemaining": 260,
+        "ballItemId": null,
+        "paddleItemId": null,
+        "paddleLook": "default",
+        "skinId": "default",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "mythicBattle",
+      "value": {
+        "state": "Playing",
+        "coreHp": 11,
+        "coreMaxHp": 11,
+        "coreHits": 0,
+        "bricksRemaining": 260,
+        "ballItemId": "ball-undying",
+        "paddleItemId": "paddle-heart",
+        "paddleLook": "paddle-heart",
+        "skinId": "default",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "coreCracked1",
+      "value": {
+        "state": "Playing",
+        "coreHp": 10,
+        "coreMaxHp": 11,
+        "coreHits": 1,
+        "bricksRemaining": 260,
+        "ballItemId": "ball-undying",
+        "paddleItemId": "paddle-heart",
+        "paddleLook": "paddle-heart",
+        "skinId": "default",
+        "heat": 10,
+        "combo": 1
+      }
+    },
+    {
+      "name": "coreCrackedHalf",
+      "value": {
+        "state": "Playing",
+        "coreHp": 6,
+        "coreMaxHp": 11,
+        "coreHits": 5,
+        "bricksRemaining": 260,
+        "ballItemId": "ball-undying",
+        "paddleItemId": "paddle-heart",
+        "paddleLook": "paddle-heart",
+        "skinId": "default",
+        "heat": 50,
+        "combo": 5
+      }
+    },
+    {
+      "name": "coreShattered",
+      "value": {
+        "state": "Playing",
+        "coreHp": 0,
+        "coreMaxHp": 11,
+        "coreHits": 11,
+        "bricksRemaining": 256,
+        "ballItemId": "ball-undying",
+        "paddleItemId": "paddle-heart",
+        "paddleLook": "paddle-heart",
+        "skinId": "default",
+        "heat": 0,
+        "combo": 15
+      }
+    },
+    {
+      "name": "setSkinBattle",
+      "value": {
+        "state": "Playing",
+        "coreHp": 11,
+        "coreMaxHp": 11,
+        "coreHits": 0,
+        "bricksRemaining": 260,
+        "ballItemId": null,
+        "paddleItemId": null,
+        "paddleLook": "ember-pattern",
+        "skinId": "ember-pattern",
+        "heat": 0,
+        "combo": 0
+      }
+    },
+    {
+      "name": "inventoryScreen",
+      "value": "SceneInventory"
+    },
+    {
+      "name": "inventoryTexts",
+      "value": [
+        "灯市街 · 宝箱与装备",
+        "当前装备",
+        "碎片 0",
+        "余火球 · 混沌太极球",
+        "挡板 · 太极乾坤挡板",
+        "外观 · 太极乾坤",
+        "道具效果",
+        "已开启",
+        "神话概率：青铜1% · 白银3% · 黄金8%\n5 箱保底史诗 · 15 箱必出未拥有神话 · 重复转碎片",
+        "余火球",
+        "挡板",
+        "粗朴青石球",
+        "普通 · 持有 0",
+        "装备",
+        "兑换 15",
+        "铜鎏暖玉球",
+        "精良 · 持有 0",
+        "装备",
+        "兑换 25",
+        "朱砂祥云球",
+        "稀有 · 持有 0",
+        "装备",
+        "兑换 40",
+        "玄铁星火球",
+        "史诗 · 持有 0",
+        "装备",
+        "兑换 65",
+        "麒麟瑞炎球",
+        "史诗 · 持有 0",
+        "装备",
+        "兑换 65",
+        "沧海流云球",
+        "史诗 · 持有 1",
+        "装备",
+        "兑换 65",
+        "混沌太极球",
+        "神话 · 持有 1",
+        "卸下",
+        "兑换 100",
+        "粗木简石挡板",
+        "普通 · 持有 0",
+        "装备",
+        "兑换 15",
+        "青铜兽纹挡板",
+        "精良 · 持有 0",
+        "装备",
+        "兑换 25",
+        "瑞云朱漆挡板",
+        "稀有 · 持有 0",
+        "装备",
+        "兑换 40",
+        "玄铁天雷挡板",
+        "史诗 · 持有 0",
+        "装备",
+        "兑换 65",
+        "沧海流云挡板",
+        "史诗 · 持有 1",
+        "装备",
+        "兑换 65",
+        "麒麟瑞炎挡板",
+        "史诗 · 持有 0",
+        "装备",
+        "兑换 65",
+        "太极乾坤挡板",
+        "神话 · 持有 1",
+        "卸下",
+        "兑换 100"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

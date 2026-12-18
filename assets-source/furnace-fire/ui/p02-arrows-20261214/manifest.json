@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-14",
+  "generator": "scripts/generate-p02-arrow-sprites.py",
+  "grid": [
+    32,
+    32
+  ],
+  "scale": 4,
+  "size": [
+    128,
+    128
+  ],
+  "sourcePalette": "game/assets/scripts/presentation/theme/tokens.ts: FURNACE_CITY_PALETTE",
+  "files": {
+    "arrow-left-128.png": {
+      "sha256": "e2d73d6f3f6da324fb693cf6465a7bf0fb970d4cd17b94e1f76a8adab4253093",
+      "bytes": 988
+    },
+    "arrow-right-128.png": {
+      "sha256": "33c46fec91fa9ce8c75c8f0c14aef796c8039f259fba18b2f8b9a8ea66ec3be9",
+      "bytes": 1037
+    }
+  }
+}

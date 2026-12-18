@@ -1,0 +1,157 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-14T08:27:14.593Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "mode": "before",
+  "actions": [
+    {
+      "name": "p01-start",
+      "pass": true,
+      "state": {
+        "screen": "SceneHub",
+        "state": null,
+        "labels": [
+          "炉火不熄",
+          "炉钱",
+          "0",
+          "碎片",
+          "0",
+          "灯市街",
+          "上元前让灯市街重新亮起来",
+          "已完成 0/5",
+          "场景总分 0/500",
+          "未解锁",
+          "完成前一处场景后开启",
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "buttons": [
+          {
+            "label": "查看场景订单",
+            "x": 0,
+            "y": -314,
+            "width": 560,
+            "height": 96
+          },
+          {
+            "label": "重玩纪录",
+            "x": -165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "场景宝箱",
+            "x": 165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "炉具铺",
+            "x": -243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "图鉴",
+            "x": -81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "纪录",
+            "x": 81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "设置",
+            "x": 243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          }
+        ],
+        "assets": [],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-pilot\\pages\\p01-before.png",
+      "pressedImage": "docs\\validation\\evidence\\2026-12-14-user-ui-pilot\\pages\\p01-before-pressed.png"
+    },
+    {
+      "name": "p07-confirm",
+      "pass": true,
+      "state": {
+        "screen": "ToolSelect",
+        "state": null,
+        "labels": [
+          "当前订单：灯钩",
+          "开工前选 1 件炉具",
+          "推荐打法：瞄准核心",
+          "空手也能打，击破核心即可交差",
+          "炉具可在铺子用炉钱解锁",
+          "开炉",
+          "去铺子"
+        ],
+        "buttons": [
+          {
+            "label": "开炉",
+            "x": 0,
+            "y": -396,
+            "width": 540,
+            "height": 96
+          },
+          {
+            "label": "去铺子",
+            "x": 0,
+            "y": -504,
+            "width": 300,
+            "height": 72
+          }
+        ],
+        "assets": [],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-pilot\\pages\\p07-before.png",
+      "pressedImage": "docs\\validation\\evidence\\2026-12-14-user-ui-pilot\\pages\\p07-before-pressed.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

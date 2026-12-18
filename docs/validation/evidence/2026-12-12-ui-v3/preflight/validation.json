@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "scope": "UI v3 preflight: fact sources, display sizes, sprite batch manifest, shared palette candidate, character seed pairing",
+  "status": "passed-with-pending-visual-and-user-decisions",
+  "checks": [
+    {
+      "id": "full-tests",
+      "command": "node --import ./tests/register-ts-loader.mjs --test tests/*.test.mjs",
+      "exitCode": 0,
+      "result": "182/182 passed"
+    },
+    {
+      "id": "architecture",
+      "command": "node scripts/check-architecture.mjs",
+      "exitCode": 0,
+      "result": "ok=true"
+    },
+    {
+      "id": "cocos-compat",
+      "command": "node scripts/check-cocos-compat.mjs",
+      "exitCode": 0,
+      "result": "ok=true"
+    },
+    {
+      "id": "ui-spec",
+      "command": "node scripts/check-ui-spec.mjs",
+      "exitCode": 0,
+      "result": "23 required v3 colors; no out-of-palette colors"
+    },
+    {
+      "id": "workspace",
+      "command": "./scripts/validate-workspace.ps1",
+      "exitCode": 0,
+      "result": "ok=true"
+    },
+    {
+      "id": "palette",
+      "command": "python _temp/ui-v3-palette/generate_palette.py --check",
+      "exitCode": 0,
+      "result": "80 unique colors; 23/23 required colors present; deterministic"
+    },
+    {
+      "id": "batch-dry-run",
+      "command": "python -X utf8 scripts/sn-sprite-batch.py --batch <wares|icons|bricks|ball|characters> --dry",
+      "exitCode": 0,
+      "result": "25/15/6/2/20 items; no images generated"
+    },
+    {
+      "id": "character-seeds",
+      "command": "node --test tests/sprite-batch-seeds.test.mjs",
+      "exitCode": 0,
+      "result": "3/3 passed; 10 character pairs share seeds; --only preserves seeds"
+    },
+    {
+      "id": "independent-review",
+      "command": "task-8 read-only review",
+      "exitCode": 0,
+      "result": "C01-C12 pass; C13 seed issue fixed and covered by regression"
+    }
+  ],
+  "corrections": [
+    "v3 master 5.3 contains 20 unique UI colors + 3 new scene colors = 23 required colors, not 27. No colors were invented.",
+    "Final execution plan and v3 master color counts were corrected to 23.",
+    "Character two-state generation now shares one seed per character and remains stable under --only filtering."
+  ],
+  "pending": [
+    "Homepage three questions and E05 customer identity approval",
+    "Human review and freeze of the 80-color candidate",
+    "Visual acceptance for P07/P08/P16/P17 and all remaining pages"
+  ]
+}

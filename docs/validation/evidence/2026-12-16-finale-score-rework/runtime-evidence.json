@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-16T15:36:28.678Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-finale-card-divine": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\01-finale-card-divine.png",
+    "02-finale-card-still-floating": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\02-finale-card-still-floating.png",
+    "03-settlement-divine-92": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\03-settlement-divine-92.png",
+    "04-finale-card-good": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\04-finale-card-good.png",
+    "05-settlement-good-63": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\05-settlement-good-63.png",
+    "06-settlement-fail": "docs\\validation\\evidence\\2026-12-16-finale-score-rework\\06-settlement-fail.png"
+  },
+  "records": [
+    {
+      "name": "clearSnapshot",
+      "value": {
+        "score": 100,
+        "grade": "divine",
+        "price": 18,
+        "result": "clear"
+      }
+    },
+    {
+      "name": "finaleAfterEntrance",
+      "value": {
+        "active": true,
+        "elapsed": 1.083199999988079,
+        "cardY": 14
+      }
+    },
+    {
+      "name": "finaleStillVisibleAfter5200ms",
+      "value": {
+        "active": true,
+        "elapsed": 5.601699999988076,
+        "cardY": 14
+      }
+    },
+    {
+      "name": "finaleAfterClick",
+      "value": {
+        "active": false
+      }
+    },
+    {
+      "name": "divineSettlementTexts",
+      "value": [
+        "器物出炉",
+        "本炉得分",
+        "92",
+        "交付炉钱",
+        "+18",
+        "完成度 20/20",
+        "余火 25/25",
+        "连击 21/25（最高 329 连击，封顶 400）",
+        "火眼砖 5/5",
+        "用时 21/25",
+        "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+        "灯钩挂上街灯，纸灯稳稳当当。",
+        "分享成绩",
+        "继续",
+        "返回首页"
+      ]
+    },
+    {
+      "name": "goodSnapshot",
+      "value": {
+        "score": 100,
+        "grade": "good",
+        "price": 8,
+        "result": "clear"
+      }
+    },
+    {
+      "name": "goodSettlementTexts",
+      "value": [
+        "器物出炉",
+        "本炉得分",
+        "63",
+        "交付炉钱",
+        "+8",
+        "完成度 20/20",
+        "余火 17/25",
+        "连击 5/25（最高 90 连击，封顶 400）",
+        "火眼砖 5/5",
+        "用时 16/25",
+        "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+        "灯钩挂上街灯，纸灯稳稳当当。",
+        "分享成绩",
+        "继续",
+        "返回首页"
+      ]
+    },
+    {
+      "name": "failSnapshot",
+      "value": {
+        "score": 100,
+        "grade": "coarse",
+        "price": 3,
+        "result": "fail"
+      }
+    },
+    {
+      "name": "failFinaleState",
+      "value": {
+        "active": false
+      }
+    },
+    {
+      "name": "failSettlementTexts",
+      "value": [
+        "这一炉没成",
+        "本炉得分",
+        "0",
+        "交付炉钱",
+        "+0",
+        "完成度 0/20",
+        "余火 8/25",
+        "连击 1/25（最高 10 连击，封顶 400）",
+        "火眼砖 0/5",
+        "用时 0/25",
+        "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+        "这一炉没成，随时可以再来。",
+        "分享成绩",
+        "继续",
+        "返回首页"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

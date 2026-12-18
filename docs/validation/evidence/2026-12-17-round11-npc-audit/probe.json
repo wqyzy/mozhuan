@@ -1,0 +1,48 @@
+{
+  "probes": [
+    {
+      "id": "scene-lantern-street-2-light-rack",
+      "customerId": "alu",
+      "requestText": "阿萝要一盏能提着跑的灯架。",
+      "deliveryText": "灯架被提起，暖光跟着脚步走。",
+      "customerAsset": "alu"
+    },
+    {
+      "id": "scene-lantern-street-4-carry-lantern-ring",
+      "customerId": "lao-kan",
+      "requestText": "更夫老阚要一枚顺手耐用的提灯环。",
+      "deliveryText": "老阚提起灯环，巡夜的路亮了起来。",
+      "customerAsset": "lao-kan"
+    },
+    {
+      "id": "scene-embroidery-workshop-1-thread-scissors",
+      "customerId": "zhishi",
+      "requestText": "绣坊要一把剪线不咬布的线剪。",
+      "deliveryText": "线剪落下，绣线断得干干净净。",
+      "customerAsset": "zhishi"
+    },
+    {
+      "id": "scene-embroidery-workshop-3-hand-mirror",
+      "customerId": "su-er",
+      "requestText": "苏二要一面照人清晰的铜镜。",
+      "deliveryText": "铜镜擦亮，绣娘们围着镜面梳头。",
+      "customerAsset": "su-er"
+    },
+    {
+      "id": "scene-ferry-crossing-1-tea-lift",
+      "customerId": "liu-xianzi",
+      "requestText": "柳先生要一只挂得稳的茶吊。",
+      "deliveryText": "茶吊悬在棚下，渡口又飘起茶香。",
+      "customerAsset": "liu-xianzi"
+    },
+    {
+      "id": "scene-ferry-crossing-2-kettle-hook",
+      "customerId": "liu-xianzi",
+      "requestText": "茶棚要一枚勾住壶梁的钩子。",
+      "deliveryText": "壶钩挂稳，热水注进茶碗。",
+      "customerAsset": "liu-xianzi"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

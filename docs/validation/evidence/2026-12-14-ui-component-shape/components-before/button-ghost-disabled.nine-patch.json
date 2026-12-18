@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.v3.button.ghost.disabled",
+  "state": "disabled",
+  "group": "button",
+  "image": "button-ghost-disabled.png",
+  "width": 320,
+  "height": 112,
+  "insets": [
+    16,
+    8,
+    16,
+    12
+  ],
+  "stretch": [
+    16,
+    8,
+    304,
+    100
+  ],
+  "content": [
+    16,
+    8,
+    304,
+    100
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

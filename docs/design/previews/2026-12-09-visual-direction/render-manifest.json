@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-09T05:22:13.445Z",
+  "source": "docs/design/previews/2026-12-09-visual-direction/index.html",
+  "designSize": [
+    720,
+    1280
+  ],
+  "exportSize": [
+    1440,
+    2560
+  ],
+  "files": [
+    {
+      "direction": "A",
+      "page": "home",
+      "file": "A-home-1440x2560.png",
+      "bytes": 941637,
+      "sha256": "3169943cf9c142234de30146f35d39cbc567dbaffd550b2d491069bb76b7aedc"
+    },
+    {
+      "direction": "A",
+      "page": "orders",
+      "file": "A-orders-1440x2560.png",
+      "bytes": 556923,
+      "sha256": "1511cf9c2000ac56bfc9fca6ba8379c2ffa560af9bc96c9492cd437f193a69ac"
+    },
+    {
+      "direction": "A",
+      "page": "battle",
+      "file": "A-battle-1440x2560.png",
+      "bytes": 1155367,
+      "sha256": "1ebc7b573cb10890b1104614e7cc2ae38d3641178a72dd78e3f14c418827a3c6"
+    },
+    {
+      "direction": "A",
+      "page": "settlement",
+      "file": "A-settlement-1440x2560.png",
+      "bytes": 301352,
+      "sha256": "7c138df0e06962e85a25bc397d3f7fd80d1223524ac30322128018a717a0bd1c"
+    },
+    {
+      "direction": "B",
+      "page": "home",
+      "file": "B-home-1440x2560.png",
+      "bytes": 1221441,
+      "sha256": "ed444f833105279404650994a061fdb99018b850e251d285f0ef2f6a462d3980"
+    },
+    {
+      "direction": "B",
+      "page": "orders",
+      "file": "B-orders-1440x2560.png",
+      "bytes": 430870,
+      "sha256": "a2bfaae118d6199ae39f58aa7b7325bdae9f15510d02d9d2083c1e4b6c263b53"
+    },
+    {
+      "direction": "B",
+      "page": "battle",
+      "file": "B-battle-1440x2560.png",
+      "bytes": 1315574,
+      "sha256": "d18baf69f10896209884270109f17504341071c862e7cbda45850af2b377e60d"
+    },
+    {
+      "direction": "B",
+      "page": "settlement",
+      "file": "B-settlement-1440x2560.png",
+      "bytes": 261734,
+      "sha256": "dc3b30bb10910f3296dd9aa809f9b3beb6aa0070984352c95c6e42d7415bb686"
+    },
+    {
+      "direction": "E",
+      "page": "home",
+      "file": "E-home-1440x2560.png",
+      "bytes": 951735,
+      "sha256": "87c99fe2279be009a4d7ef1bcafa91871102bebd448604cdcec2b566613217a8"
+    },
+    {
+      "direction": "E",
+      "page": "orders",
+      "file": "E-orders-1440x2560.png",
+      "bytes": 367660,
+      "sha256": "94c071fc57c2f7c7a28a1330a76bc78c952944569a8f708500c0e0e003e09eb2"
+    },
+    {
+      "direction": "E",
+      "page": "battle",
+      "file": "E-battle-1440x2560.png",
+      "bytes": 1198305,
+      "sha256": "5adfbf39f4df97ac4e215899171f3f8826d2e153746f13a2395e88b5aef4ab0f"
+    },
+    {
+      "direction": "E",
+      "page": "settlement",
+      "file": "E-settlement-1440x2560.png",
+      "bytes": 196214,
+      "sha256": "15ed5c6ed3052f520bbd669b6e5a0040326fe9818fc0fd726c6d513eac78223a"
+    }
+  ]
+}

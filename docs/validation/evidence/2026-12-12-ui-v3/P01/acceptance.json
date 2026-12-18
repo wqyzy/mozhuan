@@ -1,0 +1,80 @@
+{
+ "acceptance1_no_veil": {
+  "pass": true,
+  "worst_bands": [],
+  "bands": []
+ },
+ "acceptance3_animating": {
+  "pass": true,
+  "mean_abs_diff_title_region": 2.7
+ },
+ "acceptance5_fade_covers_screen": {
+  "pass": true,
+  "slide2": {
+   "bands": {
+    "top": {
+     "contrast": 0.6664,
+     "offset": 5.05
+    },
+    "middle": {
+     "contrast": 0.6666,
+     "offset": 4.97
+    },
+    "bottom": {
+     "contrast": 0.6669,
+     "offset": 4.99
+    }
+   },
+   "edge_rows_y138_168": {
+    "contrast": [
+     0.6666,
+     0.667,
+     0.6672,
+     0.6663,
+     0.667
+    ],
+    "offset": [
+     5.04,
+     5.01,
+     5.0,
+     5.03,
+     4.98
+    ]
+   },
+   "band_contrast_spread": 0.0005
+  },
+  "slide3": {
+   "bands": {
+    "top": {
+     "contrast": 0.6666,
+     "offset": 5.0
+    },
+    "middle": {
+     "contrast": 0.6664,
+     "offset": 5.01
+    },
+    "bottom": {
+     "contrast": 0.6665,
+     "offset": 5.03
+    }
+   },
+   "edge_rows_y138_168": {
+    "contrast": [
+     0.6667,
+     0.6667,
+     0.6665,
+     0.6667,
+     0.6667
+    ],
+    "offset": [
+     4.99,
+     4.99,
+     5.01,
+     4.99,
+     4.98
+    ]
+   },
+   "band_contrast_spread": 0.0002
+  }
+ }
+}

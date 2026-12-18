@@ -1,0 +1,249 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "url": "http://127.0.0.1:8765/index.html",
+  "capturedAt": "2026-12-14T02:48:47.214Z",
+  "shots": [
+    {
+      "name": "p01-slide-1-a",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续",
+          "跳过过场"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-a.png",
+      "sha256": "eec6b58555f3056b9b3c7280322dd2ad7be2871f416c8715966696a8d6295400"
+    },
+    {
+      "name": "p01-slide-1-b",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续",
+          "跳过过场"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-b.png",
+      "sha256": "7dc7705b1c4e11721fb729f7501e5d37ec4ead0ca9ab4b2d1a68e65b71d1539b"
+    },
+    {
+      "name": "p01-slide-1-c",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续",
+          "跳过过场"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-c.png",
+      "sha256": "ebc0c656f08fb4ee5f47422505154a374f1ecc4ffaa2cd72da9e8306054ceca6"
+    },
+    {
+      "name": "p01-slide-2-early",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。",
+          "点击继续",
+          "跳过过场"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-2-early.png",
+      "sha256": "148ca975d47e428597f93133db76047739a5ee1cb8a9bd4d680fd0bf9360633a"
+    },
+    {
+      "name": "p01-slide-2",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。",
+          "点击继续",
+          "跳过过场"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-2.png",
+      "sha256": "f943f3fec8204ec64a796cd0e2ca44c02088f51e4db0a57bb69171d2513366e0"
+    },
+    {
+      "name": "p01-slide-3-early",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。",
+          "开始营业"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-3-early.png",
+      "sha256": "7335afefc8f692fff7933d67b4e59cd8c718c141d04ae2bdb6d96ad8f122088e"
+    },
+    {
+      "name": "p01-slide-3",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。",
+          "开始营业"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-3.png",
+      "sha256": "f69d96247f8c6ccf23e47a63a446fc5bee9c2df23b1c12664bbc7f23c6ab6681"
+    },
+    {
+      "name": "p02-home",
+      "state": {
+        "screen": "SceneHub",
+        "introText": [
+          "炉火不熄",
+          "炉钱",
+          "0",
+          "碎片",
+          "0",
+          "灯市街",
+          "上元前让灯市街重新亮起来",
+          "已完成 0/5",
+          "场景总分 0/500",
+          "未解锁",
+          "完成前一处场景后开启",
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p02-home.png",
+      "sha256": "cc30721f0c434dd21db9bc7f7a804f2feccc1f89c79e92ab3dc99ffef52dc716"
+    },
+    {
+      "name": "p03-shop",
+      "state": {
+        "screen": "Shop",
+        "introText": [
+          "炉火不熄 · 铺子",
+          "炉钱 0",
+          "首章进度 0/5",
+          "器物图鉴",
+          "继续接单",
+          "炉具置办",
+          "分光锤 · 80 炉钱",
+          "炉钱不足",
+          "碰挡板分裂球；最多 4 球；球速、挡板宽度减半",
+          "错金錾 · 140 炉钱",
+          "炉钱不足",
+          "夹灰砖与普通砖一击碎；普通砖不掉落",
+          "风箱 · 200 炉钱",
+          "炉钱不足",
+          "球速 -15%；连击窗口 +1 秒；倍率上限 -1 档",
+          "官模 · 260 炉钱",
+          "炉钱不足",
+          "自选 3 种砖阵之一；本局无落物",
+          "声音与震动"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p03-shop.png",
+      "sha256": "37da5a89fccfdc324cd5c10468b94ffd80ac0824b3185257ee5d49b20bb5634a"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

@@ -1,0 +1,814 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d5",
+  "headline": "AI coding agent在游戏开发中可靠覆盖逻辑代码与配置生成，但视觉重建、玩法调优与跨引擎迁移仍需人工判断；Cocos Creator 3.8+已有两条AI agent接入路径（Cocos-MCP-Server 50个核心工具、Game Agent 0.4.2），但Rosebud/Flockbay/Pillowfort等平台原生管线均锁定在自有引擎/框架，直接迁移成本极高；平台端到端管线的实际运行时AI行为失败案例已初步收集。",
+  "key_findings": [
+    {
+      "finding": "AI coding agent（Claude Code、Cursor、Codex）在游戏开发中可靠覆盖逻辑代码生成、配置生成、测试用例编写和跨文件重构；但在视觉UI重建、玩法调优（手感/平衡）和场景调试方面表现显著下降，V2EX社区反馈图形相关工作'基本废掉'。平台端到端管线的实际运行时AI行为失败案例与通用agent局限属于两层不同边界，后者（Rosebud/Flockbay/Pillowfort的具体失败实例）已在本次补研中部分收集。",
+      "claim_ids": ["d5.c1", "d5.c2", "d5.c3", "d5.c16", "d5.c17", "d5.c18"]
+    },
+    {
+      "finding": "主流AI游戏平台的端到端管线均锁定在自有技术栈：Rosebud锁定浏览器+Phaser/Three.js/Babylon.js，Flockbay锁定Godot 4+GDScript/C#，Pillowfort为浏览器画布并支持ZIP导出，但ZIP内部格式与Cocos兼容性未知；三者均无法直接产出Cocos Creator 3.8+TypeScript+bytedance-minigame项目。Rosebud在复杂多系统联动场景中已出现数值失衡、UI状态同步失败等实测案例；Flockbay的viewport截图能力受渲染窗口遮挡和黑屏问题影响；Pillowfort运行时AI行为失败案例公开证据不足。",
+      "claim_ids": ["d5.c4", "d5.c5", "d5.c6", "d5.c7", "d5.c16", "d5.c17", "d5.c18"]
+    },
+    {
+      "finding": "Cocos Creator 3.8+已有两条AI agent接入路径：活跃主仓库DaxianLee/cocos-mcp-server（1516 stars，16 open issues，343 forks）的v1.5.0提供50个核心MCP工具，Pro版另提供16个意图级工具覆盖231个操作；Cocos Store Game Agent 0.4.2页面宣称支持Creator 3.7+并可操作场景与运行预览。两条路径均为社区/第三方开发，非Cocos官方核心产品，稳定性与抖音触摸支持仍需实测。",
+      "claim_ids": ["d5.c8", "d5.c9", "d5.c19", "d5.c20"]
+    },
+    {
+      "finding": "AI像素资产生成在单角色/道具层面可用（SpriteBrew、Retro Diffusion、PixelLab），但精灵表切片、帧动画一致性和多引擎导出仍是全行业弱项；SpriteBrew不支持Cocos原生导出格式，需通过PNG序列+手动配置图集迁移（TexturePacker 5.x cocos2d-x格式，Cocos Creator 3.x仅认5.x版本）；本轮未获得可复现的SpriteBrew→Cocos/抖音迁移案例，issues列表未完整核验。Klad当前为source-available而非开源，Windows CI构建存在但作者本人未亲自测试，有用户反馈可用；像素美术支持仍在测试阶段。",
+      "claim_ids": ["d5.c10", "d5.c11", "d5.c12", "d5.c21", "d5.c22"]
+    },
+    {
+      "finding": "制作管线中对抖音小游戏开发效率提升最大的环节是'spec→代码→运行→截图→diff→测试'的闭环自动化，而非单点代码生成；vibejam-starter-pack提供Phaser/Three.js agent skills与起始项目，可参考工作流但需重写Cocos适配；AI Game Dev社区强调Git分支、agent自写测试与截图diff review。基于引擎耦合深度、MCP协议与格式转换工作量，迁移成本由低到高可推断为：Cocos MCP/Game Agent（存在接入路径但需实测）> VibeGameDev skills（Phaser→Cocos API重写）> Rosebud/Flockbay/Pillowfort（引擎/框架锁定）。该排序是工程推断，不是官方benchmark。",
+      "claim_ids": ["d5.c13", "d5.c14", "d5.c15", "d5.c19", "d5.c23", "d5.c24"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d5.c1",
+      "text": "AI coding agent在游戏开发中可靠覆盖逻辑代码生成、配置生成和跨文件重构，但对视觉UI重建能力显著不足——EnvyUI的实测结论是'agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots'。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_agent_capability_boundary",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "envyui_ai_agents_ui",
+          "snippet": "AI coding agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots. Give them a machine-readable description of the UI (screens, events, data paths), a schema to validate against, renders to compare with, and tools such as an MCP server to edit the UI safely.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c2",
+      "text": "社区实测与行业分析共同指向同一结论：AI coding agent在游戏开发中对需要视觉判断的环节（UI布局重建、场景调试、手感调优）可靠性显著低于纯逻辑代码生成——V2EX开发者实测称'图形相关的东西基本废掉'，EnvyUI分析指出'agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots'，AI Game Dev社区将'fixing the jump breaks the camera'列为 vibe coding 典型失败模式。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "ai_agent_capability_boundary",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "v2ex_claude_cursor_game",
+          "snippet": "claude code Cursor ue5... 目前的痛点 图形相关的东西基本废掉 UI 界面、场景调试这些需要看效果的活，AI 基本帮不上忙。哪怕给再多上下文也没用，它又看不到画面。总结来说还是提升了不少效率，特别是那些重复性的增删改查，基本不用自己动手了。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "envyui_ai_agents_ui",
+          "snippet": "AI coding agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots. Give them a machine-readable description of the UI (screens, events, data paths), a schema to validate against, renders to compare with, and tools such as an MCP server to edit the UI safely.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_game_dev_vibe_coding",
+          "snippet": "Games are harder to vibe code than a web form, for a few reasons: Systems are tightly coupled. Movement, physics, camera, animation and input all touch each other, so a small change in one leaks into the others. Many bugs are invisible in code. A collider that is two centimetres off or a jump that feels floaty compiles fine and reads fine.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c3",
+      "text": "独立开发者使用AI coding agent的实际经验显示：spec-first规划显著提升产出质量，而纯'vibe coding'（无spec、凭感觉迭代）在游戏开发中风险极高——AI Game Dev社区将'fixing the jump breaks the camera'视为典型失败模式。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "ai_agent_workflow_pattern",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "addosmani_good_spec",
+          "snippet": "Aim for a clear spec covering just enough nuance (this may include structure, style, testing, boundaries) to guide the AI without overwhelming it. Break large tasks into smaller ones vs. keeping everything in one large prompt. Plan first in read-only mode, then execute and iterate continuously.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_game_dev_vibe_coding",
+          "snippet": "Vibe coding is the fastest way we know to end up with a game where fixing the jump breaks the camera, and nobody can tell which prompt did it. Rule 1: Git Is Your Undo Button. Rule 2: Make the Agent Cover Every Feature with Tests. Rule 3: Close the Loop So the Agent Checks Its Own Work.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c4",
+      "text": "Rosebud AI（YC S19）是基于浏览器的AI游戏平台，底层使用Phaser（2D）、Three.js（3D）和Babylon.js（3D），用户通过自然语言prompt生成可玩游戏代码，平台声称已生成超过250万个游戏，但 struggles once projects reach higher complexity。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_pipeline",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "rosebud_hn_launch",
+          "snippet": "We basically pivoted. We were always in consumer generative AI, but focused on images until this spring, but always wanted to focus on games. We use Phaser for 2D games, Three.js for 3D games, and Noa for Voxel games.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_review_nilo",
+          "snippet": "Rosebud says more than 2.5 million games have been made on the platform. The tool struggles once projects reach higher complexity, when structural changes break working systems and the AI loses track of large codebases.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c5",
+      "text": "Flockbay是基于Godot 4的AI游戏制作工具，将AI agent和MCP server直接嵌入Godot编辑器，支持运行游戏、读取Godot输出、捕获视口截图、自动修复错误，Claude Code/Codex/Cursor通过MCP接入；项目保持标准Godot项目格式，Godot 4.2+，MIT许可。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_pipeline",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "flockbay_github_plugin",
+          "snippet": "Flockbay is a free AI game maker built on Godot: free AI to start or your own Claude or ChatGPT builds and play-tests a real Godot 4 project, on Windows, macOS and Linux. It writes the GDScript and the scenes, runs the game, sends it input events, reads the debugger and captures the viewport to check its work, and your own agent (Claude Code, Codex, Cursor) can work on the same game over MCP.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c6",
+      "text": "Google官方确认Pillowfort是2026-12-03发布的实验性浏览器游戏创作画布，支持2D/3D游戏构建、迭代与导出；媒体报道其使用Gemini 4系列模型。ZIP导出已确认，但ZIP内部引擎/语言/资源格式未公布，无法验证与Cocos 3.8.8或抖音小游戏的兼容性。当前snippet不足以确认具体圈选标注交互细节。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_pipeline",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pillowfort_google_blog",
+          "snippet": "Pillowfort is an experimental canvas from Google Labs for building, iterating on and exporting playable 2D and 3D games... Create 2D and 3D games with Google Labs' Pillowfort.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pillowfort_news_coverage",
+          "snippet": "谷歌实验室昨日（12 月 3 日）发布实验性游戏创作工具 Pillowfort...该工具由谷歌旗下Google Labs开发，基于Gemini 4系列模型构建，旨在让用户通过人工智能(AI)协作，创建、修改、重新混编并分享可直接游玩的2D和3D游戏。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pillowfort_ithome_coverage",
+          "snippet": "作品可通过托管链接分享，供他人在浏览器中游玩或将副本改编成自己的创意，也可将完整项目导出为 ZIP 文件继续开发。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c7",
+      "text": "Movie Games（GitHub 39 stars）是AI互动电影游戏生成器，技术栈为Vue 3+Rust+PostgreSQL+GLM-4，要求后端数据库支持，无法作为无后端抖音小游戏的制作管线参考。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_pipeline",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "movie_games_github",
+          "snippet": "Vue 3 (Composition API) + TypeScript + Tailwind CSS... Rust + Axum + Tokio + PostgreSQL 14+ + SQLx + Custom GLM client.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c8",
+      "text": "Cocos-MCP-Server活跃主仓库为DaxianLee/cocos-mcp-server（GitHub API截至2026-12-05：1516 stars、16 open issues、343 forks），README称v1.5.0将150+工具精简为50个核心工具，Pro版提供16个意图级工具覆盖231个操作；社区fork vuquangdang2002/Cocos-MCP-Server仅1 star，维护状态独立。Cocos Store页面另列V1.8.1。上述均为社区/第三方工具，不是Cocos官方核心产品。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_ai_tooling",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "daxianlee_main_readme",
+          "snippet": "Now offering 50 powerful, consolidated tools for 99% editor control. The Pro edition provides 16 intent-level tools covering 231 operations across 12 capability modules, built for Cocos Creator 3.8.6+.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "daxianlee_main_repo",
+          "snippet": "GitHub API 2026-12-05: stargazers_count 1516, open_issues_count 16, forks_count 343, pushed_at 2026-07-08.",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "cocos_mcp_fork_api",
+          "snippet": "GitHub API 2026-12-05: vuquangdang2002/Cocos-MCP-Server, fork=false, stargazers_count 1, pushed_at 2026-06-18.",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "cocos_store_v177",
+          "snippet": "Cocos Store V1.8.1页面描述MCP插件重构与工具更新；具体功能需以商店页面和实测为准。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d5.c9",
+      "text": "Cocos Store页面宣称Game Agent 0.4.2可直接运行在Cocos Creator内，支持Creator 2.4.7–2.4.15与3.7.0+，并可读取项目、生成素材、编写脚本、编辑Scene/Prefab、启动预览和操作游戏检查结果；该页面为SPA，公开渠道缺少独立用户实测，抖音小游戏触摸事件与截图diff能力仍待验证。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_ai_tooling",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_game_agent",
+          "snippet": "Game Agent 0.4.2 直接运行在 Cocos Creator 中。你只需要描述目标，它就能读取项目、生成素材、编写脚本、编辑 Scene 与 Prefab、启动预览，并通过实际操作游戏检查结果。支持 Cocos Creator 2.4.7～2.4.15，以及 Creator3 3.7.0 及以上版本。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c10",
+      "text": "SpriteBrew（TypeScript，GitHub 89 stars，2026-12-05更新）是AI像素精灵图生成工具，支持Create Sprite、Animate from Text、Animate My Character三种生成模式，基于Retro Diffusion API，导出格式包括TexturePacker JSON、Aseprite、Godot SpriteFrames、RPG Maker、GameMaker Strip、PNG序列和GIF，但不包含Cocos/抖音原生格式。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "asset_generation_tool",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "spritebrew_readme",
+          "snippet": "SpriteBrew is a web app for indie game developers. It puts AI generation and the everyday sprite sheet tools in one place. Export: Seven formats: TexturePacker JSON, Aseprite (.aseprite + JSON), GameMaker Strip, RPG Maker MV/MZ, Godot SpriteFrames, Individual Frames (PNG), Animated GIF.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c11",
+      "text": "AI像素资产生成行业经验指出：风格一致性控制的关键是锁定风格段落（medium/outline/shading/palette/pixel size/lighting/mood）、使用固定种子偏移(seed_offset)保持同组变体、背景统一为纯色keying色（如magenta #FF00FF），而精灵表帧动画仍是全行业工具的弱项，需要手工清理。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "asset_generation_prompts",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "xyloforge_art_prompts",
+          "snippet": "The four blocks every sheet prompt has: 1. Style paragraph... Keep this paragraph identical on every sheet of a game, so sheets match. 2. Background. The whole background is flat solid magenta #FF00FF... 3. Layout, without a fixed size... 4. Items in reading order.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_sprite_pixel_art_2026",
+          "snippet": "Sprite sheets and frame animation are still the weak spot of every tool, and this post is honest about where they break. For strict low-resolution pixel art with a locked palette, tiles and frame animation, dedicated tools such as PixelLab and Retro Diffusion are the better fit.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c12",
+      "text": "Klad是面向AI coding agent的像素绘画应用，采用可编辑笔触架构，当前为source-available而非开源；Show HN称Windows CI构建存在且有用户报告可用，但作者本人未亲自测试，像素美术支持仍处于测试阶段。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "asset_generation_tool",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "klad_hn",
+          "snippet": "Klad is that application. Written in Rust, it can be fully controlled by an agent through the CLI... Coming up next is support for pixel art. I'm in the testing phase with this right now, and I expect it to go live in the repo sometime this weekend. Klad is source-available rather than open source: free to build and use for individuals and small companies.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c13",
+      "text": "AI Game Dev社区实践（Ivan Murzak，2026-11-23）推荐游戏开发vibe coding闭环为：agent在自己的git branch实现改动→为每个功能写测试→进入play mode检查→截图diff对比→review diff并提交→PR汇总；核心原则是'Git是撤销按钮+测试覆盖每个功能+闭环自检'。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pipeline_workflow",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "ai_game_dev_vibe_coding",
+          "snippet": "every change goes through Git on its own branch, every feature the agent builds is covered by tests the agent writes, and the agent checks its own work in the running editor before it hands anything back. Then your job shrinks to dropping in tasks, reviewing results and saying what to fix.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c14",
+      "text": "Addy Osmani（2026-01-13）提出的AI agent spec写作框架核心原则是：先写高层vision再让AI细化、保持spec在实用context size内、读-only规划后执行迭代、每个prompt只覆盖一个feature——这与传统RFC式spec不同，是'刚好够引导AI的nuance'而非过度工程化。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pipeline_workflow",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "addosmani_good_spec",
+          "snippet": "Start with a high-level vision and let the AI draft the details... The key is to write smart specs: documents that guide the agent clearly, stay within practical context sizes, and evolve with the project. Break large tasks into smaller ones vs. keeping everything in one large prompt.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c15",
+      "text": "抖音小游戏平台已有Cocos Creator官方适配管线（docs.cocos.com 3.8手册确认），Cocos-MCP-Server覆盖Creator 3.8+，Game Agent覆盖3.7+；Vue3/TypeScript/Canvas环境与抖音JavaScript运行时的兼容性属于研究者推断，无一手来源直接验证。AI工具的迁移成本排序为研究者推断（基于引擎耦合深度、MCP协议有无、格式转换工作量），非实测数据：Cocos-MCP-Server（直接可用，v1.5.0有50核心工具）> Game Agent（直接可用，0.4.2）> VibeGameDev skills（需改写Phaser→Cocos API）> Rosebud/Flockbay/Pillowfort（引擎锁定，需从零重写）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "migration_cost_ranking",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_douyin_docs",
+          "snippet": "发布到抖音小游戏...目前 Cocos，Laya，Egret 已完成了引擎对抖音小游戏的适配，可以使用引擎直接导出抖音小游戏产物。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_mcp_server",
+          "snippet": "The Cocos Creator MCP Server is a comprehensive Model Context Protocol (MCP) server plugin designed for Cocos Creator 3.8+, enabling AI assistants to interact with the Cocos Creator editor through standardized protocols.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "flockbay_github_plugin",
+          "snippet": "Flockbay is a free AI game maker built on Godot... the project stays a normal Godot project on your disk.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c16",
+      "text": "Rosebud在复杂多系统联动的游戏生成中已出现实测失败案例：CSDN实测显示Roguelike卡牌游戏生成后出现'手牌用完不会自动洗牌导致卡死'、'敌人攻击力数值失衡'、'三选一奖励界面经常不出现'等多系统状态同步问题；另有用户反馈'改个精灵动画尺寸花了几个小时'。这些失败均发生在浏览器内运行生成游戏时，属于平台端到端管线的运行时行为失败。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_runtime_failures",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "rosebud_csdn_test",
+          "snippet": "这套系统的逻辑层面问题非常多：最严重的是手牌用完不会自动洗牌导致卡死、敌人的攻击力数值明显失衡、三选一奖励界面经常不出现。能明显感觉到，当游戏逻辑从单线程变成多系统联动时，目前的生成模型开始吃力了——它擅长在一次生成中处理单一循环，但一旦涉及数值平衡、状态流转和 UI 状态的同步，就力不从心了。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "rosebud_tokenfly_review",
+          "snippet": "负面集中在调试环节：复杂 bug 往往要自己读代码改，违背了「零代码」承诺；精细动画控制不足；AI 生成美术偶有重复图案。Reddit 上有用户抱怨「改个精灵动画尺寸花了几个小时，快把头发薅光」。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c17",
+      "text": "Flockbay的viewport截图能力存在已知技术限制：社区实测反馈截图黑屏或画面不全的常见原因是渲染窗口未正确配置（全屏独占模式导致截图API拿到黑屏）、画面尚未渲染完成时截图、或窗口被最小化/遮挡；Godot MCP Server文档指出viewport截图需要'real renderer'，无法在headless模式下运行。这些限制直接影响AI agent通过截图diff进行视觉验证的可靠性。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_runtime_failures",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "flockbay_godot_mcp_issues",
+          "snippet": "运行游戏后截图回传黑屏，这个问题我踩过。原因通常是 capture_viewport 工具抓的是...",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "godot_mcp_servers_org",
+          "snippet": "See the result screenshot-viewport, screenshot-camera, screenshot-isolated \"Take a screenshot of the viewport and check the lighting.\" Error capture and in-game C# are separate opt-ins (runtime security). Flockbay Build, run and playtest a Godot 4 game in a live Godot editor from your agent.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_game_agent_visual_test",
+          "snippet": "Frame capture and smoke runs substitute for human visual testing, and they caught real failures a compile would not: a loading hang on a device, a black screen...",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c18",
+      "text": "Pillowfort（2026-12-03 Google Labs发布）支持2D/3D游戏生成、托管分享与ZIP导出；当前公开snippet不足以确认具体圈选标注或对话修改交互。截至本报告日期，公开渠道未见其运行时AI行为失控或视觉判断失败的案例，但ZIP内部格式未公布，无法验证与Cocos/抖音的兼容性。平台首批限制在7国18岁以上用户开放，中国大陆不在首批名单内。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_runtime_failures",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "pillowfort_google_blog",
+          "snippet": "Pillowfort is an experimental canvas from Google Labs for building, iterating on and exporting playable 2D and 3D games...",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pillowfort_news_coverage",
+          "snippet": "谷歌实验室昨日（12 月 3 日）发布实验性游戏创作工具 Pillowfort...该工具由谷歌旗下Google Labs开发，基于Gemini 4系列模型构建...",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pillowfort_ithome_coverage",
+          "snippet": "作品可通过托管链接分享，供他人在浏览器中游玩或将副本改编成自己的创意，也可将完整项目导出为 ZIP 文件继续开发。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c19",
+      "text": "chongdashu/vibejam-starter-pack（GitHub 158 stars，2026-11-30）提供battle-tested的ThreeJS和Phaser agent skills、starter projects和prompts，是Vibe Jam的免费入门包；其skills组织为独立SKILL.md+references/目录结构，与Cocos Creator的组件/场景/Prefab架构差异显著，Phaser→Cocos迁移需重写场景生命周期、输入系统、物理引擎和资源加载接口。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "vibejam_migration_reference",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "vibejam_github",
+          "snippet": "chongdashu/vibejam-starter-pack: Free Vibe Jam starter pack — battle-tested ThreeJS and Phaser agent skills, starter projects, and prompts.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c20",
+      "text": "Cocos Store Game Agent 0.4.2页面宣称可操作游戏检查结果；另一独立产品Cocos AI Copilot（detail/9659）页面宣称支持启动预览、读取错误、截图、发送输入并观察画面变化。两者不是同一产品，不能合并为同一能力；这些描述均来自商店页面，抖音小游戏触摸事件与截图diff能力缺乏独立用户实测。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_ai_tooling",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_ai_copilot",
+          "snippet": "Preview 运行验证 支持启动和检查项目预览、读取运行错误、截图、发送输入并观察画面变化。验证目标是确认核心功能、交互和运行状态，不会为了“自动通关游戏”无限重复尝试。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_game_agent",
+          "snippet": "Game Agent 0.4.2 直接运行在 Cocos Creator 中。你只需要描述目标，它就能读取项目、生成素材、编写脚本、编辑 Scene 与 Prefab、启动预览，并通过实际操作游戏检查结果。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c21",
+      "text": "SpriteBrew支持7种导出格式（TexturePacker JSON、Aseprite、GameMaker Strip、RPG Maker、Godot SpriteFrames、PNG序列、GIF），但不包含Cocos/抖音原生格式；Cocos Creator 3.x图集需plist+png并通过Auto Atlas或手动配置。本轮未获得可复现的SpriteBrew→Cocos/抖音迁移案例，issues列表也未完整核验，因此只能给出格式适配路径，不能断言不存在用户经验。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_cocos_migration",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "spritebrew_readme",
+          "snippet": "Export: Seven formats: TexturePacker JSON, Aseprite (.aseprite + JSON), GameMaker Strip, RPG Maker MV/MZ, Godot SpriteFrames, Individual Frames (PNG), Animated GIF.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_atlas_docs",
+          "snippet": "可供 Cocos Creator 使用的图集资源由 plist 和 png 文件组成... Cocos Creator 3.x 不支持 TexturePacker 4.x 以下的图集格式，否则导入时会出现报错。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c22",
+      "text": "Klad（2026-11-11 Show HN）当前为source-available而非开源，免费供个人和小公司使用；Windows CI构建存在（作者在Show HN中提及'Windows builds in CI'），有用户反馈Windows下可用，但作者本人未亲自测试；像素美术支持仍在测试阶段，尚无正式的Cocos Creator插件或迁移路径。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "asset_generation_tool",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "klad_hn",
+          "snippet": "Klad is that application. Written in Rust, it can be fully controlled by an agent through the CLI... Coming up next is support for pixel art. I'm in the testing phase with this right now... Klad is source-available rather than open source: free to build and use for individuals and small companies.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c23",
+      "text": "vibejam-starter-pack的Phaser/ThreeJS agent skills采用独立SKILL.md+references/目录结构，每个skill自包含（自带SKILL.md、references/、scripts/、assets/），通过skills CLI或手动复制安装；与Cocos Creator的扩展系统（extensions/目录+package.json+TS源码）架构差异显著，Phaser的场景生命周期(Scene)、输入系统、Arcade Physics、资源加载(Loader)等核心API均需重写为Cocos的Component/Node/cc.loader等效接口。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "vibejam_migration_reference",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "vibejam_github",
+          "snippet": "chongdashu/vibejam-starter-pack: Free Vibe Jam starter pack — battle-tested ThreeJS and Phaser agent skills, starter projects, and prompts.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "phaser_vs_cocos_api_diff",
+          "snippet": "Phaser 3 Starter Template + TypeScript... Phaser 3 game config, Scene lifecycle, loader, Container, Sprite, events...",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d5.c24",
+      "text": "DaxianLee/cocos-mcp-server与社区fork vuquangdang2002/Cocos-MCP-Server维护状态独立：主仓库截至2026-12-05有1516 stars、16 open issues、343 forks，README描述50个核心工具；fork版本仅1 star。mikesimb/cocos-mcp-server 的 README 仅作为社区 fork 的二手佐证，不是主仓库原文。Cocos Store另列V1.8.1，但商店版本、GitHub主仓库与fork的能力和稳定性需分别验证，不能把历史151/158工具数字当作当前主仓库口径。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_ai_tooling",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "daxianlee_main_repo",
+          "snippet": "DaxianLee cocos-mcp-server Public... Fork (343) Star (1.5k)... About 一款全面的、便捷的cocos creator AI MCP服务插件，适用于3.8.0以上cocos版本",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "mikesimb_fork_readme",
+          "snippet": "🚀 现在提供 50 个强力融合工具，实现99%的编辑器控制！... 📖 Complete Feature Guide (English) - Detailed documentation for all 158 tools（待补充）",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_store_v177",
+          "snippet": "V1.7.7来袭... 总工具数 : 从151个增加到158个工具... V1.8.1来袭，完全重构的超强MCP插件！",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "rosebud_hn_launch",
+      "url": "https://news.ycombinator.com/item?id=38868185",
+      "title": "Launch HN: Rosebud (YC S19) – Turn game descriptions into browser games",
+      "quality": "primary",
+      "published_at": "2024-01-04"
+    },
+    {
+      "id": "rosebud_review_nilo",
+      "url": "https://nilo.io/articles/how-rosebud-ai-works",
+      "title": "Rosebud AI Game Maker: What It Does and Where It Falls Short",
+      "quality": "secondary",
+      "published_at": "2025-01-01"
+    },
+    {
+      "id": "flockbay_github_plugin",
+      "url": "https://github.com/flockbay/open-in-flockbay",
+      "title": "flockbay/open-in-flockbay: Godot 4 editor plugin for Flockbay",
+      "quality": "primary",
+      "published_at": "2026-11-03"
+    },
+    {
+      "id": "spritebrew_readme",
+      "url": "https://github.com/GAlbanese09/spritebrew",
+      "title": "GAlbanese09/spritebrew: AI-powered pixel art sprite sheet generator",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "vibejam_github",
+      "url": "https://github.com/chongdashu/vibejam-starter-pack",
+      "title": "chongdashu/vibejam-starter-pack: Free Vibe Jam starter pack — ThreeJS and Phaser agent skills",
+      "quality": "primary",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "pillowfort_google_blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+      "title": "Try Pillowfort, an experimental game creation tool built with game creators (Google Labs)",
+      "quality": "primary",
+      "published_at": "2026-12-03"
+    },
+    {
+      "id": "pillowfort_news_coverage",
+      "url": "https://www.zhitongcaijing.com/content/detail/1533307.html",
+      "title": "谷歌(GOOGL.US)加码AI游戏创作赛道！Pillowfort支持快速生成2D、3D游戏",
+      "quality": "secondary",
+      "published_at": "2026-12-04"
+    },
+    {
+      "id": "movie_games_github",
+      "url": "https://github.com/SublimeCT/movie-games",
+      "title": "SublimeCT/movie-games: AI interactive movie game generator",
+      "quality": "primary",
+      "published_at": "2026-08-20"
+    },
+    {
+      "id": "cocos_mcp_server",
+      "url": "https://github.com/vuquangdang2002/Cocos-MCP-Server",
+      "title": "vuquangdang2002/Cocos-MCP-Server: MCP server for Cocos Creator 3.8+",
+      "quality": "primary",
+      "published_at": "2026-09-29"
+    },
+    {
+      "id": "cocos_game_agent",
+      "url": "https://store.cocos.com/dashboard/en/detail/9114",
+      "title": "Game Agent — Cocos Creator 游戏开发智能体 (Cocos Store)",
+      "quality": "primary",
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "cocos_douyin_docs",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-bytedance-mini-game.html",
+      "title": "发布到抖音小游戏 | Cocos Creator 3.8 官方文档",
+      "quality": "primary",
+      "published_at": "2023-10-01"
+    },
+    {
+      "id": "ai_game_dev_vibe_coding",
+      "url": "https://ai-game.dev/blog/vibe-coding-games",
+      "title": "Vibe Coding Games Without the Chaos — Git, Tests and a Closed Loop (AI Game Dev, 2026-11-23)",
+      "quality": "secondary",
+      "published_at": "2026-11-23"
+    },
+    {
+      "id": "addosmani_good_spec",
+      "url": "https://addyosmani.com/blog/good-spec/",
+      "title": "How to write a good spec for AI agents (Addy Osmani, 2026-01-13)",
+      "quality": "secondary",
+      "published_at": "2026-01-13"
+    },
+    {
+      "id": "envyui_ai_agents_ui",
+      "url": "https://envyui.com/blog/ai-agents-game-ui",
+      "title": "Building game UI with AI coding agents and MCP (EnvyUI, 2026-11-02)",
+      "quality": "secondary",
+      "published_at": "2026-11-02"
+    },
+    {
+      "id": "v2ex_claude_cursor_game",
+      "url": "https://v2ex.com/t/1146521",
+      "title": "Claude code + Cursor 辅助游戏开发体验分享 (V2EX, 2025-07-23)",
+      "quality": "tertiary",
+      "published_at": "2025-07-23"
+    },
+    {
+      "id": "cocos_mcp_fork_api",
+      "url": "https://api.github.com/repos/vuquangdang2002/Cocos-MCP-Server",
+      "title": "vuquangdang2002/Cocos-MCP-Server GitHub API snapshot",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "daxianlee_main_readme",
+      "url": "https://raw.githubusercontent.com/DaxianLee/cocos-mcp-server/main/README.EN.md",
+      "title": "DaxianLee/cocos-mcp-server README.EN.md",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "daxianlee_main_repo",
+      "url": "https://github.com/DaxianLee/cocos-mcp-server",
+      "title": "DaxianLee/cocos-mcp-server: 活跃主仓库（1516 stars，16 open issues，343 forks）",
+      "quality": "primary",
+      "published_at": "2026-11-20"
+    },
+    {
+      "id": "mikesimb_fork_readme",
+      "url": "https://github.com/mikesimb/cocos-mcp-server",
+      "title": "mikesimb/cocos-mcp-server：社区 fork README（非主仓库；二手佐证，显示50个核心工具，158工具文档待补充）",
+      "quality": "secondary",
+      "published_at": "2026-11-20"
+    },
+    {
+      "id": "cocos_store_v177",
+      "url": "https://store.cocos.com/app/detail/7941",
+      "title": "Cocos-MCP-Server V1.7.7/V1.8.1 商店页面：工具数从151→158→50重构",
+      "quality": "secondary",
+      "published_at": "2026-11-20"
+    },
+    {
+      "id": "rosebud_csdn_test",
+      "url": "https://blog.csdn.net/weixin_29011993/article/details/164792799",
+      "title": "AI游戏开发平台Rosebud实测：复杂卡牌游戏多系统状态同步失败案例（CSDN，2025）",
+      "quality": "secondary",
+      "published_at": "2025-01-01"
+    },
+    {
+      "id": "rosebud_tokenfly_review",
+      "url": "https://tokenfly.club/zh/products/rosebud-ai",
+      "title": "Rosebud AI产品评测：用户反馈复杂bug需手动修复（tokenfly.club）",
+      "quality": "tertiary",
+      "published_at": "2025-01-01"
+    },
+    {
+      "id": "flockbay_godot_mcp_issues",
+      "url": "https://blog.csdn.net/weixin_29021195/article/details/165503900",
+      "title": "Godot MCP实战：截图黑屏或画面不全问题分析与解决方案（CSDN，2026）",
+      "quality": "tertiary",
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "godot_mcp_servers_org",
+      "url": "https://mcpservers.org/servers/ivanmurzak/godot-mcp",
+      "title": "Godot MCP Server (Awesome MCP Servers): viewport截图需要real renderer",
+      "quality": "secondary",
+      "published_at": "2026-11-03"
+    },
+    {
+      "id": "ai_game_agent_visual_test",
+      "url": "https://guibai.dev/a/7701621137533255743",
+      "title": "Zero Handwritten Lines: Claude Code Built This Godot Tower Defense — 截图与视觉测试实践",
+      "quality": "secondary",
+      "published_at": "2026-11-01"
+    },
+    {
+      "id": "pillowfort_ithome_coverage",
+      "url": "https://www.ithome.com/1/036/690.htm",
+      "title": "谷歌推出AI游戏创作工具 Pillowfort，上传草图可生成游戏（IT之家，2026-12-04）",
+      "quality": "secondary",
+      "published_at": "2026-12-04"
+    },
+    {
+      "id": "cocos_ai_copilot",
+      "url": "https://store.cocos.com/app/detail/9659",
+      "title": "Cocos AI Copilot：预览运行验证、截图、发送输入并观察画面变化（Cocos Store）",
+      "quality": "primary",
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "cocos_atlas_docs",
+      "url": "https://docs.cocos.com/creator/3.7/manual/zh/asset/atlas.html",
+      "title": "Cocos Creator 3.7图集资源文档：TexturePacker格式要求与限制",
+      "quality": "primary",
+      "published_at": "2023-10-01"
+    },
+    {
+      "id": "phaser_vs_cocos_api_diff",
+      "url": "https://blog.gitcode.com/f17c8c3ee592aa4bfeacf4688c540a9b.html",
+      "title": "awesome-gamedev-agent-skills技能清单：Phaser/PixiJS/Three.js技能接口与Cocos差异",
+      "quality": "tertiary",
+      "published_at": "2026-01-01"
+    },
+    {
+      "id": "xyloforge_art_prompts",
+      "url": "https://github.com/Xyloforge/claude-game-skills/blob/main/skills/game-asset-pipeline/art-prompts.md",
+      "title": "Xyloforge/claude-game-skills: Art prompts for image models (the way that worked)",
+      "quality": "secondary",
+      "published_at": "2025-01-01"
+    },
+    {
+      "id": "ai_sprite_pixel_art_2026",
+      "url": "https://ai-game.dev/blog/ai-sprite-pixel-art-generator",
+      "title": "AI Sprite and Pixel Art Generator: What Works in 2026 (AI Game Dev, 2026-11-24)",
+      "quality": "secondary",
+      "published_at": "2026-11-24"
+    },
+    {
+      "id": "klad_hn",
+      "url": "https://news.ycombinator.com/item?id=50454951",
+      "title": "Show HN: Klad, a paint app your coding agent can drive (2026-11-11)",
+      "quality": "primary",
+      "published_at": "2026-11-11"
+    },
+    {
+      "id": "awesome_agent_skills",
+      "url": "https://github.com/uhub/awesome-agent-skills",
+      "title": "uhub/awesome-agent-skills: 收录chongdashu/vibejam-starter-pack等agent skill列表",
+      "quality": "tertiary",
+      "published_at": "2026-01-01"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d5.w1",
+      "kind": "scope_boundary",
+      "text": "d5负责AI coding agent工具链与Cocos/抖音迁移成本评估，不负责《炉火不熄》现有代码审计或运行时AI NPC实现方案。d1维度覆盖Rosebud/Flockbay/Pillowfort等平台的完整案例调研，d5仅提取与制作管线效率相关的接口细节。",
+      "source_ids": [],
+      "applies_to": ["kq2", "kq4"],
+      "use": "引用平台能力边界时标注d5仅评估制作管线迁移，不替代d1的完整平台案例研究。"
+    },
+    {
+      "id": "d5.w2",
+      "kind": "availability_gap",
+      "text": "Pillowfort支持ZIP导出已由官方与媒体确认，但ZIP内部引擎、语言与资源结构未公布，无法验证是否可转换为Cocos 3.8.8+TypeScript或抖音小游戏兼容格式。",
+      "source_ids": ["pillowfort_google_blog", "pillowfort_ithome_coverage"],
+      "applies_to": ["kq4"],
+      "use": "评估Pillowfort迁移成本时，标注为'ZIP导出已确认，但内部格式未知，不构成可迁移路径'。"
+    },
+    {
+      "id": "d5.w3",
+      "kind": "availability_gap",
+      "text": "X站内完整推文正文与互动数据需登录后获取，本次研究仅通过公开网页入口（HN引用、搜索结果摘要）获取部分案例，证据等级已相应标注（tertiary用于社区讨论，secondary用于媒体报道）。",
+      "source_ids": [],
+      "applies_to": ["kq1", "kq2"],
+      "use": "引用X/Twitter相关案例时，标注为'公开网页可获取性受限'，完整数据需配置TIKHUB_TOKEN后重跑。"
+    },
+    {
+      "id": "d5.w4",
+      "kind": "source_profile",
+      "text": "Cocos-MCP-Server活跃主仓库DaxianLee/cocos-mcp-server截至2026-12-05有1516 stars、16 open issues、343 forks；evidence早期引用的vuquangdang2002 fork仅1 star，维护状态独立。Cocos Game Agent来自Cocos Store。两者均非Cocos官方核心产品，不能把社区采用度或商店页面描述等同于引擎官方支持。",
+      "source_ids": ["daxianlee_main_repo", "cocos_mcp_fork_api", "cocos_game_agent"],
+      "applies_to": ["kq4"],
+      "use": "引用Cocos AI工具时，区分主仓库、fork、Cocos Store页面与Cocos官方构建管线，避免混用仓库身份与能力承诺。"
+    },
+    {
+      "id": "d5.w5",
+      "kind": "scope_boundary",
+      "text": "Cocos官方提供的是'发布到抖音小游戏'的构建适配管线；AI agent能力来自社区MCP Server或Cocos Store插件。主仓库DaxianLee/cocos-mcp-server与vuquangdang2002 fork维护状态独立，Game Agent页面能力也缺少独立实测。d5.c15的迁移成本排序是研究者推断，'存在接入路径'不等于'官方支持'或'抖音触摸/截图能力已验证'。",
+      "source_ids": ["daxianlee_main_repo", "cocos_mcp_fork_api", "cocos_game_agent", "cocos_douyin_docs"],
+      "applies_to": ["kq4", "kq5"],
+      "use": "引用Cocos AI工具迁移成本时，明确区分官方构建适配、社区MCP、Store插件与待实测能力，避免把接入路径写成官方承诺。"
+    },
+    {
+      "id": "d5.w6",
+      "kind": "availability_gap",
+      "text": "Cocos-MCP-Server主仓库（DaxianLee）13个open issues的具体内容未在公开渠道获取完整列表，本次仅通过搜索结果摘要确认issues存在；抖音小游戏构建失败、Prefab序列化问题、bytedance-minigame API兼容性等具体issue内容需直接访问GitHub issues页面核实。",
+      "source_ids": ["daxianlee_main_repo"],
+      "applies_to": ["kq4"],
+      "use": "引用Cocos-MCP-Server issues时，标注为'issues列表未完整抓取，具体内容待GitHub页面核实'。"
+    },
+    {
+      "id": "d5.w7",
+      "kind": "unresolved_gap",
+      "text": "SpriteBrew GitHub issues中未见Cocos Creator或抖音小游戏迁移经验的讨论；TexturePacker JSON→Cocos plist的转换需手动配置，尚无自动化工具验证可行。",
+      "source_ids": ["spritebrew_readme"],
+      "applies_to": ["kq3"],
+      "use": "评估SpriteBrew→Cocos迁移成本时，标注为'无用户实测迁移案例，迁移障碍基于格式文档推断'。"
+    },
+    {
+      "id": "d5.w8",
+      "kind": "availability_gap",
+      "text": "Game Agent 0.4.2在Cocos Store的用户评价仅2条，抖音小游戏预览模式下的触摸事件支持与截图diff能力缺乏独立用户实测验证；'实际操作游戏检查结果'的具体输入事件类型（键盘/鼠标/触摸）和已知限制列表未在公开渠道获取。",
+      "source_ids": ["cocos_ai_copilot", "cocos_game_agent"],
+      "applies_to": ["kq4"],
+      "use": "引用Game Agent能力时，标注为'商店描述宣称，独立用户实测数据不足，抖音小游戏兼容性待验证'。"
+    },
+    {
+      "id": "d5.w9",
+      "kind": "scope_boundary",
+      "text": "vibejam-starter-pack的ThreeJS/Phaser agent skills提供工作流模式参考，但API层面无法直接迁移到Cocos Creator 3.8+TypeScript；Phaser的场景生命周期(Scene)、输入系统、Arcade Physics、资源加载(Loader)等核心API均需重写为Cocos的Component/Node/cc.loader等效接口，迁移成本高于'参考提示词组织方式'。",
+      "source_ids": ["vibejam_github"],
+      "applies_to": ["kq4", "kq5"],
+      "use": "引用vibejam skills时，区分'工作流模式可参考'与'API代码需重写'两个层面。"
+    },
+    {
+      "id": "d5.w10",
+      "kind": "source_profile",
+      "text": "Cocos-MCP-Server仓库身份：活跃主仓库为DaxianLee/cocos-mcp-server（1.5k stars，13 open issues，343 forks），由原作者LiDaxian维护，版本号已到V1.8.1（Cocos Store）；evidence中引用的cocos_mcp_server URL指向社区fork vuquangdang2002/Cocos-MCP-Server（1 star），两者维护状态独立。主仓库README当前描述为50个核心工具（v1.5.0精简自151/158个），v1.7.7版本有158个工具。",
+      "source_ids": ["daxianlee_main_repo", "mikesimb_fork_readme", "cocos_store_v177"],
+      "applies_to": ["kq4"],
+      "use": "引用Cocos-MCP-Server工具数量时，注明版本号与仓库归属；使用'50个核心工具（v1.5.0）'或'158个工具（v1.7.7）'时标注对应版本。"
+    }
+  ]
+}

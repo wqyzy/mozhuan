@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-15",
+  "logicalGrid": [
+    72,
+    60
+  ],
+  "scale": 4,
+  "assets": [
+    {
+      "id": "scene-chest-bronze-closed",
+      "tier": "bronze",
+      "state": "closed",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-bronze-closed.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-bronze-closed.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "0956961c186f9e026febdd926335af900fab1962ef26263b90b7e957e4aedbf1"
+    },
+    {
+      "id": "scene-chest-bronze-open",
+      "tier": "bronze",
+      "state": "open",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-bronze-open.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-bronze-open.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "98f4b30f51f09d554b72a8bdcbee19299f2d2d2a8f65f25fa28f1f5e60ebac11"
+    },
+    {
+      "id": "scene-chest-silver-closed",
+      "tier": "silver",
+      "state": "closed",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-silver-closed.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-silver-closed.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "d45da724ad43a9dbcf5dbef0be18b4f853344df176ac95ab2e340fd33a9c496c"
+    },
+    {
+      "id": "scene-chest-silver-open",
+      "tier": "silver",
+      "state": "open",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-silver-open.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-silver-open.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "85d7b631785a4d9fcff46e8bbd33008c540f1659d6711cee3d73d4156c3901ce"
+    },
+    {
+      "id": "scene-chest-gold-closed",
+      "tier": "gold",
+      "state": "closed",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-gold-closed.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-gold-closed.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "463572f86302e6139f8203b3ceb542ffec9c775d45c4cb90cbb55c8fbd75fa06"
+    },
+    {
+      "id": "scene-chest-gold-open",
+      "tier": "gold",
+      "state": "open",
+      "path": "game/assets/v05/formal/chests-b19/scene-chest-gold-open.png",
+      "sourcePath": "assets-source/furnace-fire/ui/scene-chests-20261215/scene-chest-gold-open.png",
+      "size": [
+        288,
+        240
+      ],
+      "sha256": "a827fce9dcf97cd19a5ed47acb9f285ee8bec37be98298d858d08b091ea21dd0"
+    }
+  ]
+}

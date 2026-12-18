@@ -18,19 +18,17 @@
 - 2026-11-30-pre-development-discussion-minutes.md：开发前综合讨论纪要（完整演变）
 - 2026-11-30-q1-technical-framework-minutes.md：问题 1，技术框架与并行协作
 - 2026-11-30-q2-development-readiness-minutes.md：问题 2，整体开发构成准备度
-- 2026-12-01-q2-closure.md：Q2 七项准备度闭环报告
-- 2026-12-01-q4-closure.md：Q4 跨会话治理闭环报告
 - 2026-11-30-q3-mvp-definition-minutes.md：问题 3，最小 MVP 定义
 - 2026-11-30-q4-cross-session-governance-minutes.md：问题 4，成功项目调研与跨会话治理
 - risk-register.md：风险与应对
 - STATUS.md：项目唯一现在时与会话交接
-- developer-onboarding.md：开发者上手指南与每日工作流
-- parallel-development-and-sync.md：多窗口并行开发与项目级同步规范
 - reviews/：项目级评审计划、独立审查与裁决
 - [2026-12-01 整体审查报告](<project/reviews/20261201-overall-project-review/final-report.md>)：正式开发前基线、治理、环境与范围审查
 
 ## design
 
+- [2026-12-15 炉城夜巷战斗背景生图与接入（已回退，仅留档）](<design/2026-12-15-forge-night-battle-background.md>)：商汤生图与压暗处理记录；用户随后要求换回纯色背景，现不参与运行
+- [2026-12-15 战斗关卡、胜利规则与 HUD 重塑](<design/2026-12-15-combat-layout-victory-hud.md>)：25 关独立砖阵与渐进难度、双路线胜利与核心目标减半、紧凑战斗状态条
 - game-design-document.md：游戏设计稳定主入口
 - INDEX.md：游戏设计与剧情总索引
 - game-design/versions/v0.4/meta.md：当前《炉火不熄》可执行设计基线（draft）
@@ -44,7 +42,8 @@
 - 2026-11-29-traffic-and-human-motivation-analysis-QD-hungerG.md：小游戏流量与人性动机分析（QD 素材标签；项目内部 AI 综合，证据等级 C）
 - 2026-11-29-traffic-psychology-leverage-analysis-by-wb-hy4-flash.md：功利视角流量心理杠杆分析（WB 素材标签；项目内部 AI 综合，证据等级 C/D）
 - 2026-12-14-原图像素复刻标准.md：后续“复刻像素出图”的唯一来源、保真、透明底与游戏派生规则
-- 2026-12-14-像素按钮边框规范.md：游戏 UI 按钮的形状、配色、内外边框与角钉规则
+- 2026-12-14-user-ui-two-page-pilot-task-card.md：用户提供 UI 素材的 P01/P07 两页试接入范围与验收标准
+- 2026-12-14-user-ui-full-rollout-task-card.md：用户 UI 素材全页面分工、改动范围与验收标准
 
 ## engineering
 
@@ -52,12 +51,13 @@
 - coding-standards.md：代码规范
 - build-release.md：构建与发布
 - performance-budget.md：性能预算
-- interface-contract.md：工程接口与集成契约
-- collaboration-model.md：多会话协作与 MCP 回退规范
 
 ## validation
 
-- [2026-12-15 P08 空态返回按钮改造验证（MVP 工作树）](<../../douyin-minigame-competition-mvp/docs/validation/2026-12-15-p08-return-button-validation.md>)：空态“开炉 / 返回”同尺寸、去图标、返回接单页与开炉进战斗的专项、全量、Web 构建和真实触摸证据
+- [2026-12-15 P08 空态返回按钮改造验证](<validation/2026-12-15-p08-return-button-validation.md>)：空态“开炉 / 返回”同尺寸、去图标、返回接单页与开炉进战斗的专项、全量、Web 构建和真实触摸证据
+- [2026-12-15 炉城夜巷战斗背景验证（已回退，仅留档）](<validation/2026-12-15-combat-background-validation.md>)：商汤生图方案的亮度/对比度与实跑留档，当前运行时不使用
+- [2026-12-15 纯色战斗背景回退与抖音 Release 打包验证](<validation/2026-12-15-revert-background-release-validation.md>)：背景换回深墨青纯色网格，抖音 Release 构建、正式 AppID、分包、自动化裁剪、包体与校验和通过；成品归档 `v0.1.0-rc.29-combat-rework`
+- [2026-12-15 战斗关卡、胜利规则与 HUD 重做验证](<validation/2026-12-15-combat-rework-validation.md>)：聚焦 87/87、25 关自动策略 25/25、Web 构建、9 张实跑截图与逐项验收
 - test-plan.md：测试计划
 - acceptance-checklist.md：验收清单
 - playtest-report.md：试玩报告模板
@@ -66,6 +66,8 @@
 - 2026-12-01-furnace-fire-baseline-validation.md：furnace-fire 基线、文档门禁与 Cocos 环境验收
 - 2026-12-01-douyin-preview-validation.md：抖音 CLI、模拟器编译与预览二维码验收
 - 2026-12-14-b05-source-badge-integration-validation.md：B05 原图勋章复刻、游戏接入与素材清理验证
+- 2026-12-14-user-ui-two-page-pilot-validation.md：P01/P07 两页 UI 素材接入、构建、实跑截图与限制
+- 2026-12-14-user-ui-full-rollout-validation.md：P01–P17 全页面素材接入、构建、截图与包体验收
 
 ## research
 
@@ -88,7 +90,6 @@
 
 - submission-checklist.md：比赛提交清单
 - douyin-preview-upload-sop.md：MVP 预览与测试通道上传的选用标准、预检、超时处理和回执门禁
-- trae-evidence/：TRAE 参赛证据留痕规范
 
 ## templates
 

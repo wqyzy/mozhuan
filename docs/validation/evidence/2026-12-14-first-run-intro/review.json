@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "scope": "First-run intro and startup homepage routing",
+  "checks": {
+    "focusedTests": { "pass": 17, "total": 17 },
+    "fullTests": { "pass": 252, "total": 264, "knownUnrelatedFailures": 12 },
+    "uiSpec": true,
+    "architecture": true,
+    "cocosCompat": true,
+    "workspaceValidator": true,
+    "webBuildFinished": true,
+    "runtimeActions": [
+      { "name": "new-save-intro-scene-0", "pass": true },
+      { "name": "intro-scene-1", "pass": true },
+      { "name": "intro-scene-2", "pass": true },
+      { "name": "intro-complete-enters-hub", "pass": true },
+      { "name": "returning-player-home", "pass": true },
+      { "name": "reset-save-requires-intro", "pass": true }
+    ],
+    "consoleErrors": 0,
+    "exceptions": 0
+  },
+  "nativeBuild": false,
+  "awaitingUserVisualConfirmation": true
+}

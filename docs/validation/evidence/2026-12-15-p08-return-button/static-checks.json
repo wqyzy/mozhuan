@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-12-15T19:49:08+08:00",
+  "commands": {
+    "p08Focused": {
+      "command": "node --test tests/p08-tool-select-layout.test.mjs",
+      "exitCode": 0,
+      "pass": 8,
+      "fail": 0
+    },
+    "fullSuite": {
+      "command": "node --import ./tests/register-ts-loader.mjs --test <tests/*.test.mjs>",
+      "exitCode": 1,
+      "pass": 287,
+      "fail": 13,
+      "note": "13 项为当前基线既有素材/旧断言失败"
+    },
+    "uiSpec": {
+      "command": "node scripts/check-ui-spec.mjs",
+      "exitCode": 0
+    },
+    "architecture": {
+      "command": "node scripts/check-architecture.mjs",
+      "exitCode": 0
+    },
+    "cocosCompat": {
+      "command": "node scripts/check-cocos-compat.mjs",
+      "exitCode": 0
+    },
+    "mvpValidator": {
+      "command": "./scripts/validate-workspace.ps1",
+      "exitCode": 0,
+      "ok": true
+    },
+    "mainValidator": {
+      "command": "./scripts/validate-workspace.ps1",
+      "exitCode": 0,
+      "ok": true
+    },
+    "captureSyntax": {
+      "command": "node --check scripts/capture-p08-return-button.mjs",
+      "exitCode": 0
+    }
+  },
+  "runtime": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "emptyButtons": [
+      {
+        "label": "开炉",
+        "width": 540,
+        "height": 96,
+        "iconCount": 0
+      },
+      {
+        "label": "返回",
+        "width": 540,
+        "height": 96,
+        "iconCount": 0
+      }
+    ],
+    "afterReturn": "SceneOrders",
+    "afterStart": "Round",
+    "fullStateHasReturn": false,
+    "consoleErrors": 0,
+    "exceptions": 0,
+    "ok": true
+  }
+}

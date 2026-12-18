@@ -1,0 +1,173 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "url": "http://127.0.0.1:8766/index.html",
+  "capturedAt": "2026-12-13T10:55:23.380Z",
+  "shots": [
+    {
+      "name": "p01-slide-1-a",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-a.png",
+      "sha256": "3e425512d03d70c458e67141fd95ab8f96ddc4b51d5841cb4d58cf9b8268210a"
+    },
+    {
+      "name": "p01-slide-1-b",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-b.png",
+      "sha256": "3a0052d43ee6b9c79fbc1a0681d0ddd974bb71eaa8ee36b064bb77d062d29624"
+    },
+    {
+      "name": "p01-slide-1-c",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。"
+        ],
+        "flameTitle": {
+          "children": 14,
+          "labels": 12
+        },
+        "titleNode": {
+          "x": 4,
+          "y": 0,
+          "w": 208,
+          "h": 75.6
+        }
+      },
+      "file": "p01-slide-1-c.png",
+      "sha256": "2190d1f5427c8abfc829c6905f38e8966fc44cad7da406c0eec203d0191b380c"
+    },
+    {
+      "name": "p01-slide-2-early",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-2-early.png",
+      "sha256": "726d1257d0dd0cfa8798d114f09ffff169f40c5f556d3c24b7c5a4da24f37122"
+    },
+    {
+      "name": "p01-slide-2",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-2.png",
+      "sha256": "dbefc8d5787c7a9859b11d19f225587e6d8e4b56c3b6ff3cc908e8dd813c1cdb"
+    },
+    {
+      "name": "p01-slide-3-early",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-3-early.png",
+      "sha256": "215058d93bbd2bea882e320bf7299aca2e52997e517ef4d711060be6cb7b907e"
+    },
+    {
+      "name": "p01-slide-3",
+      "state": {
+        "screen": "Intro",
+        "introText": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p01-slide-3.png",
+      "sha256": "9ddd41f44605e686e4e8cdb3837fb466b55cea44f361444c52db14012b0b152a"
+    },
+    {
+      "name": "p02-home",
+      "state": {
+        "screen": "SceneHub",
+        "introText": [
+          "炉火不熄",
+          "炉钱",
+          "0",
+          "碎片",
+          "0"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p02-home.png",
+      "sha256": "887e83dc6967f92a23ef24e0223eb5a43e9ae070a9b73b5d81904d79e25c8a66"
+    },
+    {
+      "name": "p03-shop",
+      "state": {
+        "screen": "Shop",
+        "introText": [
+          "炉火不熄 · 铺子",
+          "炉钱 0",
+          "首章进度 0/5",
+          "炉具置办"
+        ],
+        "flameTitle": null,
+        "titleNode": null
+      },
+      "file": "p03-shop.png",
+      "sha256": "89a30cb9ef3dc088c5528c8c06075e4e5f9a0b70f028218d0d8a3b9e7e3e9e57"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

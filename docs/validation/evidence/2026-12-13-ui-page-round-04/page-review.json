@@ -1,0 +1,32 @@
+{
+  "page": "P01",
+  "name": "开场剧情",
+  "status": "待用户确认",
+  "combatModified": false,
+  "checks": {
+    "textReadable": true,
+    "occlusion": false,
+    "unexpectedContent": false,
+    "missingContent": false,
+    "firstSceneGrayLayerRemoved": true,
+    "secondSceneButtonsSameSize": true,
+    "thirdSceneFramesSameWidth": true,
+    "thirdSceneOnlyStartBusiness": true,
+    "thirdSceneBackgroundFillsScreen": true
+  },
+  "evidence": [
+    "pages/p01-before-1.png",
+    "pages/p01-before-2.png",
+    "pages/p01-before-3.png",
+    "pages/p01-after-1.png",
+    "pages/p01-after-2.png",
+    "pages/p01-after-3.png",
+    "pages/p01-compare-1.png",
+    "pages/p01-compare-2.png",
+    "pages/p01-compare-3.png",
+    "pages/p01-after-evidence.json",
+    "logs/p01-final-test.log",
+    "logs/p01-ui-spec.log"
+  ],
+  "notes": "用户复核反馈已处理：逐节点隐藏比对确认第一幕标题框在该背景上会引出灰化，已移除标题框只保留标题文字；第二幕两按钮统一为 420×96、24 号字；第三幕两个文字框统一为 620 宽。P01 关闭全局背景蒙版，其他页面默认行为不变。"
+}

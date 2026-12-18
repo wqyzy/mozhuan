@@ -1,0 +1,995 @@
+{
+  "collectedAt": "2026-12-15T01:29:45.907Z",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "build": {
+    "indexHtmlUpdatedAt": "2026-12-15T01:20:15.959Z"
+  },
+  "automation": {
+    "pausedForDeterministicScreens": true
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "captures": [
+    {
+      "name": "p10-level01-double-lantern.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-level01-double-lantern.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "orderName": "灯钩",
+          "toolId": null,
+          "layoutId": "wall",
+          "brickPatternId": "double-lantern",
+          "brickPatternName": "双灯照壁",
+          "rarity": "normal",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 4,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "progress": 0.0038461538461538464,
+          "bricksRemaining": 259,
+          "bricksTotal": 260,
+          "bumpers": 18,
+          "shieldsRemaining": 0,
+          "coreHp": 10,
+          "coreMaxHp": 10,
+          "coreHits": 0,
+          "coreHitTarget": 10,
+          "coreDefeated": false,
+          "timeLimitMs": 180000,
+          "timeRemainingMs": 178900,
+          "balls": 1,
+          "elapsedMs": 1100,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 10,
+          "bossMaxHp": 10,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "02:59",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#f2a33a"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "● ● ●",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 259/260",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/10",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "02:59",
+          "余命",
+          "● ● ●",
+          "任一达成即胜",
+          "清砖 259/260",
+          "击核 0/10",
+          "拖动火钳接住余火球 · 点击提前发球"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p10-level06-hourglass.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-level06-hourglass.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-ancient-temple-1-bell-clapper",
+          "orderName": "钟舌",
+          "toolId": null,
+          "layoutId": "gate",
+          "brickPatternId": "hourglass",
+          "brickPatternName": "沙漏",
+          "rarity": "fine",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 4,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "progress": 0.0035714285714285713,
+          "bricksRemaining": 279,
+          "bricksTotal": 280,
+          "bumpers": 21,
+          "shieldsRemaining": 0,
+          "coreHp": 12,
+          "coreMaxHp": 12,
+          "coreHits": 0,
+          "coreHitTarget": 12,
+          "coreDefeated": false,
+          "timeLimitMs": 190000,
+          "timeRemainingMs": 188000,
+          "balls": 1,
+          "elapsedMs": 2000,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 12,
+          "bossMaxHp": 12,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "03:08",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#f2a33a"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "● ● ●",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 279/280",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/12",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "03:08",
+          "余命",
+          "● ● ●",
+          "任一达成即胜",
+          "清砖 279/280",
+          "击核 0/12",
+          "拖动火钳接住余火球 · 点击提前发球"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p10-level10-boss-twin-towers.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-level10-boss-twin-towers.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-ancient-temple-5-small-bronze-bell",
+          "orderName": "小铜钟",
+          "toolId": null,
+          "layoutId": "boss",
+          "brickPatternId": "twin-towers",
+          "brickPatternName": "双塔",
+          "rarity": "epic",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 0,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 0,
+          "combo": 0,
+          "maxCombo": 0,
+          "progress": 0,
+          "bricksRemaining": 309,
+          "bricksTotal": 309,
+          "bumpers": 24,
+          "shieldsRemaining": 12,
+          "coreHp": 14,
+          "coreMaxHp": 14,
+          "coreHits": 0,
+          "coreHitTarget": 14,
+          "coreDefeated": false,
+          "timeLimitMs": 198000,
+          "timeRemainingMs": 196000,
+          "balls": 1,
+          "elapsedMs": 2000,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 1,
+          "bossHp": 14,
+          "bossMaxHp": 14,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "03:16",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#f2a33a"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "● ● ●",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 309/309",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/14",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "03:16",
+          "余命",
+          "● ● ●",
+          "任一达成即胜",
+          "清砖 309/309",
+          "击核 0/14",
+          "拖动火钳接住余火球 · 点击提前发球"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p10-level17-gatehouse.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-level17-gatehouse.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-embroidery-workshop-2-flower-scissors",
+          "orderName": "花剪",
+          "toolId": null,
+          "layoutId": "spiral",
+          "brickPatternId": "gatehouse",
+          "brickPatternName": "城门",
+          "rarity": "epic",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 14,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 200,
+          "combo": 2,
+          "maxCombo": 2,
+          "progress": 0.006134969325153374,
+          "bricksRemaining": 324,
+          "bricksTotal": 326,
+          "bumpers": 29,
+          "shieldsRemaining": 0,
+          "coreHp": 17,
+          "coreMaxHp": 17,
+          "coreHits": 0,
+          "coreHitTarget": 17,
+          "coreDefeated": false,
+          "timeLimitMs": 212000,
+          "timeRemainingMs": 210000,
+          "balls": 1,
+          "elapsedMs": 2000,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 17,
+          "bossMaxHp": 17,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "03:30",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#f2a33a"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "● ● ●",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 324/326",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/17",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "03:30",
+          "余命",
+          "● ● ●",
+          "任一达成即胜",
+          "清砖 324/326",
+          "击核 0/17",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "正中炉心"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p10-level25-final-furnace.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-level25-final-furnace.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-ferry-crossing-5-anchor-hook",
+          "orderName": "锚钩",
+          "toolId": null,
+          "layoutId": "spiral",
+          "brickPatternId": "final-furnace",
+          "brickPatternName": "终局炉阵",
+          "rarity": "mythic",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 10,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 100,
+          "combo": 1,
+          "maxCombo": 1,
+          "progress": 0.002777777777777778,
+          "bricksRemaining": 359,
+          "bricksTotal": 360,
+          "bumpers": 34,
+          "shieldsRemaining": 0,
+          "coreHp": 21,
+          "coreMaxHp": 21,
+          "coreHits": 0,
+          "coreHitTarget": 21,
+          "coreDefeated": false,
+          "timeLimitMs": 220000,
+          "timeRemainingMs": 218000,
+          "balls": 1,
+          "elapsedMs": 2000,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 21,
+          "bossMaxHp": 21,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "03:38",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#f2a33a"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "● ● ●",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 359/360",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/21",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "03:38",
+          "余命",
+          "● ● ●",
+          "任一达成即胜",
+          "清砖 359/360",
+          "击核 0/21",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "正中炉心"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p10-urgent-low-lives.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p10-urgent-low-lives.png",
+      "probe": {
+        "screen": "Round",
+        "state": {
+          "state": "Playing",
+          "orderId": "scene-farmstead-2-sickle",
+          "orderName": "镰刀",
+          "toolId": null,
+          "layoutId": "gate",
+          "brickPatternId": "waves",
+          "brickPatternName": "水波叠纹",
+          "rarity": "rare",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 1,
+          "heat": 6,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 0,
+          "combo": 0,
+          "maxCombo": 0,
+          "progress": 0,
+          "bricksRemaining": 305,
+          "bricksTotal": 305,
+          "bumpers": 25,
+          "shieldsRemaining": 0,
+          "coreHp": 15,
+          "coreMaxHp": 15,
+          "coreHits": 0,
+          "coreHitTarget": 15,
+          "coreDefeated": false,
+          "timeLimitMs": 202000,
+          "timeRemainingMs": 23000,
+          "balls": 1,
+          "elapsedMs": 179000,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 15,
+          "bossMaxHp": 15,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        },
+        "hudLabels": [
+          {
+            "text": "余时",
+            "fontSize": 16,
+            "x": -252,
+            "y": 577,
+            "active": true,
+            "color": "#c46b4e"
+          },
+          {
+            "text": "00:23",
+            "fontSize": 40,
+            "x": -252,
+            "y": 541,
+            "active": true,
+            "color": "#c46b4e"
+          },
+          {
+            "text": "余命",
+            "fontSize": 16,
+            "x": -84,
+            "y": 577,
+            "active": true,
+            "color": "#c46b4e"
+          },
+          {
+            "text": "● ○ ○",
+            "fontSize": 24,
+            "x": -84,
+            "y": 541,
+            "active": true,
+            "color": "#c46b4e"
+          },
+          {
+            "text": "任一达成即胜",
+            "fontSize": 16,
+            "x": 150,
+            "y": 579,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "清砖 305/305",
+            "fontSize": 24,
+            "x": 150,
+            "y": 557,
+            "active": true,
+            "color": "#fff7e8"
+          },
+          {
+            "text": "击核 0/15",
+            "fontSize": 24,
+            "x": 150,
+            "y": 531,
+            "active": true,
+            "color": "#fff7e8"
+          }
+        ],
+        "labels": [
+          "余时",
+          "00:23",
+          "余命",
+          "● ○ ○",
+          "任一达成即胜",
+          "清砖 305/305",
+          "击核 0/15",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "正中炉心"
+        ],
+        "strip": {
+          "y": 550,
+          "width": 712,
+          "height": 96,
+          "bottom": 502
+        },
+        "hint": {
+          "x": 0,
+          "y": -172,
+          "active": true,
+          "text": "拖动火钳接住余火球 · 点击提前发球"
+        },
+        "brickTop": 431,
+        "stripGap": 71
+      }
+    },
+    {
+      "name": "p07-order-rules.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p07-order-rules.png",
+      "probe": {
+        "screen": "OrderIntro",
+        "state": null,
+        "hudLabels": [],
+        "labels": [
+          "接单 · 第 1 单",
+          "给崔掌柜的孙女打一枚\n能挂街灯的灯钩。",
+          "普通",
+          "器物：灯钩",
+          "基价：6 枚炉钱",
+          "目标：清空全部砖块，或击核 10 次",
+          "推荐打法：瞄准核心 · 普通订单",
+          "交货规则",
+          "清空全部砖块，或击核达标\n任一达成即交差，失败可重打\n已完成订单可重玩刷新纪录",
+          "应下这单"
+        ],
+        "strip": null,
+        "hint": null,
+        "brickTop": null,
+        "stripGap": null
+      }
+    },
+    {
+      "name": "p07-boss-rules.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p07-boss-rules.png",
+      "probe": {
+        "screen": "OrderIntro",
+        "state": null,
+        "hudLabels": [],
+        "labels": [
+          "接单 · 第 5 单",
+          "让那口哑了三十年的\n小铜钟重新响起来。",
+          "史诗",
+          "器物：小铜钟",
+          "基价：34 枚炉钱",
+          "目标：破尽 12 护盾，清空砖块或击核 14 次",
+          "推荐打法：打墙反弹 · 史诗订单",
+          "交货规则",
+          "先破 12 块护盾，再清空砖块\n清砖或击核达标，任一即交差\n失败可立即重打，不推进场景",
+          "应下这单"
+        ],
+        "strip": null,
+        "hint": null,
+        "brickTop": null,
+        "stripGap": null
+      }
+    },
+    {
+      "name": "p16-win-by-core.png",
+      "file": "docs\\validation\\evidence\\2026-12-15-combat-rework\\pages\\p16-win-by-core.png",
+      "probe": {
+        "screen": "Settlement",
+        "state": {
+          "state": "GradeSettlement",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "orderName": "灯钩",
+          "toolId": null,
+          "layoutId": "wall",
+          "brickPatternId": "double-lantern",
+          "brickPatternName": "双灯照壁",
+          "rarity": "normal",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 94,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 243850,
+          "combo": 238,
+          "maxCombo": 238,
+          "progress": 1,
+          "bricksRemaining": 20,
+          "bricksTotal": 260,
+          "bumpers": 18,
+          "shieldsRemaining": 0,
+          "coreHp": 0,
+          "coreMaxHp": 10,
+          "coreHits": 10,
+          "coreHitTarget": 10,
+          "coreDefeated": true,
+          "timeLimitMs": 180000,
+          "timeRemainingMs": 56500,
+          "balls": 3,
+          "elapsedMs": 123500,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [
+            "add-coal",
+            "change-water",
+            "seal-furnace"
+          ],
+          "bossPhase": 0,
+          "bossHp": 0,
+          "bossMaxHp": 10,
+          "softTimeoutReached": true,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": "divine",
+          "price": 18,
+          "result": "clear"
+        },
+        "hudLabels": [],
+        "labels": [
+          "器物出炉",
+          "本炉得分",
+          "100",
+          "交付炉钱",
+          "+18",
+          "灯钩挂上街灯，纸灯稳稳当当。",
+          "完成度 100%",
+          "余火 100%",
+          "最大连击 238",
+          "火眼清除 100%",
+          "场景委托全部完成！",
+          "纪录装备：无余火球道具 · 无火钳道具 · 效果开启",
+          "分享成绩",
+          "返回首页",
+          "重玩本单"
+        ],
+        "strip": null,
+        "hint": null,
+        "brickTop": 431,
+        "stripGap": null
+      }
+    }
+  ]
+}

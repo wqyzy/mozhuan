@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-16T06:41:36.199Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "results": [
+    {
+      "name": "主页保留开始营业按钮",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "主页出现玩法说明按钮",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "玩法说明位于开始营业下方",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "玩法说明与开始营业同宽同高",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "开始营业与玩法说明为金框大按钮",
+      "pass": true,
+      "actual": [
+        420,
+        96,
+        420,
+        96
+      ],
+      "expected": [
+        420,
+        96,
+        420,
+        96
+      ]
+    },
+    {
+      "name": "主页玩法说明可进入",
+      "pass": true,
+      "actual": "Guide",
+      "expected": "Guide"
+    },
+    {
+      "name": "玩法说明返回主页",
+      "pass": true,
+      "actual": "Home",
+      "expected": "Home"
+    },
+    {
+      "name": "场景大厅不再显示玩法说明",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "场景大厅保留炉火不熄标题",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "查看场景订单恢复居中长条",
+      "pass": true,
+      "actual": [
+        0,
+        -314,
+        540,
+        96
+      ],
+      "expected": [
+        0,
+        -314,
+        540,
+        96
+      ]
+    },
+    {
+      "name": "标题触摸层存在",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "点击标题回到主页",
+      "pass": true,
+      "actual": "Home",
+      "expected": "Home"
+    },
+    {
+      "name": "设置页不再显示侧边栏入口",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "设置页保留返回按钮",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    }
+  ],
+  "allPass": true,
+  "shots": {
+    "home": "docs\\validation\\evidence\\2026-12-16-button-style-fix\\pages\\01-home.png",
+    "guide": "docs\\validation\\evidence\\2026-12-16-button-style-fix\\pages\\02-guide.png",
+    "hub": "docs\\validation\\evidence\\2026-12-16-button-style-fix\\pages\\03-scene-hub.png",
+    "settings": "docs\\validation\\evidence\\2026-12-16-button-style-fix\\pages\\04-settings.png"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

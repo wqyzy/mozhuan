@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, initial-scale=1">
+<title>炉火不熄 · 全页面换肤修改问题卡</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e8dfcf; }
+  body {
+    width: 1600px;
+    color: #26332f;
+    font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster {
+    width: 1600px;
+    background: #fbf6eb;
+    overflow: hidden;
+  }
+  .hero {
+    position: relative;
+    padding: 55px 64px 42px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.035) 25%, transparent 25%) 0 0 / 28px 28px,
+      linear-gradient(315deg, rgba(255,255,255,.025) 25%, transparent 25%) 0 0 / 28px 28px,
+      #173a36;
+    color: #fff8e8;
+    border-bottom: 8px solid #d8a957;
+  }
+  .kicker {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #f0c46b;
+  }
+  h1 {
+    margin: 17px 0 13px;
+    font-size: 70px;
+    line-height: 1.12;
+    letter-spacing: 1px;
+    font-weight: 800;
+  }
+  .subtitle {
+    margin: 0;
+    max-width: 1120px;
+    font-size: 29px;
+    line-height: 1.55;
+    color: #ffe2a8;
+    font-weight: 600;
+  }
+  .stamp {
+    position: absolute;
+    top: 60px;
+    right: 64px;
+    padding: 17px 23px 15px;
+    border: 2px solid rgba(255, 224, 164, .72);
+    border-radius: 12px;
+    color: #ffe0a3;
+    text-align: right;
+    font-size: 21px;
+    line-height: 1.55;
+    letter-spacing: 1px;
+    background: rgba(11, 35, 32, .46);
+  }
+  .stamp b { display: block; font-size: 29px; color: #fff8e8; letter-spacing: 2px; }
+  .stats {
+    display: flex;
+    gap: 14px;
+    margin-top: 31px;
+  }
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 13px 22px 12px;
+    border: 1px solid rgba(255, 240, 204, .27);
+    border-radius: 10px;
+    background: rgba(7, 27, 25, .38);
+    color: #e9ddc2;
+    font-size: 23px;
+    font-weight: 600;
+  }
+  .stat strong { font-size: 37px; line-height: 1; color: #ffd77f; font-weight: 800; }
+  .stat.alert strong { color: #ff9d83; }
+
+  .section { padding: 0 56px; margin-top: 38px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 17px;
+    color: #173a36;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .sec-head::before {
+    display: inline-block;
+    width: 11px;
+    height: 34px;
+    border-radius: 3px;
+    background: #c36a32;
+    content: "";
+  }
+  .sec-note {
+    margin: -7px 0 18px 26px;
+    color: #6a6256;
+    font-size: 22px;
+    line-height: 1.55;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px;
+  }
+  .shot { min-width: 0; }
+  .shot-frame {
+    overflow: hidden;
+    border: 3px solid #b44536;
+    border-radius: 10px;
+    background: #f4ead7;
+    box-shadow: 0 5px 12px rgba(64, 37, 20, .15);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot-name {
+    margin-top: 10px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #26332f;
+  }
+  .shot-tags {
+    margin-top: 4px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: #9c382d;
+    font-weight: 700;
+  }
+
+  .causes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .cause {
+    display: flex;
+    gap: 16px;
+    padding: 21px 22px 20px;
+    border: 1px solid #d8c8ae;
+    border-radius: 12px;
+    background: #fffaf1;
+  }
+  .cause-no {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #173a36;
+    color: #ffda8b;
+    font-size: 24px;
+    line-height: 48px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .cause h3 { margin: 0 0 7px; font-size: 25px; line-height: 1.35; color: #173a36; }
+  .cause p { margin: 0; font-size: 21px; line-height: 1.62; color: #4b473e; }
+  .callout {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 19px;
+    padding: 16px 22px;
+    border: 1px solid #e5bea3;
+    border-left: 7px solid #b44536;
+    border-radius: 8px;
+    background: #fff1e7;
+    color: #593f32;
+    font-size: 23px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+  .callout b { color: #a4372b; white-space: nowrap; }
+
+  .legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 0 0 16px 0;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-block;
+    padding: 6px 14px 5px;
+    border-radius: 999px;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .p0 { background: #b64334; color: #fff9f1; }
+  .p1 { background: #b26a20; color: #fff9f1; }
+  .p2 { background: #56756b; color: #fffaf1; }
+  .legacy { background: #776b5e; color: #fffaf1; }
+  .pill-soft { background: #f2e2cd; color: #6f3f24; }
+  .legend-note { font-size: 20px; color: #75695b; }
+
+  .group { margin-top: 25px; }
+  .group-bar {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 19px 11px;
+    border-radius: 9px 9px 0 0;
+    color: #fffaf1;
+    font-size: 25px;
+    line-height: 1.35;
+    font-weight: 800;
+  }
+  .group-bar span { font-size: 20px; font-weight: 600; opacity: .86; }
+  .group-bar.p0 { background: #9d3a2f; border-radius: 9px 9px 0 0; color: #fff9f1; }
+  .group-bar.p1 { background: #965a1d; border-radius: 9px 9px 0 0; color: #fff9f1; }
+  .group-bar.p2 { background: #42675e; border-radius: 9px 9px 0 0; color: #fffaf1; }
+  .group-bar.legacy { background: #6e665e; border-radius: 9px 9px 0 0; color: #fffaf1; }
+  .rows {
+    overflow: hidden;
+    border: 1px solid #d8c9b2;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: #fffaf2;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 68px 196px 1fr 1.28fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 15px 19px 14px;
+    border-top: 1px solid #e7dac6;
+  }
+  .row:first-child { border-top: none; }
+  .id {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 5px 0 4px;
+    width: 62px;
+    border-radius: 6px;
+    text-align: center;
+    background: #173a36;
+    color: #ffe09e;
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: .5px;
+  }
+  .where { font-size: 22px; line-height: 1.55; font-weight: 800; color: #183f39; }
+  .where small { display: block; margin-top: 3px; font-size: 18px; line-height: 1.45; font-weight: 600; color: #7a5f4b; }
+  .problem, .fix {
+    margin: 0;
+    font-size: 21.5px;
+    line-height: 1.6;
+  }
+  .problem { color: #373b36; }
+  .problem b { color: #9d352b; font-weight: 800; }
+  .fix { color: #2d4741; }
+  .fix .do {
+    display: inline-block;
+    margin-right: 7px;
+    color: #0f5e52;
+    font-weight: 800;
+  }
+  .fix .check {
+    display: block;
+    margin-top: 5px;
+    color: #6b543d;
+    font-size: 19.5px;
+    line-height: 1.5;
+  }
+  .fix .check b { color: #8a4d16; }
+  .row.compact { padding-top: 13px; padding-bottom: 12px; grid-template-columns: 68px 196px 1fr 1.28fr; }
+
+  .footer {
+    margin: 38px 56px 0;
+    padding: 27px 30px 25px;
+    border-radius: 14px;
+    background: #173a36;
+    color: #f8efd9;
+  }
+  .footer h2 {
+    margin: 0 0 19px;
+    color: #ffe1a4;
+    font-size: 32px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .step {
+    min-height: 162px;
+    padding: 17px 18px 15px;
+    border: 1px solid rgba(255, 231, 185, .23);
+    border-radius: 10px;
+    background: rgba(8, 29, 27, .42);
+  }
+  .step .num {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #e7b258;
+    color: #163732;
+    font-size: 21px;
+    line-height: 34px;
+    text-align: center;
+    font-weight: 800;
+  }
+  .step strong { font-size: 23px; color: #fff7e4; }
+  .step p { margin: 10px 0 0; font-size: 19.5px; line-height: 1.62; color: #e2d8c0; }
+  .rule {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-top: 19px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 231, 185, .22);
+  }
+  .rule-badge {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: #b44536;
+    color: #fff8ea;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .rule p { margin: 0; font-size: 21px; line-height: 1.65; color: #f4ead3; }
+  .rule b { color: #ffd78a; }
+  .disclaimer {
+    margin: 22px 56px 0;
+    color: #71675a;
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  .disclaimer b { color: #4a443b; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="hero">
+    <div class="kicker">炉火不熄 · UI 回归诊断</div>
+    <h1>全页面换肤 · 修改问题卡</h1>
+    <p class="subtitle">保留你认可的边框方向，把内容重新装回框里。<br>现在不建议作为视觉验收通过版。</p>
+    <div class="stamp"><b>实跑截图版</b>2026-12-14 · 390×844 @2x</div>
+    <div class="stats">
+      <div class="stat"><strong>21</strong> 张截图逐张看</div>
+      <div class="stat"><strong>12</strong> 个页面需返工</div>
+      <div class="stat alert"><strong>17</strong> 条问题</div>
+      <div class="stat alert"><strong>13</strong> 条先修</div>
+    </div>
+  </header>
+
+  <section class="section" style="margin-top:34px;">
+    <h2 class="sec-head">先看这 8 张：内容是怎样被新框“吃掉”的</h2>
+    <div class="shots">
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p02-scene-hub.png" alt="P02 场景大厅"></div>
+        <div class="shot-name">P02 场景大厅</div>
+        <div class="shot-tags">A01 · A02 · A12<br>资源条 / 底栏</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p03-shop.png" alt="P03 铺子"></div>
+        <div class="shot-name">P03 铺子</div>
+        <div class="shot-tags">A03 · A12<br>四行商品压边</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p06-inventory.png" alt="P06 宝箱装备"></div>
+        <div class="shot-name">P06 宝箱装备</div>
+        <div class="shot-tags">A05 · A06 · A12 · A13 · C01<br>侧边标签 / 开关 / 页签</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p09-layout-select.png" alt="P09 选砖阵"></div>
+        <div class="shot-name">P09 选砖阵</div>
+        <div class="shot-tags">A08 · A12 · A13 · B02<br>预览图越界</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p12-choice.png" alt="P12 改炉三选一"></div>
+        <div class="shot-name">P12 改炉三选一</div>
+        <div class="shot-tags">A09 · A12 · A13 · B02<br>标题压上框</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p15-notice.png" alt="P15 铺子置办提示"></div>
+        <div class="shot-name">P15 置办提示</div>
+        <div class="shot-tags">A03 · A04 · A12<br>两行提示盖正文</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p16-settlement-success.png" alt="P16 结算成功"></div>
+        <div class="shot-name">P16 结算·成功</div>
+        <div class="shot-tags">A06 · A10 · A13 · B03<br>指标被底框切</div>
+      </div>
+      <div class="shot">
+        <div class="shot-frame"><img src="../pages/p17-codex.png" alt="P17 器物图鉴"></div>
+        <div class="shot-name">P17 器物图鉴</div>
+        <div class="shot-tags">A06 · A07 · A13<br>标题 / 页签 / 底注</div>
+      </div>
+    </div>
+
+    <div class="causes">
+      <div class="cause">
+        <div class="cause-no">01</div>
+        <div>
+          <h3>框变厚了，内容还按旧边距摆</h3>
+          <p>新角饰更大、更亮，占进了原来的文字区。旧标题、价格、状态、图标没有整体往里让位。</p>
+        </div>
+      </div>
+      <div class="cause">
+        <div class="cause-no">02</div>
+        <div>
+          <h3>底色换了，字色没有跟着换</h3>
+          <p>棕底仍用深墨字，米纸底仍用浅金、浅灰字。边框本身没问题，是字和图标在新底上失去对比。</p>
+        </div>
+      </div>
+      <div class="cause">
+        <div class="cause-no">03</div>
+        <div>
+          <h3>小框硬套大角饰，多内容硬挤老位置</h3>
+          <p>短页签被两端角饰夹住；铺子四行商品挤到顶底框。内容少的页又保留大面板，空出一整块。</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <b>性质判断：换肤适配回归</b>
+      <span>换肤前已确认的 P02、P03、P06、P17 截图中，这些压线并不存在；不是屏幕太窄或文案变长，而是新框上场后没有重排内部内容。</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-head">逐项修改清单</h2>
+    <div class="legend">
+      <span class="pill p0">A · 先修</span><span class="legend-note">遮住、裁掉、辨识困难；直接挡住验收</span>
+      <span class="pill p1" style="margin-left:16px;">B · 同轮整理</span><span class="legend-note">不裁字也明显不协调</span>
+      <span class="pill p2" style="margin-left:16px;">C · 打磨</span><span class="legend-note">有余力再改</span>
+    </div>
+
+    <div class="group">
+      <div class="group-bar p0">A｜先修：压线、遮挡、裁切、越界、读不清 <span>13 条 · 建议全部进入返工范围</span></div>
+      <div class="rows">
+        <div class="row">
+          <div><span class="id">A01</span></div>
+          <div class="where">P02 场景大厅<small>顶部资源条</small></div>
+          <p class="problem">「炉钱 999」末位数字和「碎片 0」的数值被右侧角饰压住；标题左右也顶角。</p>
+          <p class="fix"><span class="do">改法</span>窄资源条别再用大角饰规格：换紧凑无角钉样式，或加宽后给图标、数值各自留位。<span class="check"><b>验收｜</b>999、0 完整可见，左右角饰不进入文字区。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A02</span></div>
+          <div class="where">P02 场景大厅<small>底部六个入口</small></div>
+          <p class="problem">重玩纪录、场景宝箱、炉具铺、图鉴、纪录、设置：图标和文字都撞左右角饰；后四格彼此贴得太紧，棕底还用深字。</p>
+          <p class="fix"><span class="do">改法</span>底栏换成小角/细框规格；两排分别定等宽、间距，图标与最长三字标签一起做安全区，字改亮色。<span class="check"><b>验收｜</b>6 项首尾字完整、不碰角饰；四格等宽且间距一致。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A03</span></div>
+          <div class="where">P03 / P15 铺子<small>四行炉具商品</small></div>
+          <p class="problem">图标压左角饰，标题贴上框，说明字几乎融进棕底，右侧状态压右角饰；第 4 行紧贴外层大面板的底框，几乎没有外层余量。</p>
+          <p class="fix"><span class="do">改法</span>商品行不做按钮：改浅米色列表卡，图标独占左列，名称+价格、说明、状态分三层；或留出四边安全区并改亮字，四行同高同距。<span class="check"><b>验收｜</b>四行四边都有清楚留白，说明可读，无角饰遮字，末行不碰大面板。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A04</span></div>
+          <div class="where">P15 置办提示<small>购买后的瞬时层</small></div>
+          <p class="problem">黄色两行提示「已置办 分光锤」「分光锤·已置办」直接盖在第 3、4 行商品名和说明上，还被行分割线切开。</p>
+          <p class="fix"><span class="do">改法</span>只保留一条消息，改成独立实底提示（放页面上方或行间空白），不要再叠在商品正文上。<span class="check"><b>验收｜</b>提示完整可读、只出现一次、不遮任何名称/价格/说明。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A05</span></div>
+          <div class="where">P06 宝箱装备<small>顶部当前装备面板</small></div>
+          <p class="problem">「当前装备」「碎片 0」「道具效果」分别贴压三个角饰；橙色开关右半截跨出右边框；两行概率挤在窄条里，标题上沿也几乎贴框。</p>
+          <p class="fix"><span class="do">改法</span>加高顶部面板并重分三行：标题行、装备行、开关行；开关收回内框，概率改独立两行文字区。<span class="check"><b>验收｜</b>三个标签与开关全在框内，四边不碰角饰或内框线。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A06</span></div>
+          <div class="where">P06 / P17 / P16<small>小页签、列标题、嵌入按钮</small></div>
+          <p class="problem">大角饰吃进短词：P06「余火球 / 老火钳」列标题被夹住；P17「器物 / 套装奖励」页签压角钉，未选页签深字棕底；P16「分享成绩」小、暗、几乎被角饰包住。</p>
+          <p class="fix"><span class="do">改法</span>做“小控件专用规格”：小角钉或细金框；按最长标签实测宽度，字居中；未选中页签也要清楚可读，别再缩小字号硬塞。<span class="check"><b>验收｜</b>三处全部字形完整、不压角饰，同组页签等宽等高，选中/未选可辨。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A07</span></div>
+          <div class="where">P17 器物图鉴<small>大标题与详情底注</small></div>
+          <p class="problem">「器物图鉴」四个大字上下几乎顶到横幅金线，余量很窄；详情卡最后一行「完成场景订单并击破核心后计入收集。」紧贴底框，只剩一条很细的缝。</p>
+          <p class="fix"><span class="do">改法</span>标题横幅加高或把字放回规范允许档位并垂直居中，上下都要留出能看见的空隙；详情卡上移/加高，底部说明与底框之间留出实空。<span class="check"><b>验收｜</b>标题四字上下都不碰线；详情最后一行整行位于底框上方，字脚与底框间有清楚的底部留白。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A08</span></div>
+          <div class="where">P09 选砖阵<small>三张砖阵选项卡</small></div>
+          <p class="problem">三张预览图从按钮上沿“穿出去”，盖住了上边框；「墙·稳 / 门·窄 / 旋·绕」压在下框线上，后两项还是棕底深字。</p>
+          <p class="fix"><span class="do">改法</span>把扁平按钮改成真正的图文卡：上半是带内边距的预览区，下半是独立名称条；选中/未选都有足够对比，面板高度跟内容收。<span class="check"><b>验收｜</b>三张预览完全在各自框内，三个名称位于底框上方且清楚，选中态与未选态都读得出。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A09</span></div>
+          <div class="where">P12 改炉三选一<small>面板主标题</small></div>
+          <p class="problem">「改炉三选一」骑在面板上边框上，字头被顶线遮掉；标题与第一张卡之间又留下大段空。副标题、后两张卡和底部提示的对比问题另见 A12、A13。</p>
+          <p class="fix"><span class="do">改法</span>把标题完整放到上边框内侧，或用独立深色标题牌；重排后让标题—副标题—三张卡组成连续的一组。<span class="check"><b>验收｜</b>五个标题字无缺笔、不碰框线；标题与副标题间距小于标题到边框的视觉距离。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A10</span></div>
+          <div class="where">P16 结算（两态）<small>战报条 / 失败页器物位</small></div>
+          <p class="problem">战报条第二排「最大连击」「火眼清除」被下边框切掉下半；失败页原本应放灯钩的位置只剩一个小黑点，看不到本单器物。</p>
+          <p class="fix"><span class="do">改法</span>战报条加高或四项指标改稳定两行网格，四边留安全区；成功、失败都显示本单真实器物（这里是灯钩），清除黑点。<span class="check"><b>验收｜</b>四项指标整字可见、不碰底框；失败页也能一眼认出本单器物。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A11</span></div>
+          <div class="where">P05 场景订单<small>宝箱进度小横签、副标题条</small></div>
+          <p class="problem">「375 分解锁」「450 分解锁」「500 分解锁」三个小横签被字顶满，左右几乎挨上端头角钉，深灰字压橙底也偏暗；副标题条高度太薄，文字上下几乎贴线。</p>
+          <p class="fix"><span class="do">改法</span>横签加宽或去掉两端装饰，并把字改得更清楚；也可把解锁条件改放锁图标下方的纯文字。副标题条加高并垂直居中。<span class="check"><b>验收｜</b>三组分数和「解锁」完整，与左右端头有清楚空隙且读得清；副标题上下也留有肉眼可见的空隙。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A12</span></div>
+          <div class="where">全局共性问题<small>棕底上的深色字 / 图标</small></div>
+          <p class="problem">P02 底栏；P03「器物图鉴／声音与震动」与 P15 同位置；P04「反馈：舒适」；P05 两底栏；P08「去铺子」；P09 后两项和「换件炉具」；P12 后两项；P16「重玩本单／返回首页／分享成绩」；P17 未选页签。深墨字对棕底抽样仅约 <b>1.8:1</b>。</p>
+          <p class="fix"><span class="do">改法</span>只改组件规则一次：橙底主按钮用米白字；深棕底次按钮用米白字和浅色图标；真正禁用态用独立灰色样式，别靠把字变黑。<span class="check"><b>验收｜</b>上面列出的次级按钮、选项和页签，文字与图标在实跑截图上都能直接读清，不再逐页各调一次。</span></p>
+        </div>
+        <div class="row">
+          <div><span class="id">A13</span></div>
+          <div class="where">全局共性问题<small>米色底上的浅金、浅灰、浅褐字</small></div>
+          <p class="problem">P04 标题和「设置已自动保存」；P09 标题、副标题；P12 副标题和底部提示；P16「器物出炉」及小指标；P17 详情金色状态；P06 概率条和灰底灰字按钮。浅金字对米纸抽样约 <b>1.4–1.7:1</b>。</p>
+          <p class="fix"><span class="do">改法</span>米色纸面只用深墨、深褐、深铜或带深色描边的字；金色只留在深色底或描边保护下。用现有深色语义色即可，不发明新颜色。<span class="check"><b>验收｜</b>标题、说明、数值、状态在 100% 原尺寸下无需眯眼；小字不再用浅金、浅灰直接压在纸纹上。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-bar p1">B｜同轮整理：不裁字，但明显不协调 <span>3 条</span></div>
+      <div class="rows">
+        <div class="row compact">
+          <div><span class="id">B01</span></div>
+          <div class="where">P07 订单说明<small>委托语与「交货规则」框</small></div>
+          <p class="problem">委托语在「灯」后换行，第二行只剩「钩。」；「交货规则」标题紧贴上框线，另两只小框也显得局促。</p>
+          <p class="fix"><span class="do">改法</span>重新安排断行，让「灯钩」留在同一行，例如在「打一枚」前分段；规则小框标题和正文一起上下居中。<span class="check"><b>验收｜</b>没有单字成行，不靠缩字号硬塞；三个小框的标题、首行、末行距上下框一致。</span></p>
+        </div>
+        <div class="row compact">
+          <div><span class="id">B02</span></div>
+          <div class="where">P04 / P08 / P09 / P12<small>内容少、面板大，留白失衡</small></div>
+          <p class="problem">P04 面板下半空白成块；P08 主面板空荡荡，两枚按钮又薄又散；P09 第三项之后到换件按钮、面板底之间大片空；P12 三张卡后空白很大，唯一提示孤零零沉底。P01 第三幕按钮下方也偏空（轻微）。</p>
+          <p class="fix"><span class="do">改法</span>按内容重排：面板该收就收，按钮组该聚就聚；把空白变成有意义的组间距，不把提示沉底、不靠拉长按钮凑高度，也别丢掉最小触控热区。<span class="check"><b>验收｜</b>每页的“标题—内容—操作”是一组连续信息，面板内不再有一整个按钮高度以上的无意义空档。</span></p>
+        </div>
+        <div class="row compact">
+          <div><span class="id">B03</span></div>
+          <div class="where">P16 结算<small>底部两枚大按钮</small></div>
+          <p class="problem">「返回首页 → 重玩本单」或「立即重打 → 返回首页」上下挤在一起，两圈厚边饰几乎粘成一块；屏幕下方却还空很多。</p>
+          <p class="fix"><span class="do">改法</span>把底部操作做成明确的一组：统一按钮规格，拉开上下间距到规范内的下一档；面板可略上移，把这组和上方内容分清。<span class="check"><b>验收｜</b>两枚按钮之间能清楚看出独立边界，主/次顺序一眼可辨，不碰面板或屏幕底边。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-bar p2">C｜有余力再打磨 <span>1 条</span></div>
+      <div class="rows">
+        <div class="row compact">
+          <div><span class="id">C01</span></div>
+          <div class="where">P06 宝箱装备<small>两列商品不等高</small></div>
+          <p class="problem">左列余火球 5 张，右列老火钳 3 张；右列比左列早结束一大截，下半屏右边变成露背景的空洞。</p>
+          <p class="fix"><span class="do">改法</span>若保留两列，改成按行成对落位，余下两张居中并排或各自占整行；左右列底部分配一个同样明确的收尾（如一键装备提示），别硬塞无用占位。<span class="check"><b>验收｜</b>最后一行左右视觉重量接近；任一列都不出现明显突兀的半屏空洞。</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-bar legacy">遗留｜此前战斗页已确认，是否本轮改由你拍板 <span>不计入上面 17 条</span></div>
+      <div class="rows">
+        <div class="row compact">
+          <div><span class="id" style="background:#6e665e;">L01</span></div>
+          <div class="where">P10 / P11 / P13<small>战斗 HUD 与浅色留边</small></div>
+          <p class="problem">顶部信息框、操作提示和暂停按钮压在砖阵上，最上几排砖被盖住；订单名橙字在米纸底上也偏淡；画面上、下还有浅米色横条。换肤前已存在的布局，用户此前确认过旧战斗页。</p>
+          <p class="fix"><span class="do">选择</span>如果沿用旧决定：本卡不要求改，只做回归比对；如果要提高战斗可读性：把信息区压缩到砖阵之外，并让背景覆盖全屏。<span class="check"><b>提醒｜</b>这是另一项布局决策，别混进本轮换肤返工一起估工。</span></p>
+        </div>
+        <div class="row compact">
+          <div><span class="id" style="background:#6e665e;">L02</span></div>
+          <div class="where">P11 新手提示<small>底部橙色教学条</small></div>
+          <p class="problem">「左右拖动老火钳，接住余火球。」所在的细条太薄，橙字上下都顶到边线，辨识度差；同屏「正中炉心」则明显清楚。</p>
+          <p class="fix"><span class="do">选择</span>可改成深底亮字的一行纯文字提示，或把条加高、加深字色；若仍属已确认旧战斗样式的保留项，单独记录即可。<span class="check"><b>验收（若改）｜</b>整句无顶线、原尺寸可读；不再使用浅橙字压在浅金色底上。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer">
+    <h2>建议返工顺序：先定规则，再救命，最后修气质</h2>
+    <div class="flow">
+      <div class="step">
+        <div><span class="num">1</span><strong>先立两条组件规则</strong></div>
+        <p>棕底次级按钮统一切亮字；米纸底不用浅金浅灰直接写字。一次解决 A12、A13，多个页面会同时恢复可读。</p>
+      </div>
+      <div class="step">
+        <div><span class="num">2</span><strong>重排 7 个重灾界面</strong></div>
+        <p>P02、P03、P06、P09、P15、P16、P17：先算外框—内框—角饰占了多少，再摆图标、正文和状态；小控件换小规格，别缩字。</p>
+      </div>
+      <div class="step">
+        <div><span class="num">3</span><strong>收尾剩余页面</strong></div>
+        <p>P04、P05、P07、P08、P12 调整标题位置、断行、留白和按钮间距；P06 两列不等高可在这一步顺手打磨。</p>
+      </div>
+      <div class="step">
+        <div><span class="num">4</span><strong>重新实跑，逐项勾销</strong></div>
+        <p>用同一口径重拍 21 张图；每张对照本卡看边缘、对比、层级。测试通过不等于视觉通过，全部改完再由你看图确认。</p>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rule-badge">共同口径</span>
+      <p><b>内容安全区 = 外框厚度 + 内框线 + 角饰伸入范围 + 真正的内容留白。</b> 画面上的字和图标不能只在“框里面”，还必须离每一条装饰线、每一枚角钉都有清楚可见的间距。<b>本轮只出诊断卡，不改游戏代码、素材或热区；动工前先把范围收敛成返工任务卡并经你确认。</b></p>
+    </div>
+  </section>
+
+  <p class="disclaimer"><b>依据：</b>用户指定的 2026-12-14 最新实跑截图目录，21 张 780×1688 图片（390×844 、DPR 2），覆盖 P01–P17。逐张看原图并放大核对，另对照换肤前已确认截图和运行时文字探针。<b>边界：</b>只判断画面上的排版、对比与完整性，不含触摸手感、真机性能或功能逻辑；颜色对比为截图取样估算，不是逐像素审计。</p>
+</div>
+</body>
+</html>

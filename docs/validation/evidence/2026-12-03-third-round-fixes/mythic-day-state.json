@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;for(let i=0;i<3;i++){const offer=a.getSaveData().dailyOffers[0];a.startOrder(offer.orderId);a.simulate(600,true,true,false);a.checkout();}a.openDailyOrders();return JSON.stringify({day:a.getSaveData().dayNumber,offers:a.getSaveData().dailyOffers,screen:a.getScreen()});})() success",
+    "returnValue": "{\"day\":5,\"offers\":[{\"orderId\":\"shade-holder-normal\",\"rarity\":\"normal\"},{\"orderId\":\"plowshare-mythic\",\"rarity\":\"mythic\"},{\"orderId\":\"small-bronze-bell-normal\",\"rarity\":\"normal\"}],\"screen\":\"DailyOrders\"}"
+  }
+}

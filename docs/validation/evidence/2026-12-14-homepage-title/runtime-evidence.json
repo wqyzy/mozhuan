@@ -1,0 +1,441 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-14T05:36:21.397Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "actions": [
+    {
+      "name": "new-save-home",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "state": null,
+        "save": {
+          "introSeen": false,
+          "coins": 0,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\01-new-save-home.png"
+    },
+    {
+      "name": "start-business",
+      "pass": true,
+      "state": {
+        "screen": "SceneHub",
+        "state": null,
+        "save": {
+          "introSeen": false,
+          "coins": 0,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "炉火不熄",
+          "炉钱",
+          "0",
+          "碎片",
+          "0",
+          "灯市街",
+          "上元前让灯市街重新亮起来",
+          "已完成 0/5",
+          "场景总分 0/500",
+          "未解锁",
+          "完成前一处场景后开启",
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "buttons": [
+          {
+            "label": "查看场景订单",
+            "x": 0,
+            "y": -314,
+            "width": 560,
+            "height": 96
+          },
+          {
+            "label": "重玩纪录",
+            "x": -165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "场景宝箱",
+            "x": 165,
+            "y": -418,
+            "width": 306,
+            "height": 96
+          },
+          {
+            "label": "炉具铺",
+            "x": -243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "图鉴",
+            "x": -81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "纪录",
+            "x": 81,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          },
+          {
+            "label": "设置",
+            "x": 243,
+            "y": -522,
+            "width": 150,
+            "height": 104
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\02-scene-hub.png"
+    },
+    {
+      "name": "old-save-home",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "state": null,
+        "save": {
+          "introSeen": true,
+          "coins": 123,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\03-old-save-home.png"
+    },
+    {
+      "name": "settlement-before-return",
+      "pass": true,
+      "state": {
+        "screen": "Settlement",
+        "state": "GradeSettlement",
+        "save": {
+          "introSeen": true,
+          "coins": 141,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "器物出炉",
+          "本炉得分",
+          "100",
+          "交付炉钱",
+          "+18",
+          "灯钩挂上街灯，纸灯稳稳当当。",
+          "完成度 100%",
+          "余火 100%",
+          "最大连击 264",
+          "火眼清除 96%",
+          "器物已交付到场景。",
+          "纪录装备：无余火球道具 · 无火钳道具 · 效果开启",
+          "分享成绩",
+          "返回首页",
+          "重玩本单"
+        ],
+        "buttons": [
+          {
+            "label": "分享成绩",
+            "x": 210,
+            "y": -270,
+            "width": 170,
+            "height": 96
+          },
+          {
+            "label": "返回首页",
+            "x": 0,
+            "y": -460,
+            "width": 460,
+            "height": 96
+          },
+          {
+            "label": "重玩本单",
+            "x": 0,
+            "y": -560,
+            "width": 460,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\04-settlement.png"
+    },
+    {
+      "name": "settlement-return-home",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "state": null,
+        "save": {
+          "introSeen": true,
+          "coins": 141,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\05-return-home.png"
+    },
+    {
+      "name": "failed-settlement-before-return",
+      "pass": true,
+      "state": {
+        "screen": "Settlement",
+        "state": "FailSettlement",
+        "save": {
+          "introSeen": true,
+          "coins": 141,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "这一炉没成",
+          "本炉得分",
+          "0",
+          "交付炉钱",
+          "+0",
+          "这一炉没成，随时可以再来。",
+          "完成度 0%",
+          "余火 0%",
+          "最大连击 1",
+          "火眼清除 0%",
+          "失败回炉，锁定粗品，价格 ×0.5",
+          "场景进度未推进，可立即重打。",
+          "分享成绩",
+          "立即重打",
+          "返回首页"
+        ],
+        "buttons": [
+          {
+            "label": "分享成绩",
+            "x": 210,
+            "y": -270,
+            "width": 170,
+            "height": 96
+          },
+          {
+            "label": "立即重打",
+            "x": 0,
+            "y": -460,
+            "width": 460,
+            "height": 96
+          },
+          {
+            "label": "返回首页",
+            "x": 0,
+            "y": -560,
+            "width": 460,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\06-failed-settlement.png"
+    },
+    {
+      "name": "failed-settlement-return-home",
+      "pass": true,
+      "state": {
+        "screen": "Home",
+        "state": null,
+        "save": {
+          "introSeen": true,
+          "coins": 141,
+          "pendingSettlement": null
+        },
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          {
+            "label": "开始营业",
+            "x": 0,
+            "y": -260,
+            "width": 420,
+            "height": 96
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-homepage-title\\pages\\07-failed-return-home.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

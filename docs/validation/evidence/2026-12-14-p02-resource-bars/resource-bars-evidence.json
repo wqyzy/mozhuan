@@ -1,0 +1,283 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    }
+  },
+  "states": [
+    {
+      "coins": 0,
+      "fragments": 0,
+      "pass": true,
+      "clip": {
+        "x": 205.83333333333331,
+        "y": 102.4166666666667,
+        "width": 173.33333333333331,
+        "height": 43.33333333333333,
+        "scale": 2
+      },
+      "metrics": {
+        "screen": "SceneHub",
+        "bars": [
+          {
+            "id": "coins",
+            "x": 106,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "x": -52,
+              "y": 0
+            },
+            "label": {
+              "string": "炉钱",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "0",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          },
+          {
+            "id": "fragments",
+            "x": 250,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1.2727272727272727,
+              "scaleY": 1.2727272727272727,
+              "x": -52,
+              "y": 3.8181818181818183
+            },
+            "label": {
+              "string": "碎片",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "0",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      }
+    },
+    {
+      "coins": 12,
+      "fragments": 999,
+      "pass": true,
+      "clip": {
+        "x": 205.83333333333331,
+        "y": 102.4166666666667,
+        "width": 173.33333333333331,
+        "height": 43.33333333333333,
+        "scale": 2
+      },
+      "metrics": {
+        "screen": "SceneHub",
+        "bars": [
+          {
+            "id": "coins",
+            "x": 106,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "x": -52,
+              "y": 0
+            },
+            "label": {
+              "string": "炉钱",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "12",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          },
+          {
+            "id": "fragments",
+            "x": 250,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1.2727272727272727,
+              "scaleY": 1.2727272727272727,
+              "x": -52,
+              "y": 3.8181818181818183
+            },
+            "label": {
+              "string": "碎片",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "999",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      }
+    },
+    {
+      "coins": 123,
+      "fragments": 888,
+      "pass": true,
+      "clip": {
+        "x": 205.83333333333331,
+        "y": 102.4166666666667,
+        "width": 173.33333333333331,
+        "height": 43.33333333333333,
+        "scale": 2
+      },
+      "metrics": {
+        "screen": "SceneHub",
+        "bars": [
+          {
+            "id": "coins",
+            "x": 106,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1,
+              "scaleY": 1,
+              "x": -52,
+              "y": 0
+            },
+            "label": {
+              "string": "炉钱",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "123",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          },
+          {
+            "id": "fragments",
+            "x": 250,
+            "y": 550,
+            "width": 136,
+            "height": 48,
+            "icon": {
+              "width": 32,
+              "height": 32,
+              "scaleX": 1.2727272727272727,
+              "scaleY": 1.2727272727272727,
+              "x": -52,
+              "y": 3.8181818181818183
+            },
+            "label": {
+              "string": "碎片",
+              "fontSize": 18,
+              "width": 40,
+              "height": 28,
+              "x": -12,
+              "y": 0
+            },
+            "value": {
+              "string": "888",
+              "fontSize": 24,
+              "width": 48,
+              "height": 32,
+              "x": 32,
+              "y": 0
+            }
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "visible": {
+          "width": 1280,
+          "height": 2770.051282051282
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

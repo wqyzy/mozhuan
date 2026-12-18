@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "canvasRect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "scale": 0.5416666666666666,
+  "steps": [
+    {
+      "step": "before",
+      "state": {
+        "screen": "OrderIntro",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-back-hit-area",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-confirm",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      }
+    }
+  ]
+}

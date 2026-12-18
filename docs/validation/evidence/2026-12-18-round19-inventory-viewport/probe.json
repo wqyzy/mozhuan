@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-18T08:29:38.926Z",
+  "shots": {
+    "01-inventory-tall-initial": "docs/validation/evidence/2026-12-18-round19-inventory-viewport/01-inventory-tall-initial.png",
+    "02-inventory-tall-scrolled": "docs/validation/evidence/2026-12-18-round19-inventory-viewport/02-inventory-tall-scrolled.png",
+    "03-inventory-9x16-initial": "docs/validation/evidence/2026-12-18-round19-inventory-viewport/03-inventory-9x16-initial.png"
+  },
+  "records": [
+    {
+      "name": "tallScreen",
+      "value": {
+        "before": {
+          "viewportHeight": 859,
+          "contentHeight": 940,
+          "maxOffset": 81,
+          "offset": 0,
+          "viewportHalf": 429.5
+        },
+        "after": {
+          "viewportHeight": 859,
+          "contentHeight": 940,
+          "maxOffset": 81,
+          "offset": 81,
+          "viewportHalf": 429.5
+        }
+      }
+    },
+    {
+      "name": "shortScreen",
+      "value": {
+        "before": {
+          "viewportHeight": 720,
+          "contentHeight": 940,
+          "maxOffset": 220,
+          "offset": 0,
+          "viewportHalf": 360
+        }
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

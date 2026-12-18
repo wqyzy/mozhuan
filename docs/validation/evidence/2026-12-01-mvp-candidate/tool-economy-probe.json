@@ -1,0 +1,17 @@
+{
+  "splitHammer": {
+    "purchased": true,
+    "coinsBefore": 353,
+    "coinsAfter": 293
+  },
+  "officialMold": {
+    "purchased": true,
+    "coinsBefore": 296,
+    "coinsAfter": 36,
+    "layout": "gate"
+  },
+  "unlockedToolIds": [
+    "split-hammer",
+    "official-mold"
+  ]
+}

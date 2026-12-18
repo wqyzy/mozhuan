@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "file": "application.js",
+      "bytes": 3302,
+      "sha256": "359f85dd922e2568aa991af95a5c356a0102042c8918252987bfbd37f2153eb2"
+    },
+    {
+      "file": "engine-adapter.js",
+      "bytes": 24164,
+      "sha256": "1a754f1bf0f1a26571394348e6d590cee578f8022e2f661d6c120f115ff5a841"
+    },
+    {
+      "file": "game.js",
+      "bytes": 1933,
+      "sha256": "0f4314f1abbe01bf2bc9ce6d3b66bfbfc341379bf8eb9683e5eced1d2b36c3ef"
+    },
+    {
+      "file": "game.json",
+      "bytes": 402,
+      "sha256": "4ec43f37b8f1edb0ea8bb16bd33212c7ead7f022af0a3064d9133130b277429d"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1556,
+      "sha256": "4319ef90e01fede2f6834bd2f46c380f3cf72225aa8c85d75fdf3f5c428c5760"
+    },
+    {
+      "file": "project.config.json",
+      "bytes": 150,
+      "sha256": "a655d583e1f0ed5e67f767ba9a36367a185c24978d9446457f6d2e71d85de7ec"
+    },
+    {
+      "file": "web-adapter.js",
+      "bytes": 78839,
+      "sha256": "de345992e79a8583354d9dea6913ad58bd1d1de97088e7d6fd11a092544f4a22"
+    }
+  ]
+}

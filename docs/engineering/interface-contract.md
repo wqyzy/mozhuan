@@ -1,57 +1,100 @@
 ---
-title: 工程接口与集成契约
+title: MVP 接口契约
 status: active
 owner: AI
 created: 2026-12-01
 updated: 2026-12-01
-source: game-design v0.4 data-contracts 与正式 Cocos/抖音链路验证
-tags: [engineering, interface, contract, integration]
+source: feature/mvp-framework 实际实现与 game-design v0.4
+tags: [engineering, interface, typescript, platform-port]
 ---
 
-# 工程接口与集成契约
+# MVP 接口契约
 
-## 基线
+## 1. 核心模拟
 
-- 故事：furnace-fire v0.1 / active。
-- GDD：game-design v0.4 / active。
-- 数据契约来源：[v0.4/data-contracts.md](../design/game-design/versions/v0.4/data-contracts.md)。
+实现：`game/assets/scripts/core/simulation.ts`
 
-## 分层依赖
+### 输入命令
 
-- `bootstrap`：启动、平台检测、全局配置。
-- `scenes`：场景切换与生命周期。
-- `gameplay`：订单、状态机、碰撞、质量、定价、炉具、羁绊。
-- `ui`：HUD、铺子、结算、图鉴、改炉卡。
-- `services`：音频、存储、平台 API、生命周期。
-- `data`：订单、关卡、炉具、卡牌、文本、经济参数。
-- `common`：事件、工具、对象池。
+```ts
+type GameCommand =
+  | { type: "START_ROUND"; orderId: string; toolId?: string; layoutId?: string }
+  | { type: "MOVE_PADDLE_BY"; deltaX: number }
+  | { type: "SET_PADDLE_X"; x: number }
+  | { type: "LAUNCH_BALL" }
+  | { type: "CHOOSE_CARD"; cardId: string }
+  | { type: "RETURN_TO_SHOP" };
+```
 
-## 硬规则
+### 输出事件
 
-1. `gameplay` 核心逻辑不依赖 Cocos 节点与 tt API。
-2. `ui` 不直接调用平台 API，统一接收 gameplay 事件。
-3. `services` 实现 `PlatformPort`，本地实现为默认。
-4. 配置数据与代码分离，所有配置带 `id` 与 `version`。
-5. 存档带 `schemaVersion` 与 `contentVersion`，变更提供 migration。
-6. 事件监听/解绑、资源加载/释放成对。
+```ts
+type GameEvent =
+  | { type: "STATE_CHANGED"; state: GameState }
+  | { type: "BRICK_DESTROYED"; brickId: string; combo: number }
+  | { type: "BALL_LOST"; fireLeft: number }
+  | { type: "CHOICE_OPEN"; cardIds: string[]; timeoutMs: number }
+  | { type: "ROUND_ENDED"; result: QualityResult }
+  | { type: "SAVE_FAILED"; error: string };
+```
 
-## 集成单元
+### RoundSimulation
 
-- `GameState`：唯一运行时状态枚举。
-- `GameCommand`：输入与 UI 命令。
-- `GameEvent`：玩法向 UI/服务抛出的事件。
-- `SaveData`：唯一存档结构。
-- `PlatformPort`：唯一平台边界。
+- `constructor({ order, toolId?, layoutId?, seed? })`
+- `handleCommand(command)`
+- `advance(dtSeconds)`：固定 1/60 秒累加，单帧最多补 5 步。
+- `stepFixed(dtSeconds?)`：测试用单步入口。
+- `snapshot`：紧凑状态快照。
+- `getRenderState()`：只读实体渲染数据。
+- `drainEvents()`：取出本步事件。
 
-## 集成频率
+### 自动化探针
 
-- 逻辑模块：每个可测试增量提交一次，至少每日集成到 main。
-- 编辑器资产：串行写入，资产变更后立即提交。
-- 平台链路：每次平台适配或构建配置变化后重新跑抖音编译/预览。
-- 里程碑：灰盒、P0、RC 三个节点必须干净克隆复验。
+运行时通过 `tt.__furnaceFireAutomation__` 暴露只读/测试用接口：
 
-## 验收
+- `getState()`：紧凑状态快照。
+- `getRenderState()`：挡板、球、砖块与落物的只读渲染数据。
+- `startOrder()`、`chooseCard()`、`returnToShop()`：驱动流程。
+- `simulate(seconds, autoPaddle?)`：固定步长跑完整订单。
 
-- 纯 TypeScript 核心可独立测试。
-- Cocos 与抖音构建通过。
-- 接口变更同步 data-contracts、测试与 changelog。
+## 2. 平台端口
+
+实现：`game/assets/scripts/services/platform-port.ts`
+
+- `StoragePort`：load/save/clear。
+- `AudioPort`：playSfx/setBgmEnabled。
+- `HapticsPort`：tap。
+- `LifecyclePort`：onShow/onHide，返回解绑函数。
+- `SafeAreaPort`：getInsets/getWindowInfo。
+- `PlatformPort`：上述能力的组合。
+
+本地实现：`services/local-platform.ts`；抖音实现：`services/douyin-platform.ts`。core 与 presentation 不得直接访问 tt/game。
+
+## 3. 存档契约
+
+实现：`game/assets/scripts/core/save.ts`
+
+- `schemaVersion`：当前为 2。
+- `contentVersion`：当前为 furnace-fire-v0.1。
+- `roundLedger`：按 roundId 幂等。
+- `applyRoundResult(save, { roundId, orderId, codexId?, elapsedMs?, result })`：纯函数，返回新对象。
+- 读取后先 sanitize，再 migrate；损坏数据回退初始值并保留诊断。
+
+## 4. 依赖方向
+
+```text
+data → core
+services → core/ports
+presentation → core + data
+runtime → core + services + presentation
+```
+
+- core 不导入 cc/tt。
+- services 不导入 presentation/runtime。
+- data 不导入 cc。
+- 架构门禁：`scripts/check-architecture.mjs`。
+
+## 5. 验证
+
+- 契约测试：`tests/simulation.test.mjs`、`tests/settlement-contract.test.mjs`、`tests/content-save.test.mjs`。
+- 完整证据：[MVP 垂直切片验证记录](../validation/2026-12-01-mvp-vertical-slice-validation.md)。

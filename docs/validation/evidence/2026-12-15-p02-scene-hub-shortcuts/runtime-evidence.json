@@ -1,0 +1,984 @@
+{
+  "generatedAt": "2026-12-14T16:05:23.999Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "results": [
+    {
+      "name": "P02 显示 5 个已解锁场景",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "P02 初始焦点在第一处场景",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "P02 首张卡时左箭头禁用、右箭头可用",
+      "pass": true,
+      "actual": [
+        [
+          -1,
+          false
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          -1,
+          false
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "P02 两个箭头都加载新素材",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "P02 底部有四个不同快捷入口与主按钮",
+      "pass": true,
+      "actual": [
+        "图鉴",
+        "场景宝箱",
+        "查看场景订单",
+        "炉具铺",
+        "设置"
+      ],
+      "expected": [
+        "图鉴",
+        "场景宝箱",
+        "查看场景订单",
+        "炉具铺",
+        "设置"
+      ]
+    },
+    {
+      "name": "P02 图鉴只保留一个入口",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "P02 重玩纪录与纪录重复入口已移除",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "P02 首张时点左箭头保持不动",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "P02 点击右箭头翻到下一张场景",
+      "pass": true,
+      "actual": [
+        1,
+        "古寺"
+      ],
+      "expected": [
+        1,
+        "古寺"
+      ]
+    },
+    {
+      "name": "P02 再次点击右箭头继续翻到第三张",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "P02 点击左箭头回到上一张",
+      "pass": true,
+      "actual": [
+        1,
+        "古寺"
+      ],
+      "expected": [
+        1,
+        "古寺"
+      ]
+    },
+    {
+      "name": "P02 点击卡片仍可进入当前场景订单",
+      "pass": true,
+      "actual": "SceneOrders",
+      "expected": "SceneOrders"
+    },
+    {
+      "name": "P02 快捷入口「炉具铺」可打开 Shop",
+      "pass": true,
+      "actual": "Shop",
+      "expected": "Shop"
+    },
+    {
+      "name": "P02 快捷入口「场景宝箱」可打开 SceneInventory",
+      "pass": true,
+      "actual": "SceneInventory",
+      "expected": "SceneInventory"
+    },
+    {
+      "name": "P02 快捷入口「图鉴」可打开 Codex",
+      "pass": true,
+      "actual": "Codex",
+      "expected": "Codex"
+    },
+    {
+      "name": "P02 快捷入口「设置」可打开 Settings",
+      "pass": true,
+      "actual": "Settings",
+      "expected": "Settings"
+    }
+  ],
+  "allPass": true,
+  "initial": {
+    "screen": "SceneHub",
+    "focus": 0,
+    "cardCount": 5,
+    "focusedName": "灯市街",
+    "focusedId": "lantern-street",
+    "names": [
+      "灯市街",
+      "古寺",
+      "农庄",
+      "绣坊",
+      "渡口"
+    ],
+    "buttons": [
+      {
+        "label": "查看场景订单",
+        "x": 0,
+        "y": -314,
+        "width": 560,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "炉具铺",
+        "x": -165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "场景宝箱",
+        "x": 165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "图鉴",
+        "x": -165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "设置",
+        "x": 165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      }
+    ],
+    "arrows": [
+      {
+        "direction": -1,
+        "enabled": false,
+        "pressed": false,
+        "x": -278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowLeft",
+        "hasFrame": true,
+        "alpha": 112
+      },
+      {
+        "direction": 1,
+        "enabled": true,
+        "pressed": false,
+        "x": 278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowRight",
+        "hasFrame": true,
+        "alpha": 255
+      }
+    ],
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    }
+  },
+  "afterRight": {
+    "screen": "SceneHub",
+    "focus": 1,
+    "cardCount": 5,
+    "focusedName": "古寺",
+    "focusedId": "ancient-temple",
+    "names": [
+      "灯市街",
+      "古寺",
+      "农庄",
+      "绣坊",
+      "渡口"
+    ],
+    "buttons": [
+      {
+        "label": "查看场景订单",
+        "x": 0,
+        "y": -314,
+        "width": 560,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "炉具铺",
+        "x": -165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "场景宝箱",
+        "x": 165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "图鉴",
+        "x": -165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "设置",
+        "x": 165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      }
+    ],
+    "arrows": [
+      {
+        "direction": -1,
+        "enabled": true,
+        "pressed": false,
+        "x": -278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowLeft",
+        "hasFrame": true,
+        "alpha": 255
+      },
+      {
+        "direction": 1,
+        "enabled": true,
+        "pressed": false,
+        "x": 278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowRight",
+        "hasFrame": true,
+        "alpha": 255
+      }
+    ],
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    }
+  },
+  "afterLeft": {
+    "screen": "SceneHub",
+    "focus": 1,
+    "cardCount": 5,
+    "focusedName": "古寺",
+    "focusedId": "ancient-temple",
+    "names": [
+      "灯市街",
+      "古寺",
+      "农庄",
+      "绣坊",
+      "渡口"
+    ],
+    "buttons": [
+      {
+        "label": "查看场景订单",
+        "x": 0,
+        "y": -314,
+        "width": 560,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "炉具铺",
+        "x": -165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "场景宝箱",
+        "x": 165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "图鉴",
+        "x": -165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "设置",
+        "x": 165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      }
+    ],
+    "arrows": [
+      {
+        "direction": -1,
+        "enabled": true,
+        "pressed": false,
+        "x": -278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowLeft",
+        "hasFrame": true,
+        "alpha": 255
+      },
+      {
+        "direction": 1,
+        "enabled": true,
+        "pressed": false,
+        "x": 278,
+        "y": 180,
+        "width": 88,
+        "height": 88,
+        "asset": "asset:v05.ui.icon.arrowRight",
+        "hasFrame": true,
+        "alpha": 255
+      }
+    ],
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    }
+  },
+  "orders": {
+    "screen": "SceneOrders",
+    "focus": 1,
+    "cardCount": 0,
+    "focusedName": null,
+    "focusedId": null,
+    "names": [],
+    "buttons": [
+      {
+        "label": "",
+        "x": 0,
+        "y": 292,
+        "width": 636,
+        "height": 120,
+        "style": "button"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 164,
+        "width": 636,
+        "height": 120,
+        "style": "button"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 36,
+        "width": 636,
+        "height": 120,
+        "style": "button"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": -92,
+        "width": 636,
+        "height": 120,
+        "style": "button"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": -220,
+        "width": 636,
+        "height": 120,
+        "style": "button"
+      },
+      {
+        "label": "炉具铺",
+        "x": -168,
+        "y": -500,
+        "width": 300,
+        "height": 88,
+        "style": "button"
+      },
+      {
+        "label": "宝箱装备",
+        "x": 168,
+        "y": -500,
+        "width": 300,
+        "height": 88,
+        "style": "button"
+      }
+    ],
+    "arrows": [],
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    }
+  },
+  "shortcutStates": {
+    "炉具铺": {
+      "screen": "Shop",
+      "focus": 0,
+      "cardCount": 0,
+      "focusedName": null,
+      "focusedId": null,
+      "names": [],
+      "buttons": [
+        {
+          "label": "器物图鉴",
+          "x": 0,
+          "y": 355,
+          "width": 460,
+          "height": 96,
+          "style": "button"
+        },
+        {
+          "label": "继续接单",
+          "x": 0,
+          "y": 255,
+          "width": 460,
+          "height": 96,
+          "style": "button"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 0,
+          "width": 532,
+          "height": 104,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": -108,
+          "width": 532,
+          "height": 104,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": -216,
+          "width": 532,
+          "height": 104,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": -324,
+          "width": 532,
+          "height": 104,
+          "style": "card"
+        },
+        {
+          "label": "声音与震动",
+          "x": 0,
+          "y": -480,
+          "width": 620,
+          "height": 96,
+          "style": "button"
+        }
+      ],
+      "arrows": [],
+      "visible": {
+        "width": 1280,
+        "height": 2770.051282051282
+      }
+    },
+    "场景宝箱": {
+      "screen": "SceneInventory",
+      "focus": 0,
+      "cardCount": 0,
+      "focusedName": null,
+      "focusedId": null,
+      "names": [],
+      "buttons": [
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 15",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 40",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 65",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 65",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 100",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 15",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 25",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "装备",
+          "x": -72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        },
+        {
+          "label": "兑换 40",
+          "x": 72,
+          "y": -26,
+          "width": 132,
+          "height": 88,
+          "style": "card"
+        }
+      ],
+      "arrows": [],
+      "visible": {
+        "width": 1280,
+        "height": 2770.051282051282
+      }
+    },
+    "图鉴": {
+      "screen": "Codex",
+      "focus": 0,
+      "cardCount": 0,
+      "focusedName": null,
+      "focusedId": null,
+      "names": [],
+      "buttons": [
+        {
+          "label": "器物",
+          "x": -96,
+          "y": 376,
+          "width": 176,
+          "height": 64,
+          "style": "compact"
+        },
+        {
+          "label": "套装奖励",
+          "x": 96,
+          "y": 376,
+          "width": 176,
+          "height": 64,
+          "style": "compact"
+        },
+        {
+          "label": "",
+          "x": -240,
+          "y": 284,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -120,
+          "y": 284,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 284,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 120,
+          "y": 284,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 240,
+          "y": 284,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -240,
+          "y": 164,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -120,
+          "y": 164,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 164,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 120,
+          "y": 164,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 240,
+          "y": 164,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -240,
+          "y": 44,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -120,
+          "y": 44,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": 44,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 120,
+          "y": 44,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 240,
+          "y": 44,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -240,
+          "y": -76,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -120,
+          "y": -76,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": -76,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 120,
+          "y": -76,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 240,
+          "y": -76,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -240,
+          "y": -196,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": -120,
+          "y": -196,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 0,
+          "y": -196,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 120,
+          "y": -196,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        },
+        {
+          "label": "",
+          "x": 240,
+          "y": -196,
+          "width": 112,
+          "height": 112,
+          "style": "card"
+        }
+      ],
+      "arrows": [],
+      "visible": {
+        "width": 1280,
+        "height": 2770.051282051282
+      }
+    },
+    "设置": {
+      "screen": "Settings",
+      "focus": 0,
+      "cardCount": 0,
+      "focusedName": null,
+      "focusedId": null,
+      "names": [],
+      "buttons": [
+        {
+          "label": "声音：开",
+          "x": 0,
+          "y": 100,
+          "width": 540,
+          "height": 96,
+          "style": "button"
+        },
+        {
+          "label": "震动：开",
+          "x": 0,
+          "y": -50,
+          "width": 540,
+          "height": 96,
+          "style": "button"
+        },
+        {
+          "label": "反馈：舒适",
+          "x": 0,
+          "y": -200,
+          "width": 540,
+          "height": 96,
+          "style": "button"
+        },
+        {
+          "label": "返回",
+          "x": 0,
+          "y": -400,
+          "width": 460,
+          "height": 96,
+          "style": "button"
+        }
+      ],
+      "arrows": [],
+      "visible": {
+        "width": 1280,
+        "height": 2770.051282051282
+      }
+    }
+  },
+  "shots": {
+    "initial": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p02-home-5-scenes.png",
+    "afterRight": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p02-after-right-tap.png",
+    "afterLeft": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p02-after-left-tap.png",
+    "orders": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p05-remaining-entries.png",
+    "炉具铺": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p03-shop-from-shortcut.png",
+    "场景宝箱": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p06-chest-from-shortcut.png",
+    "图鉴": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p17-codex-from-shortcut.png",
+    "设置": "docs\\validation\\evidence\\2026-12-15-p02-scene-hub-shortcuts\\p04-settings-from-shortcut.png"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

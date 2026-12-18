@@ -1,0 +1,485 @@
+{
+  "generatedAt": "2026-12-18T10:08:25.400Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-settlement-clear-plowshare": "docs/validation/evidence/2026-12-18-round21-settlement-text/01-settlement-clear-plowshare.png",
+    "02-settlement-clear-rake": "docs/validation/evidence/2026-12-18-round21-settlement-text/02-settlement-clear-rake.png",
+    "03-settlement-fail-rake": "docs/validation/evidence/2026-12-18-round21-settlement-text/03-settlement-fail-rake.png"
+  },
+  "records": [
+    {
+      "name": "clearPlowshare",
+      "value": {
+        "state": "GradeSettlement",
+        "orderId": "scene-farmstead-5-plowshare",
+        "orderName": "犁铧",
+        "toolId": null,
+        "layoutId": "spiral",
+        "brickPatternId": "meander",
+        "brickPatternName": "回雷纹",
+        "rarity": "normal",
+        "skinId": "default",
+        "paddleLook": "default",
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true,
+        "fireLeft": 3,
+        "maxFire": 3,
+        "heat": 0,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "overdriveActive": false,
+        "score": 0,
+        "combo": 305,
+        "maxCombo": 305,
+        "comboCap": 5,
+        "progress": 1,
+        "bricksRemaining": 318,
+        "bricksTotal": 318,
+        "bumpers": 27,
+        "shieldsRemaining": 0,
+        "coreHp": 0,
+        "coreMaxHp": 24,
+        "coreHits": 24,
+        "coreHitTarget": 24,
+        "coreDefeated": true,
+        "coreBroken": true,
+        "finalePending": true,
+        "timeLimitMs": 280000,
+        "timeRemainingMs": 190000,
+        "balls": 1,
+        "elapsedMs": 90000,
+        "revealDelayMs": 0,
+        "choiceRemainingMs": 0,
+        "offeredCardIds": [],
+        "bossPhase": 0,
+        "bossHp": 0,
+        "bossMaxHp": 24,
+        "softTimeoutReached": false,
+        "activeBuffs": {
+          "slowRemainingMs": 0,
+          "slowMaxMs": 24000,
+          "slowAnchorMs": 0,
+          "wideRemainingMs": 0,
+          "wideMaxMs": 30000,
+          "wideAnchorMs": 0,
+          "shieldRemainingMs": 0,
+          "shieldAnchorMs": 0,
+          "shieldCharges": 0,
+          "shieldMaxCharges": 2
+        },
+        "grade": "divine",
+        "price": 132,
+        "result": "clear"
+      }
+    },
+    {
+      "name": "plowshareTexts",
+      "value": [
+        {
+          "text": "器物出炉",
+          "fontSize": 42,
+          "width": 600,
+          "x": 0,
+          "y": 250
+        },
+        {
+          "text": "本炉得分",
+          "fontSize": 18,
+          "width": 240,
+          "x": -150,
+          "y": 154
+        },
+        {
+          "text": "100",
+          "fontSize": 34,
+          "width": 240,
+          "x": -150,
+          "y": 106
+        },
+        {
+          "text": "交付炉钱",
+          "fontSize": 18,
+          "width": 240,
+          "x": 150,
+          "y": 154
+        },
+        {
+          "text": "+132",
+          "fontSize": 34,
+          "width": 240,
+          "x": 150,
+          "y": 106
+        },
+        {
+          "text": "完成度 20/20 · 余火 25/25 · 火眼砖 5/5 · 用时 25/25",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": 12
+        },
+        {
+          "text": "连击 25/25（最高 305 连击，封顶 200）",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": -30
+        },
+        {
+          "text": "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+          "fontSize": 20,
+          "width": 540,
+          "x": 0,
+          "y": -82
+        },
+        {
+          "text": "新犁铧扎进田里，农庄赶上了霜前最后一程。",
+          "fontSize": 30,
+          "width": 420,
+          "x": 60,
+          "y": -242
+        },
+        {
+          "text": "分享成绩",
+          "fontSize": 24,
+          "width": 100,
+          "x": 18,
+          "y": 0
+        },
+        {
+          "text": "继续",
+          "fontSize": 24,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "返回首页",
+          "fontSize": 23,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "name": "clearRake",
+      "value": {
+        "state": "GradeSettlement",
+        "orderId": "scene-farmstead-3-rake",
+        "orderName": "耙齿",
+        "toolId": null,
+        "layoutId": "spiral",
+        "brickPatternId": "coin",
+        "brickPatternName": "铜钱方孔",
+        "rarity": "rare",
+        "skinId": "default",
+        "paddleLook": "default",
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true,
+        "fireLeft": 2,
+        "maxFire": 3,
+        "heat": 0,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "overdriveActive": false,
+        "score": 0,
+        "combo": 305,
+        "maxCombo": 305,
+        "comboCap": 5,
+        "progress": 1,
+        "bricksRemaining": 310,
+        "bricksTotal": 310,
+        "bumpers": 26,
+        "shieldsRemaining": 0,
+        "coreHp": 0,
+        "coreMaxHp": 23,
+        "coreHits": 23,
+        "coreHitTarget": 23,
+        "coreDefeated": true,
+        "coreBroken": true,
+        "finalePending": true,
+        "timeLimitMs": 275000,
+        "timeRemainingMs": 145000,
+        "balls": 1,
+        "elapsedMs": 130000,
+        "revealDelayMs": 0,
+        "choiceRemainingMs": 0,
+        "offeredCardIds": [],
+        "bossPhase": 0,
+        "bossHp": 0,
+        "bossMaxHp": 23,
+        "softTimeoutReached": false,
+        "activeBuffs": {
+          "slowRemainingMs": 0,
+          "slowMaxMs": 24000,
+          "slowAnchorMs": 0,
+          "wideRemainingMs": 0,
+          "wideMaxMs": 30000,
+          "wideAnchorMs": 0,
+          "shieldRemainingMs": 0,
+          "shieldAnchorMs": 0,
+          "shieldCharges": 0,
+          "shieldMaxCharges": 2
+        },
+        "grade": "divine",
+        "price": 90,
+        "result": "clear"
+      }
+    },
+    {
+      "name": "rakeTexts",
+      "value": [
+        {
+          "text": "器物出炉",
+          "fontSize": 42,
+          "width": 600,
+          "x": 0,
+          "y": 250
+        },
+        {
+          "text": "本炉得分",
+          "fontSize": 18,
+          "width": 240,
+          "x": -150,
+          "y": 154
+        },
+        {
+          "text": "92",
+          "fontSize": 34,
+          "width": 240,
+          "x": -150,
+          "y": 106
+        },
+        {
+          "text": "交付炉钱",
+          "fontSize": 18,
+          "width": 240,
+          "x": 150,
+          "y": 154
+        },
+        {
+          "text": "+90",
+          "fontSize": 34,
+          "width": 240,
+          "x": 150,
+          "y": 106
+        },
+        {
+          "text": "完成度 20/20 · 余火 17/25 · 火眼砖 5/5 · 用时 25/25",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": 12
+        },
+        {
+          "text": "连击 25/25（最高 305 连击，封顶 200）",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": -30
+        },
+        {
+          "text": "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+          "fontSize": 20,
+          "width": 540,
+          "x": 0,
+          "y": -82
+        },
+        {
+          "text": "耙齿走过，田面变得平整松软。",
+          "fontSize": 30,
+          "width": 420,
+          "x": 60,
+          "y": -242
+        },
+        {
+          "text": "分享成绩",
+          "fontSize": 24,
+          "width": 100,
+          "x": 18,
+          "y": 0
+        },
+        {
+          "text": "继续",
+          "fontSize": 24,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "返回首页",
+          "fontSize": 23,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "name": "failRake",
+      "value": {
+        "state": "FailSettlement",
+        "orderId": "scene-farmstead-3-rake",
+        "orderName": "耙齿",
+        "toolId": null,
+        "layoutId": "spiral",
+        "brickPatternId": "coin",
+        "brickPatternName": "铜钱方孔",
+        "rarity": "rare",
+        "skinId": "default",
+        "paddleLook": "default",
+        "ballItemId": null,
+        "paddleItemId": null,
+        "itemEffectsEnabled": true,
+        "fireLeft": 1,
+        "maxFire": 3,
+        "heat": 0,
+        "overdriveRemainingMs": 0,
+        "overdriveDurationMs": 8000,
+        "overdriveScoreMultiplier": 2,
+        "overdriveActive": false,
+        "score": 0,
+        "combo": 10,
+        "maxCombo": 10,
+        "comboCap": 5,
+        "progress": 0,
+        "bricksRemaining": 310,
+        "bricksTotal": 310,
+        "bumpers": 26,
+        "shieldsRemaining": 0,
+        "coreHp": 23,
+        "coreMaxHp": 23,
+        "coreHits": 0,
+        "coreHitTarget": 23,
+        "coreDefeated": false,
+        "coreBroken": false,
+        "finalePending": false,
+        "timeLimitMs": 275000,
+        "timeRemainingMs": 245000,
+        "balls": 1,
+        "elapsedMs": 30000,
+        "revealDelayMs": 0,
+        "choiceRemainingMs": 0,
+        "offeredCardIds": [],
+        "bossPhase": 0,
+        "bossHp": 23,
+        "bossMaxHp": 23,
+        "softTimeoutReached": false,
+        "activeBuffs": {
+          "slowRemainingMs": 0,
+          "slowMaxMs": 24000,
+          "slowAnchorMs": 0,
+          "wideRemainingMs": 0,
+          "wideMaxMs": 30000,
+          "wideAnchorMs": 0,
+          "shieldRemainingMs": 0,
+          "shieldAnchorMs": 0,
+          "shieldCharges": 0,
+          "shieldMaxCharges": 2
+        },
+        "grade": "coarse",
+        "price": 15,
+        "result": "fail"
+      }
+    },
+    {
+      "name": "failTexts",
+      "value": [
+        {
+          "text": "这一炉没成",
+          "fontSize": 42,
+          "width": 600,
+          "x": 0,
+          "y": 250
+        },
+        {
+          "text": "本炉得分",
+          "fontSize": 18,
+          "width": 240,
+          "x": -150,
+          "y": 154
+        },
+        {
+          "text": "0",
+          "fontSize": 34,
+          "width": 240,
+          "x": -150,
+          "y": 106
+        },
+        {
+          "text": "交付炉钱",
+          "fontSize": 18,
+          "width": 240,
+          "x": 150,
+          "y": 154
+        },
+        {
+          "text": "+0",
+          "fontSize": 34,
+          "width": 240,
+          "x": 150,
+          "y": 106
+        },
+        {
+          "text": "完成度 0/20 · 余火 9/25 · 火眼砖 0/5 · 用时 0/25",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": 12
+        },
+        {
+          "text": "连击 0/25（最高 10 连击，封顶 200）",
+          "fontSize": 24,
+          "width": 548,
+          "x": 0,
+          "y": -30
+        },
+        {
+          "text": "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+          "fontSize": 20,
+          "width": 540,
+          "x": 0,
+          "y": -82
+        },
+        {
+          "text": "这一炉没成，随时可以再来。",
+          "fontSize": 30,
+          "width": 420,
+          "x": 60,
+          "y": -242
+        },
+        {
+          "text": "分享成绩",
+          "fontSize": 24,
+          "width": 100,
+          "x": 18,
+          "y": 0
+        },
+        {
+          "text": "继续",
+          "fontSize": 24,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "text": "返回首页",
+          "fontSize": 23,
+          "width": 420,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

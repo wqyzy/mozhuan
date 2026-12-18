@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.user.order-original.ticket.locked",
+  "state": "locked",
+  "group": "ticket",
+  "image": "ticket-locked.png",
+  "width": 208,
+  "height": 76,
+  "insets": [
+    20,
+    16,
+    20,
+    16
+  ],
+  "stretch": [
+    20,
+    16,
+    188,
+    60
+  ],
+  "content": [
+    20,
+    16,
+    188,
+    60
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

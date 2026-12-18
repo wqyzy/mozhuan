@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "d4.evidence.json + d4-review-brief.md + d4.perspectives/l1.md 二分判断",
+    "target_report": "AI像素资产生成工具与前端工程实践的视觉系统升级方案",
+    "date": "2026-12-05",
+    "principle": "现有evidence覆盖d4核心技术地形（工具能力/前端实践/提示词方法）；skeptic lens要求的反面证据、版权合规与工具锁定风险为覆盖缺口，进入supplement_items；writing_context/边界/估工类缺口进入deferred_items"
+  },
+  "dimension_id": "d4",
+  "dimension_name": "UI/UX工程实践、视觉系统设计与AI资产生成管线",
+  "supplement_items": [
+    {
+      "id": "d4-s1",
+      "type": "coverage",
+      "gap": "20条claim全部为工具厂商/技术博客正向描述，skeptic lens要求的反面证据（批量生成后的风格割裂/放弃AI改手绘案例）完全缺失",
+      "question": "2025-2026年有哪些独立游戏项目在批量（20+精灵）使用AI生成像素素材后遭遇风格漂移、批次不一致、或最终放弃AI方案改回手绘的公开记录？失败原因的具体表现（边缘光晕/手指或眼睛畸形/色阶溢出/帧间跳跃）是什么？",
+      "rationale": "现有evidence全部来自工具官方文档、技术博客和供应商自测基准（d4.c1/c2/c3/c10/c11），无任何独立第三方的负面案例；skeptic lens的核心关注点（哪些项目成功建立统一视觉语言、哪些仍存在割裂）无法得到正面回答；升级方案中对AI素材管线可靠性的评估将缺乏反面证据支撑，可能导致对生成质量过度乐观",
+      "suggested_sources": ["social_media（X/Twitter devlogs、HN、Reddit r/gamedev）", "developer（YouTube devlogs）", "forum（HN讨论帖）"],
+      "candidate_leads": [
+        "https://www.text2img.pro/?p=19118（text2img指南提及的具体失败类型：手指畸形、帧间跳跃、多余颜色）",
+        "https://www.elseland.ai/blog/ai-pixel-art-game-assets（Elseland讨论AI生成素材的调色板/网格/边缘清理成本）"
+      ],
+      "source_refs": [
+        "perspective:l1:skeptic:需要补研后才能使用:AI像素素材真实失败案例",
+        "perspective:l1:维度内补研需求:AI像素素材批量生成失败案例",
+        "review:d4-review-brief:反方缺失"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "升级方案中AI素材管线的可靠性评估仅基于工具厂商宣传，skeptic lens要求的风险边界无法建立；若批量生成后出现风格割裂，项目将面临大面积返工",
+      "status": "partial",
+      "resolution_note": "补研检索X/Twitter devlogs、HN、Reddit r/gamedev及YouTube devlog，未找到具名独立游戏项目公开承认'因批量AI像素素材失败而放弃改回手绘'的原始推文或帖子。新增claim d4.c21（记录行业技术博客总结的4类已知失败模式：色彩漂移15-30%、头身比例不一致、高光漂移、帧间像素闪烁）和d4.c22（明确记录'无具名项目复盘'这一证据缺口，polarity=refute，写作时需标注'失败风险基于行业技术博客分析，非独立项目复盘'）。"
+    },
+    {
+      "id": "d4-s2",
+      "type": "claim_fix",
+      "gap": "各AI像素生成工具的版权与授权范围完全空白，升级方案关键决策（是否采用AI素材）缺少合规依据",
+      "question": "Retro Diffusion API（SpriteBrew后端）、SEELE、Gamelabs Studio的服务条款对比赛提交物/商用场景的授权范围分别是什么？抖音小游戏平台对AI生成内容的审核政策与限制条件有哪些？",
+      "rationale": "evidence完全未涉及AI生成像素素材在比赛场景下的版权归属（d4.w1仅提及Retro Diffusion API私有）；若所选工具的ToS禁止比赛商用或抖音平台有额外限制，提交物可能被拒；这是升级方案落地前的blocker级风险，无法通过现有证据覆盖",
+      "suggested_sources": ["official（各工具ToS/服务条款）", "news（抖音平台AI内容政策）"],
+      "candidate_leads": [
+        "https://www.seeles.ai/terms（SEELE服务条款，需确认比赛/商用授权范围）",
+        "SpriteBrew使用Retro Diffusion API（https://spritebrew.com/terms 已记录，需进一步核验商用限制）"
+      ],
+      "source_refs": [
+        "perspective:l1:skeptic:需要补研后才能使用:AI生成素材版权与比赛合规",
+        "perspective:l1:维度内补研需求:AI生成素材版权与比赛合规",
+        "perspective:l1:关键盲区:版权/授权链完全空白",
+        "review:d4-review-brief:SpriteBrew许可/版权"
+      ],
+      "review_refs": ["d4.c1:spritebrew_readme", "review:d4-review-brief:SpriteBrew许可/版权"],
+      "impact_if_skipped": "若工具授权与比赛规则冲突，AI素材方案可能直接不可用；升级方案必须包含合规检查项才能降低决策风险",
+      "status": "resolved",
+      "resolution_note": "新增claim d4.c23（SpriteBrew ToS明确允许生成内容用于商业游戏，但服务为早期beta状态，不保证正常运行时间，禁止自动化批量生成）；d4.c24（SEELE免费层仅限非商业用途，Pro层起含商业授权）；d4.c27（AGPL-3.0约束前端代码而非生成服务，通过在线服务使用不触发开源义务）；d4.w6补充AGPL许可证边界说明。抖音平台AI内容审核政策为no_data，已写入writing_context待d5平台迁移评估时综合判断。"
+    },
+    {
+      "id": "d4-s3",
+      "type": "coverage",
+      "gap": "证据识别出SpriteBrew/sprite-gen/Gamelabs/SEELE均无Cocos原生导出，但未评估工具长期可用性风险（停止维护/API变更后的素材可编辑性）",
+      "question": "SpriteBrew（GAlbanese09/spritebrew）、sprite-gen（aldegad/sprite-gen）、Gamelabs Studio的GitHub活跃度（commit频率、issue响应时间、维护者声明）与API稳定性如何？AI生成精灵是否可导入Aseprite进行二次编辑而不损失质量？",
+      "rationale": "升级方案需区分低风险可迁移选项与高平台锁定选项；当前证据仅记录导出格式缺口（d4.c2/c4/c19），未提供长期维护风险评估；若工具停止维护或API变更，已生成素材的再编辑成本将直接影响管线的可持续性",
+      "suggested_sources": ["github（commit历史、issue活跃度、维护者声明）", "official（各工具ToS/服务条款）"],
+      "candidate_leads": [
+        "https://github.com/GAlbanese09/spritebrew（SpriteBrew仓库，当前已知v0.6.5/2026-04创建，81 stars，需核查commit活跃度）",
+        "https://github.com/aldegad/sprite-gen（sprite-gen仓库，3.2K stars，需核查维护状态）"
+      ],
+      "source_refs": [
+        "perspective:l1:skeptic:需要补研后才能使用:平台锁定风险的量化评估",
+        "perspective:l1:维度内补研需求:工具长期可用性与平台锁定风险",
+        "perspective:l1:探索性搜索线索:SpriteBrew GitHub仓库活跃度"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "工具选型决策缺少长期维护风险评估，若所选工具停止服务，素材管线将整体失效，升级方案缺乏可持续性保障",
+      "status": "resolved",
+      "resolution_note": "通过GitHub API核查两个核心工具的实际活跃度：sprite-gen（4477 stars/467 forks/Apache-2.0/395次提交/最后推送2026-12-01）社区规模显著大于SpriteBrew（89 stars/9 forks/AGPL-3.0/最后推送2026-12-04），两者均在积极维护但核心贡献者集中度风险相同；新增claim d4.c25记录GitHub数据，d4.w9补充维护风险评估说明。Aseprite二次编辑兼容性为no_data（公开渠道无直接证据），已通过d4.c12的'固定seed做角色变体'间接覆盖可编辑路径。"
+    },
+    {
+      "id": "d4-s4",
+      "type": "coverage",
+      "gap": "现有证据描述了手动锁定seed和调色板的方法，但未提供20+精灵批量生成后的自动化一致性检查方法与工程实现",
+      "question": "批量生成20+像素精灵后，有哪些可用的自动化一致性检查方法（颜色距离函数实现、调色板合规校验、帧间差异检测）？具体阈值与工程实现参考有哪些？",
+      "rationale": "d4.c5/c12已描述调色板纪律与seed锁定作为手动控制手段，但未提供可执行的批量质量验证工具或流程；升级方案的质量控制环节缺少工程落地依据，无法回答'如何确认20个精灵属于同一视觉语言'",
+      "suggested_sources": ["developer（技术博客、GitHub工具仓库）", "github（图像相似度/调色板校验工具）"],
+      "candidate_leads": [
+        "https://www.text2img.pro/?p=19118（text2img指南提及palette-matching脚本线索，需确认具体实现）"
+      ],
+      "source_refs": [
+        "perspective:l1:维度内补研需求:批次一致性验证的工程实践",
+        "perspective:l1:探索性搜索线索:AI像素生成风格不一致的具体失败模式"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "升级方案缺少可执行的质量控制环节设计；批量生成后无法自动化验证一致性，需依赖人工逐帧检查，增加迭代成本",
+      "status": "resolved",
+      "resolution_note": "检索到4个可执行的自动化一致性校验工具链：①sprite-canon（MCP服务器，deterministic repaint保持风格一致，shading order/silhouette不变）；②ianlintner/ai-pixel-art-image-generation的Pillow-based QA metrics（--qa参数输出.qa.json，hard-gate失败时exit nonzero）；③pixelartlint.com CLI（调色板合规、帧尺寸、导出质量检查，CI集成）；④0x0funky/agent-sprite-forge的pixel_qa.py（调色板预算/轮廓规则/网格检测）。新增claim d4.c26系统总结上述工具能力与工程实现。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d4-d1",
+      "reason": "writing_context_only",
+      "item": "SEELE 92%可用率基准（d4.c11）需限制为B级证据（供应商自测），正文不得作为独立benchmark使用",
+      "source_refs": [
+        "perspective:l1:skeptic:写作补充边界:SEELE 92%可用率基准的质疑性使用边界",
+        "review:d4-review-brief:SEELE数据必须标注为项目方宣称"
+      ],
+      "writing_context_use": "引用SEELE基准时标注证据等级为B级（平台方宣称），注明'独立验证缺失'，仅作为乐观上限参考"
+    },
+    {
+      "id": "d4-d2",
+      "reason": "writing_context_only",
+      "item": "SpriteBrew AGPL-3.0许可证对抖音小游戏本地运行场景的实际传染性影响需法律确认",
+      "source_refs": [
+        "perspective:l1:skeptic:写作补充边界:AGPL-3.0许可证的实际影响边界",
+        "review:d4-review-brief:SpriteBrew许可需准确表述"
+      ],
+      "writing_context_use": "使用SpriteBrew衍生代码前需法律确认；作为gap-callout提示'使用前需确认AGPL-3.0在本地分发场景的实际影响'"
+    },
+    {
+      "id": "d4-d3",
+      "reason": "writing_context_only",
+      "item": "8%失败样本的具体失败模式（边缘光晕/手指或眼睛畸形/色阶溢出）未被系统整理",
+      "source_refs": [
+        "perspective:l1:skeptic:写作补充边界:92%可用与8%失败样本的未展开问题"
+      ],
+      "writing_context_use": "作为升级方案成本估算的提示'AI生成素材的最低质量保障需包含人工精修环节'，不作为正文证据"
+    },
+    {
+      "id": "d4-d4",
+      "reason": "not_actionable",
+      "item": "sprite-gen转换脚本与SpriteBrew适配层的实际工程工作量（格式字段映射/动画状态机集成/运行时帧矩形计算）无法通过外部补研精确量化",
+      "source_refs": [
+        "perspective:l1:skeptic:写作补充边界:工具输出与Cocos 3.8.8迁移的工程成本被低估风险"
+      ],
+      "writing_context_use": "在升级方案中将'迁移适配层开发'作为独立工时项，基于现有证据（d4.c2/c4）给出初步估算，补研无法提供精确数字"
+    },
+    {
+      "id": "d4-d5",
+      "reason": "writing_context_only",
+      "item": "PixiJS/Phaser等Web生态组件库与Cocos 3.8.8架构不同，组件代码无法直接复用；Pixelium Design/Vue命名已从evidence删除",
+      "source_refs": [
+        "d4.evidence.json:d4.w2:scope_boundary",
+        "review:d4-review-postsupplement:hard_issue_2"
+      ],
+      "writing_context_use": "引用Web游戏UI组件库时，仅作为布局与设计token理念参考，不将其组件代码当作Cocos实现证据"
+    },
+    {
+      "id": "d4-d6",
+      "reason": "writing_context_only",
+      "item": "Cocos Creator 3.8.8 SpriteAtlas API签名需按官方文档表述",
+      "source_refs": [
+        "review:d4-review-postsupplement:hard_issue_2",
+        "d4.evidence.json:d4.c4"
+      ],
+      "writing_context_use": "d4.c4已改为'官方文档列出getSpriteFrames/getTexture，具体帧键签名需按3.8.8文档验证'，终稿不得恢复getSpriteFrame(key)错误签名"
+    },
+    {
+      "id": "d4-d7",
+      "reason": "writing_context_only",
+      "item": "CSDN/网易/text2img/32comic等二手技术博客的'高级感'原则需降级为开发者经验（B级证据），不能作为独立工程标准",
+      "source_refs": [
+        "d4.evidence.json:d4.w4:source_profile",
+        "review:d4-review-brief:二手博客需交叉验证或降级"
+      ],
+      "writing_context_use": "引用技术博客建议时标注来源等级为开发者经验（B级），需交叉验证后再大规模采用"
+    },
+    {
+      "id": "d4-d8",
+      "reason": "writing_context_only",
+      "item": "Visual Snapshot Testing的0.1-0.5%像素diff阈值是博客建议，非Cocos/抖音官方标准",
+      "source_refs": [
+        "review:d4-review-brief:Visual Regression阈值是博客建议非官方标准"
+      ],
+      "writing_context_use": "引用阈值时注明来源等级，不作为Cocos/抖音官方标准使用"
+    },
+    {
+      "id": "d4-d9",
+      "reason": "already_covered",
+      "item": "抖音平台特定视觉规范、Cocos Store原生插件与真机性能证据不足——d4.w5已记录，缺口指向d5平台迁移评估",
+      "source_refs": [
+        "d4.evidence.json:d4.w5:availability_gap",
+        "review:d4-review-brief:平台缺口"
+      ],
+      "writing_context_use": "评估抖音小游戏视觉升级方案时，结合d5的平台迁移评估综合判断，不在d4内单独补研"
+    },
+    {
+      "id": "d4-d10",
+      "reason": "low_value",
+      "item": "Cocos Creator 3.8.8扩展市场的像素美术插件系统调研（d4.w3提及VberAI Studio但未深入）——价值低于已识别的4个核心缺口",
+      "source_refs": [
+        "d4.evidence.json:d4.w3:methodology"
+      ],
+      "writing_context_use": "在升级方案中标注'Cocos Store原生插件覆盖不足'，建议后续独立检索，不作为当前决策阻塞项"
+    }
+  ]
+}

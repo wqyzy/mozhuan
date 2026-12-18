@@ -1,0 +1,14 @@
+﻿{
+    "version":  "v0.1.0-rc.36-shop-guide-temple",
+    "source":  "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\bytedance-mini-game",
+    "created_at":  "2026-12-16T12:51:06.6044838+08:00",
+    "file_count":  2252,
+    "total_bytes":  20500345,
+    "main_bytes":  2122396,
+    "main_js_sha256":  "AD1D4AD614880E00912EE8E630C479B6E789EB57C5CAA5342AABE2F840434B84",
+    "appid":  "tt92ade4100cde33e202",
+    "subpackages":  [
+                        "assets/v05/",
+                        "assets/p0/"
+                    ]
+}

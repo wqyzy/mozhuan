@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "v05.ui.v3.button.primary",
+      "image": "button-primary-normal.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.button.primary.pressed",
+      "image": "button-primary-pressed.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "pressed"
+    },
+    {
+      "id": "v05.ui.v3.button.primary.disabled",
+      "image": "button-primary-disabled.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "disabled"
+    },
+    {
+      "id": "v05.ui.v3.button.secondary",
+      "image": "button-secondary-normal.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.button.secondary.pressed",
+      "image": "button-secondary-pressed.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "pressed"
+    },
+    {
+      "id": "v05.ui.v3.button.secondary.disabled",
+      "image": "button-secondary-disabled.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "disabled"
+    },
+    {
+      "id": "v05.ui.v3.button.ghost",
+      "image": "button-ghost-normal.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.button.ghost.pressed",
+      "image": "button-ghost-pressed.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "pressed"
+    },
+    {
+      "id": "v05.ui.v3.button.ghost.disabled",
+      "image": "button-ghost-disabled.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "disabled"
+    },
+    {
+      "id": "v05.ui.v3.button.disabled",
+      "image": "button-disabled-normal.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.button.disabled.pressed",
+      "image": "button-disabled-pressed.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "pressed"
+    },
+    {
+      "id": "v05.ui.v3.button.disabled.disabled",
+      "image": "button-disabled-disabled.png",
+      "width": 320,
+      "height": 112,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "button",
+      "state": "disabled"
+    },
+    {
+      "id": "v05.ui.v3.panel.dialog",
+      "image": "panel-dialog.png",
+      "width": 320,
+      "height": 240,
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "group": "panel",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.panel.card",
+      "image": "panel-card.png",
+      "width": 320,
+      "height": 160,
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "group": "panel",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.panel.hud",
+      "image": "panel-hud.png",
+      "width": 320,
+      "height": 96,
+      "insets": [
+        16,
+        16,
+        16,
+        22
+      ],
+      "group": "panel",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.ticket.normal",
+      "image": "ticket-normal.png",
+      "width": 320,
+      "height": 128,
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "group": "ticket",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.ticket.selected",
+      "image": "ticket-selected.png",
+      "width": 320,
+      "height": 128,
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "group": "ticket",
+      "state": "selected"
+    },
+    {
+      "id": "v05.ui.v3.ticket.locked",
+      "image": "ticket-locked.png",
+      "width": 320,
+      "height": 128,
+      "insets": [
+        24,
+        16,
+        16,
+        22
+      ],
+      "group": "ticket",
+      "state": "locked"
+    },
+    {
+      "id": "v05.ui.v3.plaque",
+      "image": "plaque.png",
+      "width": 320,
+      "height": 80,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "plaque",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.counter",
+      "image": "counter.png",
+      "width": 320,
+      "height": 132,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "counter",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.progress",
+      "image": "progress-track.png",
+      "width": 160,
+      "height": 32,
+      "insets": [
+        8,
+        4,
+        8,
+        8
+      ],
+      "group": "progress",
+      "state": "normal"
+    },
+    {
+      "id": "v05.ui.v3.nameplate",
+      "image": "nameplate.png",
+      "width": 256,
+      "height": 64,
+      "insets": [
+        16,
+        8,
+        16,
+        12
+      ],
+      "group": "nameplate",
+      "state": "normal"
+    }
+  ]
+}

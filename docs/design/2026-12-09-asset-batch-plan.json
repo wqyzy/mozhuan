@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-09",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "batchCount": 16,
+  "itemCount": 160,
+  "batches": [
+    {
+      "id": "B01",
+      "title": "场景与背景",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B01-场景与背景.txt"
+    },
+    {
+      "id": "B02",
+      "title": "面板与边框",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B02-面板与边框.txt"
+    },
+    {
+      "id": "B03",
+      "title": "按钮与交互组件",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B03-按钮与交互组件.txt"
+    },
+    {
+      "id": "B04",
+      "title": "图标与小组件",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B04-图标与小组件.txt"
+    },
+    {
+      "id": "B05",
+      "title": "标签、纹章与状态",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B05-标签、纹章与状态.txt"
+    },
+    {
+      "id": "B06",
+      "title": "进度、计时与提示条",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B06-进度、计时与提示条.txt"
+    },
+    {
+      "id": "B07",
+      "title": "核心器物与炉具",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B07-核心器物与炉具.txt"
+    },
+    {
+      "id": "B08",
+      "title": "场景器物 A",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B08-场景器物 A.txt"
+    },
+    {
+      "id": "B09",
+      "title": "场景器物 B",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B09-场景器物 B.txt"
+    },
+    {
+      "id": "B10",
+      "title": "角色与顾客",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B10-角色与顾客.txt"
+    },
+    {
+      "id": "B11",
+      "title": "改炉卡、落物与装备道具",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B11-改炉卡、落物与装备道具.txt"
+    },
+    {
+      "id": "B12",
+      "title": "战斗核心元素",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B12-战斗核心元素.txt"
+    },
+    {
+      "id": "B13",
+      "title": "粒子、拖尾与特效",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B13-粒子、拖尾与特效.txt"
+    },
+    {
+      "id": "B14",
+      "title": "结算、引导与布局缩略图",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B14-结算、引导与布局缩略图.txt"
+    },
+    {
+      "id": "B15",
+      "title": "图鉴、皮肤与分享",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B15-图鉴、皮肤与分享.txt"
+    },
+    {
+      "id": "B16",
+      "title": "分享、设置与通用界面",
+      "itemCount": 10,
+      "prompt": "assets-source/furnace-fire/prompts/asset-batches/B16-分享、设置与通用界面.txt"
+    }
+  ]
+}

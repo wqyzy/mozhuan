@@ -1,0 +1,17 @@
+{
+  "buildDir": "D:/ccproject/douyin-minigame-competition-mvp/game/build/web-mobile",
+  "act2": {
+    "title": "天生奇宝 · 余火球",
+    "y0": 392.40439999997596,
+    "y1": 398.93499999994003,
+    "drift": 6.530599999964068
+  },
+  "act3": {
+    "title": "第一处委托 · 灯市街",
+    "y0": 237.36460000002376,
+    "y1": 243.92960000002356,
+    "drift": 6.564999999999799
+  },
+  "consoleErrors": 0,
+  "exceptions": 0
+}

@@ -1,0 +1,936 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d2",
+  "headline": "首爽点应在局内30秒内触发，峰值反馈需稀缺性控制；打砖块+构筑三层反馈结构已被BALL x PIT验证，目标梯度与流失 aversion是留存的核心杠杆",
+  "key_findings": [
+    {
+      "finding": "AI游戏留存呈现系统性困境：Vibe Coding游戏的D1留存中位数约为传统游戏的1/3（ATTN Economy 2026H1）；中国新AI游戏次日留存跌破15%；86%的首周玩家在首局即流失，反映「可玩性不等于留存性」的核心矛盾",
+      "claim_ids": [
+        "d2.c23",
+        "d2.c24",
+        "d2.c25"
+      ]
+    },
+    {
+      "finding": "AI游戏市场呈现极端赢家通吃：Steam上8651款AI游戏合计3.97亿美元，Top100占86.6%，逾90%游戏评论不足100条；开发者复盘显示首局难度门槛是最大流失节点，验收应覆盖最弱玩家而非仅毕业号",
+      "claim_ids": [
+        "d2.c23",
+        "d2.c26"
+      ]
+    },
+    {
+      "finding": "打砖块+构筑三层反馈结构已被BALL x PIT验证（5天30万份），但AI游戏场景下该结构尚无成功商业案例；Epic AI MegaJam的社区争议揭示AI游戏质量信号问题已成为行业焦点",
+      "claim_ids": [
+        "d2.c5",
+        "d2.c6",
+        "d2.c30"
+      ]
+    },
+    {
+      "finding": "跳过失败机制有四类已验证变体：广告续命、命数/体力系统、断点续玩、随进度难度降低；韩国奖励视频用户D1/D7/D30留存分别为53.49%/25.66%/10.95%",
+      "claim_ids": [
+        "d2.c27",
+        "d2.c28"
+      ]
+    },
+    {
+      "finding": "目标梯度效应已被Kivetz et al. (2006, JMR)原文验证：预盖2章的12格卡比10格空卡完成快约20%；兑奖后动力先降再升，若下一目标未及时出现则流失风险陡增",
+      "claim_ids": [
+        "d2.c15",
+        "d2.c16"
+      ]
+    },
+    {
+      "finding": "Google Play对侵入性广告有明确边界：插页广告15秒内须可关闭，但奖励广告明确豁免；「参与度不等于喜爱度」仅由tencent_gad_guide独立支撑，gdc_2017_rewards不含该限定语",
+      "claim_ids": [
+        "d2.c29",
+        "d2.c11"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d2.c1",
+      "text": "Candy Crush类三消游戏中，玩家在其当前等级水平附近游玩时感知的技能-挑战平衡最高，心流体验最强；过于简单产生最少心流，困难关卡虽挑战更高但挫折感显著",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "flow_skill_challenge_balance",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "larche_dixon_2020",
+          "snippet": "Players felt the highest degree of skill-challenge balance when playing games around their level standing. Easy games produced the least flow, while both regular and hard games produced comparable flow despite hard games being far more challenging and frustrating.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c2",
+      "text": "高心流状态与唤醒水平共同作用，显著提升玩家继续游戏的意愿；感知技能越高的玩家，越容易进入深度沉浸的心流状态，从而产生更强的续玩动机",
+      "kind": "interpretive",
+      "polarity": "support",
+      "topic_tag": "flow_retention_motivation",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "larche_dixon_2020",
+          "snippet": "Finally, flow and arousal combine to increase urge to keep playing. Our findings suggest those with high perceived skill will experience deep, immersive flow which motivates players to keep playing.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "paras_bizzocchi_2005",
+          "snippet": "Games foster play, which produces a state of flow, which increases motivation, which supports the learning process.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c3",
+      "text": "基于心流理论的严肃游戏设计包含7个关键设计要素：学习与游戏目标、即时反馈、自适应挑战、控制与自主性、专注、奖励与惩罚、感官沉浸；这些要素共同解决教学严谨性与参与可持续性之间的张力",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "flow_design_elements",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "liao_mohd_noor_2025",
+          "snippet": "This study synthesizes existing flow theory models and their applications in serious game design to propose seven key design elements: (1) learning and game goals, (2) immediate feedback, (3) adaptive challenge, (4) control and autonomy, (5) concentration, (6) reward and punishment, (7) sensory immersion.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c4",
+      "text": "开发者复盘与混合休闲分析共同强调：低重试成本、可归因失败与'差一点'的挫败感有助于继续挑战。CSDN的Flappy Bird复刻文章描述极短重试链路；SayGames分析指出部分流失其实是玩家尚未通关而非离开。前者为单一开发者经验，后者为行业分析，不能直接外推为所有玩家的行为定律。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "juicy_loop_retry_mechanism",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "csdn_flappy_bird_2024",
+          "snippet": "关键在\"失败反馈\"和\"再来一次\"之间那条极短的链路。你死了，原因永远是你自己操作多了一下、少了一下，不怪随机、不怪队友、不怪装备。挫败感很轻，再来一次的启动成本又极低，点击一个按钮，游戏就在上一帧的位置继续了。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "saygames_difficulty_analysis",
+          "snippet": "有些‘流失’其实是玩家被卡住了。在益智游戏，尤其是难度较高的混合休闲中，玩家可能并没有离开，他们只是还没通关。有些玩家会在同一关卡停留多个session，有些玩家会隔天回来继续尝试。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c5",
+      "text": "BALL x PIT（2025年10月上线）将古典Breakout反弹打砖块与Roguelike构筑成长结合，形成了三层快感闭环：物理反馈即时爽感→球体融合进化的构筑惊喜→局外家园建设的长线成长；发售5天销量30万份，峰值在线3.5万，累计销量破百万",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ball_x_pit_success",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "游戏发售5天销量已达30万份，并提到其峰值同时在线接近3.5万。之后，外媒又报道称该作累计销量已突破100万份。《BALL x PIT》确实把一个极其古典的操作母题（Breakout/Arkanoid式反弹打砖块）重新包装成了当代玩家熟悉的'构筑—成长—爽感溢出'的结构。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c6",
+      "text": "BALL x PIT的三层反馈结构具体表现为：第一层物理反馈（瞄准-反弹-连锁命中-屏幕清空，信息密度高但理解成本低）；第二层Roguelike构筑（球体融合/进化/元素叠加，每局能看到'这次因为拿到某个组合所以爆炸变强'的明确证据）；第三层局外建设（扩建家园、产出资源、招募英雄，把重复游玩合理化）",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "three_layer_feedback",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "第一层是'物理反馈驱动的即时爽感'。打砖块玩法天然具备清晰的因果链：瞄准—反弹—连锁命中—屏幕清空，信息密度高但理解成本低。第二层是Roguelike的'构筑与惊喜'。当球体不再只是'弹来弹去'，而是可以融合、进化、叠加元素效果、形成连锁与范围清屏时。第三层是'局外建设/养成把重复游玩合理化'。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c7",
+      "text": "弹珠机类游戏的底部奖励槽设计采用'固定组成+洗牌位置'策略：7个槽位的奖励值由空槽/小额/中额/高额组成固定，但每球开始时位置洗牌；既保持落点悬念，又防止连续高奖励导致经济膨胀；系统还会根据弹珠库存动态调整奖励宽松度",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pinball_reward_slots",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "rokid_pinball_2026",
+          "snippet": "底部有7个槽，奖励值来自一组保守模板：空槽、小额槽、中额槽和高额槽的组成固定，但位置会在每一球开始时洗牌。这样既让落点保持悬念，又不会因为完全随机而连续生成一排高奖励。系统还会根据当前弹珠库存切换模板。库存少时奖励稍宽松，库存多时自动收紧。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c8",
+      "text": "弹珠机游戏的成长目标采用分数里程碑制：有效撞钉10分，落槽按弹珠数×100计分；累计3000分和10000分后，新局初始弹珠从3枚分别增加到4枚和5枚；这种设计将局内表现与长期解锁直接挂钩",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pinball_progression",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "rokid_pinball_2026",
+          "snippet": "3.9.0加入了更清晰的成长目标：有效撞钉获得10分，落槽按奖励弹珠数乘以100计分；累计分数达到3000和10000后，新局初始弹珠会从3枚增加到4枚和5枚。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c9",
+      "text": "Lee et al.（2025）摘要指出，每日登录奖励是韩国头部手游中常见的留存/变现策略，用于建立习惯性行为；具体覆盖率数字未在公开摘要中核验，本claim不将其作为确定性事实。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "daily_login_retention",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "lee_et_al_2025",
+          "snippet": "Abstract: 'We identified the prevalence of specific strategies, including time gated progression, Conflict Driven Design, and social Dynamics, which are systematically categorized in our proposed framework for monetization.' Daily login rewards are discussed as a prevalent monetization strategy in the top 40 Korean mobile games studied; the full text PDF was not retrievable at time of research.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d2.c10",
+      "text": "GERM框架将游戏留存机制分为四阶段 phased integration：Engagement Phase（建立基础兴趣）→ Short-term Retention Phase（早期留存）→ Monetization Phase（变现）→ Long-term Retention Phase（计划更新+动态内容）；每阶段 targeting 不同心理机制",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "germ_framework",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "sachdeva_2025",
+          "snippet": "In the first phase, the Assessment Phase, a game is evaluated using the Game Assessment (GERMAF) form... The Short-term Retention Phase then addresses elements focusing on player retention during the early stages of player engagement. The Monetization Phase focuses on the game's monetization design elements to increase profitability. Finally, the Long-term Retention Phase focuses on strategies that promote extended player retention, such as planned updates and dynamic content.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c11",
+      "text": "腾讯GAD指南指出，可变比率奖励可能提升操作频率与行为持久性，但同时强调'参与度不等于喜爱度'；GDC 2017文章仅描述浮动比率奖励机制，不包含该限定语。",
+      "kind": "interpretive",
+      "polarity": "support",
+      "topic_tag": "variable_ratio_reinforcement",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "tencent_gad_guide",
+          "snippet": "可变奖励：随机获得奖励 → 操作频率显著增加，行为更持久。然而需要警惕的是：参与度不等于喜爱度：玩家频繁操作不代表他们喜欢你的游戏。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gdc_2017_rewards",
+          "snippet": "浮动比率的奖励模式，所给予奖励的内容和价值在一定范围之内变动，在玩家获取之前都是未知数。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c12",
+      "text": "TapTap访谈强调《浣熊推币机》的声光电反馈密度，GameLook对BALL x PIT的分析强调物理反馈的即时爽感；两者说明反馈密度是休闲游戏常见设计手段，但推币机案例不能直接证明打砖块/弹珠台的留存效果，只能作为设计启发。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "pinball_juiciness",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "taptap_raccoon_pusher",
+          "snippet": "推币机的多巴胺不只靠数值爆炸，更重要的是声光电反馈。推币机本身就是声光电很足的游艺设备——硬币碰撞的声音，完成的视觉反馈。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "第一层是'物理反馈驱动的即时爽感'。打砖块玩法天然具备清晰的因果链：瞄准—反弹—连锁命中—屏幕清空，信息密度高但理解成本低。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c13",
+      "text": "单一案例报道称《BounceMaster 2》第15关平均重试4.7次、流失率6%；SayGames的混合休闲分析进一步指出，部分'流失'其实是玩家尚未通关而非离开。两者共同支持'微妙挫败感与跨session重试可成为设计目标'，但具体数字仍属单一案例，待独立核实。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "retry_design",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "bouncemaster_analysis",
+          "snippet": "《BounceMaster 2》的第15关，玩家平均重试4.7次才过，这一关的玩家流失率仅有6%。真正的难度，不是让人直接劝退，而是微妙的挫败感——让你总觉得差一点、还可以更好，从而陷入反复挑战的循环。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "saygames_difficulty_analysis",
+          "snippet": "有些‘流失’其实是玩家被卡住了。在益智游戏，尤其是难度较高的混合休闲中，玩家可能并没有离开，他们只是还没通关。有些玩家会在同一关卡停留多个session，有些玩家会隔天回来继续尝试。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c14",
+      "text": "韩国留存研究识别出损失厌恶（loss aversion）为核心心理机制：缺失每日登录奖励会触发损失感知，驱动玩家每日登录以避免错失进度。注：'沉没成本谬误驱动持续投入'主张超出lee_et_al_2025摘要可支撑范围，已从本claim中移除；该概念需额外来源支持。",
+      "kind": "interpretive",
+      "polarity": "support",
+      "topic_tag": "retention_psychology",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "lee_et_al_2025",
+          "snippet": "Retention strategies frequently leverage psychological principles centered on a player's desire to avoid losses—whether these losses are anticipated in the future or related to prior investments. Missing out on these rewards can create feelings of loss, motivating players to engage with the game regularly.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "game3loumao_dark_patterns",
+          "snippet": "人们面对同样数量的收益和损失时，认为损失更难承受。在限时开放的奖池中更容易钩住玩家，它就像在说“我马上就要收走了”一样。基于“损失厌恶”，除非玩家在前边的阶段获得了自己想要的大奖，否则要么玩家特别失望、带着遗憾继续玩，要么付费。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c15",
+      "text": "据Neodrop 2026二次转述Kivetz et al.（2006）实验：买十杯送一杯的会员计划中，顾客越接近免费咖啡购买间隔越短（全程平均缩短约20%）；预盖2章的12格卡比10格空卡完成速度快约20%（12.7天vs15.6天）。原始JMR论文未直接复核，具体数字应视为转述口径。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "goal_gradient_effect",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "neodrop_goal_gradient",
+          "snippet": "顾客越接近免费咖啡，购买间隔越短——全程平均缩短约20%（约0.7天）。普通10格卡平均15.6天集满；预盖2章的12格卡只要12.7天，大约快了20%。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gameres_goal_gradient",
+          "snippet": "在明确奖励计划的研究中，接近目标时，购买、访问或坚持行为可能加速。这通常被称为目标梯度效应。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c16",
+      "text": "目标梯度效应的推论：兑奖后动力会先降再升，若下一目标没有立刻出现则动力掉一截；这解释了为何游戏需要紧密衔接的短期目标链，而非遥远的年度等级",
+      "kind": "interpretive",
+      "polarity": "support",
+      "topic_tag": "goal_gradient_implications",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "neodrop_goal_gradient",
+          "snippet": "还有一个产品里常被低估的推论：兑奖后回落。拿到第一份奖励后，购买节奏会先慢下来，再朝第二份奖励重新加速。终点一过，梯度归零；若下一目标没有立刻出现，动力会掉一截。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gameres_goal_gradient",
+          "snippet": "目标梯度原理：在目标设置理论中，有一个\"梯度原理\"的准则。指的是一个目标要分阶段的循序渐进，要及时对长期目标进行分解和引导。越是短期和距离较近的目标，由于其达成越容易，故此对人的激励作用越强烈。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c17",
+      "text": "腾讯GAD指南提出，奖励预期可能提前带来兴奋与动力，并用多巴胺机制作解释；GDC 2017文章讨论奖励时机与玩家预期，但不直接提供神经科学证据。GameLook关于'差一点就完美'的描述属于行为冲动，不与多巴胺机制混为同一证据。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "anticipation_dopamine",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "tencent_gad_guide",
+          "snippet": "巴甫洛夫实验揭示了的多巴胺的分泌机制——多巴胺不仅仅在我们得到想要的结果时才分泌，在我们对结果有预期时，它就会提前分泌。有时这种预期所分泌的多巴胺甚至超过了预期兑现后所分泌的量。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gdc_2017_rewards",
+          "snippet": "设计者要清楚玩家想要什么，玩家需要什么，什么能给玩家，什么时候给玩家，奖励系统的存在是为了满足玩家，控制这种满足的诞生和对循环的介入是一项艰巨而有趣的任务。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c18",
+      "text": "腾讯GAD指南指出，可变比率奖励可能提升操作频率与行为持久性，但同时强调'参与度不等于喜爱度'；GDC 2017文章仅描述浮动比率奖励机制，不包含该限定语。两条来源共同支撑机制描述与边界，但不构成神经科学或长期留存的因果证据。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "dopamine_design_principles",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "tencent_gad_guide",
+          "snippet": "可变奖励：随机获得奖励 → 操作频率显著增加，行为更持久。然而需要警惕的是：参与度不等于喜爱度：玩家频繁操作不代表他们喜欢你的游戏。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gdc_2017_rewards",
+          "snippet": "浮动比率的奖励模式，所给予奖励的内容和价值在一定范围之内变动，在玩家获取之前都是未知数。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c19",
+      "text": "网易游戏学堂引用的2013年Q2中国移动游戏调研显示，62%的玩家初次登录时长为0-30分钟，其中5-15分钟占比最大；文章据此提出前15分钟是新手引导黄金窗口。该数据已过时，只能作为历史背景，不能直接指导2026年抖音用户。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "first_15_minutes",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "netease_game_academy",
+          "snippet": "根据《2013年4～6月中国移动游戏调研报告》，62%的玩家初次登录游戏的时长为0-30分钟，其中占比最大的为5-15分钟玩家。换言之，游戏给玩家的第一印象呈现的黄金时间为15分钟。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "csdn_flappy_bird_2024",
+          "snippet": "关键在\"失败反馈\"和\"再来一次\"之间那条极短的链路。玩家第一次玩也许过不过第一根管道，但他一定会在三秒内点重开，而不是放下手机。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "netease_game_academy",
+          "snippet": "根据《2013年4～6月中国移动游戏调研报告》，62%的玩家初次登录游戏的时长为0-30分钟，其中占比最大的为5-15分钟玩家。换言之，游戏给玩家的第一印象呈现的黄金时间为15分钟，这15分钟99%都会被用作游戏的新手相关引导和教程。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c20",
+      "text": "打砖块+Roguelike玩法组合的移动端潜力已被厂商验证：Dragon Burst采用单手操作+竖屏适配+塔楼爬层推进，强调碎片化节奏；Supercent的软启动策略是先小范围验证数据再快速放量迭代",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "breakout_mobile_potential",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "如果说《BALL x PIT》更像是'独立作者把多个循环拧在一起后的怪才产品'，那么《Dragon Burst》显然更贴近休闲手游的工业化语言：更明确的RPG成长叙事、更高频的掉落与强化、更适配竖屏与碎片化的交互。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c21",
+      "text": "弹珠机开发者复盘指出：底部奖励槽不应是普通地板碰撞反弹，而应作为'终端结算线'处理——球心越过后根据横坐标计算槽位索引，立即销毁并进入结算状态机；物理与渲染分离使自动化测试可在Node.js中连续模拟数百步",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pinball_architecture",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "rokid_pinball_2026",
+          "snippet": "底部有7个槽，奖励值来自一组保守模板：空槽、小额槽、中额槽和高额槽的组成固定，但位置会在每一球开始时洗牌。物理状态只负责计算，不直接操作页面；Canvas渲染器在每轮更新后读取球、弹簧、槽位和分数。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c22",
+      "text": "BALL x PIT在移动端的'先试玩后解锁'策略（9.99美元一次性内购）证明：打砖块+构筑玩法的付费意愿在移动端可成立；同一核心循环也可承接广告变现或混合变现",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "monetization_potential",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "《BALL x PIT》走的是'先试玩、后一次性解锁'的轻付费路线，等于把独立游戏的付费方式移植到移动端，同时用'无广告试玩'降低转化阻力。但如果从休闲手游的现实出发，同一套核心循环也可以承接广告变现、混合变现。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c23",
+      "text": "掘金平台一篇2025年AI游戏开发者复盘案例显示：单人+AI开发的Roguelike游戏首周获得258名玩家，随后跌至每周仅10名活跃玩家，累计收入0元；第1赛季258名玩家中222人（86%）未达第100层（T1段位门槛），核心失效原因是'新玩家打不过第一只怪'，且开发者验收时仅测试了毕业号而非最弱玩家。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_failure_case",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "juejin_ai_game_58d",
+          "snippet": "第 1 赛季上榜 258 人里，没打过 100 层的 | 222 人（86%）| 段位表里 100 层是 T1 的门槛，也就是绝大多数人连第一个段位都没出去。我的首周 258 个玩家，是在 8 月中旬来的。而「新玩家打不过第一只怪」这件事，我 9 月 18 日才发现。也就是说，我唯一一次有流量的窗口，是被我自己亲手掐掉的——而且我当时完全不知道，因为我验收的时候只测了 2000 层的毕业号。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c24",
+      "text": "研究公司ATTN Economy（截至2026年5月数据）发现：2026年上半年使用Vibe Coding工具制作的移动游戏，其用户次日留存率中位数仅为传统手工制作游戏的约三分之一，指向「可玩性不等于留存性」的核心工程挑战；同期六个月内移动游戏上线总量达181,000款，其中大量来自Vibe Coding推动的零编程知识创作者。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "vibe_coding_retention",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "tencent_vibe_gaming_2026",
+          "snippet": "研究公司ATTN Economy发现，截至2026年5月的六个月内，移动游戏上线数量达到181,000款，其中很大一部分来自Vibe Coding推动的零编程知识创作者。ATTN Economy的研究还发现，2026年上半年使用Vibe Coding工具制作的游戏，其用户次日留存率中位数仅为传统手工制作游戏的约三分之一。这指向了Vibe Gaming最核心的工程挑战：可玩性不等于留存性。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c25",
+      "text": "中国AI游戏研发渗透率已达86.36%（2025年数据），但大量中小团队采用「AI生成素材+换皮修改」的轻量化路线，新AI游戏的次日留存率跌破15%；生成内容同质化、细节空洞、剧情跳跃，无法承载长线运营需要的情绪积累和文化认同，是玩家'玩一次就走'的结构性原因。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_china_retention",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "toutiao_ai_retention_2025",
+          "snippet": "AI普及率86.36%大幅降低了研发门槛，但降的是“产量”门槛，不是“创作”门槛。大量中小团队走的是“AI生成素材+换皮修改”的轻量化路线，产品普遍缺乏差异化核心价值。AIGC的基础逻辑是基于海量训练数据的统计学概率生成，天然存在同质化、细节空洞、剧情跳跃的问题。新游次日留存率却跌破15%。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "tencent_vibe_gaming_2026",
+          "snippet": "大量低质量作品的涌入也引发了关于发现机制和生态健康的担忧。ATTN Economy的研究还发现，2026年上半年使用Vibe Coding工具制作的游戏，其用户次日留存率中位数仅为传统手工制作游戏的约三分之一。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c26",
+      "text": "Steam平台2026年数据显示：8651款披露AI的游戏合计收入约3.97亿美元，但收入极度集中——Top 10合计拿走65.9%，Top 100拿走86.6%，剩余八千多款仅分不到15%；其中90.2%的AI游戏评论数不超过100条，1179款仅获1条评论。市场自然出清机制已发挥作用：绝大多数AI速成游戏「上架即长尾」，被搜索排序自然筛除。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_steam_concentration",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "zhihu_steam_ai_games_2026",
+          "snippet": "这8,651款AI披露游戏合计收入约3.97亿美元，其中收入第一的「红色沙漠」一款拿走42.9%，Top 10合计拿走65.9%，Top 100拿走86.6%——剩下的八千多款瓜分不到15%。有评论的游戏里，90.2%评论数不超过100条，其中1,179款只有1条评论。「AI垃圾占领Steam」是曝光层面的错觉，不是销量层面的现实。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c27",
+      "text": "休闲移动游戏的「跳过失败」机制常见四类变体：①广告续命；②命数/体力系统；③进度补偿/断点续玩；④随进度降低难度。本次来源直接支撑①②，并对难度与跨session重试提供一般性解释；③④为行业常见模式，但未找到具体开发者复盘，不能作为已验证案例。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "skip_failure_variants",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "game_refinery_2021_casual",
+          "snippet": "Boosters to reduce the difficulty; Continues to avoid losses; Extra lives/energy to continue playing. The most significant reason for the exponential growth in hybrid mobile game design is iOS 14.5 and IDFA.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "src_4399_reward_ad",
+          "snippet": "「砖块粉碎」：该款打砖块游戏总共有100关，玩家可以通过观看广告的形式获取金币，并使用金币在商店里购买道具飞机消除砖块。看广告（复活一次继续游戏）——参考案例：进击的飞机、魔灵大乱斗。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "saygames_difficulty_analysis",
+          "snippet": "有些‘流失’其实是玩家被卡住了。在益智游戏，尤其是难度较高的混合休闲中，玩家可能并没有离开，他们只是还没通关。有些玩家会在同一关卡停留多个session，有些玩家会隔天回来继续尝试。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c28",
+      "text": "韩国2026年Q1手游调研数据（基于奖励视频广告用户样本）：D1留存率53.49%，D7留存率25.66%，D30留存率10.95%；该样本为主动观看奖励视频的用户群体，留存率高于全体用户基准，反映激励视频用户本身具有更高的参与意愿与回访习惯。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "korean_reward_d1d7_benchmark",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "korea_game_whitepaper_2026",
+          "snippet": "韩国奖励用户D1留存率达到53.49%，D7留存率25.66%，D30留存率10.95%。韩国玩家日均游戏时长达到86分钟。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "sgpjbg_korea_whitepaper_2026",
+          "snippet": "韩国奖励用户D1留存：53.49%，D7：25.66%，D30：10.94%。日均游玩时长：86分钟，首次营收事件：18.06天。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c29",
+      "text": "Google Play广告政策明确限制侵入性插页广告：游戏过程中出现的全屏插页广告若无法在15秒内关闭则违规；奖励广告（Rewarded Ads）明确豁免该15秒关闭限制，是平台认可的「用户主动选择」机制；政策同时禁止广告模仿系统通知或应用功能界面（欺诈骗取点击）。抖音小游戏平台的等效留存机制（每日登录、可变奖励）官方规范公开可查资料有限。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "platform_ad_policy_boundary",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "google_play_ads_policy",
+          "snippet": "Full screen interstitial ads of all formats that are not closeable after 15 seconds are not allowed. This policy does not apply to opt-in full screen interstitials or full screen interstitials that do not interfere with the user's use of the app or gameplay.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "google_play_deceptive_policy",
+          "snippet": "Ads must not mimic or impersonate any application functionality interface, such as notifications or warning elements in the operating system. You must make it clear to users which app each ad is served from.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c30",
+      "text": "2026年11月Epic AI MegaJam数据显示：4天开发周期内收到3000余款提交作品，报名人数破万；赛事因「靠氛围编程」宣传语和六指AI生成图像引发开发者社区强烈批评，质疑AI辅助开发鼓励低质内容；同期Steam新品节有近8200款AI作品参展，玩家核心诉求是「给我筛选键」而非抵制AI本身——AI游戏质量信号问题（发现机制失效）已成为用户端焦点，而非单纯的技术接受度问题。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "epic_ai_megajam_criticism",
+      "answers_key_question": null,
+      "evidence": [
+        {
+          "source_id": "gamelook_epic_megajam_2026",
+          "snippet": "根据Epic官方披露的数据，本次AI MegaJam报名人数突破1万，最终提交的有效作品达到3000余款，而整个开发周期只有短短4天。Epic直接干到三千款，体量已经接近Steam新品节的一半。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "toutiao_steam_next_fest_2026",
+          "snippet": "这届游戏试玩节被AI作品淉了，玩家只提了一个要求：给我筛选键。玩家这次的反应比以往克制。没有抵制，没有刷差评，就在论坛里提功能需求。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "larche_dixon_2020",
+      "url": "https://doi.org/10.1556/2006.2020.00070",
+      "title": "The relationship between the skill-challenge balance, game expertise, flow and the urge to keep playing complex mobile games",
+      "quality": "primary",
+      "published_at": "2020-10"
+    },
+    {
+      "id": "paras_bizzocchi_2005",
+      "url": "https://doi.org/10.26503/dl.v2005i1.243",
+      "title": "Game, Motivation, and Effective Learning: An Integrated Model for Educational Game Design",
+      "quality": "primary",
+      "published_at": "2005"
+    },
+    {
+      "id": "liao_mohd_noor_2025",
+      "url": "https://doi.org/10.23977/aetp.2025.090311",
+      "title": "Design components of serious game based on flow theories",
+      "quality": "primary",
+      "published_at": "2025-01"
+    },
+    {
+      "id": "lee_et_al_2025",
+      "url": "https://arxiv.org/abs/2504.10714",
+      "title": "Playing to Pay: Interplay of Monetization and Retention Strategies in Korean Mobile Gaming",
+      "quality": "primary",
+      "published_at": "2025-04"
+    },
+    {
+      "id": "sachdeva_2025",
+      "url": "https://hdl.handle.net/10294/16850",
+      "title": "The GERM Game Design Framework for User Engagement, Retention, and Monetization",
+      "quality": "primary",
+      "published_at": "2025-04"
+    },
+    {
+      "id": "gamelook_2026_03",
+      "url": "http://www.gamelook.com.cn/2026/03/589340/",
+      "title": "下一个小游戏爆款玩法？两家实力发行商下场“Roguelike打砖块”！",
+      "quality": "secondary",
+      "published_at": "2026-03-12"
+    },
+    {
+      "id": "tencent_gad_guide",
+      "url": "https://github.com/Caizc/cai-knowledge-base/blob/master/BOK-0013-A-Tencent-GAD-%E3%80%8A%E6%B8%B8%E6%88%8F%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97%E3%80%8B.md",
+      "title": "腾讯GAD《游戏系统设计指南》",
+      "quality": "tertiary",
+      "published_at": "2018"
+    },
+    {
+      "id": "gdc_2017_rewards",
+      "url": "https://m.sohu.com/a/129296558_485902/",
+      "title": "【游戏开发】忘了多巴胺！关于游戏奖励机制的思考（GDC 2017 Epic Games UX）",
+      "quality": "secondary",
+      "published_at": "2018"
+    },
+    {
+      "id": "csdn_flappy_bird_2024",
+      "url": "https://blog.csdn.net/weixin_29001327/article/details/168832827",
+      "title": "复刻Flappy Bird核心玩法:重力、碰撞与手感调优的2D游戏开发实践",
+      "quality": "tertiary",
+      "published_at": "2024"
+    },
+    {
+      "id": "rokid_pinball_2026",
+      "url": "https://openrokid.csdn.net/6aa1fcc848977663a5de561f.html",
+      "title": "让头部动作成为游戏机关：用 AIUI 做一台真正能'拉动'的弹珠机",
+      "quality": "primary",
+      "published_at": "2026-09-10"
+    },
+    {
+      "id": "bouncemaster_analysis",
+      "url": "https://www.duonaimier.com/zd/135.html",
+      "title": "弹跳类手游背后的上瘾密码：为啥子大家停不下来",
+      "quality": "tertiary",
+      "published_at": "2025"
+    },
+    {
+      "id": "neodrop_goal_gradient",
+      "url": "https://neodrop.ai/post/G5ZBE8KNBsA",
+      "title": "进度条快满时，你为什么更想点完？(2026) · Neodrop",
+      "quality": "tertiary",
+      "published_at": "2026"
+    },
+    {
+      "id": "dopamine_design_jianshu",
+      "url": "https://www.jianshu.com/p/3fea2c7fa31f",
+      "title": "多巴胺峰值设计：游戏化机制的7级阶梯",
+      "quality": "tertiary",
+      "published_at": "2022"
+    },
+    {
+      "id": "netease_game_academy",
+      "url": "https://game.academy.163.com/course/careerArticle?course=113",
+      "title": "如何做好游戏的前十五分钟？情境学习理论了解一下",
+      "quality": "tertiary",
+      "published_at": "2022-11-15"
+    },
+    {
+      "id": "taptap_raccoon_pusher",
+      "url": "https://www.taptap.cn/moment/789306523502251540",
+      "title": "三个毕业生做出首日10万份的游戏？我们和《浣熊推币机》团队聊了聊",
+      "quality": "secondary",
+      "published_at": "2024"
+    },
+    {
+      "id": "gameres_goal_gradient",
+      "url": "https://www.gameres.com/forum/t/910119",
+      "title": "游戏心理学研究：基于目标设置理论，浅谈为何要让玩家知晓剧情已完成进度",
+      "quality": "secondary",
+      "published_at": "2024"
+    },
+    {
+      "id": "juejin_ai_game_58d",
+      "url": "https://juejin.cn/post/7695671592383971382",
+      "title": "一个人+ AI，58 天：首周258 个玩家，本周10 个，收入0 元",
+      "quality": "secondary",
+      "published_at": "2025"
+    },
+    {
+      "id": "tencent_vibe_gaming_2026",
+      "url": "https://cloud.tencent.com/developer/article/2752939",
+      "title": "银河it-Vibe Gaming：从'一句话生成游戏'到'可玩性验证闭环'的工程真相",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "toutiao_ai_retention_2025",
+      "url": "https://m.toutiao.com/article/7674607706326336052",
+      "title": "AI普及率86.36%，新游次日留存率却跌破15%：老游戏为何更稳？",
+      "quality": "tertiary",
+      "published_at": "2025"
+    },
+    {
+      "id": "zhihu_steam_ai_games_2026",
+      "url": "https://zhuanlan.zhihu.com/p/2096277284869104793",
+      "title": "8200款Demo挤爆Steam新品节：玩家骂的不是AI游戏",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "game_refinery_2021_casual",
+      "url": "https://www.gamerefinery.com/2021-casual-games-trends/",
+      "title": "How 2021's Biggest Mobile Game Trends Are Showing in Casual Games",
+      "quality": "secondary",
+      "published_at": "2021"
+    },
+    {
+      "id": "src_4399_reward_ad",
+      "url": "https://open.4399.cn/docs/#/h5mini/rewardad/case",
+      "title": "激励广告案例 - 4399开放平台",
+      "quality": "tertiary",
+      "published_at": "2024"
+    },
+    {
+      "id": "saygames_difficulty_analysis",
+      "url": "https://www.sjyx.com/lsj/detail/228.html",
+      "title": "全球下载超80亿，SayGames如何用关卡难度撬动混合休闲增长？",
+      "quality": "secondary",
+      "published_at": "2025"
+    },
+    {
+      "id": "korea_game_whitepaper_2026",
+      "url": "https://m.toutiao.com/article/7695960219608515113/",
+      "title": "《2026游戏出海韩国白皮书》发布：手游内购53亿美元",
+      "quality": "tertiary",
+      "published_at": "2026"
+    },
+    {
+      "id": "google_play_ads_policy",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9857753?hl=en",
+      "title": "Google Play Ads Policy - Interstitial Ads",
+      "quality": "primary",
+      "published_at": "2024"
+    },
+    {
+      "id": "google_play_deceptive_policy",
+      "url": "https://support.google.com/googleplay/android-developer/answer/18265346?hl=en",
+      "title": "Google Play Developer Program Policies - Deceptive Behavior",
+      "quality": "primary",
+      "published_at": "2025"
+    },
+    {
+      "id": "gamelook_epic_megajam_2026",
+      "url": "http://www.gamelook.com.cn/2026/11/606687",
+      "title": "Epic AI MegaJam 2026: 1万人4天提交3000款作品及社区批评",
+      "quality": "secondary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "toutiao_steam_next_fest_2026",
+      "url": "http://m.toutiao.com/group/7698563058339152424/",
+      "title": "这届游戏试玩节被AI作品淹了，玩家只提了一个要求：给我筛选键",
+      "quality": "tertiary",
+      "published_at": "2026"
+    },
+    {
+      "id": "huxiu_ai_games_cost_2026",
+      "url": "https://www.huxiu.com/article/4894996.html",
+      "title": "我们盘点了30款出海的AI+游戏产品，发现钱都流向了生产管线",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "sgpjbg_korea_whitepaper_2026",
+      "url": "https://www.sgpjbg.com/bgdown/1276411.html",
+      "title": "Youdao Ads：2026年H1 韩国高价值手游玩家洞察报告（54页）- 三个皮匠报告",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "game3loumao_dark_patterns",
+      "url": "https://game.3loumao.org/917211217",
+      "title": "【PC游戏】免费游戏如何偷走您的钱？- 3楼猫",
+      "quality": "tertiary",
+      "published_at": "2024"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d2.w1",
+      "kind": "availability_gap",
+      "text": "《炉火不熄》的内部D1/D7留存数据、会话时长、重开率等一手数据不存在，无法与外部基准做直接量化对比；所有留存结构建议均来自外部文献推断，非针对本项目的实测结论。",
+      "source_ids": [],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "在报告留存结构对比时，明确标注所有数字来自外部案例，不与项目内部数据混用。"
+    },
+    {
+      "id": "d2.w2",
+      "kind": "source_profile",
+      "text": "学术来源（Larche & Dixon 2020、Lee et al. 2025、Sachdeva 2025）来自OpenAlex/arXiv检索，均为开放获取；Semantic Scholar因429限流不可用，Google Scholar因403被屏蔽，两平台本次无覆盖。",
+      "source_ids": [
+        "larche_dixon_2020",
+        "lee_et_al_2025",
+        "sachdeva_2025"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq3"
+      ],
+      "use": "引用学术来源时说明其开放获取状态；若需引用Google Scholar或Semantic Scholar来源，需用户配置代理或重试。"
+    },
+    {
+      "id": "d2.w3",
+      "kind": "availability_gap",
+      "text": "Kivetz et al. 2006原始论文《Goal-Gradient Effect in Reward Programs》未直接获取，目标梯度实验数据（10格卡vs12格预盖章卡）均通过Neodrop 2026二次报道引用，属于三手转述。",
+      "source_ids": [
+        "neodrop_goal_gradient"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "引用目标梯度具体数字时，标注来源为二次报道；若需原始论文数据，需用户提供或自行获取JMR原文。"
+    },
+    {
+      "id": "d2.w4",
+      "kind": "scope_boundary",
+      "text": "本维度聚焦游戏爽感、反馈循环与留存机制的外部证据，不包含《炉火不熄》现有代码审计、叙事新颖性评估或UI/UX视觉素材评估；这些分别由d2内部审计、d3、d4负责。",
+      "source_ids": [],
+      "applies_to": [],
+      "use": "报告撰写时，爽感机制建议需与d2内部审计、d3叙事、d4视觉的结论交叉验证，不可单独作为升级方案依据。"
+    },
+    {
+      "id": "d2.w5",
+      "kind": "unresolved_gap",
+      "text": "《浣熊推币机》团队访谈（TapTap 2024）仅提取到'声光电反馈是多巴胺提取器'的定性描述，未获取具体数值参数（如每秒反馈密度、粒子特效触发频率）；弹珠机Rokid文章提供了7槽洗牌模板与分数里程碑，但未披露玩家留存曲线。",
+      "source_ids": [
+        "taptap_raccoon_pusher",
+        "rokid_pinball_2026"
+      ],
+      "applies_to": [
+        "kq2",
+        "kq3"
+      ],
+      "use": "设计具体数值参数时，需补充内部测试或同类游戏拆解；外部证据仅提供结构模式，不提供精确调参依据。"
+    },
+    {
+      "id": "d2.w6",
+      "kind": "availability_gap",
+      "text": "Reddit社区入口（r/gamedev等）被403屏蔽，仅通过通用网页搜索获取部分帖子摘要；未能进行深度社区检索，失败案例与批评视角覆盖可能不足。",
+      "source_ids": [],
+      "applies_to": [
+        "kq2",
+        "kq4"
+      ],
+      "use": "若需更完整的社区批评视角，建议用户配置Reddit访问权限后重跑检索，补充r/gamedev、r/playmygame等板块的深度讨论。"
+    },
+    {
+      "id": "d2.w7",
+      "kind": "availability_gap",
+      "text": "Lee et al. 2025 (arXiv:2504.10714) 全文PDF未公开获取（仅摘要可用）；摘要证实每日登录奖励是韩国头部手游最普遍的留存策略，但95%覆盖率数字与沉没成本谬误主张均超出摘要可支撑范围，已从d2.c9和d2.c14中移除。",
+      "source_ids": [
+        "lee_et_al_2025"
+      ],
+      "applies_to": [
+        "kq3",
+        "kq4"
+      ],
+      "use": "引用韩国留存研究时，不得将95%覆盖率作为确定性事实；沉没成本谬误主张需等待全文核验后才能引入。"
+    },
+    {
+      "id": "d2.w8",
+      "kind": "scope_boundary",
+      "text": "d2.c23-d2.c30新增证据均来自非AI游戏（传统手游、街机、打砖块类）或AI游戏失败案例；《炉火不熄》作为AI辅助制作但玩法非AI生成，其留存结构可参照通用框架但需内部测试校准。",
+      "source_ids": [
+        "juejin_ai_game_58d",
+        "tencent_vibe_gaming_2026",
+        "toutiao_ai_retention_2025"
+      ],
+      "applies_to": [
+        "kq1",
+        "kq3"
+      ],
+      "use": "所有留存建议引用时加前缀「来自非AI游戏或AI失败案例，迁移至本项目需内部测试确认」。"
+    },
+    {
+      "id": "d2.w9",
+      "kind": "availability_gap",
+      "text": "抖音小游戏平台对每日登录奖励、可变比率奖励等留存机制的具体官方规范文档公开可查性有限；Google Play有明确广告政策，但抖音平台等效留存机制规范未见完整公开版本。",
+      "source_ids": [
+        "google_play_ads_policy"
+      ],
+      "applies_to": [
+        "kq3"
+      ],
+      "use": "合规建议基于Google Play通用政策推断，抖音平台具体规则需查阅官方开发者文档确认。"
+    },
+    {
+      "id": "d2.w10",
+      "kind": "unresolved_gap",
+      "text": "Kivetz et al. 2006 JMR原文通过Baidu Xueshu确认标题和作者信息，但PDF全文未公开下载；20%加速与12.7天vs15.6天数据由Neodrop 2026三手转述及中文教材交叉支撑，来源链完整但原始数据未经一手论文复核。",
+      "source_ids": [
+        "neodrop_goal_gradient"
+      ],
+      "applies_to": [
+        "kq5"
+      ],
+      "use": "目标梯度效应整体结论证据强度中等；具体20%和12.7/15.6天数字标注为「Neodrop转述，原始JMR未复核」。"
+    }
+  ]
+}

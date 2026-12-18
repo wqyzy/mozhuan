@@ -1,0 +1,958 @@
+{
+  "schemaVersion": 1,
+  "batch": "B11",
+  "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B11-batch-sheet.png",
+  "sourceSha256": "041564c4f5734c21f1b8411b9303e13383630937f13e90ac63ef13177555ded3",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "canvasPx": 128,
+  "contentTargetPx": 96,
+  "paperColor": [
+    254,
+    244,
+    232
+  ],
+  "backgroundRemoval": "edge flood fill (4-neighbour, tolerance 48, paper color = sheet mode color)",
+  "cleaning": "8-connected components; drop area<64px; drop rounded-corner card-border blocks (touch side and top/bottom edge, <= 64px); drop thin (short side<=16px) edge/spanning fragments; near-paper white highlights on glossy objects are kept (no hole clearing)",
+  "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px square canvas",
+  "cardColumns": [
+    [
+      43,
+      479
+    ],
+    [
+      530,
+      969
+    ],
+    [
+      1022,
+      1469
+    ],
+    [
+      1521,
+      1960
+    ],
+    [
+      2013,
+      2448
+    ]
+  ],
+  "cardRows": [
+    [
+      60,
+      805
+    ],
+    [
+      854,
+      1635
+    ]
+  ],
+  "mappingNote": "5x2 card grid; sourceBox is the card interior (3px inside the border line). B11 cell 9 splits into ember group/core/sparks by connected components; cell 10 splits into tongs group/left/right.",
+  "mappingCalibration": "Visible object is authoritative over prompt labels; composites split only where separately useful.",
+  "logicalAssets": 14,
+  "assets": [
+    {
+      "id": "v05.card.tiantan",
+      "batch": "B11",
+      "slug": "card-coal",
+      "label": "添炭卡",
+      "shape": "wide",
+      "fallback": "card_tiantan",
+      "sourceCell": 1,
+      "derivation": "B11 cell 1 visible object",
+      "suggestedIntegration": "改炉卡选择/订单构筑页",
+      "knownGap": "可见焦炭与添炭动作，校准为添炭卡。",
+      "sourceBox": [
+        43,
+        60,
+        479,
+        805
+      ],
+      "contentSize": [
+        364,
+        591
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ]
+    },
+    {
+      "id": "v05.card.huanshui",
+      "batch": "B11",
+      "slug": "card-water",
+      "label": "换水卡",
+      "shape": "wide",
+      "fallback": "card_huanshui",
+      "sourceCell": 2,
+      "derivation": "B11 cell 2 visible object",
+      "suggestedIntegration": "改炉卡选择/订单构筑页",
+      "knownGap": "可见循环水纹，校准为换水卡。",
+      "sourceBox": [
+        530,
+        60,
+        969,
+        805
+      ],
+      "contentSize": [
+        365,
+        622
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
+      ]
+    },
+    {
+      "id": "v05.card.fenglu",
+      "batch": "B11",
+      "slug": "card-seal",
+      "label": "封炉卡",
+      "shape": "wide",
+      "fallback": "card_fenglu",
+      "sourceCell": 3,
+      "derivation": "B11 cell 3 visible object",
+      "suggestedIntegration": "改炉卡选择/订单构筑页",
+      "knownGap": "可见炉门，校准为封炉卡。",
+      "sourceBox": [
+        1022,
+        60,
+        1469,
+        805
+      ],
+      "contentSize": [
+        388,
+        627
+      ],
+      "canvasAlphaBox": [
+        34,
+        16,
+        59,
+        96
+      ]
+    },
+    {
+      "id": "v05.card.qingbangshou",
+      "batch": "B11",
+      "slug": "card-helper",
+      "label": "请帮手卡",
+      "shape": "wide",
+      "fallback": "card_qingbangshou",
+      "sourceCell": 4,
+      "derivation": "B11 cell 4 visible object",
+      "suggestedIntegration": "改炉卡选择/订单构筑页",
+      "knownGap": "可见人物盾牌，校准为请帮手卡。",
+      "sourceBox": [
+        1521,
+        60,
+        1960,
+        805
+      ],
+      "contentSize": [
+        365,
+        622
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
+      ]
+    },
+    {
+      "id": "v05.drop.multi",
+      "batch": "B11",
+      "slug": "drop-multiball",
+      "label": "多球落物组",
+      "shape": "square",
+      "fallback": "drop_spark",
+      "sourceCell": 5,
+      "derivation": "B11 cell 5 visible object",
+      "suggestedIntegration": "战斗落物生成/图鉴说明",
+      "knownGap": "整组保留多球语义；不把组内小球误当独立掉落。",
+      "sourceBox": [
+        2013,
+        60,
+        2448,
+        805
+      ],
+      "contentSize": [
+        285,
+        617
+      ],
+      "canvasAlphaBox": [
+        42,
+        16,
+        44,
+        96
+      ]
+    },
+    {
+      "id": "v05.drop.slow",
+      "batch": "B11",
+      "slug": "drop-delay",
+      "label": "缓时落物（钟形样张）",
+      "shape": "square",
+      "fallback": "drop_water",
+      "sourceCell": 6,
+      "derivation": "B11 cell 6 visible object",
+      "suggestedIntegration": "战斗缓时落物",
+      "knownGap": "样张为钟与火球，未见时钟；按可见对象记录，语义仍需补材确认。",
+      "sourceBox": [
+        43,
+        854,
+        479,
+        1635
+      ],
+      "contentSize": [
+        288,
+        588
+      ],
+      "canvasAlphaBox": [
+        40,
+        16,
+        47,
+        96
+      ]
+    },
+    {
+      "id": "v05.drop.shield",
+      "batch": "B11",
+      "slug": "drop-shield",
+      "label": "护盾落物",
+      "shape": "square",
+      "fallback": "drop_tongs",
+      "sourceCell": 7,
+      "derivation": "B11 cell 7 visible object",
+      "suggestedIntegration": "战斗护盾落物",
+      "knownGap": "可见球体防护罩，校准为护盾落物。",
+      "sourceBox": [
+        530,
+        854,
+        969,
+        1635
+      ],
+      "contentSize": [
+        393,
+        601
+      ],
+      "canvasAlphaBox": [
+        32,
+        16,
+        63,
+        96
+      ]
+    },
+    {
+      "id": "v05.drop.wide",
+      "batch": "B11",
+      "slug": "drop-wide",
+      "label": "宽板落物（木箱样张）",
+      "shape": "square",
+      "fallback": "drop_charcoal",
+      "sourceCell": 8,
+      "derivation": "B11 cell 8 visible object",
+      "suggestedIntegration": "战斗宽板落物",
+      "knownGap": "样张为木箱，不是宽挡板；禁止把木箱冒充宽板，接入前需补材。",
+      "sourceBox": [
+        1022,
+        854,
+        1469,
+        1635
+      ],
+      "contentSize": [
+        387,
+        599
+      ],
+      "canvasAlphaBox": [
+        33,
+        16,
+        62,
+        96
+      ]
+    },
+    {
+      "id": "v05.item.ember.group",
+      "batch": "B11",
+      "slug": "item-ember-group",
+      "label": "余火球道具组",
+      "shape": "square",
+      "fallback": "ball_ember",
+      "sourceCell": 9,
+      "derivation": "B11 cell 9 visible object",
+      "suggestedIntegration": "宝箱装备/道具组展示",
+      "knownGap": "火球与环绕火星的完整组合。",
+      "sourceBox": [
+        1521,
+        854,
+        1960,
+        1635
+      ],
+      "contentSize": [
+        404,
+        523
+      ],
+      "canvasAlphaBox": [
+        27,
+        16,
+        74,
+        96
+      ]
+    },
+    {
+      "id": "v05.item.ember.core",
+      "batch": "B11",
+      "slug": "item-ember-core",
+      "label": "余火球道具核心",
+      "shape": "square",
+      "fallback": "ball_ember",
+      "sourceCell": 9,
+      "derivation": "B11 cell 9 visible object; largest connected component",
+      "suggestedIntegration": "宝箱装备单件展示",
+      "knownGap": "从第9格按最大连通对象拆出火球核心。",
+      "sourceBox": [
+        1521,
+        854,
+        1960,
+        1635
+      ],
+      "contentSize": [
+        386,
+        505
+      ],
+      "canvasAlphaBox": [
+        27,
+        16,
+        73,
+        96
+      ]
+    },
+    {
+      "id": "v05.item.ember.sparks",
+      "batch": "B11",
+      "slug": "item-ember-sparks",
+      "label": "余火球环绕火星",
+      "shape": "square",
+      "fallback": "particle_spark",
+      "sourceCell": 9,
+      "derivation": "B11 cell 9 visible object; all components except ember core",
+      "suggestedIntegration": "装备特效/战斗粒子",
+      "knownGap": "第9格去除核心后的环绕火星，保留相对位置。",
+      "sourceBox": [
+        1521,
+        854,
+        1960,
+        1635
+      ],
+      "contentSize": [
+        404,
+        169
+      ],
+      "canvasAlphaBox": [
+        16,
+        44,
+        96,
+        40
+      ]
+    },
+    {
+      "id": "v05.item.tongs.group",
+      "batch": "B11",
+      "slug": "item-tongs-group",
+      "label": "老火钳道具组",
+      "shape": "square",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 10,
+      "derivation": "B11 cell 10 visible object",
+      "suggestedIntegration": "宝箱装备/道具组展示",
+      "knownGap": "左右火钳的完整组合。",
+      "sourceBox": [
+        2013,
+        854,
+        2448,
+        1635
+      ],
+      "contentSize": [
+        371,
+        636
+      ],
+      "canvasAlphaBox": [
+        36,
+        16,
+        56,
+        96
+      ]
+    },
+    {
+      "id": "v05.item.tongs.left",
+      "batch": "B11",
+      "slug": "item-tongs-left",
+      "label": "老火钳左钳",
+      "shape": "square",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 10,
+      "derivation": "B11 cell 10 visible object; left/right connected tong",
+      "suggestedIntegration": "装备单件/拖尾研究",
+      "knownGap": "从第10格按横向连通对象拆出左钳。",
+      "sourceBox": [
+        2013,
+        854,
+        2448,
+        1635
+      ],
+      "contentSize": [
+        210,
+        611
+      ],
+      "canvasAlphaBox": [
+        47,
+        16,
+        33,
+        96
+      ]
+    },
+    {
+      "id": "v05.item.tongs.right",
+      "batch": "B11",
+      "slug": "item-tongs-right",
+      "label": "老火钳右钳",
+      "shape": "square",
+      "fallback": "paddle_old_tongs",
+      "sourceCell": 10,
+      "derivation": "B11 cell 10 visible object; left/right connected tong",
+      "suggestedIntegration": "装备单件/拖尾研究",
+      "knownGap": "从第10格按横向连通对象拆出右钳。",
+      "sourceBox": [
+        2013,
+        854,
+        2448,
+        1635
+      ],
+      "contentSize": [
+        273,
+        617
+      ],
+      "canvasAlphaBox": [
+        43,
+        16,
+        42,
+        96
+      ]
+    }
+  ],
+  "files": [
+    {
+      "id": "v05.card.tiantan",
+      "batch": "B11",
+      "slug": "card-coal",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-coal-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-coal-32.png",
+      "bytes": 936,
+      "sha256": "3e838338c5bc4f67cbf0fd81ccf3d3f33ee6b786962cd4956f050b19c87eba76"
+    },
+    {
+      "id": "v05.card.tiantan",
+      "batch": "B11",
+      "slug": "card-coal",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-coal-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-coal-64.png",
+      "bytes": 2338,
+      "sha256": "37ea33f30479fe9deb6a46f6bdec0dda2084cd0b4d79a699a2b2b5c9266c72f4"
+    },
+    {
+      "id": "v05.card.tiantan",
+      "batch": "B11",
+      "slug": "card-coal",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-coal-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-coal-128.png",
+      "bytes": 5865,
+      "sha256": "5a5c92fb0ac7e1ecb8b9f5b5a748c6da0895b8ee927060176a90a3915f5f882d"
+    },
+    {
+      "id": "v05.card.huanshui",
+      "batch": "B11",
+      "slug": "card-water",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-water-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-water-32.png",
+      "bytes": 992,
+      "sha256": "f398143d5b4ce51cbef7eb88ce581e75326d2529958305e795d481589fa36b08"
+    },
+    {
+      "id": "v05.card.huanshui",
+      "batch": "B11",
+      "slug": "card-water",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-water-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-water-64.png",
+      "bytes": 2839,
+      "sha256": "6551d91ee0160a091b019a6a7c49bd47a3e19672bd80488d43591abfb503b516"
+    },
+    {
+      "id": "v05.card.huanshui",
+      "batch": "B11",
+      "slug": "card-water",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-water-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-water-128.png",
+      "bytes": 7555,
+      "sha256": "0b7b77886912e97c1b19990c642b008787a87473cdcb4f40f588f0d8def27fc1"
+    },
+    {
+      "id": "v05.card.fenglu",
+      "batch": "B11",
+      "slug": "card-seal",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-seal-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-seal-32.png",
+      "bytes": 868,
+      "sha256": "287c9e70de6dce41a790d895382ff5f16aab69e718d5ff479992b10fa6c374ba"
+    },
+    {
+      "id": "v05.card.fenglu",
+      "batch": "B11",
+      "slug": "card-seal",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-seal-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-seal-64.png",
+      "bytes": 2392,
+      "sha256": "665c8e13b5f760111d87adbfe88d1791a49aebed75378c02f618fefe4a8ddc30"
+    },
+    {
+      "id": "v05.card.fenglu",
+      "batch": "B11",
+      "slug": "card-seal",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-seal-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-seal-128.png",
+      "bytes": 6039,
+      "sha256": "73bca877a7c263318783a9e6fa069dcd6a5c65ecafbf535934cad94e2d64c382"
+    },
+    {
+      "id": "v05.card.qingbangshou",
+      "batch": "B11",
+      "slug": "card-helper",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-helper-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-helper-32.png",
+      "bytes": 870,
+      "sha256": "6388ee82279e467c1b997cb45d9dcac5a1cbf44b2436c09b2096b6df9212d67f"
+    },
+    {
+      "id": "v05.card.qingbangshou",
+      "batch": "B11",
+      "slug": "card-helper",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-helper-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-helper-64.png",
+      "bytes": 2377,
+      "sha256": "ef54c0c2704e1ffa0f939824dcfa44e4fe4e24cd289f0db8557198c42175e7a9"
+    },
+    {
+      "id": "v05.card.qingbangshou",
+      "batch": "B11",
+      "slug": "card-helper",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\card-helper-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\card-helper-128.png",
+      "bytes": 5938,
+      "sha256": "80cb3638d5a15559b53e1d91e7b22a14c11a3dd89f4f449c2f210ca9f2839c67"
+    },
+    {
+      "id": "v05.drop.multi",
+      "batch": "B11",
+      "slug": "drop-multiball",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-multiball-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-multiball-32.png",
+      "bytes": 681,
+      "sha256": "cdc0473b1d2c7ffb30a96fa546d8621a82dc216c5b3e504b6969b444375df610"
+    },
+    {
+      "id": "v05.drop.multi",
+      "batch": "B11",
+      "slug": "drop-multiball",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-multiball-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-multiball-64.png",
+      "bytes": 1855,
+      "sha256": "917aadab48244da8ddd4718438b04289119ba060410e766c8f644a8487f3bd59"
+    },
+    {
+      "id": "v05.drop.multi",
+      "batch": "B11",
+      "slug": "drop-multiball",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-multiball-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-multiball-128.png",
+      "bytes": 4896,
+      "sha256": "41391524b01a3c6ef88ced908431706bdc38c79e7b60ac05ec9451aada2a0262"
+    },
+    {
+      "id": "v05.drop.slow",
+      "batch": "B11",
+      "slug": "drop-delay",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-delay-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-delay-32.png",
+      "bytes": 651,
+      "sha256": "98f9bad2e520615fddf692fae1093f1515f5e3d7f5e40f67fbd5984ed700af62"
+    },
+    {
+      "id": "v05.drop.slow",
+      "batch": "B11",
+      "slug": "drop-delay",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-delay-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-delay-64.png",
+      "bytes": 1698,
+      "sha256": "ee9f42b6dcad107df240fec903a6e7edfad3191613ac520c06586c929659f84f"
+    },
+    {
+      "id": "v05.drop.slow",
+      "batch": "B11",
+      "slug": "drop-delay",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-delay-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-delay-128.png",
+      "bytes": 4319,
+      "sha256": "8d547195344d23a157420a766056d8d6f11543d4507dfc0f01d05e28338af8ba"
+    },
+    {
+      "id": "v05.drop.shield",
+      "batch": "B11",
+      "slug": "drop-shield",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-shield-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-shield-32.png",
+      "bytes": 869,
+      "sha256": "280fda9c326cd174951247d3b2a4679c6f2de631319b6b71da4b89317b69b4b5"
+    },
+    {
+      "id": "v05.drop.shield",
+      "batch": "B11",
+      "slug": "drop-shield",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-shield-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-shield-64.png",
+      "bytes": 2523,
+      "sha256": "9e33225ab8c98764aea5df3a6267b15328030796436b45a041c4f28a364445fc"
+    },
+    {
+      "id": "v05.drop.shield",
+      "batch": "B11",
+      "slug": "drop-shield",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-shield-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-shield-128.png",
+      "bytes": 6480,
+      "sha256": "a698edfc11aa6d82e0f6003d0d2c274bb62cb7a78f1c0f679bebc32e53bb2be9"
+    },
+    {
+      "id": "v05.drop.wide",
+      "batch": "B11",
+      "slug": "drop-wide",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-wide-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-wide-32.png",
+      "bytes": 848,
+      "sha256": "c12e3a8d678227d469982b4c27681656148128c5eb2c82cf9af036e7cfa37440"
+    },
+    {
+      "id": "v05.drop.wide",
+      "batch": "B11",
+      "slug": "drop-wide",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-wide-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-wide-64.png",
+      "bytes": 2123,
+      "sha256": "a439311f5900dbfc15fb584610d2dcb88d4962ff04bf2679e28fe7dc9ab61cf1"
+    },
+    {
+      "id": "v05.drop.wide",
+      "batch": "B11",
+      "slug": "drop-wide",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\drop-wide-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\drop-wide-128.png",
+      "bytes": 5359,
+      "sha256": "42a0cc44c030bc685b01367528a1a3f16782419a2cebf82b4b43b40da48b90d7"
+    },
+    {
+      "id": "v05.item.ember.group",
+      "batch": "B11",
+      "slug": "item-ember-group",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-group-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-group-32.png",
+      "bytes": 929,
+      "sha256": "e63ca0fda92380590100ace06c46765c8d9239dc0a18c3c352479f39b58dc7dc"
+    },
+    {
+      "id": "v05.item.ember.group",
+      "batch": "B11",
+      "slug": "item-ember-group",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-group-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-group-64.png",
+      "bytes": 2624,
+      "sha256": "56fd3cdea08533be3fb42a30c8297879f1723f6081d705d91f65427155aef33c"
+    },
+    {
+      "id": "v05.item.ember.group",
+      "batch": "B11",
+      "slug": "item-ember-group",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-group-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-group-128.png",
+      "bytes": 6576,
+      "sha256": "1b73903e3f2c56531903f32d185f26d90d3f2ee16de805abf8f9d95342b200b0"
+    },
+    {
+      "id": "v05.item.ember.core",
+      "batch": "B11",
+      "slug": "item-ember-core",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-core-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-core-32.png",
+      "bytes": 806,
+      "sha256": "91bc880881a040ebe5be518b2de1fb5d255f9cd5052b5c494eb1ed09208ac886"
+    },
+    {
+      "id": "v05.item.ember.core",
+      "batch": "B11",
+      "slug": "item-ember-core",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-core-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-core-64.png",
+      "bytes": 2303,
+      "sha256": "d94e5f6660d90cebbf253a5f29df00dbb6c2cbe4cc8c04e272438a6b04db2376"
+    },
+    {
+      "id": "v05.item.ember.core",
+      "batch": "B11",
+      "slug": "item-ember-core",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-core-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-core-128.png",
+      "bytes": 5605,
+      "sha256": "acb3507dfa6868a339c638760a99c1f9b7d19c659f031dba2a79888157181056"
+    },
+    {
+      "id": "v05.item.ember.sparks",
+      "batch": "B11",
+      "slug": "item-ember-sparks",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-sparks-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-sparks-32.png",
+      "bytes": 300,
+      "sha256": "4f4daf68bb90c9d27c700c870ed43481ac0c8762946395b3bcbba019d198a998"
+    },
+    {
+      "id": "v05.item.ember.sparks",
+      "batch": "B11",
+      "slug": "item-ember-sparks",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-sparks-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-sparks-64.png",
+      "bytes": 869,
+      "sha256": "cf5fe8856af1780988ff5c1ed559399fb211ce24260eedab736e76b6cff66c9e"
+    },
+    {
+      "id": "v05.item.ember.sparks",
+      "batch": "B11",
+      "slug": "item-ember-sparks",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-ember-sparks-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-ember-sparks-128.png",
+      "bytes": 2075,
+      "sha256": "7cdea66696befa722c781f385737f7efb427286f6878958ebcf360b20f3e953e"
+    },
+    {
+      "id": "v05.item.tongs.group",
+      "batch": "B11",
+      "slug": "item-tongs-group",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-group-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-group-32.png",
+      "bytes": 637,
+      "sha256": "04db3832ed0502997dd60cfe5c5954b0cc0d691b91a8f819b4afb9ba554b361d"
+    },
+    {
+      "id": "v05.item.tongs.group",
+      "batch": "B11",
+      "slug": "item-tongs-group",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-group-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-group-64.png",
+      "bytes": 1688,
+      "sha256": "ca36e63a49a6c6e92db2c41c8e6838b48e3761cce03ddb89a5a2b5cd5811a9e4"
+    },
+    {
+      "id": "v05.item.tongs.group",
+      "batch": "B11",
+      "slug": "item-tongs-group",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-group-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-group-128.png",
+      "bytes": 4356,
+      "sha256": "da45dbdc65734dd5069b309dd3e230d405f2fb02b9d7e5701ca28705d95ab16b"
+    },
+    {
+      "id": "v05.item.tongs.left",
+      "batch": "B11",
+      "slug": "item-tongs-left",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-left-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-left-32.png",
+      "bytes": 352,
+      "sha256": "6e66f3796a0abb7fd24207e0bebb76ae6b0d10739dcceaaf5552f44b6a83c6ed"
+    },
+    {
+      "id": "v05.item.tongs.left",
+      "batch": "B11",
+      "slug": "item-tongs-left",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-left-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-left-64.png",
+      "bytes": 942,
+      "sha256": "3197362bd42cd04a9f73c9879705263da90168caf7062888842854fe5823dfe1"
+    },
+    {
+      "id": "v05.item.tongs.left",
+      "batch": "B11",
+      "slug": "item-tongs-left",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-left-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-left-128.png",
+      "bytes": 2278,
+      "sha256": "f6a544d371dd66d34d3bb72a9292ddb944c822af3eebddf672784dab4d1e1e60"
+    },
+    {
+      "id": "v05.item.tongs.right",
+      "batch": "B11",
+      "slug": "item-tongs-right",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-right-32.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-right-32.png",
+      "bytes": 400,
+      "sha256": "63abe8c50665bbcdc7f1caff8d6cbc9f65c2a37152cf61e1d2136662ed3cf080"
+    },
+    {
+      "id": "v05.item.tongs.right",
+      "batch": "B11",
+      "slug": "item-tongs-right",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-right-64.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-right-64.png",
+      "bytes": 1072,
+      "sha256": "f5377c13314ddd70a6fc25e8602df816ab70a54463225403d3e5c635f7cd5da6"
+    },
+    {
+      "id": "v05.item.tongs.right",
+      "batch": "B11",
+      "slug": "item-tongs-right",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b11\\item-tongs-right-128.png",
+      "game": "game\\assets\\v05\\formal\\b11\\item-tongs-right-128.png",
+      "bytes": 2552,
+      "sha256": "d9a71f4621b42c4f81762459652d083275ba182bfb19a5aaa4be058162a8fea5"
+    }
+  ]
+}

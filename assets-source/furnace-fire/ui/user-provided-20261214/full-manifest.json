@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-14",
+  "source": "用户提供",
+  "packs": {
+    "homepage-v3": "C:/Users/yzywq/Downloads/首页大页/luhuo_pixel_ui_pack_v3",
+    "order-original": "C:/Users/yzywq/Downloads/订单小页/luhuo_pixel_ui_pack"
+  },
+  "runtimeAssets": [
+    {
+      "id": "v05.ui.user.homepage-v3.button.primary",
+      "pack": "homepage-v3",
+      "image": "button-primary-normal.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "normal",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "261dc7a868cce276c53637e79283a33166cd7202b3a0c84e9d7f775730b8348f",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.button.primary.pressed",
+      "pack": "homepage-v3",
+      "image": "button-primary-pressed.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "pressed",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "e2b087a51bd3f4866f11f15e60156d63fc1b68f1786c6abb08cea2e0ad1e65dc",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.button.primary.disabled",
+      "pack": "homepage-v3",
+      "image": "button-primary-disabled.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "disabled",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "57458b71789586be6904a7c0a826d9acf3b69c1484d28f66496350bfc5f1c0ed",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-primary-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.button.secondary",
+      "pack": "homepage-v3",
+      "image": "button-secondary-normal.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "normal",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "037b3a2ffccec6ffefa90d561532a9d4e59d7f6fb365be44f64314082a3bb003",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.button.secondary.pressed",
+      "pack": "homepage-v3",
+      "image": "button-secondary-pressed.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "pressed",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "549acfc80aa104b0f4a0eb3d3fdb1d2e2aacc9de3c9bb06242a825b04a89a341",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.button.secondary.disabled",
+      "pack": "homepage-v3",
+      "image": "button-secondary-disabled.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "button",
+      "state": "disabled",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "cdf53f8004e7859073c06bc6c58354fbc1efccf35903bf2348b8f7cb450e4e95",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/button-secondary-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.panel.dialog",
+      "pack": "homepage-v3",
+      "image": "panel-dialog-normal.png",
+      "width": 704,
+      "height": 232,
+      "insets": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "group": "panel",
+      "state": "normal",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "e1d01fe086af0f2ead3328981d8b578910ba499f5af4e73352def0a572cc7ea5",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/panel-dialog-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/panel-dialog-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.panel.compact",
+      "pack": "homepage-v3",
+      "image": "panel-compact-normal.png",
+      "width": 352,
+      "height": 116,
+      "insets": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "group": "panel",
+      "state": "normal",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "cf4b3ffd3e6726129bd4cd0bdf874000e3ac371a94f3c4da867e7736b6acb919",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/panel-compact-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/panel-compact-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.ticket.normal",
+      "pack": "homepage-v3",
+      "image": "ticket-normal.png",
+      "width": 352,
+      "height": 116,
+      "insets": [
+        32,
+        24,
+        32,
+        24
+      ],
+      "group": "ticket",
+      "state": "normal",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "cf4b3ffd3e6726129bd4cd0bdf874000e3ac371a94f3c4da867e7736b6acb919",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/ticket-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/ticket-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.ticket.selected",
+      "pack": "homepage-v3",
+      "image": "ticket-selected.png",
+      "width": 352,
+      "height": 116,
+      "insets": [
+        32,
+        24,
+        32,
+        24
+      ],
+      "group": "ticket",
+      "state": "selected",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "c5cf99785c3dd0dc58968d802c6ec6d88e9360147b72af8609587130f225517e",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/ticket-selected.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/ticket-selected.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.ticket.locked",
+      "pack": "homepage-v3",
+      "image": "ticket-locked.png",
+      "width": 352,
+      "height": 116,
+      "insets": [
+        32,
+        24,
+        32,
+        24
+      ],
+      "group": "ticket",
+      "state": "locked",
+      "source": "homepage-v3/assets/dialog_box_v3.png",
+      "sourceSha256": "6db98ce94a0c7051c045e7663eed31bf635ea330f900f1212b62966519b1896d",
+      "runtimeSha256": "a34e650dbee4ac3d59496b607647a68f71483414c158cdcfba9350fab2bd5feb",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/ticket-locked.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/ticket-locked.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.homepage-v3.plaque",
+      "pack": "homepage-v3",
+      "image": "plaque-normal.png",
+      "width": 376,
+      "height": 120,
+      "insets": [
+        44,
+        40,
+        44,
+        40
+      ],
+      "group": "plaque",
+      "state": "normal",
+      "source": "homepage-v3/assets/button_panel_v3.png",
+      "sourceSha256": "9148dc94635888cf249d06de72e2ae33c2816d0f21ddc435ccc70e38c48b8e92",
+      "runtimeSha256": "261dc7a868cce276c53637e79283a33166cd7202b3a0c84e9d7f775730b8348f",
+      "runtimePath": "game/assets/v05/ui/user-full/homepage-v3/plaque-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/homepage-v3/plaque-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.primary",
+      "pack": "order-original",
+      "image": "button-primary-normal.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "normal",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "5a1797a72fff1a8a01a470a079fde9e9da232f7da4a5707444fc1bfff7a16f61",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-primary-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-primary-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.primary.pressed",
+      "pack": "order-original",
+      "image": "button-primary-pressed.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "pressed",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "cc2716afae264a71c099a6cf8865200b19526e4ea72b61a0b0defff2519906a4",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-primary-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-primary-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.primary.disabled",
+      "pack": "order-original",
+      "image": "button-primary-disabled.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "disabled",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "b80348d55b51becfb13c67858a7611b38911def540dcdbd428b5f4928db23dee",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-primary-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-primary-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.secondary",
+      "pack": "order-original",
+      "image": "button-secondary-normal.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "normal",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "afeefcca2d239cabc7bfa7354daf090fc5b6685bb2e19b2760d03fabdb6e03e3",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-secondary-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-secondary-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.secondary.pressed",
+      "pack": "order-original",
+      "image": "button-secondary-pressed.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "pressed",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "af2b15a28aa1678cbbc241057fa6bbe02cdc3594a624269c6e53d76c056cf782",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-secondary-pressed.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-secondary-pressed.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.button.secondary.disabled",
+      "pack": "order-original",
+      "image": "button-secondary-disabled.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "button",
+      "state": "disabled",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "b739a4c604a03c4b4d8818c4f87faa12239cfc85074159c089744e946b1e0e0d",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/button-secondary-disabled.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/button-secondary-disabled.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.panel.dialog",
+      "pack": "order-original",
+      "image": "panel-dialog-normal.png",
+      "width": 416,
+      "height": 152,
+      "insets": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "group": "panel",
+      "state": "normal",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "107284cbef877c0f627c21a51beabebe34f8cb58b290c3610a451a68d36a7ee3",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/panel-dialog-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/panel-dialog-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.panel.compact",
+      "pack": "order-original",
+      "image": "panel-compact-normal.png",
+      "width": 208,
+      "height": 76,
+      "insets": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "group": "panel",
+      "state": "normal",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "e2d7c253178e13557c8160e64cfe447dd5a54c9ef808c18b922d1af9097a30df",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/panel-compact-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/panel-compact-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.ticket.normal",
+      "pack": "order-original",
+      "image": "ticket-normal.png",
+      "width": 208,
+      "height": 76,
+      "insets": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "group": "ticket",
+      "state": "normal",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "e2d7c253178e13557c8160e64cfe447dd5a54c9ef808c18b922d1af9097a30df",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/ticket-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/ticket-normal.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.ticket.selected",
+      "pack": "order-original",
+      "image": "ticket-selected.png",
+      "width": 208,
+      "height": 76,
+      "insets": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "group": "ticket",
+      "state": "selected",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "70ff9f377ad391d12b519020b93c452709400135b8b309df696103633f6c48fd",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/ticket-selected.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/ticket-selected.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.ticket.locked",
+      "pack": "order-original",
+      "image": "ticket-locked.png",
+      "width": 208,
+      "height": 76,
+      "insets": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "group": "ticket",
+      "state": "locked",
+      "source": "order-original/assets/dialog_box_trimmed.png",
+      "sourceSha256": "f8aa7f5a99f95ba0bb6d607e6a4f259466e34d0262d33598a35d79530cf15852",
+      "runtimeSha256": "40daeb6ac105940f674334a701c787a97e376893a517d4a8e61a7f8567756f21",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/ticket-locked.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/ticket-locked.nine-patch.json"
+    },
+    {
+      "id": "v05.ui.user.order-original.plaque",
+      "pack": "order-original",
+      "image": "plaque-normal.png",
+      "width": 272,
+      "height": 60,
+      "insets": [
+        24,
+        20,
+        24,
+        20
+      ],
+      "group": "plaque",
+      "state": "normal",
+      "source": "order-original/assets/button_panel_trimmed.png",
+      "sourceSha256": "34e5556c8dd742fa6421e71c6c9aa7c57ebb71919ed513ac6b53b7cfd3ca6a92",
+      "runtimeSha256": "5a1797a72fff1a8a01a470a079fde9e9da232f7da4a5707444fc1bfff7a16f61",
+      "runtimePath": "game/assets/v05/ui/user-full/order-original/plaque-normal.png",
+      "sidecarPath": "game/assets/v05/ui/user-full/order-original/plaque-normal.nine-patch.json"
+    }
+  ],
+  "notes": [
+    "主/次按钮正常态来自用户素材；按压、禁用、次按钮与票券状态为确定性派生。",
+    "订单小页延续两页试接入的可见区裁切与最近邻像素归一化。",
+    "紧凑面板为对话框母版 50% 最近邻缩放，票券与木匾从对应母版派生。"
+  ]
+}

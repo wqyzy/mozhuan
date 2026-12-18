@@ -1,0 +1,562 @@
+{
+  "generatedAt": "2026-12-16T04:45:53.539Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "results": [
+    {
+      "name": "首页显示玩法说明入口",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "玩法说明与主按钮同高并排",
+      "pass": true,
+      "actual": [
+        192,
+        -314,
+        176,
+        96
+      ],
+      "expected": [
+        192,
+        -314,
+        176,
+        96
+      ]
+    },
+    {
+      "name": "主按钮保留足够宽度",
+      "pass": true,
+      "actual": [
+        -96,
+        368
+      ],
+      "expected": [
+        -96,
+        368
+      ]
+    },
+    {
+      "name": "两个按钮之间保留间距",
+      "pass": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "name": "真实点击进入玩法说明",
+      "pass": true,
+      "actual": "Guide",
+      "expected": "Guide"
+    },
+    {
+      "name": "玩法说明保留核心规则",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "玩法说明有返回按钮",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "真实点击知道了返回首页",
+      "pass": true,
+      "actual": "SceneHub",
+      "expected": "SceneHub"
+    },
+    {
+      "name": "铺子页已删除声音与震动",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "图鉴在铺子底部",
+      "pass": true,
+      "actual": [
+        0,
+        -350,
+        460,
+        96
+      ],
+      "expected": [
+        0,
+        -350,
+        460,
+        96
+      ]
+    },
+    {
+      "name": "继续接单位于图鉴下方",
+      "pass": true,
+      "actual": [
+        0,
+        -450,
+        460,
+        96
+      ],
+      "expected": [
+        0,
+        -450,
+        460,
+        96
+      ]
+    },
+    {
+      "name": "炉具框上移",
+      "pass": true,
+      "actual": [
+        0,
+        20
+      ],
+      "expected": [
+        0,
+        20
+      ]
+    },
+    {
+      "name": "四行炉具完整收在框内",
+      "pass": true,
+      "actual": [
+        150,
+        50,
+        -50,
+        -150
+      ],
+      "expected": [
+        150,
+        50,
+        -50,
+        -150
+      ]
+    },
+    {
+      "name": "炉具行与框保留间距",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "古寺使用单独上移取景",
+      "pass": true,
+      "actual": 152,
+      "expected": 152
+    },
+    {
+      "name": "古寺图框尺寸不变",
+      "pass": true,
+      "actual": [
+        520,
+        480
+      ],
+      "expected": [
+        520,
+        480
+      ]
+    },
+    {
+      "name": "其他场景取景不变",
+      "pass": true,
+      "actual": 180,
+      "expected": 180
+    }
+  ],
+  "allPass": true,
+  "home": {
+    "screen": "SceneHub",
+    "buttons": [
+      {
+        "label": "查看场景订单",
+        "x": -96,
+        "y": -314,
+        "width": 368,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "玩法说明",
+        "x": 192,
+        "y": -314,
+        "width": 176,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "炉具铺",
+        "x": -165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "场景宝箱",
+        "x": 165,
+        "y": -418,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "图鉴",
+        "x": -165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      },
+      {
+        "label": "设置",
+        "x": 165,
+        "y": -526,
+        "width": 306,
+        "height": 96,
+        "style": "compact"
+      }
+    ],
+    "panels": [
+      {
+        "x": -190,
+        "y": 548,
+        "width": 256,
+        "height": 68
+      },
+      {
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480
+      },
+      {
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480
+      },
+      {
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480
+      },
+      {
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480
+      },
+      {
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480
+      }
+    ],
+    "cards": [
+      {
+        "id": "lantern-street",
+        "x": 0,
+        "y": 0,
+        "sprites": [
+          {
+            "name": "asset:v05.bg.scene.lantern-street.night",
+            "x": 0,
+            "y": 60,
+            "width": 520,
+            "height": 480,
+            "rect": {
+              "x": 0,
+              "y": 180,
+              "width": 720,
+              "height": 665
+            }
+          }
+        ]
+      },
+      {
+        "id": "ancient-temple",
+        "x": 1100,
+        "y": 0,
+        "sprites": [
+          {
+            "name": "asset:v05.bg.scene.ancient-temple",
+            "x": 0,
+            "y": 60,
+            "width": 520,
+            "height": 480,
+            "rect": {
+              "x": 0,
+              "y": 152,
+              "width": 720,
+              "height": 665
+            }
+          }
+        ]
+      },
+      {
+        "id": "farmstead",
+        "x": 2200,
+        "y": 0,
+        "sprites": [
+          {
+            "name": "asset:v05.bg.scene.farmstead",
+            "x": 0,
+            "y": 60,
+            "width": 520,
+            "height": 480,
+            "rect": {
+              "x": 0,
+              "y": 180,
+              "width": 720,
+              "height": 665
+            }
+          }
+        ]
+      },
+      {
+        "id": "embroidery-workshop",
+        "x": 3300,
+        "y": 0,
+        "sprites": [
+          {
+            "name": "asset:v05.bg.scene.embroidery-workshop",
+            "x": 0,
+            "y": 60,
+            "width": 520,
+            "height": 480,
+            "rect": {
+              "x": 0,
+              "y": 180,
+              "width": 720,
+              "height": 665
+            }
+          }
+        ]
+      },
+      {
+        "id": "ferry-crossing",
+        "x": 4400,
+        "y": 0,
+        "sprites": [
+          {
+            "name": "asset:v05.bg.scene.ferry-crossing",
+            "x": 0,
+            "y": 60,
+            "width": 520,
+            "height": 480,
+            "rect": {
+              "x": 0,
+              "y": 180,
+              "width": 720,
+              "height": 665
+            }
+          }
+        ]
+      }
+    ],
+    "allTexts": [
+      "炉火不熄",
+      "炉钱",
+      "1822",
+      "碎片",
+      "12",
+      "灯市街",
+      "上元前让灯市街重新亮起来",
+      "已完成 0/5",
+      "场景总分 0/500",
+      "古寺",
+      "让古寺的钟声重新响起来",
+      "已完成 0/5",
+      "场景总分 0/500",
+      "农庄",
+      "霜降前换好农庄旧农具",
+      "已完成 0/5",
+      "场景总分 0/500",
+      "绣坊",
+      "嫁女前凑齐绣坊嫁妆器物",
+      "已完成 0/5",
+      "场景总分 0/500",
+      "渡口",
+      "开春前让渡口的船重新下水",
+      "已完成 0/5",
+      "场景总分 0/500",
+      "查看场景订单",
+      "玩法说明",
+      "炉具铺",
+      "场景宝箱",
+      "图鉴",
+      "设置"
+    ]
+  },
+  "guide": {
+    "screen": "Guide",
+    "buttons": [
+      {
+        "label": "知道了",
+        "x": 0,
+        "y": -210,
+        "width": 460,
+        "height": 96,
+        "style": "button"
+      }
+    ],
+    "panels": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 680,
+        "height": 1200
+      }
+    ],
+    "cards": [],
+    "allTexts": [
+      "玩法说明",
+      "在场景大厅选择一处委托，再按顺序完成 5 张订单。用老火钳控制余火球，清空全部砖块或击打核心达标，把器物交付到场景。",
+      "拖动火钳",
+      "击破核心",
+      "选择改炉",
+      "单指左右拖动老火钳；点击战斗区提前发球。核心半血时出现改炉卡，必须自己点一张。",
+      "料砖得分积炉热；夹灰器坯要多次击打；火眼器坯必掉落；回弹砖打不碎，但能帮你借力。",
+      "落物：多球 +1 球；缓时 8 秒减速；护盾 12 秒抵挡一次失球；宽板 10 秒挡板 +20%。",
+      "记住三件事：\n1. 清空全部砖块，或击打核心达到次数，任一达成即过关。\n2. 失败后可再试一次，不会推进场景。\n3. 五单完成后解锁下一场景，场景总分可开宝箱。",
+      "知道了"
+    ]
+  },
+  "shop": {
+    "screen": "Shop",
+    "buttons": [
+      {
+        "label": "",
+        "x": 0,
+        "y": 150,
+        "width": 532,
+        "height": 104,
+        "style": "card"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": 50,
+        "width": 532,
+        "height": 104,
+        "style": "card"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": -50,
+        "width": 532,
+        "height": 104,
+        "style": "card"
+      },
+      {
+        "label": "",
+        "x": 0,
+        "y": -150,
+        "width": 532,
+        "height": 104,
+        "style": "card"
+      },
+      {
+        "label": "器物图鉴",
+        "x": 0,
+        "y": -350,
+        "width": 460,
+        "height": 96,
+        "style": "button"
+      },
+      {
+        "label": "继续接单",
+        "x": 0,
+        "y": -450,
+        "width": 460,
+        "height": 96,
+        "style": "button"
+      }
+    ],
+    "panels": [
+      {
+        "x": 0,
+        "y": 20,
+        "width": 620,
+        "height": 560
+      }
+    ],
+    "cards": [],
+    "allTexts": [
+      "炉火不熄 · 铺子",
+      "炉钱 1822",
+      "首章进度 0/5",
+      "炉具置办",
+      "分光锤 · 80 炉钱",
+      "可置办",
+      "碰挡板分裂球；最多 4 球；球速、挡板宽度减半",
+      "错金錾 · 140 炉钱",
+      "可置办",
+      "夹灰砖与普通砖一击碎；普通砖不掉落",
+      "风箱 · 200 炉钱",
+      "可置办",
+      "球速 -15%；连击窗口 +1 秒；倍率上限 -1 档",
+      "官模 · 260 炉钱",
+      "可置办",
+      "自选 3 种砖阵之一；本局无落物",
+      "器物图鉴",
+      "继续接单"
+    ]
+  },
+  "ancientCard": {
+    "id": "ancient-temple",
+    "x": 1100,
+    "y": 0,
+    "sprites": [
+      {
+        "name": "asset:v05.bg.scene.ancient-temple",
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480,
+        "rect": {
+          "x": 0,
+          "y": 152,
+          "width": 720,
+          "height": 665
+        }
+      }
+    ]
+  },
+  "lanternCard": {
+    "id": "lantern-street",
+    "x": 0,
+    "y": 0,
+    "sprites": [
+      {
+        "name": "asset:v05.bg.scene.lantern-street.night",
+        "x": 0,
+        "y": 60,
+        "width": 520,
+        "height": 480,
+        "rect": {
+          "x": 0,
+          "y": 180,
+          "width": 720,
+          "height": 665
+        }
+      }
+    ]
+  },
+  "shots": {
+    "home": "docs\\validation\\evidence\\2026-12-16-shop-guide-temple-layout\\01-home-guide-entry.png",
+    "guide": "docs\\validation\\evidence\\2026-12-16-shop-guide-temple-layout\\02-gameplay-guide.png",
+    "shop": "docs\\validation\\evidence\\2026-12-16-shop-guide-temple-layout\\03-shop-reordered.png",
+    "ancient": "docs\\validation\\evidence\\2026-12-16-shop-guide-temple-layout\\04-ancient-temple-card.png",
+    "lantern": "docs\\validation\\evidence\\2026-12-16-shop-guide-temple-layout\\05-lantern-street-unchanged.png"
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

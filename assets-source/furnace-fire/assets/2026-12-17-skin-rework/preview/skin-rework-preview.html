@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>2026-12-17 皮肤素材重做预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #f3e6c8; color: #26302e; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 30px; color: #4a2a16; letter-spacing: 1px; }
+  .sub { margin: 0 0 22px; color: #6b5438; font-size: 14px; }
+  h2 { margin: 26px 0 12px; font-size: 22px; color: #4a2a16; border-left: 8px solid #d97836; padding-left: 12px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch; }
+  .card { background: #fff7e4; border: 3px solid #6b4524; border-radius: 14px; box-shadow: 0 4px 0 #c9a46b, inset 0 0 0 2px #e7c992; padding: 18px; }
+  .paddle-card { width: 560px; }
+  .paddle-card h3 { margin: 0 0 4px; font-size: 20px; color: #3d2414; }
+  .paddle-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; color: #fff7e4; background: #a85222; margin-bottom: 10px; }
+  .paddle-tag.chest { background: #3c6f6a; }
+  .paddle-frame { width: 524px; height: 262px; image-rendering: pixelated; display: block; background: #203033; border-radius: 8px; border: 2px solid #33251a; }
+  .paddle-bottom { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .paddle-icon { width: 110px; height: 110px; image-rendering: pixelated; background: #203033; border-radius: 10px; border: 2px solid #33251a; }
+  .paddle-desc { font-size: 13px; line-height: 1.65; color: #5a4630; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ball-card { padding: 14px; }
+  .ball-head { display: flex; gap: 12px; align-items: center; }
+  .ball-big { width: 128px; height: 128px; image-rendering: pixelated; flex: none; }
+  .ball-info { min-width: 0; }
+  .ball-name { font-size: 19px; font-weight: 700; color: #3d2414; }
+  .rarity { display: inline-block; margin: 4px 0; padding: 2px 8px; border-radius: 999px; font-size: 12px; color: #fff; background: #8a8a80; }
+  .rarity.r-fine { background: #4d8a5c; }
+  .rarity.r-rare { background: #2f6fa8; }
+  .rarity.r-epic { background: #7a4fa8; }
+  .rarity.r-mythic { background: #b8862a; }
+  .ball-pattern { font-size: 12.5px; line-height: 1.55; color: #5a4630; }
+  .ball-effect { margin-top: 4px; font-size: 12px; color: #6b5438; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px currentColor; }
+  .trail-canvas { width: 100%; height: 120px; margin-top: 10px; background: #1d2426; border-radius: 8px; border: 2px solid #33251a; display: block; }
+  .foot { margin-top: 18px; font-size: 12.5px; color: #6b5438; }
+</style>
+</head>
+<body>
+  <h1>新皮肤素材预览 · 2026-12-17 候选稿</h1>
+  <p class="sub">本页为候选素材预览，尚未替换游戏内正式资源；确认后再接入。</p>
+
+  <h2>一、挡板：两套「余火纹」拆成不同造型</h2>
+  <div class="row">
+    <div class="card paddle-card">
+      <h3>套装奖励 · 余火纹（上元灯器）</h3>
+      <span class="paddle-tag">套装皮肤 · 朱红漆身</span>
+      <img class="paddle-frame" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACACAYAAADktbcKAAAFd0lEQVR42u3dW4hVVRwH4L8mYoEzEGUmeQkvGA4D9VJkgU8VUiaUEd2JmiyioQg0EAkRSujCRBebIuhKZIFdGNKnsLSeFKRM0kor7P4wCiZSTQ97tjbbOXP2nNlzrt/3cubMOWuvPXutWeu397msCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoLhNqVfHUGbMGHH5IHDn0Q03+Fyc69CABVH3mP7xzXa7nt120NiIiDu/frLUiom3e8uR47N5YX/vVuVI7DddOo+zn1U4CEgC0sEnVrjDviHhqwd1a63+2PLm2PndMO43p/2LC9DtcAwCaNAH0P/528sOKOZWVq7L2NQ/k27/1z9S0Ia998WBV63v/ntkletS0ujw+tdL/7Rf5nrjpQHgVAGjuBPDlN39ERERHDE0A7Rd2JSPmrt4Ry5Wz+N2k/Pbru0a1X2m5VFp+8dE/k19M/ie5PX5a8vjKnqHlX7k/+f2dz4643ez2a2V31/kREdHZ+32h291+WzHXJkq1R1HS9oq2zmG3X+rxxRu7h7R/9n7ZRFmin+ft3xIA0LgJoJTujmUREbHu9aujGlehszN2Wn/qhoXTk5H6qTeTkfuhm4cd6TsWnDXszJ/dn+5L1wy7/aL83jM/IiLO7t6Xa+Y/d9GkipJAWs+OPcer0h96dqyvqD1LSdurVHtk2/NEEkiTSIUzf+H9XAIAmiYBFDUi5n21IB3h0xG/5Dli5pw/HfnTawLlZpx0f4qe8bPKzfylLHh08Hj1Xjyqekq+ClCQEwmswvbMnlNnE0K2PUoliGz9Y70GUC8zvwQA1C4BvPVS37hst331jckPZWbmyFx9zc4Ap1zNr/Ccb7T7E+N81T8995+64o2qvCpQr+1ZKkGUq3+0M3/eft4Z0yQAoMkTwDt7f4mIiIXTJlZUrpyOwXde5X3+ie1nrgqnej55bNgk0L3kkXHdn2qN2Uc23TIu7VuUottzrPXn7w8Ta3rcJACgcV4FKMraWz8qdHt5Z/pq7U+l0nP79Fw/Ipn5f/7q77o896+X45etf6z9od5IACAB0CzaL1sy4uOX70luP42Dg/dnD5bL97p+/2efOMgSACABVOCMM/+taOw5Wa7FHZpY5vP5+c7l02e9tmiU5/6LZmunMbRT2eP2nQQAGAAAAwDQPNcAnjuUVLmho7JyJPp2/FaX+6WdGuu4SQAQVgaKWq0QdPzYX1qBljV5yukRYW1AoJUSQL2vMlyrEbmwtRcLXqMvXeuuUY+L/iIBANGknwW4veuuQrbzau/LDT3jTznvyiG3RRs4unOgGRJBq/YXCQBovgSwunN/RERc9cSBiIjYt/frXOXmL7wgIiI+fnhOMqI3yIz/46alEXFypZnxmvGz0nqO/bQlIiL6d/UORETMXNHXUImgVfqLBAA0fwJIR/KsdKYqNZOVK1/v0jXmfv3wuiG/P+ea93KVT8uVe352+6XWcNRfJABAAqjvGbNVZGfurPa5lww+b/jH8yYJ/UUCACSA+lKtq+ONrtS69a2m1fqLBAASQOObMWvWiPfzOnjgQEvM4Om5f7R1JreHd7dUUmj1/iIBAM2TAD7ftq0lG/Dk6rN9NannpruX6i8SACAB1ECjfz690r935oq+gYiIDVdUtp3+wVVv2+cOvT9ajfYZgFbrLxIA4J2AzZoEVm0d+n0AL9y3vKIkkNe9z29uqm8IkgAACYDGTgJt85YPe02g6Pfym/klACB8KzBR/98clCaCBz8Y3foLTy9Lvq9+1VZXzyUAQAKg+ZOAmV8CACQAmjkRhHfKIQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBR/gP3hQ9iExUSJwAAAABJRU5ErkJggg=="/>
+      <div class="paddle-bottom">
+        <img class="paddle-icon" src="data:image/png;base64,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"/>
+        <div class="paddle-desc">朱红漆面 + 金色菱形灯格纹 + 中央灯芯火窗，下端保留上元灯器吊坠；与宝箱木铜挡板一眼区分。</div>
+      </div>
+    </div>
+    <div class="card paddle-card">
+      <h3>宝箱道具 · 余火纹挡板（精良）</h3>
+      <span class="paddle-tag chest">宝箱道具 · 旧木铜箍</span>
+      <img class="paddle-frame" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACACAYAAADktbcKAAAEDElEQVR42u3dTWgcZRgA4NdSZFWMIiX1p3RjKTkYKYJ6kVY8VAgV8eBFEaSi1FDQiifxYCmIiCD+Qag5qBRE8BQRQ5UehJYeBEFSzKGUtA0SNQTxLxpE1MPuINnuNLOT2dm/5zk12/lmvvneN/neebNhIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgv1zRqQtfe/P2fy0/1Py2uNCR78VNlh5UAKXv/D+eeC7T8Vv3vhkREZ8dvK0nFvSPleWIiLj97tp8v5j+KiIido6OFHL+BybnIiLi19mjXXXfQ7sm2hqndq9r0ZI4tZrnZVcCKgAYYJvLvuAb41tyjTs7v9QTC7pt66ZS5v/56y915f23K05lrWunJN8XT723oAcA9GkFcG7x94iImJuZzjWu0b7dOyIiYubUfFvmm5y/1WfVRqM7hnNdP+t9PfTuxVLj+MnT1aavP/nay2u+Pnn07UJ7AK2ua1F5kTfPsuZ5Wn6rAID+qQAuLK82ff3O/S9ERMTXH7za0rjJ6blC5vXR8bVd9UfHJ3Kdf//9tR3plnsfqb1Q71bvmXi26fn7TVH31RiPpOfRuK55458W7zRF5VlanqfltwoA6J8KYGRLpenrhx6u/QR+/MGRlsYVJbl+Uddr/Alf2PkXm+8UswdujYiIXVPnM52m1eMbx52Pf9oap8b12nfPcNN1zXu9ouOdNU5ped7u/FYBAN3bA0jb+Tv2jLTS/HpH9t4YERGHT/wQERFTh7ZFRMSBt76rHzHUdNzSSrbz59Xqzn/T2OZclUByXNpvAcqOU2HXWyln3ml5rgcADE4P4NinFwrpHZTlxcdq79R65cPlNTt/8vV68yts/ovF7hSjB5+p/WPq+bb2eMrqKSVx+v7bvyMi4v1vfu5MwtTjlDXP9QCAwekBDF/ToWe9nJJn/GTnT3aYS+c11JXz77ln8ktkW9fGOD0R10fE/z2bwVs3FQDQLRXAwk9JBVDJNa7Txg+f29B9b1yxz4pnJ99pS3zLzqe0OB0/srN23Mdl509v5LcKAFQA5dl+Q6XUcWXtOGWtz5nFy4+/bvd9l/3/PfW3tJ+Mi/Wvq/Vx1Uzz++XUlxuaf9nrl/QEys6f9eKUNu/T86ECAPQAurIHkFXy+987qlcXfJ+Vdf4+P9s7+pKjjo219rcAMVbtaJzWW9fuyRM9AEAFMJiS93zPzi5ZDOvatVQAoAIoz5nV2rPRXTnH9aqi5z9zemkg7rPf86LT96ECgPDJQNGpTwj6a/VPUWBgXVm5KiJ8NiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD7T/uwF/1vt6M6wAAAABJRU5ErkJggg=="/>
+      <div class="paddle-bottom">
+        <img class="paddle-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAHrUlEQVR42u2dX2hTZxjGn0ovQrfqcCVqcTEt2otWg3/qjVRWoWPFIrvQssqGtU66bsIqnRfdLgRlTBmzU5iblkJXcUzXmw5n0SK4MemFOCYpVqjDxm5UlmVl6IxnIs0uzr7T75ycc3KStubk5PndND1pUsjzvs/7fiffH4AQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQ8M4pLAwl+CnkqfHFpIBEf7UoUlwYSPXvWJ3r2rJ9VMCzgx5o7wgPAH1f2Q/45WxgAeU4BPwL313qzbB8dHNAef3ougnM3JjLSspAfc241erLwgmCJL+P/wwBwqegX360EAIzdjWJJ3XEAwNWOIABgw+5OtG9vw65t6u876pYiElMSmbgAA8BFwgvRhfAA8OvkP9q1LV0RXO0I4uevjia9h/85oLO+InH00lgBm0BCB/BK9kdiChpK/y8LkzOv27UtiDMXIrr3isQUjgJyudYLhO0LQeUm72RYQcsq6/eOPlJ/Ou0HGABZzng527fWlAMAvhgY1QkvZ7ZwAasguPHbzN8O340WMABcLrxdxps5QCSm4OIkbF1ABAIDwMVWL3f3VkKbXZuYUq+PKL6UQdB7B3g4aV8KOArgKIBko7s/cla9ubOzvs201ptdE9kfWOzDyOTss58BkOXuHlBv4IhrZiVAiC6EF9fW+IDeO76khvD0yGMOA90gvhC+otyv/Y3c3ccfK7phm534svAyI8rMa54oqvD/Tv1ZwADIgvC3P6/F0MB17fp0YVGS+JlYvZnwQnwheibCMwDm2Orjj2JYvVF9PDRwHSsrglrGOxnaWVm9mfByxs9GfI4CCB1grhq95UtmcunV9w+jt6MDY9HppLp+qG4pem/+bWv5xuyfi1rPUcA8DutErY8/iuleU+FfgKHRuGb5H75RonbteAEt30bSsvz5EJ8OkIH48rBOCL+57T0AQPv2NgDA1k1+lLxYhHA4auoCE1MKLh1aCQBoPfH7M6n1DIA5HNObdffxx4o2pNv9ihoAABAOq68ZGo2ntHqzDn8+RGcTSNgDzKbWmw3vRPYDwA+/PEDtOmguYMz0bNR6loAMZuF+Vl+iq/fG7+lTfZNnLAU916ayVuvpACmEfxA+pV27fOwgGvuieOuTj7RrO+vbTIW2u5NnZG/NYi0IspXxdAAL8S8fO5j0fGOfav0NpXB0G9dM+IOvBwBAGxW0X4lnNePz3gFkqxdZL4v/2ul7+O7tFTAuvLCzequMl4n9FUco5MeT729nXXSOAkj+lQCrWi+y3ojsAo19UdMy4CTzRa3vb/Zr/8ct2Z83AZCu+OHWMowXTJv2AukK75Zan3cB4KTWp8LoAmt8zu/k5YL4nm0CjRlvl+1O6W/2a6XATTdy6AAOhDcTP9xahlD3uKP3FU4gSoFwgrmencNRAKEDzGWtt7P8cGuZ9tiJE8guIBzAWOtzKfM90QOY3b9Pp94vqypE8cvvAN0dSc8tqqnVHp+pmgmQllUz07FzWficDgCrdXYLQ23ob/an9V4Pf/xS1w8I4WXRBYPD0Zzp7j1ZAqzm3osFFyfDitaxA0BZYoGtxYdby7CsqhD3bz3F5tEVKYUXiy5yXXQ2gSS3SkCqSRrCARpK9btoyHfzzAh1j2NRTS1+qryXd5nv+gBItc7OanbOvhK1U0/VC8i1fjyF8F4V37U9gCz+iboirKwIJolvNztHuIAcBGJUYNXdC9G9nvGudgAhfH+zX7fMauxu1HKRpdm0rAYoulIgY2f1+Sa+qxxArvPyAovVGysxNHAdLV1d2rUP3tyfcj7exJSi+yrWjHyyeo4CiPtKgF2jJ6+1A4Dejg7cvBc3XVOfyS4ag8PRvLN715SAdObei6nV4XBUW2dnFD/V0uoRxYf+Zn9e13pXOICToZ1Zdw8AoZAfgPq3Y9Fp22lZZtca+6KeuoWbUw7gJOPNunuR4bILGNfZwcG0LMAbX9zkZABYraw12zBJtvXu9uUAgI+/VkcEtesWplxlk4tTsjgKIN7rAZxul3bk7HFtTC8yX+ygkbwD9kJdP7AXsFxrR7vPUgA4PfggElPwzaVT2oYK8tBuWVUhcBO4f+uprqE7fH5CW2Y1OBzF2hVFrPVu6gGc7HtvtzVaOuvsAP1aO9b6LDnAbPa9d7IzppHD5yeSAoHiswkk2SgBdlujDl67a7v/PRzcxvXS4gtPlQCzmbhyra8o9zs++MBuM+T52hqVZOAAsujyKZbiPLt9IV/GBx94aZ2dpx3A7PhScZDhlq6I4100sr0zJkkzAIpLAwmj+HbHl6a77z0znqMA4vYeoGfP+sTayue13zfs7gQA3RGmxjKQzsEHXlln59kA6Kyv0JrAHXVLAQBnLkS0w4tFAAAzu2hQeI/dB2iqVkcCB5qCSc+JI0x77+jXzrPWe/BGUFN1IHGgKfncWkinVZm5ALt7j9wICpb4LMWH4XhT2Q0oPkcBxCvfBTRVBxLivDurMiAcgLXeo18GbSr3J6pf8iHV6ZW0e4+WAPk2rhUU3+MzgjaV+xMAIDtBPq+zYxNI8jMARNMnL7di9oNHrhBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBC5on/ADXrpRHTjEPyAAAAAElFTkSuQmCC"/>
+        <div class="paddle-desc">胡桃木杆身 + 两道铜箍加固 + 焦痕余火裂纹 + 小余火窗；去掉吊坠和侧灯，轮廓更朴素，和套装皮肤不再是同一张图。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>二、余火球：6 个皮肤全部重画为圆形球（不同配色与纹路）+ 炫光拖尾</h2>
+  <div class="grid">
+    
+        <div class="card ball-card" data-id="ball-clean-stone">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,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" alt="青石余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">青石余火球</div>
+              <div class="rarity r-normal">普通 · 圆形统一球</div>
+              <div class="ball-pattern">青灰圆石底 + 同心刻环 + 一道细余火裂纹</div>
+              <div class="ball-effect"><span class="dot" style="background:#8fd8c4"></span>拖尾：wisp · 6 段 · 火星 1</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-clean-stone", "name": "青石余火球", "rarity": "普通", "rarityKey": "normal", "pattern": "青灰圆石底 + 同心刻环 + 一道细余火裂纹", "ramp": [[22, 48, 46], [34, 76, 72], [50, 112, 104], [86, 156, 136], [168, 220, 196]], "hi": [226, 248, 232, 255], "accent": [240, 142, 72, 255], "accent2": [255, 206, 128, 255], "effects": {"glowColor": "#8fd8c4", "trailOuter": "#4f9e90", "trailInner": "#d8fff0", "sparkColor": "#f0a05a", "shape": "wisp", "length": 6, "sparks": 1, "glowStrength": 0.18}}'></canvas>
+        </div>
+        <div class="card ball-card" data-id="ball-warm-copper">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFbklEQVR42u2dP4udRRSHzy4GRdRCNCxWrpVFEAlB8gnEwg1bW6SwED9AysVCtvQDBBGLFMFSEovgJwhyCSHcwmpjJUsUC5VgELIWe89KJjs7M+/8OTPvfZ4muXs3e3fv5vfMmZnzzisCAAAAAAAAAOvCxtx+oBdff/NIROTcZpkf7d+nRyIi8uSP3zbm+B9gkwxggCF55Y3zRz18H3///mgDAwAG6C3pf936rMjrv3rl61mbAQNggDETXyrhrQzRqxEwAAYYY97eS+JzjdDbugIGwAB9jvWjJN7l4U8LERHZ/uBSlBGsawMMgAH6SP7N3S0REdn59MqQSb/97a0zP//eL3+KiMhX9x93ZQIMsOa80EvyRx3j9XEs195/+VQT6PvT2gQYAAPYJF+r/NDYmc07l6b9u4NFVPL18XKZ9nM82LsoIiLv7d8zNQEGwAA2yTdPeKHkp9YAvhrok+8PTUyAATDAYMkvnXij5C+Xv4qIyIULbx2bYPXx1ibAABiA5LdMvqLJtzYBBsAAUmQ/v1jyayV9YvLd50vhJl8fh2YH+n6X6ifAABggD7eTp5t9/INFk7X9UjVA7DqBvt9PqAHA1AClr8zZ2f+ySeKtk+/WALnvf+6sAAMIHUFFDNC86j9YmOznT020dgQpF99+bdLruLMCDABtawDzq3I7S34rXIOUqgUwAAbIo9nYnzmvr5X83Go+NvlaM1xbfdzXXYwBoM+u4LkmP3ZFLzf5vhoAA0AbAxSb9xslXx/Hfr3ek+9eXzB1NoABMECnY39m8pXY5Ps+X7/uXMZ8DADGs4DMsX/qGB87C/AbZDGr5GMAiDOAr+fPitjkp877/0/22GN+as8gBsAA0kXP3+29L0QkfEJIKNm+57d3z/6627ur72P/etXki9MPkJt8dz0gtWcQA2CAseb/yTXDbtqZQzt7nz9jAmm8vy+cEQTrvQ6QuWIXTP7dH0//+OUPTUyQyvLwn+MaZeulZx5jAFgPA9z44efjv+ifPkLPu3xzv0hV3zr5+vjO4WMMAAMaQOf/MC351AAwpgEefnedd98w+RgAbAygyZ96wubVj9+N6tzRefzUdYCTGsVZB6i9f98q+RgA6hrgZL9+tRfgJj+3T9/tB3A7dzS5z5nAk/R1Sz4GgDoGeK5nr3Dy3U6d0LV6XhN0nnz3eWE3EEwMoPe5004TvQuW2xlkdcKmjvmhruDUXT3r5Mdy5/Dpqb8vDABlDKDdpec8J4P0clVu6nqCdZ9+reo+9QRRDIAB6tw9q9YZPKW6dX1Jb3WFTu3qHgNAXQOMesKmdfJDXL18/sznb9x9hAHAwAB68oSeRKHrAXr/OxnknL1Rkx+a/3NOIKzXdQG9JF+r+dpdwcwCoE8D6L1vU2uB1ids1kq+rujVHvu1+nfHfgwAbQ3gzgZGOWGzVvKn1gCpVX/o94EBwHYWEKoFrM/cqZX81Bog1RS1xn4MAHkGiK0FRj9hM7Zbt/Q6QGjNv9Q9hDEABsjD7RnUWkDveDm35E/dz481hJv83J4/DAB1DeDrGdT7290UmVXyW+Gr+kvdNRwDQNl1AN+s4MQEq5pAOjlhs7fkh+b7pap+DAB1+wFqm6C35Oeu6VslHwNA3Y6gVjXBaMlXg+nrWSUfA0CbnkBrE1idvBGqXayTjwGgbVdwaxP0knwX312/WycfA4CIiGxYvXCoj0DvhdNr8n2zgNBuXi/JxwBgawBx7nPn3p0s1Qi9jPmhxOt+fuldPQwAYxogtTZwjWCd/NhuXeuxHgPAGAaYagSXj7Y2myZ8lMRjABjLAKXNIJVWOEcFA2CAeRG7riCJ1z30Mm/HAAAAAAAAAAAAAACQyH99aDEdy/yoHwAAAABJRU5ErkJggg==" alt="暖铜余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">暖铜余火球</div>
+              <div class="rarity r-fine">精良 · 圆形统一球</div>
+              <div class="ball-pattern">暖铜圆球 + 竖向弧形铜箍 + 中心火芯点</div>
+              <div class="ball-effect"><span class="dot" style="background:#ffb05a"></span>拖尾：tail · 9 段 · 火星 2</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-warm-copper", "name": "暖铜余火球", "rarity": "精良", "rarityKey": "fine", "pattern": "暖铜圆球 + 竖向弧形铜箍 + 中心火芯点", "ramp": [[84, 44, 24], [128, 68, 32], [178, 100, 46], [222, 144, 72], [255, 198, 124]], "hi": [255, 232, 176, 255], "accent": [255, 224, 150, 255], "accent2": [255, 168, 80, 255], "effects": {"glowColor": "#ffb05a", "trailOuter": "#c47032", "trailInner": "#ffe2a0", "sparkColor": "#ffd27a", "shape": "tail", "length": 9, "sparks": 2, "glowStrength": 0.28}}'></canvas>
+        </div>
+        <div class="card ball-card" data-id="ball-liquid-gold">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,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" alt="鎏金余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">鎏金余火球</div>
+              <div class="rarity r-rare">稀有 · 圆形统一球</div>
+              <div class="ball-pattern">鎏金圆球 + 斜向流动金纹 + 亮面高光</div>
+              <div class="ball-effect"><span class="dot" style="background:#ffd76a"></span>拖尾：ribbon · 12 段 · 火星 3</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-liquid-gold", "name": "鎏金余火球", "rarity": "稀有", "rarityKey": "rare", "pattern": "鎏金圆球 + 斜向流动金纹 + 亮面高光", "ramp": [[122, 74, 18], [176, 110, 28], [232, 164, 48], [255, 206, 92], [255, 242, 184]], "hi": [255, 250, 218, 255], "accent": [255, 244, 190, 255], "accent2": [255, 214, 110, 255], "effects": {"glowColor": "#ffd76a", "trailOuter": "#d79a2c", "trailInner": "#fff3c4", "sparkColor": "#ffe38a", "shape": "ribbon", "length": 12, "sparks": 3, "glowStrength": 0.38}}'></canvas>
+        </div>
+        <div class="card ball-card" data-id="ball-starfire">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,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" alt="星火余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">星火余火球</div>
+              <div class="rarity r-epic">史诗 · 圆形统一球</div>
+              <div class="ball-pattern">暗红圆球 + 八角星纹 + 点点星屑</div>
+              <div class="ball-effect"><span class="dot" style="background:#ffb347"></span>拖尾：comet · 14 段 · 火星 5</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-starfire", "name": "星火余火球", "rarity": "史诗", "rarityKey": "epic", "pattern": "暗红圆球 + 八角星纹 + 点点星屑", "ramp": [[92, 30, 16], [148, 52, 22], [212, 88, 28], [255, 146, 44], [255, 224, 150]], "hi": [255, 246, 204, 255], "accent": [255, 238, 176, 255], "accent2": [255, 160, 64, 255], "effects": {"glowColor": "#ffb347", "trailOuter": "#d95a1c", "trailInner": "#ffe8a8", "sparkColor": "#fff1c2", "shape": "comet", "length": 14, "sparks": 5, "glowStrength": 0.46}}'></canvas>
+        </div>
+        <div class="card ball-card" data-id="ball-echo">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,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" alt="回响余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">回响余火球</div>
+              <div class="rarity r-epic">史诗 · 圆形统一球</div>
+              <div class="ball-pattern">绛紫圆球 + 三重回响声纹 + 中心珠</div>
+              <div class="ball-effect"><span class="dot" style="background:#ff8fa0"></span>拖尾：ripple · 11 段 · 火星 3</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-echo", "name": "回响余火球", "rarity": "史诗", "rarityKey": "epic", "pattern": "绛紫圆球 + 三重回响声纹 + 中心珠", "ramp": [[72, 20, 46], [116, 32, 72], [170, 52, 96], [224, 92, 124], [255, 182, 186]], "hi": [255, 226, 224, 255], "accent": [255, 196, 180, 255], "accent2": [255, 120, 140, 255], "effects": {"glowColor": "#ff8fa0", "trailOuter": "#a83c62", "trailInner": "#ffd8d6", "sparkColor": "#ffc0b4", "shape": "ripple", "length": 11, "sparks": 3, "glowStrength": 0.4}}'></canvas>
+        </div>
+        <div class="card ball-card" data-id="ball-undying">
+          <div class="ball-head">
+            <img class="ball-big" src="data:image/png;base64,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" alt="不熄余火球"/>
+            <div class="ball-info">
+              <div class="ball-name">不熄余火球</div>
+              <div class="rarity r-mythic">神话 · 圆形统一球</div>
+              <div class="ball-pattern">玄黑球体 + 熔金裂纹 + 金环不熄火徽</div>
+              <div class="ball-effect"><span class="dot" style="background:#ffe08a"></span>拖尾：flame · 16 段 · 火星 7</div>
+            </div>
+          </div>
+          <canvas class="trail-canvas" width="720" height="240" data-spec='{"id": "ball-undying", "name": "不熄余火球", "rarity": "神话", "rarityKey": "mythic", "pattern": "玄黑球体 + 熔金裂纹 + 金环不熄火徽", "ramp": [[34, 28, 34], [64, 52, 50], [104, 80, 54], [178, 128, 58], [255, 214, 120]], "hi": [255, 246, 208, 255], "accent": [255, 224, 136, 255], "accent2": [255, 150, 58, 255], "effects": {"glowColor": "#ffe08a", "trailOuter": "#d98a24", "trailInner": "#fff6d2", "sparkColor": "#ffd978", "shape": "flame", "length": 16, "sparks": 7, "glowStrength": 0.55}}'></canvas>
+        </div>
+  </div>
+  <p class="foot">说明：每张卡片下方深色条是游戏内炫光拖尾的动效示意；球体碰撞体积不变，只更换外观与光效。</p>
+  <script>
+    const imgs = new Map();
+    document.querySelectorAll('.trail-canvas').forEach((canvas) => {
+      const spec = JSON.parse(canvas.dataset.spec);
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.src = document.querySelector(`.ball-card[data-id="${spec.id}"] .ball-big`).src;
+      imgs.set(canvas, img);
+      const eff = spec.effects;
+      const W = canvas.width, H = canvas.height;
+      const rgba = (hex, a) => {
+        const n = parseInt(hex.slice(1), 16);
+        return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+      };
+      const start = performance.now() - 900;
+      function draw(now) {
+        const t = ((now - start) / 1000) % 2.6;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#1d2426';
+        ctx.fillRect(0, 0, W, H);
+        // 背景微光
+        const grd = ctx.createRadialGradient(W * 0.55, H * 0.5, 10, W * 0.55, H * 0.5, W * 0.6);
+        grd.addColorStop(0, rgba(eff.glowColor, 0.20));
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, 0, W, H);
+        const path = (u) => {
+          const x = 88 + (W - 176) * u;
+          const y = H * 0.52 + Math.sin(u * Math.PI * 2.2) * 30;
+          return { x, y };
+        };
+        const progress = Math.min(1, t / 1.9);
+        const head = path(progress);
+        const pts = [];
+        for (let i = 0; i <= eff.length; i++) {
+          const u = Math.max(0, Math.min(1, progress - i * 0.026));
+          pts.push(path(u));
+        }
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        // 外层拖尾
+        for (let i = 1; i < pts.length; i++) {
+          const ratio = 1 - i / pts.length;
+          ctx.strokeStyle = rgba(eff.trailOuter, 0.35 + 0.55 * ratio);
+          ctx.lineWidth = 5 + (eff.shape === 'wisp' ? 10 : 19) * ratio;
+          ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+        }
+        // 内层亮芯
+        for (let i = 1; i < pts.length; i++) {
+          const ratio = 1 - i / pts.length;
+          ctx.strokeStyle = rgba(eff.trailInner, 0.6 + 0.35 * ratio);
+          ctx.lineWidth = 3 + (eff.shape === 'ribbon' ? 10 : 7) * ratio;
+          ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+        }
+        // 各拖尾形态的差异细节
+        if (eff.shape === 'ribbon') {
+          // 鎏金：两条并行的流动光带
+          ctx.strokeStyle = rgba(eff.sparkColor, 0.65);
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          pts.forEach((p, i) => { const yy = p.y - 10 - Math.sin(i * 0.8 + now / 260) * 4; if (i === 0) ctx.moveTo(p.x, yy); else ctx.lineTo(p.x, yy); });
+          ctx.stroke();
+        }
+        if (eff.shape === 'flame') {
+          // 不熄：沿尾迹跳动的金色火舌
+          for (let i = 1; i < pts.length; i += 2) {
+            const p = pts[i];
+            const flick = 0.6 + 0.4 * Math.sin(now / 90 + i * 1.4);
+            const h = 20 * flick * (1 - i / pts.length);
+            ctx.fillStyle = rgba(i % 4 === 1 ? eff.sparkColor : eff.trailOuter, 0.8);
+            ctx.beginPath();
+            ctx.moveTo(p.x - 7, p.y); ctx.lineTo(p.x + 7, p.y); ctx.lineTo(p.x + Math.sin(now / 110 + i) * 5, p.y - h); ctx.closePath(); ctx.fill();
+          }
+        }
+        // 球体光晕
+        const halo = ctx.createRadialGradient(head.x, head.y, 16, head.x, head.y, 66);
+        halo.addColorStop(0, rgba(eff.glowColor, 0.7 + eff.glowStrength * 0.4));
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(head.x, head.y, 66, 0, Math.PI * 2); ctx.fill();
+        // 火星/星屑
+        for (let s = 0; s < eff.sparks; s++) {
+          const idx = 1 + ((s * 3 + Math.floor(now / 90)) % Math.max(1, pts.length - 1));
+          const p = pts[idx] || head;
+          const flick = 0.5 + 0.5 * Math.sin(now / 120 + s * 1.9);
+          ctx.fillStyle = rgba(eff.sparkColor, flick > 0.35 ? 0.95 : 0.45);
+          const size = 5 + (s % 2) * 3;
+          ctx.fillRect(p.x + Math.sin(s * 2.3 + now / 220) * 18 - size / 2, p.y + Math.cos(s * 1.7 + now / 190) * 18 - size / 2, size, size);
+        }
+        // 回响的涟漪环
+        if (eff.shape === 'ripple') {
+          for (let r = 0; r < 3; r++) {
+            const rr = 34 + ((now / 12 + r * 24) % 52);
+            ctx.strokeStyle = rgba(eff.glowColor, 0.55 - r * 0.12);
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(head.x, head.y, rr, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+        // 球体本体
+        if (img.complete) ctx.drawImage(img, head.x - 44, head.y - 44, 88, 88);
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    });
+  </script>
+</body>
+</html>

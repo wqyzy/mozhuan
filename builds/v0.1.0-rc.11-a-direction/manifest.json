@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.11-a-direction",
+  "createdAt": "2026-12-09",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "mainBytes": 2046264,
+  "totalBytes": 7340424,
+  "subPackages": [
+    { "name": "assets/v05", "bytes": 3329149 },
+    { "name": "assets/p0", "bytes": 1965011 }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "validation": {
+    "nodeTests": "125/125",
+    "typescript": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "workspaceValidator": "pass",
+    "webScreenshots": 26,
+    "webConsoleErrors": 0,
+    "webExceptions": 0,
+    "realDevice": "not run",
+    "blindTest": "not run"
+  },
+  "knownIssues": [
+    "iOS/Android real-device matrix, 20 lifecycle switches, 30-minute stability and 5-person blind test remain open.",
+    "Ball visual diameter is 24 while collision diameter remains 18; real-device perception check is required.",
+    "Codex, settings, inventory and intro pages use the unified palette but are not all migrated to the new page templates.",
+    "Candidate is not committed, pushed or merged to main."
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "generatedAt": "2026-12-18T16:54:41.377Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-hub-last-card": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/01-hub-last-card.png",
+    "02-hub-coming-soon-after-drag": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/02-hub-coming-soon-after-drag.png",
+    "03-hub-coming-soon-after-arrow": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/03-hub-coming-soon-after-arrow.png",
+    "04-p07-tea-lift-fine": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/04-p07-tea-lift-fine.png",
+    "05-p07-after-refresh": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/05-p07-after-refresh.png",
+    "06-p07-light-hook": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/06-p07-light-hook.png",
+    "07-hub-locked-and-coming-soon": "docs/validation/evidence/2026-12-19-scene-teaser-p07-rework/07-hub-locked-and-coming-soon.png"
+  },
+  "hub": {
+    "lastCard": {
+      "focus": 4,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": true,
+      "primary": "查看场景订单",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 2596,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 2596,
+          "y": 1529
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 3015,
+          "y": 1095
+        }
+      ]
+    },
+    "teaserByDrag": {
+      "focus": 5,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": false,
+      "primary": "敬请期待",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 640,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 640,
+          "y": 1529
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 24,
+          "x": 640,
+          "y": 759
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 1060,
+          "y": 1095
+        }
+      ]
+    },
+    "teaserAfterExtraDrag": {
+      "focus": 5,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": false,
+      "primary": "敬请期待",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 640,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 640,
+          "y": 1529
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 24,
+          "x": 640,
+          "y": 759
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 1060,
+          "y": 1095
+        }
+      ]
+    },
+    "teaserAfterClicks": {
+      "screen": "SceneHub",
+      "hub": {
+        "focus": 5,
+        "cards": [
+          "SceneCard:lantern-street",
+          "SceneCard:ancient-temple",
+          "SceneCard:farmstead",
+          "SceneCard:embroidery-workshop",
+          "SceneCard:ferry-crossing",
+          "SceneCard:coming-soon"
+        ],
+        "arrowLeft": true,
+        "arrowRight": false,
+        "primary": "敬请期待",
+        "comingSoonTexts": [
+          {
+            "text": "更多场景和玩法，",
+            "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+            "fontSize": 32,
+            "x": 640,
+            "y": 1721
+          },
+          {
+            "text": "敬请期待。",
+            "font": "NotoSerifSC-Subset-Bold-cocos",
+            "fontSize": 64,
+            "x": 640,
+            "y": 1529
+          },
+          {
+            "text": "敬请期待",
+            "font": "NotoSerifSC-Subset-Bold-cocos",
+            "fontSize": 24,
+            "x": 640,
+            "y": 759
+          }
+        ],
+        "sealTexts": [
+          {
+            "text": "炉",
+            "font": "NotoSerifSC-Subset-Bold-cocos",
+            "fontSize": 30,
+            "x": 1060,
+            "y": 1095
+          }
+        ]
+      }
+    },
+    "backToLastCard": {
+      "focus": 4,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": true,
+      "primary": "查看场景订单",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 2596,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 2596,
+          "y": 1529
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 3015,
+          "y": 1095
+        }
+      ]
+    },
+    "teaserByArrow": {
+      "focus": 5,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": false,
+      "primary": "敬请期待",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 641,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 641,
+          "y": 1529
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 24,
+          "x": 640,
+          "y": 759
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 1061,
+          "y": 1095
+        }
+      ]
+    },
+    "backByArrow": {
+      "focus": 4,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:ancient-temple",
+        "SceneCard:farmstead",
+        "SceneCard:embroidery-workshop",
+        "SceneCard:ferry-crossing",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": true,
+      "primary": "查看场景订单",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 2594,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 2594,
+          "y": 1529
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 3014,
+          "y": 1095
+        }
+      ]
+    },
+    "lockedCardProbe": {
+      "focus": 1,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:locked",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": true,
+      "primary": "未解锁",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 2596,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 2596,
+          "y": 1529
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 3015,
+          "y": 1095
+        }
+      ]
+    },
+    "lockedTeaserProbe": {
+      "focus": 2,
+      "cards": [
+        "SceneCard:lantern-street",
+        "SceneCard:locked",
+        "SceneCard:coming-soon"
+      ],
+      "arrowLeft": true,
+      "arrowRight": false,
+      "primary": "敬请期待",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 640,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待。",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 640,
+          "y": 1529
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 24,
+          "x": 640,
+          "y": 759
+        }
+      ],
+      "sealTexts": [
+        {
+          "text": "炉",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 30,
+          "x": 1060,
+          "y": 1095
+        }
+      ]
+    }
+  },
+  "p07": {
+    "teaLift": {
+      "screen": "OrderIntro",
+      "labels": [
+        {
+          "text": "接单 · 第 1 单",
+          "x": 732,
+          "y": 2331,
+          "fontSize": 40,
+          "h": 48
+        },
+        {
+          "text": "柳先生要一只挂得稳的茶吊。",
+          "x": 750,
+          "y": 2053,
+          "fontSize": 24,
+          "h": 40
+        },
+        {
+          "text": "精良",
+          "x": 857,
+          "y": 1719,
+          "fontSize": 16,
+          "h": 22
+        },
+        {
+          "text": "刷新 · 10 炉钱",
+          "x": 857,
+          "y": 1595,
+          "fontSize": 20,
+          "h": 48
+        },
+        {
+          "text": "器物：茶吊",
+          "x": 640,
+          "y": 1173,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "基价：41 枚炉钱",
+          "x": 640,
+          "y": 1077,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "目标：清空全部砖块，并击核 24 次",
+          "x": 640,
+          "y": 981,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "推荐打法：瞄准核心 · 精良订单",
+          "x": 640,
+          "y": 885,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "应下这单",
+          "x": 640,
+          "y": 589,
+          "fontSize": 24,
+          "h": 84
+        }
+      ],
+      "boxes": {
+        "OrderIntroWareHalo": {
+          "x": 423,
+          "y": 1691,
+          "w": 224,
+          "h": 224
+        },
+        "ware": {
+          "name": "asset:v05.ware.scene-order-tea-lift",
+          "x": 423,
+          "y": 1691,
+          "w": 192,
+          "h": 192
+        },
+        "RarityBadge:fine": {
+          "x": 857,
+          "y": 1776,
+          "w": 86,
+          "h": 80
+        },
+        "rerollButton": {
+          "x": 857,
+          "y": 1595,
+          "w": 184,
+          "h": 60,
+          "label": "刷新 · 10 炉钱"
+        }
+      },
+      "requestLabel": {
+        "text": "柳先生要一只挂得稳的茶吊。",
+        "x": 750,
+        "y": 2053,
+        "fontSize": 24,
+        "h": 40
+      },
+      "coins": 500
+    },
+    "afterReroll": {
+      "screen": "OrderIntro",
+      "labels": [
+        {
+          "text": "接单 · 第 1 单",
+          "x": 732,
+          "y": 2331,
+          "fontSize": 40,
+          "h": 48
+        },
+        {
+          "text": "柳先生要一只挂得稳的茶吊。",
+          "x": 750,
+          "y": 2053,
+          "fontSize": 24,
+          "h": 40
+        },
+        {
+          "text": "普通",
+          "x": 857,
+          "y": 1719,
+          "fontSize": 16,
+          "h": 22
+        },
+        {
+          "text": "刷新 · 10 炉钱",
+          "x": 857,
+          "y": 1595,
+          "fontSize": 20,
+          "h": 48
+        },
+        {
+          "text": "器物：茶吊",
+          "x": 640,
+          "y": 1173,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "基价：37 枚炉钱",
+          "x": 640,
+          "y": 1077,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "目标：清空全部砖块，并击核 22 次",
+          "x": 640,
+          "y": 981,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "推荐打法：瞄准核心 · 普通订单",
+          "x": 640,
+          "y": 885,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "应下这单",
+          "x": 640,
+          "y": 589,
+          "fontSize": 24,
+          "h": 84
+        }
+      ],
+      "boxes": {
+        "OrderIntroWareHalo": {
+          "x": 423,
+          "y": 1691,
+          "w": 224,
+          "h": 224
+        },
+        "ware": {
+          "name": "asset:v05.ware.scene-order-tea-lift",
+          "x": 423,
+          "y": 1691,
+          "w": 192,
+          "h": 192
+        },
+        "RarityBadge:normal": {
+          "x": 857,
+          "y": 1776,
+          "w": 86,
+          "h": 80
+        },
+        "rerollButton": {
+          "x": 857,
+          "y": 1595,
+          "w": 184,
+          "h": 60,
+          "label": "刷新 · 10 炉钱"
+        }
+      },
+      "requestLabel": {
+        "text": "柳先生要一只挂得稳的茶吊。",
+        "x": 750,
+        "y": 2053,
+        "fontSize": 24,
+        "h": 40
+      },
+      "coins": 490
+    },
+    "lightHook": {
+      "screen": "OrderIntro",
+      "labels": [
+        {
+          "text": "接单 · 第 1 单",
+          "x": 732,
+          "y": 2331,
+          "fontSize": 40,
+          "h": 48
+        },
+        {
+          "text": "给崔掌柜的孙女打一枚\n能挂街灯的灯钩。",
+          "x": 750,
+          "y": 2053,
+          "fontSize": 24,
+          "h": 72
+        },
+        {
+          "text": "精良",
+          "x": 857,
+          "y": 1719,
+          "fontSize": 16,
+          "h": 22
+        },
+        {
+          "text": "刷新 · 2 炉钱",
+          "x": 857,
+          "y": 1595,
+          "fontSize": 20,
+          "h": 48
+        },
+        {
+          "text": "器物：灯钩",
+          "x": 640,
+          "y": 1173,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "基价：5 枚炉钱",
+          "x": 640,
+          "y": 1077,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "目标：清空全部砖块，并击核 12 次",
+          "x": 640,
+          "y": 981,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "推荐打法：瞄准核心 · 精良订单",
+          "x": 640,
+          "y": 885,
+          "fontSize": 24,
+          "h": 32
+        },
+        {
+          "text": "应下这单",
+          "x": 640,
+          "y": 589,
+          "fontSize": 24,
+          "h": 84
+        }
+      ],
+      "boxes": {
+        "OrderIntroWareHalo": {
+          "x": 423,
+          "y": 1691,
+          "w": 224,
+          "h": 224
+        },
+        "ware": {
+          "name": "asset:v05.ware.denggou",
+          "x": 423,
+          "y": 1691,
+          "w": 192,
+          "h": 192
+        },
+        "RarityBadge:fine": {
+          "x": 857,
+          "y": 1776,
+          "w": 86,
+          "h": 80
+        },
+        "rerollButton": {
+          "x": 857,
+          "y": 1595,
+          "w": 184,
+          "h": 60,
+          "label": "刷新 · 2 炉钱"
+        }
+      },
+      "requestLabel": {
+        "text": "给崔掌柜的孙女打一枚\n能挂街灯的灯钩。",
+        "x": 750,
+        "y": 2053,
+        "fontSize": 24,
+        "h": 72
+      },
+      "coins": 490
+    },
+    "overlaps": {
+      "teaLift": {
+        "wareVsButton": false,
+        "badgeVsButton": false,
+        "requestVsHalo": false
+      },
+      "afterReroll": {
+        "wareVsButton": false,
+        "badgeVsButton": false,
+        "requestVsHalo": false
+      },
+      "lightHook": {
+        "wareVsButton": false,
+        "badgeVsButton": false,
+        "requestVsHalo": false
+      }
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

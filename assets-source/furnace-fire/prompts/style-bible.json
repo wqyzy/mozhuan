@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "furnace-city-bright-pastoral-pixel",
+  "version": "1.0.0",
+  "status": "draft",
+  "updated": "2026-12-05",
+  "source": "docs/design/2026-12-02-furnace-city-pixel-style-guide.md 与系统升级决策包",
+  "style": {
+    "name": "炉城·明亮田园像素风",
+    "summary": "用明亮的16-bit/32-bit像素语言表现中国古代田园城镇、市井生活与炉火温度。",
+    "keywords": ["bright", "ancient-chinese", "pastoral-town", "pixel-art", "toy-like-2.5d", "warm", "lived-in"],
+    "not_for": ["写实工笔", "黑暗奇幻", "扁平SVG", "复杂3D", "大段文字UI"]
+  },
+  "palette": {
+    "sky": ["#F3E6C8", "#E9C99B"],
+    "snow": ["#F2F2FD", "#E6E5F3", "#C4C7E6"],
+    "water": ["#47ABA9", "#5AB6B3", "#4E8E8D"],
+    "grass": ["#A0B951", "#60AB63", "#76B46D"],
+    "mountain": ["#A8C0B0", "#8FAE9C", "#83A88F"],
+    "wall": ["#EEE3C8", "#DFE7C7"],
+    "roof": ["#4A4A45", "#4E8E8D", "#669A89"],
+    "stone": ["#677069", "#8F9A87"],
+    "wood": ["#7A5236", "#8A6244"],
+    "lantern": ["#C46B4E", "#D97836"],
+    "furnace": ["#F2A33A", "#FFE2A3"],
+    "outline": ["#383846"]
+  },
+  "lighting": {
+    "direction": "upper-left",
+    "mood": "warm late-afternoon",
+    "rules": ["深色只用于屋顶、木构、石缝和轮廓", "炉火与灯笼是小面积暖色焦点", "禁止大面积黑底与重暗角"]
+  },
+  "pixel": {
+    "native_grid": [540, 720],
+    "export_scale": 6,
+    "palette_limit": 96,
+    "scaling": "nearest-neighbor",
+    "edge_rule": "crisp hard edges, no anti-aliasing",
+    "detail_rule": "大形清楚，小细节用像素簇表现"
+  },
+  "composition": {
+    "aspect_ratio": "3:4",
+    "sky_or_distance_ratio": [0.25, 0.35],
+    "foreground": "道具、台阶、栅栏或菜畦",
+    "midground": "主建筑、集市、人物",
+    "background": "钟楼、烟囱、山峦、云",
+    "center_rule": "保留呼吸感，不堆满细节"
+  },
+  "ui": {
+    "font_body": "Noto Sans SC",
+    "font_title": "Noto Serif SC",
+    "font_sizes": { "display": 48, "title": 36, "body": 24, "caption": 18, "minimum": 16 },
+    "spacing": [4, 8, 12, 16, 24, 32],
+    "radius": { "panel": 20, "card": 16, "button": 14, "chip": 10 },
+    "stroke": { "thin": 1.5, "medium": 2, "strong": 3, "focus": 5 },
+    "semantic_colors": {
+      "action_primary": "#C46B4E",
+      "action_secondary": "#8A6244",
+      "danger": "#9E3F32",
+      "warning": "#D99A2B",
+      "success": "#4F8A5B",
+      "selected": "#F2A33A",
+      "disabled": "#8F8A7E"
+    }
+  },
+  "asset_rules": {
+    "scene": "明亮、有生活气、S形视觉引导、前中后景清楚",
+    "character": "小比例剪影清楚，表情可读，身份锚点稳定",
+    "ware": "器物语义清楚，火纹/磨损/使用状态分层，材质统一",
+    "ui": "信息层级优先，装饰不得压过文字与主CTA",
+    "animation": "帧间轮廓、比例、光源与锚点稳定",
+    "result_theatre": "展示器物被谁使用、生活/城市发生了什么变化"
+  },
+  "global_negative": [
+    "photorealistic", "3d render", "smooth vector", "svg", "anti-aliased", "blurry",
+    "painterly", "soft focus", "anime", "neon", "oversaturated", "dark scene",
+    "black background", "heavy vignette", "text", "letters", "watermark", "logo",
+    "ui", "button", "frame", "border", "malformed anatomy", "duplicated objects",
+    "distorted perspective", "random noise", "cluttered composition", "muddy colors"
+  ]
+}

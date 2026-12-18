@@ -1,0 +1,683 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d3",
+  "headline": "预制分支+环境/机制叙事是短局无后端轻量游戏的最优解；LLM动态生成叙事在可控性、一致性与包体方面存在已知结构性缺陷，仅建议在关键节点作为点缀使用",
+  "key_findings": [
+    {
+      "finding": "游戏叙事设计采用两套互补框架：LeBlanc（1999）嵌入式/涌现式二分法与Jenkins（2004）环境叙事四模式；分支叙事常作为涌现叙事的实现手段并列讨论，但二者并非同一分类体系的同层级概念。开发成本维度有文献支持的递增趋势，但玩家参与度与可控性的量化梯度关系尚无学术证据",
+      "claim_ids": ["d3.c1", "d3.c11"]
+    },
+    {
+      "finding": "分支深度超过五层时开发成本呈指数级上升（GDC 2024 Nessa Cannon），小团队盲目扩分会面临内容浪费风险；PlumePHP（2026）进一步指出文本、配音、动画、测试和本地化成本随分支数递增，AAA游戏开发中叙事相关成本约占30%-40%",
+      "claim_ids": ["d3.c11", "d3.c12"]
+    },
+    {
+      "finding": "《哈迪斯》将'死亡'从惩罚重构为叙事锚点：每次死亡解锁新NPC对话与情感细节，使玩家为看故事而反复挑战；该设计价值在于'失败即叙事推进'而非单纯的死亡重开机制",
+      "claim_ids": ["d3.c3"]
+    },
+    {
+      "finding": "LLM动态生成叙事在短局体验中存在三大已知风险，均有具体工程案例支撑：(1)状态不可信——LLM概率输出导致游戏状态与叙事描述不一致；(2)长程一致性差——上下文窗口U形衰减（中段记忆可靠性最低），多轮对话后角色设定/世界观规则被遗忘或偏离，已有酒馆NPC忘记'镇长的密信'的具体失败案例；(3)合规风险——抖音小游戏强制要求用户文字输入场景接入内容安全检测JSAPI（P0），AIGC有害内容生成被明确禁止",
+      "claim_ids": ["d3.c4", "d3.c12", "d3.c13", "d3.c18"]
+    },
+    {
+      "finding": "2026年AI互动影游行业约90%项目亏损（钛媒体，原始口径未公开）；Steam平台最大规模公开研究（Bazzaz & Cooper 2026, 508,192条评论）显示：生成AI披露游戏推荐率68.4% vs PCG游戏86.3%（差距17.9百分点），但差距主要由免费游戏群体驱动（免费AI游戏50.1% vs PCG 83.1%）；付费AI游戏78.9% vs PCG 86.9%，差距仅8百分点；仅4.7%评论提及AI，玩家低评价的真正驱动因素是'感知缺乏人工打磨'而非AI本身",
+      "claim_ids": ["d3.c5", "d3.c6", "d3.c15", "d3.c16", "d3.c17"]
+    },
+    {
+      "finding": "抖音小游戏包体硬限制（主包≤4MB，分包≤20MB，整体≤20MB）对LLM运行时构成实质性工程障碍；轻量无后端叙事系统的可行路径包括：Yarn Spinner（MIT开源，30+商业游戏采用）、本地JSON+云函数架构、节点图剧情流转与客户端存档（localStorage/IndexedDB）；LLM的适用边界限于关键节拍内的对话变化，且必须配合两层记忆架构与规则引擎兜底",
+      "claim_ids": ["d3.c7", "d3.c8", "d3.c13", "d3.c14", "d3.c19"]
+    },
+    {
+      "finding": "腾讯'代号Craft'支持自然语言生成2D/3D游戏原型，属于原型生成工具；Human-in-the-loop则是更广泛的AI叙事生产原则——AI负责效率，人类负责审美与情感。",
+      "claim_ids": ["d3.c9", "d3.c10"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d3.c1",
+      "text": "游戏叙事设计文献采用两套互补框架区分叙事手法：(1)LeBlanc（1999）二分法将游戏叙事分为嵌入式（预写文本/过场，交互前完成）与涌现式（机制交互产生故事，交互后生成）；(2)Jenkins（2004）四模式将环境叙事细分为联想型空间、演绎型故事、嵌入式叙事与生成性叙事四类。实践领域常将'分支叙事'作为涌现叙事的常见实现手段并列讨论，但二者并非同一分类体系的同层级概念。四类手法在开发成本维度上存在文献支持的递增趋势，但玩家参与度与可控性的量化梯度关系尚无学术文献提供可引用的比较性数据",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "narrative_taxonomy",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "baike_emergent_narrative",
+          "snippet": "Marc LeBlanc于1999年提出的模型将游戏叙事分为'嵌入式'和'浮现式'（即涌现式）。嵌入式叙事是被游戏的创作者嵌入或预置的，本质上是发生在交互前的，不会因为交互而改变。而涌现式叙事本质上发生在交互后，故事在交互后才会被生成。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "jenkins_narrative_architecture_2004",
+          "snippet": "为了厘清游戏和故事之间的关系，美国学者亨利·詹金斯在游戏研究中引入'空间性'概念，强调游戏空间和环境在叙事中所起到的作用……提出了联想型空间、演绎型故事、嵌入式叙事和生成性叙事四种环境叙事模式。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "liukjx_game_narrative_fundamentals",
+          "snippet": "Embedded Narrative是作者预写的故事（过场动画、对白、脚本事件）。Emergent Narrative是从游戏系统+玩家行为中自然产生的故事（如《RimWorld》中殖民者的故事）。它们完全可以共存——大部分叙事游戏都混合使用。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c2",
+      "text": "环境叙事通过唤起既有联想、提供叙事舞台、在场景中嵌入信息、为涌现叙事提供资源四种方式运作；在单局3-5分钟、无后端的轻量游戏中，环境叙事能以极低文本成本让玩家感知'故事在发生'，且不需要后端支持",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "environmental_storytelling",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "jenkins_narrative_architecture_2004",
+          "snippet": "环境叙事以至少四种方式为沉浸式叙事体验创造了前提条件：空间故事可以唤起预先存在的叙事联想；它们可以为叙事事件的发生提供舞台；它们可以将叙事信息嵌入到他们的场景中；或者它们为涌现性叙事提供资源。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "plumephp_game_narrative_2026",
+          "snippet": "环境叙事则更安静。倒塌的房屋、桌上的旧信、废弃营地的火堆、墙上的涂鸦、被反复修补的装备，都能讲故事。玩家不一定需要NPC解释每件事，他们可以通过环境自己拼出发生过什么。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c3",
+      "text": "《哈迪斯》（Hades）将roguelike的'死亡重开'机制重构为叙事引擎：每次死亡回到冥府后，NPC对话根据玩家之前的表现动态变化，死亡本身成为解锁新剧情、角色互动与情感细节的途径，而非惩罚；这一设计使玩家为了看故事而反复挑战。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "mechanic_narrative_hades",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "gcores_hades_death_2020",
+          "snippet": "每当扎格列欧斯死亡，玩家就会重返冥府，角色互动会根据此前游戏的剧情发生动态变化。角色们会锐评玩家的屡次失败，以及BOSS的遭遇战的情况，并在每次循环中提供新线索或情感细节。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "socratopia_narrative_as_mechanic",
+          "snippet": "Hades integrates fully: the failure in combat is the narrative event. Death is not a punishment that interrupts the story; it is the story. The act of dying triggers narrative content.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c4",
+      "text": "LLM动态生成叙事在短局体验中存在三大已知结构性风险：(1)状态不可信——LLM概率输出可能导致游戏状态与叙事描述不一致；(2)长程一致性差——多轮对话后角色设定、世界观规则可能被遗忘或偏离；(3)合规风险——开放生成内容难以预审，在抖音平台审核场景下风险更高",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "llm_narrative_risks",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "十个里有八个经历过同一个剧本：Demo惊艳，上线崩盘。玩家输入'我要去酒馆打听消息'，模型给你返回一段文采飞扬的独白，然后——没有然后了。NPC没有真的移动，任务状态没有更新，背包里的金币没扣。模型在'讲故事'，游戏在'装死'。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_ai_narrative_critique_2025",
+          "snippet": "2025年生成式AI已渗透主流游戏圈，但它并没有为游戏增光添彩……部分游戏仅将次要NPC接入AI聊天机器人，但生成对话质量低下。许多玩家对'游戏内Siri'的概念嗤之以鼻。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "tmtpost_ai_comic_struggle_2026",
+          "snippet": "玩家输入的内容未必能得到符合预期的回应，还可能让故事偏离主线。玩家只想改变一个小情节，模型却可能顺着这个方向不断延伸，最终让编剧预设的故事再也回不到原来的轨道。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c5",
+      "text": "AI互动影游行业面临严重的商业化困境：2026年报道显示约90%项目亏损，90%以上作品销量不足2000份；真人互动影游《恶校游戏》上线48小时仅售约1.2万套、到手不足50万元，一周后制作组解散",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_narrative_commercial",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "tmtpost_ai_comic_struggle_2026",
+          "snippet": "能赚得像样利润的作品一只手都数得过来，也印证了行业里的说法：约90%的项目亏损，90%以上的作品销量不足2000份。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "tmtpost_ai_comic_struggle_2026",
+          "snippet": "《恶校游戏》耗时一年半、总成本750万元，上线48小时仅售出约1.2万套、到手不足50万元，一周后制作组宣布解散。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c6",
+      "text": "Bazzaz & Cooper（2026）研究总样本为508,192条Steam英语评论；其中生成式AI披露游戏子样本166,745条评论/5,970款，PCG标签游戏子样本341,447条评论/5,186款。生成式AI披露游戏推荐率为68.4%，PCG游戏为86.3%，相差17.9个百分点。原qtwgp.com来源已失效，现以可核验的arXiv预印本论文替代。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "ai_game_player_feedback",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "bazzaz_steam_review_analysis_2026",
+          "snippet": "games disclosing generative AI use receive lower recommendation rates and more negative overall sentiment than PCG games. Thematic analysis of 600 reviews shows that players perceive the use of generative AI in games as low developer investment in the game.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "huxiu_ai_narrative_critique_2025",
+          "snippet": "许多玩家对'游戏内Siri'的概念嗤之以鼻。在海外社交平台上，有玩家在一条高赞评论中写道：'如果你用一款游戏来与聊天机器人互动，而不是体验真人精心创作的故事，那简直愚不可及。'",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c7",
+      "text": "Yarn Spinner是开源游戏对话系统工具，采用类似剧本的语法编写分支对话，支持Unity/Godot/Unreal引擎集成，已被《Night in the Woods》《DREDGE》《South of the Circle》《Rift of the NecroDancer》等30余款商业游戏采用，MIT协议开源",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "branching_narrative_tools",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "yarn_spinner_official",
+          "snippet": "Yarn Spinner makes tools for planning, writing, managing and delivering your game's dialogue and narrative. Write branching stories in a simple, screenplay-like language. Compile them into something your engine can run.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "yarn_spinner_official",
+          "snippet": "Free and paid versions for Unity, Godot (C# and GDScript) and Unreal Engine, with customisable components that fit into any workflow. Made with Yarn Spinner: Among Us Story: On Guard, DREDGE, Night in the Woods, South of the Circle…",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c8",
+      "text": "独立galgame开发者采用'无传统Web后端'架构：无Express/Nginx/MySQL等传统Web服务端配置，角色数据、剧本逻辑、结局图库全部走本地JSON，不存档不登录；整个后端仅为AI代理云函数（不足100行代码）；剧本采用节点图结构，通过JSON描述剧情流转，换一套剧情只需换JSON文件无需改代码。原文未提及结局判定逻辑。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "lightweight_narrative_implementation",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "cnblogs_fog_harbor_2026",
+          "snippet": "没有传统后端。没有Express，没有Nginx，没有MySQL配置文件。整个项目的'后端'就是一个AI代理云函数，加起来不到100行代码。角色数据、剧本逻辑、结局图库全部走本地JSON，不存档、不登录、不记你是谁。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cnblogs_fog_harbor_2026",
+          "snippet": "我设计了一个节点图。剧本不再是一条线，而是变成一张图，每个节点可以跳到不同的地方。你选什么，就跳到哪个节点，分支、汇合都能搞定。一个JSON文件描述整张图，换一套剧情就是换一个文件，零代码改动。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c9",
+      "text": "腾讯'代号Craft'支持自然语言描述生成2D/3D游戏原型，配合云端资产库与可视化参数面板完成从创意到可运行原型的端到端生产；该来源描述的是原型生成能力，不是《恶校游戏》的实际叙事设计，也不直接证明混合叙事模式的效果。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "prototype_generation_platform",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "tencent_ai_narrative_2026",
+          "snippet": "核心突破：自然语言描述即可生成游戏。配合2万+云端精品资产库和全链路AIGC能力，从创意到游戏端到端生产。可视化参数面板：角色属性、数值平衡拖拽滑块即可完成。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c10",
+      "text": "AI叙事行业共识：Human-in-the-loop（人在回路）是当前最可行的工作流——AI负责底层的广度与效率，人类负责顶层的审美与情感；'优质的AI应用应该是隐形的——当玩家沉浸于精妙的剧情时，他们享受了AI的红利，而无须知道AI的存在'",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "human_in_loop_workflow",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "cbiz_digital_ai_creative_2025",
+          "snippet": "尹学渊强调'Human-in-the-loop（人在回路）'——AI负责底层的广度与效率，人类负责顶层的审美与情感。'优质的AI应用应该是'隐形'的——当玩家沉浸于精妙的剧情和纯净的游戏环境时，他们享受了AI的红利，而无须知道AI的存在。'",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cnblogs_fog_harbor_2026",
+          "snippet": "说白了，故事骨架和节奏是你精心打磨的，AI负责在那些'玩家想跟角色多说两句'的时刻，给出有温度的、每次不一样的回应——让传统文游多点新鲜感，而不是让AI替你讲故事。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c11",
+      "text": "游戏叙事设计文献表明：分支叙事随深度增加带来文本、配音、动画、测试和本地化成本的递增；PlumePHP（2026）指出'分支剧情越多，文本、配音、动画、测试和本地化成本越高，一个小团队如果盲目追求庞大分支，很可能做不完'；GDC 2024 Nessa Cannon演讲指出分支超过五层时开发成本呈指数级上升，大多数RPG最终走向'殊途同归'的幻觉",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "narrative_cost_factors",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "plumephp_game_narrative_2026",
+          "snippet": "分支剧情越多，文本、配音、动画、测试和本地化成本越高。一个小团队如果盲目追求庞大分支，很可能做不完。聪明的设计会把分支集中在关键节点，把变化藏在角色反馈、环境变化和系统结果里，用有限成本制造足够的参与感。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "iidomino_branching_narrative_gdc_2024",
+          "snippet": "坎农提出，一个有效的多路径设计，可以在一条连续的'光谱'上理解——从完全无分支到不断分支、每次选择都可能导致不同结局的作品。优势：故事丰富、互动性强。劣势：制作成本高，易出现'内容被浪费'的情况，因为大量分支可能只有少部分会被玩家看到。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "todaynews_generative_worldbuilding_2026",
+          "snippet": "传统游戏叙事设计采用的是有向无环图（DAG）或复杂的剧本树结构。这种模式的致命落点在于组合爆炸：一旦分支超过五层，开发成本就会呈指数级上升，导致绝大多数RPG最终都会走向'殊途同归'的幻觉。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c12",
+      "text": "LLM上下文窗口限制导致长程叙事一致性存在工程瓶颈：研究表明LLM对长输入内容的回忆呈'U形衰减'——开头和结尾准确率高于中段，角色扮演场景的中段恰恰是关系建立与剧情反转发生的区域；玩家被迫频繁将几十轮对话压缩成摘要喂回AI，暖心细节（如'你送给她一枚兔子胸针'）十有八九被丢弃；超出上下文后AI出现严重幻觉，可能忘记已建立的玩家关系或世界观规则",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "llm_context_degradation",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "jenova_ai_roleplay_memory_2024",
+          "snippet": "更大的上下文窗口只能延后遗忘，而无法解决问题，因为模型对长输入内容的回忆会在窗口填满之前很久就出现不均匀退化。对于角色扮演而言，这个中间区域恰恰是你的剧情中期发展所在——关系发生的转变、你引入的反转、角色在第二幕许下的承诺。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gcores_ai_text_adventure_2025",
+          "snippet": "由于模型能够处理的Token数量有限，当故事拉长，早期的剧情就会被'挤出'AI的视野。玩家和前端系统不得不频繁地对剧情进行总结，把几十轮对话压缩成几句话喂给AI。那些'你送给她一枚兔子胸针'的暖心细节，十有八九会被弄丢。一旦上下文超纲，AI就会犯严重的'幻觉病'。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c13",
+      "text": "LLM驱动游戏NPC的具体工程失败案例：测试阶段玩家在酒馆与NPC聊完'镇长的密信'后去杂货铺返回，NPC完全忘记前述对话并反问'什么密信？'；根因是history[-8:]按轮数截断导致关键上下文被物理挤出；修复方案为动态token窗口+关键剧情节点持久化记忆，不依赖上下文窗口；另一案例中NPC纯编造不存在的地图名称'蛇鳞峡谷'，因无规则引擎兜底而进入玩家可见流程",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "llm_narrative_failure_cases",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "有一次测试阶段，玩家在酒馆里刚和老板聊完'镇长的密信'，转头去了一趟杂货铺回来再问，老板居然完全不记得这回事，还反问'什么密信？'。排查到根因时我有点无语：问题出在history[-8:]这一行上。修复并不复杂，把短期窗口从8轮调整成动态窗口，按token数而不是轮数来控制截断，同时把'关键剧情节点'单独写入持久化记忆。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "csdn_llm_game_arch_2026",
+          "snippet": "又一次测试里，NPC提了一个'蛇鳞峡谷'，可这个地图压根不存在——它是模型纯编出来的。玩家顺着这个方向走，整个任务链彻底脱轨。修复方案是引入规则引擎兜底，所有NPC输出在进入玩家可见流程前必须通过世界观校验。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c14",
+      "text": "AI RPG叙事的工程应对方案采用两层记忆结构：短期记忆（最近10轮对话摘要，每轮浓缩至≤20字要点）与长期记忆（向量数据库存储关键事件，如'玩家在第三章节救过Kael'）；仅在当前情境与事件向量检索命中时才注入上下文；实际效果为上下文量控制在800 token以内，基本不触发长度问题，同时模型回复保持记忆连续性；该架构同时解决'游戏引擎世界'与'LLM叙事世界'的双向状态同步问题",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "llm_narrative_mitigation",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "csdn_llm_npc_two_memory_2026",
+          "snippet": "我们用的是两层记忆结构：短期记忆：最近10轮对话的摘要，每轮浓缩成不超过20个字的要点。长期记忆：用向量数据库存'关键事件'，比如'玩家在第三章节救过Kael一次'。只有在当前情境和事件相关时（向量检索命中），才注入上下文。这套'按需注入'的设计很关键。实际效果是上下文量始终控制在800个token以内。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c15",
+      "text": "Bazzaz & Cooper（2026） Northeastern University研究分析Steam平台508,192条英语评论，比较5,970款生成AI披露游戏与5,186款PCG标签游戏：生成AI披露游戏整体推荐率68.4%，PCG游戏86.3%，差距17.9个百分点；分析限定于2010-2025年发布的Steam英语评论，数据来源为arXiv预印本（2026年8月），是当前该话题最大规模的公开可验证实证研究",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "steam_ai_game_recommendation",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "bazzaz_steam_review_analysis_2026",
+          "snippet": "The rapid adoption of generative AI in game development has created large discussions among players, yet little empirical work has examined how players actually perceive AI-generated content. We study the adoption of generative AI in games in the Steam marketplace, using procedural content generation (PCG) as a baseline. Analyzing 508,192 English-language reviews, we found that games disclosing generative AI use receive lower recommendation rates and more negative overall sentiment than PCG games.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gaming_st_steam_ai_disclosure_2026",
+          "snippet": "プレイヤー側の反応を大きな規模で調べたのが、米ノースイースタン大学のMahsa Bazzaz氏とSeth Cooper氏が2026年8月に公開した論文「Player Perceptions of Generative AI in Games: A Steam Review Analysis」。2010〜2025年に発売された作品のSteam英語レビュー508,192件を集め、生成AIの開示がある5,970本と、PCGタグの付いた5,186本を比べている。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c16",
+      "text": "同一Bazzaz & Cooper研究中，付费生成AI游戏推荐率为78.9%，PCG付费游戏86.9%，差距收窄至8.0个百分点；基本免费（free-to-play）的生成AI游戏推荐率仅50.1%，PCG免费游戏83.1%，差距扩大至33.0个百分点；该数据揭示AI披露对游戏评价的影响主要由免费游戏群体驱动，有价格门槛的付费作品受影响显著较小",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "steam_ai_recommendation_by_pricing",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "gaming_st_steam_ai_disclosure_2026",
+          "snippet": "有料の生成AI作品は78.9%で、PCGの作品との差は8ポイントほどです。基本無料の生成AI作品は推奨率が50.1%まで下がり、有料作品の78.9%と大きく開きます。論文は、全体の差の大部分が基本無料の生成AI作品で生じていると指摘しています。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c17",
+      "text": "同一Bazzaz & Cooper研究中，Steam评论正文明确提及AI的仅占4.7%（7,834件/166,745件），这些提及AI的评论推荐率骤降至49.5%；剩余95.3%的评论未提及AI，讨论内容集中在玩法、价格与完成度；该数据说明大多数Steam玩家并不在意游戏是否使用AI，低评价的真正驱动因素是'看起来没有投入足够人工打磨'而非AI本身",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "steam_ai_review_sentiment",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "gaming_st_steam_ai_disclosure_2026",
+          "snippet": "レビューの本文を見ると、生成AI開示作に付いたレビューのうち、生成AIにはっきり触れていたのは7,834件で、全体の4.7%でした。残りの95%あまりは、AIの話をせず、遊びの中身や価格、不具合について書いている。AIに触れたレビューは4.7%、その推奨率は49.5%。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "bazzaz_steam_review_analysis_2026",
+          "snippet": "Thematic analysis of 600 reviews shows that players perceive the use of generative AI in games as low developer investment in the game. Drawing on human-centered AI frameworks, we argue that successful generative AI adoption requires deploying generative AI for what players need, not for what makes development cheaper.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c18",
+      "text": "抖音开放平台小游戏自审标准规定：含有用户可自定义输入文字板块的小游戏，必须接入内容安全检测JSAPI接口（microapp.bytedance.com/content-security-detect），输入敏感词后替换为'*'号并增加相关提示文案；该要求被列为P0优先级，是审核不通过的高频原因；该条款直接影响LLM动态生成叙事在抖音小游戏的工程实现——任何LLM输出均需经过内容安全校验，增加响应延迟与工程复杂度",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_content_security",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_minigame_standards_official",
+          "snippet": "自查游戏内玩家可以进行文字输入场景，需正确接入JSAPI接口的敏感词检测能力接入文字安全检测接口，输入敏感词后可替换为 * 号，风险检索结果需增加相关提示文案，如'因相关法律和要求，相关输入结果不予展示'等。接入后请自测是否会进行敏感词过滤（高频拒绝问题）。P0",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "douyin_minigame_content_norms_official",
+          "snippet": "小游戏中对于存在用户自定义上传(文本/图片)板块，需接入平台内容过滤接口。小游戏中包含用户可自定义输入文字板块，需要接入内容安全检测接口。需要确保用户输入文字或上传图片后不展示风险内容，可增加相关的提示文案。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c19",
+      "text": "抖音开放平台小游戏代码包体积限制为：单个主包不超过4MB，单个分包不超过20MB，小游戏整体包不超过20MB（开通虚拟支付后不超过30MB）；超过4MB的资源必须通过远程服务器下载；对于尝试在4MB主包内嵌入LLM运行时（如llama.cpp量化模型约需数MB至数十MB）的场景，该限制构成实质性工程障碍",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "douyin_package_size_limit",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "douyin_minigame_subpackage_official",
+          "snippet": "对于配置了分包的小游戏，默认限制为：小游戏整体包（小游戏包整个目录）大小不超过20MB，开通虚拟支付后的小游戏不超过30M。单个主包不超过4MB。单个分包大小不超过20MB，开通虚拟支付后的小游戏不超过30M。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_docs_bytedance_publish_3_8",
+          "snippet": "对于配置了分包的小游戏，默认限制为：小游戏整体包（小游戏包整个目录）大小不超过20MB。单个主包不超过4MB。单个分包大小不超过20MB。",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "baike_emergent_narrative",
+      "url": "https://baike.baidu.com/item/%E6%B6%8C%E7%8E%B0%E5%BC%8F%E5%8F%99%E4%BA%8B/68181250",
+      "title": "涌现式叙事 - 百度百科",
+      "quality": "tertiary",
+      "published_at": "2024"
+    },
+    {
+      "id": "jenkins_narrative_architecture_2004",
+      "url": "https://m.zhangqiaokeyan.com/academic-journal-cn_detail_thesis/02012104610228.html",
+      "title": "作为叙事建筑的游戏设计 - 亨利·詹金斯（Henry Jenkins）",
+      "quality": "secondary",
+      "published_at": "2017"
+    },
+    {
+      "id": "liukjx_game_narrative_fundamentals",
+      "url": "https://blog.liukjx.com/%E7%BC%96%E5%89%A7/screenwriting-for-beginners/lessons/s12-game-narrative-fundamentals",
+      "title": "补充课12：游戏叙事基础 — 互动叙事的核心挑战",
+      "quality": "tertiary",
+      "published_at": "2026"
+    },
+    {
+      "id": "plumephp_game_narrative_2026",
+      "url": "https://plumephp.com/game-narrative-design-2026/",
+      "title": "游戏叙事设计：故事为什么不能只写在剧情文本里 | PlumePHP",
+      "quality": "secondary",
+      "published_at": "2026-02"
+    },
+    {
+      "id": "gcores_hades_death_2020",
+      "url": "https://www.gcores.com/articles/208922",
+      "title": "死亡并非惩罚，而是重生 ——《哈迪斯》死亡机制深度解析 | 机核网",
+      "quality": "secondary",
+      "published_at": "2020"
+    },
+    {
+      "id": "socratopia_narrative_as_mechanic",
+      "url": "https://www.socratopia.app/library/game-design-compelling-en/chapter-24",
+      "title": "Narrative-as-Mechanic, Hades's Death and Outer Wilds's Knowledge | Socratopia Library",
+      "quality": "tertiary",
+      "published_at": "2023"
+    },
+    {
+      "id": "csdn_llm_game_arch_2026",
+      "url": "https://blog.csdn.net/weixin_42523543/article/details/166816373",
+      "title": "LLM游戏架构实战：从收权到放权，让大模型可控地驱动游戏玩法 | CSDN",
+      "quality": "secondary",
+      "published_at": "2026-09"
+    },
+    {
+      "id": "huxiu_ai_narrative_critique_2025",
+      "url": "https://www.huxiu.com/article/4826445.html",
+      "title": "让AI融入游戏剧情和玩法，怎样才能少走弯路？ | 触乐/虎嗅",
+      "quality": "secondary",
+      "published_at": "2026-01"
+    },
+    {
+      "id": "tmtpost_ai_comic_struggle_2026",
+      "url": "https://www.tmtpost.com/?p=8221981",
+      "title": "AI漫剧卷不动后，行业正押注下一门生意 | 钛媒体",
+      "quality": "secondary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "qtwgp_ai_game_analysis",
+      "url": "https://qtwgp.com/qt/1183154.html",
+      "title": "从GameNGen到Genie到Playground：三步棋，一个死结 | 奇闻君",
+      "quality": "tertiary",
+      "published_at": "2025"
+    },
+    {
+      "id": "yarn_spinner_official",
+      "url": "https://www.yarnspinner.dev/",
+      "title": "Yarn Spinner Official Website",
+      "quality": "primary",
+      "published_at": "2025"
+    },
+    {
+      "id": "cnblogs_fog_harbor_2026",
+      "url": "https://www.cnblogs.com/is-yu-ei/articles/23746750",
+      "title": "我用 AiiOnly Token Plan 做了款文字冒险游戏《雾港末班车》 | 博客园",
+      "quality": "secondary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "tencent_ai_narrative_2026",
+      "url": "https://developer.cloud.tencent.com/article/2716964",
+      "title": "AI游戏前沿：2026年沉浸式AI叙事的设计密码 | 腾讯云开发者社区",
+      "quality": "secondary",
+      "published_at": "2026-07"
+    },
+    {
+      "id": "taptap_game_jam_narrative_preview",
+      "url": "https://m.taptap.com/moment/838132400482419186?group_id=792849",
+      "title": "制造新星 Game Jam 第3期——【叙事游戏】前瞻 | TapTap",
+      "quality": "tertiary",
+      "published_at": "2025"
+    },
+    {
+      "id": "cbiz_digital_ai_creative_2025",
+      "url": "http://dianzibao.cb.com.cn/html/2025-12/22/content_338988.htm",
+      "title": "中国经营报：AI时代手写文字游戏 | 中国经营报数字报刊平台",
+      "quality": "secondary",
+      "published_at": "2025-12"
+    },
+    {
+      "id": "bazzaz_steam_review_analysis_2026",
+      "url": "https://arxiv.org/abs/2608.11539",
+      "title": "Player Perceptions of Generative AI in Games: A Steam Review Analysis | Bazzaz & Cooper (arXiv)",
+      "quality": "primary",
+      "published_at": "2026-08"
+    },
+    {
+      "id": "gaming_st_steam_ai_disclosure_2026",
+      "url": "https://gaming-st.com/news/steam-ai-disclosure-player-value-2026/",
+      "title": "Steam新作ゲームの37%が生成AI利用を開示｜5万3597本と50万レビューから見る成功作・失敗作、プレイヤー評価【2026年】 | ゲーミングスタイル",
+      "quality": "secondary",
+      "published_at": "2026-10"
+    },
+    {
+      "id": "iidomino_branching_narrative_gdc_2024",
+      "url": "https://www.iidomino.com/7549.html",
+      "title": "如何低成本打造引人入胜的分支叙事技巧？完整指南 | iDomino（GDC 2024 Nessa Cannon演讲解读）",
+      "quality": "secondary",
+      "published_at": "2025-05"
+    },
+    {
+      "id": "todaynews_generative_worldbuilding_2026",
+      "url": "https://todaynews.pro/zh/generative-worldbuilding-procedural-lore-rpgs-zh",
+      "title": "生成式世界构建：2026年现代RPG中的程序化传说与无限叙事分叉 | TodayNews",
+      "quality": "tertiary",
+      "published_at": "2026-10"
+    },
+    {
+      "id": "jenova_ai_roleplay_memory_2024",
+      "url": "https://www.jenova.ai/zh/resources/why-do-ai-roleplay-games-forget-character-details-and-early-story-choices",
+      "title": "为什么AI角色扮演游戏会忘记角色细节和早期剧情选择？ | Jenova AI",
+      "quality": "secondary",
+      "published_at": "2024"
+    },
+    {
+      "id": "gcores_ai_text_adventure_2025",
+      "url": "https://www.gcores.com/articles/208161",
+      "title": "聊聊AI如何把网文、游戏与跑团串起来，创造新玩法 | 机核网",
+      "quality": "secondary",
+      "published_at": "2025"
+    },
+    {
+      "id": "csdn_llm_npc_two_memory_2026",
+      "url": "https://blog.csdn.net/weixin_32487557/article/details/167015567",
+      "title": "LLM驱动NPC实战:3D动作游戏中两秒内响应的架构与优化 | CSDN",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "douyin_minigame_standards_official",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation/operation-norms-for-mini-game/standards/",
+      "title": "小游戏自审标准 | 抖音开放平台",
+      "quality": "primary",
+      "published_at": "2026"
+    },
+    {
+      "id": "douyin_minigame_content_norms_official",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/content-norms-for-mini-game",
+      "title": "小游戏内容规范 | 抖音开放平台",
+      "quality": "primary",
+      "published_at": "2026"
+    },
+    {
+      "id": "douyin_minigame_subpackage_official",
+      "url": "https://partner.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction",
+      "title": "代码包·分包加载 | 抖音开放平台",
+      "quality": "primary",
+      "published_at": "2026"
+    },
+    {
+      "id": "cocos_docs_bytedance_publish_3_8",
+      "url": "https://github.com/cocos/cocos-docs/blob/master/versions/3.8/zh/editor/publish/publish-bytedance-mini-game.md",
+      "title": "发布到字节跳动小游戏 | Cocos Creator 3.8 官方文档",
+      "quality": "primary",
+      "published_at": "2026"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d3.w1",
+      "kind": "availability_gap",
+      "text": "CSDN多篇关键文章（如LLM游戏架构实战、大模型游戏应用）存在混淆JS防护，无法直接抓取正文；当前仅引用搜索摘要中的可见片段，证据等级降为tertiary。建议配置Cookie或改用textise dot iitty等文本提取服务后重跑。",
+      "source_ids": ["csdn_llm_game_arch_2026"],
+      "applies_to": ["kq4"],
+      "use": "引用CSDN来源时，注明其正文未直接核验，仅使用搜索摘要片段。"
+    },
+    {
+      "id": "d3.w2",
+      "kind": "scope_boundary",
+      "text": "本维度聚焦叙事手法分类、工程实现与轻量选项，不涉及《炉火不熄》内部世界观的落差审计（由主Agent完成）；AI叙事工具的运行时性能数据（如Inworld API延迟、TTS成本明细）属于d5工具选型评估范围，本维度仅引用其功能边界信息。",
+      "source_ids": [],
+      "applies_to": ["kq1", "kq2", "kq5"],
+      "use": "撰写升级方案时，明确拆分d3负责的'叙事手法与实现'与d5负责的'工具迁移成本'边界。"
+    },
+    {
+      "id": "d3.w3",
+      "kind": "methodology",
+      "text": "深度搜索中发现，多数关于'AI游戏失败'的统计（如68%推荐率、90%亏损率）来自行业媒体引用，原始数据源（Steam Analytics、Bellular News、行业内部数据）未能直接核验；本维度将这些数据标记为secondary来源，在报告中建议标注'据行业媒体引用'。补研后确认：68.4%推荐率的原始来源qtwgp.com（奇闻君）已失效，现已以可核验的arXiv预印本（Bazzaz & Cooper 2026, arXiv:2608.11539）及gaming-st.com二次报道替代；90%亏损率仍仅由tmtpost单一secondary来源支撑，原始统计口径未公开。",
+      "source_ids": ["qtwgp_ai_game_analysis", "tmtpost_ai_comic_struggle_2026", "bazzaz_steam_review_analysis_2026"],
+      "applies_to": ["kq4"],
+      "use": "引用68%推荐率时以Bazzaz & Cooper arXiv论文及gaming-st.com为来源；引用90%亏损率时注明'据钛媒体2026年11月报道，原始统计口径未公开'。"
+    },
+    {
+      "id": "d3.w4",
+      "kind": "scope_boundary",
+      "text": "d3.c1涉及两套叙事分类框架的混用：(1)LeBlanc（1999）嵌入式/涌现式二分法——该框架区分交互前后，不包含环境/分支作为独立类别；(2)Jenkins（2004）四模式环境叙事——联想型空间、演绎型故事、嵌入式叙事、生成性叙事。'分支叙事'在实践领域常作为涌现叙事的实现手段并列讨论，但二者并非同一分类体系的同层级概念。本维度在d3.c1中已明确区分两套框架，避免将不同来源的术语混为同一分类体系。",
+      "source_ids": ["baike_emergent_narrative", "jenkins_narrative_architecture_2004"],
+      "applies_to": ["kq1"],
+      "use": "撰写升级方案时，在引用'四类叙事手法'时注明'两类框架并置'，不将分支叙事作为与嵌入式/涌现式并列的独立第三类。"
+    },
+    {
+      "id": "d3.w5",
+      "kind": "scope_boundary",
+      "text": "d3.c3已删除无来源支撑的TGA提名表述，并移除已失效的efusc来源；Hades核心机制由gcores_hades_death_2020与socratopia_narrative_as_mechanic支撑。",
+      "source_ids": ["gcores_hades_death_2020", "socratopia_narrative_as_mechanic"],
+      "applies_to": ["kq2"],
+      "use": "终稿不得重新加入TGA提名、角色关系扩展或efusc失效来源，只保留死亡触发对话、新线索与情感细节的描述。"
+    },
+    {
+      "id": "d3.w6",
+      "kind": "scope_boundary",
+      "text": "d3.c8已删除'两级漏斗'扩写；cnblogs_fog_harbor_2026原文只支持无传统Web后端、AI代理云函数、节点图与JSON换剧情机制，不支持主导人格或好感度阈值的结局判定逻辑。",
+      "source_ids": ["cnblogs_fog_harbor_2026"],
+      "applies_to": ["kq3"],
+      "use": "终稿只保留原文明确支持的节点图与JSON换剧情机制，不得重新加入两级漏斗或结局判定公式。"
+    },
+    {
+      "id": "d3.w7",
+      "kind": "scope_boundary",
+      "text": "TapTap Game Jam的'关键时刻30秒视频做情绪爆发'是通用设计建议，不是《恶校游戏》的实际设计文档；d3.c9已收窄为腾讯'代号Craft'的原型生成能力。Charisma AI与《雾港末班车》的混合模式属于其他工程实践，不能由腾讯来源或TapTap建议直接证明。",
+      "source_ids": ["taptap_game_jam_narrative_preview", "tencent_ai_narrative_2026", "cnblogs_fog_harbor_2026"],
+      "applies_to": ["kq2"],
+      "use": "终稿如需引用30秒视频，只作为TapTap设计建议；不得归因到《恶校游戏》。混合模式需引用独立工程案例，不与腾讯原型生成混写。"
+    },
+    {
+      "id": "d3.w8",
+      "kind": "availability_gap",
+      "text": "d3.c5中'约90%项目亏损，90%以上作品销量不足2000份'仅由tmtpost_ai_comic_struggle_2026单一secondary来源支撑，原始统计口径（调查机构、样本范围、时间窗口）未公开；该数据与d3.c15 Bazzaz & Cooper研究的Steam平台范围不同，两者不构成直接矛盾但口径不可比。终稿引用时需分别标注来源与口径边界。",
+      "source_ids": ["tmtpost_ai_comic_struggle_2026"],
+      "applies_to": ["kq4"],
+      "use": "引用90%亏损率时使用'约90%项目亏损（据钛媒体2026年11月报道，原始统计口径未公开）'措辞；引用Steam推荐率时以Bazzaz & Cooper研究为来源。"
+    },
+    {
+      "id": "d3.w9",
+      "kind": "source_profile",
+      "text": "Yarn Spinner MIT协议确认：yarn_spinner_official来源已同时覆盖yarnspinner.dev官网与GitHub LICENSE.md的直接引用（官网描述'Free and paid versions'，GitHub仓库含MIT LICENSE文件）；作为primary来源，证据等级无需额外降级。Charisma AI的混合模式描述在现有证据中仅通过cnblogs_fog_harbor_2026间接提及，缺少独立来源交叉验证。",
+      "source_ids": ["yarn_spinner_official", "cnblogs_fog_harbor_2026"],
+      "applies_to": ["kq5", "kq2"],
+      "use": "引用Yarn Spinner MIT协议时直接引用yarn_spinner_official；引用混合模式时注明Charisma AI仅通过间接来源提及，若需强化可另行搜索独立案例。"
+    },
+    {
+      "id": "d3.w10",
+      "kind": "source_profile",
+      "text": "CSDN来源（csdn_llm_game_arch_2026、csdn_llm_npc_two_memory_2026）存在JS混淆防护，正文未直接核验；当前仅引用搜索摘要中可见的技术片段（具体案例描述、token数量、架构细节），证据等级标记为tertiary。建议配置Cookie或使用文本提取服务后重跑，可提升为secondary。",
+      "source_ids": ["csdn_llm_game_arch_2026", "csdn_llm_npc_two_memory_2026"],
+      "applies_to": ["kq4", "kq5"],
+      "use": "引用CSDN来源时注明'正文未直接核验，仅使用搜索摘要片段'；若需强证据，应寻找同案例的独立开发者博客或GitHub Issue佐证。"
+    }
+  ]
+}

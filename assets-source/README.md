@@ -11,6 +11,5 @@
 
 ## 当前批次
 
-- [MVP 正式像素素材说明](furnace-fire/assets/mvp-formal-20261203/README.md)：92 个逻辑单位、103 个登记文件，专项验收 0 错误、0 警告，待导入 Cocos。
-- [MVP 正式素材交付文档](../docs/design/2026-12-03-mvp-formal-asset-batch-delivery.md)
-- [MVP 正式素材专项验收](../docs/validation/2026-12-03-mvp-formal-assets-validation.md)
+- [MVP 正式像素素材说明](furnace-fire/assets/mvp-formal-20261203/README.md)：主项目同哈希集成副本，92 个逻辑单位、103 个登记文件，待导入 Cocos。
+- 主项目唯一源：`D:/ccproject/douyin-minigame-competition/assets-source/furnace-fire/assets/mvp-formal-20261203/`

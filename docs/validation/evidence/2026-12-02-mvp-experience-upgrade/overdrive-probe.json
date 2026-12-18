@@ -1,0 +1,9 @@
+{
+  "state": "Playing",
+  "overdriveActive": true,
+  "heat": 0,
+  "remainingMs": 7067,
+  "elapsedMs": 33500,
+  "fireLeft": 3,
+  "pausedForEvidence": true
+}

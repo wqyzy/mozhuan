@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "canvasRect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "scale": 0.5416666666666666,
+  "steps": [
+    {
+      "step": "before",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-first-tool",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-none",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-back-hit-area",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null
+      }
+    },
+    {
+      "step": "reselect-order",
+      "state": {
+        "screen": "OrderIntro",
+        "state": null
+      }
+    },
+    {
+      "step": "reconfirm-order",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      }
+    },
+    {
+      "step": "tap-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-lantern-street-1-light-hook",
+          "orderName": "灯钩",
+          "toolId": null,
+          "layoutId": "wall",
+          "rarity": "normal",
+          "skinId": "default",
+          "ballItemId": null,
+          "paddleItemId": null,
+          "itemEffectsEnabled": true,
+          "fireLeft": 3,
+          "heat": 0,
+          "overdriveRemainingMs": 0,
+          "overdriveActive": false,
+          "score": 0,
+          "combo": 0,
+          "maxCombo": 0,
+          "progress": 0,
+          "bricksRemaining": 260,
+          "bumpers": 18,
+          "shieldsRemaining": 0,
+          "coreHp": 20,
+          "coreMaxHp": 20,
+          "coreDefeated": false,
+          "balls": 0,
+          "elapsedMs": 0,
+          "revealDelayMs": 0,
+          "choiceRemainingMs": 0,
+          "offeredCardIds": [],
+          "bossPhase": 0,
+          "bossHp": 20,
+          "bossMaxHp": 20,
+          "softTimeoutReached": false,
+          "activeBuffs": {
+            "slowRemainingMs": 0,
+            "wideRemainingMs": 0,
+            "shieldRemainingMs": 0,
+            "shieldCharges": 0
+          },
+          "grade": null,
+          "price": null,
+          "result": null
+        }
+      }
+    }
+  ]
+}

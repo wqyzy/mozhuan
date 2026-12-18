@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-12-16T18:13:28.769Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-scene-orders": "docs\\validation\\evidence\\2026-12-17-round5-experience\\01-scene-orders.png",
+    "02-order-intro-reroll": "docs\\validation\\evidence\\2026-12-17-round5-experience\\02-order-intro-reroll.png",
+    "03-order-intro-mythic-variant": "docs\\validation\\evidence\\2026-12-17-round5-experience\\03-order-intro-mythic-variant.png",
+    "04-battle-margin-probe": "docs\\validation\\evidence\\2026-12-17-round5-experience\\04-battle-margin-probe.png",
+    "05-codex-grid-glows": "docs\\validation\\evidence\\2026-12-17-round5-experience\\05-codex-grid-glows.png",
+    "06-codex-rare-blue": "docs\\validation\\evidence\\2026-12-17-round5-experience\\06-codex-rare-blue.png",
+    "07-codex-epic-purple": "docs\\validation\\evidence\\2026-12-17-round5-experience\\07-codex-epic-purple.png",
+    "08-codex-mythic-gold": "docs\\validation\\evidence\\2026-12-17-round5-experience\\08-codex-mythic-gold.png",
+    "09-codex-normal-fine-plain": "docs\\validation\\evidence\\2026-12-17-round5-experience\\09-codex-normal-fine-plain.png"
+  },
+  "records": [
+    {
+      "name": "orderIntroInitial",
+      "value": {
+        "rarity": "normal",
+        "brickCount": 195,
+        "coreMaxHp": 11,
+        "basePrice": 5,
+        "stored": null
+      }
+    },
+    {
+      "name": "orderIntroTexts",
+      "value": [
+        "刷新品级",
+        "基价：5 枚炉钱",
+        "推荐打法：瞄准核心 · 普通订单",
+        "清空全部可破坏砖块，并击破核心\n两件都做到才交差，失败可重打\n已完成订单可重玩刷新纪录"
+      ]
+    },
+    {
+      "name": "orderRerollSequence",
+      "value": [
+        {
+          "rarity": "normal",
+          "brickCount": 195,
+          "coreMaxHp": 11,
+          "basePrice": 5,
+          "stored": null
+        },
+        {
+          "rarity": "mythic",
+          "brickCount": 260,
+          "coreMaxHp": 15,
+          "basePrice": 8,
+          "stored": "mythic"
+        },
+        {
+          "rarity": "normal",
+          "brickCount": 195,
+          "coreMaxHp": 11,
+          "basePrice": 5,
+          "stored": "normal"
+        },
+        {
+          "rarity": "rare",
+          "brickCount": 231,
+          "coreMaxHp": 14,
+          "basePrice": 6,
+          "stored": "rare"
+        },
+        {
+          "rarity": "epic",
+          "brickCount": 247,
+          "coreMaxHp": 14,
+          "basePrice": 7,
+          "stored": "epic"
+        },
+        {
+          "rarity": "normal",
+          "brickCount": 195,
+          "coreMaxHp": 11,
+          "basePrice": 5,
+          "stored": "normal"
+        },
+        {
+          "rarity": "epic",
+          "brickCount": 247,
+          "coreMaxHp": 14,
+          "basePrice": 7,
+          "stored": "epic"
+        },
+        {
+          "rarity": "rare",
+          "brickCount": 231,
+          "coreMaxHp": 14,
+          "basePrice": 6,
+          "stored": "rare"
+        },
+        {
+          "rarity": "fine",
+          "brickCount": 213,
+          "coreMaxHp": 12,
+          "basePrice": 5,
+          "stored": "fine"
+        }
+      ]
+    },
+    {
+      "name": "orderRerollSummary",
+      "value": {
+        "taps": 8,
+        "distinct": [
+          "normal",
+          "mythic",
+          "rare",
+          "epic",
+          "fine"
+        ],
+        "alwaysChanged": true,
+        "brickByRarity": {
+          "normal": 195,
+          "mythic": 260,
+          "rare": 231,
+          "epic": 247,
+          "fine": 213
+        },
+        "priceByRarity": {
+          "normal": 5,
+          "mythic": 8,
+          "rare": 6,
+          "epic": 7,
+          "fine": 5
+        }
+      }
+    },
+    {
+      "name": "rarityBattleProbe",
+      "value": [
+        {
+          "rarity": "normal",
+          "orderBrickCount": 195,
+          "bricksTotal": 195,
+          "coreMaxHp": 11,
+          "ballSpeed": 350
+        },
+        {
+          "rarity": "mythic",
+          "orderBrickCount": 260,
+          "bricksTotal": 260,
+          "coreMaxHp": 15,
+          "ballSpeed": 500
+        }
+      ]
+    },
+    {
+      "name": "paddleMarginProbe",
+      "value": {
+        "visualWidth": 140,
+        "catchAtPlus16": true,
+        "catchAtPlus30": false
+      }
+    },
+    {
+      "name": "codexGridGlows",
+      "value": {
+        "selectedId": "manual-light-hook",
+        "effects": [
+          {
+            "rarity": "rare",
+            "kind": "cell"
+          },
+          {
+            "rarity": "epic",
+            "kind": "cell"
+          },
+          {
+            "rarity": "mythic",
+            "kind": "cell"
+          },
+          {
+            "rarity": "rare",
+            "kind": "detail"
+          },
+          {
+            "rarity": "rare",
+            "kind": "slot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "codexDetailGlows",
+      "value": [
+        {
+          "artifactId": "manual-light-hook",
+          "selectedId": "manual-light-hook",
+          "effects": [
+            {
+              "rarity": "rare",
+              "kind": "cell"
+            },
+            {
+              "rarity": "epic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "rare",
+              "kind": "detail"
+            },
+            {
+              "rarity": "rare",
+              "kind": "slot"
+            }
+          ]
+        },
+        {
+          "artifactId": "light-rack",
+          "selectedId": "light-rack",
+          "effects": [
+            {
+              "rarity": "rare",
+              "kind": "cell"
+            },
+            {
+              "rarity": "epic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "epic",
+              "kind": "detail"
+            },
+            {
+              "rarity": "epic",
+              "kind": "slot"
+            }
+          ]
+        },
+        {
+          "artifactId": "shade-holder",
+          "selectedId": "shade-holder",
+          "effects": [
+            {
+              "rarity": "rare",
+              "kind": "cell"
+            },
+            {
+              "rarity": "epic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "detail"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "slot"
+            }
+          ]
+        },
+        {
+          "artifactId": "carry-lantern-ring",
+          "selectedId": "carry-lantern-ring",
+          "effects": [
+            {
+              "rarity": "rare",
+              "kind": "cell"
+            },
+            {
+              "rarity": "epic",
+              "kind": "cell"
+            },
+            {
+              "rarity": "mythic",
+              "kind": "cell"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

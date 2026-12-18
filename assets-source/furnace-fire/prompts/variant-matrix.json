@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "matrix_version": "1.0.0",
+  "status": "draft",
+  "style_ref": "furnace-city-bright-pastoral-pixel@1.0.0",
+  "p0": {
+    "scenes": [
+      { "asset_id": "scene.storefront", "states": ["base"], "priority": "P0" },
+      { "asset_id": "scene.shop-interior", "states": ["base"], "priority": "P0" },
+      { "asset_id": "scene.battle", "states": ["base", "peak"], "priority": "P0" }
+    ],
+    "customers": [
+      { "asset_id": "customer.cui", "states": ["expecting", "satisfied", "disappointed", "familiar"], "priority": "P0" },
+      { "asset_id": "customer.tie", "states": ["expecting", "satisfied", "disappointed"], "priority": "P0" },
+      { "asset_id": "customer.monastery", "states": ["expecting", "satisfied", "disappointed"], "priority": "P0" }
+    ],
+    "wares": [
+      { "asset_id": "ware.light-hook", "states": ["base", "worn", "fire-mark", "in-use"], "priority": "P0" },
+      { "asset_id": "ware.light-rack", "states": ["base", "worn", "fire-mark", "in-use"], "priority": "P0" },
+      { "asset_id": "ware.shade-holder", "states": ["base", "worn", "fire-mark", "in-use"], "priority": "P0" },
+      { "asset_id": "ware.plowshare", "states": ["base", "worn", "fire-mark", "in-use"], "priority": "P0" },
+      { "asset_id": "ware.small-bronze-bell", "states": ["base", "worn", "fire-mark", "in-use"], "priority": "P0" }
+    ],
+    "result_theatres": [
+      { "asset_id": "result.light-hook", "variants": ["coarse", "good", "fine", "divine", "fail"], "priority": "P0" },
+      { "asset_id": "result.small-bronze-bell", "variants": ["coarse", "good", "fine", "divine", "fail"], "priority": "P0" }
+    ],
+    "ui": [
+      { "asset_id": "ui.button", "states": ["normal", "pressed", "disabled", "selected"], "priority": "P0" },
+      { "asset_id": "ui.panel", "states": ["normal", "selected", "warning"], "priority": "P0" },
+      { "asset_id": "ui.order-card", "states": ["normal", "selected", "locked"], "priority": "P0" },
+      { "asset_id": "ui.tool-card", "states": ["normal", "selected", "locked"], "priority": "P0" }
+    ]
+  },
+  "p1": {
+    "scenes": ["scene.town", "scene.farm", "scene.snow"],
+    "customers": ["customer.alu", "customer.tongbo", "customer.zhishi"],
+    "animations": ["customer.full-body", "ware.use-loop", "city-lights-transition"],
+    "result_theatres": ["result.light-rack", "result.shade-holder", "result.plowshare"]
+  },
+  "rules": {
+    "max_p0_assets": 60,
+    "max_palette_colors": 96,
+    "require_reference_anchor": true,
+    "require_human_review": true,
+    "license_pending_blocks_submission": true
+  }
+}

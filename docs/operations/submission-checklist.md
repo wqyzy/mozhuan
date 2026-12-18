@@ -22,9 +22,9 @@ tags: [operations, submission, competition]
 ## 游戏包
 
 - [ ] 构建版本已锁定
-- [ ] game.js/game.json/project.config.json 正确
-- [ ] 主包和总包符合限制
-- [ ] 抖音开发者工具运行通过
+- [x] game.js/game.json/project.config.json 正确
+- [x] 主包和总包符合限制
+- [x] 抖音开发者工具运行通过
 - [ ] 真机运行通过
 - [ ] 连续运行和前后台切换通过
 - [ ] 无阻断错误和敏感信息

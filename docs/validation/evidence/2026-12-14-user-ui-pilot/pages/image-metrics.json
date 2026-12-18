@@ -1,0 +1,68 @@
+{
+  "pages": [
+    {
+      "before": "p01-before.png",
+      "after": "p01-after.png",
+      "output": "p01-compare.png",
+      "differenceBBox": [
+        27,
+        124,
+        363,
+        589
+      ],
+      "differenceMeanRgb": [
+        6.859627536760239,
+        7.831783934864504,
+        7.478639567383643
+      ]
+    },
+    {
+      "before": "p07-before.png",
+      "after": "p07-after.png",
+      "output": "p07-compare.png",
+      "differenceBBox": [
+        22,
+        122,
+        367,
+        699
+      ],
+      "differenceMeanRgb": [
+        13.707118118847976,
+        15.549808603718557,
+        15.400267347186778
+      ]
+    }
+  ],
+  "pressed": [
+    {
+      "normal": "p01-after.png",
+      "pressed": "p01-after-pressed.png",
+      "differenceBBox": [
+        162,
+        248,
+        618,
+        1178
+      ],
+      "differenceMeanRgb": [
+        1.3345493073277432,
+        0.8764012942034269,
+        0.511201239518775
+      ]
+    },
+    {
+      "normal": "p07-after.png",
+      "pressed": "p07-after-pressed.png",
+      "differenceBBox": [
+        106,
+        1301,
+        674,
+        1394
+      ],
+      "differenceMeanRgb": [
+        1.2963444829262365,
+        0.6656861404787945,
+        0.36075540770445985
+      ]
+    }
+  ]
+}

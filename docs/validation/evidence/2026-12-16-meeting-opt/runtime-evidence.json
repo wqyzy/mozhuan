@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-12-16T14:16:15.339Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "00-home": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\00-home.png",
+    "00b-scene-hub": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\00b-scene-hub.png",
+    "00c-scene-orders": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\00c-scene-orders.png",
+    "00d-order-intro": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\00d-order-intro.png",
+    "01-guide-win": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\01-guide-win.png",
+    "02-guide-bricks": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\02-guide-bricks.png",
+    "03-guide-score": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\03-guide-score.png",
+    "04-guide-tools": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\04-guide-tools.png",
+    "05-shop-8-tools": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\05-shop-8-tools.png",
+    "06-tool-select-8": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\06-tool-select-8.png",
+    "07-round-ball-size": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\07-round-ball-size.png",
+    "08-overdrive-flame": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\08-overdrive-flame.png",
+    "10-finale-card": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\10-finale-card.png",
+    "11-settlement-five-rows": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\11-settlement-five-rows.png",
+    "12-boss-shield": "docs\\validation\\evidence\\2026-12-16-meeting-opt\\12-boss-shield.png"
+  },
+  "records": [
+    {
+      "name": "guideTabs",
+      "value": 4
+    },
+    {
+      "name": "shopToolRows",
+      "value": 8
+    },
+    {
+      "name": "ballRadius",
+      "value": 0
+    },
+    {
+      "name": "overdriveReached",
+      "value": true
+    },
+    {
+      "name": "rouletteReached",
+      "value": false
+    },
+    {
+      "name": "settlementReached",
+      "value": true
+    },
+    {
+      "name": "settlementTexts",
+      "value": [
+        "器物出炉",
+        "本炉得分",
+        "100",
+        "交付炉钱",
+        "+18",
+        "完成度 35/35",
+        "余火 20/20",
+        "连击 25/25（最高 268 连击，封顶 60）",
+        "火眼砖 10/10",
+        "用时 10/10",
+        "火眼砖＝带红色火纹的器坯，一击就碎，必定掉落道具",
+        "灯钩挂上街灯，纸灯稳稳当当。",
+        "器物已交付到场景。",
+        "纪录装备：无余火球道具 · 无挡板道具 · 效果开启",
+        "分享成绩",
+        "继续",
+        "返回首页"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

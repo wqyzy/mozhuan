@@ -1,0 +1,35 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-14T01:19:29.780Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "mode": "before",
+  "actions": [
+    {
+      "name": "wares",
+      "state": {
+        "screen": "Codex",
+        "seenArtifactIds": [],
+        "codexKeys": []
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p17-before-wares.png"
+    },
+    {
+      "name": "sets",
+      "state": {
+        "screen": "Codex"
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p17-before-sets.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

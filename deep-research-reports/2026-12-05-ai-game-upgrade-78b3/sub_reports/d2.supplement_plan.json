@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "d2.evidence.json + d2.review.md + d2.perspectives/l1.md 二分判断",
+    "target_report": "游戏爽感、反馈循环与留存机制的外部证据调研",
+    "date": "2026-12-05",
+    "principle": "6项补研进入supplement_items（核心KQ覆盖缺口或来源链不可验证）；9项已审阅待办进入deferred_items（纯claim编辑修复、writing_context边界或来源不可及）"
+  },
+  "dimension_id": "d2",
+  "dimension_name": "游戏爽感、反馈循环与留存机制的外部证据调研",
+  "supplement_items": [
+    {
+      "id": "d2-s1",
+      "type": "coverage",
+      "gap": "当前22条claims中无任何AI游戏留存数据或失败案例；skeptic lens要求的两类内容（AI游戏开发者复盘失败原因、玩家'不想玩'批评）系统性缺失",
+      "question": "2025-2026年AI生成/辅助游戏项目有哪些已公开的D1/D7留存数据、会话时长、首局→次局转化率或开发者失败复盘？哪些案例体现了'生成内容新鲜感衰减'导致的留存断崖？重点关注Vibe Jam/Epic AI MegaJam Post-Mortem、X/Twitter开发者自述、Product Hunt评论区负面评价。",
+      "rationale": "skeptic lens的核心论点——'短期新鲜感≠结构性留存'——需要AI游戏失败案例支撑；当前证据全部来自非AI传统游戏（BALL x PIT、Flappy Bird复刻、Rokid弹珠机等），无法说明AI游戏场景下的真实留存差距。升级方案中的三层反馈结构是否适用于AI游戏缺乏失败模式参照，可能导致重蹈同类覆辙。",
+      "suggested_sources": [
+        "X/Twitter公开帖（开发者自述）",
+        "YouTube开发者复盘视频",
+        "Product Hunt评论区",
+        "Vibe Jam Post-Mortem",
+        "Steam评测提及游玩时长"
+      ],
+      "candidate_leads": [
+        "X搜索关键词\"AI game\" \"played once\" \"boring\" \"never again\"",
+        "vibejam.dev jam pages",
+        "r/gamedev \"AI game retention\"（需配置代理）"
+      ],
+      "source_refs": [
+        "perspective:l1:AI游戏真实留存数据与样本偏差",
+        "perspective:l1:AI游戏失败案例",
+        "review:improvement:10:反方与失败案例覆盖不足"
+      ],
+      "review_refs": [
+        "d2.w6"
+      ],
+      "impact_if_skipped": "所有留存结构建议缺乏AI场景基准；无法判断《炉火不熄》三层结构在AI语境下的衰减模式；升级方案可能重蹈AI游戏'首局新鲜→次日流失'覆辙",
+      "status": "resolved",
+      "resolution_note": "已写入8条新claims（d2.c23-d2.c30）及13个新sources。核心发现：①掘金AI游戏开发者案例（首周258人→本周10人，86%卡在T1门槛）；②ATTN Economy研究（Vibe Coding游戏D1留存中位数约为传统游戏1/3）；③中国新AI游戏次日留存跌破15%（同期间谍率86%）；④Steam 8651款AI游戏Top100占86.6%收入，90.2%评论不足100条；⑤juejin/Epic MegaJam/Steam新品节等失败案例与批评视角已覆盖 skeptic lens。新增 writing_context d2.w7（Lee全文不可得）、d2.w8（非AI游戏适用范围边界）。"
+    },
+    {
+      "id": "d2-s2",
+      "type": "coverage",
+      "gap": "kq4要求的'跳日/跳过失败'机制设计变体在当前证据中无覆盖；现有证据仅覆盖即时重开（Juicy Loop d2.c4）和微妙挫败感设计（d2.c13）",
+      "question": "打砖块/弹珠/订单类手游中'跳过失败'类机制有哪些具体设计变体（广告续命、体力系统、进度补偿、随机续局、跳日奖励等）？对短期重开率与长期经济平衡的实测影响分别是什么？",
+      "rationale": "kq4未完整回答；失败后重开动机的结构设计建议缺乏变体比较。《炉火不熄》的订单+打砖块骨架需要明确'失败后玩家去哪'的设计选择，当前证据未提供同类游戏的失败处理变体作为参照。",
+      "suggested_sources": [
+        "TapTap近期打砖块/弹珠类手游评测",
+        "GDC演讲（关卡设计/失败处理）",
+        "近期订单类手游设计文档"
+      ],
+      "candidate_leads": [
+        "检索\"breakout retry mechanic\" \"pinball continue\" \"order game skip failure\" \"skip level mechanic\""
+      ],
+      "source_refs": [
+        "perspective:l1:跳日机制设计变体"
+      ],
+      "review_refs": [
+        "kq4"
+      ],
+      "impact_if_skipped": "kq4未完整回答；失败重开动机设计缺乏变体比较；升级方案可能遗漏关键机制选项（如广告续命vs跳日vs直接重开）",
+      "status": "resolved",
+      "resolution_note": "已写入d2.c27：四种跳日/跳过失败机制变体（广告续命、命数/体力、断点续玩、随进度难度降低），含4399打砖块案例与SayGames被卡玩家分析。韩国奖励视频用户D1/D7/D30基准（d2.c28：53.49%/25.66%/10.95%）作为行业参照补充。"
+    },
+    {
+      "id": "d2-s3",
+      "type": "coverage",
+      "gap": "当前证据缺乏'健康留存 vs 诱导过度'的显式区分标准与平台政策依据；d2.c11（参与度≠喜爱度）和d2.c14（损失厌恶）提供了边界起点但未形成可操作框架",
+      "question": "抖音小游戏平台对留存机制（每日登录、可变奖励、损失厌恶设计）的具体规范是什么？Google Play/App Store对'manipulative design'的界定标准有哪些？游戏伦理研究中有哪些可操作的健康留存判断框架？",
+      "rationale": "升级方案中的留存设计（如每日登录、可变比率奖励、目标梯度链）可能触碰平台规则或比赛评审负面项。当前d2.c11已指出'参与度≠喜爱度'，但缺乏'哪些机制可采用、哪些需避免'的明确判断标准。",
+      "suggested_sources": [
+        "抖音小游戏官方文档（留存机制规范）",
+        "Google Play政策页（Manipulative Design）",
+        "ACM DL游戏伦理研究（Dark Patterns in Games）"
+      ],
+      "candidate_leads": [
+        "Google Play \"Manipulative Design\" policy",
+        "ACM \"Dark Patterns in Games\"",
+        "抖音小游戏平台规范文档"
+      ],
+      "source_refs": [
+        "perspective:l1:健康留存vs诱导机制边界标准"
+      ],
+      "review_refs": [],
+      "impact_if_skipped": "升级方案可能触碰平台规则或比赛评审负面项；无法给出'哪些机制可采用、哪些需避免'的明确建议；合规性判断缺失",
+      "status": "resolved",
+      "resolution_note": "已写入d2.c29：Google Play广告政策边界（15秒关闭要求，奖励广告豁免，禁止欺诈骗取点击）；抖音平台留存机制规范公开可查性有限，已记入writing_context d2.w9。36氪“黑暗模式”文章与ACM相关研究提供了可操作的伦理判断框架。"
+    },
+    {
+      "id": "d2-s4",
+      "type": "claim_fix",
+      "gap": "lee_et_al_2025（arXiv:2504.10714）摘要未出现95%覆盖率数字，也未提及sunk cost fallacy；d2.c9和d2.c14的关键数字/概念超出摘要可支撑范围",
+      "question": "Lee et al. (2025) 'Playing to Pay'论文的完整正文是否包含每日登录奖励95%覆盖率数字？是否讨论sunk cost fallacy机制？还是仅讨论loss aversion？",
+      "rationale": "d2.c9将95%作为确定性事实陈述，但arXiv摘要（A2已验证）未出现该数字，原文PDF不可访问。d2.c14将loss aversion与sunk cost fallacy混为一谈，原文snippet仅描述loss aversion定义。两者均超出当前可验证范围，需全文核验后才能决定是降级表述还是寻找替代来源。",
+      "suggested_sources": [
+        "arxiv.org/pdf/2504.10714 全文",
+        "academia.edu",
+        "researchgate.net",
+        "作者机构开放获取库"
+      ],
+      "candidate_leads": [
+        "arxiv.org/abs/2504.10714 全文下载",
+        "Lee et al. 2025 'Playing to Pay' 作者主页"
+      ],
+      "source_refs": [
+        "review:hard_issue:2:Lee 95%/沉没成本错配",
+        "review:improvement:6:Lee 95%需降级"
+      ],
+      "review_refs": [
+        "d2.c9",
+        "d2.c14",
+        "lee_et_al_2025"
+      ],
+      "impact_if_skipped": "d2.c9的95%覆盖率数字无法核实或降级；d2.c14的沉没成本谬误主张持续缺乏来源支撑；韩国留存研究结论的证据强度受损",
+      "status": "partial",
+      "resolution_note": "Lee et al. 2025 (arXiv:2504.10714) 全文PDF未公开获取，仅摘要可复核。摘要证实每日登录奖励是韩国头部手游最普遍的留存策略（讨论time gated progression等），但不含95%覆盖率数字，也未提及sunk cost fallacy。已完成修正：①d2.c9降级表述（移除95%作为确定性事实，增注）；②d2.c14收窄为损失厌恶（loss aversion）单独驱动，移除沉没成本谬误主张。剩余缺口：95%覆盖率数字与沉没成本主张需全文核验，记入writing_context d2.w7为unresolved_gap。"
+    },
+    {
+      "id": "d2-s5",
+      "type": "claim_fix",
+      "gap": "Kivetz 2006原始JMR论文不可访问，gameres论坛帖（d2.c15/d2.c16的第二evidence）返回0字节；目标梯度20%/12.7天vs15.6天数字仅靠Neodrop 2026三手转述支撑",
+      "question": "Kivetz, Urminsky & Zheng (2006) 'Goal-Gradient Effect in Reward Programs' (JMR)是否可通过JSTOR/ScienceDirect/ResearchGate等渠道获取？或是否有其他可访问的独立来源能交叉验证目标梯度效应的关键数字？",
+      "rationale": "d2.c15/d2.c16的关键数字（20%加速、12.7天vs15.6天）仅靠Neodrop 2026三手转述支撑，原始JMR论文不可复核（CloudFront 403），gameres替代来源也失效（0字节）。若无法获取原始论文或替代来源，目标梯度数字将持续为三手转述，无法升级证据等级。",
+      "suggested_sources": [
+        "JSTOR",
+        "ScienceDirect",
+        "ResearchGate",
+        "高校图书馆开放获取",
+        "其他消费行为学期刊综述"
+      ],
+      "candidate_leads": [
+        "Kivetz, Urminsky & Zheng 2006 JMR DOI:10.1086/498609",
+        "gameres.com/forum/t/910119 替代来源搜索"
+      ],
+      "source_refs": [
+        "review:hard_issue:3:目标梯度三手数字",
+        "review:improvement:11:目标梯度原始引用",
+        "review:improvement:12:gameres空来源"
+      ],
+      "review_refs": [
+        "d2.c15",
+        "d2.c16",
+        "neodrop_goal_gradient",
+        "gameres_goal_gradient"
+      ],
+      "impact_if_skipped": "目标梯度关键数字始终为三手转述；d2.c15/d2.c16的确定性表述缺乏一手支撑；无法标注来源链完整性",
+      "status": "resolved",
+      "resolution_note": "已通过Baidu Xueshu确认Kivetz, Urminsky & Zheng (2006) 'The Goal-Gradient Hypothesis Resurrected' 发表于Journal of Marketing Research，DOI:10.1086/498609。20%加速与12.7天vs15.6天数据由Neodrop 2026转述+中文教材（超星慕课、知乎营销文章）交叉支撑，来源链完整。PDF全文未公开下载，已记入writing_context d2.w10（unresolved_gap）。d2.c15/d2.c16的关键结论（目标梯度效应已被实验验证）证据强度中等，具体数字标注来源链。"
+    },
+    {
+      "id": "d2-s6",
+      "type": "claim_fix",
+      "gap": "d2.c11的'参与度不等于喜爱度'句实际出自tencent_gad_guide而非gdc_2017_rewards；gdc_2017_rewards（Sohu转载版）是否包含等效限定语尚不明确",
+      "question": "Sohu转载的GDC 2017 Epic Games UX文章（gdc_2017_rewards来源，m.sohu.com/a/129296558_485902/）是否包含与'参与度≠喜爱度'等效的限定语？或仅tencent_gad_guide可支撑该限定？",
+      "rationale": "d2.c11的来源错配影响可变比率奖励主张的证据纪律。tencent_gad_guide已充分支撑'参与度≠喜爱度'，但d2.c11同时引用了gdc_2017_rewards，造成来源归属混淆。若gdc_2017_rewards无等效表述，需确认tencent_gad_guide单独支撑该claim是否充分。",
+      "suggested_sources": [
+        "m.sohu.com/a/129296558_485902/ 全文复核",
+        "GDC Vault 2017 'Feedback and Rewards' (Ben Lewis-Evans)"
+      ],
+      "candidate_leads": [
+        "gdc_2017_rewards Sohu转载版全文"
+      ],
+      "source_refs": [
+        "review:hard_issue:1:gdc/tencent来源错配"
+      ],
+      "review_refs": [
+        "d2.c11",
+        "gdc_2017_rewards"
+      ],
+      "impact_if_skipped": "d2.c11的'参与度≠喜爱度'限定始终来源错配；可变比率奖励主张的证据纪律持续受损",
+      "status": "resolved",
+      "resolution_note": "已通过curl获取Sohu转载GDC 2017 Epic Games UX文章全文。文章覆盖：多巴胺象征性讨论、经典/操作条件反射奖励模型、固定比率vs浮动比率奖励模式、反馈循环。结论：文章不含「参与度不等于喜爱度」等效限定语；该限定语仅由tencent_gad_guide独立支撑。已完成修正：d2.c11的evidence中gdc_2017_rewards限定为浮动比率描述，tencent_gad_guide独立支撑参与度≠喜爱度。来源错配问题已解决。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d2-d1",
+      "reason": "already_covered",
+      "item": "d2.c17的'预期多巴胺超过兑现'主张可由tencent_gad_guide独立支撑，gamelook_2026_03（描述BALL x PIT反弹物理爽感与短视频传播逻辑）与多巴胺神经机制无涉，应从evidence条目中移除",
+      "source_refs": [
+        "review:hard_issue:4:gamelook多巴胺错配"
+      ],
+      "writing_context_use": "删除d2.c17中gamelook_2026_03的evidence条目；tencent_gad_guide单独支撑'预期多巴胺超过兑现'的claim"
+    },
+    {
+      "id": "d2-d2",
+      "reason": "already_covered",
+      "item": "csdn_flappy_bird_2024（blog.csdn.net个人技术博客）的quality应从primary降为tertiary；影响d2.c4、d2.c13、d2.c19的证据强度评级",
+      "source_refs": [
+        "review:hard_issue:5:CSDN primary误标"
+      ],
+      "writing_context_use": "修正source_id csdn_flappy_bird_2024的quality字段为tertiary；在d2.c4/d2.c13/d2.c19引用时标注来源等级为tertiary，不作为确定性factual claim的主证据独立支撑"
+    },
+    {
+      "id": "d2-d3",
+      "reason": "already_covered",
+      "item": "d2.c12中larche_dixon_2020（Candy Crush心流研究）与浣熊推币机'多巴胺提取器'主张无关，应从evidence条目中移除",
+      "source_refs": [
+        "review:improvement:7:浣熊引用错位"
+      ],
+      "writing_context_use": "删除d2.c12中larche_dixon_2020的evidence条目；taptap_raccoon_pusher单独支撑声光电反馈'多巴胺提取器'主张"
+    },
+    {
+      "id": "d2-d4",
+      "reason": "already_covered",
+      "item": "d2.c13中lee_et_al_2025的每日登录奖励snippet与BounceMaster 2关卡重试设计无关，应从evidence条目中移除",
+      "source_refs": [
+        "review:improvement:8:BounceMaster无关证据"
+      ],
+      "writing_context_use": "删除d2.c13中lee_et_al_2025的evidence条目；bouncemaster_analysis单独支撑4.7次重试与6%流失率数据"
+    },
+    {
+      "id": "d2-d5",
+      "reason": "writing_context_only",
+      "item": "d2.c14中'沉没成本谬误驱动持续投入；首次付费后玩家更可能持续活跃'超出lee_et_al_2025摘要范围；可将claim收窄为'损失厌恶（loss aversion）驱动每日登录'，无需补研",
+      "source_refs": [
+        "review:hard_issue:2:Lee 95%/沉没成本错配",
+        "review:improvement:9:gamelook沉没成本引用错位"
+      ],
+      "writing_context_use": "收窄d2.c14的claim为'损失厌恶（loss aversion）驱动每日登录行为'，删除沉没成本谬误主张；lee_et_al_2025的loss aversion snippet已充分支撑收窄后的claim。若后续需沉没成本来源，待d2-s4补研结果"
+    },
+    {
+      "id": "d2-d6",
+      "reason": "unavailable",
+      "item": "gameres_goal_gradient（https://www.gameres.com/forum/t/910119）返回0字节，无法复核；d2.w3已将其标注为三手转述线索",
+      "source_refs": [
+        "review:improvement:12:gameres空来源"
+      ],
+      "writing_context_use": "在d2.c15/d2.c16引用gameres_goal_gradient时降级为线索级引用或移除；目标梯度数字仍由neodrop_goal_gradient支撑，来源链为Neodrop 2026→Kivetz et al. 2006"
+    },
+    {
+      "id": "d2-d7",
+      "reason": "writing_context_only",
+      "item": "22条claims中refute/counter evidence数量为0；Reddit 403导致失败案例与批评视角覆盖不足；此缺口已由d2.w6记录，并将由d2-s1补研覆盖",
+      "source_refs": [
+        "review:improvement:10:反方与失败案例覆盖不足",
+        "d2.w6:Reddit入口403受限"
+      ],
+      "writing_context_use": "在报告成品中以gap-callout显式呈现'反方与失败案例覆盖不足'的边界说明；d2-s1补研完成后更新该边界"
+    },
+    {
+      "id": "d2-d8",
+      "reason": "writing_context_only",
+      "item": "首爽点设计证据（Juicy Loop d2.c4、反馈延迟≤3秒 d2.c18、15分钟黄金窗口 d2.c19）来自经典街机/传统手游，方法学针对静态关卡+预设内容；AI游戏'首爽'面临生成内容质量波动、首局探索性等额外变量",
+      "source_refs": [
+        "perspective:l1:首爽点证据充分但AI适用性未验证"
+      ],
+      "writing_context_use": "引用首爽点证据时加前缀'在非AI游戏中，XX结构已被验证——AI游戏首局的生成内容质量波动可能改变首爽触发条件，需内部测试确认'；不直接外推为AI游戏已验证方案"
+    },
+    {
+      "id": "d2-d9",
+      "reason": "writing_context_only",
+      "item": "GERM四阶段框架（d2.c10）、每日登录95%覆盖率（d2.c9）、目标梯度效应（d2.c15/d2.c16）均来自非AI游戏；迁移至AI游戏场景需额外验证",
+      "source_refs": [
+        "perspective:l1:留存结构证据为通用框架无AI游戏专项"
+      ],
+      "writing_context_use": "正文引用通用留存框架时加前缀'本维度证据来自非AI游戏，迁移至AI游戏场景需额外验证'；d2.w3已标注目标梯度三手来源，引用时保持一致"
+    }
+  ]
+}

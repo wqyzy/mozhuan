@@ -74,7 +74,7 @@ $requiredFiles = @(
   'assets-source/licenses.md','builds/README.md','scripts/validate-workspace.ps1'
 )
 $allowedRootFiles = @('AGENTS.md','README.md','CLAUDE.md','GEMINI.md','.gitignore')
-$allowedRootDirs = @('.agents','.workbuddy','.trae','docs','deep-research-reports','game',$nativeProject,'assets-source','builds','scripts','tests','tools','_temp','_archive')
+$allowedRootDirs = @('.agents','.workbuddy','.trae','.stepcode','docs','deep-research-reports','game',$nativeProject,'assets-source','builds','scripts','tests','tools','_temp','_archive')
 
 foreach ($dir in $requiredDirs) {
   if (-not (Test-Path -LiteralPath (Join-Path $root $dir) -PathType Container)) {
@@ -157,7 +157,9 @@ foreach ($file in $markdownFiles) {
   }
 }
 
-# Required baseline files must be tracked by Git.
+# Required baseline files must be tracked by Git. Non-ASCII paths use a direct
+# `git ls-files --error-unmatch` fallback so Windows console code pages cannot
+# produce false negatives for the native project directory.
 $trackedFiles = @(git -c core.quotepath=false ls-files)
 foreach ($file in $requiredFiles) {
   if ($trackedFiles -notcontains $file) { $errors.Add("Required file not tracked by Git: $file") }

@@ -1,0 +1,18 @@
+﻿{
+    "version":  "v0.1.0-rc.3",
+    "commit":  "c7e22fa",
+    "branch":  "feature/mvp-framework",
+    "platform":  "bytedance-mini-game",
+    "appid":  "tt92ade4100cde33e202",
+    "build_mode":  "Release",
+    "build_exit_code":  36,
+    "build_finished":  true,
+    "main_bytes":  1882289,
+    "archive_bytes":  505083,
+    "archive_sha256":  "0B3B41D8374C8F53F0C62E52C543C59D7C2731A9A0888D889D6568AD7E119884",
+    "main_js_sha256":  "A90F26B20649711685A2A991550B52158CC2219A692748103EEC3EC9EE9CC697",
+    "automation_api":  "stripped",
+    "js_syntax":  "pass",
+    "preview_schema":  "https://t.zijieimg.com/i4RURNj4/",
+    "created_at":  "2026-12-02T01:40:21.0147421+08:00"
+}

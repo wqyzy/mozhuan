@@ -3,7 +3,7 @@ title: 构建与发布流程
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-08
 source: Cocos 3.8.8 正式工程与当前构建尝试
 tags: [engineering, build, release, bytedance]
 ---
@@ -12,33 +12,32 @@ tags: [engineering, build, release, bytedance]
 
 ## 当前状态
 
-正式工程已初始化，Main 2D 场景存在。使用正确平台 ID `bytedance-mini-game` 的 debug/release 空构建均已完成，产物齐全；当前包体约 5.62MB，主包 ≤4MB 仍需优化。抖音 CLI、模拟器编译、预览二维码与首次真机启动已通过；完整真机矩阵与稳定性待验证。
+v0.1.0-rc.25-remaining-assets 全素材候选已完成 Web/Release 构建、自动化 API 裁剪、分包与包体门禁。Release 主包 2,074,444 字节，总包 14,045,426 字节，真实 AppID 已写入，自动化 API 缺席。真机矩阵、稳定性与盲测尚未验证。
 
 ## 环境
 
 - Cocos Creator：`D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe`
-- 项目：`D:\ccproject\douyin-minigame-competition\game`
+- 项目：`D:\ccproject\douyin-minigame-competition-mvp\game`
 - 启动前移除子进程 `ELECTRON_RUN_AS_NODE`。
 
 ## 最低流程
-
-日常开发验证到预览为止；需要上传测试通道时，先按 [抖音预览与测试通道上传 SOP](../operations/douyin-preview-upload-sop.md) 完成预检，不按“先传一次看报错”的方式试错。
 
 1. 关闭占用 game/ 的 Cocos 编辑器窗口。
 2. 运行静态检查与核心逻辑测试。
 3. 编辑器内完成 Main 场景回归。
 4. 构建 bytedance-minigame。
 5. 检查 game.js、game.json、project.config.json、AppID、方向、资源路径。
-6. 统计主包/总包体积。
-7. 导入抖音开发者工具，编译、预览；确需上传时按 SOP 执行并保存回执。
-8. 真机验证触摸、生命周期、音频、安全区、性能。
-9. 归档构建、校验和与验证记录到 builds/。
+6. 运行 scripts/configure-v05-subpackages.mjs，写入官方 subPackages 配置与分包 game.js 入口。
+7. 统计主包/总包体积。
+8. 导入抖音开发者工具，编译、预览。
+9. 真机验证触摸、生命周期、音频、安全区、性能。
+10. 归档构建、校验和与验证记录到 builds/。
 
-## 常用构建命令
+## 构建命令（待复验）
 
 ```powershell
 $env:ELECTRON_RUN_AS_NODE = $null
-& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition\game" --build "platform=bytedance-mini-game;debug=true"
+& "D:\Cocos\CocosCreator-v3.8.8\CocosCreator.exe" --project "D:\ccproject\douyin-minigame-competition-mvp\game" --build "platform=bytedance-mini-game;debug=false"
 ```
 
 ## Debug 空构建结果
@@ -51,8 +50,8 @@ $env:ELECTRON_RUN_AS_NODE = $null
 
 ## 通过条件
 
-- 命令退出码 0。
-- 生成可检查的 bytedance-minigame 产物。
+- 构建日志出现 `build Task (bytedance-mini-game) Finished`，并生成可检查的 bytedance-mini-game 产物；Cocos 进程退出码 36 需结合默认参数警告、语法、包体与 IDE 编译共同判定。
+- 生成可检查的 bytedance-mini-game 产物。
 - game.js/game.json/project.config.json 齐全。
 - 抖音开发者工具编译通过。
 - 真机冒烟通过。

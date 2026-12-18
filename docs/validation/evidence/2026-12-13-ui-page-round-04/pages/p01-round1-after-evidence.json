@@ -1,0 +1,81 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-13T07:37:09.934Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "mode": "after",
+  "actions": [
+    {
+      "name": "1",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "introSeen": false,
+          "tutorialHintsSeen": []
+        },
+        "introLabels": [
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续",
+          "跳过过场"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p01-after-1.png"
+    },
+    {
+      "name": "2",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "introSeen": false,
+          "tutorialHintsSeen": []
+        },
+        "introLabels": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。",
+          "点击继续",
+          "跳过过场"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p01-after-2.png"
+    },
+    {
+      "name": "3",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "save": {
+          "coins": 0,
+          "fragments": 0,
+          "introSeen": false,
+          "tutorialHintsSeen": []
+        },
+        "introLabels": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。",
+          "开始营业"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-13-ui-page-round-04\\pages\\p01-after-3.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

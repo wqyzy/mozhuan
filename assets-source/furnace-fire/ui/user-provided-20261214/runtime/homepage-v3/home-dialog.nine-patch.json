@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "v05.ui.pilot.home.panel.dialog",
+  "state": "normal",
+  "group": "panel",
+  "image": "home-dialog.png",
+  "width": 704,
+  "height": 232,
+  "insets": [
+    64,
+    64,
+    64,
+    64
+  ],
+  "stretch": [
+    64,
+    64,
+    640,
+    168
+  ],
+  "content": [
+    64,
+    64,
+    640,
+    168
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "textureFilter": "nearest",
+  "transparent": true
+}

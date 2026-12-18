@@ -3,7 +3,7 @@ title: 资产台账
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-15
+updated: 2026-12-19
 source: 项目内部
 tags: [assets, register]
 ---
@@ -31,3 +31,5 @@ tags: [assets, register]
 | A030 | 主页按钮六组配色变体 | 6 张 560×96 + 6 张 280×48 + 总览 + ZIP | 同一主页按钮形状，仅改变外框与内框配色 | 项目 / 用户参考 | 项目原创 | `furnace-fire/ui/button-frame-variants-20261214/homepage-color-variants/manifest.json` | P02 主页按钮状态与风格变体 | 已生成，6/6 形状、Alpha、中心色与最近邻一致性通过 |
 | A031 | 主页按钮三状态光影 | 3 张 560×96 状态 PNG + 3 张 592×128 投影演示 + GIF | 在主页深蓝金按钮上增加淡高光、内阴影与外投影 | 项目 / 用户参考 | 项目原创 | `furnace-fire/ui/button-frame-variants-20261214/homepage-light-states/manifest.json` | P02 主页按钮正常、悬停、按下反馈 | 已生成，三状态形状一致、GIF 3 帧验证通过 |
 | A032 | 标题界面框与按钮 · 代码复刻 | 8 张透明 PNG（1x–4x）+ 并排对照 4 张 + 自包含预览页 + manifest/report | 用户提供的 941×1672 标题界面原图；纯 JS 程序化绘制（矩形、线段、噪声、回纹），无贴图 | 项目 / 用户参考 | 项目原创 | `furnace-fire/ui/frame-button-replica-20261214/manifest.json` | 标题界面对话框与「开始营业」按钮 | 已生成，面板外框环误差 18.1（72% 像素 ≤24），待用户确认 |
+| TITLE-REF2-20261218 | 「炉火不熄」火焰战徽标题（用户参考图 2） | 原始 1 + 游戏标题 1（1280×720 RGBA） | 用户提供参考图 + Pillow 去白底/柔化/烘焙副标题 | 用户 / 项目二次处理 | 用户提供；正式提交前确认素材授权与生成声明 | `assets-source/furnace-fire/assets/2026-12-18-title-ref2/炉火不熄-参考图2-原始.png`；生成脚本 `scripts/generate-fire-title-asset.py`；游戏文件 `game/assets/v05/formal/title/fire-emblem-title-1280x720.png` | 首页与首幕标题 | 已接入；右下角生成水印已裁除，正式提交前请确认无角标源文件 |
+| CALLOGRAPHY-20261219 | 「炉火不熄」书法题字（场景预告卡落款） | 原始 1 + 游戏题字 1（592×260 RGBA） | 用户提供书法字图片 + 脚本去水印/裁切/预乘缩放/边缘淡出 | 用户 / 项目二次处理 | 用户提供；正式提交前确认素材授权与生成声明 | `assets-source/furnace-fire/assets/2026-12-19-scene-card-calligraphy/炉火不熄-书法字-用户原图.png`；生成脚本 `scripts/generate-scene-card-calligraphy-asset.py`；游戏文件 `game/assets/v05/formal/title/fire-calligraphy-ink-592x260.png` | 场景大厅最后一张「敬请期待」预告卡底部山水题字 | 已接入；原图右下角「豆包AI生成」水印已去除，正式提交前请确认无角标源文件 |

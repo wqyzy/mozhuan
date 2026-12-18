@@ -1,0 +1,187 @@
+{
+  "runtimeContext": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "browser": "Edge headless via Playwright"
+  },
+  "actions": [
+    {
+      "name": "intro",
+      "state": {
+        "screen": "Intro",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/01-intro.png"
+    },
+    {
+      "name": "scene-hub",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/02-scene-hub.png"
+    },
+    {
+      "name": "shop",
+      "state": {
+        "screen": "Shop",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/02b-shop.png"
+    },
+    {
+      "name": "scene-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/03-scene-orders.png"
+    },
+    {
+      "name": "order-intro",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/04-order-intro.png"
+    },
+    {
+      "name": "tool-select",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/05-tool-select.png"
+    },
+    {
+      "name": "round-start",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/06-round-start.png"
+    },
+    {
+      "name": "battle-playing",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/07-battle-playing.png"
+    },
+    {
+      "name": "paused",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/07b-paused.png"
+    },
+    {
+      "name": "resumed",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/07c-resumed.png"
+    },
+    {
+      "name": "settlement",
+      "state": {
+        "screen": "SceneHub",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/09b-settlement.png"
+    },
+    {
+      "name": "codex",
+      "state": {
+        "screen": "Codex",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/14-codex.png"
+    },
+    {
+      "name": "shop-for-settings",
+      "state": {
+        "screen": "Shop",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/02b-shop-settings.png"
+    },
+    {
+      "name": "settings",
+      "state": {
+        "screen": "Shop",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/15-settings.png"
+    },
+    {
+      "name": "boss-orders",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/16-boss-orders.png"
+    },
+    {
+      "name": "boss-order-intro",
+      "state": {
+        "screen": "OrderIntro",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/17-boss-order-intro.png"
+    },
+    {
+      "name": "boss-tool-select",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/18-boss-tool-select.png"
+    },
+    {
+      "name": "boss-round-start",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "RoundStart",
+          "orderId": "scene-ancient-temple-5-small-bronze-bell",
+          "score": 0,
+          "result": null
+        }
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/19-boss-round-start.png"
+    },
+    {
+      "name": "boss-peak",
+      "state": {
+        "screen": "Round",
+        "state": {
+          "state": "Boss",
+          "orderId": "scene-ancient-temple-5-small-bronze-bell",
+          "score": 282800,
+          "result": null
+        }
+      },
+      "image": "docs/validation/evidence/2026-12-11-ui-polish/web/20-boss-peak.png"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "exceptions": [],
+  "final": {
+    "screen": "Round",
+    "state": {
+      "state": "Boss",
+      "orderId": "scene-ancient-temple-5-small-bronze-bell",
+      "score": 289300,
+      "result": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;let steps=0;while(!a.getState().overdriveActive&&steps<180){a.simulate(1,true,true,false);steps++;}a.setPaused(true);return JSON.stringify({overdrive:a.getState().overdriveActive,steps,state:a.getState().state,heat:a.getState().heat});})() success",
+    "returnValue": "{\"overdrive\":true,\"steps\":30,\"state\":\"Playing\",\"heat\":0}"
+  }
+}

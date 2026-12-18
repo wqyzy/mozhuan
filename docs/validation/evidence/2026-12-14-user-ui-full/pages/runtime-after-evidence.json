@@ -1,0 +1,765 @@
+{
+  "runtimeContext": {
+    "projectPath": "D:\\ccproject\\douyin-minigame-competition-mvp\\game\\build\\web-mobile",
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "indexModifiedAt": "2026-12-14T12:32:02.901Z",
+    "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3"
+  },
+  "mode": "after",
+  "actions": [
+    {
+      "name": "p01-home.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Home",
+        "state": null,
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          "开始营业"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p01-home.png"
+    },
+    {
+      "name": "p01-intro-1.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "labels": [
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "炉火不熄",
+          "你是陶阿烬，半间炉的年轻炼器师。",
+          "从今天起，接手半间炉。",
+          "点击继续"
+        ],
+        "buttons": [
+          "点击继续"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p01-intro-1.png"
+    },
+    {
+      "name": "p01-intro-2.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "labels": [
+          "天生奇宝 · 余火球",
+          "你天生能操纵先天奇宝余火球。",
+          "拖动老火钳，让它替你击破核心。",
+          "点击继续"
+        ],
+        "buttons": [
+          "点击继续"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p01-intro-2.png"
+    },
+    {
+      "name": "p01-intro-3.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Intro",
+        "state": null,
+        "labels": [
+          "第一处委托 · 灯市街",
+          "街坊带着请求来找你，帮他们把器物打好。",
+          "先选场景，再选订单，最后开炉。",
+          "开始营业"
+        ],
+        "buttons": [
+          "开始营业"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p01-intro-3.png"
+    },
+    {
+      "name": "p02-scene-hub.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "SceneHub",
+        "state": null,
+        "labels": [
+          "炉火不熄",
+          "炉钱",
+          "999",
+          "碎片",
+          "0",
+          "灯市街",
+          "上元前让灯市街重新亮起来",
+          "已完成 0/5",
+          "场景总分 0/500",
+          "未解锁",
+          "完成前一处场景后开启",
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "buttons": [
+          "查看场景订单",
+          "重玩纪录",
+          "场景宝箱",
+          "炉具铺",
+          "图鉴",
+          "纪录",
+          "设置"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p02-scene-hub.png"
+    },
+    {
+      "name": "p03-shop.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Shop",
+        "state": null,
+        "labels": [
+          "炉火不熄 · 铺子",
+          "炉钱 999",
+          "首章进度 0/5",
+          "器物图鉴",
+          "继续接单",
+          "炉具置办",
+          "分光锤 · 80 炉钱",
+          "可置办",
+          "碰挡板分裂球；最多 4 球；球速、挡板宽度减半",
+          "错金錾 · 140 炉钱",
+          "可置办",
+          "夹灰砖与普通砖一击碎；普通砖不掉落",
+          "风箱 · 200 炉钱",
+          "可置办",
+          "球速 -15%；连击窗口 +1 秒；倍率上限 -1 档",
+          "官模 · 260 炉钱",
+          "可置办",
+          "自选 3 种砖阵之一；本局无落物",
+          "声音与震动"
+        ],
+        "buttons": [
+          "器物图鉴",
+          "继续接单",
+          "声音与震动"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.plaque",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary",
+          "asset:v05.ui.user.homepage-v3.panel.dialog"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p03-shop.png"
+    },
+    {
+      "name": "p04-settings.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Settings",
+        "state": null,
+        "labels": [
+          "声音与震动",
+          "设置已自动保存",
+          "声音：开",
+          "震动：开",
+          "反馈：舒适",
+          "返回"
+        ],
+        "buttons": [
+          "声音：开",
+          "震动：开",
+          "反馈：舒适",
+          "返回"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p04-settings.png"
+    },
+    {
+      "name": "p05-scene-orders.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "SceneOrders",
+        "state": null,
+        "labels": [
+          "灯市街 · 订单",
+          "上元前让灯市街重新亮起来",
+          "场景总分 0/500",
+          "宝箱 0/3",
+          "灯钩",
+          "瞄准核心 · 普通",
+          "当前可接",
+          "6 炉钱",
+          "灯架",
+          "多球齐发 · 普通",
+          "未解锁",
+          "8 炉钱",
+          "灯罩托",
+          "打墙反弹 · 精良",
+          "未解锁",
+          "10 炉钱",
+          "提灯环",
+          "瞄准核心 · 精良",
+          "未解锁",
+          "12 炉钱",
+          "走马灯架",
+          "多球齐发 · 稀有",
+          "未解锁",
+          "24 炉钱",
+          "375 分解锁",
+          "450 分解锁",
+          "500 分解锁",
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "buttons": [
+          "炉具铺",
+          "宝箱装备"
+        ],
+        "assets": [
+          "asset:v05.ui.user.order-original.plaque",
+          "asset:v05.ui.user.order-original.panel.compact",
+          "asset:v05.ui.user.order-original.ticket.normal",
+          "asset:v05.ui.user.order-original.ticket.locked",
+          "asset:v05.ui.user.order-original.button.secondary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p05-scene-orders.png"
+    },
+    {
+      "name": "p06-inventory.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "SceneInventory",
+        "state": null,
+        "labels": [
+          "灯市街 · 宝箱与装备",
+          "当前装备",
+          "碎片 0",
+          "余火球 · 未装备",
+          "老火钳 · 未装备",
+          "道具效果",
+          "已开启",
+          "普通45% · 精良30% · 稀有18% · 史诗6% · 神话1%\n5 箱保底史诗或更好 · 15 箱保底神话 · 重复转化碎片",
+          "余火球",
+          "老火钳",
+          "青石余火",
+          "普通 · 持有 0",
+          "装备",
+          "兑换 15",
+          "流金余火",
+          "稀有 · 持有 0",
+          "装备",
+          "兑换 40",
+          "星火余火",
+          "史诗 · 持有 0",
+          "装备",
+          "兑换 65",
+          "回响余火",
+          "史诗 · 持有 0",
+          "装备",
+          "兑换 65",
+          "不熄余火",
+          "神话 · 持有 0",
+          "装备",
+          "兑换 100",
+          "旧木火钳",
+          "普通 · 持有 0",
+          "装备",
+          "兑换 15",
+          "余火纹火钳",
+          "精良 · 持有 0",
+          "装备",
+          "兑换 25",
+          "听火火钳",
+          "稀有 · 持有 0",
+          "装备",
+          "兑换 40"
+        ],
+        "buttons": [],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.plaque",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.secondary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p06-inventory.png"
+    },
+    {
+      "name": "p07-order-intro.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "OrderIntro",
+        "state": null,
+        "labels": [
+          "接单 · 第 1 单",
+          "给崔掌柜的孙女打一枚能挂街灯的灯钩。",
+          "普通",
+          "器物：灯钩",
+          "基价：6 枚炉钱",
+          "目标：击破炼器核心，砖块可以不清",
+          "推荐打法：瞄准核心 · 普通订单",
+          "交货规则",
+          "击破炼器核心即可交差\n失败可立即重打，不推进场景\n已完成订单可重玩刷新纪录",
+          "应下这单"
+        ],
+        "buttons": [
+          "应下这单"
+        ],
+        "assets": [
+          "asset:v05.ui.user.order-original.plaque",
+          "asset:v05.ui.user.order-original.panel.dialog",
+          "asset:v05.ui.user.order-original.ticket.normal",
+          "asset:v05.ui.user.order-original.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p07-order-intro.png"
+    },
+    {
+      "name": "p08-tool-select.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "ToolSelect",
+        "state": null,
+        "labels": [
+          "当前订单：灯钩",
+          "开工前选 1 件炉具",
+          "推荐打法：瞄准核心",
+          "空手也能打，击破核心即可交差",
+          "炉具可在铺子用炉钱解锁",
+          "开炉",
+          "去铺子"
+        ],
+        "buttons": [
+          "开炉",
+          "去铺子"
+        ],
+        "assets": [
+          "asset:v05.ui.user.order-original.plaque",
+          "asset:v05.ui.user.order-original.panel.compact",
+          "asset:v05.ui.user.order-original.panel.dialog",
+          "asset:v05.ui.user.order-original.button.primary",
+          "asset:v05.ui.user.order-original.button.secondary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p08-tool-select.png"
+    },
+    {
+      "name": "p09-layout-select.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "LayoutSelect",
+        "state": null,
+        "labels": [
+          "官模：选择砖阵",
+          "当前订单：灯钩",
+          "墙 · 稳",
+          "门 · 窄",
+          "旋 · 绕",
+          "换件炉具"
+        ],
+        "buttons": [
+          "墙 · 稳",
+          "门 · 窄",
+          "旋 · 绕",
+          "换件炉具"
+        ],
+        "assets": [
+          "asset:v05.ui.user.order-original.panel.dialog",
+          "asset:v05.ui.user.order-original.button.primary",
+          "asset:v05.ui.user.order-original.button.secondary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p09-layout-select.png"
+    },
+    {
+      "name": "p10-round.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Round",
+        "state": "RoundStart",
+        "labels": [
+          "当前订单：灯钩",
+          "核心 20/20",
+          "0 分 · 0 连击 · 0 秒",
+          "拖动火钳接住余火球 · 点击提前发球"
+        ],
+        "buttons": [],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.order-original.panel.compact"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p10-round.png"
+    },
+    {
+      "name": "p11-tutorial-hint.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "Round",
+        "state": "Playing",
+        "labels": [
+          "当前订单：灯钩",
+          "核心 20/20",
+          "100 分 · 1 连击 · 1 秒",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "左右拖动老火钳，接住余火球。",
+          "正中炉心"
+        ],
+        "buttons": [],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.order-original.panel.compact"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p11-tutorial-hint.png"
+    },
+    {
+      "name": "p14-pause.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "Round",
+        "state": "Playing",
+        "labels": [
+          "当前订单：灯钩",
+          "核心 20/20",
+          "200 分 · 2 连击 · 1 秒",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "左右拖动老火钳，接住余火球。",
+          "正中炉心",
+          "已暂停",
+          "炉火与计时都已停下，准备好后继续。",
+          "继续游戏"
+        ],
+        "buttons": [
+          "继续游戏"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.order-original.panel.compact",
+          "asset:v05.ui.user.order-original.panel.dialog",
+          "asset:v05.ui.user.order-original.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p14-pause.png"
+    },
+    {
+      "name": "p12-choice.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "Round",
+        "state": "Choice",
+        "labels": [
+          "改炉三选一",
+          "挑一张，炉火等你。",
+          "添一把炭\n+1 球｜球速 +5%",
+          "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1",
+          "必须点击一张改炉卡；不点不会继续。"
+        ],
+        "buttons": [
+          "添一把炭\n+1 球｜球速 +5%",
+          "换一勺水\n破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "封这一炉\n挡板 +20% 到终局｜连击倍率上限 -1"
+        ],
+        "assets": [
+          "asset:v05.ui.user.order-original.panel.dialog",
+          "asset:v05.ui.user.order-original.button.primary",
+          "asset:v05.ui.user.order-original.button.secondary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p12-choice.png"
+    },
+    {
+      "name": "p13-boss-intro.png",
+      "pass": true,
+      "expectedPack": "order-original",
+      "state": {
+        "screen": "Round",
+        "state": "Playing",
+        "labels": [
+          "当前订单：小铜钟",
+          "核心 28/28 · 护盾 12",
+          "0 分 · 0 连击 · 1 秒",
+          "拖动火钳接住余火球 · 点击提前发球",
+          "护盾将尽 · 钟心现",
+          "铜钟护盾散开，核心只有三击；留意每六秒补盾。",
+          "钟心 HP 28/28"
+        ],
+        "buttons": [],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.order-original.panel.compact"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p13-boss-intro.png"
+    },
+    {
+      "name": "p15-notice.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Shop",
+        "state": null,
+        "labels": [
+          "炉火不熄 · 铺子",
+          "炉钱 919",
+          "首章进度 0/5",
+          "器物图鉴",
+          "继续接单",
+          "炉具置办",
+          "分光锤 · 80 炉钱",
+          "已置办",
+          "碰挡板分裂球；最多 4 球；球速、挡板宽度减半",
+          "错金錾 · 140 炉钱",
+          "可置办",
+          "夹灰砖与普通砖一击碎；普通砖不掉落",
+          "风箱 · 200 炉钱",
+          "可置办",
+          "球速 -15%；连击窗口 +1 秒；倍率上限 -1 档",
+          "官模 · 260 炉钱",
+          "已置办",
+          "自选 3 种砖阵之一；本局无落物",
+          "声音与震动",
+          "已置办 分光锤",
+          "分光锤 · 已置办"
+        ],
+        "buttons": [
+          "器物图鉴",
+          "继续接单",
+          "声音与震动"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.plaque",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary",
+          "asset:v05.ui.user.homepage-v3.panel.dialog"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p15-notice.png"
+    },
+    {
+      "name": "p16-settlement-success.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Settlement",
+        "state": "GradeSettlement",
+        "labels": [
+          "器物出炉",
+          "本炉得分",
+          "99",
+          "交付炉钱",
+          "+18",
+          "灯钩挂上街灯，纸灯稳稳当当。",
+          "完成度 100%",
+          "余火 100%",
+          "最大连击 250",
+          "火眼清除 93%",
+          "器物已交付到场景。",
+          "纪录装备：无余火球道具 · 无火钳道具 · 效果开启",
+          "分享成绩",
+          "返回首页",
+          "重玩本单"
+        ],
+        "buttons": [
+          "分享成绩",
+          "返回首页",
+          "重玩本单"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p16-settlement-success.png"
+    },
+    {
+      "name": "p16-settlement-fail.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Settlement",
+        "state": "FailSettlement",
+        "labels": [
+          "这一炉没成",
+          "本炉得分",
+          "0",
+          "交付炉钱",
+          "+0",
+          "这一炉没成，随时可以再来。",
+          "完成度 0%",
+          "余火 0%",
+          "最大连击 1",
+          "火眼清除 0%",
+          "失败回炉，锁定粗品，价格 ×0.5",
+          "场景进度未推进，可立即重打。",
+          "分享成绩",
+          "立即重打",
+          "返回首页"
+        ],
+        "buttons": [
+          "分享成绩",
+          "立即重打",
+          "返回首页"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.panel.dialog",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.button.primary"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p16-settlement-fail.png"
+    },
+    {
+      "name": "p17-codex.png",
+      "pass": true,
+      "expectedPack": "homepage-v3",
+      "state": {
+        "screen": "Codex",
+        "state": null,
+        "labels": [
+          "器物图鉴",
+          "已收集品级 1/125 · 25 件场景器物",
+          "器物",
+          "套装奖励",
+          "灯钩",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "未发现",
+          "灯钩",
+          "已收集 · 成功交付过",
+          "最高稀有度：普通",
+          "普通",
+          "成1 败0",
+          "精良",
+          "0/0",
+          "稀有",
+          "0/0",
+          "史诗",
+          "0/0",
+          "神话",
+          "0/0",
+          "完成场景订单并击破核心后计入收集。"
+        ],
+        "buttons": [
+          "器物",
+          "套装奖励"
+        ],
+        "assets": [
+          "asset:v05.ui.user.homepage-v3.plaque",
+          "asset:v05.ui.user.homepage-v3.panel.compact",
+          "asset:v05.ui.user.homepage-v3.button.primary",
+          "asset:v05.ui.user.homepage-v3.button.secondary",
+          "asset:v05.ui.user.homepage-v3.panel.dialog"
+        ]
+      },
+      "image": "docs\\validation\\evidence\\2026-12-14-user-ui-full\\pages\\p17-codex.png"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

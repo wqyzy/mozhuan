@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "batch": "B04",
+  "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B04-batch-sheet.png",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "canvasPx": 128,
+  "contentTargetPx": 96,
+  "cellMarginRatio": 0.01,
+  "backgroundRemoval": "edge flood fill (4-neighbour, tolerance 62)",
+  "cleaning": "8-connected components; drop area<40px; drop thin (short side<=12px) components within 44px of crop edge",
+  "normalization": "alpha bbox scaled to fit 96px on the longest side, centred on 128px canvas",
+  "keptExisting": [
+    "coin",
+    "fire"
+  ],
+  "files": [
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 32,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-32.png",
+      "bytes": 714
+    },
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 64,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-64.png",
+      "bytes": 1805
+    },
+    {
+      "id": "v05.ui.icon.fire",
+      "label": "炉火",
+      "size": 128,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-fire-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-fire-128.png",
+      "bytes": 4101
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 32,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-32.png",
+      "bytes": 1270
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 64,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-64.png",
+      "bytes": 3171
+    },
+    {
+      "id": "v05.ui.icon.coin",
+      "label": "炉钱",
+      "size": 128,
+      "reprocessed": false,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-coin-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-coin-128.png",
+      "bytes": 7984
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-32.png",
+      "bytes": 905
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-64.png",
+      "bytes": 2071
+    },
+    {
+      "id": "v05.ui.icon.settings",
+      "label": "设置",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-settings-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-settings-128.png",
+      "bytes": 5320
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-32.png",
+      "bytes": 780
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-64.png",
+      "bytes": 1890
+    },
+    {
+      "id": "v05.ui.icon.codex",
+      "label": "图鉴",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-codex-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-codex-128.png",
+      "bytes": 4990
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-32.png",
+      "bytes": 695
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-64.png",
+      "bytes": 1676
+    },
+    {
+      "id": "v05.ui.icon.furnace",
+      "label": "炉具",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-furnace-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-furnace-128.png",
+      "bytes": 4206
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-32.png",
+      "bytes": 514
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-64.png",
+      "bytes": 1371
+    },
+    {
+      "id": "v05.ui.icon.share",
+      "label": "分享",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-share-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-share-128.png",
+      "bytes": 3117
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-32.png",
+      "bytes": 666
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-64.png",
+      "bytes": 1374
+    },
+    {
+      "id": "v05.ui.icon.back",
+      "label": "返回",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-back-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-back-128.png",
+      "bytes": 3484
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-32.png",
+      "bytes": 590
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-64.png",
+      "bytes": 1220
+    },
+    {
+      "id": "v05.ui.icon.calendar",
+      "label": "日历",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-calendar-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-calendar-128.png",
+      "bytes": 2737
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-32.png",
+      "bytes": 1026
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-64.png",
+      "bytes": 2135
+    },
+    {
+      "id": "v05.ui.icon.map",
+      "label": "场景地图",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-map-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-map-128.png",
+      "bytes": 5914
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 32,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-32.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-32.png",
+      "bytes": 985
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 64,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-64.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-64.png",
+      "bytes": 2487
+    },
+    {
+      "id": "v05.ui.icon.chest",
+      "label": "宝箱",
+      "size": 128,
+      "reprocessed": true,
+      "source": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\processed\\b04\\icon-chest-128.png",
+      "game": "game\\assets\\v05\\formal\\icons-b04\\icon-chest-128.png",
+      "bytes": 5961
+    }
+  ]
+}

@@ -1,0 +1,1873 @@
+{
+  "runtime": {
+    "projectType": "web-mobile",
+    "browser": "Chrome/158.0.8127.108",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2
+    },
+    "canvasRect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "scale": 0.5416666666666666
+  },
+  "screens": {
+    "ferryOrders": "SceneOrders",
+    "ferryOrderIntro": "OrderIntro",
+    "p08None": "ToolSelect",
+    "afterStartNone": "Round",
+    "afterStartHammer": "Round",
+    "p08Empty": "ToolSelect"
+  },
+  "probes": {
+    "ferryOrders": {
+      "sprites": [
+        {
+          "name": "asset:v05.ware.scene-order-tea-lift.medium",
+          "parent": "PixelButton",
+          "x": -232,
+          "y": 0,
+          "worldX": 227.5555555555556,
+          "worldY": 1904.1367521367522,
+          "width": 96,
+          "height": 96,
+          "active": true
+        },
+        {
+          "name": "asset:v05.ware.scene-order-kettle-hook.medium",
+          "parent": "PixelButton",
+          "x": -232,
+          "y": 0,
+          "worldX": 227.5555555555556,
+          "worldY": 1676.5811965811968,
+          "width": 96,
+          "height": 96,
+          "active": true
+        }
+      ]
+    },
+    "ferryOrderIntro": {
+      "sprites": [
+        {
+          "name": "asset:v05.ware.scene-order-tea-lift",
+          "parent": "UIRoot",
+          "x": 0,
+          "y": 165,
+          "worldX": 640,
+          "worldY": 1678.3589743589744,
+          "width": 192,
+          "height": 192,
+          "active": true
+        }
+      ]
+    },
+    "p08None": {
+      "panels": [
+        {
+          "x": 0,
+          "y": 396,
+          "width": 636,
+          "height": 112,
+          "active": true
+        },
+        {
+          "x": 0,
+          "y": -162,
+          "width": 636,
+          "height": 740,
+          "active": true
+        }
+      ],
+      "buttons": [
+        {
+          "label": "开炉",
+          "labelVisible": true,
+          "x": 0,
+          "y": 276,
+          "width": 636,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 596,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.primary",
+              "x": 0,
+              "y": 0,
+              "width": 636,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 84,
+              "active": true,
+              "text": "开炉"
+            }
+          ]
+        },
+        {
+          "label": "不带炉具",
+          "labelVisible": true,
+          "x": 0,
+          "y": 60,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.selected",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": true,
+              "text": "不带炉具"
+            },
+            {
+              "name": "ToolSelectedFrame",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 246,
+              "y": 0,
+              "width": 80,
+              "height": 28,
+              "active": true,
+              "text": "已选"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -68,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fengxiang",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "分光锤"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：每 2.5 秒碰板分裂 1 球，最多 4 球"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：球速 -50%；挡板宽度 -50%"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -196,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.cuojinzhan",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "错金錾"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：夹灰砖与普通砖均 1 击"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：普通砖不掉落"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -324,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.guanmo",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "官模"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：从 3 个砖阵中选 1 个"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：本局没有落物"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -452,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fenguangchui",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "风箱"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：球速 -15%，连击窗口 +1 秒"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：连击倍率上限降 1 档"
+            }
+          ]
+        }
+      ]
+    },
+    "p08SplitHammer": {
+      "buttons": [
+        {
+          "label": "开炉 · 分光锤",
+          "labelVisible": true,
+          "x": 0,
+          "y": 276,
+          "width": 636,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 596,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.primary",
+              "x": 0,
+              "y": 0,
+              "width": 636,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 84,
+              "active": true,
+              "text": "开炉 · 分光锤"
+            }
+          ]
+        },
+        {
+          "label": "不带炉具",
+          "labelVisible": true,
+          "x": 0,
+          "y": 60,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": true,
+              "text": "不带炉具"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -68,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.selected",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fengxiang",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "分光锤"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：每 2.5 秒碰板分裂 1 球，最多 4 球"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：球速 -50%；挡板宽度 -50%"
+            },
+            {
+              "name": "ToolSelectedFrame",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 246,
+              "y": 30,
+              "width": 80,
+              "height": 28,
+              "active": true,
+              "text": "已选"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -196,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.cuojinzhan",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "错金錾"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：夹灰砖与普通砖均 1 击"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：普通砖不掉落"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -324,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.guanmo",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "官模"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：从 3 个砖阵中选 1 个"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：本局没有落物"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -452,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fenguangchui",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "风箱"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：球速 -15%，连击窗口 +1 秒"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：连击倍率上限降 1 档"
+            }
+          ]
+        }
+      ]
+    },
+    "p08GoldChisel": {
+      "buttons": [
+        {
+          "label": "开炉 · 错金錾",
+          "labelVisible": true,
+          "x": 0,
+          "y": 276,
+          "width": 636,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 596,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.primary",
+              "x": 0,
+              "y": 0,
+              "width": 636,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 84,
+              "active": true,
+              "text": "开炉 · 错金錾"
+            }
+          ]
+        },
+        {
+          "label": "不带炉具",
+          "labelVisible": true,
+          "x": 0,
+          "y": 60,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": true,
+              "text": "不带炉具"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -68,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fengxiang",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "分光锤"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：每 2.5 秒碰板分裂 1 球，最多 4 球"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：球速 -50%；挡板宽度 -50%"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -196,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.selected",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.cuojinzhan",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "错金錾"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：夹灰砖与普通砖均 1 击"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：普通砖不掉落"
+            },
+            {
+              "name": "ToolSelectedFrame",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 246,
+              "y": 30,
+              "width": 80,
+              "height": 28,
+              "active": true,
+              "text": "已选"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -324,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.guanmo",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "官模"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：从 3 个砖阵中选 1 个"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：本局没有落物"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -452,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fenguangchui",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "风箱"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：球速 -15%，连击窗口 +1 秒"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：连击倍率上限降 1 档"
+            }
+          ]
+        }
+      ]
+    },
+    "p08Cleared": {
+      "buttons": [
+        {
+          "label": "开炉",
+          "labelVisible": true,
+          "x": 0,
+          "y": 276,
+          "width": 636,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 596,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.primary",
+              "x": 0,
+              "y": 0,
+              "width": 636,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 84,
+              "active": true,
+              "text": "开炉"
+            }
+          ]
+        },
+        {
+          "label": "不带炉具",
+          "labelVisible": true,
+          "x": 0,
+          "y": 60,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.selected",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": true,
+              "text": "不带炉具"
+            },
+            {
+              "name": "ToolSelectedFrame",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 246,
+              "y": 0,
+              "width": 80,
+              "height": 28,
+              "active": true,
+              "text": "已选"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -68,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fengxiang",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "分光锤"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：每 2.5 秒碰板分裂 1 球，最多 4 球"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：球速 -50%；挡板宽度 -50%"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -196,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.cuojinzhan",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "错金錾"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：夹灰砖与普通砖均 1 击"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：普通砖不掉落"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -324,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.guanmo",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "官模"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：从 3 个砖阵中选 1 个"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：本局没有落物"
+            }
+          ]
+        },
+        {
+          "label": "",
+          "labelVisible": false,
+          "x": 0,
+          "y": -452,
+          "width": 596,
+          "height": 120,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 556,
+          "fontSize": 1,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.ticket.normal",
+              "x": 0,
+              "y": 0,
+              "width": 596,
+              "height": 120,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 556,
+              "height": 108,
+              "active": false,
+              "text": ""
+            },
+            {
+              "name": "asset:v05.tool.fenguangchui",
+              "x": -242,
+              "y": 0,
+              "width": 48,
+              "height": 48,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "风箱"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": 0,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "得：球速 -15%，连击窗口 +1 秒"
+            },
+            {
+              "name": "PixelLabel",
+              "x": 40,
+              "y": -30,
+              "width": 476,
+              "height": 32,
+              "active": true,
+              "text": "失：连击倍率上限降 1 档"
+            }
+          ]
+        }
+      ]
+    },
+    "p08Empty": {
+      "panels": [
+        {
+          "x": 0,
+          "y": 396,
+          "width": 636,
+          "height": 112,
+          "active": true
+        },
+        {
+          "x": 0,
+          "y": 10,
+          "width": 636,
+          "height": 420,
+          "active": true
+        }
+      ],
+      "buttons": [
+        {
+          "label": "开炉",
+          "labelVisible": true,
+          "x": 0,
+          "y": -298,
+          "width": 540,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 500,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.primary",
+              "x": 0,
+              "y": 0,
+              "width": 540,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 500,
+              "height": 84,
+              "active": true,
+              "text": "开炉"
+            }
+          ]
+        },
+        {
+          "label": "返回",
+          "labelVisible": true,
+          "x": 0,
+          "y": -418,
+          "width": 540,
+          "height": 96,
+          "labelX": 0,
+          "labelY": 0,
+          "labelWidth": 500,
+          "fontSize": 24,
+          "labelAlign": 1,
+          "children": [
+            {
+              "name": "asset:v05.ui.user.order-original.button.secondary",
+              "x": 0,
+              "y": 0,
+              "width": 540,
+              "height": 96,
+              "active": true,
+              "text": null
+            },
+            {
+              "name": "ButtonLabel",
+              "x": 0,
+              "y": 0,
+              "width": 500,
+              "height": 84,
+              "active": true,
+              "text": "返回"
+            }
+          ]
+        }
+      ]
+    },
+    "choice3": {
+      "sim": {
+        "state": "Choice",
+        "offeredCardIds": [
+          "add-coal",
+          "change-water",
+          "seal-furnace"
+        ]
+      },
+      "bonds": [],
+      "cards": [
+        {
+          "label": "添一把炭 / +1 球｜球速 +5%",
+          "card": {
+            "x": 0,
+            "y": 163,
+            "width": 620,
+            "height": 154
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.tiantan",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        },
+        {
+          "label": "换一勺水 / 破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "card": {
+            "x": 0,
+            "y": -19,
+            "width": 620,
+            "height": 154
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.huanshui",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        },
+        {
+          "label": "封这一炉 / 挡板 +20% 到终局｜连击倍率上限 -1",
+          "card": {
+            "x": 0,
+            "y": -201,
+            "width": 620,
+            "height": 154
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.fenglu",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        }
+      ]
+    },
+    "choice4": {
+      "sim": {
+        "state": "Choice",
+        "offeredCardIds": [
+          "add-coal",
+          "change-water",
+          "seal-furnace",
+          "ask-help"
+        ]
+      },
+      "bonds": [
+        "shangyuan-lamps"
+      ],
+      "cards": [
+        {
+          "label": "添一把炭 / +1 球｜球速 +5%",
+          "card": {
+            "x": 0,
+            "y": 196,
+            "width": 620,
+            "height": 120
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.tiantan",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        },
+        {
+          "label": "换一勺水 / 破碎范围 +1 砖｜显形变慢 1.5 秒",
+          "card": {
+            "x": 0,
+            "y": 64,
+            "width": 620,
+            "height": 120
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.huanshui",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        },
+        {
+          "label": "封这一炉 / 挡板 +20% 到终局｜连击倍率上限 -1",
+          "card": {
+            "x": 0,
+            "y": -68,
+            "width": 620,
+            "height": 120
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.fenglu",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 24,
+            "align": 0
+          }
+        },
+        {
+          "label": "请帮手 / +1 球；连击窗口 +1 秒｜球速 +5%；挡板宽度 -10%",
+          "card": {
+            "x": 0,
+            "y": -200,
+            "width": 620,
+            "height": 120
+          },
+          "background": null,
+          "icon": {
+            "name": "asset:v05.card.qingbangshou",
+            "x": -222,
+            "y": 0,
+            "width": 48,
+            "height": 48,
+            "leftEdge": -246,
+            "rightEdge": -198
+          },
+          "text": {
+            "x": 57,
+            "y": 0,
+            "width": 466,
+            "leftEdge": -176,
+            "fontSize": 19,
+            "align": 0
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "p08PrimaryUnderSummary": true,
+    "p08ToolBoxBelowPrimary": true,
+    "p08FiveRowsInsideBox": true,
+    "p08NoneRowLabel": true,
+    "p08PrimaryDefaultLabel": true,
+    "p08PrimaryShowsSplitHammer": true,
+    "p08PrimaryShowsGoldChisel": true,
+    "p08PrimaryClearedBackToDefault": true,
+    "p08RowIconsAligned": true,
+    "p08RowLabelsAligned": true,
+    "p08StartsWithoutTool": true,
+    "p08StartsWithTool": true,
+    "p08DefaultMarksNoneRow": true,
+    "p08HammerMarksHammerRow": true,
+    "p08ChiselMarksChiselRow": true,
+    "p08ClearedMarksNoneRow": true,
+    "p08EmptyKeepsTwoEqualButtons": true,
+    "choice3HasThreeCards": true,
+    "choice4HasFourCards": true,
+    "choice3IconsAligned": true,
+    "choice3TextsAligned": true,
+    "choice4IconsAligned": true,
+    "choice4TextsAligned": true
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "ok": true
+}

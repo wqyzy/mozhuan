@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "batch": "B13",
+  "source": "assets-source/furnace-fire/assets/asset-batch-20261209/B13-batch-sheet.png",
+  "sourceSha256": "1fdb9535add4defec94f62c652b73705df7895ae699cfce848565e584df131ad",
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "sizes": [
+    32,
+    64,
+    128
+  ],
+  "paletteColors": 96,
+  "backgroundRemoval": "edge flood fill threshold 42",
+  "logicalAssets": 10,
+  "files": [
+    {
+      "id": "v05.fx.spark",
+      "batch": "B13",
+      "slug": "particle-spark",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-32.png",
+      "game": "game/assets/v05/formal/b13/particle-spark-32.png",
+      "bytes": 666,
+      "sha256": "fc0a6cb7aa16a750d6fd93193e568e896993cebf9b3aeca97505257b12c10377"
+    },
+    {
+      "id": "v05.fx.spark",
+      "batch": "B13",
+      "slug": "particle-spark",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-64.png",
+      "game": "game/assets/v05/formal/b13/particle-spark-64.png",
+      "bytes": 2411,
+      "sha256": "8c384b51c4ade0c1e56fc74f6d21a80c3b33b92c75c6f32c04f663cadd781828"
+    },
+    {
+      "id": "v05.fx.spark",
+      "batch": "B13",
+      "slug": "particle-spark",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-128.png",
+      "game": "game/assets/v05/formal/b13/particle-spark-128.png",
+      "bytes": 7141,
+      "sha256": "b4d44e5b3a99fe4b27a84ccdcf17aa91d0ddc8355084fd97dc0c2fc5a9a3713e"
+    },
+    {
+      "id": "v05.fx.smoke",
+      "batch": "B13",
+      "slug": "particle-smoke",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-32.png",
+      "game": "game/assets/v05/formal/b13/particle-smoke-32.png",
+      "bytes": 635,
+      "sha256": "bd03a8a1aca89a978a39746ac7bcea8f61d1a0d6c842a56310b8ed1fd7ca015e"
+    },
+    {
+      "id": "v05.fx.smoke",
+      "batch": "B13",
+      "slug": "particle-smoke",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-64.png",
+      "game": "game/assets/v05/formal/b13/particle-smoke-64.png",
+      "bytes": 1723,
+      "sha256": "89dd61236a98451b64ec177d6592bbaf5a9d647ae38ff58ae8de018ba3d715b0"
+    },
+    {
+      "id": "v05.fx.smoke",
+      "batch": "B13",
+      "slug": "particle-smoke",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-128.png",
+      "game": "game/assets/v05/formal/b13/particle-smoke-128.png",
+      "bytes": 3602,
+      "sha256": "cd5416770030ce23501a2f1a7ad0874c61d4ac3d9ed8cf3bfb358a9be26cee91"
+    },
+    {
+      "id": "v05.fx.debris",
+      "batch": "B13",
+      "slug": "particle-debris",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-32.png",
+      "game": "game/assets/v05/formal/b13/particle-debris-32.png",
+      "bytes": 712,
+      "sha256": "eb4f1f7a260eeb8050233ff14790436984e637b8f4080ac61d2de5b866c8df4f"
+    },
+    {
+      "id": "v05.fx.debris",
+      "batch": "B13",
+      "slug": "particle-debris",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-64.png",
+      "game": "game/assets/v05/formal/b13/particle-debris-64.png",
+      "bytes": 2145,
+      "sha256": "82572bc8e1bff37446bb5704a1f0b1eb4cb345c4cc479f0be5731e27bdce835e"
+    },
+    {
+      "id": "v05.fx.debris",
+      "batch": "B13",
+      "slug": "particle-debris",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-128.png",
+      "game": "game/assets/v05/formal/b13/particle-debris-128.png",
+      "bytes": 6081,
+      "sha256": "347e4777e015b38a23f896798c36fafd81143c6967e3849f3b7849b7a61e1e58"
+    },
+    {
+      "id": "v05.fx.trail",
+      "batch": "B13",
+      "slug": "trail-ember",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-32.png",
+      "game": "game/assets/v05/formal/b13/trail-ember-32.png",
+      "bytes": 1159,
+      "sha256": "c9c0afd712bea6711675d092b8a280d1f84129e30a5573c4c76e415631468a62"
+    },
+    {
+      "id": "v05.fx.trail",
+      "batch": "B13",
+      "slug": "trail-ember",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-64.png",
+      "game": "game/assets/v05/formal/b13/trail-ember-64.png",
+      "bytes": 3410,
+      "sha256": "e8afa190017bbcc3c4a30cbf6a348a13ffcda4044e5e13dcee4001cb3596a5cf"
+    },
+    {
+      "id": "v05.fx.trail",
+      "batch": "B13",
+      "slug": "trail-ember",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-128.png",
+      "game": "game/assets/v05/formal/b13/trail-ember-128.png",
+      "bytes": 8491,
+      "sha256": "d5b06d2546d4832daf562290a875da0688fc911151259546bf4bf92092a96183"
+    },
+    {
+      "id": "v05.fx.hit",
+      "batch": "B13",
+      "slug": "hit-star",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-32.png",
+      "game": "game/assets/v05/formal/b13/hit-star-32.png",
+      "bytes": 630,
+      "sha256": "44f305e9277f577dadca27ba672f27edce2d24be4d9059727a5d567337ce0b21"
+    },
+    {
+      "id": "v05.fx.hit",
+      "batch": "B13",
+      "slug": "hit-star",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-64.png",
+      "game": "game/assets/v05/formal/b13/hit-star-64.png",
+      "bytes": 2196,
+      "sha256": "7bf2df13ec5dd7b44364173775b30f09b4c13dab6c51be6967c6cceb580e9bf9"
+    },
+    {
+      "id": "v05.fx.hit",
+      "batch": "B13",
+      "slug": "hit-star",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-128.png",
+      "game": "game/assets/v05/formal/b13/hit-star-128.png",
+      "bytes": 6066,
+      "sha256": "05de40c8f728985cce81c3e7ec2e0a019b96af7df2693c29bd4cdfc97da7cbaf"
+    },
+    {
+      "id": "v05.fx.whitehot",
+      "batch": "B13",
+      "slug": "whitehot-edge",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-32.png",
+      "game": "game/assets/v05/formal/b13/whitehot-edge-32.png",
+      "bytes": 603,
+      "sha256": "0b484378e20a3749562587235ce307d152339ffb91b266e0d7b40dd81724e22d"
+    },
+    {
+      "id": "v05.fx.whitehot",
+      "batch": "B13",
+      "slug": "whitehot-edge",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-64.png",
+      "game": "game/assets/v05/formal/b13/whitehot-edge-64.png",
+      "bytes": 2409,
+      "sha256": "406ab2fed17c8f5edb20efcfa47338c10ff4e1039fc22914576bbb569886bd10"
+    },
+    {
+      "id": "v05.fx.whitehot",
+      "batch": "B13",
+      "slug": "whitehot-edge",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-128.png",
+      "game": "game/assets/v05/formal/b13/whitehot-edge-128.png",
+      "bytes": 6436,
+      "sha256": "e0f4aaeca2fbef085653b31f0bd7bfa1307a17d58b0f36c42b9e7279e3d3a73f"
+    },
+    {
+      "id": "v05.fx.overdrive",
+      "batch": "B13",
+      "slug": "overdrive-ring",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-32.png",
+      "game": "game/assets/v05/formal/b13/overdrive-ring-32.png",
+      "bytes": 817,
+      "sha256": "871de0f466fbd13a23eea045d3cc6c44e7188641960a44b747fe82f13947f160"
+    },
+    {
+      "id": "v05.fx.overdrive",
+      "batch": "B13",
+      "slug": "overdrive-ring",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-64.png",
+      "game": "game/assets/v05/formal/b13/overdrive-ring-64.png",
+      "bytes": 2541,
+      "sha256": "4688d4f6d59cffab1fe95f02c0f36ec353e00f16beda4335b33f0e04c5e63c25"
+    },
+    {
+      "id": "v05.fx.overdrive",
+      "batch": "B13",
+      "slug": "overdrive-ring",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-128.png",
+      "game": "game/assets/v05/formal/b13/overdrive-ring-128.png",
+      "bytes": 6447,
+      "sha256": "785f14b1a27a559a791218a2607e5270f5aa7924652a19c719b3e05799518b01"
+    },
+    {
+      "id": "v05.fx.collapse",
+      "batch": "B13",
+      "slug": "furnace-collapse",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-32.png",
+      "game": "game/assets/v05/formal/b13/furnace-collapse-32.png",
+      "bytes": 926,
+      "sha256": "2fb3255eca3a5186daf033307c9bbd5a2074482b6d8840d2b282410761eec709"
+    },
+    {
+      "id": "v05.fx.collapse",
+      "batch": "B13",
+      "slug": "furnace-collapse",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-64.png",
+      "game": "game/assets/v05/formal/b13/furnace-collapse-64.png",
+      "bytes": 3571,
+      "sha256": "5ef71c59fbf830196924a765b9cbe3352b7b0e095a88700abbf434b700ce8c98"
+    },
+    {
+      "id": "v05.fx.collapse",
+      "batch": "B13",
+      "slug": "furnace-collapse",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-128.png",
+      "game": "game/assets/v05/formal/b13/furnace-collapse-128.png",
+      "bytes": 10205,
+      "sha256": "4560a9e85f1a7e23b6306956160d9b2cea7728b0848db672024eadfc33011c8e"
+    },
+    {
+      "id": "v05.fx.bossFlash",
+      "batch": "B13",
+      "slug": "boss-flash",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-32.png",
+      "game": "game/assets/v05/formal/b13/boss-flash-32.png",
+      "bytes": 879,
+      "sha256": "0c149d7996055cbc60a01f2afb6997915a5ed9b529b9be97ad04d008b7cd0d0f"
+    },
+    {
+      "id": "v05.fx.bossFlash",
+      "batch": "B13",
+      "slug": "boss-flash",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-64.png",
+      "game": "game/assets/v05/formal/b13/boss-flash-64.png",
+      "bytes": 3511,
+      "sha256": "61d5a79a8e5b9f353997a75a51f8741dac1f64c13fd8819b3a955b0206bf5685"
+    },
+    {
+      "id": "v05.fx.bossFlash",
+      "batch": "B13",
+      "slug": "boss-flash",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-128.png",
+      "game": "game/assets/v05/formal/b13/boss-flash-128.png",
+      "bytes": 11190,
+      "sha256": "58dc9cc758b4f5af62112e96112f49a1bcc6f26810e9d05729aabfde7597d624"
+    },
+    {
+      "id": "v05.fx.dropRing",
+      "batch": "B13",
+      "slug": "drop-ring",
+      "size": 32,
+      "width": 32,
+      "height": 32,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-32.png",
+      "game": "game/assets/v05/formal/b13/drop-ring-32.png",
+      "bytes": 987,
+      "sha256": "35f76b6ff00d63e0ebc277c0f9a1dff8218d0edcd8e453f173de0b286b6cf188"
+    },
+    {
+      "id": "v05.fx.dropRing",
+      "batch": "B13",
+      "slug": "drop-ring",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-64.png",
+      "game": "game/assets/v05/formal/b13/drop-ring-64.png",
+      "bytes": 2918,
+      "sha256": "3feb9c422b2ecac8c37eb8d76613b7f7e32191a0d19bfdcf93d0afa31a4736a5"
+    },
+    {
+      "id": "v05.fx.dropRing",
+      "batch": "B13",
+      "slug": "drop-ring",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-128.png",
+      "game": "game/assets/v05/formal/b13/drop-ring-128.png",
+      "bytes": 7283,
+      "sha256": "0f5c15e23aaf6cbdc14152e8fd78aaf6c04244d1072c986787ea3de938ccfb71"
+    }
+  ],
+  "assets": [
+    {
+      "id": "v05.fx.spark",
+      "batch": "B13",
+      "slug": "particle-spark",
+      "label": "星火粒子",
+      "shape": "square",
+      "fallback": "particle_spark",
+      "sourceCell": 1,
+      "sourceBox": [
+        84,
+        103,
+        415,
+        745
+      ],
+      "derivation": "B13 cell 1 visible object",
+      "suggestedIntegration": "战斗命中/余火粒子",
+      "knownGap": "低密度星火组。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-32.png",
+          "game": "game/assets/v05/formal/b13/particle-spark-32.png",
+          "bytes": 666,
+          "sha256": "fc0a6cb7aa16a750d6fd93193e568e896993cebf9b3aeca97505257b12c10377"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-64.png",
+          "game": "game/assets/v05/formal/b13/particle-spark-64.png",
+          "bytes": 2411,
+          "sha256": "8c384b51c4ade0c1e56fc74f6d21a80c3b33b92c75c6f32c04f663cadd781828"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-spark-128.png",
+          "game": "game/assets/v05/formal/b13/particle-spark-128.png",
+          "bytes": 7141,
+          "sha256": "b4d44e5b3a99fe4b27a84ccdcf17aa91d0ddc8355084fd97dc0c2fc5a9a3713e"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.smoke",
+      "batch": "B13",
+      "slug": "particle-smoke",
+      "label": "暖灰烟雾",
+      "shape": "square",
+      "fallback": "particle_spark",
+      "sourceCell": 2,
+      "sourceBox": [
+        583,
+        103,
+        914,
+        745
+      ],
+      "derivation": "B13 cell 2 visible object",
+      "suggestedIntegration": "炉具/战斗烟雾",
+      "knownGap": "整团烟雾保留，适合低透明度叠加。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-32.png",
+          "game": "game/assets/v05/formal/b13/particle-smoke-32.png",
+          "bytes": 635,
+          "sha256": "bd03a8a1aca89a978a39746ac7bcea8f61d1a0d6c842a56310b8ed1fd7ca015e"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-64.png",
+          "game": "game/assets/v05/formal/b13/particle-smoke-64.png",
+          "bytes": 1723,
+          "sha256": "89dd61236a98451b64ec177d6592bbaf5a9d647ae38ff58ae8de018ba3d715b0"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-smoke-128.png",
+          "game": "game/assets/v05/formal/b13/particle-smoke-128.png",
+          "bytes": 3602,
+          "sha256": "cd5416770030ce23501a2f1a7ad0874c61d4ac3d9ed8cf3bfb358a9be26cee91"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.debris",
+      "batch": "B13",
+      "slug": "particle-debris",
+      "label": "砖块碎片",
+      "shape": "square",
+      "fallback": "brick_normal",
+      "sourceCell": 3,
+      "sourceBox": [
+        1082,
+        103,
+        1413,
+        745
+      ],
+      "derivation": "B13 cell 3 visible object",
+      "suggestedIntegration": "砖块破碎粒子",
+      "knownGap": "多碎片组合，运行时按粒子数量抽取。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-32.png",
+          "game": "game/assets/v05/formal/b13/particle-debris-32.png",
+          "bytes": 712,
+          "sha256": "eb4f1f7a260eeb8050233ff14790436984e637b8f4080ac61d2de5b866c8df4f"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-64.png",
+          "game": "game/assets/v05/formal/b13/particle-debris-64.png",
+          "bytes": 2145,
+          "sha256": "82572bc8e1bff37446bb5704a1f0b1eb4cb345c4cc479f0be5731e27bdce835e"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/particle-debris-128.png",
+          "game": "game/assets/v05/formal/b13/particle-debris-128.png",
+          "bytes": 6081,
+          "sha256": "347e4777e015b38a23f896798c36fafd81143c6967e3849f3b7849b7a61e1e58"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.trail",
+      "batch": "B13",
+      "slug": "trail-ember",
+      "label": "余火球拖尾",
+      "shape": "square",
+      "fallback": "icon_fire",
+      "sourceCell": 4,
+      "sourceBox": [
+        1581,
+        103,
+        1912,
+        745
+      ],
+      "derivation": "B13 cell 4 visible object",
+      "suggestedIntegration": "余火球拖尾",
+      "knownGap": "短拖尾与球体方向一致。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-32.png",
+          "game": "game/assets/v05/formal/b13/trail-ember-32.png",
+          "bytes": 1159,
+          "sha256": "c9c0afd712bea6711675d092b8a280d1f84129e30a5573c4c76e415631468a62"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-64.png",
+          "game": "game/assets/v05/formal/b13/trail-ember-64.png",
+          "bytes": 3410,
+          "sha256": "e8afa190017bbcc3c4a30cbf6a348a13ffcda4044e5e13dcee4001cb3596a5cf"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/trail-ember-128.png",
+          "game": "game/assets/v05/formal/b13/trail-ember-128.png",
+          "bytes": 8491,
+          "sha256": "d5b06d2546d4832daf562290a875da0688fc911151259546bf4bf92092a96183"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.hit",
+      "batch": "B13",
+      "slug": "hit-star",
+      "label": "命中星芒",
+      "shape": "square",
+      "fallback": "particle_spark",
+      "sourceCell": 5,
+      "sourceBox": [
+        2080,
+        103,
+        2411,
+        745
+      ],
+      "derivation": "B13 cell 5 visible object",
+      "suggestedIntegration": "命中反馈",
+      "knownGap": "短促星芒，不遮挡操作。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-32.png",
+          "game": "game/assets/v05/formal/b13/hit-star-32.png",
+          "bytes": 630,
+          "sha256": "44f305e9277f577dadca27ba672f27edce2d24be4d9059727a5d567337ce0b21"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-64.png",
+          "game": "game/assets/v05/formal/b13/hit-star-64.png",
+          "bytes": 2196,
+          "sha256": "7bf2df13ec5dd7b44364173775b30f09b4c13dab6c51be6967c6cceb580e9bf9"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/hit-star-128.png",
+          "game": "game/assets/v05/formal/b13/hit-star-128.png",
+          "bytes": 6066,
+          "sha256": "05de40c8f728985cce81c3e7ec2e0a019b96af7df2693c29bd4cdfc97da7cbaf"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.whitehot",
+      "batch": "B13",
+      "slug": "whitehot-edge",
+      "label": "白热边缘光",
+      "shape": "square",
+      "fallback": "icon_fire",
+      "sourceCell": 6,
+      "sourceBox": [
+        84,
+        951,
+        415,
+        1593
+      ],
+      "derivation": "B13 cell 6 visible object",
+      "suggestedIntegration": "余火球白热状态",
+      "knownGap": "月牙边缘光，叠加使用。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-32.png",
+          "game": "game/assets/v05/formal/b13/whitehot-edge-32.png",
+          "bytes": 603,
+          "sha256": "0b484378e20a3749562587235ce307d152339ffb91b266e0d7b40dd81724e22d"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-64.png",
+          "game": "game/assets/v05/formal/b13/whitehot-edge-64.png",
+          "bytes": 2409,
+          "sha256": "406ab2fed17c8f5edb20efcfa47338c10ff4e1039fc22914576bbb569886bd10"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/whitehot-edge-128.png",
+          "game": "game/assets/v05/formal/b13/whitehot-edge-128.png",
+          "bytes": 6436,
+          "sha256": "e0f4aaeca2fbef085653b31f0bd7bfa1307a17d58b0f36c42b9e7279e3d3a73f"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.overdrive",
+      "batch": "B13",
+      "slug": "overdrive-ring",
+      "label": "超载暖光环",
+      "shape": "square",
+      "fallback": "icon_fire",
+      "sourceCell": 7,
+      "sourceBox": [
+        583,
+        951,
+        914,
+        1593
+      ],
+      "derivation": "B13 cell 7 visible object",
+      "suggestedIntegration": "超载阶段核心/球体",
+      "knownGap": "完整暖金环。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-32.png",
+          "game": "game/assets/v05/formal/b13/overdrive-ring-32.png",
+          "bytes": 817,
+          "sha256": "871de0f466fbd13a23eea045d3cc6c44e7188641960a44b747fe82f13947f160"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-64.png",
+          "game": "game/assets/v05/formal/b13/overdrive-ring-64.png",
+          "bytes": 2541,
+          "sha256": "4688d4f6d59cffab1fe95f02c0f36ec353e00f16beda4335b33f0e04c5e63c25"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/overdrive-ring-128.png",
+          "game": "game/assets/v05/formal/b13/overdrive-ring-128.png",
+          "bytes": 6447,
+          "sha256": "785f14b1a27a559a791218a2607e5270f5aa7924652a19c719b3e05799518b01"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.collapse",
+      "batch": "B13",
+      "slug": "furnace-collapse",
+      "label": "炉纹收拢",
+      "shape": "square",
+      "fallback": "fire_mark_full",
+      "sourceCell": 8,
+      "sourceBox": [
+        1082,
+        951,
+        1413,
+        1593
+      ],
+      "derivation": "B13 cell 8 visible object",
+      "suggestedIntegration": "击核收束/核心反馈",
+      "knownGap": "螺旋炉纹组合。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-32.png",
+          "game": "game/assets/v05/formal/b13/furnace-collapse-32.png",
+          "bytes": 926,
+          "sha256": "2fb3255eca3a5186daf033307c9bbd5a2074482b6d8840d2b282410761eec709"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-64.png",
+          "game": "game/assets/v05/formal/b13/furnace-collapse-64.png",
+          "bytes": 3571,
+          "sha256": "5ef71c59fbf830196924a765b9cbe3352b7b0e095a88700abbf434b700ce8c98"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/furnace-collapse-128.png",
+          "game": "game/assets/v05/formal/b13/furnace-collapse-128.png",
+          "bytes": 10205,
+          "sha256": "4560a9e85f1a7e23b6306956160d9b2cea7728b0848db672024eadfc33011c8e"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.bossFlash",
+      "batch": "B13",
+      "slug": "boss-flash",
+      "label": "Boss 阶段爆闪",
+      "shape": "square",
+      "fallback": "icon_fire",
+      "sourceCell": 9,
+      "sourceBox": [
+        1581,
+        951,
+        1912,
+        1593
+      ],
+      "derivation": "B13 cell 9 visible object",
+      "suggestedIntegration": "Boss 阶段切换",
+      "knownGap": "高频短闪，接入需限制亮度与时长。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-32.png",
+          "game": "game/assets/v05/formal/b13/boss-flash-32.png",
+          "bytes": 879,
+          "sha256": "0c149d7996055cbc60a01f2afb6997915a5ed9b529b9be97ad04d008b7cd0d0f"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-64.png",
+          "game": "game/assets/v05/formal/b13/boss-flash-64.png",
+          "bytes": 3511,
+          "sha256": "61d5a79a8e5b9f353997a75a51f8741dac1f64c13fd8819b3a955b0206bf5685"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/boss-flash-128.png",
+          "game": "game/assets/v05/formal/b13/boss-flash-128.png",
+          "bytes": 11190,
+          "sha256": "58dc9cc758b4f5af62112e96112f49a1bcc6f26810e9d05729aabfde7597d624"
+        }
+      ]
+    },
+    {
+      "id": "v05.fx.dropRing",
+      "batch": "B13",
+      "slug": "drop-ring",
+      "label": "落物光环",
+      "shape": "square",
+      "fallback": "lantern_on",
+      "sourceCell": 10,
+      "sourceBox": [
+        2080,
+        951,
+        2411,
+        1593
+      ],
+      "derivation": "B13 cell 10 visible object",
+      "suggestedIntegration": "落物出生提示",
+      "knownGap": "横向椭圆光环。",
+      "files": [
+        {
+          "size": 32,
+          "width": 32,
+          "height": 32,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-32.png",
+          "game": "game/assets/v05/formal/b13/drop-ring-32.png",
+          "bytes": 987,
+          "sha256": "35f76b6ff00d63e0ebc277c0f9a1dff8218d0edcd8e453f173de0b286b6cf188"
+        },
+        {
+          "size": 64,
+          "width": 64,
+          "height": 64,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-64.png",
+          "game": "game/assets/v05/formal/b13/drop-ring-64.png",
+          "bytes": 2918,
+          "sha256": "3feb9c422b2ecac8c37eb8d76613b7f7e32191a0d19bfdcf93d0afa31a4736a5"
+        },
+        {
+          "size": 128,
+          "width": 128,
+          "height": 128,
+          "source": "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b13/drop-ring-128.png",
+          "game": "game/assets/v05/formal/b13/drop-ring-128.png",
+          "bytes": 7283,
+          "sha256": "0f5c15e23aaf6cbdc14152e8fd78aaf6c04244d1072c986787ea3de938ccfb71"
+        }
+      ]
+    }
+  ],
+  "mappingCalibration": "Visible object is authoritative over prompt labels; composites split only where separately useful."
+}

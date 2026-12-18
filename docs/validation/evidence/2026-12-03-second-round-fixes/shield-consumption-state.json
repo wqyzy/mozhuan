@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js (()=>{const a=tt.__furnaceFireAutomation__;a.startOrder(String.fromCharCode(115,104,97,100,101,45,104,111,108,100,101,114,45,110,111,114,109,97,108),undefined,String.fromCharCode(119,97,108,108));a.simulate(3,false,false,false);a.applyDrop(String.fromCharCode(115,104,105,101,108,100));const before={fireLeft:a.getState().fireLeft,shieldCharges:a.getState().activeBuffs.shieldCharges};let steps=0;while(a.getState().activeBuffs.shieldCharges>0&&steps<240){a.simulate(0.5,false,true,false);steps++;}return JSON.stringify({before,after:{fireLeft:a.getState().fireLeft,shieldCharges:a.getState().activeBuffs.shieldCharges,shieldRemainingMs:a.getState().activeBuffs.shieldRemainingMs,elapsedMs:a.getState().elapsedMs,state:a.getState().state},steps});})() success",
+    "returnValue": "{\"before\":{\"fireLeft\":3,\"shieldCharges\":1},\"after\":{\"fireLeft\":3,\"shieldCharges\":0,\"shieldRemainingMs\":0,\"elapsedMs\":2000,\"state\":\"Playing\"},\"steps\":3}"
+  }
+}

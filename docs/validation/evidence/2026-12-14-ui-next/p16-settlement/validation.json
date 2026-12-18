@@ -1,0 +1,31 @@
+{
+  "status": "pending-user-confirm",
+  "previewLink": "https://t.zijieimg.com/i4Y61VGT/",
+  "previewHttpStatus": 200,
+  "checks": {
+    "focusedTests": { "passed": 36, "total": 36 },
+    "architecture": true,
+    "cocosCompatibility": true,
+    "uiSpec": true,
+    "webReleaseBuild": true,
+    "webDebugBuild": true,
+    "nativeReleaseBuild": true,
+    "releaseValidation": true,
+    "webConsoleErrors": 0,
+    "webExceptions": 0
+  },
+  "build": {
+    "finishedAt": "2026-12-14T13:02:10+08:00",
+    "mainJsSha256": "A980B7E815DE78216421225C99F61D9A7E03B13F338B5C209DD02C4961FBFA81",
+    "fileCount": 2063,
+    "totalBytes": 16066139,
+    "appid": "tt92ade4100cde33e202"
+  },
+  "screenshots": {
+    "comparison": "p16-compare.png",
+    "orderIntro": "web/p07-order-intro.png",
+    "settlementSuccess": "web/p16-success.png",
+    "settlementFail": "web/p16-fail.png",
+    "nativeRuntime": "native/p01-third-scene.png"
+  }
+}

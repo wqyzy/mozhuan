@@ -1,0 +1,57 @@
+{
+  "version": "v0.1.0-rc.7",
+  "commit": "3464c3d",
+  "branch": "feature/mvp-framework",
+  "working_tree": "dirty",
+  "platform": "bytedance-mini-game",
+  "appid": "tt92ade4100cde33e202",
+  "engine_version": "3.8.8",
+  "build_mode": "Release",
+  "build_exit_code": 36,
+  "build_finished": true,
+  "main_bytes": 1968460,
+  "total_bytes": 7224018,
+  "subpackages": {
+    "assets/v05": 3290547,
+    "assets/p0": 1965011
+  },
+  "archive_bytes": 5231562,
+  "archive_sha256": "948823d90d8af4cc705a0268d3f39bf414d1b3745aa3c5b8a22e003c89aa603e",
+  "main_js_sha256": "A4BA715338F2BC18F62DCAC01F6FC80E4F08CE1165C0331D576C8AC7B82CD659",
+  "automation_api": "stripped",
+  "js_syntax": "pass",
+  "node_tests": "103/103",
+  "typescript": "pass",
+  "architecture": "pass",
+  "cocos_compat": "pass",
+  "workspace_validator": "pass",
+  "douyin_ide_compile": "pass",
+  "visual_audit": "15 pages/states",
+  "formal_assets": {
+    "batch": "mvp-formal-20261203",
+    "source_files": 127,
+    "engine_ready_files": 94,
+    "imported_files": 60,
+    "imported_bytes": 520672,
+    "review": "docs/validation/2026-12-03-formal-assets-review.md",
+    "audit": "docs/validation/evidence/2026-12-03-formal-assets/formal-assets-audit.json"
+  },
+  "preview_schema": null,
+  "preview_status": "not-generated",
+  "evidence": {
+    "validation": "docs/validation/2026-12-03-formal-assets-integration-validation.md",
+    "contact_sheet": "docs/validation/evidence/2026-12-03-formal-assets/contact-sheet.png",
+    "build_validation": "docs/validation/evidence/2026-12-03-formal-assets/release-build-validation.json",
+    "package_size": "docs/validation/evidence/2026-12-03-formal-assets/package-size.json",
+    "build_stdout": "docs/validation/evidence/2026-12-03-formal-assets/release-build.stdout.log",
+    "build_stderr": "docs/validation/evidence/2026-12-03-formal-assets/release-build.stderr.log",
+    "automation_probe": "docs/validation/evidence/2026-12-03-formal-assets/release-automation-probe.json",
+    "ide_compile": "docs/validation/evidence/2026-12-03-formal-assets/release-ide-compile.json"
+  },
+  "known_issues": [
+    "iOS/Android 真机矩阵、30 分钟稳定性、20 次前后台切换与 5 人盲测未完成",
+    "控制台仍有 v05 Bundle 路径回退警告，但最终 failures=0，正式素材已实际显示",
+    "ART-002 纹章暂不替换星级，ART-015 分享模板与扩展顾客尚未接入当前流程"
+  ],
+  "created_at": "2026-12-03T15:33:00+08:00"
+}

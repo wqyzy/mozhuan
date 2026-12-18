@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "scope": "Real-device screenshot review for the UI v3 page issue card, round 01",
+  "issueCard": "docs/design/2026-12-12-ui-page-issue-card.md",
+  "pages": ["P10", "P07", "P05", "P08", "P02"],
+  "status": "reviewed-open",
+  "source": "5 screenshots provided by the user in chat; stored byte-for-byte, no edits",
+  "screenshots": [
+    "round-01/01-p10-battle.png",
+    "round-01/02-p07-order-popup.png",
+    "round-01/03-p05-scene-orders.png",
+    "round-01/04-p08-tool-select.png",
+    "round-01/05-p02-home.png"
+  ],
+  "screenshotSha256Prefix": {
+    "01-p10-battle.png": "e96d3b0f70657558",
+    "02-p07-order-popup.png": "68bd3fcb26faf3f8",
+    "03-p05-scene-orders.png": "7b1914fb1c1f18f4",
+    "04-p08-tool-select.png": "5090131e6303f83d",
+    "05-p02-home.png": "554a1ebe7ee2f560"
+  },
+  "zoomCrops": [
+    "round-01/zoom-battle.png",
+    "round-01/zoom-detail.png",
+    "round-01/zoom-list.png",
+    "round-01/zoom-lobby.png"
+  ],
+  "assetChecks": [
+    {
+      "image": "round-01/check-white-bg-sprites-4x.png",
+      "method": "Rendered each 128px file at 4x nearest-neighbour on the game's dark background and looked at it; also read the alpha of the four corner pixels",
+      "result": "Opaque near-white panel behind the object in carousel-lamp-rack, qing-striker, sickle, buddhist-lamp-stand, ware-xiaotongzhong, cable-ring (white inside the ring) and the b07 core-furnace; ware-denggou is clean. Corner pixels are transparent in every file, so the white is a panel inside the trimmed bounds, not a full-image backdrop",
+      "notCheckedOneByOne": ["carry-lantern-ring", "tool-fenguangchui", "hairpin-ring"]
+    },
+    {
+      "method": "Compared the on-screen objects with sprite files rendered on a dark background",
+      "result": "The bracket-shaped bricks match brick-heavy-128.png; the bottom object matches paddle-wooden-tongs-128.png. Code references were not read"
+    }
+  ],
+  "issuesRecorded": { "total": 15, "hard": 8, "look": 3, "usability": 4 },
+  "workspaceValidator": "scripts/validate-workspace.ps1 reports one error, 'Unexpected root file: ({w'. It is the stray empty root file created during IDE coordinate debugging on 2026-12-12 and already recorded in the P02 validation as awaiting the user's confirmation to delete. No frontmatter or link error comes from this card or this evidence folder",
+  "notVerified": [
+    "Exact build, phone model and OS version of the screenshots; the match with the P02 home screenshot is the only basis for dating them",
+    "Touch target sizes, responsiveness, frame rate, audio; no screen recording",
+    "Cause of the frame, two-tone text and overflow defects (marked as guesses in the card)",
+    "What the two overlapping oval badges at the bottom-left of the battle screen are",
+    "How many other sprite files carry a white panel"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "generatedAt": "2026-12-16T16:24:37.057Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "devicePixelRatio": 2
+  },
+  "shots": {
+    "01-finale-card-divine": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\01-finale-card-divine.png",
+    "02-finale-card-good": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\02-finale-card-good.png",
+    "03-shop-top": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\03-shop-top.png",
+    "04-shop-scrolled-bottom": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\04-shop-scrolled-bottom.png",
+    "05-codex-sets": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\05-codex-sets.png",
+    "06-codex-sets-after-select": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\06-codex-sets-after-select.png",
+    "07-inventory-all-skins": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\07-inventory-all-skins.png",
+    "08-battle-gold-ball-heart-paddle": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\08-battle-gold-ball-heart-paddle.png",
+    "09-battle-gold-ball-trail": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\09-battle-gold-ball-trail.png",
+    "10-battle-echo-ball-iron-paddle": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\10-battle-echo-ball-iron-paddle.png",
+    "11-battle-wide-only": "docs\\validation\\evidence\\2026-12-17-skin-scroll-card-rework\\11-battle-wide-only.png"
+  },
+  "records": [
+    {
+      "name": "divineSnapshot",
+      "value": {
+        "score": 92,
+        "grade": "divine",
+        "price": 18
+      }
+    },
+    {
+      "name": "finaleDivineState",
+      "value": {
+        "active": true,
+        "elapsed": 1.072,
+        "cardY": 14
+      }
+    },
+    {
+      "name": "finaleStillFloating",
+      "value": {
+        "active": true,
+        "elapsed": 4.633900000035761,
+        "cardY": 14
+      }
+    },
+    {
+      "name": "finaleAfterTap",
+      "value": {
+        "active": false
+      }
+    },
+    {
+      "name": "goodSnapshot",
+      "value": {
+        "score": 63,
+        "grade": "good",
+        "price": 8
+      }
+    },
+    {
+      "name": "shopScrollTop",
+      "value": {
+        "offset": 0,
+        "maxOffset": 240,
+        "dragging": false,
+        "velocity": 0
+      }
+    },
+    {
+      "name": "shopScrollAfterDragUp",
+      "value": {
+        "offset": 240,
+        "maxOffset": 240,
+        "dragging": false,
+        "velocity": 0
+      }
+    },
+    {
+      "name": "shopScrollAfterInertia",
+      "value": {
+        "offset": 240,
+        "maxOffset": 240,
+        "dragging": false,
+        "velocity": 0
+      }
+    },
+    {
+      "name": "shopDragDidNotUnlock",
+      "value": {
+        "coinsBefore": 1822,
+        "coinsAfterDrag": 1822
+      }
+    },
+    {
+      "name": "codexTabAfterSwitch",
+      "value": {
+        "tab": "sets",
+        "selectedId": "manual-light-hook",
+        "selectedSkin": "default"
+      }
+    },
+    {
+      "name": "codexAfterSetTap",
+      "value": {
+        "tab": "sets",
+        "selectedId": "manual-light-hook",
+        "selectedSkin": "ember-pattern"
+      }
+    },
+    {
+      "name": "codexSetTexts",
+      "value": [
+        "奖励：挡板皮肤·余火纹",
+        "条件已完成",
+        "奖励：余火球拖尾·流金",
+        "还差：灯钩、灯架、灯罩托、犁铧",
+        "奖励：炼器核心特效·不熄炉心",
+        "还差：灯钩、灯架、灯罩托、犁铧、小铜钟",
+        "当前外观：余火纹"
+      ]
+    },
+    {
+      "name": "battleGoldHeartPaddle",
+      "value": {
+        "paddleX": -154,
+        "paddleWidth": 140,
+        "spriteWidth": 179.2,
+        "spriteHeight": 89.6,
+        "barVisibleWidth": 140,
+        "barVisibleHeight": 21,
+        "tint": [
+          255,
+          246,
+          214
+        ],
+        "a03FrameIndex": 2,
+        "a02FrameIndex": -1
+      }
+    },
+    {
+      "name": "battleGoldBall",
+      "value": {
+        "ballItemId": "ball-liquid-gold",
+        "currentBallItemId": "ball-liquid-gold",
+        "balls": 1,
+        "skins": [
+          {
+            "name": "",
+            "w": 34,
+            "h": 34,
+            "x": -188,
+            "y": -414
+          }
+        ],
+        "trails": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "battleGoldBallTrail",
+      "value": {
+        "ballItemId": "ball-liquid-gold",
+        "currentBallItemId": "ball-liquid-gold",
+        "balls": 1,
+        "skins": [
+          {
+            "name": "",
+            "w": 34,
+            "h": 34,
+            "x": -328,
+            "y": -67
+          }
+        ],
+        "trails": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "battleEchoIronPaddle",
+      "value": {
+        "paddleX": -156,
+        "paddleWidth": 140,
+        "spriteWidth": 179.2,
+        "spriteHeight": 89.6,
+        "barVisibleWidth": 140,
+        "barVisibleHeight": 21,
+        "tint": [
+          255,
+          246,
+          214
+        ],
+        "a03FrameIndex": -1,
+        "a02FrameIndex": 4
+      }
+    },
+    {
+      "name": "battleEchoBall",
+      "value": {
+        "ballItemId": "ball-echo",
+        "currentBallItemId": "ball-echo",
+        "balls": 1,
+        "skins": [
+          {
+            "name": "",
+            "w": 38,
+            "h": 38,
+            "x": -187,
+            "y": -415
+          }
+        ],
+        "trails": [
+          3
+        ]
+      }
+    },
+    {
+      "name": "paddleBeforeWide",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 140,
+        "spriteWidth": 179.2,
+        "spriteHeight": 89.6,
+        "barVisibleWidth": 140,
+        "barVisibleHeight": 21,
+        "tint": [
+          255,
+          255,
+          255
+        ],
+        "a03FrameIndex": 2,
+        "a02FrameIndex": -1
+      }
+    },
+    {
+      "name": "paddleAfterWide",
+      "value": {
+        "paddleX": 0,
+        "paddleWidth": 168,
+        "spriteWidth": 215.04,
+        "spriteHeight": 89.6,
+        "barVisibleWidth": 168,
+        "barVisibleHeight": 21,
+        "tint": [
+          255,
+          255,
+          255
+        ],
+        "a03FrameIndex": 2,
+        "a02FrameIndex": -1
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

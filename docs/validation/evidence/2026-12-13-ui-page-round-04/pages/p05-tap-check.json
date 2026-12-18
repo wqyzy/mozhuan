@@ -1,0 +1,16 @@
+{
+  "screenBefore": "SceneOrders",
+  "screenAfter": "OrderIntro",
+  "tapped": {
+    "x": 195,
+    "y": 263.83333333333337
+  },
+  "canvasRect": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 844
+  },
+  "scale": 0.5416666666666666,
+  "expectedOrderIntro": true
+}

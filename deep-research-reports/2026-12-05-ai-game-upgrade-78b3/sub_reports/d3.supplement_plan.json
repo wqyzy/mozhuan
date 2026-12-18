@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "task": "补研计划",
+    "generated_from": "d3.evidence.json + d3.review.md + d3.perspectives/*.md（空集，目录不存在）",
+    "target_report": "叙事设计理论与AI叙事实践的外部证据调研",
+    "date": "2026-12-05",
+    "principle": "🔴硬伤中影响核心KQ结论的4项（d3-s1~d3-s4）全部进入supplement_items并已执行完成；其余硬伤与🟡改进项通过writing_context修正，不产生补研项；d3.perspectives目录不存在，不产生补研项"
+  },
+  "dimension_id": "d3",
+  "dimension_name": "叙事设计理论与AI叙事实践的外部证据调研",
+  "supplement_items": [
+    {
+      "id": "d3-s1",
+      "type": "coverage",
+      "gap": "d3.c1 声称四类叙事手法在玩家参与度、开发成本与可控性上呈'梯度分布'，但三份证据均未提供该梯度的任何量化或文献依据；该结论影响KQ1对手法适用场景的基准判断",
+      "question": "游戏叙事设计文献中，四类手法（嵌入式/涌现式/环境叙事/分支叙事）在玩家参与度、开发成本、可控性三个维度上是否存在可引用的比较性证据？如有，其具体梯度关系与来源是什么？",
+      "rationale": "梯度分布断言是d3.c1的核心结论，直接影响最终报告中'四类手法适用场景'的判断框架。现有证据仅支持各类手法的定义，完全不支持横向比较的梯度关系。若不补充，该断言将纯属推断，违反evidence-first原则。",
+      "suggested_sources": ["academic", "official"],
+      "candidate_leads": ["jenkins_narrative_architecture_2004（需复核全文是否含成本/可控性比较）", "游戏叙事设计文献中'设计成本''叙事可控性'相关章节", "GDC演讲：叙事设计成本与玩家感知关系"],
+      "source_refs": ["review:hard_issue:H1", "review:improvement:M1"],
+      "review_refs": ["d3.c1"],
+      "impact_if_skipped": "终稿中'四类手法梯度分布'的结论缺乏证据支撑，可能被评审或用户质疑为主观推断，削弱d3核心KQ1的可信度",
+      "status": "resolved",
+      "resolution_note": "补研确认：LeBlanc（1999）二分法与Jenkins（2004）四模式是两套独立框架，非同一分类体系；开发成本维度有文献支持的递增趋势（PlumePHP 2026、GDC 2024 Nessa Cannon、todaynews.pro引用产业分析），但玩家参与度与可控性的量化梯度关系无学术文献提供可引用比较性数据。新增d3.c11（三来源：PlumePHP+iDomino GDC+todaynews.pro），d3.c1文本已改写以区分两套框架并弱化未经验证的梯度排序。"
+    },
+    {
+      "id": "d3-s2",
+      "type": "coverage",
+      "gap": "d3.c4 将'长程一致性差（多轮对话后角色设定、世界观规则被遗忘或偏离）'列为LLM动态生成叙事的'已知结构性风险'，但三份证据均无多轮对话记忆丢失或长期上下文失效的具体工程案例或研究支撑",
+      "question": "近期LLM驱动的游戏叙事项目中，是否存在多轮对话后角色设定或世界观规则偏离的具体失败案例或工程研究？上下文窗口限制、记忆机制缺陷与叙事一致性的关系有哪些可引用的证据？",
+      "rationale": "长程一致性是LLM叙事在短局+多轮场景下的核心风险，也是用户关切'LLM包体代价'的重要维度（多轮累积的token成本与一致性维护成本）。当前仅有定性批评，无具体案例支撑'已知结构性风险'的表述强度。若不补充，该风险分类的证据基础不足。",
+      "suggested_sources": ["github", "developer", "forum"],
+      "candidate_leads": ["Zhihu LLM游戏开发讨论（review A4提及，未进入evidence）", "GitHub LLM game pitfalls/issues（review A4提及LLM NPC行为不同步）", "Hacker News：AI narrative consistency discussions"],
+      "source_refs": ["review:hard_issue:H7", "review:improvement:M2"],
+      "review_refs": ["d3.c4"],
+      "impact_if_skipped": "LLM长程一致性风险只能作为定性推断呈现，无法支撑'已知结构性风险'的确定性表述，影响KQ4对动态生成叙事局限性的评估",
+      "status": "resolved",
+      "resolution_note": "补研找到具体工程案例与学术机制研究：(1)CSDN LLM游戏架构实战（2026）记载两个具体失败案例——NPC忘记'镇长的密信'（history[-8:]截断根因）与NPC纯编造不存在地图'蛇鳞峡谷'（无规则引擎兜底）；(2)Jenova AI（2024）系统阐述LLM长上下文U形衰减机制与角色扮演记忆失效；(3)机核网（2025）描述AI文字冒险'烂笔头'与'幻觉病'的具体表现。新增d3.c12（上下文衰减机制）、d3.c13（两个具体失败案例）、d3.c14（两层记忆架构工程方案）。"
+    },
+    {
+      "id": "d3-s3",
+      "type": "claim_fix",
+      "gap": "d3.c6 引用qtwgp.com来源声称AI标注游戏推荐率68%（非AI游戏86%），但该URL完全无法访问，且Steam AI游戏更新研究（蒸汽分析，5,164款样本，好评率中位数87.5%）直接 contradict 该数字，统计口径、时间窗口与定义均不清晰",
+      "question": "68%/86% Steam推荐率对比数据的原始来源是什么？能否定位到原始统计机构或研究报告？若无法溯源，应以哪些已复核的Steam AI游戏研究数据作为可替代的外部基准？",
+      "rationale": "68%推荐率是d3.c6支撑'LLM动态生成叙事尚未证明商业可持续性'的核心数据点，直接服务于KQ4。来源失效且存在独立研究直接矛盾，若不补充原始数据或明确标注统计边界，该数字在终稿中的使用将面临可信性质疑。",
+      "suggested_sources": ["official", "news"],
+      "candidate_leads": ["蒸汽分析（SteamDB/Analytics，5,164款AI披露游戏研究）", "SteamAI游戏披露政策官方变更记录（2024-01首次披露，2026-01重写）", "Game Oracle 2025年AI游戏研究（首月评论数中位数低52.6%，review M4提及）", "Bellular News或其他Steam数据分析媒体"],
+      "source_refs": ["review:hard_issue:d3.c6_source_invalid", "review:improvement:M4"],
+      "review_refs": ["d3.c6", "d3.c5"],
+      "impact_if_skipped": "AI游戏商业可持续性评估缺乏可靠数据支撑，68%数字可能误导升级方案中对AI叙事商业风险的判断；需以writing_context标注不确定性",
+      "status": "resolved",
+      "resolution_note": "溯源成功：68.4%推荐率来自Bazzaz & Cooper（2026） Northeastern University论文'Player Perceptions of Generative AI in Games: A Steam Review Analysis'（arXiv:2608.11539, PACMHCI），分析508,192条Steam英语评论（5,970款AI披露游戏 vs 5,186款PCG游戏），是可核验的primary来源。原qtwgp.com（奇闻君）已失效，以arXiv预印本+gaming-st.com二次报道替代。新增d3.c15（整体数据）、d3.c16（按价格分层）、d3.c17（AI提及率4.7%与 sentiment 分析）。d3.c6已更新来源引用并标注原来源失效。"
+    },
+    {
+      "id": "d3-s4",
+      "type": "coverage",
+      "gap": "用户原始需求与d3 review均指出LLM动态生成叙事在抖音平台的包体代价与合规风险缺乏具体数据；d3当前无抖音开放平台内容审核规则对AI生成内容限制条款的具体引用",
+      "question": "抖音开放平台内容审核规则（特别是AI生成内容的预审义务、动态生成内容的上线限制、包体大小对LLM运行时的影响）有哪些官方或可复制的约束条款？这些约束对抖音小游戏叙事系统的设计有哪些直接影响？",
+      "rationale": "抖音AI政策是用户明确提出的关切点，也是d3.c4'合规风险'无法从现有证据回答的根因。该补研同时服务于KQ3（抖音平台约束下的轻量选项）和KQ4（LLM合规风险），是用户原始需求中'整体升级方案'的平台约束前提。",
+      "suggested_sources": ["official"],
+      "candidate_leads": ["抖音开放平台官方文档（内容审核/AI生成内容条款）", "bytedance-minigame官方文档（包体大小限制）", "抖音小游戏审核规范"],
+      "source_refs": ["review:hard_issue:H7_compliance_gap", "user_request:douyin_ai_policy"],
+      "review_refs": ["d3.c4"],
+      "impact_if_skipped": "升级方案无法准确评估LLM动态生成叙事在抖音平台的实际可行性，合规风险仅停留在定性推断，可能遗漏平台强制约束导致的设计返工",
+      "status": "resolved",
+      "resolution_note": "补研找到官方约束条款：(1)用户自定义文字输入→必须接入内容安全检测JSAPI（P0，高频拒绝原因）；(2)AIGC生成有害内容→明确禁止（自审标准P0）；(3)纯UGC内容小游戏→不接入平台（与AI内部生成不同，但说明动态生成内容预审是隐性要求）；(4)包体限制→主包≤4MB，分包≤20MB，整体≤20MB。新增d3.c18（内容安全JSAPI强制接入）、d3.c19（包体硬限制），两者均直接影响LLM动态生成叙事在抖音小游戏的工程可行性。"
+    }
+  ],
+  "deferred_items": [
+    {
+      "id": "d3-d1",
+      "reason": "writing_context_only",
+      "item": "H2：叙事分类框架混淆（LeBlanc二分法与Jenkins四模式混并列用）。可通过在d3.c1写作时明确标注两套框架的出处与适用语境解决，无需补研",
+      "source_refs": ["review:hard_issue:H2"],
+      "writing_context_use": "在d3.c1叙述中明确区分'LeBlanc（1999）嵌入式/涌现式二分法'与'Jenkins（2004）四模式环境叙事'两套框架，避免将不同来源的术语混为同一分类体系"
+    },
+    {
+      "id": "d3-d2",
+      "reason": "writing_context_only",
+      "item": "H3：'分支叙事'无来源定义为独立第四类。可通过统一采用LeBlanc框架并将分支叙事归入涌现式子集，或补充定义来源后改写解决",
+      "source_refs": ["review:hard_issue:H3"],
+      "writing_context_use": "改写d3.c1时将'分支叙事'表述为'分支结构（常作为涌现叙事的实现手段）'，避免将其与嵌入式/涌现式/环境叙事并列作为独立第四类"
+    },
+    {
+      "id": "d3-d3",
+      "reason": "already_covered",
+      "item": "H4：TGA提名事实无来源支撑。可通过删除TGA提名表述或将'2020年获TGA最佳叙事提名'替换为外部可核验的奖项来源解决；奖项信息不属于d3叙事手法核心KQ的必要事实",
+      "source_refs": ["review:hard_issue:H4"],
+      "writing_context_use": "删除'2020年获TGA最佳叙事提名'表述，或补充TGA官方来源后改写为'获多项年度游戏奖项'；该奖项信息不影响Hades死亡-叙事机制的核心判断"
+    },
+    {
+      "id": "d3-d4",
+      "reason": "already_covered",
+      "item": "H5：efusc来源404失效。d3.c3核心结论（死亡作为叙事推进）仍有gcores_hades_death_2020和socratopia两份来源支撑；可寻找替代来源补充，但不阻断当前结论成立",
+      "source_refs": ["review:hard_issue:H5"],
+      "writing_context_use": "在writing_context中标注efusc来源已失效；若需完整引用，可替换为Hades官方设计文档或GDC演讲；当前两来源足以支撑核心机制描述"
+    },
+    {
+      "id": "d3-d5",
+      "reason": "writing_context_only",
+      "item": "H6：'角色关系'表述超出证据范围。cnblogs正文仅提及NPC对话与情感细节，可通过将'角色关系'收窄为'角色互动/NPC对话动态变化'解决，无需补研",
+      "source_refs": ["review:hard_issue:H6"],
+      "writing_context_use": "改写d3.c3中将'角色关系'替换为'角色互动细节'或'NPC对话内容'，确保表述不超出gcores来源的实际覆盖范围"
+    },
+    {
+      "id": "d3-d6",
+      "reason": "writing_context_only",
+      "item": "H8：d3.c8结局系统'两级漏斗'描述无来源支撑。cnblogs正文未提及主导人格判定或好感度阈值，应删除该扩写，保留节点图与JSON描述等正文明确支持的内容",
+      "source_refs": ["review:hard_issue:H8"],
+      "writing_context_use": "删除'两级漏斗（特殊结局=主导人格判定，普通结局=好感度阈值）'整句；保留'节点图结构''JSON描述剧情流转''换剧情只需换JSON文件'等正文明确支持的内容"
+    },
+    {
+      "id": "d3-d7",
+      "reason": "writing_context_only",
+      "item": "H9：30秒视频设计原则归因错配。来源taptap_game_jam_narrative_preview是Game Jam设计建议而非《恶校游戏》实际做法，可通过拆分claim并修正归属解决",
+      "source_refs": ["review:hard_issue:H9"],
+      "writing_context_use": "将d3.c9拆分为两条：(a) TapTap Game Jam设计建议推荐'关键时刻30秒视频做情绪爆发'（来源taptap_game_jam_narrative_preview）；(b) 《恶校游戏》具体做法需另行核实，不在此claim中"
+    },
+    {
+      "id": "d3-d8",
+      "reason": "writing_context_only",
+      "item": "M1：梯度关系需补充证据。已升级为d3-s1补研项；在补研完成前，d3.c1应将梯度分布改写为条件性表述（'不同手法适用于不同项目约束'），不列出未经验证的参与度/成本/可控性排序",
+      "source_refs": ["review:improvement:M1", "review:hard_issue:H1"],
+      "writing_context_use": "在补研完成前，d3.c1写作时使用'按文献常用分类，各类手法在成本与可控性上存在差异'等弱表述，避免确定性梯度排序"
+    },
+    {
+      "id": "d3-d9",
+      "reason": "already_covered",
+      "item": "M3：90%亏损率口径。多方独立媒体（Chinaventure.com.cn、QQ News、enjoyglobal.net）已印证约90%亏损率，可信度较高；原始统计口径未公开，已在writing_context.d3.w3中标注为secondary来源",
+      "source_refs": ["review:improvement:M3", "d3.w3"],
+      "writing_context_use": "引用d3.c5中90%亏损率时使用'约90%项目亏损'措辞，注明据行业媒体引用，原始统计口径未公开；该表述不影响核心判断成立"
+    },
+    {
+      "id": "d3-d10",
+      "reason": "writing_context_only",
+      "item": "M5：Yarn Spinner MIT协议。A4已独立验证GitHub LICENSE.md确认MIT协议，只需将来源引用升级为直接引用GitHub官方License FAQ，无需补研",
+      "source_refs": ["review:improvement:M5"],
+      "writing_context_use": "将yarn_spinner_official的引用范围扩展为同时包含yarnspinner.dev/license FAQ和GitHub LICENSE.md的直接引用，作为'MIT协议开源'的primary证据"
+    },
+    {
+      "id": "d3-d11",
+      "reason": "writing_context_only",
+      "item": "M6：'无传统后端'表述精确化。cnblogs原文与claim一致，只需改写为'无传统Web后端（无Express/Nginx/MySQL），仅使用AI代理云函数'，无需补研",
+      "source_refs": ["review:improvement:M6"],
+      "writing_context_use": "改写d3.c8中'无传统后端'为'无传统Web后端（无Express/Nginx/MySQL配置），仅使用AI代理云函数（不足100行代码）作为后端'，与cnblogs原文一致"
+    },
+    {
+      "id": "d3-d12",
+      "reason": "writing_context_only",
+      "item": "M7：腾讯'代号Craft'混合模式需区分事实与趋势。tencent_ai_narrative_2026来源仅描述原型生成能力，未描述具体叙事实现方式；可通过明确区分项目事实与行业实践解决",
+      "source_refs": ["review:improvement:M7"],
+      "writing_context_use": "改写d3.c9：将腾讯云文章支持的'自然语言描述生成2D/3D游戏原型'作为项目事实；'核心节点预制+AI节拍内变化'改为行业实践趋势，引用Charisma AI与cnblogs雾港案例作为支撑"
+    },
+    {
+      "id": "d3-d13",
+      "reason": "low_value",
+      "item": "M8：反方证据缺少具体LLM叙事失败案例。现有d3.c4的批评性片段（CSDN模拟场景、虎嗅定性批评、TMTPost叙事偏离）已构成足够反方视角；具体失败案例研究对d3核心KQ影响有限，且超出当前证据可补充范围",
+      "source_refs": ["review:improvement:M8"],
+      "writing_context_use": "在终稿中以d3.c4现有批评证据构成反方视角；若需强化，可在decision-log中记录'建议后续补充具体失败案例'，但不阻塞当前升级方案决策"
+    }
+  ]
+}

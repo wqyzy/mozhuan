@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "A11",
+  "name": "器物器坯/蓝图×5",
+  "seed": 20261213,
+  "nativeSize": [
+    128,
+    128
+  ],
+  "frameSize": [
+    256,
+    256
+  ],
+  "columns": 5,
+  "rows": 1,
+  "frameCount": 5,
+  "sheet": "A11/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "灯钩器坯",
+      "durationMs": 0,
+      "file": "A11/frames/frame_00_灯钩器坯.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "seed": 20261213
+    },
+    {
+      "index": 1,
+      "label": "灯架器坯",
+      "durationMs": 0,
+      "file": "A11/frames/frame_01_灯架器坯.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "seed": 20262222
+    },
+    {
+      "index": 2,
+      "label": "灯罩托器坯",
+      "durationMs": 0,
+      "file": "A11/frames/frame_02_灯罩托器坯.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "seed": 20263231
+    },
+    {
+      "index": 3,
+      "label": "犁铧器坯",
+      "durationMs": 0,
+      "file": "A11/frames/frame_03_犁铧器坯.png",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "seed": 20264240
+    },
+    {
+      "index": 4,
+      "label": "小铜钟器坯",
+      "durationMs": 0,
+      "file": "A11/frames/frame_04_小铜钟器坯.png",
+      "rect": [
+        1024,
+        0,
+        256,
+        256
+      ],
+      "seed": 20265249
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "nearest",
+  "wrapMode": "clamp"
+}

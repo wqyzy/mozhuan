@@ -1,0 +1,315 @@
+{
+  "content_unit_id": "u1",
+  "claims": [
+    {
+      "id": "d1.c5",
+      "text": "Vibe Jam 2026冠军游戏《A Game About Capybaras Delivering Food》采用三层嵌套循环：接单选择→超市 slippery-floor 拾取→骑车载货物理栈稳定行驶，三环互相制约且参数化可调；PS1风格渲染（vertex jitter、colour dithering、低分辨率纹理、雾-heavy 远景）用于遮蔽程序化生成3D资产的接缝，使城市读作玩具感并掩盖AI辅助团队产生的模型不一致问题",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "capybara_gameplay_design",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The reason the three loops work together is that they are tunable and legible. Order difficulty, store timers, stack stability and scooter handling all read like parameters a designer can nudge. That is what makes the game feel like a small system rather than a sequence of scripted deliveries.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "dailyaigames_capybara_2026",
+          "snippet": "The PS1 filter is not nostalgia for its own sake. Vertex jitter, colour dithering, low-resolution textures and a fog-heavy draw distance do two jobs at once. The first is tonal... The second is practical. The filter hides the seams of procedurally generated 3D assets and gives every object a consistent surface, which is exactly what a small AI-assisted team needs.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "vibe1up_winners_2026",
+          "snippet": "A Game About Capybaras Delivering Food by @leocooout... Adventure, Simulation, Racing. A cozy open world game about capybaras delivering food. Accept orders, deliver as fast as possible, all fruits will stack like a tower. Don't let them fall.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c5",
+      "text": "BALL x PIT（2025年10月上线）将古典Breakout反弹打砖块与Roguelike构筑成长结合，形成了三层快感闭环：物理反馈即时爽感→球体融合进化的构筑惊喜→局外家园建设的长线成长；发售5天销量30万份，峰值在线3.5万，累计销量破百万",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ball_x_pit_success",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "游戏发售5天销量已达30万份，并提到其峰值同时在线接近3.5万。之后，外媒又报道称该作累计销量已突破100万份。《BALL x PIT》确实把一个极其古典的操作母题（Breakout/Arkanoid式反弹打砖块）重新包装成了当代玩家熟悉的'构筑—成长—爽感溢出'的结构。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c6",
+      "text": "BALL x PIT的三层反馈结构具体表现为：第一层物理反馈（瞄准-反弹-连锁命中-屏幕清空，信息密度高但理解成本低）；第二层Roguelike构筑（球体融合/进化/元素叠加，每局能看到'这次因为拿到某个组合所以爆炸变强'的明确证据）；第三层局外建设（扩建家园、产出资源、招募英雄，把重复游玩合理化）",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "three_layer_feedback",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "gamelook_2026_03",
+          "snippet": "第一层是'物理反馈驱动的即时爽感'。打砖块玩法天然具备清晰的因果链：瞄准—反弹—连锁命中—屏幕清空，信息密度高但理解成本低。第二层是Roguelike的'构筑与惊喜'。当球体不再只是'弹来弹去'，而是可以融合、进化、叠加元素效果、形成连锁与范围清屏时。第三层是'局外建设/养成把重复游玩合理化'。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d2.c15",
+      "text": "据Neodrop 2026二次转述Kivetz et al.（2006）实验：买十杯送一杯的会员计划中，顾客越接近免费咖啡购买间隔越短（全程平均缩短约20%）；预盖2章的12格卡比10格空卡完成速度快约20%（12.7天vs15.6天）。原始JMR论文未直接复核，具体数字应视为转述口径。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "goal_gradient_effect",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "neodrop_goal_gradient",
+          "snippet": "顾客越接近免费咖啡，购买间隔越短——全程平均缩短约20%（约0.7天）。普通10格卡平均15.6天集满；预盖2章的12格卡只要12.7天，大约快了20%。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "gameres_goal_gradient",
+          "snippet": "在明确奖励计划的研究中，接近目标时，购买、访问或坚持行为可能加速。这通常被称为目标梯度效应。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d3.c3",
+      "text": "《哈迪斯》（Hades）将roguelike的'死亡重开'机制重构为叙事引擎：每次死亡回到冥府后，NPC对话根据玩家之前的表现动态变化，死亡本身成为解锁新剧情、角色互动与情感细节的途径，而非惩罚；这一设计使玩家为了看故事而反复挑战。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "mechanic_narrative_hades",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "gcores_hades_death_2020",
+          "snippet": "每当扎格列欧斯死亡，玩家就会重返冥府，角色互动会根据此前游戏的剧情发生动态变化。角色们会锐评玩家的屡次失败，以及BOSS的遭遇战的情况，并在每次循环中提供新线索或情感细节。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "socratopia_narrative_as_mechanic",
+          "snippet": "Hades integrates fully: the failure in combat is the narrative event. Death is not a punishment that interrupts the story; it is the story. The act of dying triggers narrative content.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c3",
+      "text": "sprite-gen（aldegad/sprite-gen，GitHub API截至2026-12-05记录4477 stars/467 forks）是Apache-2.0许可证下的Python CLI + Codex/Claude技能，提供两条独立管线：A管线（atlas rows）从一张静态图产出sprite-sheet-alpha.png + manifest.json.frame_layout；B管线（video→loop）从静态图经视频模型产出透明循环动画。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritegen_tool_profile",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "spritegen_readme",
+          "snippet": "sprite-gen is a Codex/Claude skill and a Python CLI that closes that gap. Give it one base image — it drives generation row by row, locks the character's identity, strips the chroma background to real alpha, extracts each pose as a clean transparent frame, and bakes a runtime atlas with a machine-readable manifest.json.frame_layout.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritegen_github_api",
+          "snippet": "GitHub API live query 2026-12-05: stargazers_count 4477, forks_count 467, created_at 2026-05-12, pushed_at 2026-12-01, license Apache-2.0.",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c16",
+      "text": "2D游戏打击感（juice）的最低成本提升组合包括：hitstop（命中时冻结2-3帧≈33-50ms）、screen shake（逐帧衰减随机偏移）、hit flash（精灵在正常色与白/红间数帧切换）、squash & stretch（像素级形变）；单一技巧效果有限，多层叠加才能产生'多汁'感知。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "game_juice_techniques",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "mojolabs_juice_article",
+          "snippet": "Most games don't feel flat because they're missing advanced shaders or expensive art. They feel flat because the game barely reacts when the player does something.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "game_juice_checklist",
+          "snippet": "Hit stop: 1-2 frames freeze for light hits (~16-33ms), 3-5 frames for medium (~50-80ms), 6-10 frames for heavy (~100-167ms). Screen shake: short random offset with per-frame decay. Hit flash: sprite switches between normal and white/red over several frames.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d5.c1",
+      "text": "AI coding agent在游戏开发中可靠覆盖逻辑代码生成、配置生成和跨文件重构，但对视觉UI重建能力显著不足——EnvyUI的实测结论是'agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots'。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_agent_capability_boundary",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "envyui_ai_agents_ui",
+          "snippet": "AI coding agents are good at wiring UI to game code and bad at rebuilding layouts from screenshots. Give them a machine-readable description of the UI (screens, events, data paths), a schema to validate against, renders to compare with, and tools such as an MCP server to edit the UI safely.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c8",
+      "text": "Cocos-MCP-Server活跃主仓库为DaxianLee/cocos-mcp-server（GitHub API截至2026-12-05：1516 stars、16 open issues、343 forks），README称v1.5.0将150+工具精简为50个核心工具，Pro版提供16个意图级工具覆盖231个操作；社区fork vuquangdang2002/Cocos-MCP-Server仅1 star，维护状态独立。Cocos Store页面另列V1.8.1。上述均为社区/第三方工具，不是Cocos官方核心产品。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_ai_tooling",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "daxianlee_main_readme",
+          "snippet": "Now offering 50 powerful, consolidated tools for 99% editor control. The Pro edition provides 16 intent-level tools covering 231 operations across 12 capability modules, built for Cocos Creator 3.8.6+.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "daxianlee_main_repo",
+          "snippet": "GitHub API 2026-12-05: stargazers_count 1516, open_issues_count 16, forks_count 343, pushed_at 2026-07-08.",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d5.c13",
+      "text": "AI Game Dev社区实践（Ivan Murzak，2026-11-23）推荐游戏开发vibe coding闭环为：agent在自己的git branch实现改动→为每个功能写测试→进入play mode检查→截图diff对比→review diff并提交→PR汇总；核心原则是'Git是撤销按钮+测试覆盖每个功能+闭环自检'。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pipeline_workflow",
+      "narrative_role": "primary_support",
+      "evidence": [
+        {
+          "source_id": "ai_game_dev_vibe_coding",
+          "snippet": "every change goes through Git on its own branch, every feature the agent builds is covered by tests the agent writes, and the agent checks its own work in the running editor before it hands anything back. Then your job shrinks to dropping in tasks, reviewing results and saying what to fix.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d5.c15",
+      "text": "抖音小游戏平台已有Cocos Creator官方适配管线（docs.cocos.com 3.8手册确认），Cocos-MCP-Server覆盖Creator 3.8+，Game Agent覆盖3.7+；Vue3/TypeScript/Canvas环境与抖音JavaScript运行时的兼容性属于研究者推断，无一手来源直接验证。AI工具的迁移成本排序为研究者推断（基于引擎耦合深度、MCP协议有无、格式转换工作量），非实测数据：Cocos-MCP-Server（直接可用，v1.5.0有50核心工具）> Game Agent（直接可用，0.4.2）> VibeGameDev skills（需改写Phaser→Cocos API）> Rosebud/Flockbay/Pillowfort（引擎锁定，需从零重写）。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "migration_cost_ranking",
+      "narrative_role": "supporting_context",
+      "evidence": [
+        {
+          "source_id": "cocos_douyin_docs",
+          "snippet": "发布到抖音小游戏...目前 Cocos，Laya，Egret 已完成了引擎对抖音小游戏的适配，可以使用引擎直接导出抖音小游戏产物。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_mcp_server",
+          "snippet": "The Cocos Creator MCP Server is a comprehensive Model Context Protocol (MCP) server plugin designed for Cocos Creator 3.8+, enabling AI assistants to interact with the Cocos Creator editor through standardized protocols.",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "writing_context": [],
+  "sources": [
+    {
+      "id": "dailyaigames_capybara_2026",
+      "url": "https://www.dailyaigames.com/blog/a-game-about-capybaras-delivering-food/",
+      "title": "A Game About Capybaras Delivering Food: The Vibe Jam 2026 Winner - Daily AI Games",
+      "quality": "secondary"
+    },
+    {
+      "id": "vibe1up_winners_2026",
+      "url": "https://vibe1up.com/answers/vibe-jam-2026-winners/",
+      "title": "Vibe Jam 2026 winners - Vibe1Up",
+      "quality": "secondary"
+    },
+    {
+      "id": "gamelook_2026_03",
+      "url": "https://www.gamelook.com.cn/2026/03/465778",
+      "title": "5天30万份，BALL x PIT如何把古典打砖块做成当代爆款 | GameLook",
+      "quality": "secondary"
+    },
+    {
+      "id": "neodrop_goal_gradient",
+      "url": "https://neodrop.com/blog/goal-gradient",
+      "title": "Neodrop - Goal Gradient Effect",
+      "quality": "secondary"
+    },
+    {
+      "id": "gameres_goal_gradient",
+      "url": "https://www.gameres.com/861582.html",
+      "title": "目标梯度效应 - GameRes",
+      "quality": "secondary"
+    },
+    {
+      "id": "gcores_hades_death_2020",
+      "url": "https://www.gcores.com/articles/208922",
+      "title": "死亡并非惩罚，而是重生 ——《哈迪斯》死亡机制深度解析 | 机核网",
+      "quality": "secondary"
+    },
+    {
+      "id": "socratopia_narrative_as_mechanic",
+      "url": "https://www.socratopia.app/library/game-design-compelling-en/chapter-24",
+      "title": "Narrative-as-Mechanic, Hades's Death and Outer Wilds's Knowledge | Socratopia Library",
+      "quality": "tertiary"
+    },
+    {
+      "id": "spritegen_readme",
+      "url": "https://github.com/aldegad/sprite-gen",
+      "title": "aldegad/sprite-gen - GitHub",
+      "quality": "primary"
+    },
+    {
+      "id": "spritegen_github_api",
+      "url": "https://api.github.com/repos/aldegad/sprite-gen",
+      "title": "sprite-gen GitHub API",
+      "quality": "primary"
+    },
+    {
+      "id": "mojolabs_juice_article",
+      "url": "https://www.mojolabs.com/blog/juice",
+      "title": "MojoLabs - Game Juice Article",
+      "quality": "secondary"
+    },
+    {
+      "id": "game_juice_checklist",
+      "url": "https://www.gamejuicechecklist.com",
+      "title": "Game Juice Checklist",
+      "quality": "secondary"
+    },
+    {
+      "id": "envyui_ai_agents_ui",
+      "url": "https://www.envyui.com/blog/ai-agents-ui",
+      "title": "EnvyUI - AI Agents and UI Rebuilding",
+      "quality": "secondary"
+    },
+    {
+      "id": "daxianlee_main_readme",
+      "url": "https://github.com/DaxianLee/cocos-mcp-server",
+      "title": "DaxianLee/cocos-mcp-server - GitHub",
+      "quality": "primary"
+    },
+    {
+      "id": "daxianlee_main_repo",
+      "url": "https://api.github.com/repos/DaxianLee/cocos-mcp-server",
+      "title": "cocos-mcp-server GitHub API",
+      "quality": "primary"
+    },
+    {
+      "id": "ai_game_dev_vibe_coding",
+      "url": "https://www.aigamedev.com/blog/vibe-coding",
+      "title": "AI Game Dev - Vibe Coding Best Practices",
+      "quality": "secondary"
+    },
+    {
+      "id": "cocos_mcp_server",
+      "url": "https://github.com/DaxianLee/cocos-mcp-server",
+      "title": "Cocos Creator MCP Server",
+      "quality": "primary"
+    },
+    {
+      "id": "cocos_douyin_docs",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/publish/publish-to-open-data.html",
+      "title": "Cocos Creator 3.8 发布到抖音小游戏",
+      "quality": "primary"
+    }
+  ]
+}

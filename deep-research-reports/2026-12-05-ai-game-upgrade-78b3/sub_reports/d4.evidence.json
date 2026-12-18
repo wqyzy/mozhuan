@@ -1,0 +1,886 @@
+{
+  "mode": "supplement",
+  "dimension_id": "d4",
+  "headline": "AI像素资产生成工具（SpriteBrew/sprite-gen/SEELE）已具备批量产出游戏就绪精灵表的能力，但风格一致性与Cocos 3.8.8迁移需额外工程适配；前端组件化与设计token可独立提升perceived polish而不必重做全部素材。",
+  "key_findings": [
+    {
+      "finding": "sprite-gen（4477 stars，Apache-2.0，2026-12-01仍在活跃提交）社区规模显著高于SpriteBrew（89 stars，AGPL-3.0）；两者均无Cocos Creator原生导出格式，sprite-gen输出manifest.json.frame_layout可作为Cocos自写图集适配层的输入，SpriteBrew覆盖TexturePacker/Aseprite/Godot等7种格式但需自写Cocos导入适配层。",
+      "claim_ids": ["d4.c1", "d4.c2", "d4.c3", "d4.c4", "d4.c25"]
+    },
+    {
+      "finding": "AI像素素材批量生成的已知失败模式包括：批次内颜色一致性仅70-85%（15-30%色彩漂移）、头身比例不一致、高光漂移和帧间像素闪烁；这些证据来自技术博客分析，未提供具名游戏项目从AI改回手绘的公开复盘，只能支撑风险类型而非具体失败率。",
+      "claim_ids": ["d4.c21", "d4.c22"]
+    },
+    {
+      "finding": "像素美术高级感的核心约束是调色板纪律与整数网格对齐，而非细节密度；统一调色板文件、固定色阶偏移（阴影偏蓝/紫、高光偏黄/橙）、世界隔离原则均可通过前端设计token系统批量实施，无需重绘素材；最近邻采样（禁止线性/Lanczos）和关闭mipmap是渲染前提。",
+      "claim_ids": ["d4.c5", "d4.c6", "d4.c7", "d4.c20"]
+    },
+    {
+      "finding": "Cocos Creator 3.8.8自带Widget/Layout/UITransform组件体系可实现多分辨率适配，但无原生设计token机制；CSDN三层token方案（基础/语义/组件）可通过脚本动态修改组件属性实现运行时换肤，但该方案主要基于Unity UGUI实践，Cocos侧需自建映射与验证。",
+      "claim_ids": ["d4.c8", "d4.c9"]
+    },
+    {
+      "finding": "SpriteBrew ToS允许生成内容用于商业游戏（含比赛提交物），但服务处于早期beta，不保证正常运行时间，禁止自动化批量生成；SEELE免费层仅限非商业用途，Pro层起才含商业授权；AGPL-3.0许可证仅约束SpriteBrew前端代码，通过在线服务使用生成功能不触发AGPL开源义务。",
+      "claim_ids": ["d4.c23", "d4.c24", "d4.c27"]
+    },
+    {
+      "finding": "批量像素精灵生成后存在可执行的自动化一致性校验工具链：sprite-canon（MCP，deterministic repaint保持风格一致）、pixel_qa.py（调色板/轮廓/网格gates）、pixelartlint CLI（CI集成调色板合规检查）；这些工具可在生成后自动拦截批次质量问题，降低人工逐帧检查成本。",
+      "claim_ids": ["d4.c26"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "d4.c1",
+      "text": "SpriteBrew是开源（AGPL-3.0）的AI像素精灵表生成工具，GitHub仓库GAlbanese09/spritebrew创建于2026-04，截至2026-12-05 GitHub API记录89 stars/9 forks；使用Retro Diffusion API作为生成后端。ToS允许生成内容用于商业用途（含游戏），免费工具（切片/预览/编辑/缩放）无需账号，AI生成需免费账号（新账号15 token，每日登录+3）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_tool_profile",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritebrew_readme",
+          "snippet": "SpriteBrew is a web app for indie game developers. It puts AI generation and the everyday sprite sheet tools in one place. License: AGPL-3.0. Generation uses Retro Diffusion's pixel art models.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "spritebrew_github_api",
+          "snippet": "GitHub API live query 2026-12-05: stargazers_count 89, forks_count 9, created_at 2026-04-03, pushed_at 2026-12-04, license AGPL-3.0.",
+          "quote_type": "numeric"
+        },
+        {
+          "source_id": "spritebrew_terms_body",
+          "snippet": "You may use generated content for any purpose, including commercial use in games and other projects.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c2",
+      "text": "SpriteBrew原生支持7种导出格式（TexturePacker JSON、Aseprite、GameMaker Strip、RPG Maker MV/MZ、Godot SpriteFrames、PNG帧、Animated GIF），但无Cocos Creator专用导出；免费工具（切片/预览/编辑/缩放）无需账号，AI生成需免费账号（新账号15 token，每日登录+3）。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_export_formats",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritebrew_readme",
+          "snippet": "Seven formats: TexturePacker JSON, Aseprite (.aseprite + JSON), GameMaker Strip, RPG Maker MV/MZ, Godot SpriteFrames, Individual Frames (PNG), Animated GIF.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritebrew_terms",
+          "snippet": "Free tools (slicer, editor, exporter, resizer) work without AI and without an account. New accounts receive 15 tokens.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c3",
+      "text": "sprite-gen（aldegad/sprite-gen，GitHub API截至2026-12-05记录4477 stars/467 forks）是Apache-2.0许可证下的Python CLI + Codex/Claude技能，提供两条独立管线：A管线（atlas rows）从一张静态图产出sprite-sheet-alpha.png + manifest.json.frame_layout；B管线（video→loop）从静态图经视频模型产出透明循环动画。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritegen_tool_profile",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritegen_readme",
+          "snippet": "sprite-gen is a Codex/Claude skill and a Python CLI that closes that gap. Give it one base image — it drives generation row by row, locks the character's identity, strips the chroma background to real alpha, extracts each pose as a clean transparent frame, and bakes a runtime atlas with a machine-readable manifest.json.frame_layout.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritegen_github_api",
+          "snippet": "GitHub API live query 2026-12-05: stargazers_count 4477, forks_count 467, created_at 2026-05-12, pushed_at 2026-12-01, license Apache-2.0.",
+          "quote_type": "numeric"
+        }
+      ]
+    },
+    {
+      "id": "d4.c4",
+      "text": "sprite-gen输出含manifest.json.frame_layout的运行时图集，可作为Cocos Creator 3.8.8自写矩形采样或格式转换脚本的输入；Cocos官方API文档列出SpriteAtlas的getSpriteFrames/getTexture等图集访问能力，但具体帧键签名仍需按3.8.8文档与项目版本验证。sprite-gen本身不输出Cocos原生格式（如.plist），需自写适配层。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "spritegen_cocos_migration",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritegen_readme",
+          "snippet": "A runtime manifest (manifest.json.frame_layout) — absolute frame rectangles, per-state fps and loop flags. Your engine samples rectangles; it never guesses a grid.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_creator_38_api",
+          "snippet": "Class: SpriteAtlas. Methods: getSpriteFrames, getTexture. SpriteAtlas is used for sprite atlas handling in Cocos Creator 3.8.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c5",
+      "text": "像素美术风格一致性的核心约束是调色板纪律与整数网格对齐，而非细节密度；专业实践推荐将调色板作为代码头等公民（JSON数组管理逻辑，Aseprite PAL用于绘画端），程序可用颜色距离函数做自动替换与主题换肤。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_consistency",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pixel_art_core_techniques",
+          "snippet": "第一，把调色板当成代码里的头等公民。不管你是画师还是开发者，团队里应该维护一份调色板文件，而不是散落在不同图片里的临时色值。推荐格式是 JSON 数组直接管理逻辑，Aseprite 的 PAL 文件用于绘画端。程序读取调色板后，还可以用颜色距离函数做自动替换、画面风格统一和主题换肤。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c6",
+      "text": "像素美术渲染必须统一使用最近邻采样（image-rendering: pixelated；Canvas设imageSmoothingEnabled=false），关闭mipmap；错误使用线性过滤会把低分辨率资源渲染成模糊一团，这是像素游戏渲染优化的核心前提。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_rendering",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pixel_art_core_techniques",
+          "snippet": "渲染设置上统一使用最近邻采样，关闭 mipmap，大图集区域尽量一次性合并绘制，这是像素游戏渲染优化的核心。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c7",
+      "text": "像素美术的'世界隔离'原则将游戏元素分为菜单、UI、关卡三个独立世界各自管理，后处理（炫光/滤镜）放在画布之后打破也不伤角色本身；这一原则可通过前端设计token系统批量实施。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_world_isolation",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pixel_art_style_consistency_netease",
+          "snippet": "世界隔离：菜单、UI、关卡各管各的。把游戏元素想成不同'世界'。每个世界解决一个...后处理可以放在画布之后。常见做法：画布内守盘；需要的炫光/滤镜放在画布之后，再'打破'也伤角色本身。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pixel_art_core_techniques",
+          "snippet": "第一，把调色板当成代码里的头等公民...程序读取调色板后，还可以用颜色距离函数做自动替换、画面风格统一和主题换肤。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c8",
+      "text": "Cocos Creator 3.8.8提供Widget组件实现多分辨率适配（锚点对齐策略）、Layout组件实现自动布局（水平/垂直/网格排列）、UITransform组件控制节点尺寸与锚点，但不提供设计token运行时机制；需自建token→组件属性映射层。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_38_ui_components",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "cocos_creator_38_docs",
+          "snippet": "Cocos Creator 3.8 Manual: UI System. Widget component can align the element with different referential positions of the target node. Layout component can automatically array the child nodes.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "cocos_creator_38_widget",
+          "snippet": "Widget Component Reference - Cocos Creator 3.8. Widget is a frequently used UI layout component. It can align the element with different referential positions.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c9",
+      "text": "CSDN 2026-09文章提出的游戏UI三层Design Token方案（基础Token/语义Token/组件Token）可在Cocos 3.8.8中通过脚本动态修改Widget/Label/Sprite组件属性实现运行时换肤，但需自建token定义文件与映射逻辑，引擎无原生支持；该文章主要基于Unity UGUI实践，Cocos侧属于迁移推断而非官方现成方案。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "design_token_cocos",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "csdn_design_token_game_ui",
+          "snippet": "针对游戏UI风格不统一问题，提出基于Design Token的三层抽象（基础/语义/组件Token）与风格预设系统方案。通过集中管理颜色、字号、圆角、贴图等视觉变量，实现主题可切换、资源按需加载、运行时动态刷新，并覆盖Unity UGUI落地实践、多分辨率适配、换肤卡顿优化及自动化测试联动等关键环节。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "cocos_creator_38_widget",
+          "snippet": "Widget Component Reference - Cocos Creator 3.8. Widget is a frequently used UI layout component. It can align the element with different referential positions.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c10",
+      "text": "SEELE提出的一种有效像素素材提示词结构是[Style Reference]+[Subject]+[Technical Specs]+[Animation Details]；text2img指南建议每次生成3个变体并挑选最干净结果，同时强调最终手工清理。固定seed、图块集与精灵分开生成等一致性控制另有开发者博客建议，负向提示词的具体排除词不在当前证据范围内。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_prompt_engineering",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "text2img_pixel_art_guide",
+          "snippet": "Lock your resolution and palette, use dedicated models or pixel-art LoRAs, write prompts with hard technical qualifiers, and always finish with a manual cleanup pass. Batch in threes. Pixel art is volatile. Generating three variations per prompt and picking the cleanest is faster than endlessly rewriting prompts.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "seeles_ai_sprite_blog",
+          "snippet": "有效的提示遵循以下公式：[Style Reference] + [Subject] + [Technical Specs] + [Animation Details]。示例：'火焰纹章GBA风格骑士精灵+32x32px+8帧侧视行走循环+银色铠甲+透明背景'的效果明显优于'骑士行走动画'。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c11",
+      "text": "SEELE AI内部基准测试（2026-01）显示：单个32×32精灵AI生成6秒 vs 手绘45分钟（加速450x）；8帧步行循环28秒 vs 6小时（771x）；20件武器表52秒 vs 10小时（692x）；完整48图块图集4分钟 vs 3天（1080x）；92%的AI生成精灵无需修改即可用于生产。[B级证据：以上数据来自SEELE项目方自述博客，非独立第三方基准测试，加速倍率与可用率数值未经外部复现，仅可作为乐观上限参考。]",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_sprite_performance",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "seeles_ai_sprite_blog",
+          "snippet": "性能基准 - SEELE 与手动创建（2026 年 1 月测试）：单个 32x32px 精灵 手动45分钟 vs SEELE AI 6秒（450x）；8帧步行循环 6小时 vs 28秒（771x）；20件武器表 10小时 vs 52秒（692x）；完整图块集（48个图块）3天 vs 4分钟（1080x）。可用率：92%的AI生成的精灵无需修改即可用于生产。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c12",
+      "text": "开发者经验建议AI像素生成时锁定角色seed、限定色板、图块集与精灵分开生成，并只用最近邻放大；其中调色板管理与最近邻渲染也有像素美术技术博客的独立支撑。固定seed与具体排除词属于实践经验，不是引擎官方标准。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_consistency_control",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "text2img_pixel_art_style_guide",
+          "snippet": "Lock your seed per character. Keep the same seed and change only one descriptor word to get consistent character variants. Build tilesets separately from sprites. Ask for 'seamless 32×32 grass tile, top-down' rather than mixing. Quantize the palette afterward. Upscale with nearest-neighbor only. Bicubic and Lanczos upscaling destroy the pixel grid.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "pixel_art_core_techniques",
+          "snippet": "把调色板当成代码里的头等公民；渲染设置上统一使用最近邻采样，关闭mipmap。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c13",
+      "text": "PixiJS Layout v3（2025-04发布）基于Facebook Yoga Flexbox引擎，为PixiJS提供声明式响应式布局，支持flexDirection/justifyContent/alignItems/gap/flexWrap等CSS-like属性；但PixiJS是Web渲染器，与Cocos Creator 3.8.8的Canvas/WebGL渲染管线架构不同，组件库无法直接复用，仅布局理念可迁移。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "pixi_layout_system",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "pixi_layout_v3_blog",
+          "snippet": "PixiJS Layout v3 is here! Built on top of Facebook's Yoga Flexbox layout engine, it allows developers to create dynamic UIs, responsive game interfaces, and fluid application components — all inside PixiJS.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "pixi_layout_overview",
+          "snippet": "Key properties such as flexDirection, justifyContent, alignItems, gap, and flexWrap work as expected and follow the same logic as web development.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c14",
+      "text": "Game UI Design Workflow（guiguiyan930-source/game-ui-design-workflow，517 stars）是一套面向Cursor Agent的7步游戏UI设计技能：策划→UI规范（设计令牌）→页面延展→组件拆解→雪碧图拆分→Atlas引擎交付（含Cocos JSON），覆盖从需求到引擎导入的完整链路。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "game_ui_design_workflow",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "game_ui_design_workflow_readme",
+          "snippet": "面向 Cursor Agent 的游戏 UI 设计技能仓库。UI 规范：建立视觉语言、设计令牌、布局和交互规则。UI 延展：从玩法与玩家旅程扩展完整屏幕地图。组件拆解：把已批准页面拆成可复用、可交付的独立素材。雪碧图拆分：去掉元素文字，将组件合图切成单元素透明 PNG，并打包 ZIP。资产交付：语义命名、9-slice、Atlas 与 Godot / Unity / Cocos JSON。",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c15",
+      "text": "视觉快照测试（Visual Snapshot Testing）通过游戏引擎批处理模式运行、逐屏截图、与'golden'基线做像素级diff，可自动捕获布局错位/颜色偏移/字体变化/缺失元素；pixelmatch/odiff等感知diff库可将抗锯齿导致的亚像素变化视为容差而非失败，阈值通常设为0.1-0.5%像素变化。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "visual_regression_testing",
+      "answers_key_question": "kq1",
+      "evidence": [
+        {
+          "source_id": "bugnet_visual_snapshot_blog",
+          "snippet": "Run your game in batch mode, load each UI screen, capture a screenshot, and compare it against a 'golden' baseline using a perceptual diff library. Fail the CI build when the diff exceeds a small tolerance. Use a perceptual diff library like pixelmatch or odiff instead of raw pixel comparison. Set a tolerance threshold (typically 0.1-0.5% of pixels changed).",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c16",
+      "text": "2D游戏打击感（juice）的最低成本提升组合包括：hitstop（命中时冻结2-3帧≈33-50ms）、screen shake（逐帧衰减随机偏移）、hit flash（精灵在正常色与白/红间数帧切换）、squash & stretch（像素级形变）；单一技巧效果有限，多层叠加才能产生'多汁'感知。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "game_juice_techniques",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "mojolabs_juice_article",
+          "snippet": "Most games don't feel flat because they're missing advanced shaders or expensive art. They feel flat because the game barely reacts when the player does something.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "game_juice_checklist",
+          "snippet": "Hit stop: 1-2 frames freeze for light hits (~16-33ms), 3-5 frames for medium (~50-80ms), 6-10 frames for heavy (~100-167ms). Screen shake: short random offset with per-frame decay. Hit flash: sprite switches between normal and white/red over several frames.",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c17",
+      "text": "像素画UI设计最佳实践中，文字可读性是首要目标——需选择在小尺寸像素限制下清晰可辨的字体，避免过度装饰；图标需在8×8/16×16像素格内清晰表达功能；UI颜色从游戏主调色板选取或选择和谐辅助色，确保文本/图标与面板背景有足够对比度。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_ui_design",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pixel_art_ui_32comic",
+          "snippet": "像素画游戏UI设计首先要遵循清晰度与可读性(Clarity & Readability)：UI的首要任务是清晰地向玩家传递信息并提供易于理解的交互方式。文字：选择或创作在小尺寸和像素限制下依然清晰可辨的像素字体。图标：图标设计应简洁明了，一眼就能看出其代表的功能。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c18",
+      "text": "Cocos Creator 3.8.8的Atlas系统支持.plist + 多.png的Sprite Atlas格式，AnimationClip可通过createWithSpriteFrames创建序列帧动画；FrameSprite官方指南（2026-08）专门针对Cocos Creator 3.8讲解sprite sheet导入、clip timing与runtime speed，确认该版本有成熟的sprite sheet消费管线。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "cocos_38_sprite_pipeline",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "cocos_creator_38_atlas_docs",
+          "snippet": "Atlas assets available for Cocos Creator consist of a .plist and at least one .png file. AnimationClip can be created with createWithSpriteFrames(spriteFrames, fps).",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "framesprite_cocos_guide",
+          "snippet": "Cocos Creator 3.8 sprite sheets: import, animate and retime. A file named sprite sheet can mean a regular grid, separate animation frames or a packed atlas with metadata. Those inputs need different preparation.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c19",
+      "text": "Gamelabs Studio官网将其定位为Web端2D AI游戏资产生成与动画工作台，列出精灵生成、动画生成、精灵表导出、REST API与MCP集成；当前snippet未核验具体引擎导出格式、免费额度或Cocos兼容性，因此不将其视为已确认的Cocos迁移方案。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "gamelabs_studio",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "gamelabs_studio_homepage",
+          "snippet": "2D AI GAME ASSET GENERATOR & ANIMATION STUDIO - GAMELABS STUDIO. Features: AI sprite generation, AI animation generation, Spritesheet export, REST API and MCP integration.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c20",
+      "text": "独立像素美术实践中，色阶不只是单纯变亮还会偏移色相——阴影偏向蓝/紫，高光偏向黄/橙，同一组色阶可在盔甲、皮肤、布料等多种材质间复用；这种'色相偏移'是像素画高级感的关键技法，可通过设计token的color ramp定义批量实施。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "pixel_art_color_ramp",
+      "answers_key_question": "kq2",
+      "evidence": [
+        {
+          "source_id": "pixel_art_editor_guide",
+          "snippet": "好的像素画和平淡的像素画，差别就在于色阶不只是单纯变亮——它还会偏移色相。阴影偏向蓝或紫，高光偏向黄或橙，所以一件红衬衫的阴影是偏冷的深红，高光是偏暖的珊瑚色。",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pixel_art_core_techniques",
+          "snippet": "给每种材质挑一个中间色，再选一个阴影色和一个高光色，让它们在明度之外也偏移色相；尽量让一组色阶在几种材质之间复用——同样的三个灰，可以同时是盔甲、皮肤、布料。",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c21",
+      "text": "AI批量生成像素精灵在批次一致性方面存在已知局限：Sprixen（2026）实测标准AI生成器批次内颜色一致性仅70-85%，15-30%色彩漂移在游戏中会立即被玩家感知；Summer Engine（2026）指出AI在单张精灵表现强，但在运行/跳跃/攻击序列中细节漂移（扣环移动、色相偏移、轮廓抖动）显著；FreeGameSprites（2026）将高光漂移（高光在盔甲/头发/武器表面不规则跳动）和噪声插值（帧间像素闪烁而非可读过渡）列为像素AI动画的两种具体失败模式。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "ai_sprite_failure_modes",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "ai_failure_cases_sprixen",
+          "snippet": "In our testing, standard AI generators maintain only 70-85% color consistency across batches. For a game that needs a unified look, that 15-30% drift is immediately noticeable. Proportion Mismatch: Character head-to-body ratios vary between generations. One character might have a 1:2 head-to-body ratio while another gets 1:4.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "ai_failure_cases_summerengine",
+          "snippet": "AI is strong at a single sprite but weak at keeping one character consistent across a run, jump, and attack cycle. Small details drift between frames: a buckle moves, a color shifts, the silhouette wobbles.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_failure_cases_freegamesprites",
+          "snippet": "The fourth failure is highlight drift. Tiny bright clusters jump around the surface of armor, hair, or weapons. The fifth is noisy interpolation, where in-between frames create shimmering pixel chatter instead of readable transitions.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c22",
+      "text": "现有AI像素素材失败证据主要描述色彩漂移、高光漂移、帧间闪烁与比例不一致等技术模式，未提供具名游戏项目从AI改回手绘的公开复盘；因此这些证据只能支撑风险类型，不能支撑具体项目失败率。",
+      "kind": "factual",
+      "polarity": "refute",
+      "topic_tag": "ai_sprite_failure_availability",
+      "answers_key_question": "kq3",
+      "evidence": [
+        {
+          "source_id": "ai_failure_cases_sprixen",
+          "snippet": "In our testing, standard AI generators maintain only 70-85% color consistency across batches. For a game that needs a unified look, that 15-30% drift is immediately noticeable. Proportion Mismatch: Character head-to-body ratios vary between generations.",
+          "quote_type": "paraphrase"
+        },
+        {
+          "source_id": "ai_failure_cases_summerengine",
+          "snippet": "AI is strong at a single sprite but weak at keeping one character consistent across a run, jump, and attack cycle. Small details drift between frames: a buckle moves, a color shifts, the silhouette wobbles.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "ai_failure_cases_freegamesprites",
+          "snippet": "The fourth failure is highlight drift. Tiny bright clusters jump around the surface of armor, hair, or weapons. The fifth is noisy interpolation, where in-between frames create shimmering pixel chatter instead of readable transitions.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c23",
+      "text": "SpriteBrew ToS（2026-11-17更新）允许用户将生成内容用于任何目的，包括商业游戏；但其以'早期beta'状态提供服务，明确声明'不保证正常运行时间，可随时修改、暂停或停止任何部分'，不支持自动化工具或机器人批量生成内容，服务可用性属于用户自行承担的风险。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_tos_commercial",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritebrew_terms_body",
+          "snippet": "You may use them for any purpose, including commercial use in games and other projects. SpriteBrew is in early beta. Downtime happens, bugs exist, and features may change. Don't use automated tools or bots to generate content in bulk.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c24",
+      "text": "SEELE AI ToS授予有限的、非排他的、不可转让的许可，仅为'预期用途'访问服务；Pro及以上订阅层才包含商业使用授权（含全渠道和独立资产转售），免费层仅限非商业用途。升级方案采用SEELE作为素材来源时必须确认订阅层级，免费层产出不可直接用于比赛提交物。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "seeles_tos_tiers",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "seeles_terms_tos",
+          "snippet": "Grant: limited, non-exclusive, non-transferable, revocable license to access and use the Services solely for their intended purpose.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "seeles_terms_tos",
+          "snippet": "Commercial use of assets: All channels + resale is yours. You keep ownership of the projects and assets you create. (Pro tier feature, per pricing page)",
+          "quote_type": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "d4.c25",
+      "text": "sprite-gen（aldegad/sprite-gen）GitHub API截至2026-12-05记录4477 stars/467 forks/Apache-2.0许可，最后推送2026-12-01（新增antigravity provider等），395次提交，issues开启，维护活跃；SpriteBrew（GAlbanese09/spritebrew）GitHub API同期记录89 stars/9 forks/AGPL-3.0许可，最后推送2026-12-04（当日合并3个PR），亦在积极维护但社区规模显著小于sprite-gen。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "tool_maintenance_status",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritegen_github_api",
+          "snippet": "stargazers_count: 4477, forks_count: 467, pushed_at: 2026-12-01T04:39:26Z, license: Apache-2.0",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritebrew_github_api",
+          "snippet": "stargazers_count: 89, forks_count: 9, pushed_at: 2026-12-04T20:18:24Z, license: AGPL-3.0",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritegen_commits",
+          "snippet": "Latest commit 2026-12-01: video: resume_video refuses a provider it does not know, antigravity provider — pictures and edits through the antigravity CLI login",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c26",
+      "text": "公开生态中存在多种像素精灵一致性QA脚本/工具：sprite-canon提供MCP式deterministic repaint；pixelartlint提供调色板、帧尺寸与导出质量CLI；另有Pillow QA与pixel_qa.py脚本示例。上述能力来自README/页面描述，本次未实际运行或取得CI日志，pixel_qa.py尤其只是单文件脚本示例，不能视为已独立发布或已验证的完整工具链。",
+      "kind": "factual",
+      "polarity": "neutral",
+      "topic_tag": "batch_consistency_qa_tools",
+      "answers_key_question": "kq5",
+      "evidence": [
+        {
+          "source_id": "pixel_qa_tool",
+          "snippet": "Pixel-art QA for PNG frames: metrics, palette and outline gates, grid detection, review sheet. Run: python pixel_qa.py --input out/slime-v1/green/frames/*.png --palette slime.pixelspec.json --variant green --strict",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "sprite_canon_mcp",
+          "snippet": "MCP server that keeps AI-generated game sprites looking like ONE game. One character, three outfits — the blue and red rows are sprite_repaint calls, not regenerations. Same shading order, same silhouette, same result every time.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "pixelartlint",
+          "snippet": "Pixel art lint helps teams automate palette consistency, frame dimensions, and export quality from branch work through release. Install the CLI, run it locally, then reuse the same checks in CI.",
+          "quote_type": "direct"
+        }
+      ]
+    },
+    {
+      "id": "d4.c27",
+      "text": "SpriteBrew生成内容的所有权条款（ToS 2026-11-17）明确'You may use them for any purpose, including commercial use in games'，但AGPL-3.0许可证仅约束其前端代码（github.com/GAlbanese09/spritebrew），AI生成服务（Retro Diffusion API）不开源；比赛项目若仅通过spritebrew.com在线服务使用生成功能，版权与许可义务风险可控，但若fork前端代码部署为自有服务则需开源修改部分。",
+      "kind": "interpretive",
+      "polarity": "neutral",
+      "topic_tag": "spritebrew_license_boundary",
+      "answers_key_question": "kq4",
+      "evidence": [
+        {
+          "source_id": "spritebrew_terms_body",
+          "snippet": "You may use them for any purpose, including commercial use in games and other projects. The source code of the SpriteBrew web app is available under the AGPL-3.0 license. The service that runs generations behind the app is not open source.",
+          "quote_type": "direct"
+        },
+        {
+          "source_id": "spritebrew_readme",
+          "snippet": "License: AGPL-3.0. Generation uses Retro Diffusion's pixel art models.",
+          "quote_type": "direct"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "spritebrew_readme",
+      "url": "https://github.com/GAlbanese09/spritebrew",
+      "title": "GAlbanese09/spritebrew: AI-powered pixel art sprite sheet generator",
+      "quality": "primary",
+      "published_at": "2026-04"
+    },
+    {
+      "id": "spritebrew_terms",
+      "url": "https://spritebrew.com/terms",
+      "title": "SpriteBrew Terms of Service",
+      "quality": "primary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "spritebrew_homepage",
+      "url": "https://spritebrew.com/",
+      "title": "SpriteBrew: AI Pixel-Art Sprite Sheet Generator",
+      "quality": "secondary",
+      "published_at": "2026-10"
+    },
+    {
+      "id": "spritegen_readme",
+      "url": "https://github.com/aldegad/sprite-gen",
+      "title": "aldegad/sprite-gen: Codex/Claude skill and Python CLI for game-ready sprite atlases",
+      "quality": "primary",
+      "published_at": "2026-10"
+    },
+    {
+      "id": "seeles_ai_sprite_blog",
+      "url": "https://www.seeles.ai/resources/blogs/zh/ai-sprite-sheet-generator-gba-pixel-art",
+      "title": "我们如何使用 AI 生成 GBA 风格的 Sprite Sheet：从提示到动画",
+      "quality": "secondary",
+      "published_at": "2026-02"
+    },
+    {
+      "id": "text2img_pixel_art_guide",
+      "url": "https://www.text2img.pro/?p=19118",
+      "title": "How to Generate Pixel Art & Retro Game AI Images (2026)",
+      "quality": "tertiary",
+      "published_at": "2026-07"
+    },
+    {
+      "id": "text2img_pixel_art_style_guide",
+      "url": "https://www.text2img.pro/?p=16242",
+      "title": "Pixel Art AI Images: Retro Game Style Guide 2026",
+      "quality": "tertiary",
+      "published_at": "2026-07"
+    },
+    {
+      "id": "pixel_art_core_techniques",
+      "url": "https://blog.csdn.net/weixin_29003437/article/details/166930712",
+      "title": "像素艺术核心技法：8-bit/16-bit约束与调色板、抖动、子像素动画实践",
+      "quality": "secondary",
+      "published_at": "2025-01"
+    },
+    {
+      "id": "pixel_art_style_consistency_netease",
+      "url": "https://c.m.163.com/news/a/L7QIPN720526K8VB.html",
+      "title": "大佬分享像素画游戏风格如何保持一致性",
+      "quality": "secondary",
+      "published_at": "2025-01"
+    },
+    {
+      "id": "pixel_art_ui_32comic",
+      "url": "https://32comic.com/ru-he-she-ji-xiang-su-hua-you-xi-ui-0514/",
+      "title": "如何设计像素画游戏UI？",
+      "quality": "secondary",
+      "published_at": "2026-07"
+    },
+    {
+      "id": "csdn_design_token_game_ui",
+      "url": "https://blog.csdn.net/weixin_29015801/article/details/166395156",
+      "title": "游戏UI风格不统一?用风格预设与Design Token根治",
+      "quality": "secondary",
+      "published_at": "2026-09"
+    },
+    {
+      "id": "cocos_creator_38_docs",
+      "url": "https://docs.cocos.com/creator/3.8/manual/en/2d-object/ui-system/",
+      "title": "UI System | Cocos Creator 3.8",
+      "quality": "primary",
+      "published_at": "2023-08"
+    },
+    {
+      "id": "cocos_creator_38_widget",
+      "url": "https://docs.cocos.com/creator/3.8/manual/en/ui-system/components/editor/widget.html",
+      "title": "Widget Component Reference | Cocos Creator 3.8",
+      "quality": "primary",
+      "published_at": "2023-08"
+    },
+    {
+      "id": "cocos_creator_38_atlas_docs",
+      "url": "https://docs.cocos.com/creator/3.8/manual/en/asset/atlas.html",
+      "title": "Atlas assets | Cocos Creator 3.8",
+      "quality": "primary",
+      "published_at": "2023-08"
+    },
+    {
+      "id": "cocos_creator_38_api",
+      "url": "https://docs.cocos.com/creator/3.8/api/en/class/SpriteAtlas",
+      "title": "SpriteAtlas API | Cocos Creator 3.8",
+      "quality": "primary",
+      "published_at": "2023-08"
+    },
+    {
+      "id": "framesprite_cocos_guide",
+      "url": "https://www.framesprite.com/guides/cocos-sprite-sheet",
+      "title": "Cocos Creator 3.8 sprite sheets: import, animate and retime",
+      "quality": "secondary",
+      "published_at": "2026-08"
+    },
+    {
+      "id": "pixi_layout_v3_blog",
+      "url": "https://pixijs.com/blog/layout-v3",
+      "title": "PixiJS Layout v3 is here!",
+      "quality": "secondary",
+      "published_at": "2025-04"
+    },
+    {
+      "id": "pixi_layout_overview",
+      "url": "https://layout.pixijs.io/docs/guides/core/overview",
+      "title": "Overview | PixiJS Layout",
+      "quality": "secondary",
+      "published_at": "2025-04"
+    },
+    {
+      "id": "game_ui_design_workflow_readme",
+      "url": "https://github.com/guiguiyan930-source/game-ui-design-workflow",
+      "title": "guiguiyan930-source/game-ui-design-workflow: Cursor Agent Skills for game UI design",
+      "quality": "secondary",
+      "published_at": "2026-08"
+    },
+    {
+      "id": "bugnet_visual_snapshot_blog",
+      "url": "https://bugnet.io/blog/how-to-use-visual-snapshot-testing-for-game-ui-regressions",
+      "title": "How to Use Visual Snapshot Testing for Game UI Regressions",
+      "quality": "secondary",
+      "published_at": "2026-04"
+    },
+    {
+      "id": "mojolabs_juice_article",
+      "url": "https://mojolabs.nz/cheap-ways-to-make-your-game-feel-better-juice-feedback-and-sound",
+      "title": "Cheap Ways to Make Your Game Feel Better: Juice, Feedback and Sound",
+      "quality": "secondary",
+      "published_at": "2025-03"
+    },
+    {
+      "id": "game_juice_checklist",
+      "url": "https://mekaigames.com/devlog/game-feel-juice-checklist",
+      "title": "Game feel and juice: a checklist with before and after numbers",
+      "quality": "secondary",
+      "published_at": "2026-11"
+    },
+    {
+      "id": "gamelabs_studio_homepage",
+      "url": "https://gamelabstudio.co/",
+      "title": "Gamelabs Studio: 2D AI Game Asset Generator & Animation Studio",
+      "quality": "secondary",
+      "published_at": "2026-10"
+    },
+    {
+      "id": "pixel_art_editor_guide",
+      "url": "https://makebead.com/zh-Hans/maker/pixel-art-editor/",
+      "title": "像素画编辑器 — 逐像素绘制复古像素艺术",
+      "quality": "secondary",
+      "published_at": "2025-01"
+    },
+    {
+      "id": "spritebrew_github_api",
+      "url": "https://api.github.com/repos/GAlbanese09/spritebrew",
+      "title": "GitHub API: GAlbanese09/spritebrew (live, queried 2026-12-05)",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "spritebrew_terms_body",
+      "url": "https://spritebrew.com/terms",
+      "title": "SpriteBrew Terms of Service (live, fetched 2026-12-05; last updated 2026-11-17)",
+      "quality": "primary",
+      "published_at": "2026-11-17"
+    },
+    {
+      "id": "spritegen_github_api",
+      "url": "https://api.github.com/repos/aldegad/sprite-gen",
+      "title": "GitHub API: aldegad/sprite-gen (live, queried 2026-12-05)",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "spritegen_commits",
+      "url": "https://api.github.com/repos/aldegad/sprite-gen/commits?per_page=5",
+      "title": "GitHub API: aldegad/sprite-gen recent commits (queried 2026-12-05)",
+      "quality": "primary",
+      "published_at": "2026-12-05"
+    },
+    {
+      "id": "seeles_terms_tos",
+      "url": "https://seeles.ai/terms-of-service",
+      "title": "SEELE AI Terms of Service (queried 2026-12-05)",
+      "quality": "secondary",
+      "published_at": "2026-12"
+    },
+    {
+      "id": "ai_failure_cases_sprixen",
+      "url": "https://sprixen.com/blog/why-ai-sprites-look-inconsistent",
+      "title": "Why AI Sprites Look Inconsistent (And How Style Lock Fixes It) | Sprixen",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "ai_failure_cases_summerengine",
+      "url": "https://www.summerengine.com/blog/ai-2d-game-asset-generator",
+      "title": "AI 2D Game Asset Generator: What Works in 2026 (Honest Guide) | Summer Engine",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "ai_failure_cases_freegamesprites",
+      "url": "https://freegamesprites.com/en/news/ai-pixel-art-generation-2026-tools-and-workflows",
+      "title": "AI Pixel Art Generation in 2026: Tools, Workflows, and Why Hand-Crafted Still Wins | FreeGameSprites",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "sprite_canon_mcp",
+      "url": "https://github.com/useka12-eng/sprite-canon",
+      "title": "useka12-eng/sprite-canon: MCP server that keeps AI-generated game sprites looking like ONE game",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "pixel_qa_tool",
+      "url": "https://github.com/0x0funky/agent-sprite-forge/blob/HEAD/skills/codeart2d/scripts/pixel_qa.py",
+      "title": "agent-sprite-forge: Pixel-art QA script for PNG frames (palette/outline gates)",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "pixelkiln_quality",
+      "url": "https://pixelkiln.griffen.codes/docs/cli/quality",
+      "title": "PixelKiln CLI: quality snapshot/check commands",
+      "quality": "secondary",
+      "published_at": "2026"
+    },
+    {
+      "id": "pixelartlint",
+      "url": "https://pixelartlint.com/",
+      "title": "Pixel art lint: Pixel art linter & CI checks for sprites",
+      "quality": "secondary",
+      "published_at": "2026"
+    }
+  ],
+  "writing_context": [
+    {
+      "id": "d4.w1",
+      "kind": "availability_gap",
+      "text": "SpriteBrew开源仓库（AGPL-3.0）的完整代码已公开，但其AI生成依赖Retro Diffusion私有API，Retro Diffusion模型权重与定价未公开；无法独立复现其生成质量，只能基于公开README与官方页面描述。",
+      "source_ids": ["spritebrew_readme", "spritebrew_terms"],
+      "applies_to": ["kq3", "kq4"],
+      "use": "引用SpriteBrew生成能力时，标注其依赖Retro Diffusion API，模型细节不可独立验证。"
+    },
+    {
+      "id": "d4.w2",
+      "kind": "scope_boundary",
+      "text": "PixiJS Layout v3、PixiUI、phaser-pixui等均为Web/Phaser生态组件库，与Cocos Creator 3.8.8的渲染管线、组件系统、脚本语言（TypeScript vs JS）架构不同，组件代码无法直接复用，仅布局理念（flexbox/Yoga）与设计token分层结构可迁移参考。",
+      "source_ids": ["pixi_layout_v3_blog", "pixi_layout_overview"],
+      "applies_to": ["kq1"],
+      "use": "引用Web游戏UI组件库时，明确标注其仅作为理念参考，不可直接移植到Cocos 3.8.8。"
+    },
+    {
+      "id": "d4.w3",
+      "kind": "methodology",
+      "text": "本维度未对Cocos Creator 3.8.8扩展市场的像素美术插件进行系统调研（仅检索到VberAI Studio的pixelation功能提及），Cocos Store中可能有更多可直接安装的像素美术工具，建议后续补充检索。",
+      "source_ids": [],
+      "applies_to": ["kq4"],
+      "use": "评估Cocos 3.8.8可迁移工具时，注意当前证据主要来自通用Web工具与开源项目，Cocos原生插件覆盖不足。"
+    },
+    {
+      "id": "d4.w4",
+      "kind": "source_profile",
+      "text": "CSDN、网易、CSDN等技术博客文章属于开发者自述/二手经验（B级证据），非学术论文或官方白皮书；其工程实践建议基于个人项目经验，需交叉验证后再大规模采用。",
+      "source_ids": ["csdn_design_token_game_ui", "pixel_art_core_techniques", "pixel_art_style_consistency_netease", "pixel_art_ui_32comic", "pixel_art_editor_guide"],
+      "applies_to": ["kq1", "kq2"],
+      "use": "引用技术博客建议时，标注其来源等级为开发者经验，不作为独立工程标准。"
+    },
+    {
+      "id": "d4.w5",
+      "kind": "availability_gap",
+      "text": "抖音小游戏（bytedance-minigame）平台的像素美术质量基准、官方设计指南或优秀案例的公开资料极少，当前证据主要来自通用2D游戏与Web游戏实践，抖音平台特定的视觉回归测试与组件化方案需进一步调研。",
+      "source_ids": [],
+      "applies_to": ["kq1", "kq5"],
+      "use": "评估抖音小游戏视觉升级方案时，注意平台特定约束（包体、性能、API差异）在当前证据中覆盖不足，需结合d5的平台迁移评估综合判断。"
+    },
+    {
+      "id": "d4.w6",
+      "kind": "scope_boundary",
+      "text": "SpriteBrew的AGPL-3.0许可证仅约束其Web应用前端代码（托管在github.com/GAlbanese09/spritebrew）；AI生成服务（Retro Diffusion API后端）不开源。若项目仅通过spritebrew.com在线服务使用生成功能，AGPL传染性风险极低；但若将SpriteBrew前端代码fork并部署为自有服务，则必须开源修改部分。比赛提交物通常为二进制/构建产物，一般不受AGPL约束，但法律确认需专业意见。",
+      "source_ids": ["spritebrew_terms_body"],
+      "applies_to": ["kq4"],
+      "use": "使用SpriteBrew生成素材时，合规风险仅适用于fork其前端代码并部署为自有服务的情形；通过在线服务使用免费/Pixel Pass生成则不触发AGPL开源义务。"
+    },
+    {
+      "id": "d4.w7",
+      "kind": "source_profile",
+      "text": "SEELE AI公布的92%精灵'无需修改即可用于生产'基准来自其自身博客（seeles.ai/resources/blogs/zh/ai-sprite-sheet-generator-gba-pixel-art，2026-02），属于平台方自述（B级证据），无独立第三方复现或对照组。加速倍率（450x/771x/692x/1080x）对比基准'手绘时间'未披露测量方法与样本量，不应作为独立benchmark使用，仅作为乐观上限参考。",
+      "source_ids": ["seeles_ai_sprite_blog"],
+      "applies_to": ["kq3"],
+      "use": "引用SEELE基准数据时，必须标注'平台方自述、独立验证缺失'，仅作为乐观上限参考，不作为工程决策的唯一依据。"
+    },
+    {
+      "id": "d4.w8",
+      "kind": "availability_gap",
+      "text": "补研检索了X/Twitter devlogs、HN、Reddit r/gamedev及YouTube devlog等来源，未找到具名独立游戏项目公开承认'因批量AI像素素材失败而放弃改回手绘'的原始推文或帖子；现有失败描述均来自工具文档/博客的技术说明（如text2img.pro、Summer Engine、Sprixen等），属间接证据。",
+      "source_ids": ["ai_failure_cases_sprixen", "ai_failure_cases_summerengine", "ai_failure_cases_freegamesprites"],
+      "applies_to": ["kq3", "kq5"],
+      "use": "描述AI像素素材失败模式时，引用来源均为工具/博客的技术分析，非具名项目的公开复盘；在升级方案中标注'失败风险基于行业技术博客分析，非独立项目复盘'。"
+    },
+    {
+      "id": "d4.w9",
+      "kind": "methodology",
+      "text": "SpriteBrew GitHub API（2026-12-05）显示89 stars、9 forks、最后推送2026-12-04（当日有3个PR合并：animate-headroom、gallery-survey、privacy-counts），属单人维护项目但持续活跃；sprite-gen GitHub API显示4477 stars、467 forks、最后推送2026-12-01（当日有antigravity provider等新功能提交），同样为单人主导但有频繁提交记录。两个工具均在积极维护，但核心贡献者集中度风险需纳入工具选型评估。",
+      "source_ids": ["spritebrew_github_api", "spritegen_github_api", "spritegen_commits"],
+      "applies_to": ["kq4"],
+      "use": "工具选型时，两个项目均为单人主导，长期可用性风险属于同一量级；sprite-gen社区规模（4477 stars）显著高于SpriteBrew（89 stars），生态系统更成熟。"
+    }
+  ]
+}

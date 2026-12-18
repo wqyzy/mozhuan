@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "styleId": "furnace-city-bright-pastoral-pixel",
+  "createdAt": "2026-12-09",
+  "files": [
+    {
+      "batchId": "B02",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B02-面板与边框.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B02-batch-sheet.png",
+      "bytes": 4446121,
+      "sha256": "0c362799276267046cd2102de4e554b2c46239e2c55d69c45b5900ce94874af3",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B04",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B04-图标与小组件.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B04-batch-sheet.png",
+      "bytes": 4210818,
+      "sha256": "d6c10ccfb85b0923f43523b4b603cff2cd1327fadfad7e0288a339f869d2e446",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B05",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B05-标签、纹章与状态.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B05-batch-sheet.png",
+      "bytes": 4423936,
+      "sha256": "369c376b745b71cc517428cdea7653efa52219c613044fc78fef37e333ec6e41",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B07",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B07-核心器物与炉具.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B07-batch-sheet.png",
+      "bytes": 4863151,
+      "sha256": "8a1901f21aff8f4e1ab5df02a717f95664bcbc9a7cc59d10293961630a023b36",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B08",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B08-场景器物 A.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B08-batch-sheet.png",
+      "bytes": 4438812,
+      "sha256": "b05787f6bc009bfaebf7e9ae0ac9ccb9e7a5af34c9177705e23034dc7166b41b",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B09",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B09-场景器物 B.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B09-batch-sheet.png",
+      "bytes": 4449820,
+      "sha256": "ea26604218653ac86413c4ea16adee5758b052b3c3caa3dee5ee8bf23135a6aa",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B10",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B10-角色与顾客.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B10-batch-sheet.png",
+      "bytes": 5106299,
+      "sha256": "9a21429f5837620bc91cc257bc6c10d6afb6fb2f693c483d8b3d6ec9a3fd98a1",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B11",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B11-改炉卡、落物与装备道具.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B11-batch-sheet.png",
+      "bytes": 4571107,
+      "sha256": "041564c4f5734c21f1b8411b9303e13383630937f13e90ac63ef13177555ded3",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B12",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B12-战斗核心元素.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B12-batch-sheet.png",
+      "bytes": 4491706,
+      "sha256": "a0285f0bdbf696f52f5b8e7f1f0ebda23d8c055f0a89f2b8070d9b764c7f2679",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B14",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B14-结算、引导与布局缩略图.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B14-batch-sheet.png",
+      "bytes": 4748442,
+      "sha256": "12ef45ac12dd6e5d1e30d60bce5f75c47cd4e30fa888bf8414fc0c5a5fef7d41",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B16",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B16-分享、设置与通用界面.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B16-batch-sheet.png",
+      "bytes": 4542151,
+      "sha256": "ae854aee1b02461eb0abfcfc85440494da13aaeed9a55a243f81a5c035403b39",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B01",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B01-场景与背景.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B01-batch-sheet.png",
+      "bytes": 5323992,
+      "sha256": "56ba021dd580f3286fafba823410dc47147303530597b18d9c891501f35c2d05",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B13",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B13-粒子、拖尾与特效.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B13-batch-sheet.png",
+      "bytes": 4451271,
+      "sha256": "1fdb9535add4defec94f62c652b73705df7895ae699cfce848565e584df131ad",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B17",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B17-余火球类型与特效.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B17-batch-sheet.png",
+      "bytes": 4679421,
+      "sha256": "1b62a2c25131c5ee4235f8a3198a20da1d4c1b3eb029b33de47ca61ae6834423",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B18",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B18-挡板类型与特效.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B18-batch-sheet.png",
+      "bytes": 5023743,
+      "sha256": "cae96d3efde029feac0d6dc2dd693d0f74e7d5ffd1690a2ba8cef6b059b423dc",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B06",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B06-进度、计时与提示条.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B06-batch-sheet.png",
+      "bytes": 4269574,
+      "sha256": "abf18f93feccec59a8575faf496d9e73e484df646b5d6947d8f06b8d3a3f747c",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/asset-style-reference.png"
+    },
+    {
+      "batchId": "B15",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B15-图鉴、皮肤与分享.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B15-batch-sheet.png",
+      "bytes": 4847528,
+      "sha256": "3b90ed2573958ccdbde3e9e67cf935ffd0a7374e557cd89c859612497829a787",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/b15-reference.png"
+    },
+    {
+      "batchId": "B03",
+      "prompt": "assets-source\\furnace-fire\\prompts\\asset-batches\\B03-按钮与交互组件.txt",
+      "output": "assets-source\\furnace-fire\\assets\\asset-batch-20261209\\B03-batch-sheet.png",
+      "bytes": 4275109,
+      "sha256": "50cc9bf0d03c856fb0ceb6bf2aed1dd0f76e68c92f76ad2c62d6ed863cb4babb",
+      "seed": null,
+      "mode": "edit",
+      "reference": "assets-source/furnace-fire/prompts/b03-reference.png"
+    }
+  ]
+}

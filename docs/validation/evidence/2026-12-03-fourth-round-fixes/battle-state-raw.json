@@ -1,0 +1,7 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js tt.__furnaceFireAutomation__.simulate(1.4,true,true,true);JSON.stringify({screen:tt.__furnaceFireAutomation__.getScreen(),state:tt.__furnaceFireAutomation__.getViewState().state,balls:tt.__furnaceFireAutomation__.getRenderState().balls.map(function(b){return {x:b.x,y:b.y,r:b.radius}})}) success"
+  }
+}
