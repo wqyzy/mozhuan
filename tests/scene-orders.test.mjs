@@ -18,7 +18,7 @@ import {
   setItemEffectsEnabled,
 } from "../game/assets/scripts/core/save.ts";
 import { SCENES, SCENE_ORDERS, getSceneOrders } from "../game/assets/scripts/data/scenes.ts";
-import { CHEST_THRESHOLDS, getChestItem } from "../game/assets/scripts/data/chests.ts";
+import { CHEST_ITEMS, CHEST_QUALITY_WEIGHTS_BY_TIER, CHEST_THRESHOLDS, chestQualityWeights, chestTierByThreshold, getChestItem } from "../game/assets/scripts/data/chests.ts";
 import { V05_RESOURCE_PATHS, resolveCodexAssetId } from "../game/assets/scripts/data/asset-manifest.ts";
 
 function completeOrder(save, order, score, roundId, elapsedMs = 60000) {
@@ -49,8 +49,9 @@ test("scene content has five scenes and twenty-five deterministic orders", () =>
   assert.deepEqual(SCENES.map((scene) => scene.orderIds.length), [5, 5, 5, 5, 5]);
   SCENE_ORDERS.forEach((order, index) => {
     assert.equal(order.globalIndex, index + 1);
-    assert.ok(order.brickCount >= 260 && order.brickCount <= 420);
-    assert.ok(order.coreMaxHp >= 20 && order.coreMaxHp <= 42);
+    assert.ok(order.brickCount >= 260 && order.brickCount <= 360);
+    assert.ok(order.coreMaxHp >= 10 && order.coreMaxHp <= 32);
+    assert.equal(order.layoutIndex, index);
     assert.equal(order.finale, order.sceneOrderIndex === 4);
     assert.ok(["multi-ball", "chain", "precision"].includes(order.buildTag));
   });
@@ -63,9 +64,9 @@ test("scene content has five scenes and twenty-five deterministic orders", () =>
   }
 });
 
-test("v6 initial save contains scene, chest and equipment state", () => {
+test("v7 initial save contains scene, chest and equipment state", () => {
   const save = createInitialSaveData();
-  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 6);
+  assert.equal(CURRENT_SAVE_SCHEMA_VERSION, 7);
   assert.equal(save.contentVersion, "game-design-v0.6-scene-orders");
   assert.deepEqual(save.sceneProgress, {
     currentSceneId: "lantern-street",
@@ -73,6 +74,7 @@ test("v6 initial save contains scene, chest and equipment state", () => {
     completedOrderIds: [],
     orders: {},
     completed: false,
+    orderRarities: {},
   });
   assert.deepEqual(save.chestPity, { sinceEpic: 0, sinceMythic: 0 });
   assert.deepEqual(save.equipment, { ballItemId: null, paddleItemId: null });
@@ -134,15 +136,16 @@ test("replays only replace best time for a higher or equal score", () => {
 
 test("practice toggle and record equipment marker persist", () => {
   let save = completeScene(createInitialSaveData(), "lantern-street", 100);
-  save = claimSceneChest(save, "lantern-street", 375, 0.999, 0.0);
-  const itemId = save.chestClaims["lantern-street:375"].itemId;
+  save = claimSceneChest(save, "lantern-street", 250, 0.999, 0.0);
+  const itemId = save.chestClaims["lantern-street:250"].itemId;
   save = equipChestItem(save, itemId);
   save = setItemEffectsEnabled(save, false);
   const order = getSceneOrders("ancient-temple")[0];
   save = completeOrder(save, order, 88, "record-equipment");
+  const itemSlot = getChestItem(itemId).slot;
   assert.deepEqual(save.records.equipment, {
-    ballItemId: itemId,
-    paddleItemId: null,
+    ballItemId: itemSlot === "ball" ? itemId : null,
+    paddleItemId: itemSlot === "paddle" ? itemId : null,
     itemEffectsEnabled: false,
   });
   const restored = deserialize(serialize(save));
@@ -153,35 +156,88 @@ test("practice toggle and record equipment marker persist", () => {
 test("scene chest thresholds are claimable once and respect pity", () => {
   let save = completeScene(createInitialSaveData(), "lantern-street", 100);
   assert.equal(getSceneTotalScore(save, "lantern-street"), 500);
-  save = claimSceneChest(save, "lantern-street", 375, 0.0, 0.0);
-  assert.ok(save.chestClaims["lantern-street:375"]);
+  save = claimSceneChest(save, "lantern-street", 250, 0.0, 0.0);
+  assert.ok(save.chestClaims["lantern-street:250"]);
   assert.equal(save.fragments, 3);
   const once = serialize(save);
-  save = claimSceneChest(save, "lantern-street", 375, 0.0, 0.0);
+  save = claimSceneChest(save, "lantern-street", 250, 0.0, 0.0);
   assert.equal(serialize(save), once);
   save = { ...save, chestPity: { sinceEpic: 4, sinceMythic: 0 } };
-  save = claimSceneChest(save, "lantern-street", 450, 0.0, 0.0);
-  assert.equal(save.chestClaims["lantern-street:450"].rarity, "epic");
+  save = claimSceneChest(save, "lantern-street", 350, 0.0, 0.0);
+  assert.equal(save.chestClaims["lantern-street:350"].rarity, "epic");
   save = { ...save, chestPity: { sinceEpic: 0, sinceMythic: 14 } };
-  save = claimSceneChest(save, "lantern-street", 500, 0.0, 0.0);
-  assert.equal(save.chestClaims["lantern-street:500"].rarity, "mythic");
+  save = claimSceneChest(save, "lantern-street", 450, 0.0, 0.0);
+  assert.equal(save.chestClaims["lantern-street:450"].rarity, "mythic");
 });
 
 test("duplicate chest items convert to fragments and equipment requires ownership", () => {
   let save = completeScene(createInitialSaveData(), "lantern-street", 100);
-  save = claimSceneChest(save, "lantern-street", 375, 0.999, 0.0);
-  const first = save.chestClaims["lantern-street:375"].itemId;
+  // 2026-12-18：神话池扩充到多件后，先验证“优先给未拥有”，再把神话池填满验证重复转碎片。
+  save = claimSceneChest(save, "lantern-street", 250, 0.999, 0.0);
+  const first = save.chestClaims["lantern-street:250"].itemId;
   assert.equal(getChestItem(first).rarity, "mythic");
+  save = claimSceneChest(save, "lantern-street", 350, 0.999, 0.0);
+  const second = save.chestClaims["lantern-street:350"].itemId;
+  assert.equal(getChestItem(second).rarity, "mythic");
+  assert.notEqual(second, first, "epic/mythic chests prefer unowned items");
+  // 拥有全部神话道具后，再开出神话才转碎片（重复神话 30 碎片 + 每箱 3 碎片）。
+  const mythicIds = CHEST_ITEMS.filter((item) => item.rarity === "mythic").map((item) => item.id);
+  save = {
+    ...save,
+    inventory: Object.fromEntries(mythicIds.map((id) => [id, { itemId: id, rarity: "mythic", count: 1 }])),
+  };
   const before = save.fragments;
   save = claimSceneChest(save, "lantern-street", 450, 0.999, 0.0);
+  assert.equal(getChestItem(save.chestClaims["lantern-street:450"].itemId).rarity, "mythic");
   assert.equal(save.fragments, before + 30 + 3);
   save = equipChestItem(save, first);
-  assert.equal(save.equipment.ballItemId, first);
+  assert.equal(getChestItem(first).slot === "ball" ? save.equipment.ballItemId : save.equipment.paddleItemId, first);
   assert.throws(() => equipChestItem(save, "paddle-old-wood"), /not owned/);
   const costSave = { ...save, fragments: 100 };
   const exchanged = exchangeChestItem(costSave, "paddle-old-wood");
   assert.equal(exchanged.fragments, 85);
   assert.equal(exchanged.inventory["paddle-old-wood"].count, 1);
+});
+
+test("fifteenth chest guarantees an unowned mythic before turning into fragments", () => {
+  // 先把五个场景各做到 500 分并解锁全部场景，再依次开完 15 个宝箱。
+  let save = createInitialSaveData();
+  for (const scene of SCENES) save = completeScene(save, scene.id, 100);
+  assert.equal(save.fragments, 0, "first clears of normal/fine/rare/epic/mythic do not grant replay fragments");
+  // 预先只拥有其中一件神话（炉心挡板），第 15 箱保底应必出另一件未拥有神话（不熄余火球）。
+  save = {
+    ...save,
+    inventory: { "paddle-heart": { itemId: "paddle-heart", rarity: "mythic", count: 1 } },
+  };
+  let opened = 0;
+  for (const scene of SCENES) {
+    for (const threshold of CHEST_THRESHOLDS) {
+      save = claimSceneChest(save, scene.id, threshold, 0.0, 0.0);
+      opened += 1;
+    }
+  }
+  assert.equal(opened, 15);
+  const mythicClaims = Object.values(save.chestClaims).filter((claim) => claim.rarity === "mythic");
+  assert.equal(mythicClaims.length, 1, "15th chest pity produces a mythic");
+  assert.equal(mythicClaims[0].threshold, 450, "the 15th chest is the gold chest of the last scene");
+  assert.equal(mythicClaims[0].itemId, "ball-undying", "mythic pity picks the unowned mythic");
+  assert.equal(save.inventory["ball-undying"].count, 1);
+  assert.equal(save.inventory["paddle-heart"].count, 1, "the owned mythic is untouched");
+});
+
+test("replaying epic and mythic orders with a high score grants small fragments, epic less than mythic", () => {
+  const order = getSceneOrders("lantern-street")[0];
+  const base = createInitialSaveData();
+  const first = completeSceneOrder(base, { roundId: "replay-1", orderId: order.id, rarity: "epic", score: 95, price: 10, elapsedMs: 60000 });
+  assert.equal(first.fragments, 0, "first clear does not grant replay fragments");
+  const epicReplay = completeSceneOrder(first, { roundId: "replay-2", orderId: order.id, rarity: "epic", score: 95, price: 10, elapsedMs: 55000 });
+  assert.equal(epicReplay.fragments, 2, "epic replay at 90+ grants small fragments");
+  const mythicReplay = completeSceneOrder(epicReplay, { roundId: "replay-3", orderId: order.id, rarity: "mythic", score: 95, price: 10, elapsedMs: 50000 });
+  assert.equal(mythicReplay.fragments, 2 + 4, "mythic replay grants more fragments than epic");
+  const lowScore = completeSceneOrder(mythicReplay, { roundId: "replay-4", orderId: order.id, rarity: "mythic", score: 89, price: 10, elapsedMs: 50000 });
+  assert.equal(lowScore.fragments, 6, "below 90 points grants no replay fragments");
+  const normalReplay = completeSceneOrder(lowScore, { roundId: "replay-5", orderId: order.id, rarity: "normal", score: 100, price: 10, elapsedMs: 40000 });
+  assert.equal(normalReplay.fragments, 6, "normal/fine/rare orders do not grant replay fragments");
 });
 
 test("v5 migration preserves assets and settles a pending legacy delivery once", () => {
@@ -218,7 +274,7 @@ test("v5 migration preserves assets and settles a pending legacy delivery once",
     introSeen: true,
   };
   const migrated = sanitizeSaveData(legacy);
-  assert.equal(migrated.schemaVersion, 6);
+  assert.equal(migrated.schemaVersion, 7);
   assert.equal(migrated.coins, 60);
   assert.equal(migrated.pendingSettlement, null);
   assert.equal(migrated.lastCheckoutRoundId, "legacy-round");
@@ -230,5 +286,45 @@ test("v5 migration preserves assets and settles a pending legacy delivery once",
 });
 
 test("all configured chest thresholds are exported", () => {
-  assert.deepEqual(CHEST_THRESHOLDS, [375, 450, 500]);
+  // 2026-12-18 用户要求：宝箱分数调整为 250 / 350 / 450。
+  assert.deepEqual(CHEST_THRESHOLDS, [250, 350, 450]);
+});
+
+test("bronze to gold chests give progressively better skin odds", () => {
+  assert.equal(chestTierByThreshold(250), "bronze");
+  assert.equal(chestTierByThreshold(350), "silver");
+  assert.equal(chestTierByThreshold(450), "gold");
+  assert.deepEqual(chestQualityWeights(250), CHEST_QUALITY_WEIGHTS_BY_TIER.bronze);
+  assert.deepEqual(chestQualityWeights(350), CHEST_QUALITY_WEIGHTS_BY_TIER.silver);
+  assert.deepEqual(chestQualityWeights(450), CHEST_QUALITY_WEIGHTS_BY_TIER.gold);
+  const tiers = [CHEST_QUALITY_WEIGHTS_BY_TIER.bronze, CHEST_QUALITY_WEIGHTS_BY_TIER.silver, CHEST_QUALITY_WEIGHTS_BY_TIER.gold];
+  for (const weights of tiers) {
+    assert.equal(Object.values(weights).reduce((sum, value) => sum + value, 0), 100, "each tier is a full 100-point weight table");
+  }
+  // 好皮肤（稀有及以上 / 史诗及以上 / 神话）的出率青铜 < 白银 < 黄金。
+  for (const rarities of [["rare", "epic", "mythic"], ["epic", "mythic"], ["mythic"]]) {
+    const odds = tiers.map((weights) => rarities.reduce((sum, rarity) => sum + weights[rarity], 0));
+    assert.ok(odds[0] < odds[1], rarities.join("+") + " silver should beat bronze: " + odds.join(" / "));
+    assert.ok(odds[1] < odds[2], rarities.join("+") + " gold should beat silver: " + odds.join(" / "));
+  }
+  assert.ok(CHEST_QUALITY_WEIGHTS_BY_TIER.bronze.normal > CHEST_QUALITY_WEIGHTS_BY_TIER.gold.normal, "gold drops normal items less often");
+});
+
+test("legacy 375/450/500 chest claims migrate to the new thresholds without losing items", () => {
+  const legacySave = {
+    ...createInitialSaveData(),
+    schemaVersion: 6,
+    chestClaims: {
+      "lantern-street:375": { sceneId: "lantern-street", threshold: 375, itemId: "paddle-old-wood", rarity: "normal", claimedAt: "2026-12-15T00:00:00.000Z" },
+      "lantern-street:450": { sceneId: "lantern-street", threshold: 450, itemId: "ball-warm-copper", rarity: "fine", claimedAt: "2026-12-15T00:00:00.000Z" },
+      "lantern-street:500": { sceneId: "lantern-street", threshold: 500, itemId: "paddle-heart", rarity: "mythic", claimedAt: "2026-12-15T00:00:00.000Z" },
+    },
+  };
+  const migrated = deserialize(JSON.stringify(legacySave));
+  assert.equal(migrated.schemaVersion, 7);
+  assert.equal(migrated.chestClaims["lantern-street:250"].itemId, "paddle-old-wood");
+  assert.equal(migrated.chestClaims["lantern-street:250"].threshold, 250);
+  assert.equal(migrated.chestClaims["lantern-street:350"].itemId, "ball-warm-copper");
+  assert.equal(migrated.chestClaims["lantern-street:450"].itemId, "paddle-heart");
+  assert.equal(migrated.chestClaims["lantern-street:450"].threshold, 450);
 });

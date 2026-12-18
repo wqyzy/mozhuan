@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "A03",
-  "name": "老火钳皮肤×3",
+  "name": "老火钳皮肤×8",
   "seed": 20261205,
   "nativeSize": [
     128,
@@ -11,9 +11,9 @@
     256,
     128
   ],
-  "columns": 3,
+  "columns": 8,
   "rows": 1,
-  "frameCount": 3,
+  "frameCount": 8,
   "sheet": "A03/sprite-sheet.png",
   "variants": [
     {
@@ -54,12 +54,77 @@
         128
       ],
       "seed": 20263223
+    },
+    {
+      "index": 3,
+      "label": "听火",
+      "durationMs": 0,
+      "file": "A03/frames/frame_03_听火.png",
+      "rect": [
+        768,
+        0,
+        256,
+        128
+      ],
+      "seed": 20264232
+    },
+    {
+      "index": 4,
+      "label": "玄铁",
+      "durationMs": 0,
+      "file": "A03/frames/frame_04_玄铁.png",
+      "rect": [
+        1024,
+        0,
+        256,
+        128
+      ],
+      "seed": 20265241
+    },
+    {
+      "index": 5,
+      "label": "余火纹挡板",
+      "durationMs": 0,
+      "file": "A03/frames/frame_05_余火纹挡板.png",
+      "rect": [
+        1280,
+        0,
+        256,
+        128
+      ],
+      "seed": 20266250
+    },
+    {
+      "index": 6,
+      "label": "五彩流光",
+      "durationMs": 0,
+      "file": "A03/frames/frame_06_五彩流光.png",
+      "rect": [
+        1536,
+        0,
+        256,
+        128
+      ],
+      "seed": 20267259
+    },
+    {
+      "index": 7,
+      "label": "回响",
+      "durationMs": 0,
+      "file": "A03/frames/frame_07_回响.png",
+      "rect": [
+        1792,
+        0,
+        256,
+        128
+      ],
+      "seed": 20268268
     }
   ],
   "pivot": [
     0.5,
     0.5
   ],
-  "filterMode": "nearest",
+  "filterMode": "linear",
   "wrapMode": "clamp"
 }

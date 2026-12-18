@@ -42,11 +42,11 @@ test("P03 shop uses a clean plaque, readable resources, sorted tools and visible
   assert.doesNotMatch(shop, /v05\.ui\.header\.furnace/);
   assert.match(shop, /UI_COLOR\.text/);
   assert.match(shop, /sortedTools = \[\.\.\.tools\]\.sort/);
-  assert.match(shop, /toolSummary\[tool\.id\] \?\? tool\.description/);
+  assert.match(shop, /resolveText\("sys\.shop\.tool\." \+ tool\.id\)/);
   assert.doesNotMatch(shop, /sys\.shop\.settings|SHOW_SETTINGS/);
   assert.match(shop, /sys\.shop\.codex[^\n]+0, -350, 460, 78/);
   assert.match(shop, /sys\.shop\.next[^\n]+0, -450, 460, 82/);
-  assert.match(shop, /makeAssetSprite\(V05_TOOL_ASSETS\[tool\.id\], row, -220, 0, 48, 48\)/);
+  assert.match(shop, /makeAssetSprite\(V05_TOOL_ASSETS\[tool\.id\], row, -228, 2, 52, 52\)/);
   assert.doesNotMatch(shop, /line\.out\.ajin\.idle\.01/);
 });
 
@@ -65,19 +65,20 @@ test("P01 uses dark text on paper, a full third-scene background and no third-sc
   assert.match(intro, /P01_INTRO_LAYOUT\.panelWidth, 200/);
 });
 
-test("P07 layout separates commission, information, rules and the only primary action", () => {
+test("P07 layout separates commission and information without the removed rules box", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(layouts.p07)), {
     back: { x: 21, y: 30, width: 48, height: 48 },
     plaque: { x: 73, y: 34, width: 266, height: 40 },
-    commission: { x: 21, y: 96, width: 318, height: 204 },
-    info: { x: 21, y: 308, width: 318, height: 112 },
-    rules: { x: 21, y: 432, width: 318, height: 86 },
-    primary: { x: 45, y: 528, width: 270, height: 48 },
+    commission: { x: 21, y: 88, width: 318, height: 248 },
+    info: { x: 21, y: 352, width: 318, height: 136 },
+    primary: { x: 45, y: 520, width: 270, height: 48 },
   });
   const intro = methodSource("showOrderIntro");
   assert.doesNotMatch(intro, /makeStarRating/);
-  assert.equal((intro.match(/this\.makeButton\(/g) || []).length, 1);
+  assert.doesNotMatch(intro, /交货规则|makeTicketPanel/);
+  assert.equal((intro.match(/this\.makeButton\(/g) || []).length, 2, "one confirm button plus one scene-order rarity reroll button");
   assert.match(intro, /sys\.order\.intro\.confirm/);
+  assert.match(intro, /REROLL_SCENE_ORDER_RARITY/);
   assert.match(intro, /makeRoundIconButton\("back"/);
 });
 
@@ -87,12 +88,12 @@ test("P08 layout keeps tool tradeoffs readable and makes 开炉 the only primary
     plaque: { x: 73, y: 34, width: 266, height: 40 },
     summary: { x: 21, y: 94, width: 318, height: 56 },
     primary: { x: 21, y: 158, width: 318, height: 48 },
-    box: { x: 21, y: 216, width: 318, height: 370 },
-    boxTitleY: 160,
-    rows: { x: 31, y: 260, width: 298, height: 60, stepY: 64, count: 5 },
-    rowIconX: -242,
-    rowLabelLeftX: -198,
-    rowLabelWidth: 476,
+    box: { x: 21, y: 216, width: 318, height: 404 },
+    boxTitleY: 164,
+    grid: { x: 31, y: 256, columns: 3, rows: 3, cellWidth: 94, cellHeight: 78, gapX: 8, gapY: 8 },
+    detail: { x: 31, y: 516, width: 298, height: 92 },
+    cellIconY: 22,
+    cellLabelY: -40,
   });
   const tools = methodSource("showToolSelect");
   assert.doesNotMatch(tools, /换张订单/);
@@ -114,7 +115,12 @@ test("P10 keeps the approved code-drawn combat visuals and uses the compact deci
   assert.match(hud, /sys\.hud\.winEither/);
   assert.match(hud, /hudLabels\[1\]\.color = urgentTime/);
   assert.match(hud, /hudLabels\[3\]\.color = fireLeft <= 1/);
-  assert.doesNotMatch(hud, /scoreCombo|elapsedMs|overdriveRemainingMs/);
+  // 2026-12-18 第二十轮：用户要求 HUD 增加炉热（何时进白热 / 还差多少分）与连击（连击数 / 档位）数据。
+  assert.doesNotMatch(hud, /scoreCombo|elapsedMs/);
+  assert.match(hud, /getHeatStatus\(/);
+  assert.match(hud, /getComboStatus\(/);
+  assert.match(hud, /sys\.hud\.heatNeed/);
+  assert.match(hud, /sys\.hud\.combo/);
   assert.match(ensure, /BATTLE_HUD_LAYOUT/);
   assert.match(ensure, /hudHintLabel\.node\.active = true|hudHintLabel = this\.makeLabel/);
   assert.doesNotMatch(ensure, /makePanel\(this\.uiRoot, -80, 390/);
@@ -131,11 +137,18 @@ test("P10 keeps the approved code-drawn combat visuals and uses the compact deci
   assert.doesNotMatch(core, /v05\.combat\.core/);
   const paddle = methodSource("drawPaddle");
   assert.doesNotMatch(paddle, /v05\.paddle\.wooden-tongs|v05\.combat\.paddle\.tongs/);
-  assert.match(paddle, /v05\.skin\.heart/);
+  assert.doesNotMatch(paddle, /v05\.skin\.heart/);
+  assert.match(paddle, /const group = newFrame !== undefined \? "A12" : useFrameSkin \? "A03" : "A02";/);
+  const resolveLook = methodSource("resolvePaddleLook");
+  assert.match(resolveLook, /PADDLE_ITEM_SKIN_FRAME\[itemId\]/, "equipped paddle items pick their own battle look");
+  assert.match(paddle, /const displayHeight = PADDLE_HEIGHT \* 128 \/ sourceBarHeight;/, "widening only stretches the paddle horizontally");
   assert.match(paddle, /setAnimationSprite/);
+  assert.match(paddle, /drawPaddleOverdriveFlames/);
+  assert.match(paddle, /drawPaddleEmbers/);
   const ball = methodSource("drawBall");
   assert.match(ball, /COMBAT_BALL_VISUAL_RADIUS/);
-  assert.doesNotMatch(ball, /B17_BALL_ASSETS/);
+  assert.match(ball, /B17_BALL_ASSETS\[itemId\]/, "equipped ball skins draw their own colored sprite");
+  assert.match(ball, /drawPixelBall\(g, ball\.x, ball\.y, COMBAT_BALL_VISUAL_RADIUS/);
   const render = methodSource("render");
   assert.doesNotMatch(render, /dropPositions|B11_DROP_ASSETS/);
   assert.match(render, /this\.drawDrop\(drop\)/);

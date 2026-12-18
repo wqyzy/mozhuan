@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "A12",
+  "name": "新皮肤挡板×10",
+  "seed": 20261218,
+  "nativeSize": [
+    128,
+    64
+  ],
+  "frameSize": [
+    256,
+    128
+  ],
+  "columns": 10,
+  "rows": 1,
+  "frameCount": 10,
+  "sheet": "A12/sprite-sheet.png",
+  "variants": [
+    {
+      "index": 0,
+      "label": "粗木简石",
+      "durationMs": 0,
+      "file": "A12/frames/frame_00_粗木简石.png",
+      "rect": [
+        0,
+        0,
+        256,
+        128
+      ],
+      "seed": 20261218
+    },
+    {
+      "index": 1,
+      "label": "青铜兽纹",
+      "durationMs": 0,
+      "file": "A12/frames/frame_01_青铜兽纹.png",
+      "rect": [
+        256,
+        0,
+        256,
+        128
+      ],
+      "seed": 20262227
+    },
+    {
+      "index": 2,
+      "label": "瑞云朱漆",
+      "durationMs": 0,
+      "file": "A12/frames/frame_02_瑞云朱漆.png",
+      "rect": [
+        512,
+        0,
+        256,
+        128
+      ],
+      "seed": 20263236
+    },
+    {
+      "index": 3,
+      "label": "玄铁天雷",
+      "durationMs": 0,
+      "file": "A12/frames/frame_03_玄铁天雷.png",
+      "rect": [
+        768,
+        0,
+        256,
+        128
+      ],
+      "seed": 20264245
+    },
+    {
+      "index": 4,
+      "label": "太极乾坤",
+      "durationMs": 0,
+      "file": "A12/frames/frame_04_太极乾坤.png",
+      "rect": [
+        1024,
+        0,
+        256,
+        128
+      ],
+      "seed": 20265254
+    },
+    {
+      "index": 5,
+      "label": "竹韵凡尘",
+      "durationMs": 0,
+      "file": "A12/frames/frame_05_竹韵凡尘.png",
+      "rect": [
+        1280,
+        0,
+        256,
+        128
+      ],
+      "seed": 20266263
+    },
+    {
+      "index": 6,
+      "label": "红铜炉火",
+      "durationMs": 0,
+      "file": "A12/frames/frame_06_红铜炉火.png",
+      "rect": [
+        1536,
+        0,
+        256,
+        128
+      ],
+      "seed": 20267272
+    },
+    {
+      "index": 7,
+      "label": "沧海流云",
+      "durationMs": 0,
+      "file": "A12/frames/frame_07_沧海流云.png",
+      "rect": [
+        1792,
+        0,
+        256,
+        128
+      ],
+      "seed": 20268281
+    },
+    {
+      "index": 8,
+      "label": "麒麟瑞炎",
+      "durationMs": 0,
+      "file": "A12/frames/frame_08_麒麟瑞炎.png",
+      "rect": [
+        2048,
+        0,
+        256,
+        128
+      ],
+      "seed": 20269290
+    },
+    {
+      "index": 9,
+      "label": "苍龙乾坤",
+      "durationMs": 0,
+      "file": "A12/frames/frame_09_苍龙乾坤.png",
+      "rect": [
+        2304,
+        0,
+        256,
+        128
+      ],
+      "seed": 20270299
+    }
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filterMode": "linear",
+  "wrapMode": "clamp"
+}

@@ -1,16 +1,18 @@
-import { SCENE_CONTENT_VERSION, SCENES, SCENE_ORDERS, getSceneOrderById } from "../data/scenes";
+import { SCENE_CONTENT_VERSION, SCENES, SCENE_ORDERS, getSceneOrderById, getSceneOrderRerollCost } from "../data/scenes";
+import { TOOLS } from "../data/content";
 import {
   CHEST_ITEMS,
-  CHEST_QUALITY_WEIGHTS,
   CHEST_THRESHOLDS,
   chestItemsByRarity,
   chestQualityRank,
+  chestQualityWeights,
   duplicateFragmentValue,
   exchangeFragmentCost,
   getChestItem,
+  replayFragmentReward,
 } from "../data/chests";
 
-export const CURRENT_SAVE_SCHEMA_VERSION = 6;
+export const CURRENT_SAVE_SCHEMA_VERSION = 7;
 export const CURRENT_CONTENT_VERSION = SCENE_CONTENT_VERSION;
 export const MAX_ROUND_LEDGER_ENTRIES = 200;
 export const TUTORIAL_HINT_IDS = ["drag", "core", "card", "heavy", "eye", "rebound", "drop"] as const;
@@ -63,6 +65,72 @@ export type SetId = typeof SET_IDS[number];
 
 export const SKIN_IDS = ["default", "ember-pattern", "liquid-gold", "undying-heart"] as const;
 export type SkinId = typeof SKIN_IDS[number];
+
+// 2026-12-17 用户要求：套装奖励与宝箱挡板的皮肤合并成可挑选的外观列表，由玩家自己决定用哪一个。
+export const PADDLE_LOOK_IDS = [
+  "default",
+  "ember-pattern",
+  "liquid-gold",
+  "undying-heart",
+  "paddle-old-wood",
+  "paddle-ember-pattern",
+  "paddle-hear-fire",
+  "paddle-iron",
+  "paddle-prism",
+  "paddle-echo",
+  // 2026-12-18：追加 10 款新皮肤挡板外观，旧外观全部保留。
+  "paddle-rough-stone",
+  "paddle-bronze-beast",
+  "paddle-vermilion-cloud",
+  "paddle-iron-thunder",
+  "paddle-taiji-heaven",
+  "paddle-bamboo-dust",
+  "paddle-copper-furnace",
+  "paddle-sea-cloud",
+  "paddle-qilin-flame",
+  "paddle-azure-dragon",
+] as const;
+export type PaddleLookId = typeof PADDLE_LOOK_IDS[number];
+// 2026-12-17 用户要求：套装奖励「余火纹」与宝箱道具「余火纹挡板」拆成两套不同外观，宝箱挡板使用独立外观 id。
+const CHEST_PADDLE_LOOK_IDS: Readonly<Record<string, PaddleLookId>> = {
+  "paddle-old-wood": "paddle-old-wood",
+  "paddle-ember-pattern": "paddle-ember-pattern",
+  "paddle-hear-fire": "paddle-hear-fire",
+  "paddle-iron": "paddle-iron",
+  "paddle-heart": "undying-heart",
+  "paddle-prism": "paddle-prism",
+  "paddle-echo": "paddle-echo",
+  "paddle-rough-stone": "paddle-rough-stone",
+  "paddle-bronze-beast": "paddle-bronze-beast",
+  "paddle-vermilion-cloud": "paddle-vermilion-cloud",
+  "paddle-iron-thunder": "paddle-iron-thunder",
+  "paddle-taiji-heaven": "paddle-taiji-heaven",
+  "paddle-bamboo-dust": "paddle-bamboo-dust",
+  "paddle-copper-furnace": "paddle-copper-furnace",
+  "paddle-sea-cloud": "paddle-sea-cloud",
+  "paddle-qilin-flame": "paddle-qilin-flame",
+  "paddle-azure-dragon": "paddle-azure-dragon",
+};
+// 2026-12-17 用户要求：套装奖励页与宝箱装备页的皮肤选择必须共通——反查表用来让“当前外观”和“装备中的挡板道具”永远一致。
+const PADDLE_ITEM_BY_LOOK: Readonly<Record<string, string>> = {
+  "paddle-old-wood": "paddle-old-wood",
+  "paddle-ember-pattern": "paddle-ember-pattern",
+  "paddle-hear-fire": "paddle-hear-fire",
+  "paddle-iron": "paddle-iron",
+  "undying-heart": "paddle-heart",
+  "paddle-prism": "paddle-prism",
+  "paddle-echo": "paddle-echo",
+  "paddle-rough-stone": "paddle-rough-stone",
+  "paddle-bronze-beast": "paddle-bronze-beast",
+  "paddle-vermilion-cloud": "paddle-vermilion-cloud",
+  "paddle-iron-thunder": "paddle-iron-thunder",
+  "paddle-taiji-heaven": "paddle-taiji-heaven",
+  "paddle-bamboo-dust": "paddle-bamboo-dust",
+  "paddle-copper-furnace": "paddle-copper-furnace",
+  "paddle-sea-cloud": "paddle-sea-cloud",
+  "paddle-qilin-flame": "paddle-qilin-flame",
+  "paddle-azure-dragon": "paddle-azure-dragon",
+};
 
 export type SaveDiagnosticCode =
   | "damaged-root"
@@ -130,6 +198,8 @@ export interface SceneProgress {
   completedOrderIds: string[];
   orders: Record<string, SceneOrderProgress>;
   completed: boolean;
+  /** 2026-12-17：每张场景订单当前刷出的品级；缺省回退到订单自带品级。 */
+  orderRarities: Record<string, OrderRarity>;
 }
 
 export interface ChestClaim {
@@ -192,6 +262,8 @@ export interface SaveData {
   lastCheckoutRoundId: string | null;
   unlockedSetIds: SetId[];
   selectedSkin: SkinId;
+  /** 2026-12-17：玩家选用的挡板外观（套装皮肤与宝箱挡板统一在这里选择）。 */
+  paddleLook: PaddleLookId;
   seenArtifactIds: ArtifactId[];
   introSeen: boolean;
   tutorialHintsSeen: TutorialHintId[];
@@ -356,6 +428,7 @@ function createInitialSceneProgress(): SceneProgress {
     completedOrderIds: [],
     orders: {},
     completed: false,
+    orderRarities: {},
   };
 }
 
@@ -378,6 +451,7 @@ export function createInitialSaveData(contentVersion = CURRENT_CONTENT_VERSION):
     lastCheckoutRoundId: null,
     unlockedSetIds: [],
     selectedSkin: "default",
+    paddleLook: "default",
     seenArtifactIds: [],
     introSeen: false,
     tutorialHintsSeen: [],
@@ -506,10 +580,39 @@ export function migrateSaveData(input: unknown): SaveData {
       fragments: typeof migrated.fragments === "number" ? migrated.fragments : initial.fragments,
     };
   }
+  if (migrated.schemaVersion === 6) {
+    // 2026-12-18：宝箱阈值由 375/450/500 改为 250/350/450，旧档领取记录按原档位迁移到新阈值，避免丢箱。
+    migrated = {
+      ...migrated,
+      schemaVersion: 7,
+      chestClaims: migrateChestClaimsToV7(migrated.chestClaims),
+    };
+  }
   if (migrated.schemaVersion === CURRENT_SAVE_SCHEMA_VERSION) {
     return migrated as unknown as SaveData;
   }
   return createInitialSaveData();
+}
+
+const LEGACY_CHEST_THRESHOLD_MAP: Readonly<Record<number, number>> = { 375: 250, 450: 350, 500: 450 };
+
+function migrateChestClaimsToV7(value: unknown): UnknownRecord {
+  if (!isRecord(value)) return {};
+  const next: UnknownRecord = {};
+  for (const [key, raw] of Object.entries(value)) {
+    if (!isRecord(raw) || typeof raw.sceneId !== "string") {
+      defineOwn<unknown>(next, key, raw);
+      continue;
+    }
+    const legacyThreshold = typeof raw.threshold === "number" ? raw.threshold : Number.NaN;
+    const threshold = LEGACY_CHEST_THRESHOLD_MAP[legacyThreshold] ?? legacyThreshold;
+    const nextKey = isSafeKey(raw.sceneId) && Number.isFinite(threshold)
+      ? raw.sceneId + ":" + threshold
+      : key;
+    if (next[nextKey] !== undefined) continue;
+    defineOwn<unknown>(next, nextKey, { ...raw, threshold });
+  }
+  return next;
 }
 
 function sanitizeCount(
@@ -582,6 +685,27 @@ function sanitizeSceneOrderProgress(value: unknown, path: string, errors: SaveDi
   return progress;
 }
 
+function sanitizeSceneOrderRarities(value: unknown, validOrderIds: Set<string>, errors: SaveDiagnostic[]): Record<string, OrderRarity> {
+  const out: Record<string, OrderRarity> = {};
+  if (value === undefined) return out;
+  if (!isRecord(value)) {
+    errors.push({ code: "invalid-value", path: "sceneProgress.orderRarities", message: "Expected order rarity map; reset to empty." });
+    return out;
+  }
+  for (const [orderId, rarity] of Object.entries(value)) {
+    if (!isSafeKey(orderId) || !validOrderIds.has(orderId)) {
+      errors.push({ code: "invalid-reference", path: "sceneProgress.orderRarities." + orderId, message: "Unknown scene order removed." });
+      continue;
+    }
+    if (!isOrderRarity(rarity)) {
+      errors.push({ code: "invalid-value", path: "sceneProgress.orderRarities." + orderId, message: "Unsupported order rarity removed." });
+      continue;
+    }
+    defineOwn(out, orderId, rarity);
+  }
+  return out;
+}
+
 function sanitizeSceneProgress(value: unknown, errors: SaveDiagnostic[]): SceneProgress {
   const fallback = createInitialSceneProgress();
   if (!isRecord(value)) {
@@ -615,6 +739,7 @@ function sanitizeSceneProgress(value: unknown, errors: SaveDiagnostic[]): SceneP
     completedOrderIds,
     orders,
     completed: typeof value.completed === "boolean" ? value.completed : false,
+    orderRarities: sanitizeSceneOrderRarities(value.orderRarities, validOrderIds, errors),
   };
 }
 
@@ -983,6 +1108,62 @@ function sanitizeSelectedSkin(value: unknown, unlockedSetIds: SetId[], errors: S
   return value;
 }
 
+function isPaddleLookId(value: unknown): value is PaddleLookId {
+  return typeof value === "string" && (PADDLE_LOOK_IDS as readonly string[]).includes(value);
+}
+
+/** 某个挡板外观是否已获得：默认外观人人可用；套装皮肤看套装是否解锁；宝箱挡板看背包是否拥有。 */
+function paddleLookAvailable(lookId: PaddleLookId, unlockedSetIds: readonly SetId[], inventory: SaveData["inventory"]): boolean {
+  const owned = (itemId: string) => (inventory[itemId]?.count ?? 0) > 0;
+  if (lookId === "default") return true;
+  // 2026-12-17：套装「余火纹」只由上元灯器套装解锁；宝箱「余火纹挡板」走独立外观 id，只由拥有道具解锁。
+  if (lookId === "ember-pattern") return unlockedSetIds.includes("shangyuan-lamps");
+  if (lookId === "liquid-gold") return unlockedSetIds.includes("liujin");
+  if (lookId === "undying-heart") return unlockedSetIds.includes("buxi") || owned("paddle-heart");
+  return owned(lookId);
+}
+
+function sanitizePaddleLook(
+  value: unknown,
+  equipment: Equipment,
+  selectedSkin: SkinId,
+  unlockedSetIds: SetId[],
+  inventory: SaveData["inventory"],
+  errors: SaveDiagnostic[],
+): PaddleLookId {
+  if (value === undefined) {
+    // 旧存档迁移：优先沿用当前已装备的宝箱挡板外观，其次沿用已选套装皮肤，保持升级前看到的挡板。
+    const equipped = equipment.paddleItemId ? CHEST_PADDLE_LOOK_IDS[equipment.paddleItemId] : undefined;
+    if (equipped && paddleLookAvailable(equipped, unlockedSetIds, inventory)) return equipped;
+    if (selectedSkin !== "default" && paddleLookAvailable(selectedSkin, unlockedSetIds, inventory)) return selectedSkin;
+    return "default";
+  }
+  if (!isPaddleLookId(value)) {
+    errors.push({ code: "invalid-value", path: "paddleLook", message: "Unknown paddle look; reset to default." });
+    return "default";
+  }
+  // 旧存档里宝箱「余火纹挡板」与套装「余火纹」共用 ember-pattern；套装未解锁但拥有宝箱挡板时迁移到新外观。
+  if (value === "ember-pattern" && !paddleLookAvailable("ember-pattern", unlockedSetIds, inventory) && paddleLookAvailable("paddle-ember-pattern", unlockedSetIds, inventory)) {
+    return "paddle-ember-pattern";
+  }
+  if (!paddleLookAvailable(value, unlockedSetIds, inventory)) {
+    errors.push({ code: "invalid-reference", path: "paddleLook", message: "Paddle look is locked; reset to default." });
+    return "default";
+  }
+  return value;
+}
+
+/**
+ * 2026-12-17 用户要求：套装奖励页与宝箱装备页的皮肤选择必须共通。
+ * 让“装备中的挡板道具”永远等于“当前外观对应的、且已拥有的宝箱挡板”：
+ * 在套装页换了皮肤，宝箱装备页那一行会立刻从「卸下」变回「装备」，不会两页各说各话。
+ */
+function syncPaddleEquipment(save: SaveData): void {
+  const lookItemId = PADDLE_ITEM_BY_LOOK[save.paddleLook];
+  const owned = lookItemId ? (save.inventory[lookItemId]?.count ?? 0) > 0 : false;
+  save.equipment.paddleItemId = owned ? lookItemId : null;
+}
+
 function hasClearAtLeast(codex: SaveData["codex"], artifactId: ArtifactId, minimumRarity: OrderRarity): boolean {
   const progress = codex[artifactId];
   if (!progress) return false;
@@ -993,17 +1174,53 @@ function hasClearAtLeast(codex: SaveData["codex"], artifactId: ArtifactId, minim
   return false;
 }
 
-export function getUnlockedSetIds(codex: SaveData["codex"]): SetId[] {
+export interface SetProgress {
+  id: SetId;
+  current: number;
+  target: number;
+  /** 未达成项 id：上元灯器为器物 id，流金器坯为订单 id，不熄炉心为场景 id。 */
+  missingIds: string[];
+}
+
+/**
+ * 2026-12-17：套装解锁与图鉴「套装奖励」行进度共用同一份规则，
+ * 规则为 2026-12-16 定下的可达条件（灯市街单 ≥55 分解锁流金器坯，每个场景至少一单 ≥90 分解锁不熄炉心）。
+ */
+export function getSetProgress(codex: SaveData["codex"], sceneProgress?: SaveData["sceneProgress"]): SetProgress[] {
+  const lampArtifacts = CODEX_ARTIFACT_IDS.slice(0, 3);
+  const missingLamps = lampArtifacts.filter((artifactId) => !hasClearAtLeast(codex, artifactId, "normal"));
+  const lanternOrders = SCENE_ORDERS.filter((order) => order.sceneId === "lantern-street");
+  const missingLanternOrders = lanternOrders
+    .filter((order) => (sceneProgress?.orders[order.id]?.bestScore ?? 0) < 55)
+    .map((order) => order.id);
+  const sceneIds = SCENES.map((scene) => scene.id);
+  const missingScenes = sceneIds.filter((sceneId) => {
+    const orders = SCENE_ORDERS.filter((order) => order.sceneId === sceneId);
+    return !orders.some((order) => (sceneProgress?.orders[order.id]?.bestScore ?? 0) >= 90);
+  });
+  return [
+    { id: "shangyuan-lamps", current: lampArtifacts.length - missingLamps.length, target: lampArtifacts.length, missingIds: missingLamps },
+    {
+      id: "liujin",
+      current: lanternOrders.length === 0 ? 0 : lanternOrders.length - missingLanternOrders.length,
+      target: lanternOrders.length,
+      missingIds: lanternOrders.length === 0 ? ["lantern-street"] : missingLanternOrders,
+    },
+    { id: "buxi", current: sceneIds.length - missingScenes.length, target: sceneIds.length, missingIds: missingScenes },
+  ];
+}
+
+export function getUnlockedSetIds(codex: SaveData["codex"], sceneProgress?: SaveData["sceneProgress"]): SetId[] {
   const unlocked: SetId[] = [];
-  if (CODEX_ARTIFACT_IDS.slice(0, 3).every((artifactId) => hasClearAtLeast(codex, artifactId, "normal"))) unlocked.push("shangyuan-lamps");
-  if (CODEX_ARTIFACT_IDS.slice(0, 4).every((artifactId) => hasClearAtLeast(codex, artifactId, "rare"))) unlocked.push("liujin");
-  if (CODEX_ARTIFACT_IDS.every((artifactId) => hasClearAtLeast(codex, artifactId, "epic"))) unlocked.push("buxi");
+  for (const progress of getSetProgress(codex, sceneProgress)) {
+    if (progress.missingIds.length === 0) unlocked.push(progress.id);
+  }
   return unlocked;
 }
 
 function syncSetRewards(save: SaveData): void {
   const unlocked = new Set<SetId>(save.unlockedSetIds);
-  for (const setId of getUnlockedSetIds(save.codex)) unlocked.add(setId);
+  for (const setId of getUnlockedSetIds(save.codex, save.sceneProgress)) unlocked.add(setId);
   save.unlockedSetIds = SET_IDS.filter((setId) => unlocked.has(setId));
   if (save.unlockedSetIds.includes("shangyuan-lamps") && !save.bonds.includes("shangyuan-lamps")) save.bonds.push("shangyuan-lamps");
 }
@@ -1062,7 +1279,7 @@ export function sanitizeSaveData(input: unknown): SaveData {
     schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
     contentVersion,
     coins: sanitizeCount(migrated.coins, "coins", errors),
-    unlockedToolIds: sanitizeIdList(migrated.unlockedToolIds, "unlockedToolIds", errors),
+    unlockedToolIds: sanitizeIdList(migrated.unlockedToolIds, "unlockedToolIds", errors).filter((id) => TOOLS.some((tool) => tool.id === id)),
     codex: sanitizeCodex(migrated.codex, errors),
     bonds: sanitizeIdList(migrated.bonds, "bonds", errors),
     campaign: sanitizeCampaign(migrated.campaign, errors),
@@ -1076,6 +1293,7 @@ export function sanitizeSaveData(input: unknown): SaveData {
     lastCheckoutRoundId,
     unlockedSetIds,
     selectedSkin: "default",
+    paddleLook: "default",
     seenArtifactIds,
     introSeen,
     tutorialHintsSeen: sanitizeTutorialHints(migrated.tutorialHintsSeen, errors),
@@ -1107,6 +1325,9 @@ export function sanitizeSaveData(input: unknown): SaveData {
     data.lastCheckoutRoundId = pendingSettlement.roundId;
     syncSetRewards(data);
   }
+  data.paddleLook = sanitizePaddleLook(migrated.paddleLook, data.equipment, data.selectedSkin, data.unlockedSetIds, data.inventory, errors);
+  // 读档时把挡板道具装备状态与当前外观对齐，旧存档里“外观是 A、装备是 B”的不一致直接修正。
+  syncPaddleEquipment(data);
   if (errors.length > 0) data.diagnostics = errors;
   return data;
 }
@@ -1321,6 +1542,61 @@ export function getSceneOrderProgress(save: SaveData, orderId: string): SceneOrd
   return save.sceneProgress.orders[orderId] ?? { bestScore: 0, bestTimeMs: 0, clears: 0 };
 }
 
+/** 当前订单刷出的品级；从未刷新过时沿用订单自带的初始品级。 */
+export function getSceneOrderRarity(save: SaveData, orderId: string): OrderRarity {
+  const stored = save.sceneProgress.orderRarities[orderId];
+  if (stored) return stored;
+  return getSceneOrderById(orderId)?.rarity ?? "normal";
+}
+
+const SCENE_ORDER_REROLL_WEIGHTS: Record<OrderRarity, number> = {
+  normal: 30,
+  fine: 26,
+  rare: 22,
+  epic: 14,
+  mythic: 8,
+};
+
+/**
+ * 2026-12-17：订单品级刷新。必定换到与当前不同的品级；图鉴中尚未收集过的品级权重 ×2.2，
+ * 已收集过的权重 ×0.7，既保证五种品级都可能刷出，又让缺的图鉴更快补齐。
+ * 2026-12-17 追加：刷新不再免费，按所属场景扣铜钱（2/4/6/8/10）。
+ */
+export function rerollSceneOrderRarity(save: SaveData, orderId: string, roll = Math.random()): SaveData {
+  if (typeof orderId !== "string" || orderId.length === 0 || !isSafeKey(orderId)) throw new TypeError("rerollSceneOrderRarity requires a safe orderId.");
+  const order = getSceneOrderById(orderId);
+  if (!order) throw new TypeError("rerollSceneOrderRarity requires a known scene order.");
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (next.pendingSettlement) throw new TypeError("Cannot reroll scene order rarity while a settlement is pending.");
+  if (!isSceneOrderUnlocked(next, orderId)) throw new TypeError("Scene order is locked.");
+  const cost = getSceneOrderRerollCost(order.sceneId);
+  if (next.coins < cost) throw new TypeError("Not enough coins to reroll scene order rarity.");
+  next.coins -= cost;
+  const current = getSceneOrderRarity(next, orderId);
+  const artifactId = resolveArtifactId(order.rewards.codexId);
+  const progress = artifactId ? next.codex[artifactId] : undefined;
+  const weights = ORDER_RARITIES.map((rarity) => {
+    if (rarity === current) return 0;
+    const collected = (progress?.rarities[rarity]?.clears ?? 0) > 0;
+    return SCENE_ORDER_REROLL_WEIGHTS[rarity] * (collected ? 0.7 : 2.2);
+  });
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const safeRoll = Number.isFinite(roll) ? Math.max(0, Math.min(0.999999, roll)) : 0;
+  let cursor = safeRoll * total;
+  let chosen: OrderRarity = ORDER_RARITIES.find((rarity) => rarity !== current) ?? "normal";
+  for (let index = 0; index < ORDER_RARITIES.length; index++) {
+    if (weights[index] <= 0) continue;
+    cursor -= weights[index];
+    if (cursor < 0) {
+      chosen = ORDER_RARITIES[index];
+      break;
+    }
+  }
+  defineOwn(next.sceneProgress.orderRarities, orderId, chosen);
+  return next;
+}
+
 export function getSceneTotalScore(save: SaveData, sceneId: string): number {
   return SCENE_ORDERS
     .filter((order) => order.sceneId === sceneId)
@@ -1352,6 +1628,7 @@ export function completeSceneOrder(save: SaveData, input: CompleteSceneOrderInpu
   delete next.diagnostics;
   if (next.lastCheckoutRoundId === input.roundId || Object.prototype.hasOwnProperty.call(next.roundLedger, input.roundId)) return next;
   if (!isSceneOrderUnlocked(next, order.id)) throw new TypeError("Scene order is locked.");
+  const wasCompleted = next.sceneProgress.completedOrderIds.includes(order.id);
   const score = Math.max(0, Math.min(100, Math.floor(input.score)));
   const price = Math.max(0, Math.floor(input.price));
   const elapsedMs = Math.max(0, Math.floor(input.elapsedMs));
@@ -1394,6 +1671,11 @@ export function completeSceneOrder(save: SaveData, input: CompleteSceneOrderInpu
   progress.clears += 1;
   if (!progress.firstClearAt || Date.parse(appliedAt) < Date.parse(progress.firstClearAt)) progress.firstClearAt = appliedAt;
   defineOwn(next.sceneProgress.orders, order.id, progress);
+  // 2026-12-18 用户拍板：重玩史诗/神话订单拿到 90 分以上，额外给少量碎片（史诗少于神话）。
+  if (wasCompleted) {
+    const replayReward = replayFragmentReward(rarity, score);
+    if (replayReward > 0) next.fragments = Math.min(Number.MAX_SAFE_INTEGER, next.fragments + replayReward);
+  }
   if (!next.sceneProgress.completedOrderIds.includes(order.id)) next.sceneProgress.completedOrderIds.push(order.id);
   const sceneOrders = SCENE_ORDERS.filter((candidate) => candidate.sceneId === order.sceneId);
   const sceneCompleted = sceneOrders.every((candidate) => next.sceneProgress.completedOrderIds.includes(candidate.id));
@@ -1419,11 +1701,12 @@ export function chestClaimKey(sceneId: string, threshold: number): string {
   return sceneId + ":" + threshold;
 }
 
-function rollChestRarity(roll: number): OrderRarity {
-  const total = ORDER_RARITIES.reduce((sum, rarity) => sum + CHEST_QUALITY_WEIGHTS[rarity], 0);
+function rollChestRarity(roll: number, threshold: number): OrderRarity {
+  const weights = chestQualityWeights(threshold);
+  const total = ORDER_RARITIES.reduce((sum, rarity) => sum + weights[rarity], 0);
   let cursor = Math.max(0, Math.min(0.999999, roll)) * total;
   for (const rarity of ORDER_RARITIES) {
-    cursor -= CHEST_QUALITY_WEIGHTS[rarity];
+    cursor -= weights[rarity];
     if (cursor < 0) return rarity;
   }
   return "mythic";
@@ -1439,13 +1722,17 @@ export function claimSceneChest(save: SaveData, sceneId: string, threshold: numb
   if (getSceneTotalScore(next, sceneId) < threshold) throw new TypeError("Scene score is below chest threshold.");
   const key = chestClaimKey(sceneId, threshold);
   if (next.chestClaims[key]) return next;
-  let rarity = rollChestRarity(qualityRoll);
+  let rarity = rollChestRarity(qualityRoll, threshold);
   if (next.chestPity.sinceEpic >= 4 && chestQualityRank(rarity) < chestQualityRank("epic")) rarity = "epic";
   if (next.chestPity.sinceMythic >= 14) rarity = "mythic";
   next.chestPity.sinceEpic = chestQualityRank(rarity) >= chestQualityRank("epic") ? 0 : next.chestPity.sinceEpic + 1;
   next.chestPity.sinceMythic = rarity === "mythic" ? 0 : next.chestPity.sinceMythic + 1;
   const pool = chestItemsByRarity(rarity);
-  const item = pool[Math.min(pool.length - 1, Math.max(0, Math.floor(itemRoll * pool.length)))];
+  // 2026-12-18 用户拍板：抽到史诗/神话时优先给未拥有的皮肤；15 箱保底的神话若还有未拥有神话必出未拥有，
+  // 两件神话都齐了之后才会重复并转化为碎片。
+  const unowned = pool.filter((candidate) => (next.inventory[candidate.id]?.count ?? 0) === 0);
+  const chosenPool = (rarity === "epic" || rarity === "mythic") && unowned.length > 0 ? unowned : pool;
+  const item = chosenPool[Math.min(chosenPool.length - 1, Math.max(0, Math.floor(itemRoll * chosenPool.length)))];
   if (!item) throw new TypeError("Chest reward pool is empty.");
   const owned = next.inventory[item.id]?.count ?? 0;
   if (owned > 0) next.fragments += duplicateFragmentValue(rarity);
@@ -1482,7 +1769,13 @@ export function equipChestItem(save: SaveData, itemId: string): SaveData {
   delete next.diagnostics;
   if ((next.inventory[itemId]?.count ?? 0) <= 0) throw new TypeError("Item is not owned.");
   if (item.slot === "ball") next.equipment.ballItemId = itemId;
-  else next.equipment.paddleItemId = itemId;
+  else {
+    next.equipment.paddleItemId = itemId;
+    // 2026-12-17：装备挡板道具时顺便把外观切到它，玩家仍可在图鉴外观区自由改选。
+    next.paddleLook = CHEST_PADDLE_LOOK_IDS[itemId] ?? "default";
+    // 2026-12-18 排查修正：宝箱挡板外观与套装皮肤互斥，旧的套装皮肤记录同步清回默认，避免存档里两套状态打架。
+    next.selectedSkin = "default";
+  }
   return next;
 }
 
@@ -1490,7 +1783,12 @@ export function unequipChestItem(save: SaveData, slot: "ball" | "paddle"): SaveD
   const next = sanitizeSaveData(save);
   delete next.diagnostics;
   if (slot === "ball") next.equipment.ballItemId = null;
-  else next.equipment.paddleItemId = null;
+  else {
+    // 卸下挡板等于卸掉皮肤：外观回到默认，套装页也会同步显示「已卸下」。
+    next.equipment.paddleItemId = null;
+    next.paddleLook = "default";
+    next.selectedSkin = "default";
+  }
   return next;
 }
 
@@ -1549,6 +1847,14 @@ export function applyRoundResult(save: SaveData, input: ApplyRoundResultInput): 
   return checkout(queued, input.roundId);
 }
 
+export function isSkinUnlocked(save: SaveData, skinId: SkinId): boolean {
+  if (!isSkinId(skinId)) return false;
+  const requiredSet = requiredSetForSkin(skinId);
+  if (!requiredSet) return true;
+  const unlocked = new Set<SetId>([...save.unlockedSetIds, ...getUnlockedSetIds(save.codex, save.sceneProgress)]);
+  return unlocked.has(requiredSet);
+}
+
 export function selectSkin(save: SaveData, skinId: SkinId): SaveData {
   if (!isSkinId(skinId)) throw new TypeError("selectSkin requires a supported skinId.");
   const next = sanitizeSaveData(save);
@@ -1556,6 +1862,34 @@ export function selectSkin(save: SaveData, skinId: SkinId): SaveData {
   const requiredSet = requiredSetForSkin(skinId);
   if (requiredSet && !next.unlockedSetIds.includes(requiredSet)) throw new TypeError("Selected skin is locked.");
   next.selectedSkin = skinId;
+  // 2026-12-17：点击已解锁套装同样视为一次明确的挡板外观选择。
+  next.paddleLook = skinId;
+  syncPaddleEquipment(next);
+  return next;
+}
+
+/** 玩家是否已可选择某个挡板外观（套装解锁或宝箱挡板已拥有）。 */
+export function isPaddleLookUnlocked(save: SaveData, lookId: string): boolean {
+  if (!isPaddleLookId(lookId)) return false;
+  // 注意：这里用 Array.from 而不是展开运算符，避免旧构建链把 Set 展开错误地编译成 concat。
+  const unlocked = new Set<SetId>([...save.unlockedSetIds, ...getUnlockedSetIds(save.codex, save.sceneProgress)]);
+  return paddleLookAvailable(lookId, Array.from(unlocked), save.inventory);
+}
+
+/** 显式挑选挡板外观，套装奖励与宝箱挡板共用这一入口；未解锁时抛错。 */
+export function setPaddleLook(save: SaveData, lookId: string): SaveData {
+  if (!isPaddleLookId(lookId)) throw new TypeError("setPaddleLook requires a supported lookId.");
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  if (!isPaddleLookUnlocked(next, lookId)) throw new TypeError("Paddle look is locked.");
+  next.paddleLook = lookId;
+  // 2026-12-18 排查修正：selectedSkin 只记录当前生效的「套装皮肤」，选宝箱挡板时回到默认，避免旧字段和 paddleLook 不一致。
+  if ((lookId === "ember-pattern" || lookId === "liquid-gold" || lookId === "undying-heart") && isSkinUnlocked(next, lookId)) {
+    next.selectedSkin = lookId;
+  } else {
+    next.selectedSkin = "default";
+  }
+  syncPaddleEquipment(next);
   return next;
 }
 
