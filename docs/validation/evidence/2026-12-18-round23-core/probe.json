@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-18T11:13:26.150Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-core-intact": "docs/validation/evidence/2026-12-18-round23-core/01-core-intact.png",
+    "02-core-cracked-first-hit": "docs/validation/evidence/2026-12-18-round23-core/02-core-cracked-first-hit.png",
+    "03-core-cracked-half": "docs/validation/evidence/2026-12-18-round23-core/03-core-cracked-half.png",
+    "04-core-shattered-fresh": "docs/validation/evidence/2026-12-18-round23-core/04-core-shattered-fresh.png",
+    "05-core-shattered-fading": "docs/validation/evidence/2026-12-18-round23-core/05-core-shattered-fading.png"
+  },
+  "records": [
+    {
+      "name": "intact",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 11,
+        "coreMaxHp": 11,
+        "coreHits": 0,
+        "coreDefeated": false,
+        "bricksRemaining": 260,
+        "coreShatterMs": 0,
+        "coreFlashMs": 0
+      }
+    },
+    {
+      "name": "cracked-first-hit",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 10,
+        "coreMaxHp": 11,
+        "coreHits": 1,
+        "coreDefeated": false,
+        "bricksRemaining": 260,
+        "coreShatterMs": 0,
+        "coreFlashMs": 150.5333333214124
+      }
+    },
+    {
+      "name": "cracked-half",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 6,
+        "coreMaxHp": 11,
+        "coreHits": 5,
+        "coreDefeated": false,
+        "bricksRemaining": 260,
+        "coreShatterMs": 0,
+        "coreFlashMs": 148.23333330949148
+      }
+    },
+    {
+      "name": "shattered-fresh",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 0,
+        "coreMaxHp": 11,
+        "coreHits": 11,
+        "coreDefeated": true,
+        "bricksRemaining": 260,
+        "coreShatterMs": 1003.1333333452542,
+        "coreFlashMs": 163.13333334525427
+      }
+    },
+    {
+      "name": "shattered-fading",
+      "value": {
+        "state": "RoundStart",
+        "coreHp": 0,
+        "coreMaxHp": 11,
+        "coreHits": 11,
+        "coreDefeated": true,
+        "bricksRemaining": 260,
+        "coreShatterMs": 396.93333335717574,
+        "coreFlashMs": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
