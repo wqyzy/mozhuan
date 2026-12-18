@@ -3,7 +3,7 @@ title: 项目资料与来源清单
 status: active
 owner: AI
 created: 2026-11-29
-updated: 2026-12-06
+updated: 2026-12-14
 source: 项目前期资料盘点与官方来源核验
 tags: [research, source, manifest, provenance]
 ---
@@ -194,3 +194,20 @@ tags: [research, source, manifest, provenance]
 - 仍缺少可比 D1/D7、Cocos+抖音迁移 benchmark、5 人盲测、真机视觉品质与 AI 素材授权核验。
 - 推荐方案是条件性内部建议，不代表用户已批准，也不代表比赛官方评分。
 - 实施准备阶段新增总计划、三份专项计划、风格圣经、资产schema、变体矩阵与灯钩示例；未生成图片、未修改游戏代码或原始素材。
+
+## 10. 2026-12-13 UI 修复引用
+
+| ID | 来源 | URL | 核验日期 | 证据等级 | 用途与边界 |
+|---|---|---|---|---|---|
+| S021 | SpriteCook: Generate game UI with AI, from concept to components | https://www.spritecook.ai/blog/generate-game-ui-with-ai | 2026-12-13 | D | 厂商博客经验；用于“整屏概念→透明组件→九宫格→交接实现”的方法参考，不作为独立效果证据 |
+
+## 11. 2026-12-14 用户提供 UI 素材
+
+| ID | 原始路径 | 归档路径 | 归档日期 | 证据等级 | 说明 |
+|---|---|---|---|---|---|
+| U001 | `C:/Users/yzywq/Downloads/首页大页/luhuo_pixel_ui_pack_v3` | `assets-source/furnace-fire/ui/user-provided-20261214/homepage-v3` | 2026-12-14 | A（用户一手素材） | 首页 v3 对话框与按钮；原始 PNG、README 与生成代码保留 |
+| U002 | `C:/Users/yzywq/Downloads/订单小页/luhuo_pixel_ui_pack` | `assets-source/furnace-fire/ui/user-provided-20261214/order-original` | 2026-12-14 | A（用户一手素材） | 订单小页原版对话框与按钮；高清透明 PNG、README 与生成代码保留 |
+
+- 原始文件、运行派生文件与 SHA-256 见 [素材 manifest](../../assets-source/furnace-fire/ui/user-provided-20261214/manifest.json)。
+- 全页面推广后的 24 项正式运行资源与哈希见 [全页面素材 manifest](../../assets-source/furnace-fire/ui/user-provided-20261214/full-manifest.json)。
+- 两页试接入后，用户已确认并批准推广到 P01–P17；素材权利与授权声明在正式提交前仍需确认。
