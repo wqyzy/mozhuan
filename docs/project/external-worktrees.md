@@ -3,7 +3,7 @@ title: 外部工作树登记
 status: active
 owner: AI
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-19
 source: 用户确认的外部工作树合规化处理与 Git worktree 实测
 tags: [project-management, worktree, backup, integration]
 ---
@@ -18,7 +18,7 @@ tags: [project-management, worktree, backup, integration]
 |---|---|---|---|---|---|
 | `D:/ccproject/douyin-minigame-competition` | `main` | 唯一稳定基线与最终集成 | 主集成者 | active | 不清理 |
 | `D:/ccproject/douyin-minigame-competition/.agents/worktrees/dsh-4d93b361-a6e5` | `docs/mvp-research-20261201` | MVP 前期调研文档与证据 | 调研会话 | active | 合并 docs 分支并验证后，经用户确认移除 |
-| `D:/ccproject/douyin-minigame-competition-mvp` | `feature/mvp-framework` | MVP 框架、P0 内容与验证开发 | MVP 会话 | active | MVP 收口、合并 main、全量门禁与备份完成后，经用户确认移除 |
+| `D:/ccproject/douyin-minigame-competition-mvp` | `feature/mvp-framework` | MVP 框架、P0 内容与验证开发 | MVP 会话 | 已移除（2026-12-19） | 已满足：MVP 收口、合并 main（`1375255`）、全量门禁通过并推送远端；工作树经 `git worktree remove` 移除，分支保留作历史 |
 
 ## 2. 强制规则
 
@@ -36,10 +36,10 @@ tags: [project-management, worktree, backup, integration]
 - 每个工作树分别记录路径、分支、提交和 Robocopy 结果到 `backup-manifest.txt`。
 - 生成目录 `build/`、`library/`、`temp/` 等仍不进入本地第二备份；正式发布包必须另行归档到 `builds/`。
 
-## 4. MVP 工作树当前检查点
+## 4. MVP 工作树收口记录（2026-12-19）
 
-- 分支：`feature/mvp-framework`
-- 最新提交：`f7306e1 docs: archive rc.4 independent review and final status`
-- 标签：`mvp-vertical-slice-v0.1`
-- 远程：已推送 `origin`
-- 集成方式：MVP 收口后由主集成者合并 `main`，运行 validator、测试、Cocos 构建、抖音编译与真机门禁。
+- 分支：`feature/mvp-framework`（本地与远程保留，远程指向 `03957e2`）
+- 合并：`feature/mvp-framework` 已 `--no-ff` 合并进 `main`（合并提交 `1375255`，收口修正 `fa4f14b`）。
+- 验证：合并后 main 全量测试 403 项 391 通过（12 项既有基线失败），TypeScript/架构/UI 规格/Cocos 兼容/工作区校验通过。
+- 工作树状态：`D:/ccproject/douyin-minigame-competition-mvp` 已于 2026-12-19 移除（约 5.5 GB，含 `_temp`、浏览器取证缓存与 Cocos 生成缓存）；`git worktree list` 仅保留主项目与调研工作树。
+- 详情：[2026-12-19 MVP 收口验证记录](../validation/2026-12-19-mvp-closure-git-cleanup-validation.md)、[清理清单](../validation/2026-12-19-mvp-closure-cleanup-manifest.json)。

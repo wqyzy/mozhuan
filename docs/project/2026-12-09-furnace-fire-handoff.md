@@ -10,6 +10,8 @@ tags: [handoff, furnace-fire, resume, status, rc-18]
 
 # 《炉火不熄》跨会话交接与继续炉火恢复指南
 
+> **2026-12-19 收口更新（优先阅读）：** `feature/mvp-framework` 已合并进主项目 `main`（合并提交 `1375255`），MVP 外部工作树 `D:/ccproject/douyin-minigame-competition-mvp` 已移除。后续开发、验证与发布全部在主项目 `D:/ccproject/douyin-minigame-competition` 的 `main` 分支进行；本文件中指向 MVP 工作树的路径均已迁入主项目同路径。最新状态以主项目 [STATUS.md](STATUS.md) 与 [收口验证记录](../validation/2026-12-19-mvp-closure-git-cleanup-validation.md) 为准。
+
 ## 1. 恢复口令
 
 用户在新对话中发送 **“继续炉火”** 时，直接恢复本项目，不重复询问已确认的方向、授权和排期。
@@ -17,18 +19,18 @@ tags: [handoff, furnace-fire, resume, status, rc-18]
 恢复顺序：
 
 1. 读取本文件。
-2. 读取 `D:/ccproject/douyin-minigame-competition-mvp/docs/project/STATUS.md`。
+2. 读取主项目 `docs/project/STATUS.md`。
 3. 读取交接文档中当前候选版本对应的适配验证文档。
 4. 读取交接文档中当前候选版本的构建清单。
-5. 核对 MVP 工作树 Git 状态后，从“当前下一步”继续。
+5. 核对主项目 `main` 的 Git 状态后，从“当前下一步”继续。
 
 ## 2. 项目与工作树
 
 - 项目：《炉火不熄》抖音小游戏比赛作品。
-- 主项目：`D:/ccproject/douyin-minigame-competition`，分支 `main`。
-- 实际开发工作树：`D:/ccproject/douyin-minigame-competition-mvp`，分支 `feature/mvp-framework`。
-- 主项目状态文档已落后，不能把主目录中的空工程当作最新可玩版本。
-- 主项目与 MVP 分支已分叉，且两边都有大量未提交改动；不得自动提交、推送、删除或迁移文件。
+- 主项目：`D:/ccproject/douyin-minigame-competition`，分支 `main`（唯一事实源）。
+- MVP 历史分支：`feature/mvp-framework`（已合并进 `main`，本地与远程保留作历史记录；对应外部工作树已于 2026-12-19 移除）。
+- 2026-12-19 起主项目已包含全部 MVP 成果、阶段证据与构建归档，不再是空工程；状态以主项目 [STATUS.md](STATUS.md) 为准。
+- 不自行重复清理或改写历史；如需清理/迁移文件，仍按项目规则先列清单再确认。
 
 ## 3. 当前目标
 
