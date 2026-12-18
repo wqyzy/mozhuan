@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-18T06:08:22.685Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-inventory-odds-and-pity": "docs/validation/evidence/2026-12-18-round15-gacha/01-inventory-odds-and-pity.png",
+    "02-replay-epic-settlement-fragments": "docs/validation/evidence/2026-12-18-round15-gacha/02-replay-epic-settlement-fragments.png"
+  },
+  "records": [
+    {
+      "name": "inventoryTexts",
+      "value": [
+        "神话概率：青铜1% · 白银3% · 黄金8%\n5 箱保底史诗 · 15 箱必出未拥有神话 · 重复转碎片"
+      ]
+    },
+    {
+      "name": "replaySettlement",
+      "value": {
+        "fragmentsAfter": 7,
+        "rewardLines": [
+          "重玩高分奖励 · 碎片 +2"
+        ],
+        "scoreLine": [
+          "重玩高分奖励 · 碎片 +2"
+        ]
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
