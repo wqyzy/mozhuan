@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-18T10:37:51.487Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-battle-initial": "docs/validation/evidence/2026-12-18-round22-playfield/01-battle-initial.png",
+    "02-battle-progress": "docs/validation/evidence/2026-12-18-round22-playfield/02-battle-progress.png",
+    "03-battle-last5-before": "docs/validation/evidence/2026-12-18-round22-playfield/03-battle-last5-before.png",
+    "04-battle-last5-after20s": "docs/validation/evidence/2026-12-18-round22-playfield/04-battle-last5-after20s.png"
+  },
+  "records": [
+    {
+      "name": "initial",
+      "value": {
+        "state": "RoundStart",
+        "heat": 0,
+        "combo": 0,
+        "bricksRemaining": 260,
+        "paddleY": -520,
+        "coreY": 90,
+        "highestBrickTop": 401,
+        "balls": 0,
+        "overdriveActive": false
+      }
+    },
+    {
+      "name": "after4s",
+      "value": {
+        "state": "Playing",
+        "heat": 10,
+        "combo": 1,
+        "bricksRemaining": 259,
+        "paddleY": -520,
+        "coreY": 90,
+        "highestBrickTop": 401,
+        "balls": 1,
+        "overdriveActive": false
+      }
+    },
+    {
+      "name": "last5-before",
+      "value": {
+        "state": "Playing",
+        "heat": 10,
+        "combo": 1,
+        "bricksRemaining": 5,
+        "paddleY": -520,
+        "coreY": 90,
+        "highestBrickTop": 401,
+        "balls": 2,
+        "overdriveActive": false
+      }
+    },
+    {
+      "name": "last5-after20s",
+      "value": {
+        "state": "Playing",
+        "heat": 80,
+        "combo": 3,
+        "bricksRemaining": 1,
+        "paddleY": -520,
+        "coreY": 90,
+        "highestBrickTop": 401,
+        "balls": 2,
+        "overdriveActive": false
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}
