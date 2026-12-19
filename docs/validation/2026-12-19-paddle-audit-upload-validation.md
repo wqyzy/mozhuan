@@ -82,3 +82,4 @@ tags: [validation, paddle, skin, audit, release, upload, douyin]
 - 未提审、未上线、未做真机扫码复验；`fx-paddle-perfect` 未激活缺陷（R71）仍开放。
 - 设置页“测试：解锁全部内容”按钮仍随包保留，正式提审/上线前必须移除并重新打包（R74）。
 - 之前 0.1.2 链接内容落后，后续体验以 0.1.3 链接 <https://t.zijieimg.com/i42EtVuQ/> 为准。
+- Git：本轮提交 `a329026aefb92f9610fafabdf975673072d829d1`（`feat: 全挡板复核无三角并上传测试通道 0.1.3（rc.40）`，597 文件，0 临时/敏感文件），经 GitHub SSH 443 `ssh://git@ssh.github.com:443/wqyzy/mozhuan.git` 推送成功（`b4b3643..a329026 main -> main`），远端 `refs/heads/main` 已核实为 `a329026a…`；`builds/*.zip` 按 `.gitignore` 仅留本地。
