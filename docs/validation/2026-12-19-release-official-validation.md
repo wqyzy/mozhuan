@@ -59,3 +59,7 @@ tags: [validation, release, official, test-unlock, upload, douyin]
 - **正式提审与公开上线**：官方 CLI 只有测试通道上传（`--channel` 为测试通道），本次链接是测试通道体验链接；正式提审/上线需登录抖音开放平台后台创建正式版本并提交审核。
 - 平台门禁：备案/资质、隐私政策与权限、素材授权/版权确认、AI 生成内容标识、真机扫码复验、连续运行/前后台切换等（见 `docs/operations/submission-checklist.md`）。
 - `fx-paddle-perfect` 未激活缺陷（R71）仍开放，提审前建议确认是否修复；`.screenshots` 既有未授权根目录仍未清理（非本次产生）。
+
+## 6. Git
+
+- 本轮提交 `ba7036920cb2ffdfbbf55f028db1b276547437b9`（`release: 正式版 v0.1.0 移除测试解锁入口并同步全部修复，上传 0.1.6`，565 文件，0 临时/敏感文件），经 GitHub SSH 443 `ssh://git@ssh.github.com:443/wqyzy/mozhuan.git` 推送成功（`7d2e352..ba70369 main -> main`），远端 `refs/heads/main` 已核实为 `ba70369…`；`builds/*.zip` 按 `.gitignore` 仅留本地。
