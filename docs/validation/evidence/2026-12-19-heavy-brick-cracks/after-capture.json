@@ -1,0 +1,81 @@
+{
+  "capturedAt": "2026-12-19T04:01:49.938Z",
+  "prefix": "after",
+  "found": {
+    "step": 98,
+    "simSeconds": 4.9,
+    "heavyTotal": 60,
+    "damagedCount": 1
+  },
+  "probe": {
+    "damaged": [
+      {
+        "id": "brick-263",
+        "x": -51,
+        "y": -138,
+        "hp": 1,
+        "maxHp": 2,
+        "worldX": 549.3333333333334,
+        "worldY": 1139.6923076923078
+      }
+    ],
+    "intactHeavy": {
+      "id": "brick-11",
+      "x": 221,
+      "y": -90,
+      "hp": 2,
+      "maxHp": 2,
+      "worldX": 1032.888888888889,
+      "worldY": 1225.025641025641
+    },
+    "canvasRect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "visible": {
+      "width": 1280,
+      "height": 2770.051282051282
+    },
+    "frame": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 2,
+    "worldScale": 1.7777777777777777,
+    "worldPos": {
+      "x": 0,
+      "y": 0
+    },
+    "worldScaleActual": {
+      "x": 1.7777777777777777,
+      "y": 1.7777777777777777
+    }
+  },
+  "zoomClips": {
+    "damaged": {
+      "x": 92.375,
+      "y": 441.75,
+      "width": 150,
+      "height": 110,
+      "scale": 3,
+      "centerCss": {
+        "x": 167.375,
+        "y": 496.75
+      }
+    },
+    "intact": {
+      "x": 239.70833333333331,
+      "y": 415.75000000000006,
+      "width": 150,
+      "height": 110,
+      "scale": 3,
+      "centerCss": {
+        "x": 314.7083333333333,
+        "y": 470.75000000000006
+      }
+    }
+  },
+  "errors": []
+}

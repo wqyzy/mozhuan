@@ -35,9 +35,9 @@ export function chestQualityWeights(threshold: number): Readonly<Record<OrderRar
 export const CHEST_ITEMS: ChestItemDefinition[] = [
   { id: "ball-clean-stone", name: "青石余火球", rarity: "normal", slot: "ball", description: "青灰石纹外观，不改变碰撞。", effectId: "cosmetic" },
   { id: "paddle-old-wood", name: "旧木挡板", rarity: "normal", slot: "paddle", description: "旧木外观，不改变碰撞。", effectId: "cosmetic" },
-  { id: "ball-warm-copper", name: "暖铜余火球", rarity: "fine", slot: "ball", description: "铜色球体与短拖尾，不改变碰撞。", effectId: "cosmetic" },
+  { id: "ball-warm-copper", name: "暖铜余火球", rarity: "fine", slot: "ball", description: "铜色球体外观，不改变碰撞。", effectId: "cosmetic" },
   { id: "paddle-ember-pattern", name: "余火纹挡板", rarity: "fine", slot: "paddle", description: "余火纹路与轻微火星，不改变碰撞。", effectId: "cosmetic" },
-  { id: "ball-liquid-gold", name: "鎏金余火球", rarity: "rare", slot: "ball", description: "鎏金球体、金色流光拖尾与命中金屑，不改变碰撞。", effectId: "cosmetic" },
+  { id: "ball-liquid-gold", name: "鎏金余火球", rarity: "rare", slot: "ball", description: "鎏金球体与金色星屑，不改变碰撞。", effectId: "cosmetic" },
   { id: "paddle-hear-fire", name: "听火挡板", rarity: "rare", slot: "paddle", description: "完美挡板命中时连击窗口 +0.5 秒。", effectId: "perfect-combo" },
   { id: "paddle-iron", name: "玄铁挡板", rarity: "epic", slot: "paddle", description: "玄铁重框与橙红熔纹，碰撞带火星，不改变碰撞。", effectId: "cosmetic" },
   { id: "ball-starfire", name: "星火余火球", rarity: "epic", slot: "ball", description: "每局首次碰挡板分裂 1 颗余火球。", effectId: "first-split" },

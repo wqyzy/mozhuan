@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-19T05:20:51.200Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-coming-soon-card": "docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/01-coming-soon-card.png",
+    "02-battle-taiji-paddle": "docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/02-battle-taiji-paddle.png",
+    "02b-battle-taiji-paddle-t2": "docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/02b-battle-taiji-paddle-t2.png",
+    "03-battle-dragon-paddle": "docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/03-battle-dragon-paddle.png",
+    "03b-battle-dragon-paddle-t2": "docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/03b-battle-dragon-paddle-t2.png"
+  },
+  "hub": {
+    "steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "teaser": {
+      "screen": "SceneHub",
+      "focus": 5,
+      "cardCount": 6,
+      "arrowLeft": true,
+      "arrowRight": false,
+      "primary": "敬请期待",
+      "comingSoonTexts": [
+        {
+          "text": "更多场景和玩法，",
+          "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+          "fontSize": 32,
+          "x": 640,
+          "y": 1721
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 64,
+          "x": 640,
+          "y": 1529
+        },
+        {
+          "text": "敬请期待",
+          "font": "NotoSerifSC-Subset-Bold-cocos",
+          "fontSize": 24,
+          "x": 640,
+          "y": 759
+        }
+      ],
+      "sealTexts": [],
+      "teaserChildren": [
+        "asset:v05.ui.title.calligraphy",
+        "PixelLabel",
+        "PixelLabel"
+      ]
+    }
+  },
+  "battles": {
+    "taiji": {
+      "state": "Playing",
+      "bricksRemaining": 260,
+      "ballItemId": "ball-chaos-taiji",
+      "paddleItemId": "paddle-taiji-heaven",
+      "paddleLook": "paddle-taiji-heaven",
+      "heat": 0,
+      "combo": 0
+    },
+    "dragon": {
+      "state": "Playing",
+      "bricksRemaining": 260,
+      "ballItemId": "ball-azure-dragon",
+      "paddleItemId": "paddle-azure-dragon",
+      "paddleLook": "paddle-azure-dragon",
+      "heat": 0,
+      "combo": 0
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

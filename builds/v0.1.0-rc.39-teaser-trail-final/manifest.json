@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.39-teaser-trail-final",
+  "createdAt": "2026-12-19T13:34:20+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": null,
+  "previewStatus": "not-uploaded",
+  "previewQrCode": null,
+  "uploadedAppVersion": null,
+  "uploadedAt": null,
+  "uploadChannel": null,
+  "archiveComplete": true,
+  "fileCount": 528,
+  "mainBytes": 2247923,
+  "totalBytes": 11718921,
+  "mainJsSha256": "1c44cbb12ae949bdf6957b466b249600a75da27debbc0a21827c820bcb432218",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 7257819
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 2213179
+    }
+  ],
+  "automationExposed": false,
+  "testUnlockButtonRetained": true,
+  "checksumsFile": "SHA256SUMS.json",
+  "validationRecord": "../../docs/validation/2026-12-19-final-release-validation.md",
+  "validation": {
+    "paddleMythicTriangleTonguesRemoved": "drawPaddleEmbers tier>=5 triangular tongues removed; square embers and floating star dust kept",
+    "comingSoonCardCleanup": "coming-soon card sun, period and cinnabar seal removed; classical frame, clouds, mountains and calligraphy kept",
+    "ballTrailRarity": "ball skin trails restricted to epic/mythic; normal/fine/rare 9 skins no longer build or draw trail with aura kept",
+    "heavyBrickCracks": "heavy brick first-hit crack uses dark fissure + warm white core",
+    "testFullUnlock": "Settings test-unlock button retained for final testing; must be removed before official submission/launch (R74)",
+    "fullTests": "404/404",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors; no off-palette colors)",
+    "releaseBuild": "pass (19 s)",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass; main 2,247,923 B / limit 4,194,304 B; total 11,718,921 B / limit 20,971,520 B",
+    "officialReview": "not submitted",
+    "publicOnline": "not published / not live",
+    "realDevice": "not run on physical device in this round"
+  }
+}

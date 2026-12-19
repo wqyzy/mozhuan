@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.0-rc.37-cleanup-skin-preview",
+  "createdAt": "2026-12-19T11:50:00+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": "https://t.zijieimg.com/i42wFKtK/",
+  "previewStatus": "uploaded-test-channel",
+  "previewQrCode": null,
+  "uploadedAppVersion": "0.1.1",
+  "uploadedAt": "2026-12-19T11:52:45+08:00",
+  "uploadChannel": "default test channel (CLI --channel omitted)",
+  "archiveComplete": true,
+  "fileCount": 528,
+  "mainBytes": 2245656,
+  "totalBytes": 11716654,
+  "mainJsSha256": "7ce327692e0e3c5a2dd2615ee1fff826a9c8d437da7117a9cb3b641f32db4925",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 7257819
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 2213179
+    }
+  ],
+  "automationExposed": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "buildLog": "../../docs/validation/evidence/2026-12-19-test-channel-reupload/build-release.log",
+  "validationRecord": "../../docs/validation/2026-12-19-test-channel-reupload-validation.md",
+  "validation": {
+    "materialCleanup": "878 user-selected PNG + 878 meta removed after external backup; manifest filtered to 177 ids; smoke 4 screens pass",
+    "skinPreviewCard": "centered card with 256x256 ball / 432x216 horizontal paddle and serif title; 5 runtime screenshots",
+    "fullTests": "399/399",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "workspace": "pass (42 dirs / 127 required files / 15 root dirs)",
+    "releaseBuild": "pass (17 s); exit code 36 is known default-argument warning",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass; main 2,245,656 B / limit 4,194,304 B; total 11,716,654 B / limit 20,971,520 B",
+    "uploadPrecheck": "pass with 4 warnings (in-app purchase, add-to-desktop, subscription message, interstitial/rewarded ads); no blocking item",
+    "uploadResult": "ok: true; link https://t.zijieimg.com/i42wFKtK/",
+    "testChannelUpload": "pass; app-version 0.1.1",
+    "officialReview": "not submitted",
+    "publicOnline": "not published / not live",
+    "realDevice": "not run on physical device in this round"
+  }
+}

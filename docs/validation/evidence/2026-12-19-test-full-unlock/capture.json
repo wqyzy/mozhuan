@@ -1,0 +1,201 @@
+{
+  "capturedAt": "2026-12-19T04:42:41.912Z",
+  "hubButtons": [
+    {
+      "text": "查看场景订单",
+      "x": 0,
+      "y": -352,
+      "w": 540,
+      "h": 96
+    },
+    {
+      "text": "炉具",
+      "x": -243,
+      "y": -500,
+      "w": 150,
+      "h": 96
+    },
+    {
+      "text": "宝箱",
+      "x": -81,
+      "y": -500,
+      "w": 150,
+      "h": 96
+    },
+    {
+      "text": "图鉴",
+      "x": 81,
+      "y": -500,
+      "w": 150,
+      "h": 96
+    },
+    {
+      "text": "设置",
+      "x": 243,
+      "y": -500,
+      "w": 150,
+      "h": 96
+    }
+  ],
+  "settingsClick": {
+    "clicked": true
+  },
+  "settingsProbe": {
+    "screen": "Settings",
+    "buttons": [
+      {
+        "text": "声音：开",
+        "x": 0,
+        "y": 100,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "text": "震动：开",
+        "x": 0,
+        "y": -50,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "text": "反馈：舒适",
+        "x": 0,
+        "y": -200,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "text": "测试：解锁全部内容",
+        "x": 0,
+        "y": -300,
+        "w": 540,
+        "h": 72
+      },
+      {
+        "text": "返回",
+        "x": 0,
+        "y": -400,
+        "w": 460,
+        "h": 96
+      }
+    ],
+    "test": {
+      "text": "测试：解锁全部内容",
+      "x": 0,
+      "y": -300,
+      "w": 540,
+      "h": 72
+    },
+    "overlaps": [],
+    "gapAbove": 16,
+    "gapBelow": 16
+  },
+  "unlockClick": {
+    "clicked": true
+  },
+  "saveProbe": {
+    "screen": "SceneHub",
+    "coins": 999999,
+    "fragments": 99999,
+    "scenes": [
+      "lantern-street",
+      "ancient-temple",
+      "farmstead",
+      "embroidery-workshop",
+      "ferry-crossing"
+    ],
+    "sceneCount": 5,
+    "completedOrders": 25,
+    "orderScores": 25,
+    "inventoryCount": 34,
+    "setIds": [
+      "shangyuan-lamps",
+      "liujin",
+      "buxi"
+    ],
+    "toolIds": 8,
+    "codexCount": 25,
+    "seenArtifacts": 25,
+    "introSeen": true,
+    "tutorialHintsSeen": 7,
+    "campaign": {
+      "currentOrderIndex": 4,
+      "clearedOrderIds": [
+        "manual-light-hook",
+        "light-rack",
+        "shade-holder",
+        "plowshare",
+        "small-bronze-bell"
+      ],
+      "chapterCompleted": true
+    },
+    "pendingSettlement": null
+  },
+  "ordersProbe": {
+    "screen": "SceneOrders",
+    "buttons": [
+      {
+        "text": "|茶吊|瞄准核心 · 稀有|100/100 分 · 满分|已交货|46 炉钱|最佳 30 秒",
+        "x": 0,
+        "y": 292,
+        "w": 636,
+        "h": 120
+      },
+      {
+        "text": "|壶钩|打墙反弹 · 史诗|100/100 分 · 满分|已交货|53 炉钱|最佳 30 秒",
+        "x": 0,
+        "y": 164,
+        "w": 636,
+        "h": 120
+      },
+      {
+        "text": "|缆环|多球齐发 · 史诗|100/100 分 · 满分|已交货|55 炉钱|最佳 30 秒",
+        "x": 0,
+        "y": 36,
+        "w": 636,
+        "h": 120
+      },
+      {
+        "text": "|锚链|打墙反弹 · 普通|100/100 分 · 满分|已交货|42 炉钱|最佳 30 秒",
+        "x": 0,
+        "y": -92,
+        "w": 636,
+        "h": 120
+      },
+      {
+        "text": "|锚钩|多球齐发 · 精良|100/100 分 · 满分|已交货|58 炉钱|最佳 30 秒",
+        "x": 0,
+        "y": -220,
+        "w": 636,
+        "h": 120
+      },
+      {
+        "text": "炉具",
+        "x": -168,
+        "y": -540,
+        "w": 300,
+        "h": 80
+      },
+      {
+        "text": "宝箱",
+        "x": 168,
+        "y": -540,
+        "w": 300,
+        "h": 80
+      }
+    ]
+  },
+  "inventoryProbe": {
+    "screen": "SceneInventory",
+    "inventoryCount": 34,
+    "picked": {
+      "ball-clean-stone": 1,
+      "paddle-old-wood": 1,
+      "ball-warm-copper": 1,
+      "paddle-ember-pattern": 1,
+      "ball-liquid-gold": 1,
+      "paddle-hear-fire": 1
+    }
+  },
+  "errors": []
+}

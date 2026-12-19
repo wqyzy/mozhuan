@@ -1,0 +1,34 @@
+﻿=== full tests ===
+  duration_ms: 1.0166
+  type: 'test'
+  ...
+1..404
+# tests 404
+# suites 0
+# pass 404
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8493.0044
+tests exit=0
+=== tsc ===
+tsc exit=0
+=== checks ===
+{
+  "ok": true,
+  "checked": {
+    "core": 9,
+    "services": 3,
+    "data": 14
+  },
+  "errors": []
+}
+arch exit=0
+[ui-spec] PASS —— 已验证 23 个必需 v3 色（20 界面 + 3 场景），扫描 6 个文件，未发现表外颜色。
+ui exit=0
+{
+  "ok": true,
+  "checked": "Cocos iterable compatibility"
+}
+compat exit=0

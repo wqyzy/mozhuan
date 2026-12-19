@@ -1,0 +1,69 @@
+﻿{
+  "shots": 5,
+  "hubSteps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hubTeaser": {
+    "screen": "SceneHub",
+    "focus": 5,
+    "cardCount": 6,
+    "arrowLeft": true,
+    "arrowRight": false,
+    "primary": "敬请期待",
+    "comingSoonTexts": [
+      {
+        "text": "更多场景和玩法，",
+        "font": "LXGWWenKaiSC-Subset-Regular-cocos",
+        "fontSize": 32,
+        "x": 640,
+        "y": 1721
+      },
+      {
+        "text": "敬请期待",
+        "font": "NotoSerifSC-Subset-Bold-cocos",
+        "fontSize": 64,
+        "x": 640,
+        "y": 1529
+      },
+      {
+        "text": "敬请期待",
+        "font": "NotoSerifSC-Subset-Bold-cocos",
+        "fontSize": 24,
+        "x": 640,
+        "y": 759
+      }
+    ],
+    "sealTexts": [],
+    "teaserChildren": [
+      "asset:v05.ui.title.calligraphy",
+      "PixelLabel",
+      "PixelLabel"
+    ]
+  },
+  "battles": {
+    "taiji": {
+      "state": "Playing",
+      "bricksRemaining": 260,
+      "ballItemId": "ball-chaos-taiji",
+      "paddleItemId": "paddle-taiji-heaven",
+      "paddleLook": "paddle-taiji-heaven",
+      "heat": 0,
+      "combo": 0
+    },
+    "dragon": {
+      "state": "Playing",
+      "bricksRemaining": 260,
+      "ballItemId": "ball-azure-dragon",
+      "paddleItemId": "paddle-azure-dragon",
+      "paddleLook": "paddle-azure-dragon",
+      "heat": 0,
+      "combo": 0
+    }
+  },
+  "consoleErrors": 0,
+  "exceptions": 0
+}

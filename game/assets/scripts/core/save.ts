@@ -1910,3 +1910,51 @@ export function purchaseTool(save: SaveData, toolId: string, price: number): Sav
   next.unlockedToolIds.push(toolId);
   return next;
 }
+
+/**
+ * 2026-12-19 测试用全解锁：把全部场景、订单、宝箱皮肤、套装外观、炉具、图鉴与资源并入当前存档。
+ * 仅由设置页的“测试：解锁全部内容”按钮触发；不改动正式流程的解锁规则。
+ */
+export function applyTestFullUnlock(save: SaveData): SaveData {
+  const next = sanitizeSaveData(save);
+  delete next.diagnostics;
+  const now = new Date().toISOString();
+  next.coins = Math.max(next.coins, 999999);
+  next.fragments = Math.max(next.fragments, 99999);
+  next.unlockedToolIds = TOOLS.map((tool) => tool.id);
+  const sceneIds = SCENES.map((scene) => scene.id);
+  const fallbackSceneId = sceneIds[0] ?? "lantern-street";
+  next.sceneProgress.currentSceneId = sceneIds.includes(next.sceneProgress.currentSceneId) ? next.sceneProgress.currentSceneId : fallbackSceneId;
+  next.sceneProgress.unlockedSceneIds = [...sceneIds];
+  next.sceneProgress.completedOrderIds = SCENE_ORDERS.map((order) => order.id);
+  for (const order of SCENE_ORDERS) {
+    defineOwn(next.sceneProgress.orders, order.id, { bestScore: 100, bestTimeMs: 30000, clears: 1, firstClearAt: now });
+  }
+  next.sceneProgress.completed = true;
+  const inventory: Record<string, InventoryEntry> = { ...next.inventory };
+  for (const item of CHEST_ITEMS) {
+    defineOwn(inventory, item.id, { itemId: item.id, rarity: item.rarity, count: Math.max(1, inventory[item.id]?.count ?? 0) });
+  }
+  next.inventory = inventory;
+  next.unlockedSetIds = [...SET_IDS];
+  if (!next.bonds.includes("shangyuan-lamps")) next.bonds = [...next.bonds, "shangyuan-lamps"];
+  const codex: Record<string, CodexProgress> = { ...next.codex };
+  const uniqueArtifactIds = Array.from(new Set(ALL_CODEX_ARTIFACT_IDS));
+  for (const artifactId of uniqueArtifactIds) {
+    const rarities: Record<OrderRarity, CodexRarityProgress> = {
+      normal: { clears: 1, fails: 0, firstClearAt: now },
+      fine: { clears: 1, fails: 0, firstClearAt: now },
+      rare: { clears: 1, fails: 0, firstClearAt: now },
+      epic: { clears: 1, fails: 0, firstClearAt: now },
+      mythic: { clears: 1, fails: 0, firstClearAt: now },
+    };
+    defineOwn(codex, artifactId, { clears: ORDER_RARITIES.length, fails: 0, highestRarity: "mythic", firstClearAt: now, rarities });
+  }
+  next.codex = codex;
+  next.seenArtifactIds = [...uniqueArtifactIds];
+  next.campaign = { currentOrderIndex: P0_ORDER_IDS.length - 1, clearedOrderIds: [...P0_ORDER_IDS], chapterCompleted: true };
+  next.introSeen = true;
+  next.tutorialHintsSeen = [...TUTORIAL_HINT_IDS];
+  next.pendingSettlement = null;
+  return sanitizeSaveData(next);
+}

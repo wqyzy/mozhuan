@@ -293,7 +293,8 @@ test("P02 carousel adds a coming-soon card after the last scene card and can pag
 test("P02 coming-soon card uses classical fonts and deterministic decorative texture", () => {
   const text = fs.readFileSync(new URL("../game/assets/scripts/data/text.ts", import.meta.url), "utf8");
   assert.match(text, /"sys\.scene\.comingSoonLead": "更多场景和玩法，"/);
-  assert.match(text, /"sys\.scene\.comingSoonMain": "敬请期待。"/);
+  // 2026-12-19 用户要求：主文案去掉句号；去掉右下角「炉」字印章与右上角太阳。
+  assert.match(text, /"sys\.scene\.comingSoonMain": "敬请期待"/);
   assert.match(text, /"sys\.scene\.comingSoonButton": "敬请期待"/);
   const card = methodSource("makeSceneComingSoonCard");
   assert.match(card, /new Node\("SceneCard:coming-soon"\)/);
@@ -302,13 +303,15 @@ test("P02 coming-soon card uses classical fonts and deterministic decorative tex
   assert.match(card, /this\.drawP02ComingSoonCardTexture\(g, rect\.width, rect\.height\)/);
   assert.match(card, /MVP_TEXT\["sys\.scene\.comingSoonLead"\], 0, 98, 32/);
   assert.match(card, /MVP_TEXT\["sys\.scene\.comingSoonMain"\], 0, -10, 64/);
-  assert.match(card, /seal\.font = this\.assets\.getFont\("font\.title"\)/);
+  assert.doesNotMatch(card, /seal\.font/);
   const texture = methodSource("drawP02ComingSoonCardTexture");
   assert.match(texture, /let seed = 0x5eed1219/);
   assert.match(texture, /Math\.imul\(seed, 1664525\) \+ 1013904223/);
   assert.doesNotMatch(texture, /Math\.random|Date\.now/);
   assert.doesNotMatch(texture, /#[0-9a-fA-F]{6}/, "texture may only use registered v3 palette colors");
-  for (const key of ["v3.surface.paperShade", "v3.surface.paperDeep", "v3.frame.woodDark", "v3.state.danger"]) {
+  assert.doesNotMatch(texture, /pixelDisc\(/, "no sun disc on the coming-soon card");
+  assert.doesNotMatch(texture, /g\.rect\(210, -280, 52, 52\)/, "no cinnabar seal block on the coming-soon card");
+  for (const key of ["v3.surface.paperShade", "v3.surface.paperDeep", "v3.frame.woodDark"]) {
     assert.ok(texture.includes(key), key);
   }
 });

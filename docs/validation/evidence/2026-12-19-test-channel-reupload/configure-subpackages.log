@@ -1,0 +1,13 @@
+﻿{
+  "ok": true,
+  "subPackages": [
+    {
+      "name": "v05",
+      "root": "assets/v05/"
+    },
+    {
+      "name": "p0",
+      "root": "assets/p0/"
+    }
+  ]
+}

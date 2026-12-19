@@ -19,6 +19,7 @@ import { BASE_PADDLE_WIDTH, PADDLE_HEIGHT, V05_GRID_LAYOUT, getComboStatus, getC
 import type { CampaignProgress } from "../core/save";
 import { COMBO_SCORE_CAP, getOrderById, getSceneOrderById, getSceneOrderRerollCost, type FurnaceToolDefinition, type ModifierCardDefinition, type OrderDefinition, type QualityResult } from "../core/model";
 import { formatText, MVP_TEXT } from "../data/text";
+import { chestQualityRank, getChestItem } from "../data/chests";
 import { COMBAT_BALL_VISUAL_RADIUS, COMBAT_FEEDBACK_PRESETS, COMBAT_PALETTE, combatUsesHitStop, combatUsesShake, type CombatFeedbackPreset } from "../data/combat-visuals";
 import type { ViewCommand } from "./ViewCommand";
 import { BATTLE_HUD_LAYOUT, BATTLE_STATUS_LAYOUT } from "../data/combat-hud-layout";
@@ -2474,8 +2475,9 @@ export class GrayboxView {
   }
 
   /**
-   * 2026-12-19 用户要求：最后一张场景卡之后新增「更多场景和玩法，敬请期待。」预告卡。
-   * 这张卡没有场景图，用淡色古风底纹（回纹角饰、祥云、落日、远山、朱砂小印与纸面尘点）撑起韵味。
+   * 2026-12-19 用户要求：最后一张场景卡之后新增「更多场景和玩法，敬请期待」预告卡。
+   * 这张卡没有场景图，用淡色古风底纹（回纹角饰、祥云、远山与纸面尘点）撑起韵味。
+   * 2026-12-19 反馈清理：去掉右上角太阳、主文案句号与右下角「炉」字印章。
    */
   private makeSceneComingSoonCard(index: number, parent: Node): Node {
     const node = new Node("SceneCard:coming-soon");
@@ -2486,7 +2488,7 @@ export class GrayboxView {
     const g = node.addComponent(Graphics);
     drawPixelCard(g, rect.width, rect.height, false, false);
     this.drawP02ComingSoonCardTexture(g, rect.width, rect.height);
-    // 2026-12-19 用户提供书法字「炉火不熄」：作山水题字放在卡片下方远山上，与右下朱砂印组成落款。
+    // 2026-12-19 用户提供书法字「炉火不熄」：作山水题字放在卡片下方远山上。
     this.makeOptionalAssetSprite("v05.ui.title.calligraphy", node, -16, -216, 292, 128);
     // 古风字体：上句用文楷小字起头，下句用宋体大字压住画面。
     const lead = this.makeLabel(MVP_TEXT["sys.scene.comingSoonLead"], 0, 98, 32, UI_COLOR.muted, 520, 48);
@@ -2495,11 +2497,6 @@ export class GrayboxView {
     const main = this.makeLabel(MVP_TEXT["sys.scene.comingSoonMain"], 0, -10, 64, UI_COLOR.text, 520, 92);
     main.node.parent = node;
     main.node.setPosition(0, -10, 0);
-    // 右下角朱砂小印「炉」：宋体方正最接近印面刀刻感。
-    const seal = this.makeLabel("炉", 236, -254, 30, UI_COLOR.primaryText, 44, 44);
-    seal.node.parent = node;
-    seal.node.setPosition(236, -254, 0);
-    seal.font = this.assets.getFont("font.title");
     return node;
   }
 
@@ -2513,24 +2510,10 @@ export class GrayboxView {
     const wood = UI_COLOR.frame;
     const woodDark = pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDark"]);
     const ember = UI_COLOR.primary;
-    const emberLight = UI_COLOR.warning;
-    const cinnabar = pixelColor(V3_SEMANTIC_COLOR["v3.state.danger"]);
     const onDark = UI_COLOR.primaryText;
 
     const box = (x1: number, y1: number, x2: number, y2: number): void => {
       g.rect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
-    };
-    // 像素阶梯圆：行宽取整到 step 的倍数，保持整张卡片的像素味。
-    const pixelDisc = (cx: number, cy: number, radius: number, color: Color, step: number): void => {
-      const snappedRadius = Math.floor(radius / step) * step;
-      g.fillColor = color;
-      for (let row = -snappedRadius; row < snappedRadius; row += step) {
-        const mid = row + step / 2;
-        const rawHalf = Math.sqrt(Math.max(0, snappedRadius * snappedRadius - mid * mid));
-        const half = Math.max(step, Math.round(rawHalf / step) * step);
-        g.rect(cx - half, cy + row, half * 2, step);
-      }
-      g.fill();
     };
     // 祥云：五排像素块叠成云头。
     const cloud = (cx: number, cy: number, unit: number, color: Color): void => {
@@ -2594,9 +2577,7 @@ export class GrayboxView {
       }
     }
 
-    // 3) 上方落日、祥云与飞鸟
-    pixelDisc(182, 240, 46, withAlpha(emberLight, 0.2), 6);
-    pixelDisc(182, 240, 34, withAlpha(emberLight, 0.6), 6);
+    // 3) 上方祥云与飞鸟
     cloud(236, 274, 2, withAlpha(paperShade, 0.96));
     cloud(118, 262, 2, withAlpha(paperShade, 0.96));
     cloud(-176, 232, 3, withAlpha(paperShade, 0.92));
@@ -2628,7 +2609,7 @@ export class GrayboxView {
     g.rect(-2, 60, 4, 4);
     g.fill();
 
-    // 5) 下方远山、云雾与朱砂小印
+    // 5) 下方远山与云雾
     const baseY = -halfH + 44;
     const range = (color: Color, peaks: ReadonlyArray<readonly [number, number, number]>): void => {
       g.fillColor = color;
@@ -2649,13 +2630,6 @@ export class GrayboxView {
     g.rect(96, -262, 168, 10);
     g.rect(-196, -202, 96, 6);
     g.fill();
-    g.fillColor = withAlpha(cinnabar, 0.92);
-    g.rect(210, -280, 52, 52);
-    g.fill();
-    g.strokeColor = withAlpha(onDark, 0.7);
-    g.lineWidth = 2;
-    g.rect(216, -274, 40, 40);
-    g.stroke();
   }
 
   private focusScene(delta: number): void {
@@ -3703,6 +3677,8 @@ export class GrayboxView {
     this.makeButton(settings.sound ? MVP_TEXT["sys.settings.sound.on"] : MVP_TEXT["sys.settings.sound.off"], 0, 100, 540, 96, () => this.command({ type: "SET_SOUND", enabled: !settings.sound }), settings.sound, 28, false, undefined, "v05.ui.setting.sound");
     this.makeButton(settings.haptics ? MVP_TEXT["sys.settings.haptics.on"] : MVP_TEXT["sys.settings.haptics.off"], 0, -50, 540, 96, () => this.command({ type: "SET_HAPTICS", enabled: !settings.haptics }), settings.haptics, 28, false, undefined, "v05.ui.setting.vibration");
     this.makeButton(reducedEffects ? MVP_TEXT["sys.settings.effects.off"] : MVP_TEXT["sys.settings.effects.on"], 0, -200, 540, 96, () => { this.reducedEffects = !reducedEffects; this.command({ type: "SET_REDUCED_EFFECTS", enabled: this.reducedEffects }); }, !reducedEffects, 24, false, undefined, "v05.ui.setting.feedback");
+    // 2026-12-19：测试用全解锁入口，方便测试账号一次体验全部订单与皮肤。
+    this.makeButton(MVP_TEXT["sys.settings.testUnlock"], 0, -300, 540, 72, () => this.command({ type: "TEST_UNLOCK_ALL" }), false, 22, false, undefined, undefined, "button", "md", true);
     // 2026-12-16 用户要求：设置页不再显示侧边栏入口；宿主复访能力仍保留在运行时与平台层。
     this.makeButton(MVP_TEXT["sys.settings.back"], 0, -400, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
   }
@@ -4838,7 +4814,65 @@ export class GrayboxView {
     const { displayWidth, displayHeight } = DISPLAY_SIZE_SPEC.brick;
     const cx = brick.x + brick.width * 0.08;
     const cy = brick.y - brick.height * 0.04;
-    // 夹灰砖第一击后要有醒目的裂纹与缺角，避免出现“打中了却像没反应”的观感。
+    // 2026-12-19 用户反馈：加强砖（夹灰砖）第一次被打中后裂纹不够明显。
+    // 夹灰砖改为“深色裂口 + 暖白裂芯”双层描边：主裂缝贯穿整块砖、首击即带左右两条分叉与两处崩角，32×22 画面下也能一眼看出已受损。
+    if (brick.type === "heavy") {
+      const fissureDark = withAlpha(new Color(20, 25, 29), 0.98);
+      const fissureLight = withAlpha(new Color(255, 247, 228), 0.98);
+      const strokeFissure = (points: ReadonlyArray<readonly [number, number]>, coreWidth: number): void => {
+        g.strokeColor = fissureDark;
+        g.lineWidth = coreWidth + 2.6;
+        g.moveTo(points[0][0], points[0][1]);
+        for (let index = 1; index < points.length; index++) g.lineTo(points[index][0], points[index][1]);
+        g.stroke();
+        g.strokeColor = fissureLight;
+        g.lineWidth = coreWidth;
+        g.moveTo(points[0][0], points[0][1]);
+        for (let index = 1; index < points.length; index++) g.lineTo(points[index][0], points[index][1]);
+        g.stroke();
+      };
+      const halfHeight = displayHeight * 0.46;
+      strokeFissure([
+        [cx + 1.5, cy + halfHeight],
+        [cx - 5, cy + 4],
+        [cx + 5, cy - 3.5],
+        [cx - 2, cy - halfHeight],
+      ], 2.1);
+      strokeFissure([
+        [cx - 5, cy + 4],
+        [cx - displayWidth * 0.27, cy + 1.5],
+        [cx - displayWidth * 0.4, cy + 4.5],
+      ], 1.7);
+      strokeFissure([
+        [cx + 5, cy - 3.5],
+        [cx + displayWidth * 0.29, cy - 1],
+        [cx + displayWidth * 0.41, cy - 5.5],
+      ], 1.7);
+      if (damage > 0.25) {
+        strokeFissure([
+          [cx - 3, cy - 6.5],
+          [cx - displayWidth * 0.21, cy - 8.5],
+          [cx - displayWidth * 0.27, cy - 4],
+        ], 1.5);
+      }
+      // 右上角崩掉一大块 + 左下角缺口，并沿断口描亮边，直接显示“已受损、再打一下才碎”。
+      const chipDark = withAlpha(new Color(24, 30, 34), 0.96);
+      g.fillColor = chipDark;
+      g.moveTo(x + displayWidth, y + displayHeight);
+      g.lineTo(x + displayWidth - 15, y + displayHeight);
+      g.lineTo(x + displayWidth, y + displayHeight - 11);
+      g.close();
+      g.fill();
+      strokeFissure([[x + displayWidth - 15, y + displayHeight], [x + displayWidth, y + displayHeight - 11]], 1.8);
+      g.fillColor = chipDark;
+      g.moveTo(x, y);
+      g.lineTo(x + 8, y);
+      g.lineTo(x, y + 7);
+      g.close();
+      g.fill();
+      strokeFissure([[x + 8, y + 0.5], [x + 0.5, y + 7]], 1.5);
+      return;
+    }
     g.strokeColor = withAlpha(BRICK_COLORS[brick.type].edge, 0.95);
     g.lineWidth = 2.4;
     g.moveTo(cx, cy + brick.height * 0.34); g.lineTo(cx - 6, cy + 3); g.lineTo(cx + 4, cy - 5); g.lineTo(cx - 3, cy - brick.height * 0.36); g.stroke();
@@ -4851,7 +4885,6 @@ export class GrayboxView {
       g.moveTo(cx - 6, cy + 3); g.lineTo(cx - brick.width * 0.22, cy - 2); g.stroke();
       g.moveTo(cx + 4, cy - 5); g.lineTo(cx + brick.width * 0.2, cy - 9); g.stroke();
     }
-    // 右上角崩掉一块，直接显示“已受损、再打一下才碎”。
     g.fillColor = withAlpha(BRICK_COLORS[brick.type].edge, 0.95);
     g.moveTo(x + displayWidth, y + displayHeight);
     g.lineTo(x + displayWidth - 11, y + displayHeight);
@@ -5025,12 +5058,11 @@ export class GrayboxView {
     g.fill();
   }
 
-  /** 挡板皮肤随稀有度升级的流光/火星：0/1 级朴素无光效，2 级微光起逐级增强，5 级带金色火舌与环绕弧光。 */
+  /** 挡板皮肤随稀有度升级的流光/火星：0/1 级朴素无光效，2 级微光起逐级增强；2026-12-19 用户要求去掉上沿三角形火舌，神话档只保留方块星屑。 */
   private drawPaddleEmbers(state: GrayboxRenderState, moving: boolean, dx: number, tier = 0): void {
     const g = this.graphics;
     const t = this.visualTime;
     const halfWidth = state.paddleWidth / 2;
-    const topY = state.paddleY + PADDLE_HEIGHT / 2;
     const baseY = state.paddleY - 12;
     const reduced = this.reducedEffects;
     // 2026-12-18 用户要求：去掉挡板外侧的浅色轮廓线圈和常驻半圆线圈；只保留少量火星/星屑，
@@ -5063,21 +5095,6 @@ export class GrayboxView {
         g.fillColor = withAlpha(tier >= 5 ? new Color(255, 238, 186) : new Color(255, 176, 104), 1 - progress);
         const size = tier >= 5 ? 3 : 2;
         g.rect(px - size / 2, py - size / 2, size, size);
-        g.fill();
-      }
-    }
-    if (tier >= 5) {
-      // 神话炉心挡板：杆体上沿持续跳动的细小金色火舌。
-      const tongues = reduced ? 3 : 5;
-      for (let i = 0; i < tongues; i++) {
-        const nx = state.paddleX - halfWidth + ((i + 0.5) / tongues) * state.paddleWidth;
-        const flick = 0.6 + 0.4 * Math.sin(t * 7 + i * 1.7);
-        const h = (reduced ? 10 : 16) * flick;
-        g.fillColor = withAlpha(pixelColor(i % 2 === 0 ? TITLE_FLAME_RECIPE.flameInner : TITLE_FLAME_RECIPE.flameCore), 0.85);
-        g.moveTo(nx - 3, topY + 2);
-        g.lineTo(nx + 3, topY + 2);
-        g.lineTo(nx + Math.sin(t * 5 + i) * 2, topY + 2 + h);
-        g.close();
         g.fill();
       }
     }
@@ -5509,12 +5526,20 @@ export class GrayboxView {
     }
   }
 
+  /** 2026-12-19 用户要求：史诗以下品质的球皮肤不带拖尾，只有史诗（epic）与神话（mythic）保留。 */
+  private ballSkinHasTrail(itemId: string | null): boolean {
+    if (!itemId) return false;
+    const item = getChestItem(itemId);
+    return item !== undefined && chestQualityRank(item.rarity) >= chestQualityRank("epic");
+  }
+
   private updateTrails(balls: GrayboxRenderBall[]): void {
     const seen = this.seenTrailIds;
     seen.clear();
     const effect = this.currentBallItemId ? BALL_SKIN_EFFECTS[this.currentBallItemId] : undefined;
-    const baseLength = effect?.length ?? 0;
+    const baseLength = effect && this.ballSkinHasTrail(this.currentBallItemId) ? effect.length : 0;
     // 2026-12-17：无皮肤初始球没有拖尾；装备新圆球皮肤后按各皮肤长度生成（精简特效时缩短）。
+    // 2026-12-19：史诗以下品质球皮肤 baseLength 固定为 0，不生成也不保留轨迹点。
     const maxSegments = baseLength <= 0 ? 0 : this.reducedEffects ? Math.max(2, Math.round(baseLength * 0.6)) : baseLength;
     for (const ball of balls) {
       seen.add(ball.id);
@@ -5535,7 +5560,7 @@ export class GrayboxView {
   private drawTrails(): void {
     const g = this.graphics;
     const effect = this.currentBallItemId ? BALL_SKIN_EFFECTS[this.currentBallItemId] : undefined;
-    if (!effect) return;
+    if (!effect || !this.ballSkinHasTrail(this.currentBallItemId)) return;
     if (effect.style) {
       this.drawNewSkinTrails(g, effect, this.reducedEffects);
       return;

@@ -38,10 +38,12 @@ test("ball skins stay visible in white-hot overdrive and scale effects with rari
   assert.match(aura, /effect\.shape === "comet" \|\| effect\.shape === "flame"/);
   const trails = methodSource("updateTrails");
   // 无皮肤初始球完全没有拖尾；每个球皮按自己的长度配置生成。
+  // 2026-12-19 用户要求：史诗以下品质球皮肤不再带拖尾，仅史诗/神话保留。
   assert.match(trails, /const effect = this\.currentBallItemId \? BALL_SKIN_EFFECTS\[this\.currentBallItemId\] : undefined;/);
+  assert.match(trails, /const baseLength = effect && this\.ballSkinHasTrail\(this\.currentBallItemId\) \? effect\.length : 0;/);
   assert.match(trails, /const maxSegments = baseLength <= 0 \? 0 : this\.reducedEffects \? Math\.max\(2, Math\.round\(baseLength \* 0\.6\)\) : baseLength;/);
   const drawTrails = methodSource("drawTrails");
-  assert.match(drawTrails, /if \(!effect\) return;/);
+  assert.match(drawTrails, /if \(!effect \|\| !this\.ballSkinHasTrail\(this\.currentBallItemId\)\) return;/);
   assert.match(drawTrails, /effect\.trailOuter/);
   assert.match(drawTrails, /effect\.shape === "ribbon"/);
   assert.match(drawTrails, /effect\.shape === "flame"/);
@@ -68,7 +70,9 @@ test("paddle skins use tiered battle looks and effects, lowest tier stays plain"
   // 2026-12-18 用户要求：去掉挡板外侧的浅色轮廓线圈与常驻半圆线圈。
   assert.doesNotMatch(embers, /roundRect\(state\.paddleX - halfWidth - 6/, "no permanent outline around the paddle");
   assert.doesNotMatch(embers, /g\.arc\(state\.paddleX, state\.paddleY, radius/, "no permanent semicircle arc");
-  assert.match(embers, /if \(tier >= 5\) \{/);
+  // 2026-12-19 用户要求：去掉神话挡板上沿的小三角形火舌，保留方块星屑。
+  assert.doesNotMatch(embers, /if \(tier >= 5\) \{/);
+  assert.doesNotMatch(embers, /g\.moveTo\(/);
   // 听火/玄铁/宝箱余火纹挡板各自使用新增的 A03 专属皮肤帧，宝箱装备图标与战斗同源。
   assert.match(viewSource, /"paddle-ember-pattern": 5,/);
   assert.match(viewSource, /"paddle-hear-fire": 3,\s*"paddle-iron": 4,/);

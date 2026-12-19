@@ -2743,3 +2743,56 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 预览卡（用户需求：点击皮肤中间弹出大图卡；大图挡板横着；边框背景精美；内容为皮肤图 + 古风字体名称）：P06 `makeInventoryCard` 加 `InventoryPreviewHit`；新增 `showSkinPreview(slot,itemId,name)`：全屏遮罩按 `ccView.getVisibleSize()` 盖满，560×680 居中卡片用 v3 色板画深木框/铜木双线/金线内框/四角金钉回纹/暗漆展台暖光/菱形分隔纹；球 256×256；挡板 `inventoryPaddlePreview` 使用横版战斗帧（A12 新皮肤 / A03 旧皮肤 / A02 旧木或默认，432×216）；名称用 `font.title` NotoSerifSC Bold 40px `emberGlow`；点遮罩/× 关闭，不压住装备/兑换按钮，滑动不误弹。
 - 验证：全量 399/399、tsc exit 0、架构/UI 规格（23 色无表外）/Cocos 兼容通过；重建 Web 包（10–11 s）冒烟首页/铺子/装备页/战斗 `failures=[]`、A02/A03/A12=8/8/10、0 报错、无缺图；预览卡实跑截图/探针确认（点击打开、球 256、新挡板 A12.4 432×216 字体 NotoSerifSC、旧木 A02、关闭、全屏压暗一致）。
 - 边界：未走查未在主流程暴露的旧函数（旧日常订单/旧通用结算/旧图鉴等）；`fx-paddle-perfect` 未激活缺陷仍未改；未做抖音上传/提审。证据：`docs/validation/2026-12-19-cleanup-feedback-and-skin-preview-validation.md`、`docs/validation/evidence/2026-12-19-cleanup-feedback/`、`docs/validation/evidence/2026-12-19-skin-preview-card/`。
+
+## 2026-12-19：排查旧链接失效并重新上传抖音测试通道（rc.37 / 版本 0.1.1）
+
+- 背景：用户反馈之前的小游戏链接在抖音开发者工具提示“不存在”。
+- 核实：① rc.36 真机预览链接 `i4YcB1YS` 的 token `package_ctime=1797396752`（12-16 12:52:32）、`expire_time=1797483153`（12-17 12:52:33），预览链接约 24 小时有效期，已过期；② rc.35 测试通道链接 `i4Y7ePaf` 仍 302 可跳转（`version=0.1.0`、`version_type=latest`），但内容停在 12-16；③ 开发者工具 `project-list` 只有另一个项目，旧项目路径 `D:/ccproject/douyin-minigame-competition-mvp/...` 已随 12-19 MVP 收口移除；④ 主项目 `game/build` 当时只有 `web-mobile`，无抖音包。
+- 用户选择“重新上传测试通道”。构建：Cocos 3.8.8 `platform=bytedance-mini-game;debug=false` → `Finished in (17 s)`（退出码 36 为已知默认参数警告）→ `prepare-bytedance-build.ps1` 补 AppID → `configure-v05-subpackages.mjs` → `strip-release-automation.mjs` → `validate-release-build.ps1`（528 文件、11,716,654 B、主 JS 语法通过、无自动化标记、主 JS SHA-256 `7CE32769…2DB4925`）→ `check-package-size.mjs`（主包 2,245,656 B / 限 4,194,304；总包 11,716,654 B / 限 20,971,520；v05 7,257,819、p0 2,213,179）。
+- 上传：官方 CLI 30 秒上传超时由本地副本 `_temp/publish/douyinide-upload-600s.js` 延长到 600 秒（仅改 `U.timeout=S?6e5:3e4` → `U.timeout=6e5`，安装目录原文件未改）；`--app-version 0.1.1`、默认测试通道（未传 `--channel`），耗时 25.5 秒成功，预检仅 4 条警告（内购/添加到桌面/订阅消息/插屏激励广告）无阻断，返回 `ok: true` 与链接 <https://t.zijieimg.com/i42wFKtK/>；实测 302 跳转 `app_id=tt92ade4100cde33e202`、`name=魔砖`、`version=0.1.1`、`version_type=latest`。
+- 归档：`builds/v0.1.0-rc.37-cleanup-skin-preview/`（528 产物 + `manifest.json` + `SHA256SUMS.json`）与 `builds/v0.1.0-rc.37-cleanup-skin-preview.zip`（9,081,823 B，SHA-256 `C51C93A5E96874D3AF2E11E176194A5745FA05BED08A9282052FB2FD657F7D1E`，zip 完整性通过，根目录含 `game.js`）。
+- 边界：仅测试通道上传，未提审、未上线、未做新的真机扫码复验；新增 R73（预览链接过期与 IDE 旧项目路径失效风险）；证据 `docs/validation/2026-12-19-test-channel-reupload-validation.md`、`docs/validation/evidence/2026-12-19-test-channel-reupload/`。
+
+## 2026-12-19：加强砖首次受击裂纹加强
+
+- 背景：用户反馈“游戏当中加强的砖块被打击第一次后，裂缝的表现更明显一些”。
+- 改动：只改 `GrayboxView.ts` 的 `drawCracks` 中 `brick.type === "heavy"` 分支；新增 `strokeFissure` 双层描边（深色裂口 `rgba(20,25,29)` 外扩 2.6px + 暖白裂芯 `rgba(255,247,228)`），主裂缝跨度 `displayHeight * 0.46` 贯穿整砖，首击即画左右长分叉（约砖宽 40%），`damage > 0.25` 追加第三条分叉；右上崩口 11×8→15×11，左下新增 8×7 缺口并沿断口描亮边；旧 `core` 类型仍走原分支，未受损砖、其他砖型与战斗数值不变。
+- 验证：新增 `tests/heavy-brick-cracks.test.mjs` 1/1；全量 **400/400**、tsc、架构/UI 规格/Cocos 兼容通过；Web 调试包重建（13 s）后旧包/新包在同一关卡 `scene-lantern-street-1-light-hook` 同一块 `brick-263`（x=-51,y=-138,hp 1/2；本局加强砖 60 块）实跑对照，全景与 3 倍放大图确认由细暗线变为贯砖亮裂缝 + 双崩口、0 报错。
+- 边界：未重建抖音 Release、未重新上传测试通道（测试通道 0.1.1 尚未包含此改动）、未做真机复验；`fx-paddle-perfect` 仍开放。证据：`docs/validation/2026-12-19-heavy-brick-cracks-validation.md`、`docs/validation/evidence/2026-12-19-heavy-brick-cracks/`、`docs/design/2026-12-19-加强砖裂纹加强任务卡.md`。
+
+## 2026-12-19：排查并修复抖音开发者工具报错/白屏，IDE 恢复显示最新版
+
+- 现象：用户在开发者工具遇到 `WebSocket was closed before the connection was established` 报错与白屏，并指出此前打开的窗口是旧版。
+- 核实：① 该 WebSocket 报错调用栈来自 IDE 自带页面 `http://127.0.0.1:7044/extract-miniapp-page/`（vendors-866ab763.js / common-5e298139.js / common-monitors 为 IDE 自身文件），不是游戏代码；② IDE 编译器日志报 `Cannot find module '@byted-rspuck/rspack-binding'`，其临时运行时缓存 `AppData/Local/Temp/byted-rspuck-ide-bundled/win32-x64/runtime/8c2aac38d3a80c4d` 相对官方 `runtime.br` 33,132 个条目缺 7,043 个文件，已按官方归档补齐（未改安装目录）；③ 构建目录 `game/build/bytedance-mini-game` 在 12:09 混入 `炉火不熄/`（默认模板）与 `__MACOSX/`，IDE 编译 `__MACOSX/template/._game.js` 报 `SyntaxError: Unexpected character '\u{5}'` 导致最新包白屏；经用户确认删除这两个目录内 9 个文件并移除空目录，构建目录恢复 528 文件。
+- 对照与最新验证：曾临时打开 rc.35 归档窗口作对照（已关闭，非最新版）；随后用当前最新代码（含加强砖裂纹修复）重建抖音 Release（528 文件、11,717,495 B、主 JS SHA-256 `24241510C9FC7817BE4ABC65AF53966AAA388018D59D8C13D02A19022A55F78B`）并重新打开 `game/build/bytedance-mini-game`：IDE 编译与运行 0 error，控制台出现 `[FurnaceFire] P0 assets ready; failures=0`，首页显示最新标题与入口。
+- 边界：本次只重建本地抖音 Release 并在 IDE 验证；测试通道仍为 0.1.1，未重新上传、未提审、未做真机扫码复验。
+
+## 2026-12-19：新增测试全解锁入口，随裂纹修复上传 0.1.2 测试通道
+
+- 背景：用户要求“给当前测试账号开通全皮肤、全订单权限”；游戏无账号服务器、存档在设备本地，无法后台开权限，改为游戏内测试入口。
+- 实现：`save.ts` 新增 `applyTestFullUnlock(save)`（在 sanitize 后并入 5 场景、25 订单 100 分已交货、34 件宝箱皮肤保留原数量、3 套套装、8 件炉具、25 件图鉴、`coins=999999`、`fragments=99999`、旧 5 单完成、跳过引导与教学、`pendingSettlement=null`）；`ViewCommand` 新增 `TEST_UNLOCK_ALL`；`GrayboxGame.unlockAllForTesting()` 持久化并回场景大厅；`GrayboxView.showSettings` 新增 `sys.settings.testUnlock`“测试：解锁全部内容”按钮（540×72 标准像素边框，y=-300，上下各 16px）；`data/text.ts` 新增文案；新增 `tests/test-full-unlock.test.mjs` 2/2。
+- 验证：全量 **402/402**、tsc、架构/UI 规格/Cocos 兼容通过；Web 实跑从全新存档点击真实按钮：设置页 `overlaps=[]`、间距 16px；解锁后 5 场景/25 订单/34 皮肤/3 套装/8 炉具/25 图鉴/资源到位，末场景订单与全皮肤背包正常，0 报错。
+- 上传：与加强砖裂纹修复一起重建抖音 Release（528 文件、主包 2,248,546 B、总包 11,719,544 B、主 JS SHA-256 `ce844d9b…14999b`），上传测试通道成功：版本 0.1.2，27.7 秒，预检仅 4 条警告，链接 <https://t.zijieimg.com/i42KXM6U/>（实测跳转 `version=0.1.2`）；归档 `builds/v0.1.0-rc.38-crack-test-unlock/` 与 zip（9,082,737 B，SHA-256 `F42F72055032790633C83657AF011767AB1F834149621DCB6EE6AADC6A93C8D6`）。
+- 边界/风险：仅测试通道上传，未提审、未上线、未做真机扫码复验；设置页测试按钮当前随包存在，正式提审前必须移除（新增 R74）。证据：`docs/validation/2026-12-19-test-full-unlock-validation.md`、`docs/validation/evidence/2026-12-19-test-full-unlock/`、`docs/validation/evidence/2026-12-19-test-unlock-upload/`。
+
+## 2026-12-19：去掉挡板神话档小三角形火舌；「敬请期待」预告卡删太阳、句号、炉字印章
+
+- 背景：用户附 3 张截图反馈：① 苍龙乾坤、太极乾坤挡板皮肤上有金色小三角形效果不要；② 「敬请期待」预告卡右上角太阳不要；③ 主文案「敬请期待。」的句号删掉；④ 右下角「炉」字印章不要。
+- 定位与改动：三角形来自 `GrayboxView.ts` `drawPaddleEmbers` 的 `tier >= 5` 分支（5 个 `moveTo/lineTo` 三角火舌），删除该段与不再使用的 `topY`，保留 `[0,0,2,3,4,6][tier]` 方块火星、两端星屑与拖尾；`makeSceneComingSoonCard` 删除 `seal` 标签；`drawP02ComingSoonCardTexture` 删除 `pixelDisc` 函数与太阳两次绘制（含 `emberLight`）、删除朱砂印方块/内框（含 `cinnabar`），其余底纹坐标不变；`text.ts` `sys.scene.comingSoonMain` 改为「敬请期待」。
+- 验证：更新 `tests/round4-fixes.test.mjs`（断言无 `if (tier >= 5) {` 与 `g.moveTo(`）与 `tests/p02-homepage-layout.test.mjs`（无句号/无印章/无 `pixelDisc`/无朱砂矩形，色键去掉 `v3.state.danger`）；全量 **402/402**、tsc、架构/UI 规格/Cocos 兼容通过；Web 调试包重建（14 秒）后实跑 5 张截图 + 探针 0 报错：预告卡翻到 `focus=5`、`sealTexts=[]`，与旧图逐像素仅太阳（橙像素 3343→0）、主文案行（去句号重新居中）、朱砂印（红像素 2308→4）三处差异；太极乾坤与苍龙乾坤挡板两帧 3 倍放大图无三角形、方块星屑保留。
+- 边界：只重建 Web 调试包；未重建抖音 Release、未重新上传测试通道（0.1.2 未含本次改动）、未做真机复验；R71 仍开放。证据：`docs/validation/2026-12-19-paddle-teaser-cleanup-validation.md`、`docs/validation/evidence/2026-12-19-paddle-teaser-cleanup/`、`docs/design/2026-12-19-挡板三角火舌与预告卡清理任务卡.md`。
+
+## 2026-12-19：史诗以下球皮肤去拖尾
+
+- 背景：用户要求“史诗以下品质的球的皮肤不要带拖尾了”。
+- 实现：品质分界以 `CHEST_ITEMS.rarity` 为唯一依据；`GrayboxView.ts` 新增 `ballSkinHasTrail(itemId)`（`getChestItem` + `chestQualityRank(item.rarity) >= chestQualityRank("epic")`）；`updateTrails` 改为 `baseLength = effect && this.ballSkinHasTrail(this.currentBallItemId) ? effect.length : 0`（史诗以下不生成并清空轨迹点）；`drawTrails` 开头 `if (!effect || !this.ballSkinHasTrail(this.currentBallItemId)) return;`，旧皮肤通用分支与新皮肤 `drawNewSkinTrails` 都被拦截。史诗/神话 8 款球皮、光晕/环绕粒子、碰撞与技能不变；`chests.ts` 的 `ball-warm-copper` 改“铜色球体外观，不改变碰撞。”、`ball-liquid-gold` 改“鎏金球体与金色星屑，不改变碰撞。”。
+- 验证：新增 `tests/ball-trail-rarity.test.mjs` 2/2（门槛写法、9 低 / 8 高清单、描述去拖尾），同步 `tests/round4-fixes.test.mjs`；全量 **404/404**、tsc、架构/UI 规格/Cocos 兼容通过；Web 调试包重建（10 秒）后实跑 8 款球皮肤：普通竹韵凡尘、精良暖铜、稀有鎏金、稀有朱砂祥云 `trails` 0 条 0 点；史诗五彩流光/玄铁星火、神话混沌太极/不熄 `trails` 1 条 16–20 点；8/8 pass、0 报错；拼图人工复核通过。
+- 边界：只重建 Web 调试包；未重建抖音 Release、未重新上传测试通道（0.1.2 未含本次与上一轮清理）、未做真机复验；`scripts/build-rule-compendium.mjs` 内旧描述未同步重生成；R71 仍开放；改动未提交 Git。证据：`docs/validation/2026-12-19-ball-trail-rarity-validation.md`、`docs/validation/evidence/2026-12-19-ball-trail-rarity/`、`docs/design/2026-12-19-史诗以下球皮去拖尾任务卡.md`。
+
+## 2026-12-19：统一收口正式包 rc.39、归档并推送 GitHub
+
+- 背景：用户要求“把当前的这几项改动统一打包正式包，上传 Git，github。准备最后测试完毕后上线了”；经确认本次正式包保留设置页“测试：解锁全部内容”按钮（便于最后测试，正式提审/上线前必须移除，R74）。
+- 打包：打包前复跑全量 404/404、tsc、架构/UI 规格/Cocos 兼容通过；Cocos Creator 3.8.8 `platform=bytedance-mini-game;debug=false` 构建（19 秒）→ `prepare-bytedance-build.ps1` 写入 AppID `tt92ade4100cde33e202` → `configure-v05-subpackages.mjs` 配 v05/p0 分包 → `strip-release-automation.mjs` 裁自动化 → `validate-release-build.ps1`（528 文件、11,718,921 B、主 JS SHA-256 `1C44CBB12AE949BDF6957B466B249600A75DA27DEBBC0A21827C820BCB432218`、语法/AppID/无自动化标记）→ `check-package-size.mjs`（主包 2,247,923 B / 限 4,194,304；总包 11,718,921 B / 限 20,971,520；v05 7,257,819、p0 2,213,179）→ 包内关键文案/描述检索通过。
+- 归档：`builds/v0.1.0-rc.39-teaser-trail-final/`（528 产物 + manifest + SHA256SUMS 共 530 文件，SHA256SUMS 登记 529 文件）与 `builds/v0.1.0-rc.39-teaser-trail-final.zip`（9,082,403 B，SHA-256 `d4ab014f5380e789443546f796fc08869e08995cad227fa07477bfb268cfa59f`，540 条目、根含 game.js/game.json、testzip=null）；`builds/*.zip` 按忽略规则仅留本地。
+- Git：把上一轮起未提交的测试解锁/加强砖/重传/清理/去拖尾代码、测试、任务卡、验证记录、证据与 rc.37/rc.38/rc.39 归档一并提交并推送 GitHub `main`（origin `https://github.com/wqyzy/mozhuan.git`）。
+- 边界：未上传抖音测试通道（当前 0.1.2 未含最近三项清理）、未提审、未上线、未做真机扫码复验；R71、R74 仍开放；工作区校验唯一报错仍是既有未授权根目录 `.screenshots`（未自动删除）。证据：`docs/validation/2026-12-19-final-release-validation.md`、`docs/validation/evidence/2026-12-19-final-release/`、`builds/v0.1.0-rc.39-teaser-trail-final/manifest.json`。

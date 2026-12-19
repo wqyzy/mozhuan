@@ -35,6 +35,7 @@ export type ViewCommand =
   | { type: "SET_SOUND"; enabled: boolean }
   | { type: "SET_HAPTICS"; enabled: boolean }
   | { type: "SET_REDUCED_EFFECTS"; enabled: boolean }
+  | { type: "TEST_UNLOCK_ALL" }
   | { type: "BACK_TO_SHOP" }
   | { type: "MOVE_PADDLE_BY"; deltaX: number }
   | { type: "LAUNCH_BALL" }
