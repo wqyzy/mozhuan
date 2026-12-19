@@ -1,14 +1,24 @@
-// 2026-12-19：Web 正式包页面后处理（中文标题 + favicon + 启动加载提示 + 古风深色底），幂等可重复运行。
-// 加载提示会一直显示到游戏输出 "[FurnaceFire] P0 assets ready"（再等 2.3 秒覆盖引擎启动画面）才淡出，
-// 不再按固定秒数提前隐藏；慢网络下保持“正在生火”提示，60 秒后提示检查网络并刷新。
+// 2026-12-19 Web 正式版页面后处理：
+// 1) 游戏本体输出到 play.html（中文标题、favicon、古风加载提示；监听 "[FurnaceFire] P0 assets ready" 后 2.3 秒淡出；
+//    资源稳定兜底、60 秒后慢网提示，不再按固定秒数隐藏）。
+// 2) index.html 生成“手机外框壳”：桌面浏览器中把 390×844 竖屏游戏画面居中显示（不铺满整个网页），
+//    下方提供 缩小 / 缩放比例 / 放大 / 重置 按钮（50%~150%），手机等窄屏自动全屏竖屏。
+// 幂等：若 index.html 已是外框壳则仅检查 play.html 存在并直接返回。
 import fs from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
-const htmlPath = path.resolve(root, "game/build/web-mobile/index.html");
+const buildDir = path.resolve(root, "game/build/web-mobile");
+const htmlPath = path.join(buildDir, "index.html");
+const playPath = path.join(buildDir, "play.html");
 let html = await fs.readFile(htmlPath, "utf8");
+const isShell = html.includes('id="phone-shell"');
+if (isShell) {
+  await fs.access(playPath);
+}
 
-// 清掉旧的注入块，保证重复运行结果一致。
+// ---------- 游戏页后处理（写入 play.html） ----------
+if (!isShell) {
 html = html.replace(/\n?<style id="web-loading-style">[\s\S]*?<\/style>\n?/, "\n");
 html = html.replace(/\n?  <div id="web-loading"[\s\S]*?<\/div>\n  <\/div>\n?/, "\n");
 html = html.replace(/\n?<script>\s*\(function \(\) \{\s*var el = document\.getElementById\('web-loading'\);[\s\S]*?<\/script>\n?/, "\n");
@@ -86,8 +96,101 @@ const loadingScript = `<script>
 `;
 html = html.replace("</body>", loadingScript + "</body>");
 
-await fs.writeFile(htmlPath, html, "utf8");
-if (!html.includes("<title>炉火不熄 · 超级打砖块</title>") || !html.includes('id="web-loading"') || !html.includes("P0 assets ready")) {
-  throw new Error("Web release postprocess did not apply cleanly.");
+await fs.writeFile(playPath, html, "utf8");
+  if (!html.includes("P0 assets ready") || !html.includes("System.import('./index.js')")) {
+    throw new Error("Game page postprocess did not apply cleanly (play.html).");
+  }
 }
-console.log(JSON.stringify({ ok: true, htmlPath }, null, 2));
+
+// ---------- 手机外框壳（写入 index.html） ----------
+const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171210'/%3E%3Cpath d='M32 8c6 10 14 14 14 26a14 14 0 0 1-28 0c0-7 4-10 7-16 1 6 3 8 5 10 0-8-1-14 2-20z' fill='%23ffb347'/%3E%3C/svg%3E";
+const shell = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>炉火不熄 · 超级打砖块</title>
+  <meta name="description" content="炉火不熄 · 超级打砖块电脑网页版：竖屏手机画面居中显示，可放大缩小；电脑鼠标拖动挡板，手机触屏也能玩。">
+  <link rel="icon" href="${favicon}">
+  <style id="phone-shell-style">
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #121416; color: #f3e4c2; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    body { position: relative; }
+    #stage { position: fixed; inset: 0; display: flex; overflow: auto; background: radial-gradient(circle at 50% 42%, #2a1d14 0%, #15110e 62%, #0c0b0a 100%); }
+    #stage-inner { margin: auto; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 10px 10px 62px; box-sizing: border-box; }
+    #phone-slot { position: relative; flex: none; width: calc(390px * var(--frame-scale, 0.9)); height: calc(844px * var(--frame-scale, 0.9)); }
+    #phone-frame { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(var(--frame-scale, 0.9)); transform-origin: top left; border-radius: 22px; overflow: hidden; background: #0c0b0a; box-shadow: 0 18px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 217, 138, .28); }
+    #phone-frame iframe { display: block; width: 390px; height: 844px; border: 0; background: #0c0b0a; }
+    #toolbar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(24, 18, 13, .86); border: 1px solid rgba(255, 217, 138, .25); color: #f1e1bf; font-size: 13px; line-height: 1; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+    #toolbar button { appearance: none; -webkit-appearance: none; border: 1px solid rgba(255, 217, 138, .35); background: rgba(44, 31, 20, .92); color: #ffd98a; border-radius: 8px; min-width: 28px; height: 26px; padding: 0 8px; font: inherit; cursor: pointer; }
+    #toolbar button:hover { background: rgba(76, 52, 30, .95); }
+    #toolbar #zoom-label { min-width: 48px; text-align: center; letter-spacing: .5px; cursor: default; }
+    body.mobile #toolbar { display: none; }
+    body.mobile #stage-inner { padding: 0; }
+  </style>
+</head>
+<body id="phone-shell">
+  <div id="stage">
+    <div id="stage-inner">
+      <div id="phone-slot">
+        <div id="phone-frame">
+          <iframe id="game-frame" src="./play.html" title="炉火不熄 · 超级打砖块" scrolling="no"></iframe>
+        </div>
+      </div>
+      <div id="toolbar" role="group" aria-label="画面大小调整">
+        <button id="zoom-out" type="button" title="缩小画面">－</button>
+        <span id="zoom-label" title="双击恢复自适应大小">100%</span>
+        <button id="zoom-in" type="button" title="放大画面">＋</button>
+        <button id="zoom-reset" type="button" title="恢复自适应大小">重置</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var BASE_W = 390;
+      var BASE_H = 844;
+      var MIN_FACTOR = 0.5;
+      var MAX_FACTOR = 1.5;
+      var STEP = 0.1;
+      var rootStyle = document.documentElement.style;
+      var label = document.getElementById('zoom-label');
+      var sizeFactor = 1;
+      var narrowQuery = window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
+      function isNarrow() { return narrowQuery ? narrowQuery.matches : window.innerWidth <= 600; }
+      function computeFit() {
+        var narrow = isNarrow();
+        var availW = Math.max(200, window.innerWidth - (narrow ? 0 : 24));
+        var availH = Math.max(200, window.innerHeight - (narrow ? 0 : 84));
+        return Math.min(availW / BASE_W, availH / BASE_H, 1.25);
+      }
+      function apply() {
+        var scale = computeFit() * sizeFactor;
+        rootStyle.setProperty('--frame-scale', scale.toFixed(4));
+        label.textContent = Math.round(sizeFactor * 100) + '%';
+        document.body.classList.toggle('mobile', isNarrow());
+      }
+      function setFactor(next) {
+        sizeFactor = Math.min(MAX_FACTOR, Math.max(MIN_FACTOR, Math.round(next * 100) / 100));
+        apply();
+      }
+      document.getElementById('zoom-out').addEventListener('click', function () { setFactor(sizeFactor - STEP); });
+      document.getElementById('zoom-in').addEventListener('click', function () { setFactor(sizeFactor + STEP); });
+      document.getElementById('zoom-reset').addEventListener('click', function () { setFactor(1); });
+      label.addEventListener('dblclick', function () { setFactor(1); });
+      window.addEventListener('resize', apply);
+      if (narrowQuery && narrowQuery.addEventListener) narrowQuery.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
+</body>
+</html>
+`;
+await fs.writeFile(htmlPath, shell, "utf8");
+
+const playText = await fs.readFile(playPath, "utf8");
+if (!playText.includes("P0 assets ready") || !playText.includes("System.import('./index.js')")) {
+  throw new Error("Game page postprocess did not apply cleanly (play.html).");
+}
+if (!shell.includes('id="phone-shell"') || !shell.includes('src="./play.html"')) {
+  throw new Error("Phone shell generation failed.");
+}
+console.log(JSON.stringify({ ok: true, htmlPath, playPath, mode: isShell ? "shell-refreshed" : "phone-shell" }, null, 2));

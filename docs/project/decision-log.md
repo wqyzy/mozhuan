@@ -2853,3 +2853,12 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 背景：用户反馈 GitHub Pages 网页加载很久，并指定使用 TRAE 站点（`*.traesite.cn`）。
 - 部署：使用 TRAE 内置部署 CLI，将 `game/build/web-mobile`（Web 正式版 523 文件、含加载优化与事件驱动加载提示、无测试入口/自动化）部署为公开站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b26360bba015b9dc9b2922d`，31 秒完成，终态已成功/已上线，所有人可见；服务器包 ZIP 7.38 KB / 250 MB，静态资源 11.28 MB / 1 GB）。GitHub Pages 保留备用；本地预览脚本 `scripts/启动电脑网页预览.cmd` 保留。
 - 边界：未在自动化环境中做公网测速，需用户打开新链接确认；首次加载仍需下载约 11.8 MB 资源，若仍慢可继续做首屏资源懒加载；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-traesite-deploy-validation.md`。
+
+## 2026-12-19：电脑网页版改为手机竖屏外框与缩放工具条（重新部署 TRAE 站点）
+
+- 背景：用户反馈电脑网页版铺满整个网页导致排版怪异，要求进入后保持手机范围、可放大缩小，并与抖音开发者工具模拟器画面一致。
+- 实现：`scripts/postprocess-web-release.mjs` 把原游戏页保留为 `play.html`，生成手机外框壳 `index.html`：同源 iframe 固定 390×844 竖屏视口（游戏内部视口恒定，排版与模拟器一致），桌面居中深色背景，底部固定工具条“－ / 百分比 / ＋ / 重置”（50%–150%，默认 100% 按窗口自适应无滚动条，放大可滚动，重置或双击百分比复位）；窄屏（≤600px）自动全屏竖屏并隐藏工具条。`scripts/serve-web-preview.ps1` 优先目录改为 `builds/v0.1.2-web`。
+- 验证：本地浏览器 1280×900 桌面（初始外框 377×816、页面无滚动条、iframe canvas 390×844、放大 120% 452×979、缩小 80% 302×653、重置回 377×816、工具条固定可见）与 390×844 手机视口（全屏 390×844、工具条隐藏），console error 0 / warning 0 / asset unavailable 0；4 张截图人工复核通过。
+- 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b26389f1c2e864da26dc5dc`，已成功上线、所有人可见；服务器包 ZIP 9.62 KB / 250 MB，静态资源 11.28 MB / 1 GB）。GitHub Pages 备用已同步到 `gh-pages` `52b7783`。
+- 归档：`builds/v0.1.2-web/`（525 个站点文件 + manifest + 校验，共 527 文件）与 `builds/v0.1.2-web.zip`（9,102,594 B，SHA-256 `0ce3fd53788095f6d5bac015c7482b99543bcf8c6678d3b9c61cc888e780f482`，537 条目，完整性通过）。
+- 边界：只改 Web 页面外壳，未改游戏逻辑、未重新打包/上传抖音端（测试通道最新 0.1.7）；未在自动化环境做公网测速；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-phone-frame-validation.md`、`docs/validation/evidence/2026-12-19-web-phone-frame/`、`builds/v0.1.2-web/manifest.json`。

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "version": "web-v0.1.2",
+  "createdAt": "2026-12-19T16:01:53+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "web-mobile",
+  "buildMode": "release",
+  "deployUrl": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/",
+  "deploySiteName": "炉火不熄电脑网页版",
+  "deploySiteId": "37qo0bbqp0e1jgzbvdr",
+  "deployDeploymentId": "dep_6b26389f1c2e864da26dc5dc",
+  "deployBranch": "gh-pages",
+  "deployCommit": "52b7783",
+  "backupUrl": "https://wqyzy.github.io/mozhuan/",
+  "siteFileCount": 525,
+  "siteBytes": 11846665,
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "optimizations": [
+    "Phone-frame web shell: index.html centers a fixed 390x844 iframe (play.html) scaled to the window, matching the Douyin developer tools portrait simulator instead of stretching across the whole page",
+    "Fixed bottom toolbar with zoom out / percentage / zoom in / reset (50%-150%, default 100% fits window with no scrollbar; enlarged view scrolls); hidden on narrow screens (<=600px) where the game fills the portrait viewport",
+    "AssetCatalog loads v05 image resources directly via /texture Texture2D then converts to SpriteFrame, removing 174 failed SpriteFrame probes / asset unavailable warnings and shortening startup",
+    "Web play.html loading overlay: Chinese title, inline favicon, ancient-style loading screen gated on the '[FurnaceFire] P0 assets ready' console log (fades out 2.3 s later covering engine splash), resource-stable fallback, slow-network tip after 60 s and never hides into a black screen"
+  ],
+  "validation": {
+    "fullTests": "406/406",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors)",
+    "webReleaseBuild": "pass (existing web-mobile build 524 files postprocessed into phone-frame shell: 525 site files incl. .nojekyll, 11,846,665 bytes)",
+    "automationStripped": "pass (web release bundle has 0 automation/test-unlock markers)",
+    "phoneShell": "pass: 1280x900 desktop shows centered 390x844 phone frame (fit slot 377x816 at 100%, no scrollbar), iframe canvas 390x844, zoom in 120% / zoom out 80% / reset work with fixed toolbar visible, 390x844 mobile fills viewport with toolbar hidden, 0 console errors / 0 warnings / 0 asset-unavailable",
+    "traesite": "deployed (site ID 37qo0bbqp0e1jgzbvdr, deployment dep_6b26389f1c2e864da26dc5dc, succeeded/online, public; server ZIP 9,855 B of 262,144,000 B, static assets 11,830,604 B of 1,073,741,824 B)",
+    "githubPages": "updated (gh-pages branch 52b7783, https://wqyzy.github.io/mozhuan/ serves phone-shell)"
+  },
+  "validationRecord": "../../docs/validation/2026-12-19-web-phone-frame-validation.md"
+}

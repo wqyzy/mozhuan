@@ -1,0 +1,1 @@
+[1,0,0,[["cc.JsonAsset",["_name","json"],1]],[[0,0,1,3]],[[0,"collision",{"shape":"rect","decorationsCollidable":false,"note":"Only the brass bar collides. All skin decorations and mounts stay below the top bounce line.","nativeRect":[14,23,100,12],"exportRect":[28,46,200,24],"frameSize":[256,128]}]],0,0,[],[],[]]

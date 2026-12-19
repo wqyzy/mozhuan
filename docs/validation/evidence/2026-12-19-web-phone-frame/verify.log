@@ -1,0 +1,170 @@
+﻿{
+  "generatedAt": "2026-12-19T07:55:20.465Z",
+  "url": "http://127.0.0.1:8802/index.html",
+  "desktop": {
+    "loadedMs": 5987,
+    "initial": {
+      "label": "100%",
+      "slot": {
+        "w": 377,
+        "h": 816,
+        "x": 451,
+        "y": 16
+      },
+      "frame": {
+        "w": 377,
+        "h": 816
+      },
+      "mobileClass": false,
+      "toolbarDisplay": "flex",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "stageScroll": {
+        "sw": 1280,
+        "cw": 1280,
+        "sh": 900,
+        "ch": 900
+      }
+    },
+    "iframe": {
+      "title": "炉火不熄 · 超级打砖块",
+      "canvas": {
+        "w": 390,
+        "h": 844,
+        "cssW": 390,
+        "cssH": 844
+      },
+      "loadingDisplay": "none",
+      "loadingClass": "is-hidden"
+    },
+    "zoomIn120": {
+      "label": "120%",
+      "slot": {
+        "w": 452,
+        "h": 979,
+        "x": 406,
+        "y": 10
+      },
+      "frame": {
+        "w": 452,
+        "h": 979
+      },
+      "mobileClass": false,
+      "toolbarDisplay": "flex",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "stageScroll": {
+        "sw": 1265,
+        "cw": 1265,
+        "sh": 1051,
+        "ch": 900
+      }
+    },
+    "zoomOut80": {
+      "label": "80%",
+      "slot": {
+        "w": 302,
+        "h": 653,
+        "x": 489,
+        "y": 98
+      },
+      "frame": {
+        "w": 302,
+        "h": 653
+      },
+      "mobileClass": false,
+      "toolbarDisplay": "flex",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "stageScroll": {
+        "sw": 1280,
+        "cw": 1280,
+        "sh": 900,
+        "ch": 900
+      }
+    },
+    "afterReset": {
+      "label": "100%",
+      "slot": {
+        "w": 377,
+        "h": 816,
+        "x": 451,
+        "y": 16
+      },
+      "frame": {
+        "w": 377,
+        "h": 816
+      },
+      "mobileClass": false,
+      "toolbarDisplay": "flex",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "stageScroll": {
+        "sw": 1280,
+        "cw": 1280,
+        "sh": 900,
+        "ch": 900
+      }
+    }
+  },
+  "mobile": {
+    "loadedMs": 5352,
+    "top": {
+      "label": "100%",
+      "slot": {
+        "w": 390,
+        "h": 844,
+        "x": 0,
+        "y": 0
+      },
+      "frame": {
+        "w": 390,
+        "h": 844
+      },
+      "mobileClass": true,
+      "toolbarDisplay": "none",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "stageScroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      }
+    },
+    "iframe": {
+      "title": "炉火不熄 · 超级打砖块",
+      "canvas": {
+        "w": 780,
+        "h": 1688,
+        "cssW": 390,
+        "cssH": 844
+      },
+      "loadingDisplay": "none",
+      "loadingClass": "is-hidden"
+    }
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "assetUnavailableWarnings": 0,
+  "expectations": {
+    "desktopCanvasMatchesPhoneRatio": true,
+    "desktopNotFullWidth": true,
+    "desktopNoScrollbarAt100": true,
+    "zoomInWorks": true,
+    "zoomOutWorks": true,
+    "resetWorks": true,
+    "mobileFullscreen": true
+  },
+  "pass": true
+}
