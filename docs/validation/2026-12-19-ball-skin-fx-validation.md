@@ -75,3 +75,4 @@ tags: [validation, combat, ball, skin, aura, trail, rarity, upload]
 - 未提审、未上线、未做真机扫码复验；`fx-paddle-perfect` 未激活缺陷（R71）仍开放。
 - 设置页“测试：解锁全部内容”按钮仍随包保留，正式提审/上线前必须移除并重新打包（R74）。
 - 之前 0.1.4 链接不包含本次球皮肤光效统一，后续测试以 0.1.5 链接 <https://t.zijieimg.com/i42oXW1P/> 为准。
+- Git：本轮提交 `c5577ba5f3e007b33dcfd8c70993ae42c3e321e8`（`feat: 球皮肤光效按品质统一并上传测试通道 0.1.5`，577 文件，0 临时/敏感文件），经 GitHub SSH 443 推送成功（`d9e8326..c5577ba main -> main`），远端 `refs/heads/main` 已核实为 `c5577ba5…`；`builds/*.zip` 按 `.gitignore` 仅留本地。
