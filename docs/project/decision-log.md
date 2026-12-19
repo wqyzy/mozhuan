@@ -2833,3 +2833,10 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 检查：douyin-ide 插件对正式包（windowId=2，`game/build/bytedance-mini-game`，v0.1.0/0.1.6）重编译并在模拟器验证首页、玩法说明（页签/知道了返回）、场景大厅、订单页、战斗画面、设置页（无测试入口）——素材完整、可交互、console 0 error/0 exception；包体/AppID/分包/平台封装通过。
 - 发现（非阻断，建议上线前优化）：模拟器 console 174 条 `asset unavailable` warning（`AssetCatalog` 先裸路径 SpriteFrame 失败再回退 `path/texture` 成功）与冷启动首屏约 8–11 秒；真机/提审/合规/素材授权与 AI 标识仍需人工完成；R71 仍开放。
 - 电脑端分析：当前短链在桌面浏览器跳转抖音开放平台下载/打开 App 引导页，不能直接玩；官方文档（2025-12-04 更新/2026-12-19 抓取）明确 Windows 抖音 ≥6.8.0 可直接运行线上小游戏的 PC 端版本（Mac 暂不支持；灰度中，命中灰度用户从 Windows 抖音侧导航“小游戏”/搜索进入；侧边栏/分享/震动/广告等 PC 不支持）；另现有 Web 构建在桌面 Chrome 实测鼠标点击设置/返回与拖动挡板（x 0→-177.23，约 1.2 倍灵敏度，RoundStart→Playing，0 报错）有效，Web 正式版 + 静态托管可作为电脑浏览器直接体验路径。本轮仅检查/分析，未改代码、未重新打包上传。证据：`docs/validation/2026-12-19-pre-launch-check-validation.md`、`docs/validation/evidence/2026-12-19-pre-launch-ide/`。
+
+## 2026-12-19：启动加载优化与 Web 正式版 GitHub Pages 部署
+
+- 优化：`AssetCatalog` 图片资源改为直接加载 `/texture` Texture2D 再转 SpriteFrame（去 174 次失败试探与 warning）；Web `index.html` 加载提示改为监听 `[FurnaceFire] P0 assets ready` 后 2.3 秒淡出，并带资源稳定兜底与 60 秒慢网提示（不再固定秒数隐藏/超时隐藏成黑屏）；新增 `scripts/strip-web-release.mjs`（裁剪 Web 自动化接口）与 `scripts/postprocess-web-release.mjs`（标题/favicon/加载页）；测试新增 `tests/asset-catalog-loading.test.mjs` 2 项。
+- 验证：全量 406/406、tsc/架构/UI 规格/Cocos 兼容通过；Web Release `web-mobile;debug=false`（523 文件、11,841,392 B，自动化与测试入口标记全 0）；本地子路径模拟 Pages 验证 0 错/0 警告/0 404，P0 ready ~3.1 s、加载提示 6.99 s 隐藏、首页截图正常；GitHub Pages 线上文件与本地哈希一致、0 控制台错误，但本次网络环境首访 180 秒仍未加载完（网络/托管慢，页面已常驻显示加载提示）。
+- 部署与归档：`gh-pages` 分支 `f833b3b`，Pages source `gh-pages` /，地址 <https://wqyzy.github.io/mozhuan/>；归档 `builds/web-v0.1.1/` 与 `builds/web-v0.1.1.zip`（9,099,789 B，SHA-256 `6703666ceea9d4f628ce613c821634305e2f06e6fe588da23ed9adeb7f006e04`）。
+- 边界：本轮未重新打包/上传抖音端（0.1.6 仍为优化前构建，需另传 0.1.7 同步）；GitHub Pages 国内访问可能较慢，建议另传国内静态托管/CDN；Web 版素材授权/合规待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-loading-pages-validation.md`、`docs/validation/evidence/2026-12-19-web-loading-pages/`、`builds/web-v0.1.1/manifest.json`。

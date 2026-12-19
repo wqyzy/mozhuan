@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-19T07:14:48.423Z",
+  "url": "https://wqyzy.github.io/mozhuan/",
+  "canvasWaitMs": 2317,
+  "canvasReadyWait": 1738,
+  "overlayHiddenMs": 6218,
+  "overlayWait": 3901,
+  "info": {
+    "title": "炉火不熄 · 超级打砖块",
+    "lang": "zh-CN",
+    "canvasPb": {
+      "w": 1280,
+      "h": 900
+    },
+    "canvasCss": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 900
+    },
+    "loadingDisplay": "none",
+    "automation": "undefined"
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "assetUnavailableWarnings": 0,
+  "exceptions": [],
+  "failedRequests": [],
+  "badResponses": []
+}

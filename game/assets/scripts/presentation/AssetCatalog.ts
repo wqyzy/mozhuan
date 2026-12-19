@@ -103,7 +103,8 @@ export class AssetCatalog {
       if (/^v05\.[AB]\d+\.\d+$/.test(id)) continue;
       const path = prefix + V05_RESOURCE_PATHS[id].replace(/^v0\.5\//, "");
       if (id === "v05.font.body" || id === "v05.font.title" || id === "v05.font.button") jobs.push(loadResource<Font>(activeBundle, path, Font).then((font) => this.storeFont(id, font)));
-      else jobs.push(loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => frame ? this.storeSprite(id, frame) : loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((asset) => this.storeSprite(id, this.toSpriteFrame(asset)))));
+      // 2026-12-19 启动加载优化：v05 图片资源自带 /texture 子资源（无 /spriteFrame），此前先请求裸路径 SpriteFrame 会对 174 个资源逐一失败并打印 warning 再回退 Texture2D；现在直接加载 /texture 构造 SpriteFrame，仅在其缺失时才回退裸路径。
+      else jobs.push(loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((texture) => texture ? this.storeSprite(id, this.toSpriteFrame(texture)) : loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => this.storeSprite(id, frame))));
     }
     for (const id of [...UI_NINEPATCH_IDS, ...UI_USER_PILOT_IDS, ...UI_USER_FULL_IDS]) {
       const resourcePath = V05_RESOURCE_PATHS[id];

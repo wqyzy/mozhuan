@@ -1,0 +1,37 @@
+﻿{
+  "p0Seen": false,
+  "p0SeenAtMs": null,
+  "overlayHiddenAtMs": 121770,
+  "totalMs": 181120,
+  "reqResponses": 340,
+  "failedRequests": 0,
+  "badResponses": 0,
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "exceptions": 0,
+  "finalState": {
+    "title": "炉火不熄 · 超级打砖块",
+    "overlayClass": "is-hidden",
+    "overlayDisplay": "none",
+    "tip": "加载时间较长，请检查网络后刷新重试…",
+    "resources": 250,
+    "canvas": [
+      780,
+      1688
+    ],
+    "canvasRect": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "automation": "undefined"
+  },
+  "otherLogs": [
+    {
+      "at": 30683,
+      "type": "timeEnd",
+      "text": "LoadScene db://assets/main.scene: 349.64892578125 ms"
+    }
+  ]
+}

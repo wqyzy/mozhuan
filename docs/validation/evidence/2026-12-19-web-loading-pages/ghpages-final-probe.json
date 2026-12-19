@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-19T07:24:37.666Z",
+  "url": "https://wqyzy.github.io/mozhuan/",
+  "mode": "mobile",
+  "p0SeenAtMs": null,
+  "p0Seen": false,
+  "overlayHiddenAtMs": 121770,
+  "finalAtMs": 181120,
+  "totalMs": 181120,
+  "lastState": {
+    "hidden": true,
+    "tip": "加载时间较长，请检查网络后刷新重试…",
+    "resources": 250
+  },
+  "finalState": {
+    "title": "炉火不熄 · 超级打砖块",
+    "overlayClass": "is-hidden",
+    "overlayDisplay": "none",
+    "tip": "加载时间较长，请检查网络后刷新重试…",
+    "resources": 250,
+    "canvas": [
+      780,
+      1688
+    ],
+    "canvasRect": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "automation": "undefined"
+  },
+  "reqResponses": 340,
+  "failedRequests": 0,
+  "badResponses": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "assetUnavailableWarnings": 0,
+  "exceptions": [],
+  "otherLogs": [
+    {
+      "at": 30683,
+      "type": "timeEnd",
+      "text": "LoadScene db://assets/main.scene: 349.64892578125 ms"
+    }
+  ]
+}

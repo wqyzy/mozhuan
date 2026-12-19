@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-19T07:19:53.515Z",
+  "url": "http://127.0.0.1:8801/mozhuan/index.html",
+  "readyMs": 6989,
+  "readyWait": 6897,
+  "info": {
+    "title": "炉火不熄 · 超级打砖块",
+    "lang": "zh-CN",
+    "canvas": {
+      "w": 780,
+      "h": 1688
+    },
+    "loadingDisplay": "none",
+    "automation": "undefined"
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "assetUnavailableWarnings": 0,
+  "exceptions": [],
+  "failedRequests": [],
+  "badResponses": []
+}

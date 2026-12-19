@@ -1,0 +1,16 @@
+﻿{
+  "total": 2,
+  "assetWarnings": 0,
+  "interesting": [
+    {
+      "t": 2059,
+      "type": "timeEnd",
+      "text": "LoadScene db://assets/main.scene: 15.306884765625 ms"
+    },
+    {
+      "t": 3083,
+      "type": "log",
+      "text": "[FurnaceFire] P0 assets ready; failures=0"
+    }
+  ]
+}

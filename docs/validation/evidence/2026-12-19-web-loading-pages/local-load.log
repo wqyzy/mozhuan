@@ -1,0 +1,20 @@
+﻿{
+  "readyMs": 6989,
+  "info": {
+    "title": "炉火不熄 · 超级打砖块",
+    "lang": "zh-CN",
+    "canvas": {
+      "w": 780,
+      "h": 1688
+    },
+    "loadingDisplay": "none",
+    "automation": "undefined"
+  },
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "assetUnavailableWarnings": 0,
+  "exceptions": 0,
+  "failedRequests": 0,
+  "badResponses": 0,
+  "firstWarnings": []
+}
