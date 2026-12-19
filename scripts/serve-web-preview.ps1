@@ -2,7 +2,10 @@
 # 用法：双击 scripts\启动电脑网页预览.cmd，或运行本脚本。关闭窗口/Ctrl+C 即停止预览。
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
-$site = Join-Path $root "builds\v0.1.2-web"
+$site = Join-Path $root "builds\v0.1.3-web"
+if (-not (Test-Path (Join-Path $site "index.html"))) {
+  $site = Join-Path $root "builds\v0.1.2-web"
+}
 if (-not (Test-Path (Join-Path $site "index.html"))) {
   $site = Join-Path $root "builds\v0.1.1-web"
 }
@@ -10,7 +13,7 @@ if (-not (Test-Path (Join-Path $site "index.html"))) {
   $site = Join-Path $root "game\build\web-mobile"
 }
 if (-not (Test-Path (Join-Path $site "index.html"))) {
-  Write-Host "找不到 Web 正式版文件（builds\v0.1.2-web、builds\v0.1.1-web 或 game\build\web-mobile）。"
+  Write-Host "找不到 Web 正式版文件（builds\v0.1.3-web、builds\v0.1.2-web、builds\v0.1.1-web 或 game\build\web-mobile）。"
   Read-Host "按回车键退出"
   exit 1
 }

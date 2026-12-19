@@ -1,0 +1,111 @@
+﻿{
+  "pass": true,
+  "expectations": {
+    "instrumentationInstalled": true,
+    "beforeGestureAutoplayBlocked": true,
+    "bgmCreatedWithLoop": true,
+    "bgmPlaysAfterGesture": true,
+    "bgmTimeAdvances": true,
+    "noConsoleErrors": true,
+    "noWarnings": true,
+    "noExceptions": true
+  },
+  "beforeGesture": {
+    "frameRect": {
+      "x": 451,
+      "y": 16,
+      "w": 377,
+      "h": 816
+    },
+    "audios": [
+      {
+        "id": 0,
+        "src": "/assets/v05/native/b4/b4383a17-a132-41fe-89ab-8359311f3835.mp3",
+        "plays": 1,
+        "pauses": 0,
+        "resolved": 0,
+        "rejected": 1,
+        "error": "NotAllowedError",
+        "loop": true,
+        "volume": 0.35,
+        "paused": true,
+        "currentTime": 0
+      }
+    ]
+  },
+  "afterGesture": {
+    "frameRect": {
+      "x": 451,
+      "y": 16,
+      "w": 377,
+      "h": 816
+    },
+    "audios": [
+      {
+        "id": 0,
+        "src": "/assets/v05/native/b4/b4383a17-a132-41fe-89ab-8359311f3835.mp3",
+        "plays": 1,
+        "pauses": 1,
+        "resolved": 0,
+        "rejected": 1,
+        "error": "NotAllowedError",
+        "loop": true,
+        "volume": 0.35,
+        "paused": true,
+        "currentTime": 0
+      },
+      {
+        "id": 1,
+        "src": "/assets/v05/native/b4/b4383a17-a132-41fe-89ab-8359311f3835.mp3",
+        "plays": 1,
+        "pauses": 0,
+        "resolved": 1,
+        "rejected": 0,
+        "error": null,
+        "loop": true,
+        "volume": 0.35,
+        "paused": false,
+        "currentTime": 1.62
+      }
+    ]
+  },
+  "afterProgress": {
+    "frameRect": {
+      "x": 451,
+      "y": 16,
+      "w": 377,
+      "h": 816
+    },
+    "audios": [
+      {
+        "id": 0,
+        "src": "/assets/v05/native/b4/b4383a17-a132-41fe-89ab-8359311f3835.mp3",
+        "plays": 1,
+        "pauses": 1,
+        "resolved": 0,
+        "rejected": 1,
+        "error": "NotAllowedError",
+        "loop": true,
+        "volume": 0.35,
+        "paused": true,
+        "currentTime": 0
+      },
+      {
+        "id": 1,
+        "src": "/assets/v05/native/b4/b4383a17-a132-41fe-89ab-8359311f3835.mp3",
+        "plays": 1,
+        "pauses": 0,
+        "resolved": 1,
+        "rejected": 0,
+        "error": null,
+        "loop": true,
+        "volume": 0.35,
+        "paused": false,
+        "currentTime": 3.12
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "exceptions": []
+}

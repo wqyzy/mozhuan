@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "version": "web-v0.1.3",
+  "createdAt": "2026-12-19T16:24:00+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "web-mobile",
+  "buildMode": "release",
+  "deployUrl": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/",
+  "deploySiteName": "炉火不熄电脑网页版",
+  "deploySiteId": "37qo0bbqp0e1jgzbvdr",
+  "deployDeploymentId": "dep_6b263ec5117041e54cb7b1ea",
+  "deployBranch": "gh-pages",
+  "deployCommit": "c10903e",
+  "backupUrl": "https://wqyzy.github.io/mozhuan/",
+  "siteFileCount": 525,
+  "siteBytes": 11849569,
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "optimizations": [
+    "Web audio adapter: browser builds use HTMLAudioElement for looping BGM (F10, volume 0.35) and mapped combat SFX (volume 0.8); if autoplay is blocked, BGM retries inside the first pointer/touch/key gesture and keeps playing; the sound setting still mutes BGM and SFX",
+    "Phone-frame web shell: index.html centers a fixed 390x844 iframe (play.html) scaled to the window, matching the Douyin developer tools portrait simulator instead of stretching across the whole page",
+    "Fixed bottom toolbar with zoom out / percentage / zoom in / reset (50%-150%, default 100% fits window with no scrollbar; enlarged view scrolls); hidden on narrow screens (<=600px) where the game fills the portrait viewport",
+    "AssetCatalog loads v05 image resources directly via /texture Texture2D then converts to SpriteFrame, removing 174 failed SpriteFrame probes / asset unavailable warnings and shortening startup",
+    "Web play.html loading overlay: Chinese title, inline favicon, ancient-style loading screen gated on the '[FurnaceFire] P0 assets ready' console log (fades out 2.3 s later covering engine splash), resource-stable fallback, slow-network tip after 60 s and never hides into a black screen"
+  ],
+  "validation": {
+    "fullTests": "409/409 (incl. tests/web-audio.test.mjs 3 items)",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors)",
+    "webReleaseBuild": "pass (Cocos 3.8.8 web-mobile;debug=false 19 s, 524 files, 11,849,569 bytes; strip automation + phone-frame postprocess -> 525 site files incl. .nojekyll)",
+    "automationStripped": "pass (web release bundle has 0 automation/test-unlock markers)",
+    "browserAudio": "pass in headless Chrome with autoplay-policy=document-user-activation-required: before gesture BGM play rejected (NotAllowedError, paused=true); after one click inside the game frame a fresh BGM element plays (F10 file, loop=true, volume=0.35, resolved=1, paused=false, currentTime 1.62 -> 3.12 s); 0 console errors / 0 warnings / 0 exceptions",
+    "traesite": "deployed (site ID 37qo0bbqp0e1jgzbvdr, deployment dep_6b263ec5117041e54cb7b1ea, succeeded/online, public; server ZIP 9,849 B of 262,144,000 B, static assets 11,833,528 B of 1,073,741,824 B)",
+    "githubPages": "updated (gh-pages branch c10903e, https://wqyzy.github.io/mozhuan/)"
+  },
+  "validationRecord": "../../docs/validation/2026-12-19-web-bgm-validation.md"
+}

@@ -2862,3 +2862,12 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b26389f1c2e864da26dc5dc`，已成功上线、所有人可见；服务器包 ZIP 9.62 KB / 250 MB，静态资源 11.28 MB / 1 GB）。GitHub Pages 备用已同步到 `gh-pages` `52b7783`。
 - 归档：`builds/v0.1.2-web/`（525 个站点文件 + manifest + 校验，共 527 文件）与 `builds/v0.1.2-web.zip`（9,102,594 B，SHA-256 `0ce3fd53788095f6d5bac015c7482b99543bcf8c6678d3b9c61cc888e780f482`，537 条目，完整性通过）。
 - 边界：只改 Web 页面外壳，未改游戏逻辑、未重新打包/上传抖音端（测试通道最新 0.1.7）；未在自动化环境做公网测速；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-phone-frame-validation.md`、`docs/validation/evidence/2026-12-19-web-phone-frame/`、`builds/v0.1.2-web/manifest.json`。
+
+## 2026-12-19：电脑网页版背景音乐/音效修复（重新部署 TRAE 站点）
+
+- 背景：用户反馈“网页链接进游戏以后没有背景音乐”。原因：Web 端无抖音 `tt` 接口，`GrayboxGame.onLoad` 落入本地测试占位适配器（只记录播放请求不发声）；且浏览器默认禁止无用户手势自动播放。
+- 实现：新增 `game/assets/scripts/services/web-platform.ts` 浏览器音频适配器（`HTMLAudioElement` 循环播放 BGM `F10` 音量 0.35；战斗音效按共享映射播放音量 0.8、40ms 节流；静音同时停 BGM 与音效）；首次播放被拦时在 `pointerdown`/`touchstart`/`keydown`/`click` 捕获阶段的手势内重建音频元素重试并持续播放；`GrayboxGame` 选择顺序为 `tt` → 抖音适配器、`window+document` → 浏览器适配器、否则本地适配器；`BGM_ASSET_ID`/`SFX_ASSET_IDS` 抽到 `game/assets/scripts/data/audio-cues.ts` 供抖音与 Web 适配器共用（抖音端行为不变）；`scripts/serve-web-preview.ps1` 优先 `builds/v0.1.3-web`。
+- 验证：全量 409/409（新增 `tests/web-audio.test.mjs` 3 项）、tsc/架构/Cocos 兼容/UI 规格通过；Cocos 3.8.8 Web 正式版重建 19 秒（524 文件、11,849,569 B），裁剪自动化/测试入口全 0，后处理保留手机外框壳与加载提示；无头 Chrome 强制 `document-user-activation-required` 实测：点击前 BGM 播放被拒（`NotAllowedError`、paused），在游戏画面点击一次后 BGM 成功播放（`resolved=1, paused=false, loop=true, volume=0.35`），播放进度 1.62→3.12 秒，控制台 0 error/0 warning/0 exception。
+- 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b263ec5117041e54cb7b1ea`，已成功上线、所有人可见；服务器包 ZIP 9.62 KB / 250 MB，静态资源 11.29 MB / 1 GB）。GitHub Pages 备用已同步 `gh-pages` `c10903e`。
+- 归档：`builds/v0.1.3-web/`（525 站点文件 + manifest + 校验，共 527 文件）与 `builds/v0.1.3-web.zip`（9,104,016 B，SHA-256 `c1ac29e42a0e540d2d03a959ef3f26651d1258673def20e8ddd41810b696418b`，537 条目，完整性通过）。
+- 边界：只改 Web 端，未重新打包/上传抖音端（测试通道最新 0.1.7）；按浏览器规则需先有一次点击/触摸/按键才会出声；未在真机手机浏览器实测、未做公网测速；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-bgm-validation.md`、`docs/validation/evidence/2026-12-19-web-bgm/`、`builds/v0.1.3-web/manifest.json`。

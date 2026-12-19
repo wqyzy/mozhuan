@@ -1,5 +1,6 @@
 import { deserialize, serialize, type SaveData } from "../core/save";
 import { AUDIO_PATHS } from "../data/audio-paths";
+import { BGM_ASSET_ID, SFX_ASSET_IDS } from "../data/audio-cues";
 import type {
   AudioPort,
   HapticPattern,
@@ -47,29 +48,8 @@ type InnerAudioContextLike = UnknownRecord & {
 
 const STORAGE_KEY = "furnace-fire-save-v1";
 const AUDIO_ASSET_ROOT = "assets/main/resources/p0/audio/";
-const BGM_ASSET_ID = "F10";
 const SFX_THROTTLE_MS = 40;
 const SFX_VOICES_PER_ASSET = 2;
-const SFX_ASSET_IDS = new Map<string, string>([
-  ["paddle-hit", "F01"],
-  ["brick-hit", "F01"],
-  ["brick-break", "F02"],
-  ["heavy-brick-hit", "F03"],
-  ["heavy-brick-break", "F03"],
-  ["eye-brick-hit", "F01"],
-  ["eye-brick-break", "F04"],
-  ["bounce-brick-hit", "F05"],
-  ["core-hit", "F06"],
-  ["core-break", "F07"],
-  ["overdrive", "F08"],
-  ["ui-click", "F09"],
-  ["drop-pickup", "sfx_coin"],
-  ["overdrive-end", "sfx_quench"],
-  ["combo", "sfx_coin"],
-  ["ball-lost", "sfx_fail"],
-  ["round-clear", "sfx_ware_in"],
-  ["round-fail", "sfx_fail"],
-]);
 
 export type DouyinShareResult = "shared" | "cancelled" | "failed" | "unsupported";
 export interface DouyinSharePayload { title: string; query?: string }

@@ -74,6 +74,7 @@ import { formatText, MVP_TEXT } from "../data/text";
 import { CHEST_ITEMS, CHEST_THRESHOLDS, duplicateFragmentValue, getChestItem } from "../data/chests";
 import type { PlatformPort } from "../services/platform-port";
 import { createLocalPlatform } from "../services/local-platform";
+import { createWebPlatform } from "../services/web-platform";
 import { createDouyinPlatform, type DouyinShareResult } from "../services/douyin-platform";
 
 const { ccclass } = _decorator;
@@ -239,7 +240,12 @@ export class GrayboxGame extends Component {
   private overdriveActive = false;
 
   onLoad(): void {
-    this.platform = typeof (globalThis as any).tt !== "undefined" ? createDouyinPlatform() : createLocalPlatform();
+    const host = globalThis as any;
+    this.platform = typeof host.tt !== "undefined"
+      ? createDouyinPlatform()
+      : typeof host.window !== "undefined" && typeof host.document !== "undefined"
+        ? createWebPlatform()
+        : createLocalPlatform();
     this.grayboxView = new GrayboxView(this.node, (command) => this.handleViewCommand(command), (name) => this.platform.assets.load(name));
     this.unsubscribeLifecycle.push(this.platform.lifecycle.onShow(() => {
       this.hidden = false;
