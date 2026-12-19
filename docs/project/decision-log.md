@@ -2840,3 +2840,10 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 验证：全量 406/406、tsc/架构/UI 规格/Cocos 兼容通过；Web Release `web-mobile;debug=false`（523 文件、11,841,392 B，自动化与测试入口标记全 0）；本地子路径模拟 Pages 验证 0 错/0 警告/0 404，P0 ready ~3.1 s、加载提示 6.99 s 隐藏、首页截图正常；GitHub Pages 线上文件与本地哈希一致、0 控制台错误，但本次网络环境首访 180 秒仍未加载完（网络/托管慢，页面已常驻显示加载提示）。
 - 部署与归档：`gh-pages` 分支 `f833b3b`，Pages source `gh-pages` /，地址 <https://wqyzy.github.io/mozhuan/>；归档 `builds/v0.1.1-web/` 与 `builds/v0.1.1-web.zip`（9,099,789 B，SHA-256 `6703666ceea9d4f628ce613c821634305e2f06e6fe588da23ed9adeb7f006e04`）。
 - 边界：本轮未重新打包/上传抖音端（0.1.6 仍为优化前构建，需另传 0.1.7 同步）；GitHub Pages 国内访问可能较慢，建议另传国内静态托管/CDN；Web 版素材授权/合规待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-loading-pages-validation.md`、`docs/validation/evidence/2026-12-19-web-loading-pages/`、`builds/v0.1.1-web/manifest.json`。
+
+## 2026-12-19：抖音小游戏 0.1.7 打包上传（同步启动加载优化）
+
+- 按用户要求把加载优化同步进抖音正式内容包：重建 Release（`bytedance-mini-game;debug=false`，18 秒、528 文件、主包 2,246,237 B、总包 11,717,235 B、主 JS SHA-256 `0778016D91D88C50CF901B297B0A00E5C0945DCF399DF1E75658FBB43D1BB51A`），预处理/分包/裁自动化/包内标记/体积全通过。
+- 抖音开发者工具（windowId=3，项目 `game/build/bytedance-mini-game`）重编译+刷新：5 秒 Webview 重建、9 秒启动页、13 秒完整首页截图（1.82MB）；console 共 7 条（info 4、verbose 2、warning 1=编译器 es6 转 es5 忽略 `cocos-js\cc.js`），**无 asset unavailable（优化前 174 条）、无 error/exception**；`[FurnaceFire] P0 assets ready; failures=0`。
+- 上传测试通道 **版本 0.1.7**（15:36:30→15:36:56，25.9 秒，4 条非阻断警告）：链接 <https://t.zijieimg.com/i4jJQk4r/>，实测 302 解析 `app_id=tt92ade4100cde33e202、name=魔砖、version=0.1.7、version_type=latest`、最终 200。归档 `builds/v0.1.1/`（530 文件）与 `builds/v0.1.1.zip`（9,082,049 B，SHA-256 `61f12bf4625317a0e3ecd153bdab8981bb5fce430f92fdb207951b38176f8341`）。
+- 边界：仅测试通道上传，未提审/未上线/未真机复验；IDE 编译+刷新整体约 13 秒（Webview 重建），真机首屏待测；R71 仍开放；证据 `docs/validation/2026-12-19-douyin-0.1.7-upload-validation.md`、`docs/validation/evidence/2026-12-19-douyin-0.1.7-upload/`、`builds/v0.1.1/manifest.json`。

@@ -1,0 +1,7 @@
+﻿douyinide.cmd : {"ok":false,"error":"MiniApp Webview not found"}
+所在位置 行:15 字符: 1521
++ ... hot5.json"; & $cli miniapp-get-console-messages -c Trae --window-id 3 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ({"ok":false,"er...iew not found"}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

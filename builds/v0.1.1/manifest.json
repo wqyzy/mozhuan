@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.1.1",
+  "createdAt": "2026-12-19T15:34:36+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "bytedance-mini-game",
+  "buildMode": "release",
+  "appid": "tt92ade4100cde33e202",
+  "previewLink": "https://t.zijieimg.com/i4jJQk4r/",
+  "previewStatus": "uploaded-test-channel",
+  "previewQrCode": null,
+  "uploadedAppVersion": "0.1.7",
+  "uploadedAt": "2026-12-19T15:36:56+08:00",
+  "uploadChannel": "default test channel (CLI --channel omitted)",
+  "archiveComplete": true,
+  "fileCount": 528,
+  "mainBytes": 2246237,
+  "totalBytes": 11717235,
+  "mainJsSha256": "0778016d91d88c50cf901b297b0a00e5c0945dcf399df1e75658fbb43d1bb51a",
+  "subPackages": [
+    {
+      "name": "assets/v05",
+      "bytes": 7257819
+    },
+    {
+      "name": "assets/p0",
+      "bytes": 2213179
+    }
+  ],
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "checksumsFile": "SHA256SUMS.json",
+  "validationRecord": "../../docs/validation/2026-12-19-douyin-0.1.7-upload-validation.md",
+  "validation": {
+    "loadingOptimization": "AssetCatalog loads v05 image resources directly via /texture Texture2D; IDE simulator console shows 0 asset-unavailable warnings (was 174), only 1 compiler es6 warning; P0 assets ready failures=0; full home screen at 13 s after compile+refresh (Webview rebuild; real device not tested)",
+    "shippedFixes": "all prior fixes retained: heavy brick cracks, 20 paddle looks without triangular tongues, coming-soon cleanup, ball skin fx tiers (normal/fine no aura/trail, rare aura only, epic+ aura and trail), test unlock entry and automation stripped",
+    "fullTests": "406/406",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass",
+    "releaseBuild": "pass (18 s)",
+    "releaseSyntaxAppIdAutomation": "pass",
+    "packageSize": "pass; main 2,246,237 B / limit 4,194,304 B; total 11,717,235 B / limit 20,971,520 B",
+    "uploadPrecheck": "pass with 4 warnings (in-app purchase, add-to-desktop, subscription message, interstitial/rewarded ads); no blocking item",
+    "uploadResult": "ok: true; link https://t.zijieimg.com/i4jJQk4r/",
+    "testChannelUpload": "pass; app-version 0.1.7",
+    "officialReview": "not submitted",
+    "publicOnline": "not published / not live",
+    "realDevice": "not run on physical device in this round"
+  }
+}

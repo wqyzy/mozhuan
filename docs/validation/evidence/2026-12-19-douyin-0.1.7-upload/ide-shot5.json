@@ -1,0 +1,7 @@
+﻿douyinide.cmd : {"ok":false,"error":"MiniApp Webview not found"}
+所在位置 行:15 字符: 1378
++ ... -Seconds 5; & $cli miniapp-image-screenshot -c Trae --window-id 3 --f ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ({"ok":false,"er...iew not found"}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

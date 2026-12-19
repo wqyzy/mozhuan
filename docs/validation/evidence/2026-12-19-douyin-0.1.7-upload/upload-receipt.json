@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "appid": "tt92ade4100cde33e202",
+  "projectName": "魔砖",
+  "projectType": "microgame",
+  "appVersion": "0.1.7",
+  "channel": "默认测试通道（CLI 未传 --channel）",
+  "link": "https://t.zijieimg.com/i4jJQk4r/",
+  "uploadStartedAt": "2026-12-19T15:36:30+08:00",
+  "uploadedAt": "2026-12-19T15:36:56+08:00",
+  "durationSeconds": 25.9,
+  "precheck": "passed（仅 4 条警告：内购、添加到桌面、订阅消息、插屏/激励广告；无阻断项）",
+  "client": "官方 CLI 本地副本 _temp/publish/douyinide-upload-600s.js：上传请求客户端超时 600 秒；安装目录原文件未改",
+  "officialCliSha256": "149e890a66ab9d5ea297b6c0f7d08e57498f0cd018189419243519ca636af20e",
+  "localCopySha256": "21672f6fb0307959ad1a9b2a46bf435e6a8c9c9708d3689291b98cc0a3d7af3c",
+  "buildRoot": "D:/ccproject/douyin-minigame-competition/game/build/bytedance-mini-game",
+  "releaseFileCount": 528,
+  "releaseMainBytes": 2246237,
+  "releaseTotalBytes": 11717235,
+  "releaseMainSha256": "0778016d91d88c50cf901b297b0a00e5c0945dcf399df1e75658fbb43d1bb51a",
+  "archiveDir": "builds/v0.1.1/",
+  "archiveZip": "builds/v0.1.1.zip",
+  "logs": [
+    "docs/validation/evidence/2026-12-19-douyin-0.1.7-upload/upload-attempt1.log"
+  ],
+  "linkCheck": "2026-12-19 实测短链 302 跳转 developer.toutiao.com/redirect，解析 app_id=tt92ade4100cde33e202、name=魔砖、version=0.1.7、version_type=latest；最终 200 OK",
+  "loadingOptimization": "AssetCatalog direct /texture texture load eliminates 174 asset-unavailable warnings; IDE simulator console shows only 1 compiler es6 warning, P0 assets ready failures=0, full home screen rendered",
+  "boundary": "已上传到抖音测试通道，不等于正式提交审核、审核通过或公开上线；测试解锁入口与自动化接口已移除。未提审、未上线、未做真机扫码复验。"
+}

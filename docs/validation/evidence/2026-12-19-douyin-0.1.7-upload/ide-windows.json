@@ -1,0 +1,39 @@
+﻿{
+  "ok": true,
+  "codeWindows": [
+    {
+      "id": 3,
+      "title": "抖音开发者工具",
+      "focused": true,
+      "project": {
+        "uri": {
+          "$mid": 1,
+          "fsPath": "d:\\ccproject\\douyin-minigame-competition\\game\\build\\bytedance-mini-game",
+          "external": "",
+          "path": "d:\\ccproject\\douyin-minigame-competition\\game\\build\\bytedance-mini-game",
+          "scheme": "file"
+        },
+        "name": "furnace-fire",
+        "projectType": "microgame",
+        "uiState": {
+          "workbench": {
+            "width": 1454,
+            "height": 866
+          },
+          "workbench-lite": {
+            "width": 432,
+            "height": 800
+          }
+        },
+        "isAppPlugin": false,
+        "trusted": true,
+        "icon": "",
+        "screenshotPath": "C:\\Users\\yzywq\\AppData\\Roaming\\@byted\\vela\\public\\3ca7eaa13a3b726a2889501bec15f30f5aed85e7\\screenshot\\index.jpeg",
+        "workbenchMode": "workbench-lite",
+        "session": "2b9a186b-91ca-4427-a1eb-6277100d275b",
+        "startTime": 1797664597341,
+        "appDistPath": "C:\\Users\\yzywq\\AppData\\Roaming\\@byted\\vela\\public\\3ca7eaa13a3b726a2889501bec15f30f5aed85e7\\app-dist"
+      }
+    }
+  ]
+}
