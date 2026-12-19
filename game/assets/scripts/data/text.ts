@@ -208,7 +208,7 @@ export const MVP_TEXT = {
   "sys.settings.haptics.on": "震动：开",
   "sys.settings.haptics.off": "震动：关",
   "sys.settings.saved": "设置已自动保存",
-  "sys.settings.testUnlock": "测试：解锁全部内容",
+
   "sys.settings.back": "返回",
   "sys.settings.sidebar": "去抖音首页侧边栏",
   "sys.result.replay": "再来一单",

@@ -138,3 +138,5 @@ tags: [risk, furnace-fire, baseline]
 > 2026-12-19（测试样本改造与测试通道 0.1.4）：测试通道更新到 0.1.4（<https://t.zijieimg.com/i42oS9pV/>，测试解锁样本含五档图鉴与 5 件未发现空格、7 已打开/8 未打开宝箱）；0.1.3 旧链接不再对应最新测试样本；R74 仍开放（测试解锁按钮随 0.1.4 包保留，正式提审/上线前必须移除）；R71 仍开放；未提审/未上线/未真机复验。见 `docs/validation/2026-12-19-test-samples-validation.md`。
 
 > 2026-12-19（球皮肤光效统一与测试通道 0.1.5）：测试通道更新到 0.1.5（<https://t.zijieimg.com/i42oXW1P/>，普通/精良无光晕无拖尾、稀有有光晕无拖尾、史诗及以上有光晕有拖尾），0.1.4 旧链接不再对应最新表现；R74 仍开放（测试解锁按钮随 0.1.5 包保留，正式提审/上线前必须移除）；R71 仍开放；未提审/未上线/未真机复验。见 `docs/validation/2026-12-19-ball-skin-fx-validation.md`。
+
+> 2026-12-19（正式版移除测试入口与上传）：**R74 已关闭**——设置页测试按钮、文案、`TEST_UNLOCK_ALL`、`unlockAllForTesting`、`applyTestFullUnlock` 全部移除，Release 包内检索为 0，并由 `tests/release-no-test-unlock.test.mjs` 守门；R73 最新链接更新为正式内容包 0.1.6 <https://t.zijieimg.com/i4j11Nt9/>；R71 仍开放；官方 CLI 仅支持测试通道上传，正式提审/公开上线仍需用户在抖音开放平台后台提交审核并满足资质/隐私/授权/真机门禁（未提审/未上线/未真机复验）。见 `docs/validation/2026-12-19-release-official-validation.md`。

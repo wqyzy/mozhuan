@@ -3677,8 +3677,6 @@ export class GrayboxView {
     this.makeButton(settings.sound ? MVP_TEXT["sys.settings.sound.on"] : MVP_TEXT["sys.settings.sound.off"], 0, 100, 540, 96, () => this.command({ type: "SET_SOUND", enabled: !settings.sound }), settings.sound, 28, false, undefined, "v05.ui.setting.sound");
     this.makeButton(settings.haptics ? MVP_TEXT["sys.settings.haptics.on"] : MVP_TEXT["sys.settings.haptics.off"], 0, -50, 540, 96, () => this.command({ type: "SET_HAPTICS", enabled: !settings.haptics }), settings.haptics, 28, false, undefined, "v05.ui.setting.vibration");
     this.makeButton(reducedEffects ? MVP_TEXT["sys.settings.effects.off"] : MVP_TEXT["sys.settings.effects.on"], 0, -200, 540, 96, () => { this.reducedEffects = !reducedEffects; this.command({ type: "SET_REDUCED_EFFECTS", enabled: this.reducedEffects }); }, !reducedEffects, 24, false, undefined, "v05.ui.setting.feedback");
-    // 2026-12-19：测试用全解锁入口，方便测试账号一次体验全部订单与皮肤。
-    this.makeButton(MVP_TEXT["sys.settings.testUnlock"], 0, -300, 540, 72, () => this.command({ type: "TEST_UNLOCK_ALL" }), false, 22, false, undefined, undefined, "button", "md", true);
     // 2026-12-16 用户要求：设置页不再显示侧边栏入口；宿主复访能力仍保留在运行时与平台层。
     this.makeButton(MVP_TEXT["sys.settings.back"], 0, -400, 460, 96, () => onBack ? onBack() : this.command({ type: "BACK_TO_SHOP" }), true);
   }

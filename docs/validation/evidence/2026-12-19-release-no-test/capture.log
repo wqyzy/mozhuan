@@ -1,0 +1,14 @@
+﻿{
+  "shots": 2,
+  "settingsButtons": [
+    "声音：开@100",
+    "震动：开@-50",
+    "反馈：强烈@-200",
+    "返回@-400"
+  ],
+  "hasTestButton": false,
+  "afterBackScreen": "SceneHub",
+  "consoleErrors": 0,
+  "exceptions": 0,
+  "pass": true
+}

@@ -1,0 +1,11 @@
+﻿{
+    "has_test_unlock_text":  false,
+    "has_TEST_UNLOCK_ALL":  false,
+    "has_unlockAllForTesting":  false,
+    "has_applyTestFullUnlock":  false,
+    "has_coming_soon_text":  true,
+    "has_coming_soon_with_period":  false,
+    "has_new_warm_copper_desc":  true,
+    "has_old_warm_copper_desc":  false,
+    "has_automation":  false
+}

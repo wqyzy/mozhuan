@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-19T06:38:45.845Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-settings-release": "docs/validation/evidence/2026-12-19-release-no-test/01-settings-release.png",
+    "02-scenehub-after-back": "docs/validation/evidence/2026-12-19-release-no-test/02-scenehub-after-back.png"
+  },
+  "settingsProbe": {
+    "screen": "Settings",
+    "buttons": [
+      {
+        "label": "声音：开",
+        "x": 0,
+        "y": 100,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "label": "震动：开",
+        "x": 0,
+        "y": -50,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "label": "反馈：强烈",
+        "x": 0,
+        "y": -200,
+        "w": 540,
+        "h": 96
+      },
+      {
+        "label": "返回",
+        "x": 0,
+        "y": -400,
+        "w": 460,
+        "h": 96
+      }
+    ],
+    "labels": [
+      "声音与震动",
+      "设置已自动保存",
+      "声音：开",
+      "震动：开",
+      "反馈：强烈",
+      "返回"
+    ]
+  },
+  "hasTestButton": false,
+  "settingsButtons": [
+    "声音：开@100",
+    "震动：开@-50",
+    "反馈：强烈@-200",
+    "返回@-400"
+  ],
+  "afterBackScreen": "SceneHub",
+  "consoleErrors": [],
+  "exceptions": [],
+  "pass": true
+}

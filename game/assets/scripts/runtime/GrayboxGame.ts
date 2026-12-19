@@ -25,7 +25,6 @@ import {
   PADDLE_LOOK_IDS,
   SKIN_IDS,
   TUTORIAL_HINT_IDS,
-  applyTestFullUnlock,
   checkout,
   claimSceneChest,
   completeSceneOrder,
@@ -479,14 +478,6 @@ export class GrayboxGame extends Component {
     this.grayboxView.setReducedEffects(this.reducedEffects);
     if (this.screen === "Settings") this.grayboxView.showSettings(this.saveData.settings, () => this.returnFromSettings(), this.reducedEffects, this.sidebarAvailable);
     void this.persistSave();
-  }
-
-  /** 2026-12-19：设置页测试入口，一次性解锁全部订单、皮肤、炉具与图鉴，随后回到场景大厅直观看到结果。 */
-  private unlockAllForTesting(): void {
-    if (!this.initialized || this.screen !== "Settings") return;
-    this.saveData = applyTestFullUnlock(this.saveData);
-    void this.persistSave();
-    this.showSceneHub();
   }
 
   private showStorefront(): void {
@@ -1111,7 +1102,7 @@ export class GrayboxGame extends Component {
       case "SET_SOUND": this.updateSetting("sound", Boolean(command.enabled)); return;
       case "SET_HAPTICS": this.updateSetting("haptics", Boolean(command.enabled)); return;
       case "SET_REDUCED_EFFECTS": this.setReducedEffects(Boolean(command.enabled)); return;
-      case "TEST_UNLOCK_ALL": this.unlockAllForTesting(); return;
+
       case "BACK_TO_SHOP": this.backToShop(); return;
       case "RETURN_TO_SHOP": if (this.screen === "Settlement") this.checkout(); return;
       case "REPLAY_ORDER": this.replayOrder(); return;
