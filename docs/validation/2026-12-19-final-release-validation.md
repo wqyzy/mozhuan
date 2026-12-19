@@ -47,3 +47,4 @@ tags: [validation, release, build, archive, douyin, bytedance-mini-game]
 - `fx-paddle-perfect` 未激活缺陷（R71）仍开放。
 - 工作区校验唯一报错仍为既有未授权根目录 `.screenshots`（非本次产生、未自动删除）。
 - 代码、文档、历史未提交证据与 rc.37/rc.38/rc.39 归档随本次统一提交并推送 GitHub `main`；`builds/*.zip` 按 `.gitignore` 规则仅保留本地，不进 Git。
+- Git 提交与推送结果：提交 `22a1432d6d5bacc16ebaa63698ce094f7698213b`（`release: 统一打包正式包 rc.39 并收口近几轮用户反馈`，1682 文件，0 个临时/敏感文件）；`git push origin main` 经 HTTPS 报 `Connection was reset`（与历史记录一致），改用 GitHub SSH 443 `ssh://git@ssh.github.com:443/wqyzy/mozhuan.git` 推送成功（`2d9cb79..22a1432 main -> main`）；`git ls-remote` 核实远端 `refs/heads/main = 22a1432d6d5bacc16ebaa63698ce094f7698213b`。
