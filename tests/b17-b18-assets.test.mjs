@@ -14,8 +14,6 @@ import {
 import { V05_RESOURCE_PATHS } from "../game/assets/scripts/data/asset-manifest.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const REPORT = path.join(ROOT, "_temp/b17-b18-report.json");
-const TEST_COUNT = 8;
 const EXPECTED_IDS = [
   ...B17_B18_BALL_IDS,
   "v05.fx.split",
@@ -28,10 +26,7 @@ const EXPECTED_IDS = [
   "v05.fx.paddle-wide",
   "v05.fx.paddle-hit-recover",
 ];
-
-function readJson(relative) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, relative), "utf8"));
-}
+const SIZES = [32, 64, 128];
 
 function decodePng(buffer) {
   assert.deepEqual([...buffer.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
@@ -95,6 +90,11 @@ function decodePng(buffer) {
   return { width, height, pixels, transparent, opaque, colors: colors.size };
 }
 
+function gamePathOf(resourcePath, size) {
+  const base = resourcePath.replace(/-128$/, "");
+  return path.join(ROOT, "game/assets", base.replace(/^v0\.5\//, "v05/") + "-" + size + ".png");
+}
+
 test("B17/B18 expose 20 stable ids across balls, paddles and effects", () => {
   assert.deepEqual(Object.keys(B17_B18_RESOURCE_PATHS).sort(), [...EXPECTED_IDS].sort());
   assert.equal(B17_B18_BALL_IDS.length, 6);
@@ -104,6 +104,7 @@ test("B17/B18 expose 20 stable ids across balls, paddles and effects", () => {
 });
 
 test("B17/B18 paths use formal 128px assets and every fallback resolves", () => {
+  const batches = { b17: 0, b18: 0 };
   for (const [id, resourcePath] of Object.entries(B17_B18_RESOURCE_PATHS)) {
     assert.match(resourcePath, /^v0\.5\/formal\/b1[78]\/.+-128$/);
     const diskPath = resourcePath.replace(/^v0\.5/, "v05");
@@ -111,132 +112,62 @@ test("B17/B18 paths use formal 128px assets and every fallback resolves", () => 
     const fallback = B17_B18_FALLBACKS[id];
     assert.equal(typeof fallback, "string", id + " fallback");
     assert.ok(V05_RESOURCE_PATHS[fallback], id + " unresolved fallback " + fallback);
+    const batch = resourcePath.match(/\/formal\/(b1[78])\//)[1];
+    batches[batch]++;
   }
+  assert.deepEqual(batches, { b17: 10, b18: 10 });
   assert.deepEqual(Object.keys(B17_B18_FALLBACKS).sort(), [...EXPECTED_IDS].sort());
-  for (const batch of ["b17", "b18"]) {
-    const manifest = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/manifest.json");
-    for (const record of manifest.files) assert.equal(record.fallback, B17_B18_FALLBACKS[record.id], record.id + " fallback drift");
-  }
 });
 
 test("all 60 formal PNG variants have correct dimensions, alpha and <=96 colors", () => {
-  for (const batch of ["b17", "b18"]) {
-    const manifest = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/manifest.json");
-    assert.equal(manifest.files.length, 30);
-    for (const record of manifest.files) {
-      const png = decodePng(fs.readFileSync(path.join(ROOT, record.game)));
-      assert.equal(png.width, record.size, record.game);
-      assert.equal(png.height, record.size, record.game);
-      assert.ok(png.transparent > 0, record.game + " transparent background");
-      assert.ok(png.opaque > 0, record.game + " visible object");
-      assert.ok(png.colors <= 96, record.game + " palette");
+  let count = 0;
+  for (const resourcePath of Object.values(B17_B18_RESOURCE_PATHS)) {
+    for (const size of SIZES) {
+      const file = gamePathOf(resourcePath, size);
+      assert.ok(fs.existsSync(file), file);
+      const png = decodePng(fs.readFileSync(file));
+      assert.equal(png.width, size, path.basename(file));
+      assert.equal(png.height, size, path.basename(file));
+      assert.ok(png.transparent > 0, path.basename(file) + " transparent background");
+      assert.ok(png.opaque > 0, path.basename(file) + " visible object");
+      assert.ok(png.colors <= 96, path.basename(file) + " palette");
+      count++;
     }
   }
-});
-
-test("processed source PNGs are byte-identical to formal Cocos PNGs", () => {
-  for (const batch of ["b17", "b18"]) {
-    const manifest = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/manifest.json");
-    for (const record of manifest.files) {
-      assert.deepEqual(fs.readFileSync(path.join(ROOT, record.source)), fs.readFileSync(path.join(ROOT, record.game)), record.slug);
-    }
-  }
+  assert.equal(count, 60);
 });
 
 test("60 texture metas are unique, alpha-enabled and nearest filtered", () => {
   const uuids = new Set();
-  for (const batch of ["b17", "b18"]) {
-    const manifest = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/manifest.json");
-    for (const record of manifest.files) {
-      const meta = readJson(record.meta);
-      assert.equal(meta.importer, "image");
-      assert.equal(meta.userData.hasAlpha, true);
-      assert.equal(meta.subMetas["6c48a"].userData.minfilter, "nearest");
-      assert.equal(meta.subMetas["6c48a"].userData.magfilter, "nearest");
-      assert.equal(meta.subMetas["6c48a"].userData.mipfilter, "none");
+  for (const resourcePath of Object.values(B17_B18_RESOURCE_PATHS)) {
+    for (const size of SIZES) {
+      const file = gamePathOf(resourcePath, size);
+      const meta = JSON.parse(fs.readFileSync(file + ".meta", "utf8"));
+      assert.equal(meta.importer, "image", path.basename(file) + " importer");
+      assert.equal(meta.userData.hasAlpha, true, path.basename(file) + " hasAlpha");
+      assert.equal(meta.subMetas["6c48a"].userData.minfilter, "nearest", path.basename(file) + " minfilter");
+      assert.equal(meta.subMetas["6c48a"].userData.magfilter, "nearest", path.basename(file) + " magfilter");
+      assert.equal(meta.subMetas["6c48a"].userData.mipfilter, "none", path.basename(file) + " mipfilter");
       assert.ok(!uuids.has(meta.uuid), "duplicate uuid " + meta.uuid);
       uuids.add(meta.uuid);
     }
   }
   assert.equal(uuids.size, 60);
-});
 
-test("B18 label areas are excluded and B17 lower-row mapping follows visible objects", () => {
-  const b17 = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/b17/manifest.json");
-  const b18 = readJson("assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18/manifest.json");
-  const b17Assets = b17.files.filter((record) => record.size === 128);
-  const b18Assets = b18.files.filter((record) => record.size === 128);
-  assert.deepEqual(b17Assets.map((record) => record.id), [
-    "v05.ball.ember", "v05.ball.bluestone", "v05.ball.gold", "v05.ball.starfire", "v05.ball.echo",
-    "v05.fx.split", "v05.fx.echo-combo", "v05.fx.first-shield", "v05.fx.ball-trail-aura", "v05.ball.undying",
-  ]);
-  assert.deepEqual(b17Assets[5].sourceBox, [70, 928, 429, 1626]);
-  assert.deepEqual(b17Assets[9].sourceBox, [2066, 928, 2425, 1626]);
-  for (const record of b18Assets) {
-    assert.ok(record.sourceBox[1] >= 160, record.id + " crop enters Chinese label area");
-    assert.match(record.cleaning, /labels excluded/);
-  }
-  assert.equal(b18.labelCleanup, "top 160px excluded from every B18 cell");
-});
-
-test("folder metadata, TypeScript metadata, contact sheets and manifests exist", () => {
   for (const batch of ["b17", "b18"]) {
-    assert.ok(fs.existsSync(path.join(ROOT, "game/assets/v05/formal/" + batch + "/" + batch + ".meta")));
-    assert.ok(fs.existsSync(path.join(ROOT, "assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/contact-sheet.png")));
-    assert.ok(fs.existsSync(path.join(ROOT, "assets-source/furnace-fire/assets/asset-batch-20261209/processed/" + batch + "/manifest.json")));
+    const folderMeta = path.join(ROOT, "game/assets/v05/formal/" + batch + "/" + batch + ".meta");
+    assert.ok(fs.existsSync(folderMeta), batch + " folder meta");
+    assert.equal(JSON.parse(fs.readFileSync(folderMeta, "utf8")).importer, "directory");
   }
-  const tsMeta = readJson("game/assets/scripts/data/asset-bundles-b17-b18.ts.meta");
+  const tsMeta = JSON.parse(fs.readFileSync(path.join(ROOT, "game/assets/scripts/data/asset-bundles-b17-b18.ts.meta"), "utf8"));
   assert.equal(tsMeta.importer, "typescript");
   assert.match(tsMeta.uuid, /^[0-9a-f-]{36}$/);
 });
 
-test("JSON report reconciles counts, mapping corrections, gaps and written files", () => {
-  const report = readJson("_temp/b17-b18-report.json");
-  assert.deepEqual(report.counts, {
-    logicalAssets: 20,
-    pngVariants: 60,
-    gamePngMetaPairs: 60,
-    b17Assets: 10,
-    b18Assets: 10,
-    ballTypes: 6,
-    paddleTypes: 6,
-    effects: 8,
-  });
-  assert.equal(report.mappingCorrections.length, 2);
-  assert.ok(report.knownGaps.length >= 5);
-  assert.deepEqual(report.sizes, [32, 64, 128]);
-  const written = report.batches.flatMap((batch) => batch.writtenFiles);
-  assert.equal(new Set(written).size, written.length);
-  for (const relative of written) assert.ok(fs.existsSync(path.join(ROOT, relative)), relative);
-  assert.equal(report.actualWrittenFiles.length, 192);
-  assert.equal(new Set(report.actualWrittenFiles).size, 192);
-  const allowedScopes = [
-    "scripts/process-b17-b18-assets.py",
-    "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b17",
-    "assets-source/furnace-fire/assets/asset-batch-20261209/processed/b18",
-    "game/assets/v05/formal/b17",
-    "game/assets/v05/formal/b18",
-    "game/assets/scripts/data/asset-bundles-b17-b18.ts",
-    "game/assets/scripts/data/asset-bundles-b17-b18.ts.meta",
-    "tests/b17-b18-assets.test.mjs",
-    "docs/validation/2026-12-10-b17-b18-assets-validation.md",
-    "_temp/b17-b18-report.json",
-  ];
-  for (const relative of report.actualWrittenFiles) {
-    assert.ok(fs.existsSync(path.join(ROOT, relative)), relative);
-    assert.ok(allowedScopes.some((scope) => relative === scope || relative.startsWith(scope + "/")), "out of scope: " + relative);
-  }
-});
-
-process.on("exit", (code) => {
-  const report = readJson("_temp/b17-b18-report.json");
-  report.tests = {
-    status: code === 0 ? "pass" : "fail",
-    nodeTest: "tests/b17-b18-assets.test.mjs",
-    command: "node --test tests/b17-b18-assets.test.mjs",
-    exitCode: code,
-    passed: code === 0 ? TEST_COUNT : null,
-    total: TEST_COUNT,
-  };
-  fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + "\n", "utf8");
+test("2026-12-14 cleanup state: B17 processed removed with raw sheet kept, B18 raw and processed sources removed", () => {
+  const batchDir = path.join(ROOT, "assets-source/furnace-fire/assets/asset-batch-20261209");
+  assert.ok(!fs.existsSync(path.join(batchDir, "processed/b17/manifest.json")), "B17 processed 已按 2026-12-14 清理移除");
+  assert.ok(!fs.existsSync(path.join(batchDir, "processed/b17/contact-sheet.png")), "B17 contact sheet 已移除");
+  assert.ok(fs.existsSync(path.join(batchDir, "B17-batch-sheet.png")), "B17 raw batch sheet retained");
+  assert.ok(!fs.existsSync(path.join(batchDir, "B18-batch-sheet.png")), "B18 raw batch sheet 已按 2026-12-14 清理移除");
 });

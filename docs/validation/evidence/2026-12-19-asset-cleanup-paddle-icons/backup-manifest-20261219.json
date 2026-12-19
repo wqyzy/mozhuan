@@ -1,0 +1,18 @@
+{
+  "createdAt": "2026-12-19",
+  "backupDir": "D:\\ccproject\\douyin-minigame-competition-backups\\2026-12-19-asset-cleanup",
+  "archives": [
+    {
+      "file": "v05-animation-frames-92.zip",
+      "bytes": 388873,
+      "entries": 203,
+      "summary": "v05 动画单帧 92 张 + 92 meta + 19 frames.meta（相对 game/assets/v05）"
+    },
+    {
+      "file": "skin-pack-paddle-icons-original.zip",
+      "bytes": 110644,
+      "entries": 60,
+      "summary": "skin-pack 新挡板皮肤图标 10 套 × 32/64/128（30 png + 30 meta，处理前横版原图）"
+    }
+  ]
+}

@@ -161,8 +161,7 @@ test("new prism ball, prism paddle and pink echo paddle are selectable and wired
     "game/assets/v05/formal/b17/ball-prism-128.png",
     "game/assets/v05/formal/b18/paddle-prism-128.png",
     "game/assets/v05/formal/b18/paddle-echo-128.png",
-    "game/assets/v05/core/A03/frames/frame_06_五彩流光.png",
-    "game/assets/v05/core/A03/frames/frame_07_回响.png",
+    "game/assets/v05/core/A03/sprite-sheet.png",
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, file)), file);
   }

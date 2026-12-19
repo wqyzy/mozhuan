@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-19",
+  "method": "CDP 进入 2026-12-19 web-mobile 调试包后读取 AssetCatalog 精灵缓存与 failures",
+  "build": {
+    "indexModifiedAt": "2026-12-19T02:18:08.816Z",
+    "v05ConfigSha256": "b188de338e5f567637688223dd9f9ef31ebacf34f55e9a7a961aecd0f39e29d8"
+  },
+  "failures": [],
+  "sprites": {
+    "v05.core.fireball": { "textureUuid": "a8982d45-5c36-4dac-84e6-10d0b1fbfbaf@6c48a", "rect": [0, 0, 256, 256] },
+    "v05.brick.skin.normal": { "textureUuid": "9f5d37f5-66f8-4b28-b8d6-708705d2a87d@6c48a", "rect": [0, 0, 132, 88] },
+    "v05.brick.skin.eye": { "textureUuid": "368cddc3-57d0-4bd5-bda6-313da0143e63@6c48a", "rect": [0, 0, 132, 88] },
+    "v05.ball.skin.rough-stone": { "textureUuid": "36b6d350-3e59-4090-9d2f-a233b27b21c6@6c48a", "rect": [0, 0, 128, 128] },
+    "v05.ui.title.ink": { "textureUuid": "9d4f763c-4689-5803-8def-9c06fc0a6bdc@6c48a", "rect": [0, 0, 1280, 720] }
+  },
+  "note": "用于确认 skin-pack 砖块/核心等动态贴图已成功加载；该探针不能替代完整实跑截图。"
+}

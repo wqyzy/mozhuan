@@ -2697,3 +2697,41 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 决策：① 清理前生成 JSON 清单（95,250 文件、约 6.31 GB），删除主项目 `_temp/*`（保留 README）、`.workbuddy-ai/`、`.workbuddy/memory/`、`log/*`，并执行 `git worktree remove` 移除已合并的 MVP 工作树；不删除任何 Git 跟踪文件、正式素材、证据、构建归档与 `_archive`。② 补入证据日志并在 `.gitignore` 增加 `!docs/validation/evidence/**/*.log`，使干净克隆可完整还原证据与通过链接校验。③ 保留本地与远程的 `feature/mvp-framework` 分支作为历史记录，`external-worktrees.md` 登记 MVP 工作树为已移除。
 - 验证：合并后 main 全量测试 403 项 391 通过（12 项既有基线失败不变），架构/UI 规格/Cocos 兼容通过；在 MVP 同代码树运行 TypeScript 检查通过；清理后工作区 validator 通过（42 目录 / 127 必需文件 / 15 允许根目录）。
 - 证据：`docs/validation/2026-12-19-mvp-closure-git-cleanup-validation.md`、`docs/validation/2026-12-19-mvp-closure-cleanup-manifest.json`。
+
+## 2026-12-19：清理 12 项既有基线测试失败
+
+- 背景：全量测试长期有 12 项失败（B01–B06、B11–B16、B17–B18、palette-freeze）；逐项定位发现不是游戏缺陷，而是 4 个测试文件仍读取 2026-12-14 按用户确认清理的 `processed/b02`、`processed/b15`、`processed/b17` 切割副本与 `_temp/*-report.json`、`_temp/ui-v3-palette/palette.json`。
+- 决策：测试改为以当前游戏侧正式素材为事实源——B01/B03/B06 与 b11/b13/b14/b16 保留 manifest 哈希/裁剪框校验；B02、b15、b17、b18 改为核对游戏侧 PNG 尺寸/色数/alpha/最近邻 meta/唯一 uuid 与 TS 映射，并断言 12-14 清理后的原始样张状态；移除测试向 `_temp` 写报告的副作用；palette-freeze 保留 80 色与色卡哈希，去掉对已清理候选文件的依赖。
+- 验证：全量测试 407 项 407 通过、0 失败（原 403 项 391 通过/12 失败）；架构、UI 规格、Cocos 兼容、工作区校验通过。R69 关闭。
+
+## 2026-12-19：盘点“加载但未使用”素材并给出分级清理建议
+
+- 背景：用户要求基于实测整理当前加载但不使用的素材并判断是否清理。当前唯一运行时素材证据为 2026-12-15 13:05 web-mobile 调试包实跑（61 检查点、29 战斗、58 截图、0 报错；非物理真机）；12-15 后第 16–28 轮新增素材不在快照内。
+- 口径与结果：按 `V05_RESOURCE_PATHS` 启动加载口径（483 id → 391 非动画帧 id → 372 张唯一图片、7.76 MB）对账：12-15 实跑在用 113 张（2.12 MB）；实跑未见但仍启动加载 221 张（3.18 MB）；12-15 后新增 38 张（2.46 MB）。
+- 分级：第一类明确冗余 110 张（1.87 MB，建议清理，以旧 B02 面板 1.38 MB、旧 B01 场景卡横幅、旧 UI 九宫格/试装版、B03/B06/B12 旧贴图、旧 d02 战斗背景、停用爆闪星为主）；第二类很可能冗余 61 张（0.96 MB，待最新实跑复核）；第三类暂不清理 50 张（状态图、第二十七轮恢复的 B17/B18 旧皮肤、A03 旧挡板帧、B11/B14/B10 未覆盖流程）；第四类新增 38 张全部保留。另 12-15 报告有仅打包不加载 596 张（3.80 MB），留待包体瘦身专项。
+- 边界：未删除任何素材、未改登记表/游戏代码、未重建包、未提交 Git；清理需用户确认后另开任务，按“改登记与测试 → 删文件与 .meta → 重建与新一轮实跑 → 包体门禁”执行。新增 R70。
+- 证据：`docs/validation/2026-12-19-unused-asset-audit.md`、`docs/validation/evidence/2026-12-19-unused-asset-audit/unused-assets.csv`、`summary.json`。
+
+## 2026-12-19：按用户要求重建最新 Web 调试包并重跑素材实跑取证（修订上条清单）
+
+- 背景：用户指出上一版清单沿用了 2026-12-15 的旧实跑快照，要求基于最新代码重跑；随后用 Cocos CLI 重建 `web-mobile;debug=true`（14 秒，exit 36 为已知默认参数提示），以本地静态服务 + 无头 Chrome CDP 390×844@2x 重跑 `trace-runtime-assets-v2`：61 检查点、29 战斗、57 截图、0 报错/0 异常。
+- 结果：当前 372 张启动加载图片中，**实跑确认在用 154 张（4.29 MB）、实跑未见 218 张（3.47 MB）**。分级改为：第一类高置信冗余 116 张（2.05 MB，新增旧选砖阵/新手提示图 6 张）；第二类很可能冗余 68 张（1.03 MB）；第三类暂不清理 33 张（0.17 MB）；第四类保留 1 张（A12 新挡板帧 0.22 MB）。
+- 与 12-15 对比：首次看见 51 张（37 张新增素材 + 14 张旧素材：旧 B17 球 6、旧 B18 挡板图标 4、帮工卡、按下态按钮、老阚/织坊师傅头像）；12-15 曾出现而 12-19 未见 10 张（旧选砖阵 3、新手提示 3、旧整组装备图 2、护盾特效 1、票券选中态 1）。旧 B17/B18 皮肤图标在 12-19 宝箱装备页被观察到，避免了按旧快照误删。
+- 边界：实跑为 web-mobile 调试包无头 Chrome 采样，非物理真机；自动路线未进选砖阵、未装备新挡板皮肤、成功结算 180 秒未打完；5 张 skin-pack 砖块/核心贴图由代码路径+`activeAssetIds`+精灵探针确认在用。仍未删除任何素材、未改登记表/游戏代码、未提交 Git。
+- 证据：`docs/validation/evidence/2026-12-19-runtime-asset-trace/`（README、trace JSON、57 张截图、probe-sprites.json）、`docs/validation/2026-12-19-unused-asset-audit.md`、`docs/validation/evidence/2026-12-19-unused-asset-audit/`。
+
+## 2026-12-19：交互式素材判断页与用户核对发现 `fx-paddle-perfect` 未激活
+
+- 产出：`docs/design/2026-12-19-素材使用与清理判断清单.html`（单文件 3.54 MB、1142 张缩略图内嵌，8 类：在用 153 / 第一类 116 / 第二类 68 / 第三类 34 / 第四类 1 / 直接不加载 v05 607 + p0 71 + 动画单帧 92；可逐项/批量选“同意清理/保留/待定”并导出 TXT/JSON 反馈），生成脚本 `scripts/asset-inventory/08-render-unused-assets-review.py`，数据 `docs/validation/evidence/2026-12-19-unused-asset-audit/asset-review-data.json`。
+- 用户核对 5 张“好像没见过”的素材后发现：① `v05.tool.tongjing/tanjiang/changmingdeng/pohezhu` 4 件炉具图标都在“铺子 → 炉具置办”列表里——铜镜第 2 行、炭夹第 4 行默认可见；长明灯第 7 件、破核锥第 8 件在滚动视口下方（需下滑到底，最大偏移 240）。② `v05.fx.paddle-perfect` 实际游戏内从不显示：`GrayboxView.ts` 约 1212 行把 `paddlePerfectSprite.node.active` 初始化为 false，约 4884 行命中时只 `applySpriteState` 设贴图未设为 true；现场探针 `paddleFlash=0.1267` 时 `active=false`，完美命中“正中炉心”飘字出现但无金色光环。此前 trace 仅因 `frames` 记录隐藏节点的 spriteFrame setter 而误判“在用”。
+- 纠正：在用 154 → 153（4,280,400 B），未见 218 → 219（3,478,015 B），第三类 33 → 34（170,768 B）；HTML/CSV/summary 已同步重生成。新增 R71（待确认是否修复激活逻辑）。
+- 现场截图证据：`docs/validation/evidence/2026-12-19-asset-confirm-shots/`（01/02 铺子顶/底、03 命中瞬间无光环、04/05 红框标注、06 图标裁剪、capture.json）。仍未改游戏代码、未删除素材、未提交 Git。
+
+## 2026-12-19：备份后清理 92 张动画单帧；统一新挡板皮肤缩略图为斜向
+
+- 背景：用户确认清理 92 张“直接不加载·动画单帧”（不确定是否影响，授权 AI 确认后清理），并要求统一新旧挡板皮肤缩略图方向；用户称其他素材已在判断页勾选，但未导出/发回反馈文件（Downloads 与工作区均未找到），因此其余素材本轮不动。
+- 清理：先备份 `game/assets/v05/core/*/frames`（92 png + 92 meta + 19 frames.meta，203 条目）到 `D:/ccproject/douyin-minigame-competition-backups/2026-12-19-asset-cleanup/v05-animation-frames-92.zip`，再删除；`asset-manifest.ts` 不再登记单帧路径（`V05_RESOURCE_PATHS` 483→391）；`game/assets/v05/asset-manifest.json` 去帧条目（433→351 文件 / 7,404,150→7,291,946 B）；更新 round26/round4/round12/round18 旧测试为核对 sprite-sheet/frames.json；`assets-source` 源帧保留。
+- 挡板缩略图：旧 B18 图标主轴约 -32°（`paddle-skin-undying-heart` -22°），新 skin-pack 图标 0° 横版；用与旧图标相同的 `render_item_icon` 算法（NEAREST 旋转 32° + 112 上限缩放）处理 10 套 × 32/64/128 共 30 张（原图备份 `skin-pack-paddle-icons-original.zip`），脚本 `scripts/normalize-skin-pack-paddle-icons.py`，meta 未改。
+- 验证：全量 407/407、tsc exit 0、架构/UI 规格/Cocos 兼容通过；重建 web-mobile（12 s）后无头 Chrome 实跑：SceneInventory 三张截图确认新旧挡板缩略图方向一致，探针 failures=[]、A03=8/A12=10/A02=8、0 报错；判断页重生成（1050 张 / 3.07 MB）。
+- 边界：其他素材分类待用户导出反馈 TXT/JSON 后执行；`fx-paddle-perfect` 未激活缺陷未改；未做抖音上传/提审。
+- 证据：`docs/validation/2026-12-19-asset-cleanup-paddle-icons-validation.md`、`docs/validation/evidence/2026-12-19-asset-cleanup-paddle-icons/`。

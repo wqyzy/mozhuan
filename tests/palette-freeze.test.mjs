@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const palettePath = "assets-source/furnace-fire/palette/palette-80.json";
 const palette = JSON.parse(readFileSync(new URL("../" + palettePath, import.meta.url), "utf8"));
-const candidate = JSON.parse(readFileSync(new URL("../_temp/ui-v3-palette/palette.json", import.meta.url), "utf8"));
 const script = readFileSync(new URL("../scripts/sn-sprite-batch.py", import.meta.url), "utf8");
 const required = {
   paper: "#F3E6C8", paperShade: "#E2D2AE", paperDeep: "#C9B48A",
@@ -52,10 +51,11 @@ test("frozen palette contains exactly 80 unique consistent colors and all 23 req
   assert.equal(palette.metadata.requiredCountDiscrepancy, true);
 });
 
-test("frozen color values match the user-approved candidate and swatch hash is valid", () => {
-  assert.deepEqual(palette.colors, candidate.colors);
-  const sourceBytes = readFileSync(new URL("../_temp/ui-v3-palette/palette.json", import.meta.url));
-  assert.equal(palette.metadata.sourceCandidateSha256, createHash("sha256").update(sourceBytes).digest("hex"));
+test("frozen palette records the approved candidate hash and swatch hash is valid", () => {
+  // 2026-12-12 冻结时的候选文件位于 _temp/ui-v3-palette/palette.json，已随 _temp 清理移除；
+  // 这里保留冻结时记录的候选哈希与色卡哈希校验，不再依赖临时目录。
+  assert.match(palette.metadata.sourceCandidateSha256, /^[0-9a-f]{64}$/);
+  assert.equal(palette.metadata.sourceCandidate, "_temp/ui-v3-palette/palette.json");
   const swatch = readFileSync(new URL("../assets-source/furnace-fire/palette/palette-80.png", import.meta.url));
   assert.equal(palette.metadata.swatchSha256, createHash("sha256").update(swatch).digest("hex"));
 });

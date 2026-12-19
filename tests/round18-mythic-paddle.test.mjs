@@ -151,12 +151,13 @@ test("mythic paddle uses the new fire-lava frame and dedicated animated flame ef
   const heartItem = CHEST_ITEMS.find((item) => item.id === "paddle-heart");
   assert.ok(heartItem?.description.includes("熔岩"));
   assert.equal(V05_RESOURCE_PATHS["v05.paddle.skin.undying-heart"], "v0.5/formal/b18/paddle-skin-undying-heart-128");
-  const framePath = path.join(ROOT, "game/assets/v05/core/A03/frames/frame_02_不熄炉心.png");
-  const png = fs.readFileSync(framePath);
+  assert.deepEqual(V05_SHEET_RECTS.A03[2], [512, 0, 256, 128], "A03 frame 02 rect");
+  const sheetPath = path.join(ROOT, "game/assets/v05/core/A03/sprite-sheet.png");
+  const png = fs.readFileSync(sheetPath);
   assert.equal(png.toString("ascii", 1, 4), "PNG");
-  assert.equal(png.readUInt32BE(16), 256);
+  assert.equal(png.readUInt32BE(16), 2048);
   assert.equal(png.readUInt32BE(20), 128);
-  assert.equal(png[25], 6, "RGBA frame expected");
+  assert.equal(png[25], 6, "RGBA sprite-sheet expected");
   for (const size of [32, 64, 128]) {
     const icon = fs.readFileSync(path.join(ROOT, `game/assets/v05/formal/b18/paddle-skin-undying-heart-${size}.png`));
     assert.equal(icon.toString("ascii", 1, 4), "PNG");
@@ -164,7 +165,7 @@ test("mythic paddle uses the new fire-lava frame and dedicated animated flame ef
     assert.equal(icon.readUInt32BE(20), size);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "game/assets/v05/asset-manifest.json"), "utf8"));
-  for (const rel of ["core/A03/frames/frame_02_不熄炉心.png", "formal/b18/paddle-skin-undying-heart-128.png"]) {
+  for (const rel of ["core/A03/sprite-sheet.png", "formal/b18/paddle-skin-undying-heart-128.png"]) {
     const entry = manifest.files.find((item) => item.path === rel);
     assert.ok(entry, "manifest entry " + rel);
     const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "game/assets/v05", rel))).digest("hex");

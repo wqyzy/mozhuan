@@ -353,8 +353,8 @@ const V05_FRAME_FILES: Record<string, string[]> = {
   B07: ["frame_00_超载暖光环.png"],
 };
 for (const group of Object.keys(V05_FRAME_FILES)) {
+  // 2026-12-19 清理：动画单帧 png 进包但不被 AssetCatalog 单独加载，逐帧 SpriteFrame 由 buildSheetFrames 从雪碧图切出。
   V05_PATHS["v05.sheet." + group] = "v0.5/core/" + group + "/sprite-sheet";
-  V05_FRAME_FILES[group].forEach((file, index) => { V05_PATHS["v05." + group + "." + index] = "v0.5/core/" + group + "/frames/" + file.replace(/\.png$/, ""); });
 }
 for (const [id, resourcePath] of Object.entries(V05_PATHS)) {
   if (!id.startsWith("v05.ware.") || id.endsWith(".medium") || !resourcePath.includes("/formal/")) continue;

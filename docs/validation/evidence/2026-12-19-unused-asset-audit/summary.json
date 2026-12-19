@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-12-19",
+  "scope": "当前 main 工作树 game/assets/scripts/data/asset-manifest.ts 的 V05_RESOURCE_PATHS 中由 AssetCatalog 启动加载的图片文件（跳过 v05.[AB]nn.n 动画单帧 id 与字体），与 2026-12-19 最新构建实跑取证对账",
+  "method": {
+    "runtimeEvidence": "docs/validation/evidence/2026-12-19-runtime-asset-trace/runtime-asset-trace-v2.json（2026-12-19 重建 web-mobile 调试包，390×844@2x 无头 Chrome + CDP 实跑；61 检查点、29 场战斗、57 张截图、0 报错；非物理真机）",
+    "build": {
+      "command": "CocosCreator.exe --project game --build \"platform=web-mobile;debug=true\"",
+      "indexModifiedAt": "2026-12-19T02:18:08.816Z",
+      "indexSha256": "1af4c88e4a5e65631dbac6077caa0e1fe2768041ede647b7bd5078061dedcfa3",
+      "v05ConfigSha256": "b188de338e5f567637688223dd9f9ef31ebacf34f55e9a7a961aecd0f39e29d8"
+    },
+    "registrationAudit": "当前 asset-manifest.ts / asset-bundles-*.ts 导出 + 游戏侧磁盘文件 + 代码字面/前缀引用扫描 + 运行时精灵探针",
+    "manualOverride": "实跑取样器对纹理 uuid 映射存在漏报：砖块/核心 5 张 skin-pack 贴图（brick-normal/eye/heavy/rebound-132、core-fireball-256）经代码路径、战斗 activeAssetIds 与运行时探针（0 加载失败）确认在用，已计入在用。",
+    "limits": [
+      "实跑环境为 390×844@2x 无头 Chrome 的 web-mobile 调试包，不是物理手机真机",
+      "自动路线未装备新挡板皮肤，A12 挡板帧未在战斗采样中出现（代码在装备新皮肤时使用）；P16 成功结算在 180 秒内未打完，结算后段仅作战斗采样",
+      "compliance: 未删除任何文件，清理需用户确认后按清单执行",
+      "取样器 frames 会把未激活节点的 spriteFrame setter 记为已绘制；fx-paddle-perfect 经 GrayboxView 第 1212/4884 行与运行探针确认节点始终 active=false，已人工纠正分类。"
+    ]
+  },
+  "totals": {
+    "registeredIds": 483,
+    "loadedNonFrameIds": 391,
+    "uniqueLoadedImageFiles": 372,
+    "loadedImageBytes": 7759415,
+    "observed12_19": {
+      "files": 153,
+      "bytes": 4280400
+    },
+    "unseen12_19": {
+      "files": 219,
+      "bytes": 3478015
+    }
+  },
+  "buckets": {
+    "cleanup-high": {
+      "label": "第一类：明确冗余，建议清理（高置信）",
+      "files": 116,
+      "bytes": 2052313
+    },
+    "cleanup-medium": {
+      "label": "第二类：很可能冗余，建议实跑复核后清理",
+      "files": 68,
+      "bytes": 1034663
+    },
+    "keep-state": {
+      "label": "第三类：暂不清理（状态资源/旧皮肤/未覆盖流程）",
+      "files": 34,
+      "bytes": 170768
+    },
+    "keep-new": {
+      "label": "第四类：12-15 后新增，保留",
+      "files": 1,
+      "bytes": 221271
+    }
+  },
+  "groups": [
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B02（旧面板）",
+      "files": 11,
+      "bytes": 1383843
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B01（旧场景卡横幅 880×280）",
+      "files": 5,
+      "bytes": 216578
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B06（HUD 条）",
+      "files": 10,
+      "bytes": 91135
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B14（旧选砖阵/新手提示图）",
+      "files": 6,
+      "bytes": 90145
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B12（战斗贴图）",
+      "files": 10,
+      "bytes": 60975
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "旧 v05.bg.battle 背景 d02",
+      "files": 1,
+      "bytes": 57571
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "素材批次 B03（旧按钮）",
+      "files": 10,
+      "bytes": 57402
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "v05 基础 UI / 九宫格（ui/c0* 与 ui/v3）",
+      "files": 46,
+      "bytes": 45504
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "用户 UI user-pilot 试装版",
+      "files": 8,
+      "bytes": 26420
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "其他 formal/ui 旧票券底图",
+      "files": 6,
+      "bytes": 11534
+    },
+    {
+      "bucket": "cleanup-high",
+      "group": "badges-b05 已停用的精品/神品爆闪星",
+      "files": 3,
+      "bytes": 11206
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B01 旧背景（4 张 720×1280）",
+      "files": 4,
+      "bytes": 701669
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "核心动画雪碧图（A01、A04–A11、B01–B07；A02/A03/A12 除外）",
+      "files": 16,
+      "bytes": 81133
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B13（粒子/特效）",
+      "files": 10,
+      "bytes": 72942
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B15（图鉴/皮肤）",
+      "files": 10,
+      "bytes": 64975
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B16（设置/标题/分享/通用）",
+      "files": 11,
+      "bytes": 52037
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B11 旧整组/拆分装备图标（item-*）",
+      "files": 6,
+      "bytes": 23442
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "badges-b05 旧状态/星组/名牌",
+      "files": 4,
+      "bytes": 13601
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B07 core-furnace",
+      "files": 1,
+      "bytes": 10280
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "icons-b04 日历/纪录/地图",
+      "files": 3,
+      "bytes": 9601
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B10 顾客丁九（未出现在当前 25 单）",
+      "files": 1,
+      "bytes": 5471
+    },
+    {
+      "bucket": "cleanup-medium",
+      "group": "素材批次 B09 ware-blank",
+      "files": 2,
+      "bytes": 4512
+    },
+    {
+      "bucket": "keep-state",
+      "group": "用户 UI user-full 按钮/票券状态图",
+      "files": 12,
+      "bytes": 37132
+    },
+    {
+      "bucket": "keep-state",
+      "group": "素材批次 B17 技能特效图 4 张",
+      "files": 4,
+      "bytes": 35714
+    },
+    {
+      "bucket": "keep-state",
+      "group": "素材批次 B14 横幅与结算底图",
+      "files": 4,
+      "bytes": 27550
+    },
+    {
+      "bucket": "keep-state",
+      "group": "素材批次 B18 旧挡板皮肤图标与战斗中特效（含未激活的 paddle-perfect）",
+      "files": 6,
+      "bytes": 29638
+    },
+    {
+      "bucket": "keep-state",
+      "group": "素材批次 B11 落物图标 drop-*",
+      "files": 4,
+      "bytes": 21054
+    },
+    {
+      "bucket": "keep-state",
+      "group": "核心动画 A03 旧挡板皮肤帧",
+      "files": 1,
+      "bytes": 10617
+    },
+    {
+      "bucket": "keep-state",
+      "group": "chests-b19 宝箱打开态",
+      "files": 3,
+      "bytes": 9063
+    },
+    {
+      "bucket": "keep-new",
+      "group": "A12 新挡板皮肤帧（装备新皮肤时使用，自动路线未装备）",
+      "files": 1,
+      "bytes": 221271
+    }
+  ],
+  "changesVs12_15": {
+    "newlyObserved": {
+      "files": 51,
+      "bytes": 2279680
+    },
+    "noLongerObserved": {
+      "files": 11,
+      "bytes": 122588
+    },
+    "notes": [
+      "12-19 实跑首次看见 51 张：其中 37 张是 12-15 后新增（标题/书法 2、skin-pack 球/挡板图标 20、skin-pack 砖块/核心 5（代码+探针确认）、茶吊 2、新炉具 4、ball-prism 1、新 B18 挡板 3），另 14 张为旧素材（旧 B17 球 6、旧 B18 挡板皮肤图标 4、B11 帮工卡 1、按下态按钮 1、老阚与织坊师傅头像 2）",
+      "12-15 曾出现但 12-19 未出现 10 张：选砖阵 3 张、新手提示 3 张（对应页面/表现已改）、旧整组装备图 2 张、护盾特效 1 张、旧票券选中态 1 张",
+      "修正：fx-paddle-perfect 在 12-19 取样中仅进入 frames（Sprite.spriteFrame setter）而从未进入 visible；经代码与运行时探针确认节点从未激活，已由“在用”改列入第三类保留（待修复缺陷），在用由 154 → 153。"
+    ]
+  },
+  "notLoadedCurrentBuild": {
+    "source": "2026-12-19 重建 web-mobile 调试包的 bundle 配置对账（v05/p0/resources/main）",
+    "bundleImageFiles": 1050,
+    "bundleImageBytes": 12350963,
+    "notLoadedTotals": {
+      "files": 678,
+      "bytes": 4591548
+    },
+    "breakdown": [
+      {
+        "group": "v05 仅进包未登记",
+        "files": 607,
+        "bytes": 3531977
+      },
+      {
+        "group": "旧 p0 回退包",
+        "files": 71,
+        "bytes": 1059571
+      },
+      {
+        "group": "动画单帧（2026-12-19 已清理，备份外置）",
+        "files": 0,
+        "bytes": 0
+      }
+    ],
+    "diskNotInBuild": 0,
+    "meaning": "进包但 AssetCatalog 启动不加载；已在交互式判断清单中单独成类供用户勾选，默认待定；清理可减包体但需同步测试/分包配置",
+    "cleanup20261219": {
+      "removedAnimationFrames": 92,
+      "removedAnimationFramesBytes": 334739,
+      "backup": "D:/ccproject/douyin-minigame-competition-backups/2026-12-19-asset-cleanup/v05-animation-frames-92.zip",
+      "paddleIconsRotated": 10,
+      "paddleIconsSizes": [
+        32,
+        64,
+        128
+      ],
+      "paddleIconsBackup": "D:/ccproject/douyin-minigame-competition-backups/2026-12-19-asset-cleanup/skin-pack-paddle-icons-original.zip"
+    }
+  }
+}

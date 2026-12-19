@@ -38,10 +38,10 @@ test("original ball and paddle skins are preserved alongside the new pack", () =
   assert.equal(V05_ANIMATION_FRAMES.A03.length, 8);
   assert.equal(V05_SHEET_RECTS.A03.length, 8);
   const oldLabels = ["余火纹", "流金", "不熄炉心", "听火", "玄铁", "余火纹挡板", "五彩流光", "回响"];
-  oldLabels.forEach((label, index) => {
-    const file = path.join(ROOT, "game/assets/v05/core/A03/frames", "frame_" + String(index).padStart(2, "0") + "_" + label + ".png");
-    assert.ok(fs.existsSync(file), file);
-  });
+  assert.equal(oldLabels.length, 8);
+  const oldSheet = pngHeader("game/assets/v05/core/A03/sprite-sheet.png");
+  assert.equal(oldSheet.w, 2048);
+  assert.equal(oldSheet.h, 128);
   for (const slug of ["bluestone", "ember", "gold", "starfire", "echo", "undying", "prism"]) {
     assert.equal(pngHeader(`game/assets/v05/formal/b17/ball-${slug}-128.png`).w, 128, slug);
   }
@@ -100,10 +100,7 @@ test("new paddle frames live in A12 and new looks equip independently from old s
   assert.equal(V05_ANIMATION_FRAMES.A12.length, 10);
   assert.equal(V05_SHEET_RECTS.A12.length, 10);
   const labels = ["粗木简石", "青铜兽纹", "瑞云朱漆", "玄铁天雷", "太极乾坤", "竹韵凡尘", "红铜炉火", "沧海流云", "麒麟瑞炎", "苍龙乾坤"];
-  labels.forEach((label, index) => {
-    const { w, h } = pngHeader(`game/assets/v05/core/A12/frames/frame_${String(index).padStart(2, "0")}_${label}.png`);
-    assert.equal(w, 256); assert.equal(h, 128);
-  });
+  assert.ok(V05_SHEET_RECTS.A12.every((rect) => rect[2] === 256 && rect[3] === 128), "A12 slice rects");
   const frames = JSON.parse(fs.readFileSync(path.join(ROOT, "game/assets/v05/core/A12/frames.json"), "utf8"));
   assert.equal(frames.frameCount, 10);
   assert.deepEqual(frames.variants.map((v) => v.label), labels);

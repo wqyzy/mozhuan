@@ -77,9 +77,8 @@ test("paddle skins use tiered battle looks and effects, lowest tier stays plain"
   assert.equal(V05_SHEET_RECTS.A03.length, 8);
   assert.equal(V05_ANIMATION_FRAMES.A12.length, 10);
   assert.equal(V05_SHEET_RECTS.A12.length, 10);
-  for (const file of ["frame_00_余火纹.png", "frame_01_流金.png", "frame_02_不熄炉心.png", "frame_03_听火.png", "frame_04_玄铁.png", "frame_05_余火纹挡板.png", "frame_06_五彩流光.png", "frame_07_回响.png"]) {
-    assert.ok(fs.existsSync(path.join(ROOT, "game/assets/v05/core/A03/frames", file)), file);
-  }
+  assert.ok(fs.existsSync(path.join(ROOT, "game/assets/v05/core/A03/sprite-sheet.png")), "A03 sprite-sheet");
+  assert.ok(fs.existsSync(path.join(ROOT, "game/assets/v05/core/A12/sprite-sheet.png")), "A12 sprite-sheet");
   for (const slug of ["paddle-wooden-tongs", "paddle-ember-rune", "paddle-fire-listener", "paddle-skin-ember-rune", "paddle-skin-gold", "paddle-skin-undying-heart", "paddle-chest-ember"]) {
     const file = path.join(ROOT, "game/assets/v05/formal/b18", slug + "-128.png");
     assert.ok(fs.existsSync(file), slug);

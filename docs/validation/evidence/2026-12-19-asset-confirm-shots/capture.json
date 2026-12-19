@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-19T02:44:52.638Z",
+  "shopScreen": "Shop",
+  "shopInfoTop": {
+    "screen": "Shop",
+    "maxOffset": 240,
+    "offset": 0,
+    "rows": 11
+  },
+  "scrollInfo": {
+    "offset": 240,
+    "maxOffset": 240
+  },
+  "perfect": null,
+  "battleShot": null,
+  "errors": [],
+  "paddleHitProbe": {
+    "hit": {
+      "step": 99,
+      "sec": 1.98,
+      "flash": 0.12666666666666668,
+      "active": false,
+      "screen": "Round",
+      "x": -198.0236610825917,
+      "y": -520
+    },
+    "shot": "03-battle-paddle-hit-flash.jpg",
+    "conclusion": "paddleFlash>0 时 paddlePerfectSprite.node.active 仍为 false（节点创建后从未激活），金色光环贴图不会显示"
+  }
+}
