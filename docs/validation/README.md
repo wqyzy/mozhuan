@@ -2,6 +2,8 @@
 
 所有“完成”必须有证据。证据可以是构建日志、测试输出、截图、录屏、真机记录或文档治理验收。
 
+- [2026-12-19 Web 正式版部署到 TRAE 站点（traesite.cn）验证](<2026-12-19-traesite-deploy-validation.md>)：因 GitHub Pages 国内访问很慢，使用 TRAE 部署能力将 Web 正式版（523 文件、含加载优化与加载提示、无测试入口/自动化）部署为公开站点 **<https://37qo0bbqp0e1jgzbvdr.traesite.cn/>**（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b26360bba015b9dc9b2922d`，31 秒完成，终态已成功、已上线，所有人可见）。上传体积：服务器包 7.38 KB / 250 MB，静态资源 11.28 MB / 1 GB。GitHub Pages 保留为备用，本地预览脚本保留。
+
 - [2026-12-19 抖音小游戏 0.1.7 打包上传（含启动加载优化）验证](<2026-12-19-douyin-0.1.7-upload-validation.md>)：同源加载优化同步进抖音正式内容包——Release 重建 18 秒（528 文件、主包 2,246,237 B、总包 11,717,235 B、主 JS SHA-256 `0778016D…3D1BB51A`），包内测试入口/自动化/警告标记全部清理通过；抖音开发者工具（windowId=3）重编译刷新后模拟器 console 资源警告由 174 条降为 **0 条**（仅 1 条引擎编译器提示）、`P0 assets ready; failures=0`，13 秒截图完整首页；全量 406/406、tsc 通过；上传测试通道 **版本 0.1.7**（25.9 秒、4 条非阻断警告），链接 <https://t.zijieimg.com/i4jJQk4r/>（实测跳转 `version=0.1.7`）；归档 `builds/v0.1.1/` 与 zip（9,082,049 B，SHA-256 `61f12bf4…f8341`）。仅测试通道上传，未提审/未上线/未真机复验。
 
 - [2026-12-19 启动加载优化与 Web 正式版 GitHub Pages 部署验证](<2026-12-19-web-loading-pages-validation.md>)：`AssetCatalog` 图片改直接加载 `/texture` 消除 174 条回退警告；Web `index.html` 加载提示改为监听 `P0 assets ready` 后淡出、慢网常驻提示。Web Release 构建（523 文件、11.84 MB）已裁剪自动化与测试入口，部署到 GitHub Pages **<https://wqyzy.github.io/mozhuan/>**（`gh-pages` 分支 `f833b3b`，Pages built/200）；全量 **406/406**、tsc/架构/UI 规格/Cocos 兼容通过；本地子路径验证 0 错/0 警告/首页正常（~7 秒）；线上文件一致但本次网络访问 GitHub Pages 极慢（180 秒未加载完，已改为常驻加载提示，约 5 秒截图确认显示“正在生火”）。归档 `builds/v0.1.1-web/` 与 zip（9,099,789 B，SHA-256 `6703666c…006e04`）。抖音端未重新打包上传（源码已含优化，需另传 0.1.7 同步）。

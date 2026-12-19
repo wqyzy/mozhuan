@@ -2847,3 +2847,9 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 抖音开发者工具（windowId=3，项目 `game/build/bytedance-mini-game`）重编译+刷新：5 秒 Webview 重建、9 秒启动页、13 秒完整首页截图（1.82MB）；console 共 7 条（info 4、verbose 2、warning 1=编译器 es6 转 es5 忽略 `cocos-js\cc.js`），**无 asset unavailable（优化前 174 条）、无 error/exception**；`[FurnaceFire] P0 assets ready; failures=0`。
 - 上传测试通道 **版本 0.1.7**（15:36:30→15:36:56，25.9 秒，4 条非阻断警告）：链接 <https://t.zijieimg.com/i4jJQk4r/>，实测 302 解析 `app_id=tt92ade4100cde33e202、name=魔砖、version=0.1.7、version_type=latest`、最终 200。归档 `builds/v0.1.1/`（530 文件）与 `builds/v0.1.1.zip`（9,082,049 B，SHA-256 `61f12bf4625317a0e3ecd153bdab8981bb5fce430f92fdb207951b38176f8341`）。
 - 边界：仅测试通道上传，未提审/未上线/未真机复验；IDE 编译+刷新整体约 13 秒（Webview 重建），真机首屏待测；R71 仍开放；证据 `docs/validation/2026-12-19-douyin-0.1.7-upload-validation.md`、`docs/validation/evidence/2026-12-19-douyin-0.1.7-upload/`、`builds/v0.1.1/manifest.json`。
+
+## 2026-12-19：电脑网页版改部署 TRAE 站点（替代 GitHub Pages 主入口）
+
+- 背景：用户反馈 GitHub Pages 网页加载很久，并指定使用 TRAE 站点（`*.traesite.cn`）。
+- 部署：使用 TRAE 内置部署 CLI，将 `game/build/web-mobile`（Web 正式版 523 文件、含加载优化与事件驱动加载提示、无测试入口/自动化）部署为公开站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b26360bba015b9dc9b2922d`，31 秒完成，终态已成功/已上线，所有人可见；服务器包 ZIP 7.38 KB / 250 MB，静态资源 11.28 MB / 1 GB）。GitHub Pages 保留备用；本地预览脚本 `scripts/启动电脑网页预览.cmd` 保留。
+- 边界：未在自动化环境中做公网测速，需用户打开新链接确认；首次加载仍需下载约 11.8 MB 资源，若仍慢可继续做首屏资源懒加载；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-traesite-deploy-validation.md`。

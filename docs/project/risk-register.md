@@ -154,3 +154,5 @@ tags: [risk, furnace-fire, baseline]
 > 2026-12-19（抖音 0.1.7 上传与加载优化验证）：
 > - **已同步**：抖音正式内容包 v0.1.1 已重建并上传测试通道 **0.1.7**（<https://t.zijieimg.com/i4jJQk4r/>，实测 `version=0.1.7`）；IDE 模拟器 console 资源警告 **174 → 0**（仅剩引擎编译器 1 条提示），`P0 assets ready; failures=0`，13 秒截图完整首页；0.1.6 旧链接不再对应最新包。归档 `builds/v0.1.1/` + `builds/v0.1.1.zip`（9,082,049 B，SHA-256 `61f12bf4625317a0e3ecd153bdab8981bb5fce430f92fdb207951b38176f8341`）。
 > - **仍开放**：本次仅测试通道上传，未提审/未上线/未做真机复验；IDE 编译+刷新整体约 13 秒（Webview 重建），真机冷启动时长待实测；R71 仍开放；平台备案/资质/隐私/素材授权/AI 标识待确认；GitHub Pages 国内访问可能较慢（建议另传国内静态托管/CDN）。见 `docs/validation/2026-12-19-douyin-0.1.7-upload-validation.md`。
+
+> 2026-12-19（Web 改部署 TRAE 站点）：**已缓解 GitHub Pages 国内访问慢**——Web 正式版已部署为 TRAE 公开站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，部署 ID `dep_6b26360bba015b9dc9b2922d`，终态已成功/online，所有人可见；服务器包 7.38 KB / 250 MB，静态资源 11.28 MB / 1 GB）。GitHub Pages 降为备用；本地一键预览脚本 `scripts/启动电脑网页预览.cmd`（127.0.0.1:8787）可用。**仍开放**：首次加载仍需下载约 11.8 MB/523 文件，如新站点仍慢可做首屏懒加载；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放；本次未在自动化中测速，需用户打开新链接确认。见 `docs/validation/2026-12-19-traesite-deploy-validation.md`。
