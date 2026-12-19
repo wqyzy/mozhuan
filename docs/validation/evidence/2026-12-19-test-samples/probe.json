@@ -1,0 +1,785 @@
+{
+  "generatedAt": "2026-12-19T06:10:57.614Z",
+  "viewport": {
+    "cssWidth": 390,
+    "cssHeight": 844,
+    "deviceScaleFactor": 2
+  },
+  "shots": {
+    "01-settings-test-button": "docs/validation/evidence/2026-12-19-test-samples/01-settings-test-button.png",
+    "02-codex-grid": "docs/validation/evidence/2026-12-19-test-samples/02-codex-grid.png",
+    "03-codex-detail-normal": "docs/validation/evidence/2026-12-19-test-samples/03-codex-detail-normal.png",
+    "04-codex-detail-fine": "docs/validation/evidence/2026-12-19-test-samples/04-codex-detail-fine.png",
+    "05-codex-detail-rare": "docs/validation/evidence/2026-12-19-test-samples/05-codex-detail-rare.png",
+    "06-codex-detail-epic": "docs/validation/evidence/2026-12-19-test-samples/06-codex-detail-epic.png",
+    "07-codex-detail-mythic": "docs/validation/evidence/2026-12-19-test-samples/07-codex-detail-mythic.png",
+    "08-codex-detail-unseen": "docs/validation/evidence/2026-12-19-test-samples/08-codex-detail-unseen.png",
+    "09-codex-sets": "docs/validation/evidence/2026-12-19-test-samples/09-codex-sets.png",
+    "10-chests-1-lantern-street": "docs/validation/evidence/2026-12-19-test-samples/10-chests-1-lantern-street.png",
+    "10-chests-2-ancient-temple": "docs/validation/evidence/2026-12-19-test-samples/10-chests-2-ancient-temple.png",
+    "10-chests-3-farmstead": "docs/validation/evidence/2026-12-19-test-samples/10-chests-3-farmstead.png",
+    "10-chests-4-embroidery-workshop": "docs/validation/evidence/2026-12-19-test-samples/10-chests-4-embroidery-workshop.png",
+    "10-chests-5-ferry-crossing": "docs/validation/evidence/2026-12-19-test-samples/10-chests-5-ferry-crossing.png"
+  },
+  "saveAfterUnlock": {
+    "seenArtifactIds": 20,
+    "unseenSample": false,
+    "codexEntries": 20,
+    "codexByTopRarity": {
+      "normal": 4,
+      "fine": 4,
+      "rare": 4,
+      "epic": 4,
+      "mythic": 4
+    },
+    "collectedVariants": 60,
+    "chestClaimKeys": [
+      "ancient-temple:250",
+      "embroidery-workshop:250",
+      "embroidery-workshop:350",
+      "embroidery-workshop:450",
+      "ferry-crossing:250",
+      "lantern-street:250",
+      "lantern-street:350"
+    ],
+    "chests": {
+      "lantern-street": {
+        "totalScore": 500,
+        "chests": [
+          {
+            "threshold": 250,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 350,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 450,
+            "unlocked": true,
+            "claimed": false
+          }
+        ]
+      },
+      "ancient-temple": {
+        "totalScore": 500,
+        "chests": [
+          {
+            "threshold": 250,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 350,
+            "unlocked": true,
+            "claimed": false
+          },
+          {
+            "threshold": 450,
+            "unlocked": true,
+            "claimed": false
+          }
+        ]
+      },
+      "farmstead": {
+        "totalScore": 500,
+        "chests": [
+          {
+            "threshold": 250,
+            "unlocked": true,
+            "claimed": false
+          },
+          {
+            "threshold": 350,
+            "unlocked": true,
+            "claimed": false
+          },
+          {
+            "threshold": 450,
+            "unlocked": true,
+            "claimed": false
+          }
+        ]
+      },
+      "embroidery-workshop": {
+        "totalScore": 500,
+        "chests": [
+          {
+            "threshold": 250,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 350,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 450,
+            "unlocked": true,
+            "claimed": true
+          }
+        ]
+      },
+      "ferry-crossing": {
+        "totalScore": 500,
+        "chests": [
+          {
+            "threshold": 250,
+            "unlocked": true,
+            "claimed": true
+          },
+          {
+            "threshold": 350,
+            "unlocked": true,
+            "claimed": false
+          },
+          {
+            "threshold": 450,
+            "unlocked": true,
+            "claimed": false
+          }
+        ]
+      }
+    },
+    "coins": 999999,
+    "fragments": 99999
+  },
+  "codexProbe": {
+    "total": 25,
+    "seen": 20,
+    "unseen": [
+      "carousel-lamp-rack",
+      "incense-burner",
+      "hoe",
+      "thread-scissors",
+      "tea-lift"
+    ],
+    "entries": [
+      {
+        "id": "manual-light-hook",
+        "name": "灯钩",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "normal",
+        "rarityKeys": [
+          "normal"
+        ],
+        "clears": 1,
+        "fails": 0
+      },
+      {
+        "id": "light-rack",
+        "name": "灯架",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "fine",
+        "rarityKeys": [
+          "normal",
+          "fine"
+        ],
+        "clears": 2,
+        "fails": 0
+      },
+      {
+        "id": "shade-holder",
+        "name": "灯罩托",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "rare",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare"
+        ],
+        "clears": 3,
+        "fails": 0
+      },
+      {
+        "id": "carry-lantern-ring",
+        "name": "提灯环",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "epic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic"
+        ],
+        "clears": 4,
+        "fails": 0
+      },
+      {
+        "id": "carousel-lamp-rack",
+        "name": "走马灯架",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0,
+        "fails": 0
+      },
+      {
+        "id": "bell-clapper",
+        "name": "钟舌",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "fine",
+        "rarityKeys": [
+          "normal",
+          "fine"
+        ],
+        "clears": 2,
+        "fails": 0
+      },
+      {
+        "id": "qing-striker",
+        "name": "磬槌",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "rare",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare"
+        ],
+        "clears": 3,
+        "fails": 0
+      },
+      {
+        "id": "incense-burner",
+        "name": "香炉",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0,
+        "fails": 0
+      },
+      {
+        "id": "buddhist-lamp-stand",
+        "name": "佛前灯台",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "epic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic"
+        ],
+        "clears": 4,
+        "fails": 0
+      },
+      {
+        "id": "small-bronze-bell",
+        "name": "小铜钟",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "normal",
+        "rarityKeys": [
+          "normal"
+        ],
+        "clears": 1,
+        "fails": 0
+      },
+      {
+        "id": "hoe",
+        "name": "锄头",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0,
+        "fails": 0
+      },
+      {
+        "id": "sickle",
+        "name": "镰刀",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "fine",
+        "rarityKeys": [
+          "normal",
+          "fine"
+        ],
+        "clears": 2,
+        "fails": 0
+      },
+      {
+        "id": "rake",
+        "name": "耙齿",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "rare",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare"
+        ],
+        "clears": 3,
+        "fails": 0
+      },
+      {
+        "id": "sluice-hook",
+        "name": "水闸钩",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "epic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic"
+        ],
+        "clears": 4,
+        "fails": 0
+      },
+      {
+        "id": "plowshare",
+        "name": "犁铧",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "mythic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic",
+          "mythic"
+        ],
+        "clears": 5,
+        "fails": 0
+      },
+      {
+        "id": "thread-scissors",
+        "name": "线剪",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0,
+        "fails": 0
+      },
+      {
+        "id": "flower-scissors",
+        "name": "花剪",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "fine",
+        "rarityKeys": [
+          "normal",
+          "fine"
+        ],
+        "clears": 2,
+        "fails": 0
+      },
+      {
+        "id": "hand-mirror",
+        "name": "手镜",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "normal",
+        "rarityKeys": [
+          "normal"
+        ],
+        "clears": 1,
+        "fails": 0
+      },
+      {
+        "id": "hairpin-ring",
+        "name": "簪环",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "rare",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare"
+        ],
+        "clears": 3,
+        "fails": 0
+      },
+      {
+        "id": "double-happiness-mirror",
+        "name": "合欢镜",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "epic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic"
+        ],
+        "clears": 4,
+        "fails": 0
+      },
+      {
+        "id": "tea-lift",
+        "name": "茶吊",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0,
+        "fails": 0
+      },
+      {
+        "id": "kettle-hook",
+        "name": "壶钩",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "mythic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic",
+          "mythic"
+        ],
+        "clears": 5,
+        "fails": 0
+      },
+      {
+        "id": "cable-ring",
+        "name": "缆环",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "normal",
+        "rarityKeys": [
+          "normal"
+        ],
+        "clears": 1,
+        "fails": 0
+      },
+      {
+        "id": "anchor-chain",
+        "name": "锚链",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "mythic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic",
+          "mythic"
+        ],
+        "clears": 5,
+        "fails": 0
+      },
+      {
+        "id": "anchor-hook",
+        "name": "锚钩",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "mythic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic",
+          "mythic"
+        ],
+        "clears": 5,
+        "fails": 0
+      }
+    ],
+    "sets": [
+      {
+        "id": "shangyuan-lamps",
+        "name": "上元灯器",
+        "unlocked": true,
+        "current": 3,
+        "target": 3
+      },
+      {
+        "id": "liujin",
+        "name": "流金器坯",
+        "unlocked": true,
+        "current": 5,
+        "target": 5
+      },
+      {
+        "id": "buxi",
+        "name": "不熄炉心",
+        "unlocked": true,
+        "current": 5,
+        "target": 5
+      }
+    ],
+    "summaryLabels": [
+      "已收集品级 60/125 · 25 件场景器物",
+      "套装奖励",
+      "未发现",
+      "未发现",
+      "未发现",
+      "未发现",
+      "未发现"
+    ]
+  },
+  "details": [
+    {
+      "rarity": "normal",
+      "artifactId": "manual-light-hook",
+      "file": "03-codex-detail-normal.png",
+      "entry": {
+        "id": "manual-light-hook",
+        "name": "灯钩",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "normal",
+        "rarityKeys": [
+          "normal"
+        ],
+        "clears": 1
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：普通"
+      ]
+    },
+    {
+      "rarity": "fine",
+      "artifactId": "light-rack",
+      "file": "04-codex-detail-fine.png",
+      "entry": {
+        "id": "light-rack",
+        "name": "灯架",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "fine",
+        "rarityKeys": [
+          "normal",
+          "fine"
+        ],
+        "clears": 2
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：精良"
+      ]
+    },
+    {
+      "rarity": "rare",
+      "artifactId": "shade-holder",
+      "file": "05-codex-detail-rare.png",
+      "entry": {
+        "id": "shade-holder",
+        "name": "灯罩托",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "rare",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare"
+        ],
+        "clears": 3
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：稀有"
+      ]
+    },
+    {
+      "rarity": "epic",
+      "artifactId": "carry-lantern-ring",
+      "file": "06-codex-detail-epic.png",
+      "entry": {
+        "id": "carry-lantern-ring",
+        "name": "提灯环",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "epic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic"
+        ],
+        "clears": 4
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：史诗"
+      ]
+    },
+    {
+      "rarity": "mythic",
+      "artifactId": "plowshare",
+      "file": "07-codex-detail-mythic.png",
+      "entry": {
+        "id": "plowshare",
+        "name": "犁铧",
+        "seen": true,
+        "collected": true,
+        "highestRarity": "mythic",
+        "rarityKeys": [
+          "normal",
+          "fine",
+          "rare",
+          "epic",
+          "mythic"
+        ],
+        "clears": 5
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：神话"
+      ]
+    },
+    {
+      "rarity": "unseen",
+      "artifactId": "hoe",
+      "file": "08-codex-detail-unseen.png",
+      "entry": {
+        "id": "hoe",
+        "name": "锄头",
+        "seen": false,
+        "collected": false,
+        "highestRarity": null,
+        "rarityKeys": [],
+        "clears": 0
+      },
+      "statusLabels": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "尚未发现 · 暂无收集记录",
+        "最高稀有度：暂无"
+      ]
+    }
+  ],
+  "chestScreens": [
+    {
+      "file": "10-chests-1-lantern-street.png",
+      "sceneId": "lantern-street",
+      "totalScore": 500,
+      "completedCount": 5,
+      "orders": 5,
+      "chests": [
+        {
+          "threshold": 250,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 350,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 450,
+          "unlocked": true,
+          "claimed": false
+        }
+      ]
+    },
+    {
+      "file": "10-chests-2-ancient-temple.png",
+      "sceneId": "ancient-temple",
+      "totalScore": 500,
+      "completedCount": 5,
+      "orders": 5,
+      "chests": [
+        {
+          "threshold": 250,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 350,
+          "unlocked": true,
+          "claimed": false
+        },
+        {
+          "threshold": 450,
+          "unlocked": true,
+          "claimed": false
+        }
+      ]
+    },
+    {
+      "file": "10-chests-3-farmstead.png",
+      "sceneId": "farmstead",
+      "totalScore": 500,
+      "completedCount": 5,
+      "orders": 5,
+      "chests": [
+        {
+          "threshold": 250,
+          "unlocked": true,
+          "claimed": false
+        },
+        {
+          "threshold": 350,
+          "unlocked": true,
+          "claimed": false
+        },
+        {
+          "threshold": 450,
+          "unlocked": true,
+          "claimed": false
+        }
+      ]
+    },
+    {
+      "file": "10-chests-4-embroidery-workshop.png",
+      "sceneId": "embroidery-workshop",
+      "totalScore": 500,
+      "completedCount": 5,
+      "orders": 5,
+      "chests": [
+        {
+          "threshold": 250,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 350,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 450,
+          "unlocked": true,
+          "claimed": true
+        }
+      ]
+    },
+    {
+      "file": "10-chests-5-ferry-crossing.png",
+      "sceneId": "ferry-crossing",
+      "totalScore": 500,
+      "completedCount": 5,
+      "orders": 5,
+      "chests": [
+        {
+          "threshold": 250,
+          "unlocked": true,
+          "claimed": true
+        },
+        {
+          "threshold": 350,
+          "unlocked": true,
+          "claimed": false
+        },
+        {
+          "threshold": 450,
+          "unlocked": true,
+          "claimed": false
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

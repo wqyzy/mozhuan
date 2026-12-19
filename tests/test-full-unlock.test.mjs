@@ -8,6 +8,7 @@ import {
   TUTORIAL_HINT_IDS,
   applyTestFullUnlock,
   createInitialSaveData,
+  getUnlockedSetIds,
   isPaddleLookUnlocked,
   isSceneOrderUnlocked,
   isSceneUnlocked,
@@ -45,10 +46,37 @@ test("test full unlock grants every scene, order, skin and tool on top of an exi
   for (const lookId of PADDLE_LOOK_IDS) assert.equal(isPaddleLookUnlocked(unlocked, lookId), true, lookId);
   assert.equal(unlocked.introSeen, true);
   assert.deepEqual([...unlocked.tutorialHintsSeen].sort(), [...TUTORIAL_HINT_IDS].sort());
-  assert.equal(unlocked.seenArtifactIds.length, 25, "all 25 artifacts are marked as seen");
+  // 2026-12-19 用户要求：图鉴要覆盖普通~神话五档并留出未发现空格；宝箱要有未打开状态。
+  assert.equal(unlocked.seenArtifactIds.length, 20, "20 artifacts are marked as seen");
+  const topByRarity = { normal: 0, fine: 0, rare: 0, epic: 0, mythic: 0 };
+  let collectedVariants = 0;
+  for (const progress of Object.values(unlocked.codex)) {
+    assert.ok(progress.highestRarity, "every seen artifact records its highest rarity");
+    topByRarity[progress.highestRarity] += 1;
+    collectedVariants += Object.keys(progress.rarities).length;
+  }
+  assert.deepEqual(topByRarity, { normal: 4, fine: 4, rare: 4, epic: 4, mythic: 4 }, "all five rarities are represented");
+  assert.equal(collectedVariants, 60, "sample codex collects 60 of 125 rarity slots");
+  const unseenArtifactIds = ["carousel-lamp-rack", "incense-burner", "hoe", "thread-scissors", "tea-lift"];
+  for (const artifactId of unseenArtifactIds) {
+    assert.equal(unlocked.seenArtifactIds.includes(artifactId), false, artifactId + " stays unseen");
+    assert.equal(unlocked.codex[artifactId], undefined, artifactId + " has no codex progress");
+  }
+  assert.deepEqual([...getUnlockedSetIds(unlocked.codex, unlocked.sceneProgress)].sort(), [...SET_IDS].sort(), "all three sets remain unlocked with the sample codex");
+  // 宝箱样本：7 只已打开、8 只未打开；绣坊全已开、农庄全未开、其余场景混合。
+  assert.equal(Object.keys(unlocked.chestClaims).length, 7, "7 sample chests are opened");
+  for (const key of ["lantern-street:250", "lantern-street:350", "ancient-temple:250", "embroidery-workshop:250", "embroidery-workshop:350", "embroidery-workshop:450", "ferry-crossing:250"]) {
+    assert.ok(unlocked.chestClaims[key], key + " is opened in the sample");
+  }
+  for (const key of ["lantern-street:450", "ancient-temple:350", "ancient-temple:450", "farmstead:250", "farmstead:350", "farmstead:450", "ferry-crossing:350", "ferry-crossing:450"]) {
+    assert.equal(unlocked.chestClaims[key], undefined, key + " stays unopened");
+  }
   assert.equal(unlocked.campaign.chapterCompleted, true);
   assert.equal(unlocked.sceneProgress.completed, true);
-  assert.equal(applyTestFullUnlock(unlocked).diagnostics, undefined, "unlock stays valid when applied twice");
+  const twice = applyTestFullUnlock(unlocked);
+  assert.equal(twice.diagnostics, undefined, "unlock stays valid when applied twice");
+  assert.equal(Object.keys(twice.chestClaims).length, 7, "sample chest state stays stable after re-applying");
+  assert.equal(twice.seenArtifactIds.length, 20, "sample codex stays stable after re-applying");
 });
 
 test("settings page wires the test unlock button through command and runtime", () => {

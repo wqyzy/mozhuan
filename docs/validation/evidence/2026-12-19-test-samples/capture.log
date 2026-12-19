@@ -1,0 +1,118 @@
+﻿{
+  "shots": 14,
+  "saveAfterUnlock": {
+    "seen": 20,
+    "codexEntries": 20,
+    "byRarity": {
+      "normal": 4,
+      "fine": 4,
+      "rare": 4,
+      "epic": 4,
+      "mythic": 4
+    },
+    "variants": 60,
+    "claims": 7,
+    "chests": {
+      "lantern-street": "open/open/closed",
+      "ancient-temple": "open/closed/closed",
+      "farmstead": "closed/closed/closed",
+      "embroidery-workshop": "open/open/open",
+      "ferry-crossing": "open/closed/closed"
+    }
+  },
+  "codex": {
+    "total": 25,
+    "seen": 20,
+    "unseen": [
+      "carousel-lamp-rack",
+      "incense-burner",
+      "hoe",
+      "thread-scissors",
+      "tea-lift"
+    ],
+    "sets": [
+      "shangyuan-lamps:true",
+      "liujin:true",
+      "buxi:true"
+    ],
+    "summaryLabels": [
+      "已收集品级 60/125 · 25 件场景器物",
+      "套装奖励",
+      "未发现",
+      "未发现",
+      "未发现",
+      "未发现",
+      "未发现"
+    ]
+  },
+  "details": [
+    {
+      "rarity": "normal",
+      "id": "manual-light-hook",
+      "seen": true,
+      "top": "normal",
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：普通"
+      ]
+    },
+    {
+      "rarity": "fine",
+      "id": "light-rack",
+      "seen": true,
+      "top": "fine",
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：精良"
+      ]
+    },
+    {
+      "rarity": "rare",
+      "id": "shade-holder",
+      "seen": true,
+      "top": "rare",
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：稀有"
+      ]
+    },
+    {
+      "rarity": "epic",
+      "id": "carry-lantern-ring",
+      "seen": true,
+      "top": "epic",
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：史诗"
+      ]
+    },
+    {
+      "rarity": "mythic",
+      "id": "plowshare",
+      "seen": true,
+      "top": "mythic",
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "已收集 · 成功交付过",
+        "最高稀有度：神话"
+      ]
+    },
+    {
+      "rarity": "unseen",
+      "id": "hoe",
+      "seen": false,
+      "top": null,
+      "status": [
+        "已收集品级 60/125 · 25 件场景器物",
+        "尚未发现 · 暂无收集记录",
+        "最高稀有度：暂无"
+      ]
+    }
+  ],
+  "consoleErrors": 0,
+  "exceptions": 0
+}

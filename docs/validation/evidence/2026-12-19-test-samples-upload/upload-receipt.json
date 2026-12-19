@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "appid": "tt92ade4100cde33e202",
+  "projectName": "魔砖",
+  "projectType": "microgame",
+  "appVersion": "0.1.4",
+  "channel": "默认测试通道（CLI 未传 --channel）",
+  "link": "https://t.zijieimg.com/i42oS9pV/",
+  "uploadStartedAt": "2026-12-19T14:12:17+08:00",
+  "uploadedAt": "2026-12-19T14:12:46+08:00",
+  "durationSeconds": 28.6,
+  "precheck": "passed（仅 4 条警告：内购、添加到桌面、订阅消息、插屏/激励广告；无阻断项）",
+  "client": "官方 CLI 本地副本 _temp/publish/douyinide-upload-600s.js：上传请求客户端超时 600 秒；安装目录原文件未改",
+  "officialCliSha256": "149e890a66ab9d5ea297b6c0f7d08e57498f0cd018189419243519ca636af20e",
+  "localCopySha256": "21672f6fb0307959ad1a9b2a46bf435e6a8c9c9708d3689291b98cc0a3d7af3c",
+  "buildRoot": "D:/ccproject/douyin-minigame-competition/game/build/bytedance-mini-game",
+  "releaseFileCount": 528,
+  "releaseMainBytes": 2248715,
+  "releaseTotalBytes": 11719713,
+  "releaseMainSha256": "eb6210191ded015de85df8245df1086406d41668cff3f15b29bd43abe991cdcc",
+  "archiveDir": "builds/v0.1.0-rc.41-test-samples/",
+  "archiveZip": "builds/v0.1.0-rc.41-test-samples.zip",
+  "archiveZipBytes": 9083038,
+  "archiveZipSha256": "aff4785375d6ddc57ae251a9e6789c54293af495ad1178e188bab61d0f782ea8",
+  "logs": [
+    "docs/validation/evidence/2026-12-19-test-samples-upload/upload-attempt1.log"
+  ],
+  "linkCheck": "2026-12-19 实测短链 302 跳转 developer.toutiao.com/redirect，解析 app_id=tt92ade4100cde33e202、name=魔砖、version=0.1.4、version_type=latest；最终 200 OK",
+  "testSamples": "图鉴 20/25 已发现（普通~神话最高品级各 4 件，60/125 品级）且有 5 件未发现；宝箱 7 只已打开、8 只未打开（绣坊全开、农庄全未开、其余混合）",
+  "boundary": "已上传到抖音测试通道，不等于正式提交审核、审核通过或公开上线；设置页测试解锁按钮仍随包保留（R74），正式提审/上线前须移除。"
+}

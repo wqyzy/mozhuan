@@ -1912,7 +1912,9 @@ export function purchaseTool(save: SaveData, toolId: string, price: number): Sav
 }
 
 /**
- * 2026-12-19 测试用全解锁：把全部场景、订单、宝箱皮肤、套装外观、炉具、图鉴与资源并入当前存档。
+ * 2026-12-19 测试用全解锁：把全部场景、订单、宝箱皮肤、套装外观、炉具与资源并入当前存档；
+ * 图鉴与宝箱按“测试样本”生成：已发现 20 件器物覆盖普通/精良/稀有/史诗/神话五档最高品级，
+ * 另留 5 件未发现（未解锁）图鉴；场景宝箱保留 7 只已打开与 8 只未打开供界面验收。
  * 仅由设置页的“测试：解锁全部内容”按钮触发；不改动正式流程的解锁规则。
  */
 export function applyTestFullUnlock(save: SaveData): SaveData {
@@ -1938,20 +1940,45 @@ export function applyTestFullUnlock(save: SaveData): SaveData {
   next.inventory = inventory;
   next.unlockedSetIds = [...SET_IDS];
   if (!next.bonds.includes("shangyuan-lamps")) next.bonds = [...next.bonds, "shangyuan-lamps"];
-  const codex: Record<string, CodexProgress> = { ...next.codex };
-  const uniqueArtifactIds = Array.from(new Set(ALL_CODEX_ARTIFACT_IDS));
-  for (const artifactId of uniqueArtifactIds) {
-    const rarities: Record<OrderRarity, CodexRarityProgress> = {
-      normal: { clears: 1, fails: 0, firstClearAt: now },
-      fine: { clears: 1, fails: 0, firstClearAt: now },
-      rare: { clears: 1, fails: 0, firstClearAt: now },
-      epic: { clears: 1, fails: 0, firstClearAt: now },
-      mythic: { clears: 1, fails: 0, firstClearAt: now },
-    };
-    defineOwn(codex, artifactId, { clears: ORDER_RARITIES.length, fails: 0, highestRarity: "mythic", firstClearAt: now, rarities });
+  // 图鉴样本：五档最高品级各 4 件（品级由普通累积到最高档），剩余 5 件保持未发现；每次覆盖为确定样本。
+  const codexTopRarity: ReadonlyArray<readonly [OrderRarity, ReadonlyArray<ArtifactId>]> = [
+    ["normal", ["manual-light-hook", "small-bronze-bell", "hand-mirror", "cable-ring"]],
+    ["fine", ["light-rack", "bell-clapper", "sickle", "flower-scissors"]],
+    ["rare", ["shade-holder", "qing-striker", "rake", "hairpin-ring"]],
+    ["epic", ["carry-lantern-ring", "buddhist-lamp-stand", "sluice-hook", "double-happiness-mirror"]],
+    ["mythic", ["plowshare", "kettle-hook", "anchor-chain", "anchor-hook"]],
+  ];
+  const codex: Record<string, CodexProgress> = {};
+  const seenArtifactIds: ArtifactId[] = [];
+  for (const [topRarity, artifactIds] of codexTopRarity) {
+    const topIndex = ORDER_RARITIES.indexOf(topRarity);
+    for (const artifactId of artifactIds) {
+      const rarities: Partial<Record<OrderRarity, CodexRarityProgress>> = {};
+      for (let index = 0; index <= topIndex; index++) {
+        defineOwn(rarities as Record<string, CodexRarityProgress>, ORDER_RARITIES[index], { clears: 1, fails: 0, firstClearAt: now });
+      }
+      defineOwn(codex, artifactId, { clears: topIndex + 1, fails: 0, highestRarity: topRarity, firstClearAt: now, rarities });
+      seenArtifactIds.push(artifactId);
+    }
   }
   next.codex = codex;
-  next.seenArtifactIds = [...uniqueArtifactIds];
+  next.seenArtifactIds = seenArtifactIds;
+  // 宝箱样本：订单均 100 分 → 每场景总分 500，三档宝箱都解锁；固定 7 只已打开、8 只未打开。
+  // 灯市街 250/350 已开（450 未开）；古寺 250 已开（350/450 未开）；农庄全未开；绣坊全已开；渡口 250 已开（350/450 未开）。
+  const chestClaims: Record<string, ChestClaim> = {};
+  const sampleClaims: ReadonlyArray<readonly [string, number, string, OrderRarity]> = [
+    ["lantern-street", 250, "paddle-rough-stone", "normal"],
+    ["lantern-street", 350, "ball-bronze-jade", "fine"],
+    ["ancient-temple", 250, "ball-clean-stone", "normal"],
+    ["embroidery-workshop", 250, "ball-bronze-jade", "fine"],
+    ["embroidery-workshop", 350, "ball-rough-stone", "normal"],
+    ["embroidery-workshop", 450, "ball-iron-starfire", "epic"],
+    ["ferry-crossing", 250, "paddle-rough-stone", "normal"],
+  ];
+  for (const [sceneId, threshold, itemId, rarity] of sampleClaims) {
+    defineOwn(chestClaims, chestClaimKey(sceneId, threshold), { sceneId, threshold, itemId, rarity, claimedAt: now });
+  }
+  next.chestClaims = chestClaims;
   next.campaign = { currentOrderIndex: P0_ORDER_IDS.length - 1, clearedOrderIds: [...P0_ORDER_IDS], chapterCompleted: true };
   next.introSeen = true;
   next.tutorialHintsSeen = [...TUTORIAL_HINT_IDS];
