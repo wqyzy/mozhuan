@@ -19,10 +19,19 @@ function methodSource(name) {
   return viewSource.slice(start, end + 4);
 }
 
-test("2026-12-19 ball trails are restricted to epic and mythic skins", () => {
-  const helper = methodSource("ballSkinHasTrail");
-  assert.match(helper, /const item = getChestItem\(itemId\);/);
-  assert.match(helper, /chestQualityRank\(item\.rarity\) >= chestQualityRank\("epic"\)/);
+test("2026-12-19 ball skin aura and trail follow rarity tiers", () => {
+  const rank = methodSource("ballSkinQualityRank");
+  assert.match(rank, /const item = getChestItem\(itemId\);/);
+  assert.match(rank, /chestQualityRank\(item\.rarity\)/);
+  const aura = methodSource("ballSkinHasAura");
+  assert.match(aura, /this\.ballSkinQualityRank\(itemId\) >= chestQualityRank\("rare"\)/);
+  const trail = methodSource("ballSkinHasTrail");
+  assert.match(trail, /this\.ballSkinQualityRank\(itemId\) >= chestQualityRank\("epic"\)/);
+  // 普通/精良无光晕：drawBallSkinAura 在光晕绘制前按 ballSkinHasAura 拦截；白热提示环保留。
+  const drawAura = methodSource("drawBallSkinAura");
+  assert.match(drawAura, /if \(!effect\) return;/);
+  assert.match(drawAura, /if \(!this\.ballSkinHasAura\(this\.currentBallItemId\)\) \{/);
+  assert.match(drawAura, /if \(hot\) \{/);
   const update = methodSource("updateTrails");
   assert.match(update, /const baseLength = effect && this\.ballSkinHasTrail\(this\.currentBallItemId\) \? effect\.length : 0;/);
   assert.doesNotMatch(update, /const baseLength = effect\?\.length \?\? 0;/, "lower rarity skins must not build trail points");
@@ -35,20 +44,26 @@ test("2026-12-19 ball trails are restricted to epic and mythic skins", () => {
   assert.match(getChestItem("ball-prism").description, /拖尾/);
 });
 
-test("ball skin rarity split: 9 lower-rarity skins without trail, 8 epic+ skins keeping trail", () => {
+test("ball skin rarity tiers: normal/fine no aura or trail, rare aura only, epic+ aura and trail", () => {
   const balls = CHEST_ITEMS.filter((item) => item.slot === "ball");
+  const rareRank = chestQualityRank("rare");
   const epicRank = chestQualityRank("epic");
-  const noTrail = balls.filter((item) => chestQualityRank(item.rarity) < epicRank).map((item) => item.id).sort();
-  const keepTrail = balls.filter((item) => chestQualityRank(item.rarity) >= epicRank).map((item) => item.id).sort();
-  assert.deepEqual(noTrail, [
-    "ball-bamboo-dust", "ball-bronze-jade", "ball-cinnabar-cloud", "ball-clean-stone", "ball-copper-furnace",
-    "ball-liquid-gold", "ball-rough-stone", "ball-sea-cloud", "ball-warm-copper",
+  const noAuraNoTrail = balls.filter((item) => chestQualityRank(item.rarity) < rareRank).map((item) => item.id).sort();
+  const auraOnly = balls.filter((item) => chestQualityRank(item.rarity) >= rareRank && chestQualityRank(item.rarity) < epicRank).map((item) => item.id).sort();
+  const auraAndTrail = balls.filter((item) => chestQualityRank(item.rarity) >= epicRank).map((item) => item.id).sort();
+  assert.equal(balls.length, 17);
+  assert.deepEqual(noAuraNoTrail, [
+    "ball-bamboo-dust", "ball-bronze-jade", "ball-clean-stone", "ball-copper-furnace", "ball-rough-stone", "ball-warm-copper",
   ]);
-  assert.deepEqual(keepTrail, [
+  assert.deepEqual(auraOnly, ["ball-cinnabar-cloud", "ball-liquid-gold", "ball-sea-cloud"]);
+  assert.deepEqual(auraAndTrail, [
     "ball-azure-dragon", "ball-chaos-taiji", "ball-echo", "ball-iron-starfire",
     "ball-prism", "ball-qilin-flame", "ball-starfire", "ball-undying",
   ]);
   for (const item of balls) {
     assert.ok(viewSource.includes(`"${item.id}": { glowColor: new Color(`), "glow config missing: " + item.id);
+    const rarityRank = chestQualityRank(item.rarity);
+    assert.equal(rarityRank >= rareRank, !noAuraNoTrail.includes(item.id), item.id + " aura rule");
+    assert.equal(rarityRank >= epicRank, auraAndTrail.includes(item.id), item.id + " trail rule");
   }
 });

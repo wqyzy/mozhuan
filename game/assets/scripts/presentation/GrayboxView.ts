@@ -5197,6 +5197,20 @@ export class GrayboxView {
   private drawBallSkinAura(ball: GrayboxRenderBall, effect: BallSkinEffect | undefined, ring: Color, hot: boolean): void {
     if (!effect) return;
     const g = this.graphics;
+    // 2026-12-19 用户统一规定：普通/精良球皮肤无光晕、无拖尾；稀有有光晕无拖尾；史诗及以上有光晕有拖尾。
+    // 白热超载的白热提示环属于战斗状态反馈、不是球皮光晕，普通/精良在白热时仍保留。
+    if (!this.ballSkinHasAura(this.currentBallItemId)) {
+      if (hot) {
+        g.fillColor = new Color(255, 246, 214, 80);
+        g.circle(ball.x, ball.y, COMBAT_BALL_VISUAL_RADIUS + 7);
+        g.fill();
+        g.strokeColor = new Color(255, 248, 224, 235);
+        g.lineWidth = 2.6;
+        g.circle(ball.x, ball.y, COMBAT_BALL_VISUAL_RADIUS + 4);
+        g.stroke();
+      }
+      return;
+    }
     const t = this.visualTime;
     const idPhase = (Number(ball.id) || 0) * 1.37;
     const pulse = 0.5 + 0.5 * Math.sin(t * 4.2 + idPhase);
@@ -5526,11 +5540,21 @@ export class GrayboxView {
     }
   }
 
-  /** 2026-12-19 用户要求：史诗以下品质的球皮肤不带拖尾，只有史诗（epic）与神话（mythic）保留。 */
-  private ballSkinHasTrail(itemId: string | null): boolean {
-    if (!itemId) return false;
+  /** 2026-12-19 用户统一规定：球皮肤按品质分档——普通/精良无光晕无拖尾；稀有有光晕无拖尾；史诗及以上有光晕有拖尾。 */
+  private ballSkinQualityRank(itemId: string | null): number {
+    if (!itemId) return -1;
     const item = getChestItem(itemId);
-    return item !== undefined && chestQualityRank(item.rarity) >= chestQualityRank("epic");
+    return item !== undefined ? chestQualityRank(item.rarity) : -1;
+  }
+
+  /** 稀有及以上品质的球皮肤才绘制光晕与环绕粒子。 */
+  private ballSkinHasAura(itemId: string | null): boolean {
+    return this.ballSkinQualityRank(itemId) >= chestQualityRank("rare");
+  }
+
+  /** 史诗及以上品质的球皮肤才生成与绘制拖尾。 */
+  private ballSkinHasTrail(itemId: string | null): boolean {
+    return this.ballSkinQualityRank(itemId) >= chestQualityRank("epic");
   }
 
   private updateTrails(balls: GrayboxRenderBall[]): void {

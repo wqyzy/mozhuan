@@ -1,0 +1,160 @@
+﻿{
+  "shots": 17,
+  "records": [
+    {
+      "name": "01-normal-ball-clean-stone",
+      "rarity": "normal",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "02-fine-ball-warm-copper",
+      "rarity": "fine",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "03-rare-ball-liquid-gold",
+      "rarity": "rare",
+      "expectAura": true,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "04-epic-ball-starfire",
+      "rarity": "epic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 14,
+      "pass": true
+    },
+    {
+      "name": "05-epic-ball-echo",
+      "rarity": "epic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 11,
+      "pass": true
+    },
+    {
+      "name": "06-mythic-ball-undying",
+      "rarity": "mythic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 16,
+      "pass": true
+    },
+    {
+      "name": "07-epic-ball-prism",
+      "rarity": "epic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 16,
+      "pass": true
+    },
+    {
+      "name": "08-normal-ball-rough-stone",
+      "rarity": "normal",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "09-fine-ball-bronze-jade",
+      "rarity": "fine",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "10-rare-ball-cinnabar-cloud",
+      "rarity": "rare",
+      "expectAura": true,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "11-epic-ball-iron-starfire",
+      "rarity": "epic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 18,
+      "pass": true
+    },
+    {
+      "name": "12-mythic-ball-chaos-taiji",
+      "rarity": "mythic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 17,
+      "pass": true
+    },
+    {
+      "name": "13-normal-ball-bamboo-dust",
+      "rarity": "normal",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "14-fine-ball-copper-furnace",
+      "rarity": "fine",
+      "expectAura": false,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "15-rare-ball-sea-cloud",
+      "rarity": "rare",
+      "expectAura": true,
+      "expectTrail": false,
+      "trailCount": 0,
+      "trailPoints": 0,
+      "pass": true
+    },
+    {
+      "name": "16-epic-ball-qilin-flame",
+      "rarity": "epic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 16,
+      "pass": true
+    },
+    {
+      "name": "17-mythic-ball-azure-dragon",
+      "rarity": "mythic",
+      "expectAura": true,
+      "expectTrail": true,
+      "trailCount": 1,
+      "trailPoints": 18,
+      "pass": true
+    }
+  ],
+  "consoleErrors": 0,
+  "exceptions": 0
+}
