@@ -1,0 +1,8 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "execute js JSON.stringify({ automation: typeof globalThis.__furnaceFireAutomation__, tt: typeof tt, cc: typeof cc, w: typeof window, doc: typeof document, keys: Object.keys(globalThis).filter(k => k.toLowerCase().includes('furnace') || k.toLowerCase().includes('automation') || k === 'cc' || k === 'tt' || k === 'game' || k === 'canvas')}) success",
+    "returnValue": "{\"automation\":\"undefined\",\"tt\":\"object\",\"cc\":\"undefined\",\"w\":\"object\",\"doc\":\"object\",\"keys\":[\"tt\"]}"
+  }
+}

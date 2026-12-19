@@ -1,0 +1,9 @@
+﻿{
+  "ok": true,
+  "result": {
+    "success": true,
+    "content": "tap 事件成功触发，坐标为： (28, 88)",
+    "x": 28,
+    "y": 88
+  }
+}

@@ -90,6 +90,7 @@
 
 - submission-checklist.md：比赛提交清单
 - douyin-preview-upload-sop.md：MVP 预览与测试通道上传的选用标准、预检、超时处理和回执门禁
+- [创作小赛投稿材料](operations/创作小赛投稿材料/README.md)：活动一「TRAE × 抖音小游戏创作小赛」投稿素材文件夹（TRAE 实践过程说明、官方插件使用记录证明、插件证据副本；玩法截图与录屏待用户放入）
 
 ## templates
 

@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "appid": "tt92ade4100cde33e202",
+  "projectName": "魔砖",
+  "projectType": "microgame",
+  "appVersion": "0.1.0",
+  "channel": "默认测试通道（CLI 未传 --channel）",
+  "link": "https://t.zijieimg.com/i4Y7ePaf/",
+  "uploadStartedAt": "2026-12-16T10:45:09+08:00",
+  "uploadedAt": "2026-12-16T10:46:47+08:00",
+  "durationSeconds": 98.1,
+  "precheck": "passed",
+  "client": "抖音开发者工具官方 CLI 的本地副本：仅将上传请求的客户端超时从 30 秒延长至 600 秒，安装目录原文件未改",
+  "releaseMainSha256": "d48b74f71e1233caa294926ff76f21632e3d23248b4b9f95db1c357498ee65b2",
+  "archiveZip": "builds/v0.1.0-rc.35-sidebar-publish.zip",
+  "archiveZipSha256": "BEF5ED8FA8E68D927E1CB54ACDFD188D2EB76E6D6BF0892D4FCA16C7266E18A0",
+  "logs": [
+    "logs/upload-attempt1.log",
+    "logs/upload-attempt2.log",
+    "logs/upload-attempt3.log",
+    "logs/upload-attempt4.log"
+  ],
+  "boundary": "已上传到抖音测试通道，不等于正式提交审核或公开上线。"
+}

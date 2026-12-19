@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-19T07:00:57.029Z",
+  "mouseClickOpensSettings": true,
+  "mouseClickBackReturns": true,
+  "paddleBefore": {
+    "paddleX": 0,
+    "state": "RoundStart"
+  },
+  "paddleAfter": {
+    "paddleX": -177.2307692307692,
+    "state": "Playing"
+  },
+  "dragStartCss": {
+    "x": 195,
+    "y": 703.6666666666666
+  },
+  "dragDeltaCss": -80,
+  "mouseDragMovesPaddle": true,
+  "consoleErrors": [],
+  "exceptions": [],
+  "pass": true
+}

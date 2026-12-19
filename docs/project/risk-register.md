@@ -140,3 +140,8 @@ tags: [risk, furnace-fire, baseline]
 > 2026-12-19（球皮肤光效统一与测试通道 0.1.5）：测试通道更新到 0.1.5（<https://t.zijieimg.com/i42oXW1P/>，普通/精良无光晕无拖尾、稀有有光晕无拖尾、史诗及以上有光晕有拖尾），0.1.4 旧链接不再对应最新表现；R74 仍开放（测试解锁按钮随 0.1.5 包保留，正式提审/上线前必须移除）；R71 仍开放；未提审/未上线/未真机复验。见 `docs/validation/2026-12-19-ball-skin-fx-validation.md`。
 
 > 2026-12-19（正式版移除测试入口与上传）：**R74 已关闭**——设置页测试按钮、文案、`TEST_UNLOCK_ALL`、`unlockAllForTesting`、`applyTestFullUnlock` 全部移除，Release 包内检索为 0，并由 `tests/release-no-test-unlock.test.mjs` 守门；R73 最新链接更新为正式内容包 0.1.6 <https://t.zijieimg.com/i4j11Nt9/>；R71 仍开放；官方 CLI 仅支持测试通道上传，正式提审/公开上线仍需用户在抖音开放平台后台提交审核并满足资质/隐私/授权/真机门禁（未提审/未上线/未真机复验）。见 `docs/validation/2026-12-19-release-official-validation.md`。
+
+> 2026-12-19（上线前 douyin-ide 检查与新发现）：
+> - **F1/F2（P1，非阻断，建议上线前优化）**：抖音开发者工具模拟器冷启动 console 出现 174 条 `[FurnaceFire] asset unavailable … (Bundle v05 doesn't contain …)` warning（`AssetCatalog` 对每张图片先裸路径 SpriteFrame 请求失败，再回退 `path/texture` 以 Texture2D 成功；画面完整、`P0 assets ready; failures=0`、0 error），且冷启动到首页约 8–11 秒（6 秒时仍为等待画面）。建议优化加载顺序/降级回退日志、增加加载提示并在真机复测首屏时长；尚未修改代码，见 `docs/validation/2026-12-19-pre-launch-check-validation.md`。
+> - **真机与合规门禁仍开放**：本次仅模拟器验证（iOS 模拟器环境），未做 Android/iOS 真机、未在抖音开放平台正式提审/上线；备案/资质/隐私协议/未成年人保护/素材授权/AI 生成内容标识/软著等仍需人工确认；平台预检 4 条非阻断警告（内购、添加到桌面、订阅消息、插屏/激励广告）；R71 仍开放。
+> - **电脑端**：当前短链在桌面浏览器不能直接玩（引导下载/打开抖音 App）；官方 PC 抖音小游戏支持 Windows 抖音 ≥6.8.0 直接运行线上包（Mac 暂不支持，官方 2025-12-04 文档称灰度中、命中后放在 Windows 抖音小游戏入口/搜索）；另实测 Web 构建在桌面浏览器的鼠标操作可玩（拖动挡板 x 0→-177.23），Web 正式版部署静态站点可作为电脑浏览器直接体验方案，但需另构建去自动化/确认合规，且抖音 PC 宿主内鼠标拖动与音频仍须用 PC 端预览实测。
