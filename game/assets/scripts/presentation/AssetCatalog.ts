@@ -44,6 +44,28 @@ const ANIMATION_FALLBACK: Readonly<Record<string, P0ResourceId>> = {
   B05: "particle_spark", B06: "particle_spark", B07: "particle_spark",
 };
 
+/** First-screen critical assets (intro scenes 0-2 / home): backgrounds, title art, dialog panel, primary button and fonts. */
+export const FIRST_SCREEN_ASSET_IDS: readonly string[] = [
+  "v05.font.body",
+  "v05.font.title",
+  "v05.font.button",
+  "v05.bg.shop",
+  "v05.bg.storefront",
+  "v05.bg.shopInterior",
+  "v05.ui.title.ink",
+  "v05.ui.user.homepage-v3.panel.dialog",
+  "v05.ui.user.homepage-v3.button.primary",
+  "v05.ui.user.homepage-v3.button.primary.pressed",
+  "v05.ui.user.homepage-v3.button.primary.disabled",
+];
+const FIRST_SCREEN_ID_SET = new Set(FIRST_SCREEN_ASSET_IDS);
+const FIRST_SCREEN_NINEPATCH_IDS = new Set([
+  "v05.ui.user.homepage-v3.panel.dialog",
+  "v05.ui.user.homepage-v3.button.primary",
+  "v05.ui.user.homepage-v3.button.primary.pressed",
+  "v05.ui.user.homepage-v3.button.primary.disabled",
+]);
+
 /** Fail-soft v0.5 + P0 cache. Missing assets never reject view initialization. */
 export class AssetCatalog {
   private readonly sprites = new Map<string, SpriteFrame | null>();
@@ -51,17 +73,37 @@ export class AssetCatalog {
   private readonly animationCache = new Map<string, SpriteFrame[]>();
   private readonly ninePatchInsets = new Map<string, UiSliceInsets>();
   private readonly failures = new Set<string>();
-  private pending: Promise<void> | null = null;
+  private criticalPending: Promise<void> | null = null;
+  private deferredPending: Promise<void> | null = null;
+  private bundlePending: Promise<{ bundle: AssetBundleLike | null; prefix: string }> | null = null;
 
   constructor(private readonly loadBundle?: (name: string) => Promise<void>) {}
 
   async loadAll(): Promise<void> {
-    if (this.pending) return this.pending;
-    this.pending = this.loadResources();
-    return this.pending;
+    await this.loadCritical();
+    await this.loadDeferred();
   }
 
-  private async loadResources(): Promise<void> {
+  /** Loads only the assets needed to draw the first interactive screen. */
+  async loadCritical(): Promise<void> {
+    if (!this.criticalPending) this.criticalPending = this.loadPhase("critical");
+    return this.criticalPending;
+  }
+
+  /** Loads all remaining assets in the background after the first screen is visible. */
+  async loadDeferred(): Promise<void> {
+    await this.loadCritical();
+    if (!this.deferredPending) this.deferredPending = this.loadPhase("deferred");
+    return this.deferredPending;
+  }
+
+  private async ensureBundle(): Promise<{ bundle: AssetBundleLike | null; prefix: string }> {
+    if (this.bundlePending) return this.bundlePending;
+    this.bundlePending = this.loadBundleResources();
+    return this.bundlePending;
+  }
+
+  private async loadBundleResources(): Promise<{ bundle: AssetBundleLike | null; prefix: string }> {
     let bundle: AssetBundleLike | null = null;
     let prefix = "";
     if (this.loadBundle) {
@@ -96,19 +138,36 @@ export class AssetCatalog {
         }
       });
     }
-    const activeBundle = bundle;
+    return { bundle, prefix };
+  }
+
+  private async loadPhase(phase: "critical" | "deferred"): Promise<void> {
+    const { bundle: activeBundle, prefix } = await this.ensureBundle();
     if (!activeBundle) return;
+    const critical = phase === "critical";
     const jobs: Array<Promise<void>> = [];
+    const fontIdsByPath = new Map<string, string[]>();
     for (const id of Object.keys(V05_RESOURCE_PATHS)) {
       if (/^v05\.[AB]\d+\.\d+$/.test(id)) continue;
+      if (critical !== FIRST_SCREEN_ID_SET.has(id)) continue;
       const path = prefix + V05_RESOURCE_PATHS[id].replace(/^v0\.5\//, "");
-      if (id === "v05.font.body" || id === "v05.font.title" || id === "v05.font.button") jobs.push(loadResource<Font>(activeBundle, path, Font).then((font) => this.storeFont(id, font)));
+      if (id === "v05.font.body" || id === "v05.font.title" || id === "v05.font.button") {
+        // v05.font.title 与 v05.font.button 指向同一个字体文件：按路径合并加载，避免重复请求。
+        const ids = fontIdsByPath.get(path) ?? [];
+        ids.push(id);
+        fontIdsByPath.set(path, ids);
+        continue;
+      }
       // 2026-12-19 启动加载优化：v05 图片资源自带 /texture 子资源（无 /spriteFrame），此前先请求裸路径 SpriteFrame 会对 174 个资源逐一失败并打印 warning 再回退 Texture2D；现在直接加载 /texture 构造 SpriteFrame，仅在其缺失时才回退裸路径。
-      else jobs.push(loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((texture) => texture ? this.storeSprite(id, this.toSpriteFrame(texture)) : loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => this.storeSprite(id, frame))));
+      jobs.push(loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((texture) => texture ? this.storeSprite(id, this.toSpriteFrame(texture)) : loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => this.storeSprite(id, frame))));
+    }
+    for (const [path, ids] of fontIdsByPath) {
+      jobs.push(loadResource<Font>(activeBundle, path, Font).then((font) => { for (const id of ids) this.storeFont(id, font); }));
     }
     for (const id of [...UI_NINEPATCH_IDS, ...UI_USER_PILOT_IDS, ...UI_USER_FULL_IDS]) {
       const resourcePath = V05_RESOURCE_PATHS[id];
       if (!resourcePath) continue;
+      if (critical !== FIRST_SCREEN_NINEPATCH_IDS.has(id)) continue;
       const path = prefix + resourcePath.replace(/^v0\.5\//, "") + ".nine-patch";
       jobs.push(loadResource<JsonAsset>(activeBundle, path, JsonAsset).then((asset) => this.storeNinePatch(id, asset)));
     }

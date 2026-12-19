@@ -1,6 +1,6 @@
 // 2026-12-19 Web 正式版页面后处理：
-// 1) 游戏本体输出到 play.html（中文标题、favicon、古风加载提示；监听 "[FurnaceFire] P0 assets ready" 后 2.3 秒淡出；
-//    资源稳定兜底、60 秒后慢网提示，不再按固定秒数隐藏）。
+// 1) 游戏本体输出到 play.html（中文标题、favicon、古风加载提示；监听 "[FurnaceFire] first screen ready" 立即淡出，
+//    首屏关键资源用 preload 与引擎启动并行下载；60 秒后慢网提示）。
 // 2) index.html 生成“手机外框壳”：桌面浏览器中把 390×844 竖屏游戏画面居中显示（不铺满整个网页），
 //    下方提供 缩小 / 缩放比例 / 放大 / 重置 按钮（50%~150%），手机等窄屏自动全屏竖屏。
 // 幂等：若 index.html 已是外框壳则仅检查 play.html 存在并直接返回。
@@ -11,6 +11,75 @@ const root = process.cwd();
 const buildDir = path.resolve(root, "game/build/web-mobile");
 const htmlPath = path.join(buildDir, "index.html");
 const playPath = path.join(buildDir, "play.html");
+
+// 与 AssetCatalog.FIRST_SCREEN_ASSET_IDS 对应的首屏关键资源（按源资源路径），
+// 生成 <link rel="preload"> 让浏览器在 Cocos 引擎初始化期间就并行下载，缩短首次进入等待。
+const CRITICAL_PRELOAD_RESOURCES = [
+  "backgrounds/d03-shop-720x1280",
+  "formal/backgrounds/art-006-battle-720x1280",
+  "formal/backgrounds/art-005-shop-720x1280",
+  "formal/title/fire-emblem-title-1280x720",
+  "fonts/LXGWWenKaiSC-Subset-Regular-cocos",
+  "fonts/NotoSerifSC-Subset-Bold-cocos",
+  "ui/user-full/homepage-v3/panel-dialog-normal",
+  "ui/user-full/homepage-v3/button-primary-normal",
+  "ui/user-full/homepage-v3/button-primary-pressed",
+  "ui/user-full/homepage-v3/button-primary-disabled",
+];
+
+async function buildCriticalPreloadTags() {
+  const sourceRoot = path.resolve(root, "game/assets/v05");
+  const extensions = [".png", ".jpg", ".jpeg", ".webp", ".ttf", ".otf"];
+  const tags = [];
+  for (const rel of CRITICAL_PRELOAD_RESOURCES) {
+    const abs = path.join(sourceRoot, ...rel.split("/"));
+    const dir = path.dirname(abs);
+    const stem = path.basename(abs);
+    let entries = [];
+    try {
+      entries = await fs.readdir(dir);
+    } catch {
+      continue;
+    }
+    const file = extensions.map((ext) => stem + ext).find((name) => entries.includes(name));
+    if (!file) continue;
+    let meta;
+    try {
+      meta = JSON.parse(await fs.readFile(path.join(dir, file + ".meta"), "utf8"));
+    } catch {
+      continue;
+    }
+    const uuid = meta?.uuid;
+    if (!uuid) continue;
+    const ext = path.extname(file);
+    const nativeBase = `assets/v05/native/${uuid.slice(0, 2)}/${uuid}`;
+    let nativeRel = null;
+    try {
+      const stat = await fs.stat(path.join(buildDir, nativeBase));
+      if (stat.isDirectory()) {
+        const children = await fs.readdir(path.join(buildDir, nativeBase));
+        const child = children.find((name) => !name.startsWith("."));
+        if (child) nativeRel = `${nativeBase}/${child}`;
+      } else {
+        nativeRel = nativeBase + ext;
+      }
+    } catch {
+      try {
+        await fs.access(path.join(buildDir, nativeBase + ext));
+        nativeRel = nativeBase + ext;
+      } catch {
+        // Missing preload target is skipped; the runtime loader still reports real failures.
+      }
+    }
+    if (!nativeRel) continue;
+    const isFont = ext === ".ttf" || ext === ".otf";
+    tags.push(isFont
+      ? `  <link rel="preload" as="font" type="font/${ext === ".ttf" ? "ttf" : "otf"}" href="${nativeRel}" crossorigin>`
+      : `  <link rel="preload" as="image" href="${nativeRel}">`);
+  }
+  return tags.join("\n");
+}
+
 let html = await fs.readFile(htmlPath, "utf8");
 const isShell = html.includes('id="phone-shell"');
 if (isShell) {
@@ -24,9 +93,9 @@ html = html.replace(/\n?  <div id="web-loading"[\s\S]*?<\/div>\n  <\/div>\n?/, "
 html = html.replace(/\n?<script>\s*\(function \(\) \{\s*var el = document\.getElementById\('web-loading'\);[\s\S]*?<\/script>\n?/, "\n");
 
 html = html.replace(/<html[^>]*>/, '<html lang="zh-CN">');
-html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>炉火不熄 · 超级打砖块</title>");
+html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>炉火不熄 | TRAE × 抖音小游戏创作小赛</title>");
 if (!html.includes('name="description"')) {
-  html = html.replace("</title>", '</title>\n  <meta name="description" content="炉火不熄 · 超级打砖块：古风像素打砖小游戏，电脑用鼠标、手机用触屏都能直接玩。">');
+  html = html.replace("</title>", '</title>\n  <meta name="description" content="炉火不熄：国风像素打砖块小游戏——接古风订单、开炉打砖块、收集 25 件器物图鉴；电脑用鼠标、手机用触屏都能直接玩。">');
 }
 if (!html.includes('rel="icon"')) {
   html = html.replace("</title>", "</title>\n  <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171210'/%3E%3Cpath d='M32 8c6 10 14 14 14 26a14 14 0 0 1-28 0c0-7 4-10 7-16 1 6 3 8 5 10 0-8-1-14 2-20z' fill='%23ffb347'/%3E%3C/svg%3E\">");
@@ -35,14 +104,15 @@ if (!html.includes('rel="icon"')) {
 const loadingCss = `
   <style id="web-loading-style">
     html, body { background: #121416; }
-    #web-loading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 24px; background: radial-gradient(circle at 50% 42%, #2a1d14 0%, #15110e 62%, #0c0b0a 100%); color: #f3e4c2; font: 500 16px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; letter-spacing: 2px; text-align: center; transition: opacity 0.45s ease; pointer-events: none; }
+    #web-loading { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 24px; background: radial-gradient(circle at 50% 42%, #2a1d14 0%, #15110e 62%, #0c0b0a 100%); color: #f3e4c2; font: 500 16px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; letter-spacing: 2px; text-align: center; transition: opacity 0.18s ease; pointer-events: none; }
     #web-loading.is-hidden { opacity: 0; }
     #web-loading .web-loading-title { font-size: 28px; font-weight: 700; letter-spacing: 8px; color: #ffd98a; text-shadow: 0 2px 0 #3b2413; }
     #web-loading .web-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffcc66; box-shadow: 0 0 12px #ff9a2e; animation: web-loading-pulse 1.1s ease-in-out infinite; }
     @keyframes web-loading-pulse { 0%, 100% { opacity: .25; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
   </style>
 `;
-html = html.replace("</head>", loadingCss + "</head>");
+const criticalPreloadTags = await buildCriticalPreloadTags();
+html = html.replace("</head>", (criticalPreloadTags ? criticalPreloadTags + "\n" : "") + loadingCss + "</head>");
 
 const loadingMarkup = `  <div id="web-loading" aria-hidden="true">
     <div class="web-loading-title">炉火不熄</div>
@@ -58,35 +128,23 @@ const loadingScript = `<script>
     if (!el) return;
     var started = Date.now();
     var finished = false;
-    var timer;
     var hide = function () {
       if (finished) return;
       finished = true;
-      if (timer) clearInterval(timer);
       el.classList.add('is-hidden');
-      setTimeout(function () { el.style.display = 'none'; }, 520);
+      setTimeout(function () { el.style.display = 'none'; }, 220);
     };
-    var readyAt = 0;
     var rawLog = console.log;
     console.log = function () {
       try {
         var text = Array.prototype.join.call(arguments, ' ');
-        if (!readyAt && text.indexOf('P0 assets ready') >= 0) {
-          readyAt = Date.now();
-          setTimeout(hide, 2300);
-        }
+        if (text.indexOf('first screen ready') >= 0 || text.indexOf('P0 assets ready') >= 0) hide();
       } catch (e) {}
       return rawLog.apply(console, arguments);
     };
-    var lastCount = -1;
-    var stableSince = Date.now();
-    timer = setInterval(function () {
-      var elapsed = Date.now() - started;
-      var count = 0;
-      try { count = performance.getEntriesByType('resource').length; } catch (e) {}
-      if (count !== lastCount) { lastCount = count; stableSince = Date.now(); }
-      if (elapsed > 6000 && count >= 200 && Date.now() - stableSince > 2500) { hide(); return; }
-      if (elapsed > 60000) {
+    var tipTimer = setInterval(function () {
+      if (Date.now() - started > 60000) {
+        clearInterval(tipTimer);
         var tip = document.getElementById('web-loading-tip');
         if (tip) tip.textContent = '正在加载资源，网络较慢时可能需要几分钟，请耐心等待或稍后刷新重试…';
       }
@@ -97,7 +155,7 @@ const loadingScript = `<script>
 html = html.replace("</body>", loadingScript + "</body>");
 
 await fs.writeFile(playPath, html, "utf8");
-  if (!html.includes("P0 assets ready") || !html.includes("System.import('./index.js')")) {
+  if (!html.includes("P0 assets ready") || !html.includes("first screen ready") || !html.includes('rel="preload"') || !html.includes("System.import('./index.js')")) {
     throw new Error("Game page postprocess did not apply cleanly (play.html).");
   }
 }
@@ -109,8 +167,12 @@ const shell = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>炉火不熄 · 超级打砖块</title>
-  <meta name="description" content="炉火不熄 · 超级打砖块电脑网页版：竖屏手机画面居中显示，可放大缩小；电脑鼠标拖动挡板，手机触屏也能玩。">
+  <title>炉火不熄 | TRAE × 抖音小游戏创作小赛</title>
+  <meta name="description" content="炉火不熄：国风像素打砖块小游戏——接古风订单、开炉打砖块、收集 25 件器物图鉴；电脑用鼠标、手机用触屏都能直接玩。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="炉火不熄">
+  <meta property="og:title" content="炉火不熄 | TRAE × 抖音小游戏创作小赛">
+  <meta property="og:description" content="国风像素打砖块小游戏：接古风订单、开炉打砖块、收集 25 件器物图鉴。电脑打开网页即玩，手机抖音小游戏同款。">
   <link rel="icon" href="${favicon}">
   <style id="phone-shell-style">
     html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #121416; color: #f3e4c2; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
@@ -187,7 +249,7 @@ const shell = `<!DOCTYPE html>
 await fs.writeFile(htmlPath, shell, "utf8");
 
 const playText = await fs.readFile(playPath, "utf8");
-if (!playText.includes("P0 assets ready") || !playText.includes("System.import('./index.js')")) {
+if (!playText.includes("P0 assets ready") || !playText.includes("first screen ready") || !playText.includes('rel="preload"') || !playText.includes("System.import('./index.js')")) {
   throw new Error("Game page postprocess did not apply cleanly (play.html).");
 }
 if (!shell.includes('id="phone-shell"') || !shell.includes('src="./play.html"')) {

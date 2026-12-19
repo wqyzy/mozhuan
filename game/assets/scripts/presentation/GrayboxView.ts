@@ -1233,15 +1233,27 @@ export class GrayboxView {
     input.on(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
   }
 
-  /** Loads every P0 resource once; individual failures are logged and never reject. */
+  /** Loads first-screen critical assets, then continues loading the rest in the background. */
   async loadAssets(): Promise<void> {
-    await this.assets.loadAll();
+    await this.assets.loadCritical();
+    this.applyLoadedAssets();
+    void this.assets.loadDeferred().then(() => {
+      if (!this.world.isValid) return;
+      this.applyLoadedAssets();
+      console.log("[FurnaceFire] P0 assets ready; failures=" + this.assets.getFailureCount());
+    });
+  }
+
+  getAssetFailureCount(): number {
+    return this.assets.getFailureCount();
+  }
+
+  private applyLoadedAssets(): void {
     this.bindAssetSprites(this.world);
     this.applyAssetFonts(this.world);
     this.prepareBrickSpritePool();
     for (const button of this.buttons.values()) this.paintButton(button);
     this.drawBackground();
-    console.log("[FurnaceFire] P0 assets ready; failures=" + this.assets.getFailureCount());
   }
 
   private prepareBrickSpritePool(): void {

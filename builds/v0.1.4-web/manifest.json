@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "version": "web-v0.1.4",
+  "createdAt": "2026-12-19T17:06:57+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "web-mobile",
+  "buildMode": "release",
+  "deployUrl": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/",
+  "deploySiteName": "炉火不熄电脑网页版",
+  "deploySiteId": "37qo0bbqp0e1jgzbvdr",
+  "deployDeploymentId": "dep_6b264873679299426d6465a1",
+  "deployBranch": "gh-pages",
+  "deployCommit": "9515844",
+  "backupUrl": "https://wqyzy.github.io/mozhuan/",
+  "siteFileCount": 525,
+  "siteBytes": 11853719,
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "optimizations": [
+    "Critical-first loading: AssetCatalog loads only first-screen assets (3 intro backgrounds, title art, dialog panel, primary button states, body/button fonts) before the first screen renders; all other assets keep loading in the background and GrayboxView refreshes sprites/fonts/buttons/background when they arrive",
+    "HTML preload: play.html preloads the critical native image/font files plus cc.js so downloads overlap Cocos engine startup instead of waiting for LoadScene",
+    "Loading overlay hides immediately on the 'first screen ready' log (0.18 s fade) instead of waiting a fixed 2.3 s after all assets are ready",
+    "Web audio adapter: browser builds use HTMLAudioElement for looping BGM (F10, volume 0.35) and mapped combat SFX (volume 0.8); autoplay is retried inside the first user gesture; the sound setting still mutes BGM and SFX",
+    "Phone-frame web shell: index.html centers a fixed 390x844 iframe (play.html) scaled to the window, with zoom toolbar 50%-150%; share title/description/og tags preserved from the contest share-card update",
+    "AssetCatalog loads v05 image resources directly via /texture Texture2D then converts to SpriteFrame, removing 174 failed SpriteFrame probes / asset unavailable warnings"
+  ],
+  "validation": {
+    "fullTests": "412/412 (incl. tests/web-fast-load.test.mjs 3 items)",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors)",
+    "webReleaseBuild": "pass (Cocos 3.8.8 web-mobile;debug=false 16 s, 524 files, 11,853,719 bytes; strip automation + phone-frame postprocess -> 525 site files incl. .nojekyll; 10 preload links)",
+    "automationStripped": "pass (web release bundle has 0 automation/test-unlock markers)",
+    "firstScreenLocal": "baseline overlay hidden at 6366 ms (P0 assets ready 3975 ms) -> optimized first screen ready 2338 ms, overlay hidden 2395 ms, background P0 assets ready 3244 ms; 8 scene-hub clicks render correctly; 0 console errors / 0 warnings / 0 exceptions",
+    "firstScreenLive": "baseline overlay hidden at 8432 ms (P0 assets ready 6086 ms) -> optimized overlay hidden 5499 ms in verify run and 3963 ms in detailed run (first screen ready 3901 ms, P0 assets ready 5031 ms); preloaded native assets fetched at 280 ms overlapping engine startup; 0 console errors / 0 warnings / 0 exceptions",
+    "limitNote": "100x reduction is not physically achievable because Cocos engine download/parse/init alone takes ~2.3 s local / ~3.7-4.9 s live in this test environment; measured first-screen wait reduced about 2.1x-2.7x",
+    "traesite": "deployed (site ID 37qo0bbqp0e1jgzbvdr, deployment dep_6b264873679299426d6465a1, succeeded/online, public; server ZIP 10,346 B of 262,144,000 B, static assets 11,836,477 B of 1,073,741,824 B)",
+    "githubPages": "updated (gh-pages branch 9515844, https://wqyzy.github.io/mozhuan/)"
+  },
+  "validationRecord": "../../docs/validation/2026-12-19-web-fast-load-validation.md"
+}

@@ -301,6 +301,7 @@ export class GrayboxGame extends Component {
     this.platform.audio.setBgmEnabled(this.saveData.settings.sound);
     if (this.saveData.pendingSettlement) this.showPendingSettlement(this.saveData.pendingSettlement);
     else this.showStartupScreen();
+    console.log("[FurnaceFire] first screen ready; failures=" + this.grayboxView.getAssetFailureCount());
     void this.refreshSidebarAvailability();
   }
 

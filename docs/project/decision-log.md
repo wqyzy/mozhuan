@@ -2871,3 +2871,13 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b263ec5117041e54cb7b1ea`，已成功上线、所有人可见；服务器包 ZIP 9.62 KB / 250 MB，静态资源 11.29 MB / 1 GB）。GitHub Pages 备用已同步 `gh-pages` `c10903e`。
 - 归档：`builds/v0.1.3-web/`（525 站点文件 + manifest + 校验，共 527 文件）与 `builds/v0.1.3-web.zip`（9,104,016 B，SHA-256 `c1ac29e42a0e540d2d03a959ef3f26651d1258673def20e8ddd41810b696418b`，537 条目，完整性通过）。
 - 边界：只改 Web 端，未重新打包/上传抖音端（测试通道最新 0.1.7）；按浏览器规则需先有一次点击/触摸/按键才会出声；未在真机手机浏览器实测、未做公网测速；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-bgm-validation.md`、`docs/validation/evidence/2026-12-19-web-bgm/`、`builds/v0.1.3-web/manifest.json`。
+
+## 2026-12-19：电脑网页版首次进入加载提速（关键资源优先 + 预加载 + 立即显示）
+
+- 背景：用户反馈首次进入加载时间过长并要求缩短 100 倍。实测无头 Chrome 基线：本地加载提示消失 6366 ms（全部资源就绪 3975 ms）；线上 8432 ms（全部资源就绪 6086 ms，LoadScene 3928 ms）。
+- 可行性结论：100 倍不可实现——浏览器外壳 + Cocos 引擎下载/解析/初始化本机实测约 2.3 s（本地）/3.7–4.9 s（线上），已超过 100 倍后的 0.05–0.1 s 预算；继续大幅提速需更小定制引擎或轻量运行时。
+- 实现：`AssetCatalog` 新增 `loadCritical()`/`loadDeferred()` 两阶段与 `FIRST_SCREEN_ASSET_IDS`（字体 3 项、剧情背景 3 张、标题图、对话框面板、主按钮三态，字体按路径去重），其余约 160 项资源后台加载；`GrayboxView.loadAssets()` 先应用首屏，后台完成后 `applyLoadedAssets()` 刷新贴图/字体/按钮/背景并输出 `P0 assets ready; failures=0`，新增 `getAssetFailureCount()`；`GrayboxGame.initialize()` 首屏显示后输出 `[FurnaceFire] first screen ready; failures=<n>`；`postprocess-web-release.mjs` 根据源 `.meta` 的 uuid 自动在 `play.html` 生成 10 条 `<link rel="preload">`（关键图片/字体），加载提示监听 `first screen ready` 或 `P0 assets ready` 立即淡出（0.18 s），删除原 2.3 s 延迟与旧固定 6 s 兜底；保留同期线上分享标题/描述/og 标签更新；`scripts/serve-web-preview.ps1` 优先 `builds/v0.1.4-web`。
+- 验证：新增 `tests/web-fast-load.test.mjs` 3 项；全量 412/412、tsc/架构/Cocos 兼容/UI 规格通过；Cocos `web-mobile;debug=false` 重建 16 秒（524 文件、11,853,719 B），裁剪自动化/测试入口全 0；本地首屏日志 2338 ms、加载提示 2395 ms 消失（约 2.7 倍），后台全部资源 3244 ms 就绪；线上验证脚本加载提示 5499 ms 消失、详细探针 3963 ms（首屏 3901 ms、P0 就绪 5031 ms，关键资源 preload 280 ms 发起、LoadScene 后约 237 ms 即首屏）；首屏与场景大厅截图复核正常，0 error/0 warning/0 exception。
+- 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b264873679299426d6465a1`，已成功上线、所有人可见；服务器包 ZIP 10.1 KB / 250 MB，静态资源 11.29 MB / 1 GB）。GitHub Pages 备用已同步 `gh-pages` `9515844`。
+- 归档：`builds/v0.1.4-web/`（525 站点文件 + manifest + 校验，共 527 文件；与源构建逐文件 SHA-256 一致）与 `builds/v0.1.4-web.zip`（9,105,172 B，SHA-256 `a3ee8f22726cac07e7f914a19a124ac6be096829c80aca2405c40d8f06e54b00`，537 条目，完整性通过）。
+- 边界：抖音端未重新打包/上传（测试通道最新 0.1.7，源码已含首屏优先加载改动）；未真机浏览器实测、线上计时受网络波动影响；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-fast-load-validation.md`、`docs/validation/evidence/2026-12-19-web-fast-load/`、`builds/v0.1.4-web/manifest.json`。

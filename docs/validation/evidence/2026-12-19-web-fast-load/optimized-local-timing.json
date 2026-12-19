@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-19T09:01:31.967Z",
+  "label": "local-optimized",
+  "url": "http://127.0.0.1:8804/index.html",
+  "timings": {
+    "shellAt": 99,
+    "frameReadyAt": 190,
+    "firstScreenLogAt": 2338,
+    "loadingHiddenAt": 2395,
+    "p0ReadyLogAt": 3244
+  },
+  "logs": [
+    {
+      "at": 2138,
+      "text": "LoadScene db://assets/main.scene: 18.125 ms"
+    },
+    {
+      "at": 2338,
+      "text": "[FurnaceFire] first screen ready; failures=0"
+    },
+    {
+      "at": 3244,
+      "text": "[FurnaceFire] P0 assets ready; failures=0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "exceptions": [],
+  "perf": {
+    "resourceCount": 250,
+    "totalTransfer": 7112516,
+    "groups": {
+      "other": {
+        "count": 3,
+        "transfer": 6303
+      },
+      "v05": {
+        "count": 232,
+        "transfer": 4736885
+      },
+      "src": {
+        "count": 6,
+        "transfer": 66154
+      },
+      "cocos-js": {
+        "count": 1,
+        "transfer": 1583951
+      },
+      "internal": {
+        "count": 3,
+        "transfer": 223398
+      },
+      "resources": {
+        "count": 2,
+        "transfer": 1530
+      },
+      "main": {
+        "count": 3,
+        "transfer": 494295
+      }
+    },
+    "duplicateUrls": [
+      {
+        "name": "/assets/v05/native/58/5804b620-ffab-4485-b27b-e123fee78fab.jpg",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/1f/1f76bdbb-d768-4085-bf7a-5f140bc41d42.jpg",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/57/5717e06e-2f14-468f-8268-69c27dbaac26.jpg",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/9d/9d4f763c-4689-5803-8def-9c06fc0a6bdc.png",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/06/06c6aa44-2520-59d9-837a-2d129875cec3.png",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/97/97109463-aebf-50f2-ae3b-af0f2f18d181.png",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/62/6235b42b-b87a-53cd-af01-4f3e3c6933bb.png",
+        "count": 2
+      },
+      {
+        "name": "/assets/v05/native/c1/c1ab89f7-5f84-5c6b-9d46-8ed53e4686b5.png",
+        "count": 2
+      }
+    ]
+  },
+  "expectations": {
+    "firstScreenReadyLogged": true,
+    "allAssetsReadyLogged": true,
+    "loadingOverlayHidesRightAfterFirstScreen": true,
+    "noConsoleErrors": true,
+    "noWarnings": true,
+    "noExceptions": true,
+    "preloadRequestsStartedEarly": true
+  },
+  "pass": true
+}

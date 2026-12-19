@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-19T08:40:24.669Z",
+  "label": "live-baseline2",
+  "url": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/index.html",
+  "shellAt": 577,
+  "frameReadyAt": 916,
+  "loadingHiddenAt": 8432,
+  "logs": [
+    {
+      "at": 3928,
+      "text": "LoadScene db://assets/main.scene: 17.572998046875 ms"
+    },
+    {
+      "at": 6086,
+      "text": "[FurnaceFire] P0 assets ready; failures=0"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "exceptions": [],
+  "perf": {
+    "navDomContentLoaded": 435,
+    "navLoadEvent": 435,
+    "resourceCount": 250,
+    "totalTransfer": 6978042,
+    "totalDecoded": 6903042,
+    "groups": {
+      "other": {
+        "count": 3,
+        "transfer": 6303,
+        "decoded": 5403,
+        "durationSum": 234.70000000298023
+      },
+      "src": {
+        "count": 6,
+        "transfer": 66154,
+        "decoded": 64354,
+        "durationSum": 107.50000000745058
+      },
+      "cocos-js": {
+        "count": 1,
+        "transfer": 1583951,
+        "decoded": 1583651,
+        "durationSum": 154.30000000447035
+      },
+      "internal": {
+        "count": 3,
+        "transfer": 223398,
+        "decoded": 222498,
+        "durationSum": 55.899999998509884
+      },
+      "resources": {
+        "count": 2,
+        "transfer": 1530,
+        "decoded": 930,
+        "durationSum": 24.900000005960464
+      },
+      "main": {
+        "count": 3,
+        "transfer": 491346,
+        "decoded": 490446,
+        "durationSum": 91.79999999701977
+      },
+      "v05": {
+        "count": 232,
+        "transfer": 4605360,
+        "decoded": 4535760,
+        "durationSum": 17734.299999944866
+      }
+    },
+    "slowest": [
+      {
+        "name": "/assets/v05/native/20/20eca06d-40d0-4bd8-9bbf-0f945ad7ac1c/LXGWWenKaiSC-Subset-Regular-cocos.ttf",
+        "ms": 577,
+        "transfer": 647708,
+        "start": 3514
+      },
+      {
+        "name": "/assets/v05/native/57/5717e06e-2f14-468f-8268-69c27dbaac26.jpg",
+        "ms": 571,
+        "transfer": 204073,
+        "start": 3550
+      },
+      {
+        "name": "/assets/v05/import/ff/ff3a1c79-41af-59ab-b3f9-e0ad345b89ec.json",
+        "ms": 569,
+        "transfer": 372,
+        "start": 3553
+      },
+      {
+        "name": "/assets/v05/native/44/4402f8ce-c2bd-5aa2-aee5-4d64024666bc.png",
+        "ms": 564,
+        "transfer": 1254,
+        "start": 3558
+      },
+      {
+        "name": "/assets/v05/import/c1/c1e4ee9b-cf1d-5857-bd2c-e628bde35715.json",
+        "ms": 560,
+        "transfer": 372,
+        "start": 3538
+      },
+      {
+        "name": "/assets/v05/import/ae/ae648831-8e10-51dc-9794-c246f0227a43.json",
+        "ms": 560,
+        "transfer": 372,
+        "start": 3537
+      },
+      {
+        "name": "/assets/v05/import/79/794fe3e4-0f6e-59fd-b665-b0afbd804482.json",
+        "ms": 560,
+        "transfer": 372,
+        "start": 3539
+      },
+      {
+        "name": "/assets/v05/import/0d/0ddc6bbf-3524-546c-83f1-0a3d6d268fcf.json",
+        "ms": 560,
+        "transfer": 372,
+        "start": 3537
+      },
+      {
+        "name": "/assets/v05/import/8d/8dfa162c-748e-5905-9fe0-5098eae75a98.json",
+        "ms": 560,
+        "transfer": 372,
+        "start": 3539
+      },
+      {
+        "name": "/assets/v05/import/ba/ba20d34d-25bb-5207-ba44-d4336b70a9a2.json",
+        "ms": 559,
+        "transfer": 372,
+        "start": 3538
+      }
+    ],
+    "waterfall": [
+      {
+        "name": "/style.css",
+        "start": 330,
+        "end": 412,
+        "ms": 82,
+        "transfer": 1583,
+        "decoded": 1283
+      },
+      {
+        "name": "/src/polyfills.bundle.js",
+        "start": 330,
+        "end": 357,
+        "ms": 26,
+        "transfer": 15050,
+        "decoded": 14750
+      },
+      {
+        "name": "/src/system.bundle.js",
+        "start": 331,
+        "end": 357,
+        "ms": 27,
+        "transfer": 12559,
+        "decoded": 12259
+      },
+      {
+        "name": "/src/import-map.json",
+        "start": 434,
+        "end": 446,
+        "ms": 12,
+        "transfer": 340,
+        "decoded": 40
+      },
+      {
+        "name": "/index.js",
+        "start": 449,
+        "end": 525,
+        "ms": 75,
+        "transfer": 1118,
+        "decoded": 818
+      },
+      {
+        "name": "/application.js",
+        "start": 528,
+        "end": 605,
+        "ms": 78,
+        "transfer": 3602,
+        "decoded": 3302
+      },
+      {
+        "name": "/cocos-js/cc.js",
+        "start": 609,
+        "end": 763,
+        "ms": 154,
+        "transfer": 1583951,
+        "decoded": 1583651
+      },
+      {
+        "name": "/src/settings.json",
+        "start": 987,
+        "end": 1001,
+        "ms": 13,
+        "transfer": 21572,
+        "decoded": 21272
+      },
+      {
+        "name": "/src/effect.bin",
+        "start": 1038,
+        "end": 1055,
+        "ms": 17,
+        "transfer": 6055,
+        "decoded": 5755
+      },
+      {
+        "name": "/src/chunks/bundle.js",
+        "start": 1079,
+        "end": 1090,
+        "ms": 12,
+        "transfer": 10578,
+        "decoded": 10278
+      },
+      {
+        "name": "/assets/internal/config.json",
+        "start": 1099,
+        "end": 1110,
+        "ms": 11,
+        "transfer": 2149,
+        "decoded": 1849
+      },
+      {
+        "name": "/assets/internal/index.js",
+        "start": 1099,
+        "end": 1116,
+        "ms": 17,
+        "transfer": 45410,
+        "decoded": 45110
+      },
+      {
+        "name": "/assets/internal/import/0e/0e107f583.json",
+        "start": 1140,
+        "end": 1168,
+        "ms": 28,
+        "transfer": 175839,
+        "decoded": 175539
+      },
+      {
+        "name": "/assets/resources/config.json",
+        "start": 1202,
+        "end": 1215,
+        "ms": 13,
+        "transfer": 625,
+        "decoded": 325
+      },
+      {
+        "name": "/assets/resources/index.js",
+        "start": 1203,
+        "end": 1215,
+        "ms": 12,
+        "transfer": 905,
+        "decoded": 605
+      },
+      {
+        "name": "/assets/main/config.json",
+        "start": 1203,
+        "end": 1215,
+        "ms": 12,
+        "transfer": 866,
+        "decoded": 566
+      },
+      {
+        "name": "/assets/main/index.js",
+        "start": 1203,
+        "end": 1270,
+        "ms": 67,
+        "transfer": 488599,
+        "decoded": 488299
+      },
+      {
+        "name": "/assets/main/import/28/28c11170-8dfe-41c6-8fb2-c1e64cb24e90.json",
+        "start": 3353,
+        "end": 3365,
+        "ms": 12,
+        "transfer": 1881,
+        "decoded": 1581
+      }
+    ],
+    "v05First20": [
+      {
+        "name": "/assets/v05/config.json",
+        "start": 3398,
+        "end": 3414,
+        "ms": 17,
+        "transfer": 38801
+      },
+      {
+        "name": "/assets/v05/index.js",
+        "start": 3398,
+        "end": 3417,
+        "ms": 19,
+        "transfer": 887
+      },
+      {
+        "name": "/assets/v05/import/01/0158ace3d.json",
+        "start": 3474,
+        "end": 3494,
+        "ms": 19,
+        "transfer": 7993
+      },
+      {
+        "name": "/assets/v05/import/20/20eca06d-40d0-4bd8-9bbf-0f945ad7ac1c.json",
+        "start": 3476,
+        "end": 3495,
+        "ms": 19,
+        "transfer": 457
+      },
+      {
+        "name": "/assets/v05/import/22/22af8a9c-9289-4402-9215-aa8a385d2174.json",
+        "start": 3476,
+        "end": 3494,
+        "ms": 18,
+        "transfer": 449
+      },
+      {
+        "name": "/assets/v05/import/6a/6aee084f-52bb-5fae-b1dc-13be6b46e6f1.json",
+        "start": 3480,
+        "end": 3508,
+        "ms": 28,
+        "transfer": 711
+      },
+      {
+        "name": "/assets/v05/import/8f/8f728991-ce1c-5ab1-a520-90d51cb5df30.json",
+        "start": 3481,
+        "end": 3495,
+        "ms": 14,
+        "transfer": 722
+      },
+      {
+        "name": "/assets/v05/import/7d/7d994db3-4dfd-54e1-b1ea-a5d914f50582.json",
+        "start": 3482,
+        "end": 3509,
+        "ms": 27,
+        "transfer": 726
+      },
+      {
+        "name": "/assets/v05/import/f3/f3e64ef3-a5c9-5748-8dd5-8fed3ba1b9c3.json",
+        "start": 3482,
+        "end": 3509,
+        "ms": 27,
+        "transfer": 717
+      },
+      {
+        "name": "/assets/v05/import/8d/8d31705c-9a02-50ea-ae5d-c87086d6d1ae.json",
+        "start": 3482,
+        "end": 3510,
+        "ms": 28,
+        "transfer": 728
+      },
+      {
+        "name": "/assets/v05/import/af/af057442-2237-5aa7-834b-5f94e90f7286.json",
+        "start": 3483,
+        "end": 3510,
+        "ms": 28,
+        "transfer": 732
+      },
+      {
+        "name": "/assets/v05/import/41/4164ef91-28e7-5485-8491-0f894673330f.json",
+        "start": 3483,
+        "end": 3511,
+        "ms": 28,
+        "transfer": 706
+      },
+      {
+        "name": "/assets/v05/import/87/878cb1c5-7eb1-5266-a08b-c224419f4663.json",
+        "start": 3483,
+        "end": 3511,
+        "ms": 28,
+        "transfer": 707
+      },
+      {
+        "name": "/assets/v05/import/26/263e906d-c4fa-5981-b49f-136c1b26bc1b.json",
+        "start": 3483,
+        "end": 3511,
+        "ms": 28,
+        "transfer": 694
+      },
+      {
+        "name": "/assets/v05/import/7b/7ba980ea-5cb7-5837-a05e-f170cc92ba90.json",
+        "start": 3484,
+        "end": 3511,
+        "ms": 28,
+        "transfer": 702
+      },
+      {
+        "name": "/assets/v05/import/a4/a445a8e1-42c7-5c3b-adac-8caecd6b53a8.json",
+        "start": 3484,
+        "end": 3512,
+        "ms": 28,
+        "transfer": 694
+      },
+      {
+        "name": "/assets/v05/import/df/df52aefa-488b-5dca-9625-9aed2782454e.json",
+        "start": 3484,
+        "end": 3527,
+        "ms": 43,
+        "transfer": 687
+      },
+      {
+        "name": "/assets/v05/import/57/5717e06e-2f14-468f-8268-69c27dbaac26.json",
+        "start": 3500,
+        "end": 3527,
+        "ms": 27,
+        "transfer": 372
+      },
+      {
+        "name": "/assets/v05/native/22/22af8a9c-9289-4402-9215-aa8a385d2174/NotoSerifSC-Subset-Bold-cocos.ttf",
+        "start": 3513,
+        "end": 3910,
+        "ms": 397,
+        "transfer": 926296
+      },
+      {
+        "name": "/assets/v05/native/20/20eca06d-40d0-4bd8-9bbf-0f945ad7ac1c/LXGWWenKaiSC-Subset-Regular-cocos.ttf",
+        "start": 3514,
+        "end": 4092,
+        "ms": 577,
+        "transfer": 647708
+      }
+    ],
+    "audio": []
+  }
+}
