@@ -106,7 +106,9 @@ export class AssetCatalog {
       else jobs.push(loadResource<SpriteFrame>(activeBundle, path, SpriteFrame).then((frame) => frame ? this.storeSprite(id, frame) : loadResource<Texture2D>(activeBundle, path + "/texture", Texture2D).then((asset) => this.storeSprite(id, this.toSpriteFrame(asset)))));
     }
     for (const id of [...UI_NINEPATCH_IDS, ...UI_USER_PILOT_IDS, ...UI_USER_FULL_IDS]) {
-      const path = prefix + V05_RESOURCE_PATHS[id].replace(/^v0\.5\//, "") + ".nine-patch";
+      const resourcePath = V05_RESOURCE_PATHS[id];
+      if (!resourcePath) continue;
+      const path = prefix + resourcePath.replace(/^v0\.5\//, "") + ".nine-patch";
       jobs.push(loadResource<JsonAsset>(activeBundle, path, JsonAsset).then((asset) => this.storeNinePatch(id, asset)));
     }
     for (let index = 0; index < jobs.length; index += 24) await Promise.all(jobs.slice(index, index + 24));

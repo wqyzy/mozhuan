@@ -103,26 +103,30 @@ test("B17/B18 expose 20 stable ids across balls, paddles and effects", () => {
   assert.equal(new Set(EXPECTED_IDS).size, 20);
 });
 
-test("B17/B18 paths use formal 128px assets and every fallback resolves", () => {
+test("B17/B18 保留 6 球 + 6 挡板 128px 图标，8 个旧特效已清理", () => {
   const batches = { b17: 0, b18: 0 };
   for (const [id, resourcePath] of Object.entries(B17_B18_RESOURCE_PATHS)) {
     assert.match(resourcePath, /^v0\.5\/formal\/b1[78]\/.+-128$/);
+    if (B17_B18_FX_IDS.includes(id)) {
+      assert.equal(V05_RESOURCE_PATHS[id], undefined, id + " fx cleaned");
+      continue;
+    }
     const diskPath = resourcePath.replace(/^v0\.5/, "v05");
     assert.ok(fs.existsSync(path.join(ROOT, "game/assets", diskPath + ".png")), id);
-    const fallback = B17_B18_FALLBACKS[id];
-    assert.equal(typeof fallback, "string", id + " fallback");
-    assert.ok(V05_RESOURCE_PATHS[fallback], id + " unresolved fallback " + fallback);
+    assert.equal(V05_RESOURCE_PATHS[id], resourcePath, id);
+    assert.equal(typeof B17_B18_FALLBACKS[id], "string", id + " fallback");
     const batch = resourcePath.match(/\/formal\/(b1[78])\//)[1];
     batches[batch]++;
   }
-  assert.deepEqual(batches, { b17: 10, b18: 10 });
+  assert.deepEqual(batches, { b17: 6, b18: 6 });
   assert.deepEqual(Object.keys(B17_B18_FALLBACKS).sort(), [...EXPECTED_IDS].sort());
 });
 
-test("all 60 formal PNG variants have correct dimensions, alpha and <=96 colors", () => {
+test("12 retained formal 128px PNGs have correct dimensions, alpha and <=96 colors", () => {
   let count = 0;
-  for (const resourcePath of Object.values(B17_B18_RESOURCE_PATHS)) {
-    for (const size of SIZES) {
+  for (const [id, resourcePath] of Object.entries(B17_B18_RESOURCE_PATHS)) {
+    if (B17_B18_FX_IDS.includes(id)) continue;
+    for (const size of [128]) {
       const file = gamePathOf(resourcePath, size);
       assert.ok(fs.existsSync(file), file);
       const png = decodePng(fs.readFileSync(file));
@@ -134,13 +138,14 @@ test("all 60 formal PNG variants have correct dimensions, alpha and <=96 colors"
       count++;
     }
   }
-  assert.equal(count, 60);
+  assert.equal(count, 12);
 });
 
-test("60 texture metas are unique, alpha-enabled and nearest filtered", () => {
+test("12 retained texture metas are unique, alpha-enabled and nearest filtered (32/64 cleaned)", () => {
   const uuids = new Set();
-  for (const resourcePath of Object.values(B17_B18_RESOURCE_PATHS)) {
-    for (const size of SIZES) {
+  for (const [id, resourcePath] of Object.entries(B17_B18_RESOURCE_PATHS)) {
+    if (B17_B18_FX_IDS.includes(id)) continue;
+    for (const size of [128]) {
       const file = gamePathOf(resourcePath, size);
       const meta = JSON.parse(fs.readFileSync(file + ".meta", "utf8"));
       assert.equal(meta.importer, "image", path.basename(file) + " importer");
@@ -152,7 +157,7 @@ test("60 texture metas are unique, alpha-enabled and nearest filtered", () => {
       uuids.add(meta.uuid);
     }
   }
-  assert.equal(uuids.size, 60);
+  assert.equal(uuids.size, 12);
 
   for (const batch of ["b17", "b18"]) {
     const folderMeta = path.join(ROOT, "game/assets/v05/formal/" + batch + "/" + batch + ".meta");

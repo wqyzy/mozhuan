@@ -30,23 +30,23 @@ test("both user packs are archived with their original files and hashes", () => 
   }
 });
 
-test("eight page-scoped pilot assets have PNG, sidecar, meta and runtime paths", () => {
+test("pilot runtime PNG/sidecar cleaned 2026-12-19; runtime manifest mappings retained (redirects to user-full)", () => {
   assert.equal(sourceManifest.runtimeAssets.length, 8);
   for (const asset of sourceManifest.runtimeAssets) {
     const imagePath = path.join(root, asset.runtimePath);
     const sidecarPath = path.join(root, asset.sidecarPath);
-    assert.ok(fs.existsSync(imagePath), asset.id);
-    assert.ok(fs.existsSync(imagePath + ".meta"), asset.id);
-    assert.ok(fs.existsSync(sidecarPath), asset.id);
-    assert.ok(fs.existsSync(sidecarPath + ".meta"), asset.id);
-    assert.deepEqual(pngSize(imagePath), { width: asset.width, height: asset.height });
+    assert.ok(!fs.existsSync(imagePath), asset.id + " game png cleaned");
+    assert.ok(!fs.existsSync(imagePath + ".meta"), asset.id + " game meta cleaned");
+    assert.ok(!fs.existsSync(sidecarPath), asset.id + " game sidecar cleaned");
     assert.ok(runtimeManifest.includes('"' + asset.id + '": "v0.5/ui/user-pilot/' + asset.pack + "/" + path.parse(asset.image).name + '"'), asset.id);
   }
 });
 
-test("pilot sidecars use explicit even insets and matching stretch rectangles", () => {
+test("pilot sidecar archive retained and uses explicit even insets with matching stretch rectangles", () => {
   for (const asset of sourceManifest.runtimeAssets) {
-    const sidecar = JSON.parse(fs.readFileSync(path.join(root, asset.sidecarPath), "utf8"));
+    const sidecarFile = fs.readdirSync(path.join(root, "assets-source/furnace-fire/ui/user-provided-20261214"), { recursive: true }).find((name) => String(name).endsWith(path.basename(asset.sidecarPath)));
+    assert.ok(sidecarFile, asset.id + " source sidecar retained");
+    const sidecar = JSON.parse(fs.readFileSync(path.join(root, "assets-source/furnace-fire/ui/user-provided-20261214", sidecarFile), "utf8"));
     assert.equal(sidecar.id, asset.id);
     assert.equal(sidecar.width, asset.width);
     assert.equal(sidecar.height, asset.height);
@@ -77,12 +77,12 @@ test("P01 uses homepage v3 assets and P07 uses order-original assets only", () =
   assert.doesNotMatch(viewSource.slice(toolStart, layoutStart), /v05\.ui\.pilot\./);
 });
 
-test("engine asset manifest registers all pilot PNG and sidecar files", () => {
+test("engine asset manifest no longer registers cleaned pilot game files", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "game/assets/v05/asset-manifest.json"), "utf8"));
   for (const asset of sourceManifest.runtimeAssets) {
     for (const filePath of [asset.runtimePath, asset.sidecarPath]) {
       const relative = filePath.replace(/^game\/assets\//, "");
-      assert.ok(manifest.files.some((entry) => entry.path === relative), relative);
+      assert.ok(!manifest.files.some((entry) => entry.path === relative), relative + " cleaned from manifest");
     }
   }
 });

@@ -23,8 +23,8 @@ function methodText(name) {
   return methodSource(name);
 }
 
-test("combat background is back on the pure-color grid and the generated night backdrop is not registered", () => {
-  assert.equal(V05_RESOURCE_PATHS["v05.bg.battle"], "v0.5/backgrounds/d02-720x1280");
+test("combat background is pure-color grid; old d02 backdrop cleaned 2026-12-19", () => {
+  assert.equal(V05_RESOURCE_PATHS["v05.bg.battle"], undefined);
   assert.equal(V05_RESOURCE_PATHS["v05.bg.battle.forgeNight"], undefined);
   assert.equal(V05_FALLBACK_SPRITES["v05.bg.battle.forgeNight"], undefined);
 });

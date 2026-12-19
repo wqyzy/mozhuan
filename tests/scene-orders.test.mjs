@@ -56,7 +56,8 @@ test("scene content has five scenes and twenty-five deterministic orders", () =>
     assert.ok(["multi-ball", "chain", "precision"].includes(order.buildTag));
   });
   assert.equal(getSceneOrders("ancient-temple")[4].goal.type, "boss");
-  for (const scene of SCENES) assert.ok(V05_RESOURCE_PATHS[scene.assetId], scene.assetId);
+  // 2026-12-19：旧 B01 场景卡已清理，scene.assetId 不再登记；场景背景改用 v05.bg.scene.*。
+  for (const scene of SCENES) assert.equal(V05_RESOURCE_PATHS[scene.assetId], undefined, scene.assetId + " cleaned");
   for (const order of SCENE_ORDERS) {
     assert.ok(order.assetId, order.id);
     assert.ok(V05_RESOURCE_PATHS[order.assetId], order.assetId);

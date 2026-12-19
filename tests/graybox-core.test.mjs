@@ -94,10 +94,10 @@ test("v0.5 order and codex asset ids resolve through rarity suffixes", () => {
   assert.equal(resolveCodexAssetId("tongzhong"), "v05.codex.ware.xiaotongzhong");
 });
 
-test("v0.5 scene backgrounds keep storefront, shop interior and battle roles distinct", () => {
+test("v0.5 scene backgrounds keep storefront and shop interior; battle uses pure-color grid (d02 cleaned)", () => {
   assert.equal(V05_RESOURCE_PATHS["v05.bg.storefront"], "v0.5/backgrounds/d03-shop-720x1280");
   assert.equal(V05_RESOURCE_PATHS["v05.bg.shopInterior"], "v0.5/formal/backgrounds/art-006-battle-720x1280");
-  assert.equal(V05_RESOURCE_PATHS["v05.bg.battle"], "v0.5/backgrounds/d02-720x1280");
+  assert.equal(V05_RESOURCE_PATHS["v05.bg.battle"], undefined);
 });
 
 test("geometry helpers detect circle-rect overlap", () => {

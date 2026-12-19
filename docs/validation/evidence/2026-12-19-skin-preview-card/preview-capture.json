@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-12-19T03:39:59.907Z",
+  "clickProbe": {
+    "card": "InventoryCard:ball-clean-stone",
+    "opened": true
+  },
+  "ballProbe": {
+    "labels": [
+      "青石余火球",
+      "×"
+    ],
+    "children": [
+      {
+        "name": "asset:v05.ball.bluestone",
+        "w": 256,
+        "h": 256
+      }
+    ]
+  },
+  "closed": true,
+  "closedAfter": true,
+  "newPaddleProbe": {
+    "labels": [
+      {
+        "text": "太极乾坤挡板",
+        "font": "NotoSerifSC-Subset-Bold-cocos"
+      },
+      {
+        "text": "×",
+        "font": "LXGWWenKaiSC-Subset-Regular-cocos"
+      }
+    ],
+    "stageChildren": [
+      {
+        "name": "asset:v05.A12.4",
+        "w": 432,
+        "h": 216
+      }
+    ]
+  },
+  "probe": {
+    "failures": [],
+    "screen": "SceneInventory"
+  },
+  "errors": []
+}

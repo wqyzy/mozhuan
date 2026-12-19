@@ -3216,6 +3216,26 @@ export class GrayboxView {
     title.node.parent = node; title.node.setPosition(40, 38, 0); title.horizontalAlign = Label.HorizontalAlign.LEFT;
     const meta = this.makeLabel(RARITY_NAMES[item.rarity] + " · 持有 " + item.count, 40, 14, 18, UI_COLOR.muted, 200, 24);
     meta.node.parent = node; meta.node.setPosition(40, 14, 0); meta.horizontalAlign = Label.HorizontalAlign.LEFT;
+    // 2026-12-19：点击卡片上半区（图标/名称）弹出皮肤大图预览；不遮挡下方装备/兑换按钮，拖动滚动时不误触发。
+    const previewHit = new Node("InventoryPreviewHit");
+    previewHit.parent = node;
+    previewHit.setPosition(0, 34, 0);
+    previewHit.addComponent(UITransform).contentSize = new Size(292, 54);
+    previewHit.addComponent(Graphics);
+    let previewPointer: number | null = null;
+    previewHit.on(Input.EventType.TOUCH_START, (event: any) => {
+      if (this.finaleOverlay) return;
+      previewPointer = event?.pointerId ?? 0;
+    }, this);
+    previewHit.on(Input.EventType.TOUCH_END, (event: any) => {
+      if (previewPointer !== (event?.pointerId ?? 0)) return;
+      previewPointer = null;
+      if (this.finaleOverlay || this.cardScroll?.moved) return;
+      this.showSkinPreview(item.slot, item.id, item.name);
+    }, this);
+    previewHit.on(Input.EventType.TOUCH_CANCEL, (event: any) => {
+      if (previewPointer === (event?.pointerId ?? 0)) previewPointer = null;
+    }, this);
     const equip = this.makeButton(item.equipped ? "卸下" : "装备", -72, -26, 132, 88, () => {
       if (item.equipped) this.command({ type: "UNEQUIP_CHEST_ITEM", slot: item.slot });
       else this.command({ type: "EQUIP_CHEST_ITEM", itemId: item.id });
@@ -4284,6 +4304,207 @@ export class GrayboxView {
     if (frame !== undefined) return { asset: "v05.A03." + frame, tint: new Color(255, 255, 255) };
     if (look === "paddle-old-wood") return { asset: "v05.A02.0", tint: equipmentColor("paddle-old-wood", new Color(255, 255, 255)) };
     return { asset: "v05.A02.0", tint: new Color(255, 255, 255) };
+  }
+
+  /** 2026-12-19：宝箱装备页挡板预览用横版战斗帧（A12 新皮肤 / A03 旧皮肤 / A02 旧木或默认）。 */
+  private inventoryPaddlePreview(itemId: string): { asset: string; tint: Color } {
+    const white = new Color(255, 255, 255);
+    const newFrame = PADDLE_SKIN_FRAME[itemId];
+    if (newFrame !== undefined) return { asset: "v05.A12." + newFrame, tint: white };
+    const oldFrame = PADDLE_ITEM_SKIN_FRAME[itemId];
+    if (oldFrame !== undefined) return { asset: "v05.A03." + oldFrame, tint: white };
+    return { asset: "v05.A02.0", tint: itemId === "paddle-old-wood" ? equipmentColor("paddle-old-wood", white) : white };
+  }
+
+  /** 2026-12-19 用户要求：点击宝箱与装备页的球/挡板皮肤，在屏幕中央弹出精美卡片做横版大图预览。 */
+  showSkinPreview(slot: "ball" | "paddle", itemId: string, name: string): void {
+    const existing = this.uiRoot?.getChildByName("SkinPreviewOverlay");
+    if (existing) existing.destroy();
+    const p = {
+      paper: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paper"]),
+      paperShade: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperShade"]),
+      paperDeep: pixelColor(V3_SEMANTIC_COLOR["v3.surface.paperDeep"]),
+      wood: pixelColor(V3_SEMANTIC_COLOR["v3.frame.wood"]),
+      woodDark: pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDark"]),
+      woodDeepest: pixelColor(V3_SEMANTIC_COLOR["v3.frame.woodDeepest"]),
+      ink: pixelColor(V3_SEMANTIC_COLOR["v3.text.primary"]),
+      inkSoft: pixelColor(V3_SEMANTIC_COLOR["v3.text.secondary"]),
+      inkOnDark: pixelColor(V3_SEMANTIC_COLOR["v3.text.onDark"]),
+      ember: pixelColor(V3_SEMANTIC_COLOR["v3.action.primary"]),
+      emberLight: pixelColor(V3_SEMANTIC_COLOR["v3.action.primaryHighlight"]),
+      emberGlow: pixelColor(V3_SEMANTIC_COLOR["v3.state.selected"]),
+      emberDark: pixelColor(V3_SEMANTIC_COLOR["v3.action.primaryShadow"]),
+      shadow: pixelColor(V3_SEMANTIC_COLOR["v3.fx.shadow"]),
+    };
+    // 2026-12-19：全屏遮罩按实际可见区域绘制，高屏/异形屏也要盖满上下，不能只盖 720×1280 设计画布。
+    const visible = ccView.getVisibleSize();
+    const visibleScale = this.worldScale > 0 ? this.worldScale : Math.min(visible.width / 720, visible.height / 1280);
+    const coverWidth = visibleScale > 0 ? Math.max(720, visible.width / visibleScale) : 720;
+    const coverHeight = visibleScale > 0 ? Math.max(1280, visible.height / visibleScale) : 1280;
+    const overlay = new Node("SkinPreviewOverlay");
+    overlay.parent = this.uiRoot;
+    overlay.addComponent(UITransform).contentSize = new Size(coverWidth, coverHeight);
+    const bg = overlay.addComponent(Graphics);
+    bg.fillColor = withAlpha(p.shadow, 0.82);
+    bg.fillRect(-coverWidth / 2, -coverHeight / 2, coverWidth, coverHeight);
+    bg.fill();
+    bg.fillColor = withAlpha(p.ember, 0.12);
+    bg.circle(0, 40, 380);
+    bg.fill();
+    bg.fillColor = withAlpha(p.emberLight, 0.1);
+    bg.circle(0, 40, 270);
+    bg.fill();
+    overlay.on(Input.EventType.TOUCH_START, () => {}, this);
+    overlay.on(Input.EventType.TOUCH_END, () => { if (overlay.isValid) overlay.destroy(); }, this);
+
+    const card = new Node("SkinPreviewCard");
+    card.parent = overlay;
+    card.setPosition(0, 24, 0);
+    card.addComponent(UITransform).contentSize = new Size(560, 680);
+    card.on(Input.EventType.TOUCH_END, (event: any) => { if (event) event.propagationStopped = true; }, this);
+    const g = card.addComponent(Graphics);
+    // 深色外框 + 木框 + 金/铜双内框 + 暗漆展台
+    g.fillColor = withAlpha(p.shadow, 0.7);
+    g.roundRect(-270, -344, 560, 680, 28);
+    g.fill();
+    g.fillColor = p.woodDeepest;
+    g.roundRect(-264, -336, 528, 672, 24);
+    g.fill();
+    g.fillColor = p.woodDark;
+    g.roundRect(-257, -329, 514, 658, 20);
+    g.fill();
+    g.strokeColor = p.wood;
+    g.lineWidth = 4;
+    g.roundRect(-257, -329, 514, 658, 20);
+    g.stroke();
+    g.fillColor = withAlpha(p.shadow, 0.96);
+    g.roundRect(-243, -315, 486, 630, 12);
+    g.fill();
+    g.strokeColor = withAlpha(p.emberLight, 0.9);
+    g.lineWidth = 3;
+    g.roundRect(-234, -306, 468, 612, 8);
+    g.stroke();
+    g.strokeColor = withAlpha(p.wood, 0.9);
+    g.lineWidth = 2;
+    g.roundRect(-224, -296, 448, 592, 6);
+    g.stroke();
+    // 四角金钉与回纹折线
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        const cx = sx * 214;
+        const cy = sy * 286;
+        g.strokeColor = withAlpha(p.emberGlow, 0.85);
+        g.lineWidth = 3;
+        g.moveTo(cx - sx * 20, cy + sy * 2);
+        g.lineTo(cx - sx * 20, cy + sy * 20);
+        g.lineTo(cx - sx * 2, cy + sy * 20);
+        g.stroke();
+        g.fillColor = withAlpha(p.emberGlow, 0.95);
+        g.roundRect(cx - 6, cy - 6, 12, 12, 2);
+        g.fill();
+        g.fillColor = p.woodDark;
+        g.roundRect(cx - 2, cy - 2, 4, 4, 1);
+        g.fill();
+      }
+    }
+    // 展台
+    const stage = new Node("SkinPreviewStage");
+    stage.parent = card;
+    stage.setPosition(0, 88, 0);
+    stage.addComponent(UITransform).contentSize = new Size(464, 336);
+    const sg = stage.addComponent(Graphics);
+    sg.fillColor = withAlpha(p.woodDark, 0.86);
+    sg.roundRect(-232, -168, 464, 336, 14);
+    sg.fill();
+    sg.fillColor = withAlpha(p.woodDeepest, 0.92);
+    sg.roundRect(-222, -158, 444, 316, 10);
+    sg.fill();
+    sg.strokeColor = withAlpha(p.emberLight, 0.65);
+    sg.lineWidth = 2;
+    sg.roundRect(-222, -158, 444, 316, 10);
+    sg.stroke();
+    sg.strokeColor = withAlpha(p.paperDeep, 0.5);
+    sg.lineWidth = 2;
+    sg.roundRect(-208, -144, 416, 288, 6);
+    sg.stroke();
+    sg.fillColor = withAlpha(p.ember, 0.16);
+    sg.circle(0, 0, 146);
+    sg.fill();
+    sg.fillColor = withAlpha(p.emberLight, 0.14);
+    sg.circle(0, 0, 96);
+    sg.fill();
+    for (const [sx, sy, size] of [[-190, 126, 5], [184, 112, 4], [-176, -116, 4], [192, -122, 5], [138, 134, 3], [-136, -132, 3]] as const) {
+      sg.fillColor = withAlpha(p.emberGlow, 0.85);
+      sg.moveTo(sx, sy + size);
+      sg.lineTo(sx + size, sy);
+      sg.lineTo(sx, sy - size);
+      sg.lineTo(sx - size, sy);
+      sg.close();
+      sg.fill();
+    }
+    if (slot === "ball") {
+      const asset = INVENTORY_BALL_ICONS[itemId] ?? "v05.ball.ember";
+      const sprite = this.makeOptionalAssetSprite(asset, stage, 0, 0, 256, 256);
+      if (sprite) sprite.color = new Color(255, 255, 255);
+    } else {
+      const preview = this.inventoryPaddlePreview(itemId);
+      const sprite = this.makeOptionalAssetSprite(preview.asset, stage, 0, 4, 432, 216);
+      if (sprite) sprite.color = preview.tint;
+    }
+    // 分隔纹饰：金线 + 菱形
+    g.strokeColor = withAlpha(p.emberLight, 0.65);
+    g.lineWidth = 2;
+    g.moveTo(-150, -112);
+    g.lineTo(-24, -112);
+    g.moveTo(24, -112);
+    g.lineTo(150, -112);
+    g.stroke();
+    g.fillColor = withAlpha(p.emberGlow, 0.95);
+    g.moveTo(0, -100);
+    g.lineTo(12, -112);
+    g.lineTo(0, -124);
+    g.lineTo(-12, -112);
+    g.close();
+    g.fill();
+    g.fillColor = p.ember;
+    g.circle(0, -112, 3);
+    g.fill();
+    // 底部暗纹
+    g.strokeColor = withAlpha(p.emberLight, 0.4);
+    g.lineWidth = 2;
+    g.moveTo(-92, -282);
+    g.lineTo(-12, -282);
+    g.moveTo(12, -282);
+    g.lineTo(92, -282);
+    g.stroke();
+    g.fillColor = withAlpha(p.emberLight, 0.55);
+    g.moveTo(0, -275);
+    g.lineTo(7, -282);
+    g.lineTo(0, -289);
+    g.lineTo(-7, -282);
+    g.close();
+    g.fill();
+    const nameLabel = createPixelLabel(card, name, 0, -188, { fontSize: 40, color: p.emberGlow, width: 460, height: 58 });
+    nameLabel.font = this.assets.getFont("font.title");
+    // 右上角关闭按钮（内容区仅皮肤图 + 名称，关闭按钮为操作控件）
+    const closeBtn = new Node("SkinPreviewClose");
+    closeBtn.parent = card;
+    closeBtn.setPosition(228, 288, 0);
+    closeBtn.addComponent(UITransform).contentSize = new Size(64, 64);
+    const cg = closeBtn.addComponent(Graphics);
+    cg.fillColor = withAlpha(p.woodDeepest, 0.95);
+    cg.circle(0, 0, 21);
+    cg.fill();
+    cg.strokeColor = withAlpha(p.emberLight, 0.9);
+    cg.lineWidth = 3;
+    cg.circle(0, 0, 21);
+    cg.stroke();
+    const closeLabel = createPixelLabel(closeBtn, "×", 0, 0, { fontSize: 30, color: p.emberGlow, width: 40, height: 40 });
+    closeLabel.font = this.assets.getFont("font.body");
+    closeBtn.on(Input.EventType.TOUCH_END, (event: any) => {
+      if (event) event.propagationStopped = true;
+      if (overlay.isValid) overlay.destroy();
+    }, this);
   }
 
   showError(message: string): void {

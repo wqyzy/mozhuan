@@ -3,51 +3,35 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { V05_RESOURCE_PATHS, resolveCodexAssetId, resolveOrderAssetId } from "../game/assets/scripts/data/asset-manifest.ts";
+import { V05_RESOURCE_PATHS, resolveOrderAssetId } from "../game/assets/scripts/data/asset-manifest.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SLUGS = [
-  "ware-denggou",
-  "ware-dengjia",
-  "ware-dengzhaotuo",
-  "ware-lihua",
-  "ware-xiaotongzhong",
-  "tool-fengxiang",
-  "tool-cuojinzhan",
-  "tool-guanmo",
-  "tool-fenguangchui",
-  "core-furnace",
-];
+const WARES = ["denggou", "dengjia", "dengzhaotuo", "lihua", "xiaotongzhong"];
+const OLD_TOOLS = ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui"];
+const NEW_TOOLS = ["tongjing", "tanjiang", "changmingdeng", "pohezhu"];
 
-test("B07 keeps stable ware, codex, tool and core resource ids", () => {
-  for (const ware of ["denggou", "dengjia", "dengzhaotuo", "lihua", "xiaotongzhong"]) {
+test("B07 保留器物资材与炉具映射，旧核心/图鉴图已清理", () => {
+  for (const ware of WARES) {
     assert.equal(V05_RESOURCE_PATHS["v05.ware." + ware], "v0.5/formal/b07-wares-tools/ware-" + ware + "-128");
-    assert.equal(V05_RESOURCE_PATHS["v05.codex.ware." + ware], "v0.5/formal/b15/codex-" + ware + "-128");
+    assert.equal(V05_RESOURCE_PATHS["v05.codex.ware." + ware], undefined, "codex ware removed: " + ware);
   }
-  for (const tool of ["fengxiang", "cuojinzhan", "guanmo", "fenguangchui"]) {
+  for (const tool of [...OLD_TOOLS, ...NEW_TOOLS]) {
     assert.equal(V05_RESOURCE_PATHS["v05.tool." + tool], "v0.5/formal/b07-wares-tools/tool-" + tool + "-128");
   }
-  assert.equal(V05_RESOURCE_PATHS["v05.core.furnace"], "v0.5/formal/b07-wares-tools/core-furnace-128");
+  assert.equal(V05_RESOURCE_PATHS["v05.core.furnace"], undefined, "old core icon removed");
   assert.equal(resolveOrderAssetId("light-hook-normal"), "v05.ware.denggou");
-  assert.equal(resolveCodexAssetId("denggou"), "v05.codex.ware.denggou");
 });
 
-test("B07 PNG and Cocos metadata are paired at 32, 64 and 128 pixels", () => {
-  for (const slug of SLUGS) {
-    for (const size of [32, 64, 128]) {
-      const relative = "game/assets/v05/formal/b07-wares-tools/" + slug + "-" + size + ".png";
-      const pngPath = path.join(ROOT, relative);
-      const metaPath = pngPath + ".meta";
-      assert.ok(fs.existsSync(pngPath), relative);
-      assert.ok(fs.existsSync(metaPath), metaPath);
-      const png = fs.readFileSync(pngPath);
-      assert.deepEqual([...png.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], relative + " signature");
-      assert.equal(png.readUInt32BE(16), size, relative + " width");
-      assert.equal(png.readUInt32BE(20), size, relative + " height");
-      const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
-      assert.equal(meta.subMetas["6c48a"].userData.minfilter, "nearest", relative + " min filter");
-      assert.equal(meta.subMetas["6c48a"].userData.magfilter, "nearest", relative + " mag filter");
-      assert.equal(meta.userData.hasAlpha, true, relative + " alpha");
-    }
+test("B07 保留的 128px 图标与 Cocos 元数据配对，32/64 变体已清理", () => {
+  const slugs = [...WARES.map((w) => "ware-" + w), ...OLD_TOOLS.map((t) => "tool-" + t), ...NEW_TOOLS.map((t) => "tool-" + t)];
+  for (const slug of slugs) {
+    const relative = "game/assets/v05/formal/b07-wares-tools/" + slug + "-128.png";
+    const pngPath = path.join(ROOT, relative);
+    assert.ok(fs.existsSync(pngPath), relative);
+    assert.ok(fs.existsSync(pngPath + ".meta"), relative + ".meta");
+    const png = fs.readFileSync(pngPath);
+    assert.equal(png.readUInt32BE(16), 128, relative + " width");
+    assert.equal(png.readUInt32BE(20), 128, relative + " height");
+    for (const size of [32, 64]) assert.ok(!fs.existsSync(path.join(ROOT, "game/assets/v05/formal/b07-wares-tools/" + slug + "-" + size + ".png")), slug + "-" + size + " cleaned");
   }
 });

@@ -14,16 +14,16 @@ const CHARACTERS = [
   ["tongbo", "tongbo"],
   ["zhishi", "weaver"],
   ["lao-kan", "lao-kan"],
-  ["ding-jiu", "ding-jiu"],
   ["su-er", "su-er"],
   ["liu-xianzi", "liu-xianzi"],
 ];
 
-test("B10 keeps stable customer ids and maps all ten characters", () => {
+test("B10 keeps stable customer ids for nine retained characters (ding-jiu cleaned 2026-12-19)", () => {
   for (const [customerId, slug] of CHARACTERS) {
     const file = slug + "-128";
     assert.equal(V05_RESOURCE_PATHS["v05.customer." + customerId], "v0.5/formal/b10-characters/" + file);
   }
+  assert.equal(V05_RESOURCE_PATHS["v05.customer.ding-jiu"], undefined, "ding-jiu cleaned");
 });
 
 test("customer visuals never fall back to legacy P0 character art", () => {
@@ -32,9 +32,9 @@ test("customer visuals never fall back to legacy P0 character art", () => {
   }
 });
 
-test("B10 PNG and Cocos metadata are paired at 32, 64 and 128 pixels", () => {
+test("B10 保留的 128px 角色 PNG 与 Cocos 元数据配对（32/64 已清理）", () => {
   for (const [, slug] of CHARACTERS) {
-    for (const size of [32, 64, 128]) {
+    for (const size of [128]) {
       const relative = "game/assets/v05/formal/b10-characters/" + slug + "-" + size + ".png";
       const pngPath = path.join(ROOT, relative);
       const metaPath = pngPath + ".meta";

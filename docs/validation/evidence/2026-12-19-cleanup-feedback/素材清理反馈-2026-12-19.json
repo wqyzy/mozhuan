@@ -1,0 +1,6293 @@
+{
+  "title": "《炉火不熄》素材清理反馈",
+  "generatedAt": "2026-12-19T03:20:01.418Z",
+  "source": "docs/design/2026-12-19-素材使用与清理判断清单.html",
+  "counts": {
+    "clean": 878,
+    "keep": 19,
+    "unsure": 0,
+    "changed": 762,
+    "decidable": 897
+  },
+  "decisions": {
+    "v05/backgrounds/d02-720x1280.jpg": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 57571
+    },
+    "v05/ui/c01.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 16705
+    },
+    "v05/formal/b02/panel-main-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 8779
+    },
+    "v05/ui/c02-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 632
+    },
+    "v05/ui/c02-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 639
+    },
+    "v05/ui/c02-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1527
+    },
+    "v05/formal/b03/button-primary-normal-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 4201
+    },
+    "v05/formal/b03/button-primary-pressed-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6109
+    },
+    "v05/formal/b03/button-primary-disabled-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 3991
+    },
+    "v05/formal/b03/button-secondary-normal-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5003
+    },
+    "v05/formal/b03/button-secondary-pressed-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5209
+    },
+    "v05/formal/b03/button-secondary-disabled-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 4227
+    },
+    "v05/formal/b03/button-ghost-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 7778
+    },
+    "v05/ui/c02-ghost-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 677
+    },
+    "v05/ui/c02-ghost-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1600
+    },
+    "v05/ui/c03.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1170
+    },
+    "v05/ui/c04-core-progress.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 300
+    },
+    "v05/formal/icons-b04/icon-calendar-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2737
+    },
+    "v05/formal/icons-b04/icon-record-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 950
+    },
+    "v05/formal/icons-b04/icon-map-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5914
+    },
+    "v05/formal/chests-b19/scene-chest-bronze-open.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 3039
+    },
+    "v05/formal/chests-b19/scene-chest-silver-open.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 3008
+    },
+    "v05/formal/chests-b19/scene-chest-gold-open.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 3016
+    },
+    "v05/formal/badges-b05/stars-standard-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2930
+    },
+    "v05/formal/badges-b05/stars-premium-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 2930
+    },
+    "v05/formal/badges-b05/star-premium-filled-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 4467
+    },
+    "v05/formal/badges-b05/star-premium-empty-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 3809
+    },
+    "v05/formal/badges-b05/status-locked-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3871
+    },
+    "v05/formal/badges-b05/status-complete-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6224
+    },
+    "v05/formal/badges-b05/nameplate-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 576
+    },
+    "v05/ui/c05-order-tier-1.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 279
+    },
+    "v05/ui/c05-order-tier-2.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 310
+    },
+    "v05/ui/c05-order-tier-3.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 390
+    },
+    "v05/formal/b01/shop-interior-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 180907
+    },
+    "v05/formal/b01/town-atlas-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 210551
+    },
+    "v05/formal/b01/lantern-street-day-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 195166
+    },
+    "v05/formal/b01/chapter-transition-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 115045
+    },
+    "v05/formal/b02/panel-main-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 209064
+    },
+    "v05/formal/b02/panel-card-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 190833
+    },
+    "v05/formal/b02/ticket-tall-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 115078
+    },
+    "v05/formal/b02/ticket-wide-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 113118
+    },
+    "v05/formal/b02/panel-combat-hud-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 94376
+    },
+    "v05/formal/b02/panel-dialog-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 141394
+    },
+    "v05/formal/b02/panel-codex-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 152453
+    },
+    "v05/formal/b02/panel-reward-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 124694
+    },
+    "v05/formal/b02/panel-inventory-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 120053
+    },
+    "v05/formal/b02/panel-pause-720w.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 114001
+    },
+    "v05/formal/b03/button-selected-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 7139
+    },
+    "v05/formal/b03/button-arrow-left-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6936
+    },
+    "v05/formal/b03/button-arrow-right-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6809
+    },
+    "v05/formal/b06/hud-heat-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 8910
+    },
+    "v05/formal/b06/hud-core-hp-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 7704
+    },
+    "v05/formal/b06/hud-scene-progress-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 17390
+    },
+    "v05/formal/b06/hud-chest-threshold-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 11991
+    },
+    "v05/formal/b06/hud-combo-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 8325
+    },
+    "v05/formal/b06/hud-timer-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6633
+    },
+    "v05/formal/b06/hud-shield-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5352
+    },
+    "v05/formal/b06/hud-overdrive-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 9242
+    },
+    "v05/formal/b06/hud-notification-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 7148
+    },
+    "v05/formal/b06/hud-tutorial-128h.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 8440
+    },
+    "v05/formal/b01/scene-card-lantern-street-880x280.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 41326
+    },
+    "v05/formal/b01/scene-card-ancient-temple-880x280.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 49849
+    },
+    "v05/formal/b01/scene-card-farmstead-880x280.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 49002
+    },
+    "v05/formal/b01/scene-card-embroidery-workshop-880x280.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 37963
+    },
+    "v05/formal/b01/scene-card-ferry-crossing-880x280.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 38438
+    },
+    "v05/formal/b11/drop-multiball-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 4896
+    },
+    "v05/formal/b11/drop-delay-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 4319
+    },
+    "v05/formal/b11/drop-shield-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 6480
+    },
+    "v05/formal/b11/drop-wide-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 5359
+    },
+    "v05/formal/b11/item-ember-group-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6576
+    },
+    "v05/formal/b11/item-ember-core-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5605
+    },
+    "v05/formal/b11/item-ember-sparks-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2075
+    },
+    "v05/formal/b11/item-tongs-group-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 4356
+    },
+    "v05/formal/b11/item-tongs-left-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2278
+    },
+    "v05/formal/b11/item-tongs-right-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2552
+    },
+    "v05/formal/b13/particle-spark-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 7141
+    },
+    "v05/formal/b13/particle-smoke-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3602
+    },
+    "v05/formal/b13/particle-debris-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6081
+    },
+    "v05/formal/b13/trail-ember-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 8491
+    },
+    "v05/formal/b13/hit-star-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6066
+    },
+    "v05/formal/b13/whitehot-edge-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6436
+    },
+    "v05/formal/b13/overdrive-ring-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6447
+    },
+    "v05/formal/b13/furnace-collapse-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 10205
+    },
+    "v05/formal/b13/boss-flash-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 11190
+    },
+    "v05/formal/b13/drop-ring-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 7283
+    },
+    "v05/formal/b14/result-success-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 6105
+    },
+    "v05/formal/b14/result-fail-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 5671
+    },
+    "v05/formal/b14/tutorial-drag-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 9147
+    },
+    "v05/formal/b14/tutorial-core-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 19348
+    },
+    "v05/formal/b14/tutorial-cards-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 10168
+    },
+    "v05/formal/b14/layout-wall-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 16061
+    },
+    "v05/formal/b14/layout-gate-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 11554
+    },
+    "v05/formal/b14/layout-spiral-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 23867
+    },
+    "v05/formal/b14/banner-chapter-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 5363
+    },
+    "v05/formal/b14/banner-lamps-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 10411
+    },
+    "v05/formal/b15/codex-denggou-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5932
+    },
+    "v05/formal/b15/codex-dengjia-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5532
+    },
+    "v05/formal/b15/codex-dengzhaotuo-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 7726
+    },
+    "v05/formal/b15/codex-lihua-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6752
+    },
+    "v05/formal/b15/codex-xiaotongzhong-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5931
+    },
+    "v05/formal/b15/fire-mark-full-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 8504
+    },
+    "v05/formal/b15/fire-mark-shallow-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 4978
+    },
+    "v05/formal/b15/skin-ember-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5338
+    },
+    "v05/formal/b15/skin-gold-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 7368
+    },
+    "v05/formal/b15/skin-heart-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 6914
+    },
+    "v05/formal/b16/share-card-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 4854
+    },
+    "v05/formal/b16/title-stamp-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 4315
+    },
+    "v05/formal/b16/header-scenes-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2519
+    },
+    "v05/formal/b16/header-furnace-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3606
+    },
+    "v05/formal/b16/setting-sound-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5702
+    },
+    "v05/formal/b16/setting-vibration-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 7774
+    },
+    "v05/formal/b16/setting-feedback-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5417
+    },
+    "v05/formal/b16/panel-help-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3501
+    },
+    "v05/formal/b16/notice-warning-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5312
+    },
+    "v05/formal/b16/notice-error-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5536
+    },
+    "v05/formal/b16/empty-state-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3501
+    },
+    "v05/formal/b17/fx-split-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 9279
+    },
+    "v05/formal/b17/fx-echo-combo-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 9241
+    },
+    "v05/formal/b17/fx-first-shield-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 9664
+    },
+    "v05/formal/b17/fx-ball-trail-aura-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 7530
+    },
+    "v05/formal/b18/paddle-skin-ember-rune-128.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 2399
+    },
+    "v05/formal/b18/paddle-skin-gold-128.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 2214
+    },
+    "v05/formal/b18/fx-paddle-perfect-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 5566
+    },
+    "v05/formal/b18/fx-paddle-shield-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 8157
+    },
+    "v05/formal/b18/fx-paddle-wide-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 4661
+    },
+    "v05/formal/b18/fx-paddle-hit-recover-128.png": {
+      "decision": "clean",
+      "suggestion": "keep",
+      "changed": true,
+      "section": "keep-state",
+      "bytes": 6641
+    },
+    "v05/ui/v3/button-primary-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 554
+    },
+    "v05/ui/v3/button-primary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 534
+    },
+    "v05/ui/v3/button-primary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 498
+    },
+    "v05/ui/v3/button-secondary-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 552
+    },
+    "v05/ui/v3/button-secondary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 515
+    },
+    "v05/ui/v3/button-secondary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 498
+    },
+    "v05/ui/v3/button-ghost-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 434
+    },
+    "v05/ui/v3/button-ghost-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 420
+    },
+    "v05/ui/v3/button-ghost-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 434
+    },
+    "v05/ui/v3/button-disabled-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 458
+    },
+    "v05/ui/v3/button-disabled-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 430
+    },
+    "v05/ui/v3/button-disabled-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 450
+    },
+    "v05/ui/v3/panel-dialog.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 995
+    },
+    "v05/ui/v3/panel-card.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 693
+    },
+    "v05/ui/v3/panel-hud.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 534
+    },
+    "v05/ui/v3/ticket-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 683
+    },
+    "v05/ui/v3/ticket-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 673
+    },
+    "v05/ui/v3/ticket-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 683
+    },
+    "v05/ui/v3/plaque.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 513
+    },
+    "v05/ui/v3/counter.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 551
+    },
+    "v05/ui/v3/progress-track.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 221
+    },
+    "v05/ui/v3/nameplate.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 322
+    },
+    "v05/ui/user-pilot/homepage-v3/home-button-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1894
+    },
+    "v05/ui/user-pilot/homepage-v3/home-button-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1874
+    },
+    "v05/ui/user-pilot/homepage-v3/home-button-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1911
+    },
+    "v05/ui/user-pilot/homepage-v3/home-dialog.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5507
+    },
+    "v05/ui/user-pilot/order-original/order-button-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 2086
+    },
+    "v05/ui/user-pilot/order-original/order-button-pressed.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1959
+    },
+    "v05/ui/user-pilot/order-original/order-button-disabled.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1764
+    },
+    "v05/ui/user-pilot/order-original/order-dialog.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 9425
+    },
+    "v05/ui/user-full/homepage-v3/button-primary-disabled.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1911
+    },
+    "v05/ui/user-full/homepage-v3/button-secondary-pressed.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1930
+    },
+    "v05/ui/user-full/homepage-v3/button-secondary-disabled.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1936
+    },
+    "v05/ui/user-full/homepage-v3/ticket-normal.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 3983
+    },
+    "v05/ui/user-full/homepage-v3/ticket-selected.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 4031
+    },
+    "v05/ui/user-full/homepage-v3/ticket-locked.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 3926
+    },
+    "v05/ui/user-full/order-original/button-primary-pressed.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1959
+    },
+    "v05/ui/user-full/order-original/button-primary-disabled.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1764
+    },
+    "v05/ui/user-full/order-original/button-secondary-pressed.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1760
+    },
+    "v05/ui/user-full/order-original/button-secondary-disabled.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 1486
+    },
+    "v05/ui/user-full/order-original/ticket-selected.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 7788
+    },
+    "v05/ui/user-full/order-original/ticket-locked.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 4658
+    },
+    "v05/ui/c05-order-tier-4.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 404
+    },
+    "v05/ui/c05-order-tier-5.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 397
+    },
+    "v05/ui/c07-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 670
+    },
+    "v05/ui/c08-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 905
+    },
+    "v05/ui/c07-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 803
+    },
+    "v05/ui/c08-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1099
+    },
+    "v05/ui/c07-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 664
+    },
+    "v05/ui/c08-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 780
+    },
+    "v05/ui/c09-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 899
+    },
+    "v05/ui/c09-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1037
+    },
+    "v05/ui/c09-codex-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 445
+    },
+    "v05/ui/c09-codex-discovered.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 538
+    },
+    "v05/ui/c09-codex-mythic.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 989
+    },
+    "v05/formal/b09-scene-wares/ware-blank-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3457
+    },
+    "v05/formal/b10-characters/ding-jiu-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5471
+    },
+    "v05/formal/b07-wares-tools/core-furnace-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 10280
+    },
+    "v05/formal/b12-combat/ball-ember-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5660
+    },
+    "v05/formal/b12-combat/paddle-tongs-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5649
+    },
+    "v05/formal/b12-combat/brick-normal-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6165
+    },
+    "v05/formal/b12-combat/brick-heavy-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 4359
+    },
+    "v05/formal/b12-combat/brick-eye-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 9089
+    },
+    "v05/formal/b12-combat/brick-rebound-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 4913
+    },
+    "v05/formal/b12-combat/brick-shield-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6543
+    },
+    "v05/formal/b12-combat/core-furnace-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6480
+    },
+    "v05/formal/ui/art-001_ticket-wide-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1600
+    },
+    "v05/formal/ui/art-001_ticket-tall-normal.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1977
+    },
+    "v05/formal/ui/art-001_ticket-wide-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1960
+    },
+    "v05/formal/ui/art-001_ticket-tall-selected.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 2362
+    },
+    "v05/formal/ui/art-001_ticket-wide-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1636
+    },
+    "v05/formal/ui/art-001_ticket-tall-locked.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 1999
+    },
+    "v05/formal/b12-combat/boss-bell-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 6167
+    },
+    "v05/formal/b12-combat/boss-shield-128.png": {
+      "decision": "clean",
+      "suggestion": "clean",
+      "changed": false,
+      "section": "cleanup-high",
+      "bytes": 5950
+    },
+    "v05/core/A01/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 5316
+    },
+    "v05/core/A03/sprite-sheet.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-state",
+      "bytes": 10617
+    },
+    "v05/core/A12/sprite-sheet.png": {
+      "decision": "keep",
+      "suggestion": "keep",
+      "changed": false,
+      "section": "keep-new",
+      "bytes": 221271
+    },
+    "v05/core/A04/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 501
+    },
+    "v05/core/A05/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 916
+    },
+    "v05/core/A06/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 417
+    },
+    "v05/core/A07/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 1508
+    },
+    "v05/core/A08/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 1063
+    },
+    "v05/core/A09/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 25471
+    },
+    "v05/core/A10/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3746
+    },
+    "v05/core/A11/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3755
+    },
+    "v05/core/B01/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 847
+    },
+    "v05/core/B02/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 3076
+    },
+    "v05/core/B03/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 486
+    },
+    "v05/core/B04/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 327
+    },
+    "v05/core/B05/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2429
+    },
+    "v05/core/B06/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 24250
+    },
+    "v05/core/B07/sprite-sheet.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 2025
+    },
+    "v05/formal/b09-scene-wares/ware-blank-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "cleanup-medium",
+      "bytes": 1055
+    },
+    "p0/backgrounds/bg_boss.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 23226
+    },
+    "p0/backgrounds/bg_gameplay.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 33581
+    },
+    "p0/backgrounds/bg_shop.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 35915
+    },
+    "p0/backgrounds/bg_shop_bright.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 141987
+    },
+    "p0/backgrounds/bg_town_bright.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 152943
+    },
+    "p0/backgrounds/loc_banjianlu.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 7049
+    },
+    "p0/backgrounds/loc_dengshijie.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 9638
+    },
+    "p0/backgrounds/loc_feijizhong.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 7684
+    },
+    "p0/backgrounds/loc_gongsuo.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 11369
+    },
+    "p0/backgrounds/loc_tanshi.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 10145
+    },
+    "p0/backgrounds/loc_zanzuo.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 8826
+    },
+    "p0/backgrounds/loc_zhonglou.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 8069
+    },
+    "p0/content/alu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 18228
+    },
+    "p0/content/cui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 16447
+    },
+    "p0/content/cuojinzhan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 10307
+    },
+    "p0/content/denggou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 19613
+    },
+    "p0/content/dengjia.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 16325
+    },
+    "p0/content/dengzhaotuo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 21479
+    },
+    "p0/content/fenglu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 13668
+    },
+    "p0/content/fenguangchui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 13626
+    },
+    "p0/content/fengxiang.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 8281
+    },
+    "p0/content/guanmo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 6835
+    },
+    "p0/content/huanshui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 11997
+    },
+    "p0/content/lihua.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 19176
+    },
+    "p0/content/npc_ajin.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 17964
+    },
+    "p0/content/npc_heisan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 15420
+    },
+    "p0/content/npc_louxiazi.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 17089
+    },
+    "p0/content/npc_xinbo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 18191
+    },
+    "p0/content/npc_zhupopo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 17543
+    },
+    "p0/content/qingbangshou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 11105
+    },
+    "p0/content/tiantan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 10995
+    },
+    "p0/content/tongbo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 15923
+    },
+    "p0/content/xiaotongzhong.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 25251
+    },
+    "p0/content/zhishi.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 17139
+    },
+    "p0/gameplay/ball_ember.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 5662
+    },
+    "p0/gameplay/boss_bell.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 101998
+    },
+    "p0/gameplay/boss_core.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 17467
+    },
+    "p0/gameplay/boss_shield.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 3861
+    },
+    "p0/gameplay/brick_eye.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 7218
+    },
+    "p0/gameplay/brick_heavy.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2313
+    },
+    "p0/gameplay/brick_normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 3286
+    },
+    "p0/gameplay/brick_rule.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2695
+    },
+    "p0/gameplay/drop_charcoal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 7061
+    },
+    "p0/gameplay/drop_spark.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 15547
+    },
+    "p0/gameplay/drop_tongs.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 3934
+    },
+    "p0/gameplay/drop_water.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 6635
+    },
+    "p0/gameplay/paddle_old_tongs.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 12881
+    },
+    "p0/gameplay/particle_smoke.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 9920
+    },
+    "p0/gameplay/particle_spark.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1476
+    },
+    "p0/ui/bond_shangyuan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 8430
+    },
+    "p0/ui/button_primary.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2874
+    },
+    "p0/ui/button_secondary.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2747
+    },
+    "p0/ui/fire_mark_full.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 4984
+    },
+    "p0/ui/fire_mark_shallow.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 3441
+    },
+    "p0/ui/grade_coarse.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2086
+    },
+    "p0/ui/grade_divine.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 3713
+    },
+    "p0/ui/grade_fine.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2727
+    },
+    "p0/ui/grade_good.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2739
+    },
+    "p0/ui/hud_frame.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 4033
+    },
+    "p0/ui/icon_coin.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2069
+    },
+    "p0/ui/icon_fire.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1880
+    },
+    "p0/ui/icon_settings.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2080
+    },
+    "p0/ui/lantern_off.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1563
+    },
+    "p0/ui/lantern_on.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 2061
+    },
+    "p0/ui/panel_frame.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 4690
+    },
+    "p0/ui/progress_fill.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1267
+    },
+    "p0/ui/scroll_page.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 5152
+    },
+    "p0/ui/tab_codex.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1540
+    },
+    "p0/ui/tab_forge.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1529
+    },
+    "p0/ui/tab_orders.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1479
+    },
+    "p0/ui/tab_tools.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-p0",
+      "bytes": 1499
+    },
+    "v05/backgrounds/combat-forge-night-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 144802
+    },
+    "v05/backgrounds/d01-720x1280.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 83203
+    },
+    "v05/backgrounds/d03-town-720x1280.jpg": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 143650
+    },
+    "v05/ui/c02-ghost-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 675
+    },
+    "v05/ui/c02-primary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1527
+    },
+    "v05/ui/c02-primary-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 632
+    },
+    "v05/ui/c02-primary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 639
+    },
+    "v05/ui/c02-secondary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1396
+    },
+    "v05/ui/c02-secondary-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 590
+    },
+    "v05/ui/c02-secondary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 591
+    },
+    "v05/ui/c05-core-progress.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 300
+    },
+    "v05/ui/c06-icon-back.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 322
+    },
+    "v05/ui/c06-icon-calendar.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 256
+    },
+    "v05/ui/c06-icon-codex.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 246
+    },
+    "v05/ui/c06-icon-coin.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 373
+    },
+    "v05/ui/c06-icon-fire.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 407
+    },
+    "v05/ui/c06-icon-furnace.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 315
+    },
+    "v05/ui/c06-icon-settings.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 334
+    },
+    "v05/ui/c06-icon-share.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 340
+    },
+    "v05/ui/c09-mythic.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1035
+    },
+    "v05/content/cards/fenglu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 900
+    },
+    "v05/content/cards/huanshui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1139
+    },
+    "v05/content/cards/qingbangshou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1151
+    },
+    "v05/content/cards/tiantan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1043
+    },
+    "v05/content/customers/alu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1461
+    },
+    "v05/content/customers/cui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1424
+    },
+    "v05/content/customers/dingjiu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1447
+    },
+    "v05/content/customers/laoguan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1470
+    },
+    "v05/content/customers/laokan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1362
+    },
+    "v05/content/customers/liuxianzi.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1519
+    },
+    "v05/content/customers/suer.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1471
+    },
+    "v05/content/customers/tongbo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1523
+    },
+    "v05/content/tools/cuojinzhan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1000
+    },
+    "v05/content/tools/fenguangchui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1027
+    },
+    "v05/content/tools/fengxiang.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1076
+    },
+    "v05/content/tools/guanmo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1049
+    },
+    "v05/content/wares/denggou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 945
+    },
+    "v05/content/wares/dengjia.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 908
+    },
+    "v05/content/wares/dengzhaotuo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 997
+    },
+    "v05/content/wares/lihua.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1084
+    },
+    "v05/content/wares/xiaotongzhong.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1001
+    },
+    "v05/formal/b01/ancient-temple-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 112865
+    },
+    "v05/formal/b01/chapter-transition-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 69145
+    },
+    "v05/formal/b01/embroidery-workshop-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 148986
+    },
+    "v05/formal/b01/farmstead-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 122765
+    },
+    "v05/formal/b01/ferry-crossing-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 110264
+    },
+    "v05/formal/b01/lantern-street-day-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 119783
+    },
+    "v05/formal/b01/lantern-street-night-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 166466
+    },
+    "v05/formal/b01/scene-card-lantern-street-crop-test.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 17472
+    },
+    "v05/formal/b01/shop-interior-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 109057
+    },
+    "v05/formal/b01/storefront-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 120067
+    },
+    "v05/formal/b01/storefront-720x1280.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 198497
+    },
+    "v05/formal/b01/town-atlas-360x640.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 128050
+    },
+    "v05/formal/b02/panel-card-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8101
+    },
+    "v05/formal/b02/panel-card-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 914
+    },
+    "v05/formal/b02/panel-card-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2479
+    },
+    "v05/formal/b02/panel-codex-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7662
+    },
+    "v05/formal/b02/panel-codex-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 898
+    },
+    "v05/formal/b02/panel-codex-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2555
+    },
+    "v05/formal/b02/panel-combat-hud-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 6165
+    },
+    "v05/formal/b02/panel-combat-hud-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 791
+    },
+    "v05/formal/b02/panel-combat-hud-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2069
+    },
+    "v05/formal/b02/panel-dialog-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7327
+    },
+    "v05/formal/b02/panel-dialog-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 871
+    },
+    "v05/formal/b02/panel-dialog-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2393
+    },
+    "v05/formal/b02/panel-inventory-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7540
+    },
+    "v05/formal/b02/panel-inventory-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 941
+    },
+    "v05/formal/b02/panel-inventory-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2782
+    },
+    "v05/formal/b02/panel-main-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 885
+    },
+    "v05/formal/b02/panel-main-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2500
+    },
+    "v05/formal/b02/panel-pause-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 6111
+    },
+    "v05/formal/b02/panel-pause-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 683
+    },
+    "v05/formal/b02/panel-pause-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1836
+    },
+    "v05/formal/b02/panel-reward-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7332
+    },
+    "v05/formal/b02/panel-reward-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 922
+    },
+    "v05/formal/b02/panel-reward-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2431
+    },
+    "v05/formal/b02/ticket-tall-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 5667
+    },
+    "v05/formal/b02/ticket-tall-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 660
+    },
+    "v05/formal/b02/ticket-tall-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1844
+    },
+    "v05/formal/b02/ticket-wide-128h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 6386
+    },
+    "v05/formal/b02/ticket-wide-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 804
+    },
+    "v05/formal/b02/ticket-wide-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2148
+    },
+    "v05/formal/b03/button-arrow-left-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 869
+    },
+    "v05/formal/b03/button-arrow-left-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2410
+    },
+    "v05/formal/b03/button-arrow-right-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 879
+    },
+    "v05/formal/b03/button-arrow-right-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2499
+    },
+    "v05/formal/b03/button-ghost-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1040
+    },
+    "v05/formal/b03/button-ghost-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2705
+    },
+    "v05/formal/b03/button-primary-disabled-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 569
+    },
+    "v05/formal/b03/button-primary-disabled-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1377
+    },
+    "v05/formal/b03/button-primary-normal-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 554
+    },
+    "v05/formal/b03/button-primary-normal-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1438
+    },
+    "v05/formal/b03/button-primary-pressed-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 702
+    },
+    "v05/formal/b03/button-primary-pressed-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1995
+    },
+    "v05/formal/b03/button-secondary-disabled-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 581
+    },
+    "v05/formal/b03/button-secondary-disabled-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1341
+    },
+    "v05/formal/b03/button-secondary-normal-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 615
+    },
+    "v05/formal/b03/button-secondary-normal-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1704
+    },
+    "v05/formal/b03/button-secondary-pressed-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 624
+    },
+    "v05/formal/b03/button-secondary-pressed-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1797
+    },
+    "v05/formal/b03/button-selected-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 994
+    },
+    "v05/formal/b03/button-selected-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2396
+    },
+    "v05/formal/b06/hud-chest-threshold-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1594
+    },
+    "v05/formal/b06/hud-chest-threshold-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4468
+    },
+    "v05/formal/b06/hud-combo-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1026
+    },
+    "v05/formal/b06/hud-combo-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2810
+    },
+    "v05/formal/b06/hud-core-hp-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1120
+    },
+    "v05/formal/b06/hud-core-hp-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2693
+    },
+    "v05/formal/b06/hud-heat-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1295
+    },
+    "v05/formal/b06/hud-heat-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3165
+    },
+    "v05/formal/b06/hud-notification-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1056
+    },
+    "v05/formal/b06/hud-notification-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2509
+    },
+    "v05/formal/b06/hud-overdrive-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1238
+    },
+    "v05/formal/b06/hud-overdrive-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3419
+    },
+    "v05/formal/b06/hud-scene-progress-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4751
+    },
+    "v05/formal/b06/hud-scene-progress-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 12747
+    },
+    "v05/formal/b06/hud-shield-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 832
+    },
+    "v05/formal/b06/hud-shield-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1906
+    },
+    "v05/formal/b06/hud-timer-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 972
+    },
+    "v05/formal/b06/hud-timer-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2319
+    },
+    "v05/formal/b06/hud-tutorial-32h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1178
+    },
+    "v05/formal/b06/hud-tutorial-64h.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3010
+    },
+    "v05/formal/b07-wares-tools/core-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1321
+    },
+    "v05/formal/b07-wares-tools/core-furnace-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2408
+    },
+    "v05/formal/b07-wares-tools/core-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3820
+    },
+    "v05/formal/b07-wares-tools/tool-changmingdeng-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 288
+    },
+    "v05/formal/b07-wares-tools/tool-changmingdeng-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 366
+    },
+    "v05/formal/b07-wares-tools/tool-changmingdeng-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 398
+    },
+    "v05/formal/b07-wares-tools/tool-cuojinzhan-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 492
+    },
+    "v05/formal/b07-wares-tools/tool-cuojinzhan-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 888
+    },
+    "v05/formal/b07-wares-tools/tool-cuojinzhan-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1368
+    },
+    "v05/formal/b07-wares-tools/tool-fenguangchui-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 932
+    },
+    "v05/formal/b07-wares-tools/tool-fenguangchui-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1723
+    },
+    "v05/formal/b07-wares-tools/tool-fenguangchui-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2539
+    },
+    "v05/formal/b07-wares-tools/tool-fengxiang-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 620
+    },
+    "v05/formal/b07-wares-tools/tool-fengxiang-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1099
+    },
+    "v05/formal/b07-wares-tools/tool-fengxiang-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1699
+    },
+    "v05/formal/b07-wares-tools/tool-guanmo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 933
+    },
+    "v05/formal/b07-wares-tools/tool-guanmo-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1776
+    },
+    "v05/formal/b07-wares-tools/tool-guanmo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2518
+    },
+    "v05/formal/b07-wares-tools/tool-pohezhu-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 294
+    },
+    "v05/formal/b07-wares-tools/tool-pohezhu-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 370
+    },
+    "v05/formal/b07-wares-tools/tool-pohezhu-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 427
+    },
+    "v05/formal/b07-wares-tools/tool-tanjiang-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 307
+    },
+    "v05/formal/b07-wares-tools/tool-tanjiang-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 393
+    },
+    "v05/formal/b07-wares-tools/tool-tanjiang-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 423
+    },
+    "v05/formal/b07-wares-tools/tool-tongjing-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 346
+    },
+    "v05/formal/b07-wares-tools/tool-tongjing-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 453
+    },
+    "v05/formal/b07-wares-tools/tool-tongjing-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 476
+    },
+    "v05/formal/b07-wares-tools/ware-denggou-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 697
+    },
+    "v05/formal/b07-wares-tools/ware-denggou-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1851
+    },
+    "v05/formal/b07-wares-tools/ware-dengjia-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1048
+    },
+    "v05/formal/b07-wares-tools/ware-dengjia-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2713
+    },
+    "v05/formal/b07-wares-tools/ware-dengzhaotuo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 800
+    },
+    "v05/formal/b07-wares-tools/ware-dengzhaotuo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2221
+    },
+    "v05/formal/b07-wares-tools/ware-lihua-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 882
+    },
+    "v05/formal/b07-wares-tools/ware-lihua-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2436
+    },
+    "v05/formal/b07-wares-tools/ware-xiaotongzhong-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 772
+    },
+    "v05/formal/b07-wares-tools/ware-xiaotongzhong-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2248
+    },
+    "v05/formal/b08-scene-wares/bell-clapper-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 534
+    },
+    "v05/formal/b08-scene-wares/bell-clapper-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1297
+    },
+    "v05/formal/b08-scene-wares/buddhist-lamp-stand-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 489
+    },
+    "v05/formal/b08-scene-wares/buddhist-lamp-stand-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1383
+    },
+    "v05/formal/b08-scene-wares/carousel-lamp-rack-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 638
+    },
+    "v05/formal/b08-scene-wares/carousel-lamp-rack-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1668
+    },
+    "v05/formal/b08-scene-wares/carry-lantern-ring-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 626
+    },
+    "v05/formal/b08-scene-wares/carry-lantern-ring-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1727
+    },
+    "v05/formal/b08-scene-wares/hoe-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 575
+    },
+    "v05/formal/b08-scene-wares/hoe-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1492
+    },
+    "v05/formal/b08-scene-wares/incense-burner-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 996
+    },
+    "v05/formal/b08-scene-wares/incense-burner-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2409
+    },
+    "v05/formal/b08-scene-wares/qing-striker-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 418
+    },
+    "v05/formal/b08-scene-wares/qing-striker-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1017
+    },
+    "v05/formal/b08-scene-wares/rake-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 486
+    },
+    "v05/formal/b08-scene-wares/rake-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1311
+    },
+    "v05/formal/b08-scene-wares/sickle-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 456
+    },
+    "v05/formal/b08-scene-wares/sickle-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1307
+    },
+    "v05/formal/b08-scene-wares/sluice-hook-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 457
+    },
+    "v05/formal/b08-scene-wares/sluice-hook-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1203
+    },
+    "v05/formal/b09-scene-wares/anchor-chain-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 480
+    },
+    "v05/formal/b09-scene-wares/anchor-chain-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1266
+    },
+    "v05/formal/b09-scene-wares/anchor-hook-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 566
+    },
+    "v05/formal/b09-scene-wares/anchor-hook-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1272
+    },
+    "v05/formal/b09-scene-wares/cable-ring-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 780
+    },
+    "v05/formal/b09-scene-wares/cable-ring-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2138
+    },
+    "v05/formal/b09-scene-wares/double-happiness-mirror-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 886
+    },
+    "v05/formal/b09-scene-wares/double-happiness-mirror-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2139
+    },
+    "v05/formal/b09-scene-wares/flower-scissors-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 536
+    },
+    "v05/formal/b09-scene-wares/flower-scissors-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1580
+    },
+    "v05/formal/b09-scene-wares/hairpin-ring-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 536
+    },
+    "v05/formal/b09-scene-wares/hairpin-ring-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1390
+    },
+    "v05/formal/b09-scene-wares/hand-mirror-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 725
+    },
+    "v05/formal/b09-scene-wares/hand-mirror-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1680
+    },
+    "v05/formal/b09-scene-wares/kettle-hook-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 415
+    },
+    "v05/formal/b09-scene-wares/kettle-hook-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1106
+    },
+    "v05/formal/b09-scene-wares/tea-lift-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 970
+    },
+    "v05/formal/b09-scene-wares/tea-lift-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2742
+    },
+    "v05/formal/b09-scene-wares/thread-scissors-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 634
+    },
+    "v05/formal/b09-scene-wares/thread-scissors-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1755
+    },
+    "v05/formal/b09-scene-wares/ware-blank-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 669
+    },
+    "v05/formal/b09-scene-wares/ware-blank-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1587
+    },
+    "v05/formal/b10-characters/alu-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 852
+    },
+    "v05/formal/b10-characters/alu-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2314
+    },
+    "v05/formal/b10-characters/apprentice-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 842
+    },
+    "v05/formal/b10-characters/apprentice-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2500
+    },
+    "v05/formal/b10-characters/cui-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 957
+    },
+    "v05/formal/b10-characters/cui-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2737
+    },
+    "v05/formal/b10-characters/ding-jiu-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 744
+    },
+    "v05/formal/b10-characters/ding-jiu-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2061
+    },
+    "v05/formal/b10-characters/lao-kan-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 956
+    },
+    "v05/formal/b10-characters/lao-kan-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2806
+    },
+    "v05/formal/b10-characters/liu-xianzi-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1034
+    },
+    "v05/formal/b10-characters/liu-xianzi-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3088
+    },
+    "v05/formal/b10-characters/monastery-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 905
+    },
+    "v05/formal/b10-characters/monastery-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2452
+    },
+    "v05/formal/b10-characters/su-er-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 929
+    },
+    "v05/formal/b10-characters/su-er-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2618
+    },
+    "v05/formal/b10-characters/tongbo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 857
+    },
+    "v05/formal/b10-characters/tongbo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2419
+    },
+    "v05/formal/b10-characters/weaver-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1062
+    },
+    "v05/formal/b10-characters/weaver-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3091
+    },
+    "v05/formal/b11/card-coal-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 936
+    },
+    "v05/formal/b11/card-coal-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2338
+    },
+    "v05/formal/b11/card-helper-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 870
+    },
+    "v05/formal/b11/card-helper-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2377
+    },
+    "v05/formal/b11/card-seal-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 868
+    },
+    "v05/formal/b11/card-seal-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2392
+    },
+    "v05/formal/b11/card-water-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 992
+    },
+    "v05/formal/b11/card-water-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2839
+    },
+    "v05/formal/b11/drop-delay-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 651
+    },
+    "v05/formal/b11/drop-delay-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1698
+    },
+    "v05/formal/b11/drop-multiball-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 681
+    },
+    "v05/formal/b11/drop-multiball-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1855
+    },
+    "v05/formal/b11/drop-shield-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 869
+    },
+    "v05/formal/b11/drop-shield-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2523
+    },
+    "v05/formal/b11/drop-wide-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 848
+    },
+    "v05/formal/b11/drop-wide-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2123
+    },
+    "v05/formal/b11/item-ember-core-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 806
+    },
+    "v05/formal/b11/item-ember-core-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2303
+    },
+    "v05/formal/b11/item-ember-group-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 929
+    },
+    "v05/formal/b11/item-ember-group-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2624
+    },
+    "v05/formal/b11/item-ember-sparks-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 300
+    },
+    "v05/formal/b11/item-ember-sparks-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 869
+    },
+    "v05/formal/b11/item-tongs-group-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 637
+    },
+    "v05/formal/b11/item-tongs-group-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1688
+    },
+    "v05/formal/b11/item-tongs-left-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 352
+    },
+    "v05/formal/b11/item-tongs-left-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 942
+    },
+    "v05/formal/b11/item-tongs-right-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 400
+    },
+    "v05/formal/b11/item-tongs-right-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1072
+    },
+    "v05/formal/b12-combat/ball-ember-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1047
+    },
+    "v05/formal/b12-combat/ball-ember-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2480
+    },
+    "v05/formal/b12-combat/boss-bell-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1032
+    },
+    "v05/formal/b12-combat/boss-bell-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2406
+    },
+    "v05/formal/b12-combat/boss-shield-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 981
+    },
+    "v05/formal/b12-combat/boss-shield-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2523
+    },
+    "v05/formal/b12-combat/brick-eye-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1535
+    },
+    "v05/formal/b12-combat/brick-eye-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3654
+    },
+    "v05/formal/b12-combat/brick-heavy-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 658
+    },
+    "v05/formal/b12-combat/brick-heavy-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1841
+    },
+    "v05/formal/b12-combat/brick-normal-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1054
+    },
+    "v05/formal/b12-combat/brick-normal-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2542
+    },
+    "v05/formal/b12-combat/brick-rebound-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 935
+    },
+    "v05/formal/b12-combat/brick-rebound-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2134
+    },
+    "v05/formal/b12-combat/brick-shield-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1148
+    },
+    "v05/formal/b12-combat/brick-shield-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2789
+    },
+    "v05/formal/b12-combat/brick-v3-eye-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 391
+    },
+    "v05/formal/b12-combat/brick-v3-heavy-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 331
+    },
+    "v05/formal/b12-combat/brick-v3-normal-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 354
+    },
+    "v05/formal/b12-combat/brick-v3-rebound-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 292
+    },
+    "v05/formal/b12-combat/brick-v3-rule-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 360
+    },
+    "v05/formal/b12-combat/brick-v3-shield-16.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 470
+    },
+    "v05/formal/b12-combat/core-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1103
+    },
+    "v05/formal/b12-combat/core-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2889
+    },
+    "v05/formal/b12-combat/paddle-tongs-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1028
+    },
+    "v05/formal/b12-combat/paddle-tongs-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2433
+    },
+    "v05/formal/b13/boss-flash-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 879
+    },
+    "v05/formal/b13/boss-flash-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3511
+    },
+    "v05/formal/b13/drop-ring-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 987
+    },
+    "v05/formal/b13/drop-ring-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2918
+    },
+    "v05/formal/b13/furnace-collapse-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 926
+    },
+    "v05/formal/b13/furnace-collapse-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3571
+    },
+    "v05/formal/b13/hit-star-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 630
+    },
+    "v05/formal/b13/hit-star-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2196
+    },
+    "v05/formal/b13/overdrive-ring-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 817
+    },
+    "v05/formal/b13/overdrive-ring-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2541
+    },
+    "v05/formal/b13/particle-debris-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 712
+    },
+    "v05/formal/b13/particle-debris-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2145
+    },
+    "v05/formal/b13/particle-smoke-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 635
+    },
+    "v05/formal/b13/particle-smoke-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1723
+    },
+    "v05/formal/b13/particle-spark-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 666
+    },
+    "v05/formal/b13/particle-spark-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2411
+    },
+    "v05/formal/b13/trail-ember-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1159
+    },
+    "v05/formal/b13/trail-ember-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3410
+    },
+    "v05/formal/b13/whitehot-edge-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 603
+    },
+    "v05/formal/b13/whitehot-edge-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2409
+    },
+    "v05/formal/b14/banner-chapter-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 769
+    },
+    "v05/formal/b14/banner-chapter-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2045
+    },
+    "v05/formal/b14/banner-lamps-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1499
+    },
+    "v05/formal/b14/banner-lamps-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4156
+    },
+    "v05/formal/b14/layout-gate-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1807
+    },
+    "v05/formal/b14/layout-gate-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4467
+    },
+    "v05/formal/b14/layout-spiral-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3348
+    },
+    "v05/formal/b14/layout-spiral-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9190
+    },
+    "v05/formal/b14/layout-wall-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2315
+    },
+    "v05/formal/b14/layout-wall-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 6041
+    },
+    "v05/formal/b14/result-fail-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2046
+    },
+    "v05/formal/b14/result-fail-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1738
+    },
+    "v05/formal/b14/result-fail-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1844
+    },
+    "v05/formal/b14/result-success-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2446
+    },
+    "v05/formal/b14/result-success-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2121
+    },
+    "v05/formal/b14/result-success-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2239
+    },
+    "v05/formal/b14/tutorial-cards-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1616
+    },
+    "v05/formal/b14/tutorial-cards-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3999
+    },
+    "v05/formal/b14/tutorial-core-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2751
+    },
+    "v05/formal/b14/tutorial-core-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7616
+    },
+    "v05/formal/b14/tutorial-drag-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1422
+    },
+    "v05/formal/b14/tutorial-drag-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3452
+    },
+    "v05/formal/b15/codex-denggou-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 750
+    },
+    "v05/formal/b15/codex-denggou-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2091
+    },
+    "v05/formal/b15/codex-dengjia-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 629
+    },
+    "v05/formal/b15/codex-dengjia-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1931
+    },
+    "v05/formal/b15/codex-dengzhaotuo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 826
+    },
+    "v05/formal/b15/codex-dengzhaotuo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2689
+    },
+    "v05/formal/b15/codex-lihua-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 842
+    },
+    "v05/formal/b15/codex-lihua-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2349
+    },
+    "v05/formal/b15/codex-xiaotongzhong-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 723
+    },
+    "v05/formal/b15/codex-xiaotongzhong-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2102
+    },
+    "v05/formal/b15/fire-mark-full-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 573
+    },
+    "v05/formal/b15/fire-mark-full-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2333
+    },
+    "v05/formal/b15/fire-mark-shallow-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 517
+    },
+    "v05/formal/b15/fire-mark-shallow-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1683
+    },
+    "v05/formal/b15/skin-ember-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 699
+    },
+    "v05/formal/b15/skin-ember-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1827
+    },
+    "v05/formal/b15/skin-gold-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 777
+    },
+    "v05/formal/b15/skin-gold-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2428
+    },
+    "v05/formal/b15/skin-heart-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 846
+    },
+    "v05/formal/b15/skin-heart-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2475
+    },
+    "v05/formal/b16/empty-state-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 451
+    },
+    "v05/formal/b16/empty-state-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1375
+    },
+    "v05/formal/b16/header-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 476
+    },
+    "v05/formal/b16/header-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1197
+    },
+    "v05/formal/b16/header-scenes-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 425
+    },
+    "v05/formal/b16/header-scenes-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1115
+    },
+    "v05/formal/b16/notice-error-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 945
+    },
+    "v05/formal/b16/notice-error-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2167
+    },
+    "v05/formal/b16/notice-warning-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 836
+    },
+    "v05/formal/b16/notice-warning-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1993
+    },
+    "v05/formal/b16/panel-help-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 532
+    },
+    "v05/formal/b16/panel-help-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1474
+    },
+    "v05/formal/b16/setting-feedback-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 774
+    },
+    "v05/formal/b16/setting-feedback-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1967
+    },
+    "v05/formal/b16/setting-sound-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 811
+    },
+    "v05/formal/b16/setting-sound-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1999
+    },
+    "v05/formal/b16/setting-vibration-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1030
+    },
+    "v05/formal/b16/setting-vibration-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2731
+    },
+    "v05/formal/b16/share-card-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1322
+    },
+    "v05/formal/b16/share-card-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1043
+    },
+    "v05/formal/b16/share-card-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1162
+    },
+    "v05/formal/b16/title-stamp-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 539
+    },
+    "v05/formal/b16/title-stamp-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1449
+    },
+    "v05/formal/b17/ball-bamboo-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 31532
+    },
+    "v05/formal/b17/ball-bamboo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2329
+    },
+    "v05/formal/b17/ball-bamboo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8565
+    },
+    "v05/formal/b17/ball-bluestone-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 550
+    },
+    "v05/formal/b17/ball-bluestone-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1189
+    },
+    "v05/formal/b17/ball-copper-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 33473
+    },
+    "v05/formal/b17/ball-copper-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2437
+    },
+    "v05/formal/b17/ball-copper-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9114
+    },
+    "v05/formal/b17/ball-dragon-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 52675
+    },
+    "v05/formal/b17/ball-dragon-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3609
+    },
+    "v05/formal/b17/ball-dragon-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 13655
+    },
+    "v05/formal/b17/ball-echo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 724
+    },
+    "v05/formal/b17/ball-echo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1527
+    },
+    "v05/formal/b17/ball-ember-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 549
+    },
+    "v05/formal/b17/ball-ember-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1133
+    },
+    "v05/formal/b17/ball-gold-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 634
+    },
+    "v05/formal/b17/ball-gold-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1370
+    },
+    "v05/formal/b17/ball-prism-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1449
+    },
+    "v05/formal/b17/ball-prism-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4156
+    },
+    "v05/formal/b17/ball-starfire-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 579
+    },
+    "v05/formal/b17/ball-starfire-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1180
+    },
+    "v05/formal/b17/ball-undying-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 587
+    },
+    "v05/formal/b17/ball-undying-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1279
+    },
+    "v05/formal/b17/fx-ball-trail-aura-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1094
+    },
+    "v05/formal/b17/fx-ball-trail-aura-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3023
+    },
+    "v05/formal/b17/fx-echo-combo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1227
+    },
+    "v05/formal/b17/fx-echo-combo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3588
+    },
+    "v05/formal/b17/fx-first-shield-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1522
+    },
+    "v05/formal/b17/fx-first-shield-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3738
+    },
+    "v05/formal/b17/fx-split-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1441
+    },
+    "v05/formal/b17/fx-split-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3574
+    },
+    "v05/formal/b18/fx-paddle-hit-recover-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 892
+    },
+    "v05/formal/b18/fx-paddle-hit-recover-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2287
+    },
+    "v05/formal/b18/fx-paddle-perfect-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 614
+    },
+    "v05/formal/b18/fx-paddle-perfect-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2074
+    },
+    "v05/formal/b18/fx-paddle-shield-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1092
+    },
+    "v05/formal/b18/fx-paddle-shield-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2990
+    },
+    "v05/formal/b18/fx-paddle-wide-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 581
+    },
+    "v05/formal/b18/fx-paddle-wide-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1710
+    },
+    "v05/formal/b18/paddle-chest-ember-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 553
+    },
+    "v05/formal/b18/paddle-chest-ember-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1117
+    },
+    "v05/formal/b18/paddle-echo-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 686
+    },
+    "v05/formal/b18/paddle-echo-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1413
+    },
+    "v05/formal/b18/paddle-ember-rune-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 622
+    },
+    "v05/formal/b18/paddle-ember-rune-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1243
+    },
+    "v05/formal/b18/paddle-fire-listener-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 585
+    },
+    "v05/formal/b18/paddle-fire-listener-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1250
+    },
+    "v05/formal/b18/paddle-heart-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 6557
+    },
+    "v05/formal/b18/paddle-heart-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 655
+    },
+    "v05/formal/b18/paddle-heart-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1834
+    },
+    "v05/formal/b18/paddle-prism-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 688
+    },
+    "v05/formal/b18/paddle-prism-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1785
+    },
+    "v05/formal/b18/paddle-skin-ember-rune-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 651
+    },
+    "v05/formal/b18/paddle-skin-ember-rune-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1340
+    },
+    "v05/formal/b18/paddle-skin-gold-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 615
+    },
+    "v05/formal/b18/paddle-skin-gold-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1253
+    },
+    "v05/formal/b18/paddle-skin-undying-heart-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 550
+    },
+    "v05/formal/b18/paddle-skin-undying-heart-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1464
+    },
+    "v05/formal/b18/paddle-wooden-tongs-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 630
+    },
+    "v05/formal/b18/paddle-wooden-tongs-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1206
+    },
+    "v05/formal/badges-b05/badge-epic-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1506
+    },
+    "v05/formal/badges-b05/badge-epic-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 5511
+    },
+    "v05/formal/badges-b05/badge-fine-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1401
+    },
+    "v05/formal/badges-b05/badge-fine-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4967
+    },
+    "v05/formal/badges-b05/badge-mythic-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1310
+    },
+    "v05/formal/badges-b05/badge-mythic-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 5137
+    },
+    "v05/formal/badges-b05/badge-normal-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1440
+    },
+    "v05/formal/badges-b05/badge-normal-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4872
+    },
+    "v05/formal/badges-b05/badge-rare-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1580
+    },
+    "v05/formal/badges-b05/badge-rare-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 5560
+    },
+    "v05/formal/badges-b05/nameplate-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 147
+    },
+    "v05/formal/badges-b05/nameplate-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 275
+    },
+    "v05/formal/badges-b05/star-premium-empty-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 667
+    },
+    "v05/formal/badges-b05/star-premium-empty-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1607
+    },
+    "v05/formal/badges-b05/star-premium-filled-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 836
+    },
+    "v05/formal/badges-b05/star-premium-filled-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1825
+    },
+    "v05/formal/badges-b05/star-standard-empty-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 667
+    },
+    "v05/formal/badges-b05/star-standard-empty-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1607
+    },
+    "v05/formal/badges-b05/star-standard-filled-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 836
+    },
+    "v05/formal/badges-b05/star-standard-filled-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1825
+    },
+    "v05/formal/badges-b05/stars-premium-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 492
+    },
+    "v05/formal/badges-b05/stars-premium-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1247
+    },
+    "v05/formal/badges-b05/stars-standard-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 492
+    },
+    "v05/formal/badges-b05/stars-standard-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1247
+    },
+    "v05/formal/badges-b05/status-complete-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 871
+    },
+    "v05/formal/badges-b05/status-complete-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2492
+    },
+    "v05/formal/badges-b05/status-locked-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 641
+    },
+    "v05/formal/badges-b05/status-locked-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1519
+    },
+    "v05/formal/banners/art-019_banner-chapter.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2976
+    },
+    "v05/formal/banners/art-019_banner-lamps.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2858
+    },
+    "v05/formal/boss/art-007_boss-bell-phase1.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3698
+    },
+    "v05/formal/boss/art-007_boss-bell-phase2.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4390
+    },
+    "v05/formal/boss/art-007_boss-core-phase1.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4205
+    },
+    "v05/formal/boss/art-007_boss-core-phase2.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4478
+    },
+    "v05/formal/boss/art-007_boss-shield-phase1.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4117
+    },
+    "v05/formal/boss/art-007_boss-shield-phase2.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4676
+    },
+    "v05/formal/cards/art-009_card-fenglu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1348
+    },
+    "v05/formal/cards/art-009_card-huanshui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1605
+    },
+    "v05/formal/cards/art-009_card-qingbangshou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1836
+    },
+    "v05/formal/cards/art-009_card-tiantan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1423
+    },
+    "v05/formal/codex/art-014_codex-denggou-fire-full.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4213
+    },
+    "v05/formal/codex/art-014_codex-denggou-fire-shallow.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3817
+    },
+    "v05/formal/codex/art-014_codex-denggou-ware.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3407
+    },
+    "v05/formal/codex/art-014_codex-dengjia-ware.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3227
+    },
+    "v05/formal/codex/art-014_codex-dengzhaotuo-ware.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3964
+    },
+    "v05/formal/codex/art-014_codex-lihua-ware.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3911
+    },
+    "v05/formal/codex/art-014_codex-xiaotongzhong-ware.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3611
+    },
+    "v05/formal/customers/art-004_customer-alu.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2023
+    },
+    "v05/formal/customers/art-004_customer-cui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2381
+    },
+    "v05/formal/customers/art-004_customer-monastery.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1786
+    },
+    "v05/formal/customers/art-004_customer-tie.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2249
+    },
+    "v05/formal/customers/art-004_customer-tongbo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1958
+    },
+    "v05/formal/customers/art-004_customer-zhishi.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2082
+    },
+    "v05/formal/effects/art-016_whitehot-edge.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 33663
+    },
+    "v05/formal/icons-b04/icon-back-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 666
+    },
+    "v05/formal/icons-b04/icon-back-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1374
+    },
+    "v05/formal/icons-b04/icon-calendar-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 590
+    },
+    "v05/formal/icons-b04/icon-calendar-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1220
+    },
+    "v05/formal/icons-b04/icon-chest-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 985
+    },
+    "v05/formal/icons-b04/icon-chest-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2487
+    },
+    "v05/formal/icons-b04/icon-codex-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 780
+    },
+    "v05/formal/icons-b04/icon-codex-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1890
+    },
+    "v05/formal/icons-b04/icon-coin-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1270
+    },
+    "v05/formal/icons-b04/icon-coin-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3171
+    },
+    "v05/formal/icons-b04/icon-fire-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 714
+    },
+    "v05/formal/icons-b04/icon-fire-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1805
+    },
+    "v05/formal/icons-b04/icon-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 695
+    },
+    "v05/formal/icons-b04/icon-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1676
+    },
+    "v05/formal/icons-b04/icon-map-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1026
+    },
+    "v05/formal/icons-b04/icon-map-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2135
+    },
+    "v05/formal/icons-b04/icon-record-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 423
+    },
+    "v05/formal/icons-b04/icon-record-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 747
+    },
+    "v05/formal/icons-b04/icon-settings-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 905
+    },
+    "v05/formal/icons-b04/icon-settings-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2071
+    },
+    "v05/formal/icons-b04/icon-share-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 514
+    },
+    "v05/formal/icons-b04/icon-share-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1371
+    },
+    "v05/formal/layouts/art-013_layout-gate.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 870
+    },
+    "v05/formal/layouts/art-013_layout-spiral.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 816
+    },
+    "v05/formal/layouts/art-013_layout-wall.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 787
+    },
+    "v05/formal/results/art-010_result-success.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4800
+    },
+    "v05/formal/results/art-011_result-fail.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4078
+    },
+    "v05/formal/scenes/scene-ancient-temple.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 776
+    },
+    "v05/formal/scenes/scene-embroidery-workshop.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 666
+    },
+    "v05/formal/scenes/scene-farmstead.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 702
+    },
+    "v05/formal/scenes/scene-ferry-crossing.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 738
+    },
+    "v05/formal/scenes/scene-lantern-street.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 821
+    },
+    "v05/formal/skin-pack/ball-azure-dragon-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3609
+    },
+    "v05/formal/skin-pack/ball-azure-dragon-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 13655
+    },
+    "v05/formal/skin-pack/ball-bamboo-dust-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2329
+    },
+    "v05/formal/skin-pack/ball-bamboo-dust-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8565
+    },
+    "v05/formal/skin-pack/ball-bronze-jade-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2408
+    },
+    "v05/formal/skin-pack/ball-bronze-jade-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8998
+    },
+    "v05/formal/skin-pack/ball-chaos-taiji-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3561
+    },
+    "v05/formal/skin-pack/ball-chaos-taiji-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 13535
+    },
+    "v05/formal/skin-pack/ball-cinnabar-cloud-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2452
+    },
+    "v05/formal/skin-pack/ball-cinnabar-cloud-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9130
+    },
+    "v05/formal/skin-pack/ball-copper-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2437
+    },
+    "v05/formal/skin-pack/ball-copper-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9114
+    },
+    "v05/formal/skin-pack/ball-iron-starfire-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2391
+    },
+    "v05/formal/skin-pack/ball-iron-starfire-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8807
+    },
+    "v05/formal/skin-pack/ball-qilin-flame-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2531
+    },
+    "v05/formal/skin-pack/ball-qilin-flame-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9476
+    },
+    "v05/formal/skin-pack/ball-rough-stone-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2358
+    },
+    "v05/formal/skin-pack/ball-rough-stone-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8680
+    },
+    "v05/formal/skin-pack/ball-sea-cloud-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 2451
+    },
+    "v05/formal/skin-pack/ball-sea-cloud-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9341
+    },
+    "v05/formal/skin-pack/brick-eye-66.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9000
+    },
+    "v05/formal/skin-pack/brick-heavy-66.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7377
+    },
+    "v05/formal/skin-pack/brick-normal-66.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 7423
+    },
+    "v05/formal/skin-pack/brick-rebound-66.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 9306
+    },
+    "v05/formal/skin-pack/core-fireball-128.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 39038
+    },
+    "v05/formal/skin-pack/paddle-azure-dragon-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 646
+    },
+    "v05/formal/skin-pack/paddle-azure-dragon-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1873
+    },
+    "v05/formal/skin-pack/paddle-bamboo-dust-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 659
+    },
+    "v05/formal/skin-pack/paddle-bamboo-dust-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1891
+    },
+    "v05/formal/skin-pack/paddle-bronze-beast-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 595
+    },
+    "v05/formal/skin-pack/paddle-bronze-beast-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1740
+    },
+    "v05/formal/skin-pack/paddle-copper-furnace-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 650
+    },
+    "v05/formal/skin-pack/paddle-copper-furnace-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1808
+    },
+    "v05/formal/skin-pack/paddle-iron-thunder-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 625
+    },
+    "v05/formal/skin-pack/paddle-iron-thunder-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1843
+    },
+    "v05/formal/skin-pack/paddle-qilin-flame-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 627
+    },
+    "v05/formal/skin-pack/paddle-qilin-flame-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1803
+    },
+    "v05/formal/skin-pack/paddle-rough-stone-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 628
+    },
+    "v05/formal/skin-pack/paddle-rough-stone-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1844
+    },
+    "v05/formal/skin-pack/paddle-sea-cloud-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 657
+    },
+    "v05/formal/skin-pack/paddle-sea-cloud-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1867
+    },
+    "v05/formal/skin-pack/paddle-taiji-heaven-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 655
+    },
+    "v05/formal/skin-pack/paddle-taiji-heaven-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1834
+    },
+    "v05/formal/skin-pack/paddle-vermilion-cloud-32.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 660
+    },
+    "v05/formal/skin-pack/paddle-vermilion-cloud-64.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1853
+    },
+    "v05/formal/skins/art-018_skin-ember.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1736
+    },
+    "v05/formal/skins/art-018_skin-gold.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1568
+    },
+    "v05/formal/skins/art-018_skin-heart.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1731
+    },
+    "v05/formal/title/iron-smith-title-1280x520.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 403618
+    },
+    "v05/formal/tools/art-008_tool-cuojinzhan.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1704
+    },
+    "v05/formal/tools/art-008_tool-fenguangchui.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1818
+    },
+    "v05/formal/tools/art-008_tool-fengxiang.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1669
+    },
+    "v05/formal/tools/art-008_tool-guanmo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1449
+    },
+    "v05/formal/tutorial/art-012_tutorial-cards.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1177
+    },
+    "v05/formal/tutorial/art-012_tutorial-core.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1670
+    },
+    "v05/formal/tutorial/art-012_tutorial-drag.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1247
+    },
+    "v05/formal/wares/art-003_ware-denggou.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1495
+    },
+    "v05/formal/wares/art-003_ware-dengjia.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1451
+    },
+    "v05/formal/wares/art-003_ware-dengzhaotuo.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1992
+    },
+    "v05/formal/wares/art-003_ware-lihua.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1720
+    },
+    "v05/formal/wares/art-003_ware-xiaotongzhong.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1646
+    },
+    "v05/formal/wares/scene-order-anchor-chain.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1024
+    },
+    "v05/formal/wares/scene-order-anchor-hook.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 969
+    },
+    "v05/formal/wares/scene-order-bell-clapper.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 798
+    },
+    "v05/formal/wares/scene-order-buddhist-lamp-stand.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 819
+    },
+    "v05/formal/wares/scene-order-cable-ring.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 856
+    },
+    "v05/formal/wares/scene-order-carousel-lamp-rack.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 872
+    },
+    "v05/formal/wares/scene-order-carry-lantern-ring.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 856
+    },
+    "v05/formal/wares/scene-order-double-happiness-mirror.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1077
+    },
+    "v05/formal/wares/scene-order-flower-scissors.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1231
+    },
+    "v05/formal/wares/scene-order-hairpin-ring.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 997
+    },
+    "v05/formal/wares/scene-order-hand-mirror.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1060
+    },
+    "v05/formal/wares/scene-order-hoe.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1034
+    },
+    "v05/formal/wares/scene-order-incense-burner.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 995
+    },
+    "v05/formal/wares/scene-order-kettle-hook.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 877
+    },
+    "v05/formal/wares/scene-order-qing-striker.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 927
+    },
+    "v05/formal/wares/scene-order-rake.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 960
+    },
+    "v05/formal/wares/scene-order-sickle.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1018
+    },
+    "v05/formal/wares/scene-order-sluice-hook.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 877
+    },
+    "v05/formal/wares/scene-order-tea-lift-48.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 314
+    },
+    "v05/formal/wares/scene-order-tea-lift.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 900
+    },
+    "v05/formal/wares/scene-order-thread-scissors.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1098
+    },
+    "v05/ui/user-full/homepage-v3/button-button-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1936
+    },
+    "v05/ui/user-full/homepage-v3/button-button-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1906
+    },
+    "v05/ui/user-full/homepage-v3/button-button-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1930
+    },
+    "v05/ui/user-full/homepage-v3/compact-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3983
+    },
+    "v05/ui/user-full/homepage-v3/dialog-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 5507
+    },
+    "v05/ui/user-full/homepage-v3/locked-locked.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3911
+    },
+    "v05/ui/user-full/homepage-v3/normal-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3983
+    },
+    "v05/ui/user-full/homepage-v3/panel-panel-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 3983
+    },
+    "v05/ui/user-full/homepage-v3/primary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1911
+    },
+    "v05/ui/user-full/homepage-v3/primary-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1894
+    },
+    "v05/ui/user-full/homepage-v3/primary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1874
+    },
+    "v05/ui/user-full/homepage-v3/secondary-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1936
+    },
+    "v05/ui/user-full/homepage-v3/secondary-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1906
+    },
+    "v05/ui/user-full/homepage-v3/secondary-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1930
+    },
+    "v05/ui/user-full/homepage-v3/selected-selected.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 4031
+    },
+    "v05/ui/user-full/order-original/button-button-disabled.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1486
+    },
+    "v05/ui/user-full/order-original/button-button-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1850
+    },
+    "v05/ui/user-full/order-original/button-button-pressed.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 1760
+    },
+    "v05/ui/user-full/order-original/panel-panel-normal.png": {
+      "decision": "clean",
+      "suggestion": "unsure",
+      "changed": true,
+      "section": "notloaded-v05",
+      "bytes": 8071
+    }
+  }
+}

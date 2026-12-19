@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-19T03:33:27.736Z",
+  "screens": {
+    "home": "Home",
+    "shop": "Shop",
+    "inventory": "SceneInventory",
+    "battle": "Round"
+  },
+  "probe": {
+    "failures": [],
+    "A02": 8,
+    "A03": 8,
+    "A12": 10,
+    "screen": "Round"
+  },
+  "errors": []
+}

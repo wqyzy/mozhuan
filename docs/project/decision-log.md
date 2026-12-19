@@ -2735,3 +2735,11 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 验证：全量 407/407、tsc exit 0、架构/UI 规格/Cocos 兼容通过；重建 web-mobile（12 s）后无头 Chrome 实跑：SceneInventory 三张截图确认新旧挡板缩略图方向一致，探针 failures=[]、A03=8/A12=10/A02=8、0 报错；判断页重生成（1050 张 / 3.07 MB）。
 - 边界：其他素材分类待用户导出反馈 TXT/JSON 后执行；`fx-paddle-perfect` 未激活缺陷未改；未做抖音上传/提审。
 - 证据：`docs/validation/2026-12-19-asset-cleanup-paddle-icons-validation.md`、`docs/validation/evidence/2026-12-19-asset-cleanup-paddle-icons/`。
+
+## 2026-12-19：按用户反馈执行 878 张素材清理；新增 P06 皮肤大图预览卡
+
+- 反馈执行：用户上传 `素材清理反馈-2026-12-19.json`（clean 878 / keep 19 / unsure 0）。先外部备份 `D:/ccproject/douyin-minigame-competition-backups/2026-12-19-asset-cleanup/user-selected-clean-878.zip`（1,756 条目 = 878 PNG + 878 meta，8,207,863 B，sha256 `968f50b5…88aa31`），再删除 878 张 PNG + meta（7,798,770 B）与 77 个孤立 sidecar/空目录/孤儿 meta；保留 19 张（3 宝箱打开态、paddle-skin-ember-rune/gold-128、user-full 12 状态资源、A03/A12 雪碧图）。
+- 登记/代码：`asset-manifest.ts` 增加 `REMOVED_V05_PATHS_20261219`（200 路径）过滤，`V05_RESOURCE_PATHS` 391→177 id；`AssetCatalog.ts` 的 UI 九宫格 sidecar 循环对已移除 id 加保护；`v05/asset-manifest.json` 最终 93 文件 / 4,275,234 B；17 个旧夹具测试改为核对清理后实际保留/移除状态（测试总数由 398 调整后为 399，新增预览卡回归测试）。
+- 预览卡（用户需求：点击皮肤中间弹出大图卡；大图挡板横着；边框背景精美；内容为皮肤图 + 古风字体名称）：P06 `makeInventoryCard` 加 `InventoryPreviewHit`；新增 `showSkinPreview(slot,itemId,name)`：全屏遮罩按 `ccView.getVisibleSize()` 盖满，560×680 居中卡片用 v3 色板画深木框/铜木双线/金线内框/四角金钉回纹/暗漆展台暖光/菱形分隔纹；球 256×256；挡板 `inventoryPaddlePreview` 使用横版战斗帧（A12 新皮肤 / A03 旧皮肤 / A02 旧木或默认，432×216）；名称用 `font.title` NotoSerifSC Bold 40px `emberGlow`；点遮罩/× 关闭，不压住装备/兑换按钮，滑动不误弹。
+- 验证：全量 399/399、tsc exit 0、架构/UI 规格（23 色无表外）/Cocos 兼容通过；重建 Web 包（10–11 s）冒烟首页/铺子/装备页/战斗 `failures=[]`、A02/A03/A12=8/8/10、0 报错、无缺图；预览卡实跑截图/探针确认（点击打开、球 256、新挡板 A12.4 432×216 字体 NotoSerifSC、旧木 A02、关闭、全屏压暗一致）。
+- 边界：未走查未在主流程暴露的旧函数（旧日常订单/旧通用结算/旧图鉴等）；`fx-paddle-perfect` 未激活缺陷仍未改；未做抖音上传/提审。证据：`docs/validation/2026-12-19-cleanup-feedback-and-skin-preview-validation.md`、`docs/validation/evidence/2026-12-19-cleanup-feedback/`、`docs/validation/evidence/2026-12-19-skin-preview-card/`。

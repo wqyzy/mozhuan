@@ -26,9 +26,9 @@ test("B08 keeps stable scene-order resource ids", () => {
   assert.equal(resolveCodexAssetId("carry-lantern-ring"), "v05.ware.scene-order-carry-lantern-ring");
 });
 
-test("B08 PNG and Cocos metadata are paired at 32, 64 and 128 pixels", () => {
+test("B08 保留的 128px 物料 PNG 与 Cocos 元数据配对（32/64 变体已清理）", () => {
   for (const slug of SLUGS) {
-    for (const size of [32, 64, 128]) {
+    for (const size of [128]) {
       const relative = "game/assets/v05/formal/b08-scene-wares/" + slug + "-" + size + ".png";
       const pngPath = path.join(ROOT, relative);
       const metaPath = pngPath + ".meta";

@@ -9,15 +9,14 @@ const runtimeManifest = fs.readFileSync(path.join(root, "game/assets/scripts/dat
 const catalogSource = fs.readFileSync(path.join(root, "game/assets/scripts/presentation/AssetCatalog.ts"), "utf8");
 const viewSource = fs.readFileSync(path.join(root, "game/assets/scripts/presentation/GrayboxView.ts"), "utf8");
 
-test("every generated nine-patch asset has PNG, sidecar and runtime path", () => {
+test("v3 nine-patch source archive and runtime mapping retained; game-side v3 files cleaned 2026-12-19 (redirects to user-full)", () => {
   assert.equal(sourceManifest.assets.length, 22);
   for (const asset of sourceManifest.assets) {
     const stem = path.parse(asset.image).name;
     assert.ok(fs.existsSync(path.join(root, "assets-source/furnace-fire/ui/v3-ninepatch", asset.image)), asset.image);
     assert.ok(fs.existsSync(path.join(root, "assets-source/furnace-fire/ui/v3-ninepatch", stem + ".nine-patch.json")), asset.id);
-    assert.ok(fs.existsSync(path.join(root, "game/assets/v05/ui/v3", asset.image)), asset.id);
-    assert.ok(fs.existsSync(path.join(root, "game/assets/v05/ui/v3", asset.image + ".meta")), asset.id);
-    assert.ok(fs.existsSync(path.join(root, "game/assets/v05/ui/v3", stem + ".nine-patch.json.meta")), asset.id);
+    assert.ok(!fs.existsSync(path.join(root, "game/assets/v05/ui/v3", asset.image)), asset.id + " game png cleaned");
+    assert.ok(!fs.existsSync(path.join(root, "game/assets/v05/ui/v3", asset.image + ".meta")), asset.id + " game meta cleaned");
     assert.ok(runtimeManifest.includes('"' + asset.id + '": "v0.5/ui/v3/' + stem + '"'), asset.id);
   }
 });

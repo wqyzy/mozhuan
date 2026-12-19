@@ -198,3 +198,21 @@ test("card buttons render the visual height while keeping the hit height", () =>
   const pixelUi = fs.readFileSync(new URL("../game/assets/scripts/presentation/components/PixelUI.ts", import.meta.url), "utf8");
   assert.match(pixelUi, /export function drawPixelCard\(g: Graphics, width: number, height: number, selected: boolean, disabled: boolean, shadow = true\)/);
 });
+
+test("P06 皮肤卡点击弹出大图预览：球放大、挡板用横版帧、古风字体名称", () => {
+  const card = methodSource("makeInventoryCard");
+  assert.match(card, /InventoryPreviewHit/);
+  assert.match(card, /this\.showSkinPreview\(item\.slot, item\.id, item\.name\)/);
+  assert.match(card, /if \(this\.finaleOverlay \|\| this\.cardScroll\?\.moved\) return;/);
+  const preview = methodSource("showSkinPreview");
+  assert.match(preview, /const coverWidth = visibleScale > 0 \? Math\.max\(720, visible\.width \/ visibleScale\) : 720;/);
+  assert.match(preview, /inventoryPaddlePreview\(itemId\)/);
+  assert.match(preview, /makeOptionalAssetSprite\(asset, stage, 0, 0, 256, 256\)/);
+  assert.match(preview, /makeOptionalAssetSprite\(preview\.asset, stage, 0, 4, 432, 216\)/);
+  assert.match(preview, /createPixelLabel\(card, name, 0, -188, \{ fontSize: 40, color: p\.emberGlow/);
+  assert.match(preview, /nameLabel\.font = this\.assets\.getFont\("font\.title"\)/);
+  const helper = methodSource("inventoryPaddlePreview");
+  assert.match(helper, /PADDLE_SKIN_FRAME\[itemId\][\s\S]*?"v05\.A12\." \+ newFrame/);
+  assert.match(helper, /PADDLE_ITEM_SKIN_FRAME\[itemId\][\s\S]*?"v05\.A03\." \+ oldFrame/);
+  assert.match(helper, /"v05\.A02\.0"/);
+});

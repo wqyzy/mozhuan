@@ -78,17 +78,19 @@ test("10 new ball + paddle sets are appended to the chest list with new assets",
   }
   const ballSlugs = ["rough-stone", "bronze-jade", "cinnabar-cloud", "iron-starfire", "chaos-taiji", "bamboo-dust", "copper-furnace", "sea-cloud", "qilin-flame", "azure-dragon"];
   for (const slug of ballSlugs) {
-    for (const size of [128, 64, 32]) {
-      const { w, h } = pngHeader(`game/assets/v05/formal/skin-pack/ball-${slug}-${size}.png`);
-      assert.equal(w, size); assert.equal(h, size);
+    const { w, h } = pngHeader(`game/assets/v05/formal/skin-pack/ball-${slug}-128.png`);
+    assert.equal(w, 128); assert.equal(h, 128);
+    for (const size of [64, 32]) {
+      assert.ok(!fs.existsSync(path.join(ROOT, `game/assets/v05/formal/skin-pack/ball-${slug}-${size}.png`)), `ball-${slug}-${size} cleaned`);
     }
     assert.equal(V05_RESOURCE_PATHS["v05.ball.skin." + slug], "v0.5/formal/skin-pack/ball-" + slug + "-128");
   }
   const paddleSlugs = ["rough-stone", "bronze-beast", "vermilion-cloud", "iron-thunder", "taiji-heaven", "bamboo-dust", "copper-furnace", "sea-cloud", "qilin-flame", "azure-dragon"];
   for (const slug of paddleSlugs) {
-    for (const size of [128, 64, 32]) {
-      const { w, h } = pngHeader(`game/assets/v05/formal/skin-pack/paddle-${slug}-${size}.png`);
-      assert.equal(w, size); assert.equal(h, size);
+    const { w, h } = pngHeader(`game/assets/v05/formal/skin-pack/paddle-${slug}-128.png`);
+    assert.equal(w, 128); assert.equal(h, 128);
+    for (const size of [64, 32]) {
+      assert.ok(!fs.existsSync(path.join(ROOT, `game/assets/v05/formal/skin-pack/paddle-${slug}-${size}.png`)), `paddle-${slug}-${size} cleaned`);
     }
     assert.equal(V05_RESOURCE_PATHS["v05.paddle.skin." + slug], "v0.5/formal/skin-pack/paddle-" + slug + "-128");
   }

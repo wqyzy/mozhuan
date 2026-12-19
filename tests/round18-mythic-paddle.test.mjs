@@ -158,11 +158,14 @@ test("mythic paddle uses the new fire-lava frame and dedicated animated flame ef
   assert.equal(png.readUInt32BE(16), 2048);
   assert.equal(png.readUInt32BE(20), 128);
   assert.equal(png[25], 6, "RGBA sprite-sheet expected");
-  for (const size of [32, 64, 128]) {
+  for (const size of [128]) {
     const icon = fs.readFileSync(path.join(ROOT, `game/assets/v05/formal/b18/paddle-skin-undying-heart-${size}.png`));
     assert.equal(icon.toString("ascii", 1, 4), "PNG");
     assert.equal(icon.readUInt32BE(16), size);
     assert.equal(icon.readUInt32BE(20), size);
+  }
+  for (const size of [32, 64]) {
+    assert.ok(!fs.existsSync(path.join(ROOT, `game/assets/v05/formal/b18/paddle-skin-undying-heart-${size}.png`)), "cleaned size " + size);
   }
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "game/assets/v05/asset-manifest.json"), "utf8"));
   for (const rel of ["core/A03/sprite-sheet.png", "formal/b18/paddle-skin-undying-heart-128.png"]) {

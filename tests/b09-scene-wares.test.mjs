@@ -17,21 +17,20 @@ const SLUGS = [
   "cable-ring",
   "anchor-chain",
   "anchor-hook",
-  "ware-blank",
 ];
 
-test("B09 keeps stable scene-order and blank resource ids", () => {
-  for (const slug of SLUGS.filter((slug) => slug !== "ware-blank")) {
+test("B09 保留场景订单物料 id，ware-blank 已清理", () => {
+  for (const slug of SLUGS) {
     assert.equal(V05_RESOURCE_PATHS["v05.ware.scene-order-" + slug], "v0.5/formal/b09-scene-wares/" + slug + "-128");
   }
-  assert.equal(V05_RESOURCE_PATHS["v05.ware.blank"], "v0.5/formal/b09-scene-wares/ware-blank-128");
+  assert.equal(V05_RESOURCE_PATHS["v05.ware.blank"], undefined, "ware-blank cleaned");
   assert.equal(V05_RESOURCE_PATHS["v05.ware.scene-order-tea-lift"], "v0.5/formal/b09-scene-wares/tea-lift-128");
   assert.equal(resolveCodexAssetId("thread-scissors"), "v05.ware.scene-order-thread-scissors");
 });
 
-test("B09 PNG and Cocos metadata are paired at 32, 64 and 128 pixels", () => {
+test("B09 保留的 128px 物料 PNG 与 Cocos 元数据配对（32/64 与未登记 48 已清理/保留按登记）", () => {
   for (const slug of SLUGS) {
-    for (const size of [32, 48, 64, 128]) {
+    for (const size of [128]) {
       const relative = "game/assets/v05/formal/b09-scene-wares/" + slug + "-" + size + ".png";
       const pngPath = path.join(ROOT, relative);
       const metaPath = pngPath + ".meta";

@@ -10,6 +10,8 @@ tags: [validation, tests, assets, cleanup, runtime-trace, furnace-fire]
 
 # 2026-12-19 基线测试修复与“加载但未使用”素材盘点
 
+> **后续进展（2026-12-19）**：本文是清理前的盘点快照。用户随后上传《素材清理反馈-2026-12-19.json》并确认执行清理，已先备份再删除 878 张图片及其 meta；另新增皮肤大图预览卡。清理与预览卡的最终状态、证据与影响见 [2026-12-19 反馈清理与皮肤大图预览卡验证记录](2026-12-19-cleanup-feedback-and-skin-preview-validation.md)。
+
 ## 结论
 
 1. **12 项基线失败不是游戏缺陷，而是测试仍在读取 2026-12-14 已按用户确认删除的过程产物**：`processed/b02`、`processed/b15`、`processed/b17` 切割副本与 `_temp/*-report.json`、`_temp/ui-v3-palette/palette.json` 已不存在。已把 4 个测试文件改为直接核对**当前游戏侧正式素材、TS 映射、保留批次的 manifest 哈希、像素/尺寸/最近邻 meta**，并移除测试在 `_temp` 写报告的副作用；`palette-freeze` 保留 80 色与色卡哈希校验，去掉对已清理候选文件的依赖。**全量自动测试现为 407 项全部通过（407/407，0 失败）**。
