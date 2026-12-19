@@ -77,3 +77,4 @@ tags: [validation, test-unlock, codex, chest, sample, release, upload]
 - 未提审、未上线、未做真机扫码复验；`fx-paddle-perfect` 未激活缺陷（R71）仍开放。
 - 设置页“测试：解锁全部内容”按钮仍随包保留，正式提审/上线前必须移除并重新打包（R74）。
 - 之前 0.1.3 链接不包含本次测试样本改造，后续测试以 0.1.4 链接 <https://t.zijieimg.com/i42oS9pV/> 为准。
+- Git：本轮提交 `9a6c924d5e8c9bd5c4f800f17429b2ced067d17d`（`feat: 测试解锁样本改为五档图鉴+未发现空格与宝箱已开/未开，上传测试通道 0.1.4`，572 文件，0 临时/敏感文件），经 GitHub SSH 443 推送成功（`c3d187d..9a6c924 main -> main`），远端 `refs/heads/main` 已核实为 `9a6c924d…`；`builds/*.zip` 按 `.gitignore` 仅留本地。
