@@ -1,0 +1,127 @@
+﻿{
+  "shots": 20,
+  "records": [
+    {
+      "name": "01-default",
+      "paddleLook": "default",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "02-ember-pattern",
+      "paddleLook": "ember-pattern",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "03-liquid-gold",
+      "paddleLook": "liquid-gold",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "04-undying-heart",
+      "paddleLook": "undying-heart",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "05-paddle-old-wood",
+      "paddleLook": "paddle-old-wood",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "06-paddle-ember-pattern",
+      "paddleLook": "paddle-ember-pattern",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "07-paddle-hear-fire",
+      "paddleLook": "paddle-hear-fire",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "08-paddle-iron",
+      "paddleLook": "paddle-iron",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "09-paddle-prism",
+      "paddleLook": "paddle-prism",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "10-paddle-echo",
+      "paddleLook": "paddle-echo",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "11-paddle-rough-stone",
+      "paddleLook": "paddle-rough-stone",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "12-paddle-bronze-beast",
+      "paddleLook": "paddle-bronze-beast",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "13-paddle-vermilion-cloud",
+      "paddleLook": "paddle-vermilion-cloud",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "14-paddle-iron-thunder",
+      "paddleLook": "paddle-iron-thunder",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "15-paddle-taiji-heaven",
+      "paddleLook": "paddle-taiji-heaven",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "16-paddle-bamboo-dust",
+      "paddleLook": "paddle-bamboo-dust",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "17-paddle-copper-furnace",
+      "paddleLook": "paddle-copper-furnace",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "18-paddle-sea-cloud",
+      "paddleLook": "paddle-sea-cloud",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "19-paddle-qilin-flame",
+      "paddleLook": "paddle-qilin-flame",
+      "state": "Playing",
+      "pass": true
+    },
+    {
+      "name": "20-paddle-azure-dragon",
+      "paddleLook": "paddle-azure-dragon",
+      "state": "Playing",
+      "pass": true
+    }
+  ],
+  "consoleErrors": 0,
+  "exceptions": 0
+}

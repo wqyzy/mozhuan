@@ -1,0 +1,13 @@
+2026-12-19 上传后短链实测：https://t.zijieimg.com/i42EtVuQ/
+curl.exe -s -L -D link-headers.log -o link-body.html https://t.zijieimg.com/i42EtVuQ/
+
+HTTP/1.1 302 Found
+Location: https://developer.toutiao.com/redirect?version=v2&app_id=tt92ade4100cde33e202&scene=990001&version_type=latest&...（url 参数包含 "name":"魔砖"、"version":"0.1.3"）
+HTTP/1.1 200 OK
+
+解析结果：
+- app_id = tt92ade4100cde33e202
+- name = 魔砖
+- version = 0.1.3
+- version_type = latest
+- 最终页面 link-body.html 大小 21828 B

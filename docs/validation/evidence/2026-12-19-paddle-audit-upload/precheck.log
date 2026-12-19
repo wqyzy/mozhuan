@@ -1,0 +1,14 @@
+﻿=== full tests (post-upload recheck) ===
+  ...
+1..404
+# tests 404
+# suites 0
+# pass 404
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10068.7437
+tests exit=0
+=== tsc ===
+tsc exit=0
