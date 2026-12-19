@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "version": "web-v0.1.1",
+  "createdAt": "2026-12-19T15:09:58+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "web-mobile",
+  "buildMode": "release",
+  "deployUrl": "https://wqyzy.github.io/mozhuan/",
+  "deployBranch": "gh-pages",
+  "deployCommit": "f833b3b",
+  "siteFileCount": 523,
+  "siteBytes": 11841392,
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "optimizations": [
+    "AssetCatalog loads v05 image resources directly via /texture Texture2D then converts to SpriteFrame, removing 174 failed SpriteFrame probes / asset unavailable warnings and shortening startup",
+    "Web index.html loading overlay: Chinese title, inline favicon, ancient-style loading screen gated on the '[FurnaceFire] P0 assets ready' console log (fades out 2.3 s later covering engine splash), resource-stable fallback, slow-network tip after 60 s and never hides into a black screen"
+  ],
+  "validation": {
+    "fullTests": "406/406",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors)",
+    "webReleaseBuild": "pass (2 min, 523 files, 11,841,392 bytes)",
+    "automationStripped": "pass (web release bundle has 0 automation/test-unlock markers)",
+    "localSubpathLoad": "pass: 0 console errors / 0 warnings / 0 asset-unavailable / 0 HTTP >=400; loading overlay hidden at 6989 ms; home screen screenshot verified",
+    "githubPages": "deployed (gh-pages branch, source gh-pages /, built, https://wqyzy.github.io/mozhuan/ HTTP 200, online files match local by SHA-256); network from this automation environment to GitHub Pages was very slow (180 s still loading, 0 errors), loading overlay verified visible at ~5 s"
+  },
+  "validationRecord": "../../docs/validation/2026-12-19-web-loading-pages-validation.md"
+}

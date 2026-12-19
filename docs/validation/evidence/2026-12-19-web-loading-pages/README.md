@@ -5,7 +5,7 @@
 - 加载优化：`game/assets/scripts/presentation/AssetCatalog.ts` 图片资源改为直接加载 `/texture` 的 `Texture2D` 再转 `SpriteFrame`（v05 bundle 图片资源只有 ImageAsset + /texture 子资源，此前先请求裸路径 SpriteFrame 会对 174 个资源逐一失败并打 warning 再回退）。
 - Web 正式构建：Cocos Creator 3.8.8 `platform=web-mobile;debug=false`（耗时 2 分钟），产物 523 文件、11.29 MB；`scripts/strip-web-release.mjs` 裁剪 `exposeAutomation`/`removeAutomation`（`__furnaceFireAutomation__`、`exposeAutomation`、`测试：解锁全部内容`、`TEST_UNLOCK_ALL`、`unlockAllForTesting`、`applyTestFullUnlock` 均为 0）；`scripts/postprocess-web-release.mjs` 写入中文标题、favicon、古风加载提示（等待 `[FurnaceFire] P0 assets ready` 后 2.3 秒淡出；资源数稳定兜底；60 秒后提示网络较慢；不再固定秒数提前隐藏）。
 - 部署：`gh-pages` 分支（最终部署 commit `f833b3b`，源 `game/build/web-mobile`），GitHub Pages source = `gh-pages` / `/`，站点 <https://wqyzy.github.io/mozhuan/>（HTTP 200，status built）。
-- 归档：`builds/web-v0.1.1/` + `builds/web-v0.1.1.zip`。
+- 归档：`builds/v0.1.1-web/` + `builds/v0.1.1-web.zip`。
 
 ## 二、文件
 
@@ -28,4 +28,4 @@
 
 ## 四、备注
 
-- 本地测试使用本地静态服务，耗时约 7 秒展示首页；线上 GitHub Pages 在本次自动化网络环境中极慢（180 秒未完成加载，无错误），属于网络环境/托管可达性导致。若面向国内玩家追求即开即玩，建议把 `builds/web-v0.1.1/` 同步部署到国内可访问的静态托管/CDN（腾讯云 COS、阿里云 OSS、Cloudflare Pages 等）作主入口，GitHub Pages 保留为备用/海外入口。
+- 本地测试使用本地静态服务，耗时约 7 秒展示首页；线上 GitHub Pages 在本次自动化网络环境中极慢（180 秒未完成加载，无错误），属于网络环境/托管可达性导致。若面向国内玩家追求即开即玩，建议把 `builds/v0.1.1-web/` 同步部署到国内可访问的静态托管/CDN（腾讯云 COS、阿里云 OSS、Cloudflare Pages 等）作主入口，GitHub Pages 保留为备用/海外入口。
