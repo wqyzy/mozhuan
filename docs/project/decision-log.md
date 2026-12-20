@@ -2881,3 +2881,12 @@ E05 真正要解决的是两件：① 跑 `characters` 批次前定 10 位造型
 - 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b264873679299426d6465a1`，已成功上线、所有人可见；服务器包 ZIP 10.1 KB / 250 MB，静态资源 11.29 MB / 1 GB）。GitHub Pages 备用已同步 `gh-pages` `9515844`。
 - 归档：`builds/v0.1.4-web/`（525 站点文件 + manifest + 校验，共 527 文件；与源构建逐文件 SHA-256 一致）与 `builds/v0.1.4-web.zip`（9,105,172 B，SHA-256 `a3ee8f22726cac07e7f914a19a124ac6be096829c80aca2405c40d8f06e54b00`，537 条目，完整性通过）。
 - 边界：抖音端未重新打包/上传（测试通道最新 0.1.7，源码已含首屏优先加载改动）；未真机浏览器实测、线上计时受网络波动影响；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-19-web-fast-load-validation.md`、`docs/validation/evidence/2026-12-19-web-fast-load/`、`builds/v0.1.4-web/manifest.json`。
+
+## 2026-12-20：电脑网页版缩放工具条移到手机外框右侧（修复遮挡放大后的游戏）
+
+- 背景：线上玩家反馈截图“另外对于 PC DOM，缩放放在了糟糕的位置，它本身遮挡了放大后的游戏”。原版工具条 `position: fixed; left: 50%; bottom: 12px` 悬浮在底部，放大后手机外框延伸到其下方被遮挡。
+- 实现：`scripts/postprocess-web-release.mjs` 重写手机外框壳布局——`#stage-inner` 改为横向 flex（gap 16px），手机外框与工具条并排居中；`#toolbar` 改为 `position: sticky; top: 50vh; transform: translateY(-50%); align-self: flex-start` 的手机外框右侧独立一列（随滚动保持可见，永不与游戏重叠）；按钮与百分比统一宽 52、按钮高 32，竖排顺序 `zoom-in` → `zoom-label` → `zoom-out` → `zoom-reset`；`body.mobile` 仍隐藏工具条并全屏。`scripts/serve-web-preview.ps1` 优先 `builds/v0.1.5-web`；新增 `tests/web-toolbar-side.test.mjs` 2 项。
+- 验证：全量 414/414、tsc/架构/Cocos 兼容/UI 规格通过；本地与线上 TRAE 站点无头 Chrome 几何实测全部通过：桌面 1280×900 的 100%（外框 377×816 @408,42，工具条 70×156 @802,372）、150%（外框 566×1224 @307,10，工具条 @888,372）、150% 滚动 180px（工具条 y 保持 372）、重置回 100%、50%（外框 189×408，工具条 @707,372）、窄桌面 700×900 的 100%/150% 均“重叠面积 0 且工具条在窗口内”；手机 390×844 全屏且工具条 `display:none`；0 error/0 warning/0 exception；6 张截图人工复核正常。
+- 部署：TRAE 站点 <https://37qo0bbqp0e1jgzbvdr.traesite.cn/>（站点“炉火不熄电脑网页版”，站点 ID `37qo0bbqp0e1jgzbvdr`，部署 ID `dep_6b27d181e1784f9b988fc988`，已成功上线、所有人可见；服务器包 ZIP 10.25 KB / 250 MB，静态资源 11.29 MB / 1 GB）。GitHub Pages 备用已同步 `gh-pages` `e124281`。
+- 归档：`builds/v0.1.5-web/`（525 站点文件 + manifest + 校验，共 527 文件；与源构建逐文件 SHA-256 一致）与 `builds/v0.1.5-web.zip`（9,105,149 B，SHA-256 `e3feec9943ca9e8a26dd56041d70ec212c8cffc725695abdb738d93dcbe2830e`，537 条目，完整性通过）。
+- 边界：只改网页外框样式，未改游戏逻辑/未重新打包上传抖音端（测试通道最新 0.1.7）；未真机手机浏览器实测；Web 版素材授权/合规与 AI 标识待确认；R71 仍开放。证据：`docs/validation/2026-12-20-web-toolbar-side-validation.md`、`docs/validation/evidence/2026-12-20-web-toolbar-side/`、`builds/v0.1.5-web/manifest.json`。

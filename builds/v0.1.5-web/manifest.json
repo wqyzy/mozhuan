@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": "web-v0.1.5",
+  "createdAt": "2026-12-20T21:02:47+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "platform": "web-mobile",
+  "buildMode": "release",
+  "deployUrl": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/",
+  "deploySiteName": "炉火不熄电脑网页版",
+  "deploySiteId": "37qo0bbqp0e1jgzbvdr",
+  "deployDeploymentId": "dep_6b27d181e1784f9b988fc988",
+  "deployBranch": "gh-pages",
+  "deployCommit": "e124281",
+  "backupUrl": "https://wqyzy.github.io/mozhuan/",
+  "siteFileCount": 525,
+  "siteBytes": 11853984,
+  "automationExposed": false,
+  "testUnlockButtonRetained": false,
+  "optimizations": [
+    "Toolbar fix from player feedback: the PC zoom toolbar moved from a fixed bottom overlay to a dedicated right-hand column beside the phone frame (sticky to 50vh so it stays visible while scrolling); 100%/150% zoom, 150% scrolled, 50% and 700px narrow desktop all measured 0 overlap area between toolbar and game frame; buttons unified to 52x32 with zoom-in / percentage / zoom-out / reset stacked; mobile (<=600px) still fullscreen with toolbar hidden",
+    "Critical-first loading: first screen loads only 11 critical assets, remaining assets load in background and refresh the current screen",
+    "HTML preload: play.html preloads critical native image/font files and overlaps Cocos engine startup",
+    "Loading overlay hides immediately on 'first screen ready' (0.18 s fade) instead of the previous 2.3 s wait",
+    "Web audio adapter: looping BGM (F10) and mapped combat SFX with first-gesture autoplay retry; sound setting still mutes both",
+    "Phone-frame web shell: fixed 390x844 iframe centered on desktop in a deep background; share title/description/og tags preserved"
+  ],
+  "validation": {
+    "fullTests": "414/414 (incl. tests/web-toolbar-side.test.mjs 2 items)",
+    "typecheck": "pass",
+    "architecture": "pass",
+    "cocosCompatibility": "pass",
+    "uiSpec": "pass (23 v3 colors)",
+    "webReleaseBuild": "pass (reused v0.1.4 Cocos web-mobile build 524 files; postprocess shell regenerated index.html with side toolbar -> 525 site files incl. .nojekyll, 11,853,984 bytes)",
+    "automationStripped": "pass (web release bundle has 0 automation/test-unlock markers)",
+    "toolbarSideLocal": "pass: desktop 1280x900 at 100% frame 377x816 toolbar 70x156 at x=802 overlap=0; 150% frame 566x1224 toolbar x=888 overlap=0; scrolled 180px toolbar stays at y=372 overlap=0; reset 100%; 50% frame 189x408 overlap=0; 700x900 at 100%/150% overlap=0; mobile 390x844 fullscreen toolbar display=none; 0 console errors / 0 warnings / 0 exceptions; 6 screenshots checked",
+    "toolbarSideLive": "pass on https://37qo0bbqp0e1jgzbvdr.traesite.cn/ with identical geometry expectations (all overlapArea=0, all expectations true, 0 console errors/warnings/exceptions)",
+    "traesite": "deployed (site ID 37qo0bbqp0e1jgzbvdr, deployment dep_6b27d181e1784f9b988fc988, succeeded/online, public; server ZIP 10,499 B of 262,144,000 B, static assets 11,836,477 B of 1,073,741,824 B)",
+    "githubPages": "updated (gh-pages branch e124281, https://wqyzy.github.io/mozhuan/)"
+  },
+  "validationRecord": "../../docs/validation/2026-12-20-web-toolbar-side-validation.md"
+}

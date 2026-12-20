@@ -178,16 +178,17 @@ const shell = `<!DOCTYPE html>
     html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #121416; color: #f3e4c2; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
     body { position: relative; }
     #stage { position: fixed; inset: 0; display: flex; overflow: auto; background: radial-gradient(circle at 50% 42%, #2a1d14 0%, #15110e 62%, #0c0b0a 100%); }
-    #stage-inner { margin: auto; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 10px 10px 62px; box-sizing: border-box; }
+    #stage-inner { margin: auto; flex: 0 0 auto; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 16px; padding: 10px 14px; box-sizing: border-box; }
     #phone-slot { position: relative; flex: none; width: calc(390px * var(--frame-scale, 0.9)); height: calc(844px * var(--frame-scale, 0.9)); }
     #phone-frame { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(var(--frame-scale, 0.9)); transform-origin: top left; border-radius: 22px; overflow: hidden; background: #0c0b0a; box-shadow: 0 18px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 217, 138, .28); }
     #phone-frame iframe { display: block; width: 390px; height: 844px; border: 0; background: #0c0b0a; }
-    #toolbar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(24, 18, 13, .86); border: 1px solid rgba(255, 217, 138, .25); color: #f1e1bf; font-size: 13px; line-height: 1; user-select: none; -webkit-user-select: none; white-space: nowrap; }
-    #toolbar button { appearance: none; -webkit-appearance: none; border: 1px solid rgba(255, 217, 138, .35); background: rgba(44, 31, 20, .92); color: #ffd98a; border-radius: 8px; min-width: 28px; height: 26px; padding: 0 8px; font: inherit; cursor: pointer; }
+    /* 缩放工具条固定在手机外框右侧独立一列（随滚动保持可见），不再覆盖放大的游戏画面 */
+    #toolbar { position: sticky; top: 50vh; transform: translateY(-50%); align-self: flex-start; flex: none; z-index: 10; display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 8px; border-radius: 14px; background: rgba(24, 18, 13, .9); border: 1px solid rgba(255, 217, 138, .25); color: #f1e1bf; font-size: 13px; line-height: 1; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+    #toolbar button { appearance: none; -webkit-appearance: none; border: 1px solid rgba(255, 217, 138, .35); background: rgba(44, 31, 20, .92); color: #ffd98a; border-radius: 8px; width: 52px; height: 32px; padding: 0 6px; font: inherit; cursor: pointer; box-sizing: border-box; }
     #toolbar button:hover { background: rgba(76, 52, 30, .95); }
-    #toolbar #zoom-label { min-width: 48px; text-align: center; letter-spacing: .5px; cursor: default; }
+    #toolbar #zoom-label { width: 52px; padding: 2px 0; text-align: center; letter-spacing: .5px; cursor: default; box-sizing: border-box; }
     body.mobile #toolbar { display: none; }
-    body.mobile #stage-inner { padding: 0; }
+    body.mobile #stage-inner { padding: 0; gap: 0; }
   </style>
 </head>
 <body id="phone-shell">
@@ -199,9 +200,9 @@ const shell = `<!DOCTYPE html>
         </div>
       </div>
       <div id="toolbar" role="group" aria-label="画面大小调整">
-        <button id="zoom-out" type="button" title="缩小画面">－</button>
-        <span id="zoom-label" title="双击恢复自适应大小">100%</span>
         <button id="zoom-in" type="button" title="放大画面">＋</button>
+        <span id="zoom-label" title="双击恢复自适应大小">100%</span>
+        <button id="zoom-out" type="button" title="缩小画面">－</button>
         <button id="zoom-reset" type="button" title="恢复自适应大小">重置</button>
       </div>
     </div>

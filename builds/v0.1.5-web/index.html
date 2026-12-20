@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>炉火不熄 | TRAE × 抖音小游戏创作小赛</title>
+  <meta name="description" content="炉火不熄：国风像素打砖块小游戏——接古风订单、开炉打砖块、收集 25 件器物图鉴；电脑用鼠标、手机用触屏都能直接玩。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="炉火不熄">
+  <meta property="og:title" content="炉火不熄 | TRAE × 抖音小游戏创作小赛">
+  <meta property="og:description" content="国风像素打砖块小游戏：接古风订单、开炉打砖块、收集 25 件器物图鉴。电脑打开网页即玩，手机抖音小游戏同款。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171210'/%3E%3Cpath d='M32 8c6 10 14 14 14 26a14 14 0 0 1-28 0c0-7 4-10 7-16 1 6 3 8 5 10 0-8-1-14 2-20z' fill='%23ffb347'/%3E%3C/svg%3E">
+  <style id="phone-shell-style">
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #121416; color: #f3e4c2; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    body { position: relative; }
+    #stage { position: fixed; inset: 0; display: flex; overflow: auto; background: radial-gradient(circle at 50% 42%, #2a1d14 0%, #15110e 62%, #0c0b0a 100%); }
+    #stage-inner { margin: auto; flex: 0 0 auto; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 16px; padding: 10px 14px; box-sizing: border-box; }
+    #phone-slot { position: relative; flex: none; width: calc(390px * var(--frame-scale, 0.9)); height: calc(844px * var(--frame-scale, 0.9)); }
+    #phone-frame { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(var(--frame-scale, 0.9)); transform-origin: top left; border-radius: 22px; overflow: hidden; background: #0c0b0a; box-shadow: 0 18px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 217, 138, .28); }
+    #phone-frame iframe { display: block; width: 390px; height: 844px; border: 0; background: #0c0b0a; }
+    /* 缩放工具条固定在手机外框右侧独立一列（随滚动保持可见），不再覆盖放大的游戏画面 */
+    #toolbar { position: sticky; top: 50vh; transform: translateY(-50%); align-self: flex-start; flex: none; z-index: 10; display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 8px; border-radius: 14px; background: rgba(24, 18, 13, .9); border: 1px solid rgba(255, 217, 138, .25); color: #f1e1bf; font-size: 13px; line-height: 1; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+    #toolbar button { appearance: none; -webkit-appearance: none; border: 1px solid rgba(255, 217, 138, .35); background: rgba(44, 31, 20, .92); color: #ffd98a; border-radius: 8px; width: 52px; height: 32px; padding: 0 6px; font: inherit; cursor: pointer; box-sizing: border-box; }
+    #toolbar button:hover { background: rgba(76, 52, 30, .95); }
+    #toolbar #zoom-label { width: 52px; padding: 2px 0; text-align: center; letter-spacing: .5px; cursor: default; box-sizing: border-box; }
+    body.mobile #toolbar { display: none; }
+    body.mobile #stage-inner { padding: 0; gap: 0; }
+  </style>
+</head>
+<body id="phone-shell">
+  <div id="stage">
+    <div id="stage-inner">
+      <div id="phone-slot">
+        <div id="phone-frame">
+          <iframe id="game-frame" src="./play.html" title="炉火不熄 · 超级打砖块" scrolling="no"></iframe>
+        </div>
+      </div>
+      <div id="toolbar" role="group" aria-label="画面大小调整">
+        <button id="zoom-in" type="button" title="放大画面">＋</button>
+        <span id="zoom-label" title="双击恢复自适应大小">100%</span>
+        <button id="zoom-out" type="button" title="缩小画面">－</button>
+        <button id="zoom-reset" type="button" title="恢复自适应大小">重置</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var BASE_W = 390;
+      var BASE_H = 844;
+      var MIN_FACTOR = 0.5;
+      var MAX_FACTOR = 1.5;
+      var STEP = 0.1;
+      var rootStyle = document.documentElement.style;
+      var label = document.getElementById('zoom-label');
+      var sizeFactor = 1;
+      var narrowQuery = window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
+      function isNarrow() { return narrowQuery ? narrowQuery.matches : window.innerWidth <= 600; }
+      function computeFit() {
+        var narrow = isNarrow();
+        var availW = Math.max(200, window.innerWidth - (narrow ? 0 : 24));
+        var availH = Math.max(200, window.innerHeight - (narrow ? 0 : 84));
+        return Math.min(availW / BASE_W, availH / BASE_H, 1.25);
+      }
+      function apply() {
+        var scale = computeFit() * sizeFactor;
+        rootStyle.setProperty('--frame-scale', scale.toFixed(4));
+        label.textContent = Math.round(sizeFactor * 100) + '%';
+        document.body.classList.toggle('mobile', isNarrow());
+      }
+      function setFactor(next) {
+        sizeFactor = Math.min(MAX_FACTOR, Math.max(MIN_FACTOR, Math.round(next * 100) / 100));
+        apply();
+      }
+      document.getElementById('zoom-out').addEventListener('click', function () { setFactor(sizeFactor - STEP); });
+      document.getElementById('zoom-in').addEventListener('click', function () { setFactor(sizeFactor + STEP); });
+      document.getElementById('zoom-reset').addEventListener('click', function () { setFactor(1); });
+      label.addEventListener('dblclick', function () { setFactor(1); });
+      window.addEventListener('resize', apply);
+      if (narrowQuery && narrowQuery.addEventListener) narrowQuery.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
+</body>
+</html>

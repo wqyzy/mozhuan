@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-20T13:02:07.512Z",
+  "url": "https://37qo0bbqp0e1jgzbvdr.traesite.cn/index.html",
+  "steps": {
+    "desktop100": {
+      "label": "100%",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "slot": {
+        "x": 408,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 408,
+        "top": 42,
+        "right": 786,
+        "bottom": 858
+      },
+      "frame": {
+        "x": 408,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 408,
+        "top": 42,
+        "right": 786,
+        "bottom": 858
+      },
+      "toolbar": {
+        "x": 802,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 802,
+        "top": 372,
+        "right": 872,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 900,
+        "ch": 900,
+        "sw": 1280,
+        "cw": 1280
+      },
+      "mobileClass": false
+    },
+    "desktop150": {
+      "label": "150%",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "slot": {
+        "x": 307,
+        "y": 10,
+        "w": 566,
+        "h": 1224,
+        "left": 307,
+        "top": 10,
+        "right": 872,
+        "bottom": 1234
+      },
+      "frame": {
+        "x": 307,
+        "y": 10,
+        "w": 566,
+        "h": 1224,
+        "left": 307,
+        "top": 10,
+        "right": 872,
+        "bottom": 1234
+      },
+      "toolbar": {
+        "x": 888,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 888,
+        "top": 372,
+        "right": 958,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 1244,
+        "ch": 900,
+        "sw": 1265,
+        "cw": 1265
+      },
+      "mobileClass": false
+    },
+    "desktop150Scrolled": {
+      "label": "150%",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "slot": {
+        "x": 307,
+        "y": -170,
+        "w": 566,
+        "h": 1224,
+        "left": 307,
+        "top": -170,
+        "right": 872,
+        "bottom": 1054
+      },
+      "frame": {
+        "x": 307,
+        "y": -170,
+        "w": 566,
+        "h": 1224,
+        "left": 307,
+        "top": -170,
+        "right": 872,
+        "bottom": 1054
+      },
+      "toolbar": {
+        "x": 888,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 888,
+        "top": 372,
+        "right": 958,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 180,
+        "left": 0,
+        "sh": 1244,
+        "ch": 900,
+        "sw": 1265,
+        "cw": 1265
+      },
+      "mobileClass": false
+    },
+    "desktopReset": {
+      "label": "100%",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "slot": {
+        "x": 408,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 408,
+        "top": 42,
+        "right": 786,
+        "bottom": 858
+      },
+      "frame": {
+        "x": 408,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 408,
+        "top": 42,
+        "right": 786,
+        "bottom": 858
+      },
+      "toolbar": {
+        "x": 802,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 802,
+        "top": 372,
+        "right": 872,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 900,
+        "ch": 900,
+        "sw": 1280,
+        "cw": 1280
+      },
+      "mobileClass": false
+    },
+    "desktop50": {
+      "label": "50%",
+      "viewport": {
+        "w": 1280,
+        "h": 900
+      },
+      "slot": {
+        "x": 503,
+        "y": 246,
+        "w": 189,
+        "h": 408,
+        "left": 503,
+        "top": 246,
+        "right": 691,
+        "bottom": 654
+      },
+      "frame": {
+        "x": 503,
+        "y": 246,
+        "w": 189,
+        "h": 408,
+        "left": 503,
+        "top": 246,
+        "right": 691,
+        "bottom": 654
+      },
+      "toolbar": {
+        "x": 707,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 707,
+        "top": 372,
+        "right": 777,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 900,
+        "ch": 900,
+        "sw": 1280,
+        "cw": 1280
+      },
+      "mobileClass": false
+    },
+    "narrow700_100": {
+      "label": "100%",
+      "viewport": {
+        "w": 700,
+        "h": 900
+      },
+      "slot": {
+        "x": 118,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 118,
+        "top": 42,
+        "right": 496,
+        "bottom": 858
+      },
+      "frame": {
+        "x": 118,
+        "y": 42,
+        "w": 377,
+        "h": 816,
+        "left": 118,
+        "top": 42,
+        "right": 496,
+        "bottom": 858
+      },
+      "toolbar": {
+        "x": 512,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 512,
+        "top": 372,
+        "right": 582,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 900,
+        "ch": 900,
+        "sw": 700,
+        "cw": 700
+      },
+      "mobileClass": false
+    },
+    "narrow700_150": {
+      "label": "150%",
+      "viewport": {
+        "w": 700,
+        "h": 900
+      },
+      "slot": {
+        "x": 17,
+        "y": 10,
+        "w": 566,
+        "h": 1224,
+        "left": 17,
+        "top": 10,
+        "right": 582,
+        "bottom": 1234
+      },
+      "frame": {
+        "x": 17,
+        "y": 10,
+        "w": 566,
+        "h": 1224,
+        "left": 17,
+        "top": 10,
+        "right": 582,
+        "bottom": 1234
+      },
+      "toolbar": {
+        "x": 598,
+        "y": 372,
+        "w": 70,
+        "h": 156,
+        "left": 598,
+        "top": 372,
+        "right": 668,
+        "bottom": 528
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "flex",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 1244,
+        "ch": 900,
+        "sw": 685,
+        "cw": 685
+      },
+      "mobileClass": false
+    },
+    "mobile": {
+      "label": "100%",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "slot": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "left": 0,
+        "top": 0,
+        "right": 390,
+        "bottom": 844
+      },
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "left": 0,
+        "top": 0,
+        "right": 390,
+        "bottom": 844
+      },
+      "toolbar": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "overlapArea": 0,
+      "toolbarDisplay": "none",
+      "toolbarPosition": "sticky",
+      "toolbarInView": true,
+      "stageScroll": {
+        "top": 0,
+        "left": 0,
+        "sh": 844,
+        "ch": 844,
+        "sw": 390,
+        "cw": 390
+      },
+      "mobileClass": true
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "exceptions": [],
+  "expectations": {
+    "desktop100InViewNoOverlap": true,
+    "desktop150InViewNoOverlap": true,
+    "desktop150ScrolledToolbarStaysVisible": true,
+    "resetBackTo100": true,
+    "desktop50InViewNoOverlap": true,
+    "narrow700_100NoOverlap": true,
+    "narrow700_150NoOverlap": true,
+    "mobileFullscreenNoToolbar": true,
+    "noConsoleErrors": true,
+    "noWarnings": true,
+    "noExceptions": true
+  },
+  "pass": true
+}
